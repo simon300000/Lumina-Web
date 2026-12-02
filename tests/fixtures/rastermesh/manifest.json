@@ -231,6 +231,14 @@
    "bytes": 97652,
    "sha256": "668a5cc09a891db893fd87b51857ce1fd57fa5ee778df269d87943f351426f8f"
   },
+  "large.json": {
+   "bytes": 16527,
+   "sha256": "95718ca75de3623c5ce5ae60146db239a6bdfec6fd27750cfd8d831d165d2e1a"
+  },
+  "large.npz": {
+   "bytes": 489,
+   "sha256": "5e99e030026a8baedce33a8f21d88c0656e3fa55a37578f4843224a3eca24229"
+  },
   "layers.json": {
    "bytes": 12756,
    "sha256": "c63ddc78ce96241c6a7c547eb68217daf56d369c1c3eb88d05430c54f5e422be"
@@ -262,6 +270,14 @@
   "s07.npz": {
    "bytes": 38572,
    "sha256": "d062e83b4a117a17d8b7c862dc395c43eb9d523c8da6d7c429d8515e4e08ef89"
+  },
+  "s08.json": {
+   "bytes": 195231,
+   "sha256": "6f079e0bbcc5f0ab4221cafb8b5b8b98209e4755d43e9b957d752002895c47ec"
+  },
+  "s08.npz": {
+   "bytes": 39715,
+   "sha256": "4fb1b2c30bd7d79ac18a99f1fb777f21f8224b421632b48b7e7016c7e44bfd86"
   },
   "text.json": {
    "bytes": 198546,

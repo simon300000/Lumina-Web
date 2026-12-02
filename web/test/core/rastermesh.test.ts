@@ -65,6 +65,14 @@
 // np.isclose() in validate_output gets Python floats, but `atol` is an np.float64 for large volumes
 //   (boundary.json, "isclose"). The Web call must use the same type: number or Float64Array.
 //
+// A 1600 x 1600 image (large.json), written before its first Web run: S06 and S07 are E, like the small
+//   cases. Both sides make the input with the same integer formulas; only digests of outputs are in Git.
+//
+// S08 (s08.json), written before its port. Meshes, face colors, names, the order of the scene, preview
+//   colors, loop data and flags are E, like S07. Its helpers are compared on their own. S08 runs on
+//   upstream's S07 input, so S07 is tested again. Errors that S08 logs and skips must be skipped the same way.
+//   Parts that need modules that are not in main fail explicitly and are reported as unfinished.
+//
 // Not covered until other modules are in main, and to be reported as unfinished: Trimesh/Scene and
 // export parts (threemf), source_kind (config.ts), HEIC/HEIF height maps (a Pillow plugin), and the
 // error for boundary files that are not UTF-8 (the shared decoder is not exported). hifi_large has references, but its arrays are not in Git.
@@ -77,7 +85,7 @@ import {
 } from "../../src/core/layered_meshing.ts";
 import { mapDoubledLayerZ, validateLayerZEdges } from "../../src/core/layered_z.ts";
 import { buildReliefVoxelMatrix } from "../../src/core/pipeline/s06_voxel_building.ts";
-import { uniqueName } from "../../src/core/pipeline/s07_mesh_generation.ts";
+import { uniqueName } from "../../src/lib/trimesh.ts";
 import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../../src/core/print_layers.ts";
 import { MemoryError } from "../../src/engine/errors.ts";
 import { label } from "../../src/lib/label.ts";

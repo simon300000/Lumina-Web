@@ -1,0 +1,7049 @@
+{
+ "zips": [
+  "bad-json.3mf",
+  "bad-utf8-sidecar.3mf",
+  "bad-utf8.3mf",
+  "bambu-map-manual.3mf",
+  "bambu-map.3mf",
+  "bom-json.3mf",
+  "dir-entries.3mf",
+  "duplicate-members.3mf",
+  "empty.3mf",
+  "geometry-only.3mf",
+  "invalid-project.3mf",
+  "invalid-source.3mf",
+  "no-filaments.3mf",
+  "no-optional.3mf",
+  "not-a-zip.bin",
+  "orca-as-bambu-paths.3mf",
+  "orca.3mf",
+  "project.3mf",
+  "stored.3mf",
+  "truncated.3mf",
+  "unknown-source.3mf"
+ ],
+ "operations": [
+  {
+   "op": [
+    "import",
+    "project.3mf",
+    "  My template  ",
+    null
+   ],
+   "output": {
+    "id": "00000000000000000000000000000001",
+    "name": "My template",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": null
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000001.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000001\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "project.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "project.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "output": {
+    "id": "00000000000000000000000000000002",
+    "name": "Name",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": "1.0"
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000002.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000002\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "stored.3mf",
+    "  My template  ",
+    null
+   ],
+   "output": {
+    "id": "00000000000000000000000000000003",
+    "name": "My template",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": null
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000003.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000003\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "stored.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "stored.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "output": {
+    "id": "00000000000000000000000000000004",
+    "name": "Name",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": "1.0"
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000004.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000004\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "no-optional.3mf",
+    "  My template  ",
+    null
+   ],
+   "output": {
+    "id": "00000000000000000000000000000005",
+    "name": "My template",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": null
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000005.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000005\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "no-optional.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "no-optional.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "output": {
+    "id": "00000000000000000000000000000006",
+    "name": "Name",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": "1.0"
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000006.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000006\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "orca.3mf",
+    "  My template  ",
+    null
+   ],
+   "output": {
+    "id": "00000000000000000000000000000007",
+    "name": "My template",
+    "printer_model": "P1S",
+    "slicer": "OrcaSlicer",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": null,
+    "source_version": null
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000007.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000007\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"OrcaSlicer\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": null}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "orca.3mf",
+    "",
+    "orca"
+   ],
+   "output": {
+    "id": "00000000000000000000000000000008",
+    "name": "3MF template",
+    "printer_model": "P1S",
+    "slicer": "OrcaSlicer",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": null,
+    "source_version": "1.0"
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000008.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000008\", \"name\": \"3MF template\", \"printer_model\": \"P1S\", \"slicer\": \"OrcaSlicer\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "orca.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "orca-as-bambu-paths.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "orca-as-bambu-paths.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "orca-as-bambu-paths.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "output": {
+    "id": "00000000000000000000000000000009",
+    "name": "Name",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": null,
+    "source_version": "1.0"
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000009.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000009\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "geometry-only.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "geometry-only.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "geometry-only.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "not-a-zip.bin",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "not-a-zip.bin",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "not-a-zip.bin",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-json.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-json.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-json.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bom-json.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bom-json.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bom-json.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-utf8.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-utf8.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-utf8.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-utf8-sidecar.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-utf8-sidecar.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-utf8-sidecar.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "unknown-source.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Save the template as a project in a supported slicer first"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "unknown-source.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "unknown-source.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "output": {
+    "id": "0000000000000000000000000000000a",
+    "name": "Name",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": null,
+    "source_version": "1.0"
+   },
+   "filesChanged": {
+    "user/0000000000000000000000000000000a.json": "{\"metadata\": {\"id\": \"0000000000000000000000000000000a\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "invalid-source.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid template source"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "invalid-source.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid template source"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "invalid-source.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid template source"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "invalid-project.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid project input"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "invalid-project.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "invalid-project.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid project input"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "no-filaments.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "KeyError",
+    "message": "'filament_settings_id'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "no-filaments.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "no-filaments.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "KeyError",
+    "message": "'filament_settings_id'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bambu-map.3mf",
+    "  My template  ",
+    null
+   ],
+   "output": {
+    "id": "0000000000000000000000000000000d",
+    "name": "My template",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 3,
+    "source_slicer": "BambuStudio",
+    "source_version": null
+   },
+   "filesChanged": {
+    "user/0000000000000000000000000000000d.json": "{\"metadata\": {\"id\": \"0000000000000000000000000000000d\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 3, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"filament_settings_id\": [\"a\", \"b\", \"c\"], \"filament_map_mode\": \"Auto For Flush\", \"filament_nozzle_map\": [\"0\", \"1\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bambu-map.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bambu-map.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "output": {
+    "id": "0000000000000000000000000000000e",
+    "name": "Name",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 3,
+    "source_slicer": "BambuStudio",
+    "source_version": "1.0"
+   },
+   "filesChanged": {
+    "user/0000000000000000000000000000000e.json": "{\"metadata\": {\"id\": \"0000000000000000000000000000000e\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 3, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"filament_settings_id\": [\"a\", \"b\", \"c\"], \"filament_map_mode\": \"Auto For Flush\", \"filament_nozzle_map\": [\"0\", \"1\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bambu-map-manual.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "TemplateMaterialMappingError",
+    "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 3 materials) in Manual mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+    "error_type": "template_material_mapping",
+    "field": "filament_nozzle_map",
+    "material_count": 3,
+    "value_count": 2,
+    "mapping_mode": "Manual"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bambu-map-manual.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bambu-map-manual.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "TemplateMaterialMappingError",
+    "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 3 materials) in Manual mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+    "error_type": "template_material_mapping",
+    "field": "filament_nozzle_map",
+    "material_count": 3,
+    "value_count": 2,
+    "mapping_mode": "Manual"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "dir-entries.3mf",
+    "  My template  ",
+    null
+   ],
+   "output": {
+    "id": "00000000000000000000000000000011",
+    "name": "My template",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": null
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000011.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000011\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "dir-entries.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "dir-entries.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "output": {
+    "id": "00000000000000000000000000000012",
+    "name": "Name",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": "1.0"
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000012.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000012\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "duplicate-members.3mf",
+    "  My template  ",
+    null
+   ],
+   "output": {
+    "id": "00000000000000000000000000000013",
+    "name": "My template",
+    "printer_model": "second",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": null
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000013.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000013\", \"name\": \"My template\", \"printer_model\": \"second\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"printer_model\": \"second\", \"filament_settings_id\": [\"x\", \"y\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "duplicate-members.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "duplicate-members.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "output": {
+    "id": "00000000000000000000000000000014",
+    "name": "Name",
+    "printer_model": "second",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": "1.0"
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000014.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000014\", \"name\": \"Name\", \"printer_model\": \"second\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"second\", \"filament_settings_id\": [\"x\", \"y\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "empty.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Save the template as a project in a supported slicer first"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "empty.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "empty.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "truncated.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "truncated.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "truncated.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "project.3mf",
+    "hinted",
+    "unknown-slicer"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Selected slicer is not supported for custom templates"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "project.3mf",
+    "hinted",
+    "OrcaSlicer"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "project.3mf",
+    "hinted",
+    "elegoo"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "project.3mf",
+    "hinted",
+    " bambu_studio "
+   ],
+   "output": {
+    "id": "00000000000000000000000000000015",
+    "name": "hinted",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": "1.0"
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000015.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000015\", \"name\": \"hinted\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "project.3mf",
+    "hinted",
+    "PrusaSlicer"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "project.3mf",
+    "hinted",
+    "snapmaker"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "project.3mf",
+    "hinted",
+    "xxxxxxxxxx"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Selected slicer is not supported for custom templates"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "list"
+   ],
+   "output": [
+    {
+     "id": "00000000000000000000000000000001",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000002",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000003",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000004",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000005",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000006",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000007",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "OrcaSlicer",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000008",
+     "name": "3MF template",
+     "printer_model": "P1S",
+     "slicer": "OrcaSlicer",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000009",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0"
+    },
+    {
+     "id": "0000000000000000000000000000000a",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0"
+    },
+    {
+     "id": "0000000000000000000000000000000d",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 3,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "0000000000000000000000000000000e",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 3,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000011",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000012",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000013",
+     "name": "My template",
+     "printer_model": "second",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000014",
+     "name": "Name",
+     "printer_model": "second",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000015",
+     "name": "hinted",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    }
+   ],
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "zz-broken.json",
+    "{"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/zz-broken.json": "{"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "zz-nometadata.json",
+    "{\"settings\": {}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/zz-nometadata.json": "{\"settings\": {}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "zz-metadata-number.json",
+    "{\"metadata\": 5, \"settings\": {}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/zz-metadata-number.json": "{\"metadata\": 5, \"settings\": {}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "zz-list.json",
+    "[]"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/zz-list.json": "[]"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "zz-string.json",
+    "\"text\""
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/zz-string.json": "\"text\""
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "zz-null.json",
+    "null"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/zz-null.json": "null"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "zz-bom.json",
+    "﻿{\"metadata\": {\"id\": \"bom\"}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/zz-bom.json": "﻿{\"metadata\": {\"id\": \"bom\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write-bytes",
+    "user",
+    "zz-invalid-utf8.json",
+    "fffe"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/zz-invalid-utf8.json": "��"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "AA-upper.json",
+    "{\"metadata\": {\"id\": \"upper\"}, \"settings\": {}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/AA-upper.json": "{\"metadata\": {\"id\": \"upper\"}, \"settings\": {}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "00-first.json",
+    "{\"metadata\": {\"id\": \"first\"}, \"settings\": {}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/00-first.json": "{\"metadata\": {\"id\": \"first\"}, \"settings\": {}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "not-json.txt",
+    "{\"metadata\": {\"id\": \"ignored\"}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/not-json.txt": "{\"metadata\": {\"id\": \"ignored\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    ".hidden.json",
+    "{\"metadata\": {\"id\": \"hidden\"}, \"settings\": {}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/.hidden.json": "{\"metadata\": {\"id\": \"hidden\"}, \"settings\": {}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "é.json",
+    "{\"metadata\": {\"id\": \"unicode\"}, \"settings\": {}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/é.json": "{\"metadata\": {\"id\": \"unicode\"}, \"settings\": {}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "mkdir",
+    "dir.json"
+   ],
+   "output": null,
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "list"
+   ],
+   "output": [
+    {
+     "id": "hidden"
+    },
+    {
+     "id": "first"
+    },
+    {
+     "id": "00000000000000000000000000000001",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000002",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000003",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000004",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000005",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000006",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000007",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "OrcaSlicer",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000008",
+     "name": "3MF template",
+     "printer_model": "P1S",
+     "slicer": "OrcaSlicer",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000009",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0"
+    },
+    {
+     "id": "0000000000000000000000000000000a",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0"
+    },
+    {
+     "id": "0000000000000000000000000000000d",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 3,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "0000000000000000000000000000000e",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 3,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000011",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000012",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000013",
+     "name": "My template",
+     "printer_model": "second",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000014",
+     "name": "Name",
+     "printer_model": "second",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000015",
+     "name": "hinted",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "upper"
+    },
+    5,
+    {
+     "id": "unicode"
+    }
+   ],
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "00000000000000000000000000000001"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "00000000000000000000000000000001"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "{00000000000000000000000000000001}"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "urn:uuid:00000000000000000000000000000001"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "00000000-0000-0000-0000-000000000001"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "0x000000000000000000000000000001"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    " 00000000000000000000000000000001"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "00000000000000000000000000000001 "
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "0000000000000000000000000000000"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "000000000000000000000000000000010"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    ""
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "abc"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "gggggggggggggggggggggggggggggggg"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "---"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "project:00000000000000000000000000000001"
+   ],
+   "error": {
+    "type": "FileNotFoundError",
+    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/temp-for-project-templates/project_3mf_templates/00000000000000000000000000000001.json'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "project:"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "project:project:00000000000000000000000000000001"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "PROJECT:00000000000000000000000000000001"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "00000000_0000_0000_0000_000000000001"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "+0000000000000000000000000000001"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "-0000000000000000000000000000001"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "{00000000000000000000000000000001"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "00000000000000000000000000000001}"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "uuid:00000000000000000000000000000001"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "urn:00000000000000000000000000000001"
+   ],
+   "output": {
+    "printer_model": "P1S",
+    "nozzle": "0.4",
+    "filament_settings_id": [
+     "PLA A",
+     "PLA B"
+    ],
+    "plate": "textured",
+    "layer_height": 0.2,
+    "wipe": 1.0,
+    "big": 12345678901234567890,
+    "text": "é中😀",
+    "nested": {
+     "x": [
+      1,
+      2.0,
+      null,
+      true
+     ]
+    },
+    "_lumina_template_plate_value": "textured",
+    "_lumina_template_sidecar_bed": "bed-1",
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١١"
+   ],
+   "error": {
+    "type": "FileNotFoundError",
+    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/templates-user/11111111111111111111111111111111.json'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "project",
+    "00000000000000000000000000000001.json",
+    "{\"metadata\": {\"id\": \"00000000000000000000000000000001\", \"slicer\": \"BambuStudio\", \"source_slicer\": \"OrcaSlicer\", \"source_version\": \"\"}, \"settings\": {\"filament_settings_id\": [\"p\"], \"a\": 1.0}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "project/00000000000000000000000000000001.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000001\", \"slicer\": \"BambuStudio\", \"source_slicer\": \"OrcaSlicer\", \"source_version\": \"\"}, \"settings\": {\"filament_settings_id\": [\"p\"], \"a\": 1.0}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "project:00000000000000000000000000000001"
+   ],
+   "output": {
+    "filament_settings_id": [
+     "p"
+    ],
+    "a": 1.0,
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "OrcaSlicer"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "project:00000000000000000000000000000001"
+   ],
+   "output": {
+    "filament_settings_id": [
+     "p"
+    ],
+    "a": 1.0,
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "OrcaSlicer"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "11111111111111111111111111111111.json",
+    "{\"metadata\": {\"id\": \"x\", \"slicer\": \"OrcaSlicer\"}, \"settings\": {}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/11111111111111111111111111111111.json": "{\"metadata\": {\"id\": \"x\", \"slicer\": \"OrcaSlicer\"}, \"settings\": {}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "11111111111111111111111111111111"
+   ],
+   "output": {
+    "_lumina_template_slicer": "OrcaSlicer"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "22222222222222222222222222222222.json",
+    "{\"metadata\": {\"id\": \"x\"}, \"settings\": {}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/22222222222222222222222222222222.json": "{\"metadata\": {\"id\": \"x\"}, \"settings\": {}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "22222222222222222222222222222222"
+   ],
+   "error": {
+    "type": "KeyError",
+    "message": "'slicer'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "33333333333333333333333333333333.json",
+    "{\"settings\": {}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/33333333333333333333333333333333.json": "{\"settings\": {}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "33333333333333333333333333333333"
+   ],
+   "error": {
+    "type": "KeyError",
+    "message": "'metadata'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "44444444444444444444444444444444.json",
+    "{\"metadata\": {\"slicer\": \"S\", \"source_slicer\": 5, \"source_version\": \"v\"}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/44444444444444444444444444444444.json": "{\"metadata\": {\"slicer\": \"S\", \"source_slicer\": 5, \"source_version\": \"v\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "44444444444444444444444444444444"
+   ],
+   "error": {
+    "type": "KeyError",
+    "message": "'settings'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "55555555555555555555555555555555.json",
+    "[1]"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/55555555555555555555555555555555.json": "[1]"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "55555555555555555555555555555555"
+   ],
+   "error": {
+    "type": "TypeError",
+    "message": "list indices must be integers or slices, not str"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "66666666666666666666666666666666.json",
+    "{"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/66666666666666666666666666666666.json": "{"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "66666666666666666666666666666666"
+   ],
+   "error": {
+    "type": "JSONDecodeError",
+    "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "77777777777777777777777777777777"
+   ],
+   "error": {
+    "type": "FileNotFoundError",
+    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/templates-user/77777777777777777777777777777777.json'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "delete",
+    "project:00000000000000000000000000000001"
+   ],
+   "output": null,
+   "filesChanged": {},
+   "filesRemoved": [
+    "project/00000000000000000000000000000001.json"
+   ]
+  },
+  {
+   "op": [
+    "delete",
+    "00000000000000000000000000000001"
+   ],
+   "output": null,
+   "filesChanged": {},
+   "filesRemoved": [
+    "user/00000000000000000000000000000001.json"
+   ]
+  },
+  {
+   "op": [
+    "delete",
+    "77777777777777777777777777777777"
+   ],
+   "error": {
+    "type": "FileNotFoundError",
+    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/templates-user/77777777777777777777777777777777.json'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "delete",
+    "bad"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid custom 3MF template ID"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "delete",
+    "project:77777777777777777777777777777777"
+   ],
+   "error": {
+    "type": "FileNotFoundError",
+    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/temp-for-project-templates/project_3mf_templates/77777777777777777777777777777777.json'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "delete",
+    "00000000000000000000000000000001"
+   ],
+   "error": {
+    "type": "FileNotFoundError",
+    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/templates-user/00000000000000000000000000000001.json'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "list"
+   ],
+   "output": [
+    {
+     "id": "hidden"
+    },
+    {
+     "id": "first"
+    },
+    {
+     "id": "00000000000000000000000000000002",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000003",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000004",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000005",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000006",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000007",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "OrcaSlicer",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000008",
+     "name": "3MF template",
+     "printer_model": "P1S",
+     "slicer": "OrcaSlicer",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000009",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0"
+    },
+    {
+     "id": "0000000000000000000000000000000a",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0"
+    },
+    {
+     "id": "0000000000000000000000000000000d",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 3,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "0000000000000000000000000000000e",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 3,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000011",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000012",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000013",
+     "name": "My template",
+     "printer_model": "second",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null
+    },
+    {
+     "id": "00000000000000000000000000000014",
+     "name": "Name",
+     "printer_model": "second",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "00000000000000000000000000000015",
+     "name": "hinted",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0"
+    },
+    {
+     "id": "x",
+     "slicer": "OrcaSlicer"
+    },
+    {
+     "id": "x"
+    },
+    {
+     "slicer": "S",
+     "source_slicer": 5,
+     "source_version": "v"
+    },
+    {
+     "id": "upper"
+    },
+    5,
+    {
+     "id": "unicode"
+    }
+   ],
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "capacity",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    0,
+    "BambuStudio"
+   ],
+   "output": 3,
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "capacity",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    0,
+    "PrusaSlicer"
+   ],
+   "output": 3,
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "capacity",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    1,
+    "BambuStudio"
+   ],
+   "output": 3,
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "capacity",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    1,
+    "PrusaSlicer"
+   ],
+   "output": 3,
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "capacity",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    3,
+    "BambuStudio"
+   ],
+   "output": 3,
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "capacity",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    3,
+    "PrusaSlicer"
+   ],
+   "output": 3,
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "capacity",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    4,
+    "BambuStudio"
+   ],
+   "error": {
+    "type": "TemplateSlotCapacityError",
+    "message": "This model needs 4 material slots, but the selected 3MF template has 3. Choose a template with at least 4 slots or use fewer materials.",
+    "error_type": "template_slot_capacity",
+    "required_slots": 4,
+    "available_slots": 3
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "capacity",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    4,
+    "PrusaSlicer"
+   ],
+   "error": {
+    "type": "TemplateSlotCapacityError",
+    "message": "This model needs 4 material slots, but the selected 3MF template has 3. Choose a template with at least 4 slots or use fewer materials.",
+    "error_type": "template_slot_capacity",
+    "required_slots": 4,
+    "available_slots": 3
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {}
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "filament_slot_mode": "manual"
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "manual",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_slot_indices": {
+      "White": 2,
+      "Black": 0
+     }
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     2,
+     0,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_slot_indices": {
+      "White": 5
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_slot_indices": {
+      "White": -1
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_slot_indices": {
+      "White": true
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_slot_indices": {
+      "White": 1.0
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_slot_indices": {
+      "White": "1"
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_slot_indices": {
+      "White": null
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_slot_indices": {}
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "process_settings": {
+      "layer_height": "0.1",
+      "initial_layer_height": "0.2",
+      "wall": 2,
+      "other": 3,
+      "wall_loops": 4,
+      "x": null
+     }
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {
+     "layer_height": "0.1",
+     "initial_layer_height": "0.2",
+     "wall": 2,
+     "wall_loops": 4
+    },
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "process_settings": {}
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "process_settings": null
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_profile": {
+      "registry": true,
+      "brand": "B"
+     }
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": true,
+     "brand": "B"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_profile": {}
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_profile": null
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "override_build_plate": true
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    },
+    "build_plate_uid": "plate:p1"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {
+     "override_build_plate": false,
+     "filament_slot_mode": "x"
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "x",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {}
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "filament_slot_mode": "manual"
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_slot_indices": {
+      "White": 2,
+      "Black": 0
+     }
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     2,
+     0,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_slot_indices": {
+      "White": 5
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_slot_indices": {
+      "White": -1
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_slot_indices": {
+      "White": true
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_slot_indices": {
+      "White": 1.0
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_slot_indices": {
+      "White": "1"
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_slot_indices": {
+      "White": null
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_slot_indices": {}
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "process_settings": {
+      "layer_height": "0.1",
+      "initial_layer_height": "0.2",
+      "wall": 2,
+      "other": 3,
+      "wall_loops": 4,
+      "x": null
+     }
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {
+     "layer_height": "0.1",
+     "initial_layer_height": "0.2",
+     "wall_loops": 4
+    },
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "process_settings": {}
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "process_settings": null
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_profile": {
+      "registry": true,
+      "brand": "B"
+     }
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": true,
+     "brand": "B"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_profile": {}
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "source_profile": null
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "override_build_plate": true
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    },
+    "build_plate_uid": "plate:p1"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "PrusaSlicer",
+    {
+     "override_build_plate": false,
+     "filament_slot_mode": "x"
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "PrusaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "preserve",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "PrusaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {}
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "filament_slot_mode": "manual"
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "manual",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_slot_indices": {
+      "White": 2,
+      "Black": 0
+     }
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     2,
+     0,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_slot_indices": {
+      "White": 5
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_slot_indices": {
+      "White": -1
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_slot_indices": {
+      "White": true
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_slot_indices": {
+      "White": 1.0
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_slot_indices": {
+      "White": "1"
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_slot_indices": {
+      "White": null
+     }
+    }
+   ],
+   "error": {
+    "type": "TemplateLayoutError",
+    "message": "自定义 3MF 模板的 filament_source_slots 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_source_slots cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error",
+    "layout": {
+     "field": "filament_source_slots",
+     "domain": "material",
+     "source_slots": 3,
+     "target_slots": 3,
+     "actual_length": 3,
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.0",
+     "reason": "source slot index is outside the template material axis"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_slot_indices": {}
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "process_settings": {
+      "layer_height": "0.1",
+      "initial_layer_height": "0.2",
+      "wall": 2,
+      "other": 3,
+      "wall_loops": 4,
+      "x": null
+     }
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {
+     "layer_height": "0.1",
+     "initial_layer_height": "0.2",
+     "wall": 2,
+     "wall_loops": 4
+    },
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "process_settings": {}
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "process_settings": null
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_profile": {
+      "registry": true,
+      "brand": "B"
+     }
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": true,
+     "brand": "B"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_profile": {}
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "source_profile": null
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "override_build_plate": true
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    },
+    "build_plate_uid": "plate:p1"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ],
+     "_lumina_template_source_slicer": "OrcaSlicer",
+     "_lumina_template_source_version": "2.0",
+     "x": 1.0
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "OrcaSlicer",
+    {
+     "override_build_plate": false,
+     "filament_slot_mode": "x"
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "OrcaSlicer",
+    "application_version": "app-1",
+    "source_slicer": "OrcaSlicer",
+    "source_version": "2.0",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000",
+      "material_type": null
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG"
+     }
+    ],
+    "source_slot_colours": {
+     "0": "#ffffff",
+     "1": "#000000",
+     "2": "#ff0000"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "x",
+    "filament_source_slots": [
+     0,
+     1,
+     2
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "OrcaSlicer"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a"
+     ]
+    },
+    [
+     {
+      "name": "White",
+      "colour": "#ffffff",
+      "material_type": "PLA"
+     },
+     {
+      "name": "Black",
+      "colour": "#000000"
+     },
+     {
+      "name": "Red",
+      "colour": "#ff0000",
+      "material_type": "PETG",
+      "extra": 1
+     }
+    ],
+    "BambuStudio",
+    {}
+   ],
+   "error": {
+    "type": "TemplateSlotCapacityError",
+    "message": "This model needs 3 material slots, but the selected 3MF template has 1. Choose a template with at least 3 slots or use fewer materials.",
+    "error_type": "template_slot_capacity",
+    "required_slots": 3,
+    "available_slots": 1
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    [
+     {
+      "name": "n"
+     }
+    ],
+    "BambuStudio",
+    {}
+   ],
+   "error": {
+    "type": "KeyError",
+    "message": "'colour'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    [
+     {
+      "colour": "c"
+     }
+    ],
+    "BambuStudio",
+    {}
+   ],
+   "error": {
+    "type": "KeyError",
+    "message": "'name'"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    [
+     {
+      "name": 5,
+      "colour": "c"
+     }
+    ],
+    "BambuStudio",
+    {
+     "source_slot_indices": {
+      "5": 1
+     }
+    }
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "material_mode": "preserve_template",
+    "source_materials": [
+     {
+      "name": 5,
+      "colour": "c",
+      "material_type": null
+     }
+    ],
+    "source_slot_colours": {
+     "0": "c"
+    },
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [
+     1
+    ],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "request",
+    {
+     "filament_settings_id": []
+    },
+    [],
+    "BambuStudio",
+    {}
+   ],
+   "output": {
+    "hardware_mode": "auto",
+    "slicer_id": "BambuStudio",
+    "application_version": "app-1",
+    "material_mode": "preserve_template",
+    "source_materials": [],
+    "source_slot_colours": {},
+    "process_settings": {},
+    "preserve_source_material_settings": true,
+    "filament_slot_mode": "auto",
+    "filament_source_slots": [],
+    "source_profile": {
+     "registry": false,
+     "brand": "",
+     "display_name": "",
+     "slicer_id": "BambuStudio"
+    }
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  }
+ ]
+}

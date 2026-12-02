@@ -1,0 +1,1 @@
+{"palette": {"White": {"material": "PLA Basic"}, "Red": {"material": "PLA Basic"}, "Yellow": {"material": "PLA Basic"}, "Blue": {"material": "PLA Basic", "hex_color": "#0000FF"}}, "max_color_layers": 6, "entries": [{"rgb": [1, 1, 1], "recipe": [0, 1, 2, 3, 0, 1]}, {"rgb": [2, 2, 2], "recipe": [0, 1, 2, 3, 0]}, {"rgb": [3, 3, 3], "recipe": [0, 1, 2, 3]}]}

@@ -1,0 +1,2648 @@
+[
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Match",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Match",
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Match",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Match",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Match",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Match",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Manual",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "__error__": {
+    "type": "TemplateMaterialMappingError",
+    "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 3 materials) in Manual mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+    "errorType": "template_material_mapping",
+    "field": "filament_nozzle_map",
+    "materialCount": 3,
+    "valueCount": 2,
+    "mappingMode": "Manual"
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Manual",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Manual",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Manual",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Manual",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "__error__": {
+    "type": "TemplateMaterialMappingError",
+    "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 3 materials) in Nozzle Manual mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+    "errorType": "template_material_mapping",
+    "field": "filament_nozzle_map",
+    "materialCount": 3,
+    "valueCount": 2,
+    "mappingMode": "Nozzle Manual"
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "weird",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "__error__": {
+    "type": "TemplateMaterialMappingError",
+    "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 3 materials) in unspecified mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+    "errorType": "template_material_mapping",
+    "field": "filament_nozzle_map",
+    "materialCount": 3,
+    "valueCount": 2,
+    "mappingMode": "unspecified"
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "weird",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "weird",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "weird",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "weird",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": null,
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "__error__": {
+    "type": "TemplateMaterialMappingError",
+    "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 3 materials) in unspecified mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+    "errorType": "template_material_mapping",
+    "field": "filament_nozzle_map",
+    "materialCount": 3,
+    "valueCount": 2,
+    "mappingMode": "unspecified"
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": null,
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": null,
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": null,
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": null,
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": 5,
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "__error__": {
+    "type": "TemplateMaterialMappingError",
+    "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 3 materials) in unspecified mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+    "errorType": "template_material_mapping",
+    "field": "filament_nozzle_map",
+    "materialCount": 3,
+    "valueCount": 2,
+    "mappingMode": "unspecified"
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": 5,
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": 5,
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": 5,
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": 5,
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "__error__": {
+    "type": "TemplateMaterialMappingError",
+    "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 3 materials) in unspecified mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+    "errorType": "template_material_mapping",
+    "field": "filament_nozzle_map",
+    "materialCount": 3,
+    "valueCount": 2,
+    "mappingMode": "unspecified"
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": null,
+   "filament_volume_map": "text",
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": null,
+   "filament_volume_map": "text",
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": null,
+   "filament_volume_map": "text",
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": null,
+   "filament_volume_map": "text",
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": null,
+   "filament_volume_map": "text",
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": null,
+   "filament_volume_map": "text",
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2"
+   ],
+   "filament_volume_map": [
+    "1"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2"
+   ],
+   "filament_volume_map": [
+    "1"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2"
+   ],
+   "filament_volume_map": [
+    "1"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2"
+   ],
+   "filament_volume_map": [
+    "1"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2"
+   ],
+   "filament_volume_map": [
+    "1"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": "abc",
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": "abc",
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": "abc",
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": "abc",
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": "abc",
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": "abc",
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "OrcaSlicer"
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "OrcaSlicer"
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "OrcaSlicer"
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "OrcaSlicer"
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "OrcaSlicer"
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "OrcaSlicer"
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "BambuStudio"
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "BambuStudio"
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "BambuStudio"
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "BambuStudio"
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "BambuStudio"
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": "BambuStudio"
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": ""
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": ""
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": ""
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": ""
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": ""
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": ""
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": null
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": null
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": null
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": null
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": null
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a",
+    "b",
+    "c"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1"
+   ],
+   "filament_volume_map": [
+    "0",
+    "0",
+    "0"
+   ],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   },
+   "_lumina_template_source_slicer": null
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "filament_volume_map": [],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "BambuStudio",
+  "output": {
+   "filament_settings_id": [
+    "a"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "filament_volume_map": [],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "OrcaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "filament_volume_map": [],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "template": {
+   "filament_settings_id": [
+    "a"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "filament_volume_map": [],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  },
+  "slicer": "PrusaSlicer",
+  "output": {
+   "filament_settings_id": [
+    "a"
+   ],
+   "filament_map_mode": "Auto For Flush",
+   "filament_nozzle_map": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "filament_volume_map": [],
+   "x": 1.0,
+   "nested": {
+    "k": [
+     1,
+     2.0
+    ]
+   }
+  }
+ }
+]

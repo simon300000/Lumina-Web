@@ -1,0 +1,1567 @@
+[
+ {
+  "name": "no-contact",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 0
+ },
+ {
+  "name": "edge-contact",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 4
+ },
+ {
+  "name": "point-contact",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 2
+ },
+ {
+  "name": "face-contact",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 8
+ },
+ {
+  "name": "native-dtypes",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 4
+ },
+ {
+  "name": "native-dtypes-no-contact",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": true,
+  "moved": 0
+ },
+ {
+  "name": "negative-zero",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 4
+ },
+ {
+  "name": "random-0",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ],
+   [
+    56,
+    64,
+    84,
+    96
+   ],
+   [
+    64,
+    72,
+    96,
+    108
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 35
+ },
+ {
+  "name": "random-1",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ],
+   [
+    56,
+    64,
+    84,
+    96
+   ],
+   [
+    64,
+    72,
+    96,
+    108
+   ],
+   [
+    72,
+    80,
+    108,
+    120
+   ],
+   [
+    80,
+    88,
+    120,
+    132
+   ],
+   [
+    88,
+    96,
+    132,
+    144
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 42
+ },
+ {
+  "name": "random-2",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 21
+ },
+ {
+  "name": "random-3",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 0
+ },
+ {
+  "name": "random-4",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 4
+ },
+ {
+  "name": "random-5",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 0
+ },
+ {
+  "name": "random-6",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 4
+ },
+ {
+  "name": "random-7",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ],
+   [
+    56,
+    64,
+    84,
+    96
+   ],
+   [
+    64,
+    72,
+    96,
+    108
+   ],
+   [
+    72,
+    80,
+    108,
+    120
+   ],
+   [
+    80,
+    88,
+    120,
+    132
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 45
+ },
+ {
+  "name": "random-8",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ],
+   [
+    56,
+    64,
+    84,
+    96
+   ],
+   [
+    64,
+    72,
+    96,
+    108
+   ],
+   [
+    72,
+    80,
+    108,
+    120
+   ],
+   [
+    80,
+    88,
+    120,
+    132
+   ],
+   [
+    88,
+    96,
+    132,
+    144
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 57
+ },
+ {
+  "name": "random-9",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ],
+   [
+    56,
+    64,
+    84,
+    96
+   ],
+   [
+    64,
+    72,
+    96,
+    108
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 33
+ },
+ {
+  "name": "random-10",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ],
+   [
+    56,
+    64,
+    84,
+    96
+   ],
+   [
+    64,
+    72,
+    96,
+    108
+   ],
+   [
+    72,
+    80,
+    108,
+    120
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 43
+ },
+ {
+  "name": "random-11",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 25
+ },
+ {
+  "name": "random-12",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 0
+ },
+ {
+  "name": "random-13",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 0
+ },
+ {
+  "name": "random-14",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 0
+ },
+ {
+  "name": "random-15",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ],
+   [
+    56,
+    64,
+    84,
+    96
+   ],
+   [
+    64,
+    72,
+    96,
+    108
+   ],
+   [
+    72,
+    80,
+    108,
+    120
+   ],
+   [
+    80,
+    88,
+    120,
+    132
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 46
+ },
+ {
+  "name": "random-16",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ],
+   [
+    56,
+    64,
+    84,
+    96
+   ],
+   [
+    64,
+    72,
+    96,
+    108
+   ],
+   [
+    72,
+    80,
+    108,
+    120
+   ],
+   [
+    80,
+    88,
+    120,
+    132
+   ],
+   [
+    88,
+    96,
+    132,
+    144
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 53
+ },
+ {
+  "name": "random-17",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 13
+ },
+ {
+  "name": "random-18",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 8
+ },
+ {
+  "name": "random-19",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ],
+   [
+    56,
+    64,
+    84,
+    96
+   ],
+   [
+    64,
+    72,
+    96,
+    108
+   ],
+   [
+    72,
+    80,
+    108,
+    120
+   ],
+   [
+    80,
+    88,
+    120,
+    132
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 40
+ },
+ {
+  "name": "random-20",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 4
+ },
+ {
+  "name": "random-21",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 22
+ },
+ {
+  "name": "random-22",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ],
+   [
+    40,
+    48,
+    60,
+    72
+   ],
+   [
+    48,
+    56,
+    72,
+    84
+   ],
+   [
+    56,
+    64,
+    84,
+    96
+   ],
+   [
+    64,
+    72,
+    96,
+    108
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 35
+ },
+ {
+  "name": "random-23",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ],
+   [
+    16,
+    24,
+    24,
+    36
+   ],
+   [
+    24,
+    32,
+    36,
+    48
+   ],
+   [
+    32,
+    40,
+    48,
+    60
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 17
+ },
+ {
+  "name": "large",
+  "ranges": [
+   [
+    0,
+    48384,
+    0,
+    72576
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 48116
+ },
+ {
+  "name": "far-1000",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 4
+ },
+ {
+  "name": "far-1030",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 4
+ },
+ {
+  "name": "far-3000",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 4
+ },
+ {
+  "name": "far-5000",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "error": "Canonical mesh contacts exceed the bounded repair grid"
+ },
+ {
+  "name": "far-20000",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    12
+   ],
+   [
+    8,
+    16,
+    12,
+    24
+   ]
+  ],
+  "error": "Canonical mesh contacts exceed the bounded repair grid"
+ },
+ {
+  "name": "bad-range-vertex",
+  "ranges": [
+   [
+    0,
+    8,
+    0,
+    24
+   ]
+  ],
+  "error": "Canonical mesh export part range is invalid"
+ },
+ {
+  "name": "bad-range-low-vertex",
+  "ranges": [
+   [
+    8,
+    16,
+    0,
+    12
+   ]
+  ],
+  "error": "Canonical mesh export part range is invalid"
+ },
+ {
+  "name": "bad-range-negative",
+  "ranges": [
+   [
+    -1,
+    16,
+    0,
+    24
+   ]
+  ],
+  "error": "Canonical mesh export part range is invalid"
+ },
+ {
+  "name": "bad-range-faces",
+  "ranges": [
+   [
+    0,
+    16,
+    0,
+    25
+   ]
+  ],
+  "error": "Canonical mesh export part range is invalid"
+ },
+ {
+  "name": "bad-range-empty",
+  "ranges": [
+   [
+    0,
+    16,
+    3,
+    3
+   ]
+  ],
+  "error": "Canonical mesh export part range is invalid"
+ },
+ {
+  "name": "no-ranges",
+  "ranges": [],
+  "error": "Canonical mesh export arrays are invalid"
+ },
+ {
+  "name": "no-vertices",
+  "ranges": [
+   [
+    0,
+    0,
+    0,
+    24
+   ]
+  ],
+  "error": "Canonical mesh export arrays are invalid"
+ },
+ {
+  "name": "no-faces",
+  "ranges": [
+   [
+    0,
+    16,
+    0,
+    0
+   ]
+  ],
+  "error": "Canonical mesh export arrays are invalid"
+ },
+ {
+  "name": "float32-overflow",
+  "ranges": [
+   [
+    0,
+    16,
+    0,
+    24
+   ]
+  ],
+  "error": "Canonical mesh export coordinates are not finite"
+ },
+ {
+  "name": "no-common-frame",
+  "ranges": [
+   [
+    0,
+    16,
+    0,
+    24
+   ]
+  ],
+  "error": "Canonical contact faces do not share an orthogonal frame"
+ },
+ {
+  "name": "coincident-sheets",
+  "ranges": [
+   [
+    0,
+    6,
+    0,
+    2
+   ]
+  ],
+  "same_vertices": false,
+  "moved": 6
+ },
+ {
+  "name": "no-inward-direction",
+  "ranges": [
+   [
+    0,
+    6,
+    0,
+    4
+   ]
+  ],
+  "error": "Canonical mesh contact has no bounded inward direction"
+ },
+ {
+  "name": "unreferenced-duplicate",
+  "ranges": [
+   [
+    0,
+    6,
+    0,
+    1
+   ]
+  ],
+  "error": "Canonical mesh contact has no bounded inward direction"
+ },
+ {
+  "name": "degenerate-float32",
+  "ranges": [
+   [
+    0,
+    6,
+    0,
+    2
+   ]
+  ],
+  "error": "Canonical mesh contains a degenerate contact face"
+ },
+ {
+  "name": "fourth-axis",
+  "ranges": [
+   [
+    0,
+    24,
+    0,
+    40
+   ]
+  ],
+  "error": "Canonical contact faces do not share an orthogonal frame"
+ },
+ {
+  "name": "error-order",
+  "ranges": [
+   [
+    0,
+    22,
+    0,
+    26
+   ]
+  ],
+  "error": "Canonical mesh contains a degenerate contact face"
+ }
+]

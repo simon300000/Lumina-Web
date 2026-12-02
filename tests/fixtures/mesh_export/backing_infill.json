@@ -1,0 +1,5232 @@
+{
+ "normalize": [
+  {
+   "input": 5,
+   "expected": {
+    "value": 5
+   }
+  },
+  {
+   "input": 100,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "input": 20,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "input": 20.0,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "input": 4,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "input": 101,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "input": 0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "input": -5,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "input": 5.5,
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  },
+  {
+   "input": "20",
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "input": " 2_0 ",
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "input": "20.0",
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "input": "2e1",
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "input": "x",
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  },
+  {
+   "input": "",
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  },
+  {
+   "input": "nan",
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  },
+  {
+   "input": "inf",
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  },
+  {
+   "input": "-inf",
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  },
+  {
+   "input": true,
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  },
+  {
+   "input": false,
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  },
+  {
+   "input": null,
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  },
+  {
+   "input": [],
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  },
+  {
+   "input": {},
+   "expected": {
+    "error": "Backing infill density must be an integer percentage."
+   }
+  }
+ ],
+ "resolve": [
+  {
+   "density": 20,
+   "base": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.08,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.08,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.08,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.08,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.08,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.08,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.08,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.08,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 0.08,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": 1.2,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 1.2,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 1.2,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 1.2,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 1.2,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 1.2,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 1.2,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 1.2,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 1.2,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": 2.9999999995,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 2.9999999995,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 2.9999999995,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 2.9999999995,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 2.9999999995,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 2.9999999995,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 2.9999999995,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 2.9999999995,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 2.9999999995,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.000000002,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.000000002,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.000000002,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.000000002,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.000000002,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.000000002,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.000000002,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.000000002,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.000000002,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 3.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": 5.9,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 5.9,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 5.9,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 5.9,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 5.9,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 5.9,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 5.9,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 5.9,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 5.9,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 6.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": 10.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 10.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 10.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 10.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 10.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": 20
+   }
+  },
+  {
+   "density": 20,
+   "base": 10.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 10.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "density": 20,
+   "base": 10.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "density": 20,
+   "base": 10.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "density": 20,
+   "base": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Backing height must be a finite non-negative value."
+   }
+  },
+  {
+   "density": 20,
+   "base": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Backing height must be a finite non-negative value."
+   }
+  },
+  {
+   "density": 20,
+   "base": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Backing height must be a finite non-negative value."
+   }
+  },
+  {
+   "density": 20,
+   "base": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Backing height must be a finite non-negative value."
+   }
+  },
+  {
+   "density": 20,
+   "base": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Backing height must be a finite non-negative value."
+   }
+  },
+  {
+   "density": 20,
+   "base": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Backing height must be a finite non-negative value."
+   }
+  },
+  {
+   "density": 20,
+   "base": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Backing height must be a finite non-negative value."
+   }
+  },
+  {
+   "density": 20,
+   "base": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Backing height must be a finite non-negative value."
+   }
+  },
+  {
+   "density": 20,
+   "base": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Backing height must be a finite non-negative value."
+   }
+  },
+  {
+   "density": 4,
+   "base": 1.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 1.0,
+   "face": "down",
+   "depth": 1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 1.0,
+   "face": "down",
+   "depth": 0.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 1.0,
+   "face": "down",
+   "depth": -1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 1.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 1.0,
+   "face": "double",
+   "depth": 1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 1.0,
+   "face": "double",
+   "depth": 0.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 1.0,
+   "face": "double",
+   "depth": -1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 2.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 2.0,
+   "face": "down",
+   "depth": 1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 2.0,
+   "face": "down",
+   "depth": 0.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 2.0,
+   "face": "down",
+   "depth": -1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 2.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 2.0,
+   "face": "double",
+   "depth": 1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 2.0,
+   "face": "double",
+   "depth": 0.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 2.0,
+   "face": "double",
+   "depth": -1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 8.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 8.0,
+   "face": "down",
+   "depth": 1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 8.0,
+   "face": "down",
+   "depth": 0.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 8.0,
+   "face": "down",
+   "depth": -1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 8.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 8.0,
+   "face": "double",
+   "depth": 1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 8.0,
+   "face": "double",
+   "depth": 0.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 4,
+   "base": 8.0,
+   "face": "double",
+   "depth": -1.0,
+   "expected": {
+    "error": "Backing infill density must be between 5% and 100%."
+   }
+  },
+  {
+   "density": 35,
+   "base": 1.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 35,
+   "base": 1.0,
+   "face": "down",
+   "depth": 1.0,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 35,
+   "base": 1.0,
+   "face": "down",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 1.0,
+   "face": "down",
+   "depth": -1.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 1.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 35,
+   "base": 1.0,
+   "face": "double",
+   "depth": 1.0,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 35,
+   "base": 1.0,
+   "face": "double",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 1.0,
+   "face": "double",
+   "depth": -1.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 2.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 35,
+   "base": 2.0,
+   "face": "down",
+   "depth": 1.0,
+   "expected": {
+    "value": 35
+   }
+  },
+  {
+   "density": 35,
+   "base": 2.0,
+   "face": "down",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 2.0,
+   "face": "down",
+   "depth": -1.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 2.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 35,
+   "base": 2.0,
+   "face": "double",
+   "depth": 1.0,
+   "expected": {
+    "value": 100
+   }
+  },
+  {
+   "density": 35,
+   "base": 2.0,
+   "face": "double",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 2.0,
+   "face": "double",
+   "depth": -1.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 8.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": 35
+   }
+  },
+  {
+   "density": 35,
+   "base": 8.0,
+   "face": "down",
+   "depth": 1.0,
+   "expected": {
+    "value": 35
+   }
+  },
+  {
+   "density": 35,
+   "base": 8.0,
+   "face": "down",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 8.0,
+   "face": "down",
+   "depth": -1.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 8.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": 35
+   }
+  },
+  {
+   "density": 35,
+   "base": 8.0,
+   "face": "double",
+   "depth": 1.0,
+   "expected": {
+    "value": 35
+   }
+  },
+  {
+   "density": 35,
+   "base": 8.0,
+   "face": "double",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "density": 35,
+   "base": 8.0,
+   "face": "double",
+   "depth": -1.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  }
+ ],
+ "ranges": [
+  {
+   "base": 0.0,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.0,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.08
+     ]
+    ]
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.08
+     ]
+    ]
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.08
+     ]
+    ]
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.08
+     ]
+    ]
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.08
+     ]
+    ]
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.48000000000000004
+     ]
+    ]
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.48000000000000004
+     ]
+    ]
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.88
+     ]
+    ]
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.48000000000000004
+     ]
+    ]
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.88
+     ]
+    ]
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 0.08,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 0.08,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 0.08,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 0.08,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 0.08,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 0.08,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 0.08,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 0.08,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 0.08,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 0.08,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.2
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.2
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.2
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.2
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.2
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.6
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.6
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      2.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.6
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      2.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 1.2,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 1.2,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 1.2,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 1.2,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 1.2,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 1.2,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 1.2,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 1.2,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 1.2,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 1.2,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      2.9999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      2.9999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      2.9999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      2.9999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      2.9999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.3999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.3999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.7999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.3999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.7999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 2.9999999995,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.8
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.8
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 3.0,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 3.0,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.0,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.0,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.0,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.0,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.0,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.0,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.0,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.0,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      2.000000165480742e-09,
+      3.000000002
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.000000002
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.000000002
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      2.000000165480742e-09,
+      3.400000002
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.800000002
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.800000002
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.000000002,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.10000000000000009,
+      3.1
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.1
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.1
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.10000000000000009,
+      3.5
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.9000000000000004
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.9000000000000004
+     ]
+    ]
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 3.1,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 3.1,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.1,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.1,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.1,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.1,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.1,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.1,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.1,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 3.1,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      2.9000000000000004,
+      5.9
+     ]
+    ]
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      5.9
+     ]
+    ]
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      5.9
+     ]
+    ]
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      2.9000000000000004,
+      6.300000000000001
+     ]
+    ]
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      6.7
+     ]
+    ]
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      6.7
+     ]
+    ]
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 5.9,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 5.9,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 5.9,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 5.9,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 5.9,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 5.9,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 5.9,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 5.9,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 5.9,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 5.9,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      3.0,
+      6.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      6.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      6.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      3.0,
+      6.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      6.8
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      6.8
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 6.0,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 6.0,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.0,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.0,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.0,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.0,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.0,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.0,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.0,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.0,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      3.0999999999999996,
+      6.1
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ],
+     [
+      3.0999999999999996,
+      6.1
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ],
+     [
+      3.0999999999999996,
+      6.1
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      3.0999999999999996,
+      6.5
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ],
+     [
+      3.5,
+      6.8999999999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ],
+     [
+      3.5,
+      6.8999999999999995
+     ]
+    ]
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 6.1,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 6.1,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.1,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.1,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.1,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.1,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.1,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.1,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.1,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 6.1,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      7.0,
+      10.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ],
+     [
+      7.0,
+      10.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.0
+     ],
+     [
+      7.0,
+      10.0
+     ]
+    ]
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      7.0,
+      10.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ],
+     [
+      7.4,
+      10.8
+     ]
+    ]
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ]
+    ]
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      3.4
+     ],
+     [
+      7.4,
+      10.8
+     ]
+    ]
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'side'"
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: \"it's\""
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: 'a\"b'"
+   }
+  },
+  {
+   "base": 10.0,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Unsupported viewing-surface orientation: ''"
+   }
+  },
+  {
+   "base": 10.0,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 10.0,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 10.0,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 10.0,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 10.0,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 10.0,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 10.0,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 10.0,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": 10.0,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "error": "Color height must be a finite non-negative value."
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.0,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.0,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.0,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.0,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.0,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.0,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.0,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.0,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.0,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.4,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.4,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.4,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.4,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.4,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.4,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.4,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.4,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": 0.4,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": -0.1,
+   "face": "down",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": -0.1,
+   "face": "up",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": -0.1,
+   "face": "double",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": -0.1,
+   "face": " Down ",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": -0.1,
+   "face": "DOUBLE",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": -0.1,
+   "face": "side",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": -0.1,
+   "face": "it's",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": -0.1,
+   "face": "a\"b",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": -0.1,
+   "color": -0.1,
+   "face": "",
+   "depth": null,
+   "expected": {
+    "value": []
+   }
+  },
+  {
+   "base": 1.0,
+   "color": 0.24,
+   "face": "up",
+   "depth": 0.7,
+   "expected": {
+    "value": [
+     [
+      0.30000000000000004,
+      1.24
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.0,
+   "color": 0.24,
+   "face": "up",
+   "depth": 1.0,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.24
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.0,
+   "color": 0.24,
+   "face": "up",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "base": 1.0,
+   "color": 0.24,
+   "face": "double",
+   "depth": 0.7,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.48
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.0,
+   "color": 0.24,
+   "face": "double",
+   "depth": 1.0,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.48
+     ]
+    ]
+   }
+  },
+  {
+   "base": 1.0,
+   "color": 0.24,
+   "face": "double",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "base": 2.0,
+   "color": 0.24,
+   "face": "up",
+   "depth": 0.7,
+   "expected": {
+    "value": [
+     [
+      1.3,
+      2.24
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.0,
+   "color": 0.24,
+   "face": "up",
+   "depth": 1.0,
+   "expected": {
+    "value": [
+     [
+      1.0,
+      2.24
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.0,
+   "color": 0.24,
+   "face": "up",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "base": 2.0,
+   "color": 0.24,
+   "face": "double",
+   "depth": 0.7,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.94
+     ],
+     [
+      1.5400000000000003,
+      2.48
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.0,
+   "color": 0.24,
+   "face": "double",
+   "depth": 1.0,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      2.48
+     ]
+    ]
+   }
+  },
+  {
+   "base": 2.0,
+   "color": 0.24,
+   "face": "double",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "base": 8.0,
+   "color": 0.24,
+   "face": "up",
+   "depth": 0.7,
+   "expected": {
+    "value": [
+     [
+      7.3,
+      8.24
+     ]
+    ]
+   }
+  },
+  {
+   "base": 8.0,
+   "color": 0.24,
+   "face": "up",
+   "depth": 1.0,
+   "expected": {
+    "value": [
+     [
+      7.0,
+      8.24
+     ]
+    ]
+   }
+  },
+  {
+   "base": 8.0,
+   "color": 0.24,
+   "face": "up",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  },
+  {
+   "base": 8.0,
+   "color": 0.24,
+   "face": "double",
+   "depth": 0.7,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      0.94
+     ],
+     [
+      7.54,
+      8.48
+     ]
+    ]
+   }
+  },
+  {
+   "base": 8.0,
+   "color": 0.24,
+   "face": "double",
+   "depth": 1.0,
+   "expected": {
+    "value": [
+     [
+      0.0,
+      1.24
+     ],
+     [
+      7.24,
+      8.48
+     ]
+    ]
+   }
+  },
+  {
+   "base": 8.0,
+   "color": 0.24,
+   "face": "double",
+   "depth": 0.0,
+   "expected": {
+    "error": "Viewing-surface solid depth must be a positive value."
+   }
+  }
+ ]
+}

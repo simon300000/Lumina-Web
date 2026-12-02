@@ -129,7 +129,7 @@ export async function runRaster(payload: RasterPayload, context: TaskContext): P
   } as MeshContext, { context: taskContext });
   result.workers = ctx._hifi_timings!.mesh_parallelism_workers as number;
   result.scene = [];
-  for (const { name, mesh } of ctx.scene!) {
+  for (const [name, mesh] of ctx.scene!.geometry) {
     result.scene.push({
       name, vertices: await digest(mesh.vertices), faces: await digest(mesh.faces), metadata: mesh.metadata,
     });

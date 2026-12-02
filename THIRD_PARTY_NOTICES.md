@@ -6,6 +6,11 @@ Each component keeps its own license files. Notices for the original application
 | Component | Version | Used for | License |
 |---|---|---|---|
 | [fflate](https://github.com/101arrowz/fflate) (npm) | 0.8.2 | deflate/inflate for ZIP, NPZ and PNG data | MIT |
+| [fatcat-metadata](https://github.com/MOVIBALE/fatcat-metadata) | 0.1.11 (`third_party/fatcat-metadata`, changed by [this patch](native/wasm/fatcat/patches/0001-32-bit-extruder-index.patch)); `wasm/fatcat_neroued.ts` is ported from its Python adapter | `fatcat.wasm` and `fatcat-data.bin` | AGPL-3.0-only (`LICENSE`, `NOTICE.md`, `COPYRIGHT.md`). The data pack contains slicer presets; their sources and licenses are in `third_party/fatcat-metadata/licenses/third-party/` (see `manifest.json` there) |
+| [neroued_3mf](https://github.com/neroued/neroued_3mf) | 0.4.2 (`third_party/neroued_3mf`, changed by [this patch](native/wasm/n3mf/patches/0001-64-bit-sizes-and-4gib-limit.patch)) | `n3mf.wasm` | AGPL-3.0-or-later (`LICENSE`) |
+| [JSON for Modern C++](https://github.com/nlohmann/json) | 3.12.0 (archive SHA-256 in [build.sh](native/wasm/fatcat/build.sh)) | `fatcat.wasm` | MIT ([text](native/wasm/fatcat/licenses/nlohmann-json.txt)) |
+| [TinyXML-2](https://github.com/leethomason/tinyxml2) | 10.0.0 (archive SHA-256 in build.sh) | `fatcat.wasm` | Zlib ([text](native/wasm/fatcat/licenses/tinyxml2.txt)) |
+| [zlib](https://zlib.net/) | 1.3.1 (release archive, SHA-256 in [build.sh](native/wasm/n3mf/build.sh)) | `n3mf.wasm` | Zlib ([text](native/wasm/n3mf/licenses/zlib.txt)) |
 | [bzip2](https://sourceware.org/bzip2/) (libbzip2) | 1.0.8 | Decoder, changed and rewritten in TypeScript in `web/src/lib/bz2.ts`, for bzip2 data in ZIP files. The random table is also in `tools/oracle/zip_streams.py`. | bzip2 ([text](web/licenses/bzip2.txt)). Copyright (c) 1996-2019 Julian R Seward |
 | [XZ Utils](https://github.com/tukaani-project/xz) (liblzma) | 5.8.4, archive SHA-256 `0014c788…f55b2591d9` | LZMA decoder, rewritten in TypeScript in `web/src/lib/lzma.ts`, for LZMA data in ZIP files. This software includes code from XZ Utils. | 0BSD ([text](web/licenses/xz-0BSD.txt)). Copyright (C) The XZ Utils authors and contributors |
 | [zlib](https://zlib.net/) | 1.3.2 license text | Checks and error texts of `inflate()`, followed in `web/src/lib/inflate.ts` | Zlib (`third_party/opencv5/3rdparty/zlib/LICENSE`). (C) 1995-2026 Jean-loup Gailly and Mark Adler |
@@ -45,6 +50,7 @@ Each component keeps its own license files. Notices for the original application
 | [KleidiCV](https://gitlab.arm.com/kleidi/kleidicv) (Arm), adapted in `native/wasm/opencv/hal/kleidicv.hpp` | 26.09 | one-channel linear resize in `opencv.wasm` | Apache-2.0, `native/wasm/opencv/hal/LICENSE.KleidiCV.txt` |
 | Carotene (NVIDIA, in OpenCV), adapted in `native/wasm/opencv/hal/carotene.hpp` | 0.0.1 | one-channel linear resize and HSV conversion in `opencv.wasm` | BSD-3-Clause, in that file and `third_party/opencv5/hal/carotene/` |
 | [NumPy](https://github.com/numpy/numpy) | 2.5.5 (PyPI source archive) | `argsort` and `argpartition` algorithms, random number generators, `median`, `percentile`, `sum`, `mean`, `std`, `average`, `cross`, `norm`, `det` (3x3), `add.reduceat` and row `einsum` ported to TypeScript in `web/src/lib/np_sort.ts`, `np_random.ts`, `np_stats.ts`, `np_reduce.ts` and `det3.ts`; `linspace`, `interp`, `isclose` and `allclose` in `web/src/lib/np_math.ts` | BSD-3-Clause and MIT ([text](#numpy-licenses)) |
+| [msgpack-python](https://github.com/msgpack/msgpack-python) | 1.2.4 (PyPI source archive; reference wheel hash in [pylock.toml](tools/oracle/pylock.toml)) | `unpackb` and `packb` ported to TypeScript in `web/src/lib/msgpack.ts` | Apache-2.0 ([notice](web/src/lib/licenses/msgpack-python.txt), the package's own COPYING; [full text](web/src/lib/licenses/apache-2.0.txt)). Copyright (C) 2008-2011 INADA Naoki |
 
 For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are in `native/wasm/vectorizer/build.sh`, and the license texts are in `native/wasm/vectorizer/licenses/`.
 
@@ -77,6 +83,8 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
   `web/src/wasm/geos.ts` follow its code. License text: `native/wasm/geos/LICENSE.shapely`.
 - **earcut.hpp 3.2.3** (`third_party/earcut.hpp`, commit `c68c8835ccff2b7532d31d8fa8dfcf398f629498`,
   https://github.com/mapbox/earcut.hpp) — ISC, see `third_party/earcut.hpp/LICENSE`.
+- **trimesh 5.2.2** (https://github.com/mikedh/trimesh) — MIT. Parts of `web/src/lib/trimesh_ops.ts` follow its
+  code. License text: `web/src/lib/LICENSE.trimesh`.
 
 ## NumPy licenses
 

@@ -20,6 +20,7 @@ const scope = self as unknown as ServiceWorkerGlobalScope;
 const manifest: AppManifest | null = __APP_MANIFEST__;
 const CACHE_NAME = "lumina-web-app";
 const EMBEDDER_DESTINATIONS = ["document", "iframe", "frame", "worker", "sharedworker"];
+const WORKER_DESTINATIONS = ["worker", "sharedworker"];
 
 // ---------------------------------------------------------------------------------------------------------
 // App files. Cache keys contain the content hash, so versions can share unchanged files and never mix.
@@ -69,7 +70,14 @@ async function appFile(path: string, integrity: string, event: FetchEvent): Prom
     // versions without an error, data and fonts change results, and images could belong to other data. A file
     // that did not change still passes the check. Only the page can be newer, because it then loads the files
     // of its own version.
-    if (path !== "/") return Response.error();
+    if (path !== "/") {
+      // The script of a Worker or thread fails with an error status instead. In Firefox 159, after a network
+      // error for a Worker script, no new Worker of this page could load a script through the service worker.
+      if (WORKER_DESTINATIONS.includes(event.request.destination)) {
+        return new Response("Service Unavailable", { status: 503 });
+      }
+      return Response.error();
+    }
     return fetch(path);
   }
   if (response.ok) {
