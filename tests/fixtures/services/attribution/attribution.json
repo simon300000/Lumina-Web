@@ -1,0 +1,2170 @@
+{
+ "cases": [
+  {
+   "input": null,
+   "error": "ValueError",
+   "message": "Resource attribution must be an object."
+  },
+  {
+   "input": [],
+   "error": "ValueError",
+   "message": "Resource attribution must be an object."
+  },
+  {
+   "input": "original",
+   "error": "ValueError",
+   "message": "Resource attribution must be an object."
+  },
+  {
+   "input": {},
+   "error": "ValueError",
+   "message": "Choose whether this is your calibration, an adaptation or a redistribution."
+  },
+  {
+   "input": {
+    "relationship": 1
+   },
+   "error": "ValueError",
+   "message": "Choose whether this is your calibration, an adaptation or a redistribution."
+  },
+  {
+   "input": {
+    "relationship": "stolen"
+   },
+   "error": "ValueError",
+   "message": "Choose whether this is your calibration, an adaptation or a redistribution."
+  },
+  {
+   "input": {
+    "relationship": "original",
+    "original_author": "Somebody",
+    "source": {
+     "kind": 1
+    }
+   },
+   "value": {
+    "relationship": "original"
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x"
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "Maker",
+    "source_url": "https://example.test/x",
+    "rights_basis": "CC\r\n\tBY"
+   }
+  },
+  {
+   "input": {
+    "relationship": "redistributed",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "unknown": 1
+   },
+   "value": {
+    "relationship": "redistributed",
+    "original_author": "Maker",
+    "source_url": "https://example.test/x",
+    "rights_basis": "CC\r\n\tBY"
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x"
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_url": "https://example.test/x",
+    "rights_basis": "CC\r\n\tBY"
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x"
+   },
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x"
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "source_url": "https://example.test/x",
+    "rights_basis": "CC\r\n\tBY"
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x"
+   },
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": "a\nb",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x"
+   },
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": null,
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x"
+   },
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": "  ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x"
+   },
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "",
+    "source_url": "https://example.test/x"
+   },
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "a\u0000",
+    "source_url": "https://example.test/x"
+   },
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source_url": "https://example.test/x"
+   },
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": ""
+   },
+   "error": "ValueError",
+   "message": "Provide the original source link."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "",
+    "source": {
+     "kind": "luts",
+     "resource_id": "lut_a",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "Maker",
+    "source_url": "",
+    "rights_basis": "CC\r\n\tBY",
+    "source": {
+     "kind": "luts",
+     "resource_id": "lut_a",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "ftp://example.test"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://u@example.test"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://u:p@example.test"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://:p@example.test"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "http://["
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "http://[::1]/x"
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "Maker",
+    "source_url": "http://[::1]/x",
+    "rights_basis": "CC\r\n\tBY"
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "http://[1.2.3.4]/x"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "http://[v1.a]/x"
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "Maker",
+    "source_url": "http://[v1.a]/x",
+    "rights_basis": "CC\r\n\tBY"
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "http://[vz.a]/x"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "http://a[::1]/x"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "http://[::1]a/x"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "HTTPS://EXAMPLE.test:abc/"
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "Maker",
+    "source_url": "HTTPS://EXAMPLE.test:abc/",
+    "rights_basis": "CC\r\n\tBY"
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "http://exa℀mple.test/"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https:/example.test"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "example.test"
+   },
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": null
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "Maker",
+    "source_url": "https://example.test/x",
+    "rights_basis": "CC\r\n\tBY"
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": "luts",
+     "resource_id": "lut_a",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "Maker",
+    "source_url": "https://example.test/x",
+    "rights_basis": "CC\r\n\tBY",
+    "source": {
+     "kind": "luts",
+     "resource_id": "lut_a",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": "luts",
+     "resource_id": "lut_a",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "extra": 1
+    }
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "Maker",
+    "source_url": "https://example.test/x",
+    "rights_basis": "CC\r\n\tBY",
+    "source": {
+     "kind": "luts",
+     "resource_id": "lut_a",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": "x"
+   },
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": "other",
+     "resource_id": "lut_a",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": [],
+     "resource_id": "lut_a",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": "luts",
+     "resource_id": "-a",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": "luts",
+     "resource_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "value": {
+    "relationship": "adapted",
+    "original_author": "Maker",
+    "source_url": "https://example.test/x",
+    "rights_basis": "CC\r\n\tBY",
+    "source": {
+     "kind": "luts",
+     "resource_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": "luts",
+     "resource_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": "luts",
+     "resource_id": "lut_a",
+     "revision_id": 1,
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": "luts",
+     "resource_id": "lut_a",
+     "revision_id": "rev\n",
+     "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": "luts",
+     "resource_id": "lut_a",
+     "revision_id": "rev_1",
+     "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": {
+    "relationship": "adapted",
+    "original_author": " Maker ",
+    "rights_basis": "CC\r\n\tBY",
+    "source_url": "https://example.test/x",
+    "source": {
+     "kind": "luts",
+     "resource_id": "lut_a",
+     "revision_id": "rev_1",
+     "content_hash": "sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  }
+ ],
+ "more": [
+  {
+   "input": "true",
+   "error": "ValueError",
+   "message": "Resource attribution must be an object."
+  },
+  {
+   "input": "0",
+   "error": "ValueError",
+   "message": "Resource attribution must be an object."
+  },
+  {
+   "input": "1.0",
+   "error": "ValueError",
+   "message": "Resource attribution must be an object."
+  },
+  {
+   "input": "\"\"",
+   "error": "ValueError",
+   "message": "Resource attribution must be an object."
+  },
+  {
+   "input": "{\"relationship\": true}",
+   "error": "ValueError",
+   "message": "Choose whether this is your calibration, an adaptation or a redistribution."
+  },
+  {
+   "input": "{\"relationship\": []}",
+   "error": "ValueError",
+   "message": "Choose whether this is your calibration, an adaptation or a redistribution."
+  },
+  {
+   "input": "{\"relationship\": {}}",
+   "error": "ValueError",
+   "message": "Choose whether this is your calibration, an adaptation or a redistribution."
+  },
+  {
+   "input": "{\"relationship\": \"Original\"}",
+   "error": "ValueError",
+   "message": "Choose whether this is your calibration, an adaptation or a redistribution."
+  },
+  {
+   "input": "{\"relationship\": \"original \"}",
+   "error": "ValueError",
+   "message": "Choose whether this is your calibration, an adaptation or a redistribution."
+  },
+  {
+   "input": "{\"__proto__\": {\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}}",
+   "error": "ValueError",
+   "message": "Choose whether this is your calibration, an adaptation or a redistribution."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\"}",
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": "{\"relationship\": \"redistributed\"}",
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": null, \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": true, \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": 0, \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": 1, \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": 1.0, \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": [], \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": {}, \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": [\"a\"], \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \"\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" \\u3000\\u0085 \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \"\\ud800\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"\\ud800\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\"}",
+   "error": "ValueError",
+   "message": "Provide the original source link."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": null}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: source_url."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": true}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: source_url."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": 0}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: source_url."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": 1}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: source_url."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": 1.0}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: source_url."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": []}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: source_url."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": {}}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: source_url."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": [\"a\"]}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: source_url."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"\"}",
+   "error": "ValueError",
+   "message": "Provide the original source link."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \" \\u3000\\u0085 \"}",
+   "error": "ValueError",
+   "message": "Provide the original source link."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"\\ud800\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": null, \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": true, \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": 0, \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": 1, \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": 1.0, \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": [], \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": {}, \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": [\"a\"], \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \" \\u3000\\u0085 \", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"\\ud800\", \"source_url\": \"https://example.test/x\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"\\ud800\"}"
+  },
+  {
+   "input": "{\"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}, \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"original_author\": \" Maker \", \"relationship\": \"adapted\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"__proto__\": 1, \"constructor\": 2}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \"\", \"rights_basis\": 1, \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \"\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"x\", \"source\": 1}",
+   "error": "ValueError",
+   "message": "Name the original author and describe the original license or permission."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"x\", \"source\": 1}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": null, \"source_url\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: source_url."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \"\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \"\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \"\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\\ud83d\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \"e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \"e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301e\\u0301a\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: original_author."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"\\u3000\\u3000\\u3000\\u3000\\u3000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\r\\n\\t\", \"source_url\": \"https://example.test/x\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\", \"source_url\": \"https://example.test/x\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\", \"source_url\": \"https://example.test/x\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: rights_basis."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \" https://example.test/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+   "error": "ValueError",
+   "message": "Invalid attribution field: source_url."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://@example.test\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://@example.test\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://:@example.test\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://:@example.test\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a@b@example.test\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://%40example.test\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://%40example.test\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://example.test:99999\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://example.test:99999\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://example.test:\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://example.test:\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://:80\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://:80/x\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://?x\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https:///x\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://#x\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http:example.test\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"//example.test\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http:\\\\\\\\example.test\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://\\\\example.test\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://\\\\example.test\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://exa mple.test\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://exa mple.test\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http:// \"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"hTTp://x\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"hTTp://x\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https+x://a\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"1http://a\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http\\u00a0://a\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"\\ufeffhttp://a\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"\\u00a0http://a\\u00a0\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://a\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"javascript:alert(1)\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"data:text/html,x\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"file:///x\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://xn--\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://xn--\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://\\u4f8b\\u3048.\\u30c6\\u30b9\\u30c8/\\u9053\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://\\u4f8b\\u3048.\\u30c6\\u30b9\\u30c8/\\u9053\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a\\uff0fb\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a\\uff03b\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a\\uff1fb\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a\\uff1ab\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a\\uff20b\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://user\\uff20host/x\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a/\\uff20b\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://a/\\uff20b\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a\\u007fb\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://a\\u007fb\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a\\u00adb\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://a\\u00adb\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[::1%25en0]/\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://[::1%25en0]/\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[fe80::1%en0]/\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://[fe80::1%en0]/\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[::ffff:1.2.3.4]/\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://[::ffff:1.2.3.4]/\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[v1f.a:b]/\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://[v1f.a:b]/\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[V1.a]/\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[v.a]/\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[v1.]/\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[12345::]/\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[]/\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://]/\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[::1\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://::1]\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://[[::1]]/\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://u@[::1]/\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://u@[::1\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a/[\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://a/[\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a?[\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://a?[\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a#[\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://a#[\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://a[b]\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://\\ud800/\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://\\ud800/\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://\\ud83d\\ude00/\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"http://\\ud83d\\ude00/\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"0\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http:\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http:/\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"http://\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://user:@example.test\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://user@\"}",
+   "error": "ValueError",
+   "message": "Use an HTTP(S) source link without credentials."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://.\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://.\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://-\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://-\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test?a=1#b\"}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test?a=1#b\", \"rights_basis\": \"CC\\r\\n\\tBY\"}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": false}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": true}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": 0}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": 1.0}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": \"\"}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": []}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": [{\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"materials\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"materials\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"Materials\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"lut\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": null, \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": 1, \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": {}, \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": true, \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": null, \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": true, \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": 1, \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": 1.5, \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": [], \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": {}, \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \" \", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a \", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \" a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a\\n\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": null, \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": true, \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": 1, \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": 1.5, \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": [], \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": {}, \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \" \", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a \", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \" a\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a\\n\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": null}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": true}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": 1}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": 1.5}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": []}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": {}}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \" \"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"a \"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \" a\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"a\\n\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"0\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"0\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a..\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a..\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a/b\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"../a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \".a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a\\u00e9\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"\\u00e9\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a\\ud800\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a\\ud83d\\ude00\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a\\r\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"a\\nb\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"0\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"0\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a..\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a..\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a/b\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"../a\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"_a\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \".a\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a\\u00e9\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"\\u00e9\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a\\ud800\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a\\ud83d\\ude00\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a\\r\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"a\\nb\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource identity."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"https://example.test/x\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\\n\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"SHA256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \" sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdeg\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde\\uff11\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha512:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha2560123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"https://example.test/x\", \"source\": {\"kind\": \"luts\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:0123456789abcdef0123456789abcdef\\n0123456789abcdef0123456789abcde\"}}",
+   "error": "ValueError",
+   "message": "Invalid original resource content hash."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"\", \"source\": null}",
+   "error": "ValueError",
+   "message": "Provide the original source link."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"\", \"source\": {}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"\", \"source\": {\"kind\": \"materials\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"name\": \"x\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"materials\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"  \", \"source\": null}",
+   "error": "ValueError",
+   "message": "Provide the original source link."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"  \", \"source\": {}}",
+   "error": "ValueError",
+   "message": "Invalid original resource reference."
+  },
+  {
+   "input": "{\"relationship\": \"adapted\", \"original_author\": \" Maker \", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source_url\": \"  \", \"source\": {\"kind\": \"materials\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"name\": \"x\"}}",
+   "value": "{\"relationship\": \"adapted\", \"original_author\": \"Maker\", \"source_url\": \"\", \"rights_basis\": \"CC\\r\\n\\tBY\", \"source\": {\"kind\": \"materials\", \"resource_id\": \"lut_a\", \"revision_id\": \"rev_1\", \"content_hash\": \"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}"
+  }
+ ],
+ "characters": {
+  "rejected": {
+   "original_author": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "rights_basis": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "source_url": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  "stripped": {
+   "original_author": [
+    32,
+    133,
+    160,
+    5760,
+    8192,
+    8193,
+    8194,
+    8195,
+    8196,
+    8197,
+    8198,
+    8199,
+    8200,
+    8201,
+    8202,
+    8232,
+    8233,
+    8239,
+    8287,
+    12288
+   ],
+   "rights_basis": [
+    9,
+    10,
+    13,
+    32,
+    133,
+    160,
+    5760,
+    8192,
+    8193,
+    8194,
+    8195,
+    8196,
+    8197,
+    8198,
+    8199,
+    8200,
+    8201,
+    8202,
+    8232,
+    8233,
+    8239,
+    8287,
+    12288
+   ]
+  },
+  "first": {
+   "resource_id": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122
+   ],
+   "revision_id": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122
+   ]
+  },
+  "second": {
+   "resource_id": [
+    45,
+    46,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    95,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122
+   ],
+   "revision_id": [
+    45,
+    46,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    95,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122
+   ]
+  }
+ }
+}

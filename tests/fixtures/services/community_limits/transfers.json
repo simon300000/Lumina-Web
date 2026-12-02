@@ -1,0 +1,66 @@
+{
+ "limit_s": 0.5,
+ "pause_s": 1.5,
+ "cases": [
+  {
+   "name": "ok",
+   "body_bytes": 0,
+   "result": "200"
+  },
+  {
+   "name": "ok",
+   "body_bytes": 16777216,
+   "result": "200"
+  },
+  {
+   "name": "upload_slow",
+   "body_bytes": 16777216,
+   "result": "200"
+  },
+  {
+   "name": "upload_pause",
+   "body_bytes": 16777216,
+   "result": "WriteTimeout"
+  },
+  {
+   "name": "no_answer",
+   "body_bytes": 0,
+   "result": "ReadTimeout"
+  },
+  {
+   "name": "no_answer_after_upload",
+   "body_bytes": 16777216,
+   "result": "ReadTimeout"
+  },
+  {
+   "name": "late_answer",
+   "body_bytes": 0,
+   "result": "200"
+  },
+  {
+   "name": "reply_slow",
+   "body_bytes": 0,
+   "result": "200"
+  },
+  {
+   "name": "reply_pause",
+   "body_bytes": 0,
+   "result": "ReadTimeout"
+  },
+  {
+   "name": "reply_pause",
+   "body_bytes": 16777216,
+   "result": "ReadTimeout"
+  },
+  {
+   "name": "closed",
+   "body_bytes": 0,
+   "result": "RemoteProtocolError"
+  },
+  {
+   "name": "refused",
+   "body_bytes": 0,
+   "result": "ConnectError"
+  }
+ ]
+}
