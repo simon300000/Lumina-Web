@@ -68,7 +68,7 @@ test("an image goes from upload to a downloaded 3MF by clicking", async ({ page,
   const bytes = readFileSync(path);
   expect([...bytes.subarray(0, 2)]).toEqual([0x50, 0x4b]);
   expect(bytes.includes(Buffer.from("3D/3dmodel.model"))).toBe(true);
-  // The name of core/naming.generate_model_filename. The original starts with the name of the uploaded file
-  // ("pixel_art"); here it is still the name of the temporary file (reported to converterapi).
+  // The name of core/naming.generate_model_filename. Without "preserve upload filename", it starts with the name
+  // of the temporary upload file, as in the original (there "tmp…", here a UUID).
   expect(file.suggestedFilename()).toMatch(/_Lumina_HiFi_4C_\d{8}_\d{6}\.3mf$/);
 });
