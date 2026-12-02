@@ -14,7 +14,8 @@ const UPSTREAM_DIR = join(REPO_DIR, "upstream");
 const WASM_DIR = join(REPO_DIR, "build/wasm");
 /** Small modules for the browser tests. Version 2 is used to test updates. */
 const E2E_WASM_DIR = join(REPO_DIR, "tests/e2e/wasm", process.env.LUMINA_E2E_VERSION === "2" ? "v2" : "v1");
-const WASM_EXTENSIONS = [".js", ".wasm", ".data"];
+// `.bin`: the data pack of fatcat (build/wasm/fatcat/fatcat-data.bin).
+const WASM_EXTENSIONS = [".js", ".wasm", ".data", ".bin"];
 /**
  * Modules that are only downloaded when they are first used: decoders for rare image formats. All other modules
  * are downloaded with the site, so that the usual functions work offline.
