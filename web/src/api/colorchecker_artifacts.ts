@@ -2,7 +2,8 @@
 // Ported from Lumina-Layers (Lumina Studio) api/colorchecker_artifacts.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// What api/preview_resources.ts and the gradient card extraction use.
+// What api/preview_resources.ts, api/routers/projects.ts and the gradient card extraction use. The calibration
+// module ports the rest of this file.
 import { OSError, ValueError } from "../engine/errors";
 import { HTTPException } from "../engine/http";
 import { readFileBytes } from "../engine/storage";

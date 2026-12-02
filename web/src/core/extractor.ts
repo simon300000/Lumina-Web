@@ -5,10 +5,11 @@
 // Extracts color data from printed calibration boards.
 //
 // Differences from the server version:
-// - Files. Upstream writes fixed paths: LUT_FILE_PATH (`output/lumina_lut.json`), `assets/temp_*.json` and files in a
-//   pages folder. Here these paths are names: `saveExtractorLut` writes the LUT to a new file of the engine's storage
-//   and remembers it under the name; writing a name again replaces (deletes) its previous file, like overwriting it.
-//   The names live as long as the engine (the tab); upstream's files stay on disk.
+// - Files. Upstream writes fixed paths: LUT_FILE_PATH (`OUTPUT_DIR/lumina_lut.json`), `assets/temp_*.json` (relative
+//   to the working directory) and files in a pages folder. Here they are fixed paths of the engine's storage: folders
+//   are {@link TempDirectory} prefixes (`<engine id>/output.`, `<engine id>/assets.`, a pages folder), and
+//   `saveExtractorLut` rewrites the file in place. They last while the engine (the tab) runs; files without a
+//   registry entry are deleted after it stops. The "name" field of a saved LUT is the stem upstream's path would have.
 // - OpenCV runs in WebAssembly (the same OpenCV version and code as cv2), in the engine like upstream's server
 //   process. The images are drawn on one Mat, not copied for each marker.
 import { getLogger } from "../api/structured_logging";
@@ -25,7 +26,9 @@ import {
   AttributeError, IndexError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
 } from "../engine/errors";
 import { readStaticData } from "../engine/static_data";
-import { fileExists, removeFile } from "../engine/storage";
+import { fileExists, getEngineId, openFileWriter, readFileBytes, removeFile } from "../engine/storage";
+import { pathStem } from "../lib/python_path";
+import { TempDirectory } from "./projects/temp_directory";
 import { NpzFile, type NpyArray, npLoad } from "../lib/npy";
 import { linspace } from "../lib/np_math";
 import { mean } from "../lib/np_reduce";
@@ -53,57 +56,95 @@ const isExtractorHandledError = (error: unknown): error is Error =>
 
 export const EIGHT_COLOR_FULL_TOTAL_PAGES = Math.ceil(EIGHT_COLOR_FULL_TOTAL_RECIPES / EIGHT_COLOR_PAGE_CAPACITY);
 
-// ---------------------------------------------------------------- named LUT files
+// ---------------------------------------------------------------- LUT files
 
-/** LUT name (an upstream path) → the file of the engine's storage that holds it. */
-const namedLuts = new Map<string, string>();
-/** Folder name → session whose temporary files the folder's files are (upstream deletes the folder with it). */
+/** The folder `OUTPUT_DIR` of this engine, as a {@link TempDirectory} prefix. */
+export const outputDir = (): string => `${getEngineId()}/output.`;
+/** The folder `assets` (the working directory's, where the routes keep page files), as a prefix. */
+export const assetsDir = (): string => `${getEngineId()}/assets.`;
+/** The storage path of LUT_FILE_PATH (`OUTPUT_DIR/lumina_lut.json`). */
+export const lutFilePath = (): string => TempDirectory.at(outputDir()).path(baseName(LUT_FILE_PATH));
+
+/** `os.path.join(directory, name)` for a folder prefix. */
+export const joinDir = (directory: string, name: string): string => TempDirectory.at(directory).path(name);
+
+const baseName = (path: string) => path.slice(path.lastIndexOf("/") + 1);
+
+/** Folder prefix → session whose temporary files the folder's files are (upstream deletes the folder with it). */
 const folderOwners = new Map<string, { store: SessionStore; sessionId: string }>();
+/** Paths written by `saveExtractorLut`. */
+const writtenPaths = new Set<string>();
 
-const folderOf = (name: string) => (name.includes("/") ? name.slice(0, name.lastIndexOf("/")) : "");
-
-/** Whether `name` is a LUT name written by `saveExtractorLut`. */
-export function isExtractorLutName(name: string): boolean {
-  return namedLuts.has(name);
+/**
+ * `Path(path).stem` of the path upstream would have: for a file in a folder prefix (`<engine>/<label>.<encoded
+ * relative path>`), the stem of the relative path's last part; otherwise the stem of the storage name.
+ */
+export function lutStem(path: string): string {
+  return pathStem(logicalName(path));
 }
 
-/** The storage file of a LUT name, or `path` itself (a storage path). */
-export function extractorLutFile(path: string): string {
-  return namedLuts.get(path) ?? path;
+/** The file name upstream would have: the relative path's last part for a file in a folder prefix. */
+export function logicalName(path: string): string {
+  const name = baseName(path);
+  const dot = name.indexOf(".");
+  if (dot > 0) {
+    const relative = TempDirectory.at(path.slice(0, path.length - name.length + dot + 1)).relativeName(path);
+    if (relative !== null && baseName(relative).includes(".")) return baseName(relative);
+  }
+  return name;
 }
 
-/** `os.path.exists(path)` for a LUT name or a storage path. */
+/** Whether `saveExtractorLut` wrote `path`. */
+export function isExtractorLutPath(path: string): boolean {
+  return writtenPaths.has(path);
+}
+
+/** `os.path.exists(path)` for a storage path. */
 export async function extractorLutExists(path: string): Promise<boolean> {
   if (!path) return false;
   try {
-    return await fileExists(extractorLutFile(path));
+    return await fileExists(path);
   } catch (error) {
     if (error instanceof OSError) return false; // not a valid storage path
     throw error;
   }
 }
 
-/** `LUTManager.load_lut_with_metadata(path)` for a LUT name or a storage path. */
+/** `LUTManager.load_lut_with_metadata(path)`. */
 export function loadExtractorLut(path: string): Promise<LoadedLut> {
-  return LUTManager.loadLutWithMetadata(extractorLutFile(path));
+  return LUTManager.loadLutWithMetadata(path);
 }
 
 /**
- * `LUTManager.save_keyed_json(name, …)`: writes a new storage file (its "name" field comes from `name`), points the
- * name to it and deletes the file that held the name before. A storage path (not a name) is written as a new file
- * the same way.
+ * `LUTManager.save_keyed_json(path, …)` at a fixed storage path, replacing the file like upstream's overwrite. The
+ * "name" field is `lutStem(path)`. A file in a folder registered with `registerExtractorFolder` becomes a temporary
+ * file of that folder's session.
  */
-export async function saveExtractorLut(name: string, rgb: NpyArray, stacks: NpyArray | null, metadata: LUTMetadata): Promise<string> {
-  const path = await LUTManager.saveKeyedJson(name, rgb, stacks, metadata);
-  const previous = namedLuts.get(name);
-  namedLuts.set(name, path);
-  const owner = folderOwners.get(folderOf(name));
-  if (owner) owner.store.registerTempFile(owner.sessionId, path);
-  if (previous !== undefined && previous !== path) await removeFile(previous);
+export async function saveExtractorLut(path: string, rgb: NpyArray, stacks: NpyArray | null, metadata: LUTMetadata): Promise<string> {
+  const temporary = await LUTManager.saveKeyedJson(`${lutStem(path)}.json`, rgb, stacks, metadata);
+  try {
+    const data = await readFileBytes(temporary);
+    const writer = await openFileWriter(path);
+    try {
+      writer.write(data);
+    } catch (error) {
+      await writer.abort();
+      throw error;
+    }
+    await writer.close();
+  } finally {
+    await removeFile(temporary);
+  }
+  writtenPaths.add(path);
+  for (const [prefix, owner] of folderOwners) {
+    if (path.startsWith(prefix) && !owner.store.getTempFilePaths(owner.sessionId).includes(path)) {
+      owner.store.registerTempFile(owner.sessionId, path);
+    }
+  }
   return path;
 }
 
-/** `store.register_temp_file(session_id, folder)` for a folder of LUT names: its files are deleted with the session. */
+/** `store.register_temp_file(session_id, folder)` for a folder prefix: its files are deleted with the session. */
 export function registerExtractorFolder(folder: string, store: SessionStore, sessionId: string): void {
   folderOwners.set(folder, { store, sessionId });
 }
@@ -643,12 +684,12 @@ export async function runExtraction(
   const metadata = LUTManager.inferDefaultMetadata("lumina_lut", LUT_FILE_PATH, totalCells, metadataMode);
   const stacks = await generateRecipes(colorMode, totalCells, pageChoice, eightColorFullExport);
   if (stacks.shape.length === 2 && stacks.shape[1]! > 0) metadata.max_color_layers = stacks.shape[1]!;
-  await saveExtractorLut(LUT_FILE_PATH, rgbFlat, stacks, metadata);
+  await saveExtractorLut(lutFilePath(), rgbFlat, stacks, metadata);
   const prev = cv.resize(extracted, [512, 512], INTER_NEAREST);
 
   await Stats.increment("extractions");
 
-  return [visImage, prev, LUT_FILE_PATH, `[OK] Extraction complete: ${gridSize}x${gridSize}, ${totalCells} colors, LUT saved`];
+  return [visImage, prev, lutFilePath(), `[OK] Extraction complete: ${gridSize}x${gridSize}, ${totalCells} colors, LUT saved`];
 }
 
 /** `"#{:02x}{:02x}{:02x}".format(*rgb)` */
@@ -667,7 +708,7 @@ const lengthOf = (array: NpyArray) => (array.shape.length === 0 ? 0 : array.shap
 export async function probeLutCell(
   lutPath: string | null, clickCoords: readonly [number, number],
 ): Promise<[html: string, hex: string | null, cell: [number, number] | null]> {
-  const actualPath = typeof lutPath === "string" && lutPath ? lutPath : LUT_FILE_PATH;
+  const actualPath = typeof lutPath === "string" && lutPath ? lutPath : lutFilePath();
   if (!actualPath || !(await extractorLutExists(actualPath))) return ["[WARNING] No LUT data", null, null];
   let rgb: NpyArray;
   try {
@@ -732,7 +773,7 @@ const reprCoord = (coord: readonly [number, number] | null | undefined) =>
 /** `manual_fix_cell`: set one cell color of the LUT. Returns (preview, status). */
 export async function manualFixCell(options: ManualFixOptions): Promise<[preview: Image | null, status: string]> {
   const { coord = null, colorInput = null, lutPath = null, rowIndex = null, pageLayout = null } = options;
-  const actualPath = typeof lutPath === "string" && lutPath ? lutPath : LUT_FILE_PATH;
+  const actualPath = typeof lutPath === "string" && lutPath ? lutPath : lutFilePath();
 
   const exists = await extractorLutExists(actualPath);
   if ((coord === null && rowIndex === null) || !actualPath || !exists) {
@@ -807,10 +848,12 @@ export async function manualFixCell(options: ManualFixOptions): Promise<[preview
     log.info(`Saved to: ${actualPath}`);
 
     // For 8-color mode: also save to the assets page file.
-    if (actualPath.includes("temp_8c_page_")) {
-      const match = /temp_8c_page_(\d+)\.(npy|json)/.exec(actualPath);
+    // The file name, not the encoded storage path.
+    const fileName = logicalName(actualPath);
+    if (fileName.includes("temp_8c_page_")) {
+      const match = /temp_8c_page_(\d+)\.(npy|json)/.exec(fileName);
       if (match) {
-        const assetsPath = `assets/temp_8c_page_${match[1]}.json`;
+        const assetsPath = joinDir(assetsDir(), `temp_8c_page_${match[1]}.json`);
         if (actualPath !== assetsPath) {
           await saveExtractorLut(assetsPath, rgb, stacks, metadata);
           log.info(`Also saved to assets: ${assetsPath}`);

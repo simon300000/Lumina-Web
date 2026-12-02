@@ -7,16 +7,12 @@
 // /merge-5color-extended, /merge-8color, /confirm-palette and /{session_id}/install-lut.
 //
 // Differences from the server version:
-// - Files: see core/extractor.ts. LUT_FILE_PATH, `assets/temp_*.json`, the pages folders and their `merged.json` are
-//   names of files in the engine's storage, kept while the engine runs. A pages folder made for a new workspace is a
-//   name (`extractor_pages_<random>`); the files written into it are deleted with that workspace session.
-// - `/manual-fix` with `lut_path` and no `session_id`: upstream edits any path on the server. Here only a LUT name
+// - Files: see core/extractor.ts. A pages folder made for a new workspace is a {@link TempDirectory} prefix, like the
+//   ones api/project_workflows.ts restores; the files written into it are deleted with that workspace session.
+// - `/manual-fix` with `lut_path` and no `session_id`: upstream edits any path on the server. Here only a LUT file
 //   that the extractor wrote is accepted; any other path is "not found" (404).
-// - After `/manual-fix` on a merged LUT session (whose LUT is the download file), the download file is not changed:
-//   storage files cannot be rewritten in place. The session and `/install-lut` use the corrected LUT. The upstream UI
-//   cannot do this: a merged LUT has no preview to click.
 import {
-  EIGHT_COLOR_FULL_TOTAL_PAGES, applyAutoWhiteBalance, extractorLutExists, extractorLutFile, isExtractorLutName,
+  EIGHT_COLOR_FULL_TOTAL_PAGES, applyAutoWhiteBalance, extractorLutExists, isExtractorLutPath, joinDir, logicalName, lutFilePath, assetsDir as engineAssetsDir,
   loadExtractorLut, manualFixCell, normalize6colorMode, registerExtractorFolder, rotateImage, runExtraction,
   saveExtractorLut,
 } from "../../core/extractor";
@@ -26,7 +22,8 @@ import {
   resolveExtractionPageLayout, resolveLutLayout, rgbToHex,
 } from "../../core/lut_card_layout";
 import { rethrowSiteErrors } from "../../core/native_reference";
-import { ColorSystem, LUT_FILE_PATH } from "../../config/color_system";
+import { ColorSystem } from "../../config/color_system";
+import { TempDirectory } from "../../core/projects/temp_directory";
 import { LUTMetadata, paletteEntry } from "../../config/lut_metadata";
 import {
   AttributeError, IndexError, JSONDecodeError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
@@ -34,7 +31,7 @@ import {
 import { HTTPException } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
-import { readFileBytes, removeFile, writeFile } from "../../engine/storage";
+import { getEngineId, openFileWriter, readFileBytes, removeFile } from "../../engine/storage";
 import { listUserFiles, readUserFileBytes } from "../../engine/user_files";
 import type { NpyArray } from "../../lib/npy";
 import { pyFloatValue, pyLower, pyRepr, pyRoundInt, pyStrip, pyTypeName } from "../../lib/py_builtins";
@@ -134,8 +131,17 @@ function splitExt(path: string): string {
 /** `_register_final_lut_download`: a stable copy with an 8-hour TTL for user-facing LUT downloads. */
 export async function registerFinalLutDownload(registry: FileRegistry, lutPath: string): Promise<[string, string]> {
   const suffix = splitExt(lutPath) || ".json";
-  const downloadPath = await writeFile(await readFileBytes(extractorLutFile(lutPath)), suffix);
-  const filename = baseName(lutPath) || "lumina_lut.json";
+  // tempfile.mkstemp(prefix="extractor_lut_", suffix=suffix, dir=TEMP_DIR); suffix is ".json" for every caller.
+  const downloadPath = `${getEngineId()}/extractor_lut_${crypto.randomUUID().replaceAll("-", "")}${suffix}`;
+  const writer = await openFileWriter(downloadPath);
+  try {
+    writer.write(await readFileBytes(lutPath));
+  } catch (error) {
+    await writer.abort();
+    throw error;
+  }
+  await writer.close();
+  const filename = logicalName(lutPath) || "lumina_lut.json";
   try {
     const downloadId = await registry.registerPath(`extractor-lut:${crypto.randomUUID().replaceAll("-", "")}`,
       downloadPath, filename, { ttlSeconds: EXTRACTOR_LUT_DOWNLOAD_TTL_SECONDS });
@@ -248,7 +254,7 @@ function basicMaterialType(material: string | null): string {
 }
 
 /** `_get_assets_dir` (the frozen-app folder does not exist here). */
-const getAssetsDir = () => "assets";
+const getAssetsDir = engineAssetsDir;
 
 /** `_parse_page_number`: all digits of the page text. */
 function parsePageNumber(page: string, defaultValue = 1): number {
@@ -294,8 +300,8 @@ function resolveSessionLutPreviewLayout(
 
 function get8colorTempPath(assetsDir: string, pageNumber: number, eightColorFullExport: boolean): string {
   return eightColorFullExport
-    ? `${assetsDir}/temp_8c_full_page_${pageNumber}.json`
-    : `${assetsDir}/temp_8c_page_${pageNumber}.json`;
+    ? joinDir(assetsDir, `temp_8c_full_page_${pageNumber}.json`)
+    : joinDir(assetsDir, `temp_8c_page_${pageNumber}.json`);
 }
 
 const lengthOf = (array: NpyArray) => (array.shape.length === 0 ? 0 : array.shape[0]!);
@@ -476,7 +482,7 @@ router.post("/extract", {
   let workspaceSessionId = form.workspace_session_id;
   let pagesDir = workspaceSessionId && workspaceSessionId !== "new" ? extractorPagesDir(store, workspaceSessionId) : null;
   if (workspaceSessionId === "new") {
-    pagesDir = `extractor_pages_${crypto.randomUUID().replaceAll("-", "")}`;
+    pagesDir = TempDirectory.create("extractor_pages").prefix;
     workspaceSessionId = store.create();
     registerExtractorFolder(pagesDir, store, workspaceSessionId);
     store.put(workspaceSessionId, "project_extractor_pages_dir", pagesDir);
@@ -512,7 +518,7 @@ router.post("/extract", {
   if (effectiveColorMode.includes("5-Color") && lutPath) {
     const assetsDir = pagesDir || getAssetsDir();
     const pageIdx = String(form.page).includes("1") ? 1 : 2;
-    const tempPath = `${assetsDir}/temp_5c_ext_page_${pageIdx}.json`;
+    const tempPath = joinDir(assetsDir, `temp_5c_ext_page_${pageIdx}.json`);
     try {
       await copyLut(lutPath, tempPath);
       store.put(sessionId, "lut_path", tempPath);
@@ -587,7 +593,7 @@ router.post("/manual-fix", { body: ExtractorManualFixRequest, response: ManualFi
   }
 
   // Only LUTs that the extractor wrote (see the header).
-  if ((!request.session_id && !isExtractorLutName(lutPath)) || !(await extractorLutExists(lutPath))) {
+  if ((!request.session_id && !isExtractorLutPath(lutPath)) || !(await extractorLutExists(lutPath))) {
     throw new HTTPException(404, "Manual correction LUT file not found.");
   }
 
@@ -695,14 +701,14 @@ router.post("/merge-5color-extended", { query: mergeQuery, response: ExtractResp
   const store = sessionStore;
   const workspaceSessionId = query.workspace_session_id;
   const assetsDir = extractorPagesDir(store, workspaceSessionId) || getAssetsDir();
-  const path1 = `${assetsDir}/temp_5c_ext_page_1.json`;
-  const path2 = `${assetsDir}/temp_5c_ext_page_2.json`;
+  const path1 = joinDir(assetsDir, "temp_5c_ext_page_1.json");
+  const path2 = joinDir(assetsDir, "temp_5c_ext_page_2.json");
 
   if (!(await extractorLutExists(path1)) || !(await extractorLutExists(path2))) {
     throw new HTTPException(400, "Missing temp pages. Please extract Page 1 and Page 2 first.");
   }
 
-  const outputPath = workspaceSessionId ? `${assetsDir}/merged.json` : LUT_FILE_PATH;
+  const outputPath = workspaceSessionId ? joinDir(assetsDir, "merged.json") : lutFilePath();
   const mergeStart = performance.now();
   const { mergedCount, stacksCompatible } = await handled("5-Color Extended merge", async () => {
     const first = await loadExtractorLut(path1);
@@ -784,7 +790,7 @@ router.post("/merge-8color", {
     throw new HTTPException(400, `Missing temp pages. Please extract all required pages first. Missing: ${missingHint}`);
   }
 
-  const outputPath = workspaceSessionId ? `${assetsDir}/merged.json` : LUT_FILE_PATH;
+  const outputPath = workspaceSessionId ? joinDir(assetsDir, "merged.json") : lutFilePath();
   const mergeStart = performance.now();
   const { mergedCount, stacksCompatible } = await handled("8-Color merge", async () => {
     const rgbParts: NpyArray[] = [];

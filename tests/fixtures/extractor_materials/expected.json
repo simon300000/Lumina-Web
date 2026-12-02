@@ -1,0 +1,1140 @@
+{
+ "cases": [
+  {
+   "label": "default",
+   "params": null,
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Loaded 5 saved materials",
+    "materials": [
+     {
+      "material_name": "Number brand",
+      "display": {
+       "brand": 7,
+       "material_name": "Number brand"
+      },
+      "directory_name": "Odd/Number brand",
+      "brand": null,
+      "material_type": null,
+      "material_type_source": null,
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": null,
+      "stage_a_params_url": null,
+      "estimated_rgb": [],
+      "layer_height_mm": null,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "Blank brand",
+      "display": {
+       "brand": "   ",
+       "material_name": "Blank brand"
+      },
+      "directory_name": "Brandless/Blank brand",
+      "brand": null,
+      "material_type": null,
+      "material_type_source": null,
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": null,
+      "stage_a_params_url": null,
+      "estimated_rgb": [],
+      "layer_height_mm": null,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "PETG Blue",
+      "display": {
+       "brand": "esun",
+       "material_name": "PETG Blue",
+       "material_type": " PETG "
+      },
+      "directory_name": "eSUN/PETG Blue",
+      "brand": "esun",
+      "material_type": "PETG",
+      "material_type_source": "archive",
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": null,
+      "stage_a_params_url": null,
+      "estimated_rgb": [
+       20,
+       40,
+       220
+      ],
+      "layer_height_mm": 0.08,
+      "mean_delta_e": null,
+      "verification_count": 2,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [
+         20,
+         40,
+         220
+        ],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "Generic White",
+      "display": {
+       "material_name": "Generic White"
+      },
+      "directory_name": "Generic White",
+      "brand": null,
+      "material_type": null,
+      "material_type_source": null,
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": null,
+      "stage_a_params_url": null,
+      "estimated_rgb": [
+       245,
+       245,
+       240
+      ],
+      "layer_height_mm": null,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [
+         245,
+         245,
+         240
+        ],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "PLA Basic Red",
+      "display": {
+       "brand": " bambu lab ",
+       "material_name": "PLA Basic Red",
+       "material_type": "PLA",
+       "name": "Red"
+      },
+      "directory_name": "Bambu Lab/PLA Basic Red",
+      "brand": "Bambu Lab",
+      "material_type": "PLA",
+      "material_type_source": "archive",
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_file_url": null,
+      "stage_a_params_url": null,
+      "estimated_rgb": [
+       200,
+       30,
+       40
+      ],
+      "layer_height_mm": 0.04,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-03T03:04:05+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [
+         200,
+         30,
+         40
+        ],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     }
+    ]
+   }
+  },
+  {
+   "label": "with file urls",
+   "params": {
+    "include_file_urls": "true"
+   },
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Loaded 5 saved materials",
+    "materials": [
+     {
+      "material_name": "Number brand",
+      "display": {
+       "brand": 7,
+       "material_name": "Number brand"
+      },
+      "directory_name": "Odd/Number brand",
+      "brand": null,
+      "material_type": null,
+      "material_type_source": null,
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": "/api/files/<id>",
+      "stage_a_params_url": "/api/files/<id>",
+      "estimated_rgb": [],
+      "layer_height_mm": null,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "Blank brand",
+      "display": {
+       "brand": "   ",
+       "material_name": "Blank brand"
+      },
+      "directory_name": "Brandless/Blank brand",
+      "brand": null,
+      "material_type": null,
+      "material_type_source": null,
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": "/api/files/<id>",
+      "stage_a_params_url": "/api/files/<id>",
+      "estimated_rgb": [],
+      "layer_height_mm": null,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "PETG Blue",
+      "display": {
+       "brand": "esun",
+       "material_name": "PETG Blue",
+       "material_type": " PETG "
+      },
+      "directory_name": "eSUN/PETG Blue",
+      "brand": "esun",
+      "material_type": "PETG",
+      "material_type_source": "archive",
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": "/api/files/<id>",
+      "stage_a_params_url": "/api/files/<id>",
+      "estimated_rgb": [
+       20,
+       40,
+       220
+      ],
+      "layer_height_mm": 0.08,
+      "mean_delta_e": null,
+      "verification_count": 2,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [
+         20,
+         40,
+         220
+        ],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "Generic White",
+      "display": {
+       "material_name": "Generic White"
+      },
+      "directory_name": "Generic White",
+      "brand": null,
+      "material_type": null,
+      "material_type_source": null,
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": "/api/files/<id>",
+      "stage_a_params_url": "/api/files/<id>",
+      "estimated_rgb": [
+       245,
+       245,
+       240
+      ],
+      "layer_height_mm": null,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [
+         245,
+         245,
+         240
+        ],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "PLA Basic Red",
+      "display": {
+       "brand": " bambu lab ",
+       "material_name": "PLA Basic Red",
+       "material_type": "PLA",
+       "name": "Red"
+      },
+      "directory_name": "Bambu Lab/PLA Basic Red",
+      "brand": "Bambu Lab",
+      "material_type": "PLA",
+      "material_type_source": "archive",
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_file_url": "/api/files/<id>",
+      "stage_a_params_url": "/api/files/<id>",
+      "estimated_rgb": [
+       200,
+       30,
+       40
+      ],
+      "layer_height_mm": 0.04,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-03T03:04:05+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [
+         200,
+         30,
+         40
+        ],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     }
+    ]
+   }
+  },
+  {
+   "label": "include_file_urls=no",
+   "params": {
+    "include_file_urls": "no"
+   },
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Loaded 5 saved materials",
+    "materials": [
+     {
+      "material_name": "Number brand",
+      "display": {
+       "brand": 7,
+       "material_name": "Number brand"
+      },
+      "directory_name": "Odd/Number brand",
+      "brand": null,
+      "material_type": null,
+      "material_type_source": null,
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": null,
+      "stage_a_params_url": null,
+      "estimated_rgb": [],
+      "layer_height_mm": null,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "Blank brand",
+      "display": {
+       "brand": "   ",
+       "material_name": "Blank brand"
+      },
+      "directory_name": "Brandless/Blank brand",
+      "brand": null,
+      "material_type": null,
+      "material_type_source": null,
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": null,
+      "stage_a_params_url": null,
+      "estimated_rgb": [],
+      "layer_height_mm": null,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "PETG Blue",
+      "display": {
+       "brand": "esun",
+       "material_name": "PETG Blue",
+       "material_type": " PETG "
+      },
+      "directory_name": "eSUN/PETG Blue",
+      "brand": "esun",
+      "material_type": "PETG",
+      "material_type_source": "archive",
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": null,
+      "stage_a_params_url": null,
+      "estimated_rgb": [
+       20,
+       40,
+       220
+      ],
+      "layer_height_mm": 0.08,
+      "mean_delta_e": null,
+      "verification_count": 2,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [
+         20,
+         40,
+         220
+        ],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "Generic White",
+      "display": {
+       "material_name": "Generic White"
+      },
+      "directory_name": "Generic White",
+      "brand": null,
+      "material_type": null,
+      "material_type_source": null,
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": null,
+      "updated_at": null,
+      "material_file_url": null,
+      "stage_a_params_url": null,
+      "estimated_rgb": [
+       245,
+       245,
+       240
+      ],
+      "layer_height_mm": null,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-02T00:00:00+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [
+         245,
+         245,
+         240
+        ],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     },
+     {
+      "material_name": "PLA Basic Red",
+      "display": {
+       "brand": " bambu lab ",
+       "material_name": "PLA Basic Red",
+       "material_type": "PLA",
+       "name": "Red"
+      },
+      "directory_name": "Bambu Lab/PLA Basic Red",
+      "brand": "Bambu Lab",
+      "material_type": "PLA",
+      "material_type_source": "archive",
+      "material_product_id": null,
+      "material_profile_id": null,
+      "contributor_name": null,
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_file_url": null,
+      "stage_a_params_url": null,
+      "estimated_rgb": [
+       200,
+       30,
+       40
+      ],
+      "layer_height_mm": 0.04,
+      "mean_delta_e": null,
+      "verification_count": 1,
+      "verification_history": [
+       {
+        "verification_index": 1,
+        "captured_at": "2026-01-03T03:04:05+00:00",
+        "mean_delta_e": null,
+        "rmse_linear": null,
+        "estimated_rgb": [
+         200,
+         30,
+         40
+        ],
+        "estimated_k": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "e_values": [
+         0.6,
+         0.1,
+         0.12
+        ],
+        "k_values": [
+         3.0,
+         5.0,
+         4.0
+        ],
+        "white_c0_values": [
+         0.86,
+         0.88,
+         0.9
+        ],
+        "black_c0_values": [
+         0.02,
+         0.02,
+         0.03
+        ],
+        "white_detected_orientation": null,
+        "black_detected_orientation": null
+       }
+      ],
+      "usage_total": 0,
+      "usage_by_color_mode": {},
+      "usage_last_used_at": null,
+      "usage_last_used_color_mode": null,
+      "sync_material_id": null,
+      "sync_revision_id": null,
+      "sync_channel": null,
+      "sync_official": false
+     }
+    ]
+   }
+  },
+  {
+   "label": "include_file_urls=abc",
+   "params": {
+    "include_file_urls": "abc"
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "bool_parsing",
+      "loc": [
+       "query",
+       "include_file_urls"
+      ],
+      "msg": "Input should be a valid boolean, unable to interpret input",
+      "input": "abc"
+     }
+    ]
+   }
+  },
+  {
+   "label": "no library",
+   "params": null,
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Loaded 0 saved materials",
+    "materials": []
+   },
+   "library": "missing"
+  }
+ ]
+}

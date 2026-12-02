@@ -1,0 +1,8470 @@
+{
+ "generator": "tools/oracle/gen_converter_replace_c.py",
+ "inputs": {
+  "arrays": {
+   "matched_rgb": {
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ],
+    "data": [
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     200,
+     0,
+     0,
+     200,
+     0,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     200,
+     0,
+     0,
+     200,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     0,
+     200,
+     0,
+     0,
+     200,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     200,
+     0,
+     0,
+     200,
+     0,
+     0,
+     200,
+     0,
+     0,
+     200,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     200,
+     0,
+     0,
+     200,
+     0,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0
+    ]
+   },
+   "quantized_image": {
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ],
+    "data": [
+     255,
+     0,
+     0,
+     252,
+     2,
+     0,
+     0,
+     4,
+     253,
+     0,
+     0,
+     255,
+     252,
+     255,
+     254,
+     249,
+     255,
+     253,
+     0,
+     200,
+     0,
+     0,
+     202,
+     0,
+     252,
+     2,
+     0,
+     249,
+     4,
+     0,
+     0,
+     0,
+     255,
+     0,
+     2,
+     254,
+     249,
+     255,
+     253,
+     255,
+     255,
+     255,
+     0,
+     202,
+     0,
+     0,
+     204,
+     0,
+     249,
+     255,
+     253,
+     255,
+     255,
+     255,
+     252,
+     255,
+     254,
+     249,
+     255,
+     253,
+     255,
+     0,
+     0,
+     252,
+     2,
+     0,
+     0,
+     4,
+     253,
+     0,
+     0,
+     255,
+     0,
+     200,
+     0,
+     0,
+     202,
+     0,
+     249,
+     255,
+     253,
+     255,
+     255,
+     255,
+     252,
+     2,
+     0,
+     249,
+     4,
+     0,
+     0,
+     0,
+     255,
+     0,
+     2,
+     254,
+     0,
+     2,
+     0,
+     0,
+     4,
+     0,
+     255,
+     255,
+     255,
+     252,
+     255,
+     254,
+     0,
+     204,
+     0,
+     0,
+     200,
+     0,
+     0,
+     202,
+     0,
+     0,
+     204,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     252,
+     255,
+     254,
+     249,
+     255,
+     253,
+     0,
+     200,
+     0,
+     0,
+     202,
+     0,
+     249,
+     4,
+     0,
+     255,
+     0,
+     0
+    ]
+   },
+   "mask_solid": {
+    "dtype": "bool",
+    "shape": [
+     6,
+     8
+    ],
+    "data": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "material_matrix": {
+    "dtype": "int16",
+    "shape": [
+     6,
+     8,
+     5
+    ],
+    "data": [
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0,
+     1,
+     2,
+     -1,
+     0
+    ]
+   },
+   "preview_rgba": {
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     4
+    ],
+    "data": [
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     200,
+     0,
+     255,
+     0,
+     200,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     200,
+     0,
+     255,
+     0,
+     200,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     200,
+     0,
+     255,
+     0,
+     200,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     200,
+     0,
+     255,
+     0,
+     200,
+     0,
+     255,
+     0,
+     200,
+     0,
+     255,
+     0,
+     200,
+     0,
+     255,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     200,
+     0,
+     255,
+     0,
+     200,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255,
+     255,
+     0,
+     0,
+     255
+    ]
+   },
+   "display_image": {
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     4
+    ],
+    "data": [
+     255,
+     0,
+     0,
+     200,
+     255,
+     0,
+     0,
+     200,
+     0,
+     0,
+     255,
+     200,
+     0,
+     0,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     255,
+     0,
+     0,
+     200,
+     255,
+     0,
+     0,
+     200,
+     0,
+     0,
+     255,
+     200,
+     0,
+     0,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     0,
+     0,
+     200,
+     255,
+     0,
+     0,
+     200,
+     0,
+     0,
+     255,
+     200,
+     0,
+     0,
+     255,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     0,
+     0,
+     200,
+     255,
+     0,
+     0,
+     200,
+     0,
+     0,
+     255,
+     200,
+     0,
+     0,
+     255,
+     200,
+     0,
+     0,
+     0,
+     200,
+     0,
+     0,
+     0,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     0,
+     0,
+     200,
+     0,
+     0,
+     0,
+     200,
+     255,
+     255,
+     255,
+     200,
+     255,
+     255,
+     255,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     0,
+     200,
+     255,
+     0,
+     0,
+     200,
+     255,
+     0,
+     0,
+     200
+    ]
+   }
+  },
+  "metadata": {
+   "target_w": 8,
+   "target_h": 6,
+   "target_width_mm": 40.5,
+   "layer_height_mm": 0.08,
+   "modeling_mode": "high-fidelity",
+   "material_source": "material_archive",
+   "color_mode": "4-Color (RYBW)",
+   "quantize_colors": 48,
+   "color_palette": [
+    {
+     "color": [
+      255,
+      0,
+      0
+     ],
+     "hex": "#ff0000",
+     "count": 10,
+     "percentage": 22.73
+    },
+    {
+     "color": [
+      0,
+      200,
+      0
+     ],
+     "hex": "#00c800",
+     "count": 12,
+     "percentage": 27.27
+    },
+    {
+     "color": [
+      0,
+      0,
+      255
+     ],
+     "hex": "#0000ff",
+     "count": 8,
+     "percentage": 18.18
+    },
+    {
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "hex": "#ffffff",
+     "count": 14,
+     "percentage": 31.82
+    }
+   ],
+   "color_conf": {
+    "slots": [
+     "White",
+     "Red",
+     "Blue"
+    ],
+    "preview": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        250,
+        250,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        220,
+        20,
+        20,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        20,
+        20,
+        220,
+        255
+       ]
+      ]
+     ]
+    }
+   },
+   "preview_colors": null,
+   "slot_names": null,
+   "lut_match_info": {
+    "match_mode": "material_archive",
+    "note": "fixture"
+   }
+  },
+  "status_msg": "Preview fixture done",
+  "gradient_region_id_map": {
+   "dtype": "uint32",
+   "shape": [
+    6,
+    8
+   ],
+   "data": [
+    10001,
+    10001,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10001,
+    10001,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    20001,
+    20001,
+    20001,
+    20001,
+    0,
+    0,
+    0,
+    0,
+    20001,
+    20001,
+    20001,
+    20001
+   ]
+  }
+ },
+ "form": {
+  "material_source": "material_archive",
+  "material_backing_material_index": "0",
+  "selected_materials": "[\"Mat A\", \"Mat B\", \"Mat C\"]",
+  "target_width_mm": "40.5",
+  "quantize_colors": "48",
+  "hue_weight": "0.25",
+  "enable_smooth_vector_preview": "false"
+ },
+ "lut_fields": {
+  "material_source": "lut",
+  "lut_path": "common/luts/rybw4.npy",
+  "color_mode": "4-Color (RYBW)"
+ },
+ "steps": [
+  {
+   "name": "replace_without_selection",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#00ff00"
+   },
+   "session": "lut",
+   "status": 409,
+   "response": {
+    "detail": "No replacement region is selected. Select a region or choose a gradient group, then try again."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "selected_region_masks": {},
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "detect",
+   "path": "/api/convert/region-detect",
+   "body": {
+    "x": 4,
+    "y": 2
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "region_id": "region-0:#ff0000:4:4,2,2,2",
+    "color_hex": "#ff0000",
+    "pixel_count": 4,
+    "preview_url": null,
+    "contours": [
+     [
+      [
+       20.25,
+       20.25
+      ],
+      [
+       30.375,
+       20.25
+      ],
+      [
+       30.375,
+       10.125
+      ],
+      [
+       20.25,
+       10.125
+      ]
+     ]
+    ],
+    "bbox": [
+     4,
+     2,
+     2,
+     2
+    ]
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "selected_region_id": "region-0:#ff0000:4:4,2,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "replace_clicked",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#00ff00",
+    "operation_id": "rr-1"
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "material_dynamic_recipes": null,
+    "material_layer_benefit_curve": null,
+    "material_layer_benefit_scope": null,
+    "material_layer_benefit_pixel_count": null,
+    "operation_id": "rr-1",
+    "editor_content_revision": 2,
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "color_contours": null,
+    "message": "Region color replaced successfully",
+    "can_undo": true,
+    "can_redo": false,
+    "gradient_groups": null,
+    "selection": {
+     "selection_revision": 0,
+     "content_revision": 1,
+     "selected_pixel_count": 0,
+     "selected_component_count": 0,
+     "selected_color_hexes": [],
+     "region_ids": [],
+     "components": [],
+     "contours": [],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 2
+    }
+   },
+   "images": [
+    {
+     "filename": "preview_region_replaced.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "96cf08b2c4c94e43cd2cf586bffeb50e5ba4d4187c3dfced8f298b935a18a298"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 1,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 2,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 1,
+    "region_replacement_count": 1,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "fa51088f7235f2a52a3783ede34ed06145301efd15a73fa634c895fb461b3888"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "10cdb8c40201d86a1b7d46e6253e18650fca853cf9b52009da717a99cf09cd18"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "96cf08b2c4c94e43cd2cf586bffeb50e5ba4d4187c3dfced8f298b935a18a298"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "replace_clicked_again",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#00ff00"
+   },
+   "session": "lut",
+   "status": 409,
+   "response": {
+    "detail": "No replacement region is selected. Select a region or choose a gradient group, then try again."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 1,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 2,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 1,
+    "region_replacement_count": 1,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "fa51088f7235f2a52a3783ede34ed06145301efd15a73fa634c895fb461b3888"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "10cdb8c40201d86a1b7d46e6253e18650fca853cf9b52009da717a99cf09cd18"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "96cf08b2c4c94e43cd2cf586bffeb50e5ba4d4187c3dfced8f298b935a18a298"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "replace_gradient_region",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#ffff00",
+    "gradient_group_index": 1,
+    "gradient_region_index": 1
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "material_dynamic_recipes": null,
+    "material_layer_benefit_curve": null,
+    "material_layer_benefit_scope": null,
+    "material_layer_benefit_pixel_count": null,
+    "operation_id": "<op2>",
+    "editor_content_revision": 3,
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "color_contours": null,
+    "message": "Region color replaced successfully",
+    "can_undo": true,
+    "can_redo": false,
+    "gradient_groups": null,
+    "selection": {
+     "selection_revision": 0,
+     "content_revision": 2,
+     "selected_pixel_count": 0,
+     "selected_component_count": 0,
+     "selected_color_hexes": [],
+     "region_ids": [],
+     "components": [],
+     "contours": [],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 3
+    }
+   },
+   "images": [
+    {
+     "filename": "preview_region_replaced.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "d1becbd05396657c842b17b60fd5506dc805382fd87c93a2c819de6dea6cc3db"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 2,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 3,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 2,
+    "region_replacement_count": 2,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "8cd38040f816d2a923e66a4350b667eacf3f731917b36aeaf9c23bc97d2c29b1"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "a1cfb860fb9bd125cee6e5e8d44d42816e6865128301a1e325011634cfe9e0d0"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "d1becbd05396657c842b17b60fd5506dc805382fd87c93a2c819de6dea6cc3db"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 2,
+       "percentage": 4.55
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "replace_gradient_group",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#ff00ff",
+    "gradient_group_index": 2
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "material_dynamic_recipes": null,
+    "material_layer_benefit_curve": null,
+    "material_layer_benefit_scope": null,
+    "material_layer_benefit_pixel_count": null,
+    "operation_id": "<op3>",
+    "editor_content_revision": 4,
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "color_contours": null,
+    "message": "Region color replaced successfully",
+    "can_undo": true,
+    "can_redo": false,
+    "gradient_groups": null,
+    "selection": {
+     "selection_revision": 0,
+     "content_revision": 3,
+     "selected_pixel_count": 0,
+     "selected_component_count": 0,
+     "selected_color_hexes": [],
+     "region_ids": [],
+     "components": [],
+     "contours": [],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 4
+    }
+   },
+   "images": [
+    {
+     "filename": "preview_region_replaced.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "32dd859b2914ae22d5b4769080602618424f9f1fe1b06df8d9297369d9dad4f5"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 3,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 4,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 3,
+    "region_replacement_count": 3,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "35351b71493f695d087ffe10367d5ecf242e0ad4584ee8d3dd4b7e0f253f4d29"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "ff2346da105ec0054d92c1915cf9bff86f9058e54fa3d073bb20e3a20a129f8a"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "32dd859b2914ae22d5b4769080602618424f9f1fe1b06df8d9297369d9dad4f5"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        255
+       ],
+       "hex": "#ff00ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "replace_gradient_missing",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#ff00ff",
+    "gradient_group_index": 7
+   },
+   "session": "lut",
+   "status": 404,
+   "response": {
+    "detail": "No pixels found for gradient group 7."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 3,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 4,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 3,
+    "region_replacement_count": 3,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "35351b71493f695d087ffe10367d5ecf242e0ad4584ee8d3dd4b7e0f253f4d29"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "ff2346da105ec0054d92c1915cf9bff86f9058e54fa3d073bb20e3a20a129f8a"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "32dd859b2914ae22d5b4769080602618424f9f1fe1b06df8d9297369d9dad4f5"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        255
+       ],
+       "hex": "#ff00ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "select_colors",
+   "path": "/api/convert/selection/mutate",
+   "body": {
+    "operation": "colors-set",
+    "color_hexes": [
+     "#0000ff"
+    ],
+    "base_selection_revision": 0,
+    "content_revision": 3
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "selection_revision": 1,
+    "content_revision": 3,
+    "selected_pixel_count": 8,
+    "selected_component_count": 2,
+    "selected_color_hexes": [
+     "#0000ff"
+    ],
+    "region_ids": [
+     "__editor_selection__:1"
+    ],
+    "components": [
+     {
+      "label": 1,
+      "region_id": "region-3:#0000ff:4:2,0,2,2",
+      "color_hex": "#0000ff",
+      "pixel_count": 4,
+      "bbox": [
+       2,
+       0,
+       2,
+       2
+      ],
+      "anchor": [
+       2,
+       0
+      ]
+     },
+     {
+      "label": 2,
+      "region_id": "region-3:#0000ff:4:6,2,2,2",
+      "color_hex": "#0000ff",
+      "pixel_count": 4,
+      "bbox": [
+       6,
+       2,
+       2,
+       2
+      ],
+      "anchor": [
+       6,
+       2
+      ]
+     }
+    ],
+    "contours": [
+     [
+      [
+       10.125,
+       30.375
+      ],
+      [
+       20.25,
+       30.375
+      ],
+      [
+       20.25,
+       20.25
+      ],
+      [
+       10.125,
+       20.25
+      ]
+     ],
+     [
+      [
+       30.375,
+       20.25
+      ],
+      [
+       40.5,
+       20.25
+      ],
+      [
+       40.5,
+       10.125
+      ],
+      [
+       30.375,
+       10.125
+      ]
+     ]
+    ],
+    "can_undo": true,
+    "can_redo": false,
+    "brush_hit_component_count": null,
+    "editor_content_revision": 4
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 1,
+    "editor_selection_content_generation": 3,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:1": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 4,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 3,
+    "region_replacement_count": 3,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "35351b71493f695d087ffe10367d5ecf242e0ad4584ee8d3dd4b7e0f253f4d29"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "ff2346da105ec0054d92c1915cf9bff86f9058e54fa3d073bb20e3a20a129f8a"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "32dd859b2914ae22d5b4769080602618424f9f1fe1b06df8d9297369d9dad4f5"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        255
+       ],
+       "hex": "#ff00ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "replace_selection",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#123456",
+    "selection_revision": 1
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "material_dynamic_recipes": null,
+    "material_layer_benefit_curve": null,
+    "material_layer_benefit_scope": null,
+    "material_layer_benefit_pixel_count": null,
+    "operation_id": "<op5>",
+    "editor_content_revision": 5,
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "color_contours": null,
+    "message": "Region color replaced successfully",
+    "can_undo": true,
+    "can_redo": false,
+    "gradient_groups": null,
+    "selection": {
+     "selection_revision": 1,
+     "content_revision": 4,
+     "selected_pixel_count": 8,
+     "selected_component_count": 2,
+     "selected_color_hexes": [
+      "#123456"
+     ],
+     "region_ids": [
+      "__editor_selection__:1"
+     ],
+     "components": [
+      {
+       "label": 4,
+       "region_id": "region-4:#123456:4:2,0,2,2",
+       "color_hex": "#123456",
+       "pixel_count": 4,
+       "bbox": [
+        2,
+        0,
+        2,
+        2
+       ],
+       "anchor": [
+        2,
+        0
+       ]
+      },
+      {
+       "label": 5,
+       "region_id": "region-4:#123456:4:6,2,2,2",
+       "color_hex": "#123456",
+       "pixel_count": 4,
+       "bbox": [
+        6,
+        2,
+        2,
+        2
+       ],
+       "anchor": [
+        6,
+        2
+       ]
+      }
+     ],
+     "contours": [
+      [
+       [
+        10.125,
+        30.375
+       ],
+       [
+        20.25,
+        30.375
+       ],
+       [
+        20.25,
+        20.25
+       ],
+       [
+        10.125,
+        20.25
+       ]
+      ],
+      [
+       [
+        30.375,
+        20.25
+       ],
+       [
+        40.5,
+        20.25
+       ],
+       [
+        40.5,
+        10.125
+       ],
+       [
+        30.375,
+        10.125
+       ]
+      ]
+     ],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 5
+    }
+   },
+   "images": [
+    {
+     "filename": "preview_region_replaced.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "7ee5f33dd74163f5951474c04a81a31f151c69bf9ad9c6332321e97c668b103d"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 1,
+    "editor_selection_content_generation": 4,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:1": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 5,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 4,
+    "region_replacement_count": 4,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "region_replace"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "0f52bd97956f7be3d5666c12a9f4a1a8373dcb99aa12a1833313b7f962f244ec"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "0ae5d94d4ab0da4bddcebb2f07dd4bdd80166fecfaf57443349c8f03bf16b816"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "7ee5f33dd74163f5951474c04a81a31f151c69bf9ad9c6332321e97c668b103d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        255
+       ],
+       "hex": "#ff00ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "replace_stale_selection",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#123456",
+    "selection_revision": 6
+   },
+   "session": "lut",
+   "status": 409,
+   "response": {
+    "detail": "Selection revision changed (expected 6, current 1)."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 1,
+    "editor_selection_content_generation": 4,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:1": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 5,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 4,
+    "region_replacement_count": 4,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "region_replace"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "0f52bd97956f7be3d5666c12a9f4a1a8373dcb99aa12a1833313b7f962f244ec"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "0ae5d94d4ab0da4bddcebb2f07dd4bdd80166fecfaf57443349c8f03bf16b816"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "7ee5f33dd74163f5951474c04a81a31f151c69bf9ad9c6332321e97c668b103d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        255
+       ],
+       "hex": "#ff00ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "replace_bad_hex",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#12345",
+    "gradient_group_index": 1
+   },
+   "session": "lut",
+   "status": 500,
+   "response": {
+    "detail": "Region replacement failed. Check the server log for details."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 1,
+    "editor_selection_content_generation": 4,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:1": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 5,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op7>": {
+      "operation_id": "<op7>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "ValueError"
+     }
+    },
+    "visible_region_cache_generation": 4,
+    "region_replacement_count": 4,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "region_replace"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "0f52bd97956f7be3d5666c12a9f4a1a8373dcb99aa12a1833313b7f962f244ec"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "0ae5d94d4ab0da4bddcebb2f07dd4bdd80166fecfaf57443349c8f03bf16b816"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "7ee5f33dd74163f5951474c04a81a31f151c69bf9ad9c6332321e97c668b103d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        255
+       ],
+       "hex": "#ff00ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "undo_region",
+   "path": "/api/convert/replacement-history",
+   "body": {
+    "action": "undo"
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "action": "undo",
+    "label": "region_replace",
+    "entry_kind": "content",
+    "selection": {
+     "selection_revision": 2,
+     "content_revision": 5,
+     "selected_pixel_count": 8,
+     "selected_component_count": 2,
+     "selected_color_hexes": [
+      "#0000ff"
+     ],
+     "region_ids": [
+      "__editor_selection__:2"
+     ],
+     "components": [
+      {
+       "label": 1,
+       "region_id": "region-5:#0000ff:4:2,0,2,2",
+       "color_hex": "#0000ff",
+       "pixel_count": 4,
+       "bbox": [
+        2,
+        0,
+        2,
+        2
+       ],
+       "anchor": [
+        2,
+        0
+       ]
+      },
+      {
+       "label": 2,
+       "region_id": "region-5:#0000ff:4:6,2,2,2",
+       "color_hex": "#0000ff",
+       "pixel_count": 4,
+       "bbox": [
+        6,
+        2,
+        2,
+        2
+       ],
+       "anchor": [
+        6,
+        2
+       ]
+      }
+     ],
+     "contours": [
+      [
+       [
+        10.125,
+        30.375
+       ],
+       [
+        20.25,
+        30.375
+       ],
+       [
+        20.25,
+        20.25
+       ],
+       [
+        10.125,
+        20.25
+       ]
+      ],
+      [
+       [
+        30.375,
+        20.25
+       ],
+       [
+        40.5,
+        20.25
+       ],
+       [
+        40.5,
+        10.125
+       ],
+       [
+        30.375,
+        10.125
+       ]
+      ]
+     ],
+     "can_undo": true,
+     "can_redo": true,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 6
+    },
+    "message": "Replacement history restored",
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "can_undo": true,
+    "can_redo": true,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "region_replacement_count": 3,
+    "color_layers": null,
+    "layer_height_mm": null,
+    "gradient_groups": [],
+    "free_color_set": [],
+    "operation_id": "<op8>",
+    "editor_content_revision": 6
+   },
+   "images": [
+    {
+     "filename": "preview_replacement_undo.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "32dd859b2914ae22d5b4769080602618424f9f1fe1b06df8d9297369d9dad4f5"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 2,
+    "editor_selection_content_generation": 5,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 6,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op7>": {
+      "operation_id": "<op7>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "ValueError"
+     },
+     "<op8>": {
+      "operation_id": "<op8>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 5,
+    "region_replacement_count": 3,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ]
+    ],
+    "replacement_redo_stack": [
+     [
+      "content",
+      "undo_current"
+     ]
+    ],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "35351b71493f695d087ffe10367d5ecf242e0ad4584ee8d3dd4b7e0f253f4d29"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "ff2346da105ec0054d92c1915cf9bff86f9058e54fa3d073bb20e3a20a129f8a"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "32dd859b2914ae22d5b4769080602618424f9f1fe1b06df8d9297369d9dad4f5"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        255
+       ],
+       "hex": "#ff00ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "redo_region",
+   "path": "/api/convert/replacement-history",
+   "body": {
+    "action": "redo"
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "action": "redo",
+    "label": "undo_current",
+    "entry_kind": "content",
+    "selection": {
+     "selection_revision": 3,
+     "content_revision": 6,
+     "selected_pixel_count": 8,
+     "selected_component_count": 2,
+     "selected_color_hexes": [
+      "#123456"
+     ],
+     "region_ids": [
+      "__editor_selection__:3"
+     ],
+     "components": [
+      {
+       "label": 4,
+       "region_id": "region-6:#123456:4:2,0,2,2",
+       "color_hex": "#123456",
+       "pixel_count": 4,
+       "bbox": [
+        2,
+        0,
+        2,
+        2
+       ],
+       "anchor": [
+        2,
+        0
+       ]
+      },
+      {
+       "label": 5,
+       "region_id": "region-6:#123456:4:6,2,2,2",
+       "color_hex": "#123456",
+       "pixel_count": 4,
+       "bbox": [
+        6,
+        2,
+        2,
+        2
+       ],
+       "anchor": [
+        6,
+        2
+       ]
+      }
+     ],
+     "contours": [
+      [
+       [
+        10.125,
+        30.375
+       ],
+       [
+        20.25,
+        30.375
+       ],
+       [
+        20.25,
+        20.25
+       ],
+       [
+        10.125,
+        20.25
+       ]
+      ],
+      [
+       [
+        30.375,
+        20.25
+       ],
+       [
+        40.5,
+        20.25
+       ],
+       [
+        40.5,
+        10.125
+       ],
+       [
+        30.375,
+        10.125
+       ]
+      ]
+     ],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 7
+    },
+    "message": "Replacement history restored",
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "can_undo": true,
+    "can_redo": false,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "region_replacement_count": 4,
+    "color_layers": null,
+    "layer_height_mm": null,
+    "gradient_groups": [],
+    "free_color_set": [],
+    "operation_id": "<op9>",
+    "editor_content_revision": 7
+   },
+   "images": [
+    {
+     "filename": "preview_replacement_redo.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "7ee5f33dd74163f5951474c04a81a31f151c69bf9ad9c6332321e97c668b103d"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 3,
+    "editor_selection_content_generation": 6,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:3": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 7,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op7>": {
+      "operation_id": "<op7>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "ValueError"
+     },
+     "<op8>": {
+      "operation_id": "<op8>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op9>": {
+      "operation_id": "<op9>",
+      "operation": "replacement_history_redo",
+      "status": "committed",
+      "editor_content_revision": 7,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 6,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 6,
+    "region_replacement_count": 4,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "redo_current"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "0f52bd97956f7be3d5666c12a9f4a1a8373dcb99aa12a1833313b7f962f244ec"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "0ae5d94d4ab0da4bddcebb2f07dd4bdd80166fecfaf57443349c8f03bf16b816"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "7ee5f33dd74163f5951474c04a81a31f151c69bf9ad9c6332321e97c668b103d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        255
+       ],
+       "hex": "#ff00ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "batch",
+   "path": "/api/convert/region-replace-batch",
+   "body": {
+    "items": [
+     {
+      "replacement_color": "#00ffff",
+      "click_x": 0,
+      "click_y": 0
+     },
+     {
+      "replacement_color": "#ff8800",
+      "gradient_group_index": 2,
+      "gradient_region_index": 1
+     }
+    ],
+    "operation_id": "rb-1"
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "material_dynamic_recipes": null,
+    "material_layer_benefit_curve": null,
+    "material_layer_benefit_scope": null,
+    "material_layer_benefit_pixel_count": null,
+    "operation_id": "rb-1",
+    "editor_content_revision": 8,
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "color_contours": null,
+    "message": "Batch replaced 2 regions successfully",
+    "can_undo": true,
+    "can_redo": false,
+    "gradient_groups": null,
+    "selection": {
+     "selection_revision": 3,
+     "content_revision": 7,
+     "selected_pixel_count": 8,
+     "selected_component_count": 2,
+     "selected_color_hexes": [
+      "#123456"
+     ],
+     "region_ids": [
+      "__editor_selection__:3"
+     ],
+     "components": [
+      {
+       "label": 5,
+       "region_id": "region-7:#123456:4:2,0,2,2",
+       "color_hex": "#123456",
+       "pixel_count": 4,
+       "bbox": [
+        2,
+        0,
+        2,
+        2
+       ],
+       "anchor": [
+        2,
+        0
+       ]
+      },
+      {
+       "label": 6,
+       "region_id": "region-7:#123456:4:6,2,2,2",
+       "color_hex": "#123456",
+       "pixel_count": 4,
+       "bbox": [
+        6,
+        2,
+        2,
+        2
+       ],
+       "anchor": [
+        6,
+        2
+       ]
+      }
+     ],
+     "contours": [
+      [
+       [
+        10.125,
+        30.375
+       ],
+       [
+        20.25,
+        30.375
+       ],
+       [
+        20.25,
+        20.25
+       ],
+       [
+        10.125,
+        20.25
+       ]
+      ],
+      [
+       [
+        30.375,
+        20.25
+       ],
+       [
+        40.5,
+        20.25
+       ],
+       [
+        40.5,
+        10.125
+       ],
+       [
+        30.375,
+        10.125
+       ]
+      ]
+     ],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 8
+    }
+   },
+   "images": [
+    {
+     "filename": "preview_region_batch_replaced.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "2f5f685fc6b57cf0090d836ef53819baea6150f8a0035148b57e729d291f2b3d"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 3,
+    "editor_selection_content_generation": 7,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:3": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 8,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op7>": {
+      "operation_id": "<op7>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "ValueError"
+     },
+     "<op8>": {
+      "operation_id": "<op8>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op9>": {
+      "operation_id": "<op9>",
+      "operation": "replacement_history_redo",
+      "status": "committed",
+      "editor_content_revision": 7,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 6,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "rb-1": {
+      "operation_id": "rb-1",
+      "operation": "region_replace_batch",
+      "status": "committed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 7,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 6,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 7,
+    "region_replacement_count": 6,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "redo_current"
+     ],
+     [
+      "content",
+      "region_replace_batch"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "99f4d09c4b0134fe5e79d8fcdf0bd18e3e3ee48adcf6e43d8bc5b8ac0e74a7b4"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "868090a4ff8b9546eba22f73d4e8b66a2c185ebe45c7ba83139a598e8e95b4df"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "2f5f685fc6b57cf0090d836ef53819baea6150f8a0035148b57e729d291f2b3d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        136,
+        0
+       ],
+       "hex": "#ff8800",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        0,
+        255,
+        255
+       ],
+       "hex": "#00ffff",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "batch_no_target",
+   "path": "/api/convert/region-replace-batch",
+   "body": {
+    "items": [
+     {
+      "replacement_color": "#00ffff"
+     }
+    ]
+   },
+   "session": "lut",
+   "status": 400,
+   "response": {
+    "detail": "Each batch item must supply either gradient_group_index (+ optional gradient_region_index) or click_x + click_y."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 3,
+    "editor_selection_content_generation": 7,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:3": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 8,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op7>": {
+      "operation_id": "<op7>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "ValueError"
+     },
+     "<op8>": {
+      "operation_id": "<op8>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op9>": {
+      "operation_id": "<op9>",
+      "operation": "replacement_history_redo",
+      "status": "committed",
+      "editor_content_revision": 7,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 6,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "rb-1": {
+      "operation_id": "rb-1",
+      "operation": "region_replace_batch",
+      "status": "committed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 7,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 6,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op10>": {
+      "operation_id": "<op10>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 7,
+    "region_replacement_count": 6,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "redo_current"
+     ],
+     [
+      "content",
+      "region_replace_batch"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "99f4d09c4b0134fe5e79d8fcdf0bd18e3e3ee48adcf6e43d8bc5b8ac0e74a7b4"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "868090a4ff8b9546eba22f73d4e8b66a2c185ebe45c7ba83139a598e8e95b4df"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "2f5f685fc6b57cf0090d836ef53819baea6150f8a0035148b57e729d291f2b3d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        136,
+        0
+       ],
+       "hex": "#ff8800",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        0,
+        255,
+        255
+       ],
+       "hex": "#00ffff",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "batch_out_of_bounds",
+   "path": "/api/convert/region-replace-batch",
+   "body": {
+    "items": [
+     {
+      "replacement_color": "#00ffff",
+      "click_x": 8,
+      "click_y": 0
+     }
+    ]
+   },
+   "session": "lut",
+   "status": 400,
+   "response": {
+    "detail": "Coordinates (8, 0) out of bounds for image 8x6."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 3,
+    "editor_selection_content_generation": 7,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:3": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 8,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op7>": {
+      "operation_id": "<op7>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "ValueError"
+     },
+     "<op8>": {
+      "operation_id": "<op8>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op9>": {
+      "operation_id": "<op9>",
+      "operation": "replacement_history_redo",
+      "status": "committed",
+      "editor_content_revision": 7,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 6,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "rb-1": {
+      "operation_id": "rb-1",
+      "operation": "region_replace_batch",
+      "status": "committed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 7,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 6,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op10>": {
+      "operation_id": "<op10>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op11>": {
+      "operation_id": "<op11>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 7,
+    "region_replacement_count": 6,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "redo_current"
+     ],
+     [
+      "content",
+      "region_replace_batch"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "99f4d09c4b0134fe5e79d8fcdf0bd18e3e3ee48adcf6e43d8bc5b8ac0e74a7b4"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "868090a4ff8b9546eba22f73d4e8b66a2c185ebe45c7ba83139a598e8e95b4df"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "2f5f685fc6b57cf0090d836ef53819baea6150f8a0035148b57e729d291f2b3d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        136,
+        0
+       ],
+       "hex": "#ff8800",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        0,
+        255,
+        255
+       ],
+       "hex": "#00ffff",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "batch_background",
+   "path": "/api/convert/region-replace-batch",
+   "body": {
+    "items": [
+     {
+      "replacement_color": "#00ffff",
+      "click_x": 0,
+      "click_y": 5
+     }
+    ]
+   },
+   "session": "lut",
+   "status": 400,
+   "response": {
+    "detail": "Click (0, 5) fell on background."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 3,
+    "editor_selection_content_generation": 7,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:3": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 8,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op7>": {
+      "operation_id": "<op7>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "ValueError"
+     },
+     "<op8>": {
+      "operation_id": "<op8>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op9>": {
+      "operation_id": "<op9>",
+      "operation": "replacement_history_redo",
+      "status": "committed",
+      "editor_content_revision": 7,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 6,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "rb-1": {
+      "operation_id": "rb-1",
+      "operation": "region_replace_batch",
+      "status": "committed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 7,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 6,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op10>": {
+      "operation_id": "<op10>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op11>": {
+      "operation_id": "<op11>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op12>": {
+      "operation_id": "<op12>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 7,
+    "region_replacement_count": 6,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "redo_current"
+     ],
+     [
+      "content",
+      "region_replace_batch"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "99f4d09c4b0134fe5e79d8fcdf0bd18e3e3ee48adcf6e43d8bc5b8ac0e74a7b4"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "868090a4ff8b9546eba22f73d4e8b66a2c185ebe45c7ba83139a598e8e95b4df"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "2f5f685fc6b57cf0090d836ef53819baea6150f8a0035148b57e729d291f2b3d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        136,
+        0
+       ],
+       "hex": "#ff8800",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        0,
+        255,
+        255
+       ],
+       "hex": "#00ffff",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "batch_empty",
+   "path": "/api/convert/region-replace-batch",
+   "body": {
+    "items": []
+   },
+   "session": "lut",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "too_short",
+      "loc": [
+       "body",
+       "items"
+      ],
+      "msg": "List should have at least 1 item after validation, not 0"
+     }
+    ]
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 3,
+    "editor_selection_content_generation": 7,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:3": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 8,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op7>": {
+      "operation_id": "<op7>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "ValueError"
+     },
+     "<op8>": {
+      "operation_id": "<op8>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op9>": {
+      "operation_id": "<op9>",
+      "operation": "replacement_history_redo",
+      "status": "committed",
+      "editor_content_revision": 7,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 6,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "rb-1": {
+      "operation_id": "rb-1",
+      "operation": "region_replace_batch",
+      "status": "committed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 7,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 6,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op10>": {
+      "operation_id": "<op10>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op11>": {
+      "operation_id": "<op11>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op12>": {
+      "operation_id": "<op12>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 7,
+    "region_replacement_count": 6,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "redo_current"
+     ],
+     [
+      "content",
+      "region_replace_batch"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "99f4d09c4b0134fe5e79d8fcdf0bd18e3e3ee48adcf6e43d8bc5b8ac0e74a7b4"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "868090a4ff8b9546eba22f73d4e8b66a2c185ebe45c7ba83139a598e8e95b4df"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "2f5f685fc6b57cf0090d836ef53819baea6150f8a0035148b57e729d291f2b3d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        136,
+        0
+       ],
+       "hex": "#ff8800",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        0,
+        255,
+        255
+       ],
+       "hex": "#00ffff",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "undo_batch",
+   "path": "/api/convert/replacement-history",
+   "body": {
+    "action": "undo"
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "action": "undo",
+    "label": "region_replace_batch",
+    "entry_kind": "content",
+    "selection": {
+     "selection_revision": 4,
+     "content_revision": 8,
+     "selected_pixel_count": 8,
+     "selected_component_count": 2,
+     "selected_color_hexes": [
+      "#123456"
+     ],
+     "region_ids": [
+      "__editor_selection__:4"
+     ],
+     "components": [
+      {
+       "label": 4,
+       "region_id": "region-8:#123456:4:2,0,2,2",
+       "color_hex": "#123456",
+       "pixel_count": 4,
+       "bbox": [
+        2,
+        0,
+        2,
+        2
+       ],
+       "anchor": [
+        2,
+        0
+       ]
+      },
+      {
+       "label": 5,
+       "region_id": "region-8:#123456:4:6,2,2,2",
+       "color_hex": "#123456",
+       "pixel_count": 4,
+       "bbox": [
+        6,
+        2,
+        2,
+        2
+       ],
+       "anchor": [
+        6,
+        2
+       ]
+      }
+     ],
+     "contours": [
+      [
+       [
+        10.125,
+        30.375
+       ],
+       [
+        20.25,
+        30.375
+       ],
+       [
+        20.25,
+        20.25
+       ],
+       [
+        10.125,
+        20.25
+       ]
+      ],
+      [
+       [
+        30.375,
+        20.25
+       ],
+       [
+        40.5,
+        20.25
+       ],
+       [
+        40.5,
+        10.125
+       ],
+       [
+        30.375,
+        10.125
+       ]
+      ]
+     ],
+     "can_undo": true,
+     "can_redo": true,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 9
+    },
+    "message": "Replacement history restored",
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "can_undo": true,
+    "can_redo": true,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "region_replacement_count": 4,
+    "color_layers": null,
+    "layer_height_mm": null,
+    "gradient_groups": [],
+    "free_color_set": [],
+    "operation_id": "<op13>",
+    "editor_content_revision": 9
+   },
+   "images": [
+    {
+     "filename": "preview_replacement_undo.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "7ee5f33dd74163f5951474c04a81a31f151c69bf9ad9c6332321e97c668b103d"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 4,
+    "editor_selection_content_generation": 8,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:4": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 9,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op7>": {
+      "operation_id": "<op7>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "ValueError"
+     },
+     "<op8>": {
+      "operation_id": "<op8>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op9>": {
+      "operation_id": "<op9>",
+      "operation": "replacement_history_redo",
+      "status": "committed",
+      "editor_content_revision": 7,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 6,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "rb-1": {
+      "operation_id": "rb-1",
+      "operation": "region_replace_batch",
+      "status": "committed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 7,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 6,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op10>": {
+      "operation_id": "<op10>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op11>": {
+      "operation_id": "<op11>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op12>": {
+      "operation_id": "<op12>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op13>": {
+      "operation_id": "<op13>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 9,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 8,
+      "selection_revision": 4,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 8,
+    "region_replacement_count": 4,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "redo_current"
+     ]
+    ],
+    "replacement_redo_stack": [
+     [
+      "content",
+      "undo_current"
+     ]
+    ],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "0f52bd97956f7be3d5666c12a9f4a1a8373dcb99aa12a1833313b7f962f244ec"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "0ae5d94d4ab0da4bddcebb2f07dd4bdd80166fecfaf57443349c8f03bf16b816"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "7ee5f33dd74163f5951474c04a81a31f151c69bf9ad9c6332321e97c668b103d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        255
+       ],
+       "hex": "#ff00ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "requantize_lut_mode",
+   "path": "/api/convert/region-requantize",
+   "body": {
+    "targets": [
+     {
+      "gradient_group_index": 1,
+      "gradient_region_index": 1
+     }
+    ],
+    "local_quantize_colors": 12
+   },
+   "session": "lut",
+   "status": 409,
+   "response": {
+    "detail": "Region re-quantisation is only available in material-archive mode; current material_source is 'lut'."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 4,
+    "editor_selection_content_generation": 8,
+    "selected_region_id": null,
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "__editor_selection__:4": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 9,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "rr-1": {
+      "operation_id": "rr-1",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 2,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "region_replace",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op6>": {
+      "operation_id": "<op6>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op7>": {
+      "operation_id": "<op7>",
+      "operation": "region_replace",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "ValueError"
+     },
+     "<op8>": {
+      "operation_id": "<op8>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 3,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op9>": {
+      "operation_id": "<op9>",
+      "operation": "replacement_history_redo",
+      "status": "committed",
+      "editor_content_revision": 7,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 6,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "rb-1": {
+      "operation_id": "rb-1",
+      "operation": "region_replace_batch",
+      "status": "committed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 7,
+      "selection_revision": 3,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 6,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op10>": {
+      "operation_id": "<op10>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op11>": {
+      "operation_id": "<op11>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op12>": {
+      "operation_id": "<op12>",
+      "operation": "region_replace_batch",
+      "status": "failed",
+      "editor_content_revision": 8,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op13>": {
+      "operation_id": "<op13>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 9,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 8,
+      "selection_revision": 4,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [],
+       "recipe_override_count": 0,
+       "region_replacement_count": 4,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op14>": {
+      "operation_id": "<op14>",
+      "operation": "region_requantize",
+      "status": "failed",
+      "editor_content_revision": 9,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 8,
+    "region_replacement_count": 4,
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "content",
+      "region_replace"
+     ],
+     [
+      "selection",
+      "selection_colors_set"
+     ],
+     [
+      "content",
+      "redo_current"
+     ]
+    ],
+    "replacement_redo_stack": [
+     [
+      "content",
+      "undo_current"
+     ]
+    ],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "0f52bd97956f7be3d5666c12a9f4a1a8373dcb99aa12a1833313b7f962f244ec"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "0ae5d94d4ab0da4bddcebb2f07dd4bdd80166fecfaf57443349c8f03bf16b816"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "7ee5f33dd74163f5951474c04a81a31f151c69bf9ad9c6332321e97c668b103d"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        255
+       ],
+       "hex": "#ff00ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 4,
+       "percentage": 9.09
+      },
+      {
+       "color": [
+        255,
+        255,
+        0
+       ],
+       "hex": "#ffff00",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "requantize_missing_materials",
+   "path": "/api/convert/region-requantize",
+   "body": {
+    "targets": [
+     {
+      "gradient_group_index": 1,
+      "gradient_region_index": 1
+     }
+    ],
+    "local_quantize_colors": 12,
+    "operation_id": "rq-1"
+   },
+   "session": "archive",
+   "status": 409,
+   "response": {
+    "detail": "Region re-quantisation cannot load the selected material archives. Re-select the materials and run preview again."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_commit_receipts": {
+     "rq-1": {
+      "operation_id": "rq-1",
+      "operation": "region_requantize",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "requantize_too_few_colours",
+   "path": "/api/convert/region-requantize",
+   "body": {
+    "targets": [
+     {
+      "gradient_group_index": 1,
+      "gradient_region_index": 1
+     }
+    ],
+    "local_quantize_colors": 4
+   },
+   "session": "archive",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "greater_than_equal",
+      "loc": [
+       "body",
+       "local_quantize_colors"
+      ],
+      "msg": "Input should be greater than or equal to 12"
+     }
+    ]
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_commit_receipts": {
+     "rq-1": {
+      "operation_id": "rq-1",
+      "operation": "region_requantize",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "requantize_no_region_map",
+   "path": "/api/convert/region-requantize",
+   "body": {
+    "targets": [
+     {
+      "gradient_group_index": 1,
+      "gradient_region_index": 1
+     }
+    ],
+    "local_quantize_colors": 12
+   },
+   "session": "archive",
+   "status": 409,
+   "response": {
+    "detail": "Gradient region data is unavailable: gradient_region_id_map is missing. Re-run preview and try again."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_commit_receipts": {
+     "rq-1": {
+      "operation_id": "rq-1",
+      "operation": "region_requantize",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op15>": {
+      "operation_id": "<op15>",
+      "operation": "region_requantize",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08
+    }
+   }
+  },
+  {
+   "name": "replace_missing_session",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#00ff00"
+   },
+   "session": "missing",
+   "status": 404,
+   "response": {
+    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+   },
+   "images": [],
+   "state": null
+  },
+  {
+   "name": "replace_no_cache",
+   "path": "/api/convert/region-replace",
+   "body": {
+    "replacement_color": "#00ff00",
+    "gradient_group_index": 1
+   },
+   "session": "empty",
+   "status": 409,
+   "response": {
+    "detail": "Preview data is unavailable. Re-run preview and try again."
+   },
+   "images": [],
+   "state": null
+  }
+ ]
+}

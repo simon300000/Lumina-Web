@@ -18,7 +18,7 @@
 //   compared by name and decoded pixels (PNG) or bytes (other files); the session LUT by the SHA-256 of its bytes;
 //   the session fields color_mode, page, eight_color_full_export and project_extractor_merged by value.
 // - After the routes, the Custom LUT folder has the same file names, and each `assets/` file of the reference is a
-//   LUT name of the extractor.
+//   file of the extractor's `assets` folder.
 // Known differences (see the router's header): none of the reference requests uses them.
 // Added after the first run (the reference generator was changed, not the rule): the "name" field of a LUT written by
 // save_keyed_json is the stem of its path; for a merged session that is the download copy, a random temporary name
@@ -29,16 +29,16 @@ import { isDeepStrictEqual } from "node:util";
 import { beforeAll, expect, test } from "vitest";
 import { handleRequest } from "../src/api/app";
 import { fileRegistry, sessionStore } from "../src/api/dependencies";
-import { DST_SIZE, LUT_FILE_PATH } from "../src/config/color_system";
+import { DST_SIZE } from "../src/config/color_system";
 import {
   EIGHT_COLOR_FULL_TOTAL_PAGES, applyAutoWhiteBalance, applyBrightnessCorrection, computeSamplingGeometry,
-  drawCornerPoints, extractorLutFile, generateRecipes, generateSimulatedReference, isExtractorLutName,
-  loadExtractorLut, manualFixCell, probeLutCell, rotateImage, runExtraction, saveExtractorLut,
+  assetsDir, drawCornerPoints, generateRecipes, generateSimulatedReference, joinDir, loadExtractorLut, lutFilePath, lutStem, manualFixCell, probeLutCell, rotateImage, runExtraction, saveExtractorLut,
 } from "../src/core/extractor";
 import { resolveExtractionPageLayout } from "../src/core/lut_card_layout";
 import { nativeOpenCV } from "../src/core/native_reference";
 import type { EngineRequest, FormEntry } from "../src/engine/http";
-import { readFileBytes } from "../src/engine/storage";
+import { fileExists, readFileBytes } from "../src/engine/storage";
+import { TempDirectory } from "../src/core/projects/temp_directory";
 import { listUserFiles } from "../src/engine/user_files";
 import type { NpyArray } from "../src/lib/npy";
 import { initImageCodec, openImageAsync } from "../src/lib/pillow_open";
@@ -144,7 +144,7 @@ test("recipes", async () => {
   }
 });
 
-const lutSha = async (name: string) => sha256(await readFileBytes(extractorLutFile(name)));
+const lutSha = async (path: string) => sha256(await readFileBytes(path));
 
 test("run_extraction", async () => {
   for (const item of core.extraction) {
@@ -155,8 +155,8 @@ test("run_extraction", async () => {
       eightColorFullExport: a.eight_color_full_export,
     });
     expect({
-      args: a, vis: vis && imageDigest(vis), preview: prev && imageDigest(prev), lut_path: path && `<dir>/${path}`, status,
-      lut_sha256: await lutSha(LUT_FILE_PATH),
+      args: a, vis: vis && imageDigest(vis), preview: prev && imageDigest(prev), lut_path: path && (path === lutFilePath() ? "<dir>/output/lumina_lut.json" : path), status,
+      lut_sha256: await lutSha(lutFilePath()),
     }, JSON.stringify(a)).toEqual(item);
   }
   const opts = { offsetX: 0, offsetY: 0, zoom: 1.0, barrel: 0.0, bright: false };
@@ -184,23 +184,23 @@ test("manual_fix_cell, probe_lut_cell and draw_corner_points", async () => {
   }
 
   const fixes = [];
-  for (const item of core.manual_fix.slice(0, -1)) fixes.push(await runFix(item.case, LUT_FILE_PATH));
+  for (const item of core.manual_fix.slice(0, -1)) fixes.push(await runFix(item.case, lutFilePath()));
   expect(fixes).toEqual(core.manual_fix.slice(0, -1));
 
   const probe: Json[] = [];
   for (const item of core.probe) {
-    const result = await probeLutCell(item.path ?? LUT_FILE_PATH, item.click);
+    const result = await probeLutCell(item.path ?? lutFilePath(), item.click);
     probe.push(item.path ? { click: item.click, path: item.path, result } : { click: item.click, result });
   }
   expect(probe).toEqual(core.probe);
 
   await runExtraction(photo, corners, { ...opts, colorMode: "8-Color Max", pageChoice: "Page 2" });
-  const page = "pages/temp_8c_page_2.json";
-  const { rgb, stacks, metadata } = await loadExtractorLut(LUT_FILE_PATH);
+  const page = TempDirectory.create("pages").path("temp_8c_page_2.json");
+  const { rgb, stacks, metadata } = await loadExtractorLut(lutFilePath());
   await saveExtractorLut(page, rgb, stacks, metadata);
   const last = core.manual_fix.at(-1);
   const eight: Json = await runFix(last.case, page);
-  eight.assets_copy_sha256 = await lutSha("assets/temp_8c_page_2.json");
+  eight.assets_copy_sha256 = await lutSha(joinDir(assetsDir(), "temp_8c_page_2.json"));
   expect(eight).toEqual(last);
 
   for (const item of core.draw_corner_points) {
@@ -258,9 +258,8 @@ const log: Json[] = [];
 
 /** The session LUT's SHA-256, with its "name" written "<stem>" when it is the stem of the path (see the header). */
 async function sessionLutSha(path: string): Promise<string> {
-  const base = path.slice(path.lastIndexOf("/") + 1);
-  const stem = base.includes(".") ? base.slice(0, base.lastIndexOf(".")) : base;
-  const text = new TextDecoder().decode(await readFileBytes(extractorLutFile(path)));
+  const stem = lutStem(path);
+  const text = new TextDecoder().decode(await readFileBytes(path));
   return sha256(text.replace(`"name": ${JSON.stringify(stem)}`, '"name": "<stem>"'));
 }
 
@@ -380,5 +379,5 @@ test("routes", async () => {
 
   const custom = LUTManager.customLutDir();
   expect((await listUserFiles(custom)).map((file) => file.path.slice(custom.length + 1))).toEqual(reference.routes.installed);
-  for (const name of reference.routes.assets) expect(isExtractorLutName(`assets/${name}`), name).toBe(true);
+  for (const name of reference.routes.assets) expect(await fileExists(joinDir(assetsDir(), name)), name).toBe(true);
 }, 300_000);

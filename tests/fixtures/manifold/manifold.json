@@ -1,0 +1,105 @@
+[
+ {
+  "name": "near_vertex_cube",
+  "op": "mesh64",
+  "expected": {
+   "status": "NoError",
+   "is_empty": false,
+   "genus": 0,
+   "components": 1,
+   "volume": 124999.99999999997
+  }
+ },
+ {
+  "name": "hole_cavity",
+  "op": "mesh64",
+  "expected": {
+   "status": "NoError",
+   "is_empty": false,
+   "genus": 0,
+   "components": 2,
+   "volume": 5939.9249999999965
+  }
+ },
+ {
+  "name": "extrude_even_odd",
+  "op": "extrude",
+  "height": 2.375,
+  "expected": {
+   "status": "NoError",
+   "is_empty": false,
+   "genus": 0,
+   "components": 2,
+   "volume": 569.5457742009692
+  }
+ },
+ {
+  "name": "pocket",
+  "op": "difference",
+  "height": 1.24,
+  "expected": {
+   "status": "NoError",
+   "is_empty": false,
+   "genus": 0,
+   "components": 2,
+   "volume": 5834.471249999996
+  }
+ },
+ {
+  "name": "empty",
+  "op": "difference",
+  "height": 5.0,
+  "expected": {
+   "status": "NoError",
+   "is_empty": true,
+   "genus": 1,
+   "components": 0,
+   "volume": 0.0
+  }
+ },
+ {
+  "name": "open_box",
+  "op": "mesh64",
+  "expected": {
+   "status": "NotManifold",
+   "is_empty": true,
+   "genus": 1,
+   "components": 1,
+   "volume": 0.0
+  }
+ },
+ {
+  "name": "index_out_of_range",
+  "op": "mesh64",
+  "expected": {
+   "status": "VertexOutOfBounds",
+   "is_empty": true,
+   "genus": 1,
+   "components": 1,
+   "volume": 0.0
+  }
+ },
+ {
+  "name": "nan_vertex",
+  "op": "mesh64",
+  "expected": {
+   "status": "NonFiniteVertex",
+   "is_empty": true,
+   "genus": 1,
+   "components": 1,
+   "volume": 0.0
+  }
+ },
+ {
+  "name": "union",
+  "op": "union",
+  "parts": 5,
+  "expected": {
+   "status": "NoError",
+   "is_empty": false,
+   "genus": -2,
+   "components": 3,
+   "volume": 1404.1996758628466
+  }
+ }
+]
