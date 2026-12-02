@@ -8,7 +8,9 @@
 //   class and message. Arrays: the same dtype, shape and SHA-256 of their bytes (array_digest). Metadata: the same
 //   JSON text of LUTMetadata.to_dict() (order of keys, 1 / 1.0).
 // - infer_default_metadata(): the same JSON text.
-// Not covered here: msgpack files and native ChromaPrint3D sources.
+// - A metadata text of 100,000 characters or more is compared by its SHA-256 and length. Bytes are {"$bytes": hex}.
+// Not covered here: stage model JSON files. selected_db_paths outside the library and the bundled data (absolute
+// or ".." paths), which upstream resolves against its working folder, are not compared.
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -21,7 +23,7 @@ import { LUTManager } from "../src/utils/lut_manager";
 
 type Outcome<T> = { value: T } | { error: [type: string, message: string] };
 interface Digest { dtype: string; shape: number[]; sha256: string }
-interface Loaded { rgb: Digest; stacks: Digest | null; metadata: string }
+interface Loaded { rgb: Digest; stacks: Digest | null; metadata: string | { sha256: string; length: number } }
 
 const directory = fileURLToPath(new URL("../../tests/fixtures/lut/library/", import.meta.url));
 const expected = JSON.parse(readFileSync(join(directory, "expected.json"), "utf8")) as {
@@ -53,6 +55,16 @@ function digest(array: NpyArray): Digest {
   return { dtype: DESCR[array.dtype]!, shape: array.shape, sha256: hash };
 }
 
+/** Bytes as {"$bytes": hex}, like json.dumps(..., default=...) in the generator. */
+function withHexBytes(value: unknown): unknown {
+  if (value instanceof Uint8Array) {
+    return new Map([["$bytes", Array.from(value, (byte) => byte.toString(16).padStart(2, "0")).join("")]]);
+  }
+  if (Array.isArray(value)) return value.map(withHexBytes);
+  if (value instanceof Map) return new Map([...value].map(([key, item]) => [key, withHexBytes(item)]));
+  return value;
+}
+
 async function attempt<T>(run: () => Promise<T>): Promise<Outcome<T>> {
   try {
     return { value: await run() };
@@ -75,7 +87,7 @@ beforeAll(async () => {
 
 it("has every reference case", () => {
   expect([Object.keys(expected.files).length, Object.keys(expected.loads).length, expected.defaults.length])
-    .toEqual([45, 50, 7]);
+    .toEqual([53, 61, 7]);
 });
 
 it("finds the same LUT files in the same order", async () => {
@@ -91,10 +103,12 @@ it.each(Object.entries(expected.loads))("loads %s", async (path, wanted) => {
   expect(await attempt(() => LUTManager.inferColorMode(name, path))).toEqual(wanted.mode);
   expect(await attempt(async () => {
     const { rgb, stacks, metadata } = await LUTManager.loadLutWithMetadata(path);
+    const text = pyJsonDumps(withHexBytes(metadata.toDict()), { ensureAscii: false });
     return {
       rgb: digest(rgb),
       stacks: stacks === null ? null : digest(stacks),
-      metadata: pyJsonDumps(metadata.toDict(), { ensureAscii: false }),
+      metadata: text.length < 100_000 ? text
+        : { sha256: createHash("sha256").update(text).digest("hex"), length: [...text].length },
     };
   })).toEqual(wanted.load);
 });

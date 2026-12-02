@@ -5,11 +5,12 @@
     tools/oracle/run.sh python tools/oracle/gen_lut_library.py --check   # writes to build/ to compare
 
 Every file is made here with formulas. No user file, public LUT or bundled ChromaPrint3D data is used. msgpack
-files and native ChromaPrint3D sources are not covered yet.
+stage model JSON files are not covered yet. Bundled ChromaPrint3D data is read from upstream, never copied.
 The comparison rules are in web/test/lut_library.test.ts.
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import shutil
@@ -17,9 +18,10 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
+import msgpack
 import numpy as np
 
-from oracle_common import DATA, FIXTURES, array_digest, deterministic, save_json
+from oracle_common import DATA, FIXTURES, UPSTREAM, array_digest, deterministic, save_json
 
 deterministic()
 
@@ -146,6 +148,46 @@ put("Custom/meta_list.npz", npz(rgb=colors(3), metadata_json=np.array("[1, 2]"))
 put("Custom/bad_zip.npz", b"PK\x03\x04 not a zip")
 put("Cloud/merged3d.npz", npz(rgb=colors(24).reshape(2, 4, 3, 3), stacks=stacks[:24]))
 
+# ---- .msgpack: keyed payloads and ModelPackage v2 ----
+pack = lambda value: msgpack.packb(value, use_bin_type=True)  # noqa: E731
+put("Custom/keyed.msgpack", pack(json.loads(keyed([{"rgb": [1, 2, 3], "recipe": ["White", "Red", "Yellow", "Blue", 1.0]},
+                                                   {"rgb": [4, 5, 6], "recipe": [0, 1, 2, 3, 3]}],
+                                                  palette=PALETTE4, color_mode="4-Color (RYBW)", layer_height_mm=1.0))))
+put("Custom/flat.msgpack", pack([{"recipe": [0, 1, 2, 3, 1], "rgb": [1, 2, 3]}]))
+put("Custom/bad.msgpack", pack({"a": list(range(50))})[:20])
+put("Custom/scalar.msgpack", pack(5))
+put("Custom/colordb.msgpack", pack({"palette": [{"color": "White"}, {"color": "Red", "material": "PETG"}],
+                                    "entries": [{"recipe": [0, 1, 0, 1, 0], "lab": [50, 1, 2]}], "layer_height_mm": 0.04}))
+put("Custom/recipes.msgpack", pack({"palette": [{"color": "White"}, {"color": "Red"}], "meta": {"layer_height_mm": 0.12},
+                                    "recipes": [[0, 1, 0], [1, 1, 1]], "predicted_lab_opencv": [[60, 10, 20], [30.5, -4, 0]]}))
+
+
+def package_mode(layers: int, height: float, count: int, **extra: Any) -> dict[str, Any]:
+    recipes = rng.integers(0, 4, (count, layers)).astype(np.uint8).tobytes()
+    lab = (rng.random((count, 3)) * [100, 160, 160] - [0, 80, 80]).astype("<f4").tobytes()
+    return {"color_layers": layers, "layer_height_mm": height, "num_candidates": count,
+            "candidate_recipes": recipes, "pred_lab": lab, **extra}
+
+
+KEYS4 = ["White|PLA Basic", "Red|PLA Basic", "Yellow|PLA Basic", "Blue|PLA Basic"]
+put("Custom/pkg.msgpack", pack({
+    "scope": {"vendor": "V", "material_type": "X"}, "channel_keys": KEYS4, "defaults": {"threshold": 4, "margin": 0.5},
+    "modes": [package_mode(6, 0.08, 5, layer_order="Bottom2Top", base_channel_key="Red|PLA Basic"),
+              package_mode(5, 0.08, 7, threshold=2.5), package_mode(10, 0.04, 3), {"color_layers": "x"}]}))
+put("Custom/pkg_nomodes.msgpack", pack({"channel_keys": KEYS4, "modes": [{"num_candidates": 0, "pred_lab": b""}]}))
+put("Custom/pkg_selected.msgpack", pack({
+    "scope": {"vendor": "BambuLab", "material_type": "PLA"}, "channel_keys": KEYS4,
+    "selected_db_paths": ["lut-preset/Custom/missing.json", "", "assets/native_sources/ChromaPrint3D/data/dbs/PLA/BambuLab/RYBW_008_5L.json"],
+    "modes": [package_mode(5, 0.08, 2)]}))
+# Reads the bundled data of upstream (assets/native_sources), which is not copied: its channel keys find the
+# bundled stage model and ColorDBs. Only digests of the results are stored.
+bundled = msgpack.unpackb((UPSTREAM / "assets/native_sources/ChromaPrint3D/data/model_packs/bambulab_pla.msgpack").read_bytes(), raw=False)
+put("Custom/pkg_bambu.msgpack", pack({
+    "scope": {"vendor": "BambuLab", "material_type": "PLA"}, "channel_keys": bundled["channel_keys"],
+    "modes": [package_mode(5, 0.08, 4)]}))
+put("Custom/pkg_bambu_other.msgpack", pack({
+    "scope": {"vendor": "BambuLab", "material_type": "PLA"}, "channel_keys": KEYS4, "modes": [package_mode(5, 0.08, 4)]}))
+
 LUTManager.LUT_PRESET_DIR = str(ROOT)
 LUTManager.invalidate_preset_cache()
 
@@ -164,10 +206,18 @@ def array(value: np.ndarray | None) -> Any:
 def local(text: str) -> str:
     """Upstream stores resolved absolute paths. Keep them relative to the library, like the paths of the Web
     library ("lut-preset/..."), so that no local folder ends up in the fixture."""
-    prefix = json.dumps(str(OUT) + "/", ensure_ascii=False)[1:-1]
-    result = text.replace(prefix, "")
+    result = text
+    # Bundled data keeps its path inside upstream ("assets/native_sources/..."), like the Web static data.
+    for root in (OUT, UPSTREAM.resolve()):
+        result = result.replace(json.dumps(str(root) + "/", ensure_ascii=False)[1:-1], "")
     assert "/Users/" not in result and "/private/" not in result, "an absolute path is left"
     return result
+
+
+def metadata_text(meta: Any) -> Any:
+    """The JSON text, or its SHA-256 when the runtime package of a large model package makes it long."""
+    text = local(json.dumps(meta.to_dict(), ensure_ascii=False, default=lambda value: {"$bytes": value.hex()}))
+    return text if len(text) < 100_000 else {"sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "length": len(text)}
 
 
 def attempt(function: Callable[[], Any]) -> Any:
@@ -183,7 +233,7 @@ for path in sorted(str(p) for p in ROOT.rglob("*") if p.is_file()):
     display = Path(path).stem
     loads[relative(path)] = {
         "mode": attempt(lambda: LUTManager.infer_color_mode(display, path)),
-        "load": attempt(lambda: (lambda r, s, m: {"rgb": array(r), "stacks": array(s), "metadata": local(json.dumps(m.to_dict(), ensure_ascii=False))})(
+        "load": attempt(lambda: (lambda r, s, m: {"rgb": array(r), "stacks": array(s), "metadata": metadata_text(m)})(
             *LUTManager.load_lut_with_metadata(path))),
     }
 
