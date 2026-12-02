@@ -119,6 +119,23 @@ describe("saved projects", () => {
     expect(compareSlicedProjects(await open(), wrong)[0]).toMatch(/^Metadata\/plate_1\.gcode\.md5/);
   });
 
+  it("only ignores the random UUIDs of the parts in the model settings", async () => {
+    const settings = (change: (text: string) => string) => open((p) => {
+      const text = new TextDecoder().decode(p.files.get("Metadata/model_settings.config"));
+      p.files.set("Metadata/model_settings.config", encode(change(text)));
+    });
+    const uuid = (value: string) => (text: string) =>
+      text.replace('<part id="2" subtype="normal_part"', `<part id="2" subtype="normal_part" uuid="${value}"`);
+    const [a, b] = [
+      await settings(uuid("d19cede4-d6e1-4f93-8e42-6172b76a12c0")),
+      await settings(uuid("4ea86792-c585-4560-9b98-240fcc8a1c7a")),
+    ];
+    expect(compareSlicedProjects(a, b)).toEqual([]);
+    expect(compareSlicedProjects(a, await settings((text) => uuid("d19cede4-d6e1-4f93-8e42-6172b76a12c0")(text)
+      .replace('subtype="normal_part"', 'subtype="modifier_part"')))).not.toEqual([]);
+    expect(compareSlicedProjects(a, await settings((text) => text.replace("<plate>", "<plate> ")))).not.toEqual([]);
+  });
+
   it("only ignores the run times and memory in result.json", () => {
     const result = (text: string): string => normalizeResult(text);
     const first = '{"return_code":0,"times":{"export_time":1},"peak_rss_mb":4.5,"sliced_plates":[{"id":1,"times":{"sliced_time":9},"filament_change_times":10}]}';

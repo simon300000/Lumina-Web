@@ -151,7 +151,8 @@ export function compareInputWithSliced(input: SavedProject, sliced: SavedProject
  * The original's and Web's project after the same steps. Every file must be the same, except:
  * - the G-code, which `compareGcode` compares, and its MD5 file, which must match its own G-code;
  * - PNG files, whose decoded pixels must be the same;
- * - the values of CreationDate and ModificationDate in 3D/3dmodel.model.
+ * - the values of CreationDate and ModificationDate in 3D/3dmodel.model;
+ * - the random UUIDs of the parts in Metadata/model_settings.config, which Bambu Studio makes when it saves.
  */
 export function compareSlicedProjects(a: SavedProject, b: SavedProject): string[] {
   const problems: string[] = [];
@@ -165,9 +166,12 @@ export function compareSlicedProjects(a: SavedProject, b: SavedProject): string[
         createHash("sha256").update(image.data as Uint8Array).digest("hex");
     }
     const text = Buffer.from(data).toString("latin1");
-    return name === "3D/3dmodel.model"
-      ? text.replace(/(<metadata name="(?:CreationDate|ModificationDate)">)[^<]*(?=<)/g, "$1")
-      : text;
+    if (name === "3D/3dmodel.model") {
+      return text.replace(/(<metadata name="(?:CreationDate|ModificationDate)">)[^<]*(?=<)/g, "$1");
+    }
+    // Bambu Studio gives every part a new random UUID when it saves.
+    if (name === MODEL_SETTINGS_PATH) return text.replace(/(<part [^>]*\buuid=")[0-9a-f-]{36}(?=")/g, "$1");
+    return text;
   };
   for (const [name, data] of a.files) {
     const other = b.files.get(name);
