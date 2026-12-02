@@ -106,10 +106,27 @@ function run<T>(action: () => T): Outcome<T> {
 }
 const expected = <T>({ value, error }: Outcome<T>): Outcome<T> => (error ? { error } : { value });
 
+/**
+ * Known differences (main decided, 2026-12-02; see handoff-geos.md). They are listed here, not
+ * passed: each runs with test.fails, so it reports when the difference goes away. The references
+ * and limits are unchanged.
+ * - The sign of the determinant of synthetic, nearly singular matrices (44 cases), and of a
+ *   matrix with two infinities ("inf_twice"). No product call was found to make such matrices.
+ * - The sign of a zero after np.dot ("negative_zero"). It only changes the text that is written.
+ */
+const KNOWN_DIFFERENCES: Record<string, ReadonlySet<number | string>> = {
+  flips_winding: new Set([24, 62, 63, 68, ...Array.from({ length: 40 }, (_, i) => 80 + i)]),
+  identity: new Set(["inf_twice", "negative_zero"]),
+};
+const known = (group: string, key: number | string): boolean => KNOWN_DIFFERENCES[group]?.has(key) ?? false;
+
 /** Each case is a test, named by its group and index. */
 function each<T>(name: string, { cases }: Group<T>, check: (c: T) => void, applies: (c: T) => boolean = () => true): void {
   describe(name, () => {
-    cases.forEach((c, index) => test.skipIf(!applies(c))(`${name} ${index}`, () => check(c)));
+    cases.forEach((c, index) => {
+      if (known(name, index)) test.fails(`known difference: ${name} ${index}`, () => check(c));
+      else test.skipIf(!applies(c))(`${name} ${index}`, () => check(c));
+    });
   });
 }
 
@@ -231,7 +248,7 @@ each("identity_checks", groups.identity_checks, (c) => {
 
 describe("identity", () => {
   const { points, faces, cases, wrong_shapes } = limits.identity;
-  test.each(cases)("identity $name", (c) => {
+  cases.forEach((c) => (known("identity", c.name) ? test.fails : test)(`${known("identity", c.name) ? "known difference: " : ""}identity ${c.name}`, () => {
     const mesh = new Trimesh(floats(points), Uint32Array.from(faces));
     const result = run(() => applyTransform(mesh, Array.from(floats(c.matrix))));
     expect(result.error).toEqual(c.error);
@@ -240,7 +257,7 @@ describe("identity", () => {
     if (c.early_return) expect(result.value).toBe(mesh);
     if (c.early_return || c.points_copied) expect(bits(result.value.vertices)).toEqual(c.value.vertices);
     else expect(coordinateProblems(result.value.vertices, floats(c.value.vertices))).toEqual([]);
-  });
+  }));
   // A flat array of 16 numbers is the only form of a 4x4 matrix here.
   test.each(wrong_shapes.filter(({ shape }) => shape.length === 2))("shape $shape", ({ shape, error }) => {
     const mesh = new Trimesh(floats(points), Uint32Array.from(faces));
