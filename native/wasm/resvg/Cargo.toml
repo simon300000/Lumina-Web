@@ -1,0 +1,21 @@
+# The resvg that resvg-py 0.5.0 uses, with the same versions of all crates (Cargo.lock comes from its
+# source package). Without `system-fonts` and `memmap-fonts`: WebAssembly has no files. Fonts are passed in.
+[package]
+name = "lumina-resvg"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+resvg = { version = "=0.48.1", default-features = false, features = ["raster-images", "svgz", "text"] }
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = 3
+panic = "abort"
+strip = true
