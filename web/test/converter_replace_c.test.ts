@@ -21,6 +21,17 @@ import { Image } from "../src/lib/pillow_image";
 import { initImageCodec, openImageAsync } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
 
+// As tools/oracle/gen_converter_replace_c.py:152-156 (fake_generate_segmented_glb): the segmented GLB raises
+// NotImplementedError, so the references have no GLB and color_contours is null.
+vi.mock("../src/core/pipeline/s11_glb_preview", async (importOriginal) => {
+  const { NotImplementedError } = await import("../src/engine/errors");
+  return {
+    ...(await importOriginal<typeof import("../src/core/pipeline/s11_glb_preview")>()),
+    generateSegmentedGlb: async () => {
+      throw new NotImplementedError("generate_segmented_glb is not ported yet");
+    },
+  };
+});
 vi.mock("../src/core/converter", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/core/converter")>()),
   generatePreviewCached: vi.fn(),
