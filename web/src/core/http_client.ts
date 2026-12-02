@@ -18,9 +18,9 @@ registerError("httpx.HTTPError", HTTPError);
 
 /** `raise_for_status()` failure. `message` has the two lines httpx writes. */
 export class HTTPStatusError extends HTTPError {
-  readonly response: { status_code: number; headers: Headers; url: string };
+  readonly response: { status_code: number; headers: Headers; url?: string };
 
-  constructor(message: string, response: { status_code: number; headers: Headers; url: string }) {
+  constructor(message: string, response: { status_code: number; headers: Headers; url?: string }) {
     super(message);
     this.response = response;
   }

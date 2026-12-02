@@ -5,6 +5,7 @@
  * ported. Only included with `LUMINA_E2E=1`, and only used after a test calls the route. The browser tests
  * install `.npy` LUTs, so the loaders of other formats are not needed and fail.
  */
+import { startMaterialSyncAutoRefreshTasks } from "../material_sync_scheduler";
 import { snapshotActivity } from "../../core/public_catalog";
 import { lutRegistryUrl } from "../../core/public_resources";
 import { setMaterialLutSynthesis } from "../../core/single_stage/material_ports";
@@ -64,6 +65,12 @@ export function createE2eRegistryRouter(): APIRouter {
     });
     setLutRouter({ invalidateLutDetailsServiceCache: () => undefined }); // The LUT details are not ported yet.
     setMaterialLutSynthesis({ loadMaterialParams: notNeeded, validateStageASolverParameters });
+    return { ok: true };
+  });
+
+  /** The test builds do not refresh the public catalogs by themselves (see `global-setup.ts`). Start it like the engine does. */
+  router.post("/start-refresh", {}, async () => {
+    await startMaterialSyncAutoRefreshTasks();
     return { ok: true };
   });
 

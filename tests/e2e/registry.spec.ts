@@ -9,7 +9,6 @@
 import { crc32, deflateSync } from "node:zlib";
 import { writeZip } from "../../web/src/lib/zip";
 import { api, expect, openApp, test as base, type Page, type Site } from "./fixtures";
-import { LocalProxy, withLocalProxy } from "./local_proxy";
 import {
   LUT_CATALOG, LUT_FILE, LUT_ID, LUT_MANIFEST, MATERIAL_CATALOG, MATERIAL_ID, MIB, Mirror, type Reply, type Resource,
   declareSize, lutEntries, makeLut, makeMaterial, materialFiles, publish, publishPreview, sha256, withPackage,
@@ -20,37 +19,16 @@ const STREAM_BYTES = 1024 * MIB;
 /** It may send this much more than the limit of the app: data that is already on its way, in all buffers. */
 const IN_FLIGHT_BYTES = 64 * MIB;
 
-/** An engine starts with the default source, before a test can select the mirror. The proxy refuses this. */
-const DEFAULT_HOST = "raw.githubusercontent.com";
-const LOCAL_HOSTS = ["127.0.0.1", "localhost"];
 
-const test = base.extend<{ mirror: Mirror; onlyLocal: void }, { localProxy: LocalProxy }>({
+const test = base.extend<{ mirror: Mirror }>({
   // eslint-disable-next-line no-empty-pattern
-  localProxy: [async ({}, use) => {
-    const proxy = new LocalProxy();
-    await proxy.start();
-    await use(proxy);
-    await proxy.stop();
-  }, { scope: "worker" }],
-  launchOptions: [async ({ launchOptions, browserName, localProxy }, use) => {
-    await use(withLocalProxy(browserName, launchOptions, localProxy.url));
-  }, { scope: "worker" }],
-  onlyLocal: [async ({ context, localProxy }, use) => {
-    const others = new Set<string>();
-    context.on("request", (request) => {
-      const { protocol, hostname } = new URL(request.url());
-      if (/^https?:$/.test(protocol) && ![...LOCAL_HOSTS, DEFAULT_HOST].includes(hostname)) others.add(request.url());
-    });
-    await use();
-    const refused = localProxy.takeRefused().filter((request) => request !== `CONNECT ${DEFAULT_HOST}:443`);
-    expect(refused, "only the default source may be requested before the mirror is selected").toEqual([]);
-    expect([...others], "requests to other hosts").toEqual([]);
-  }, { auto: true }],
-  // eslint-disable-next-line no-empty-pattern
-  mirror: async ({}, use) => {
+  mirror: async ({ localProxy }, use) => {
     const mirror = new Mirror();
     await mirror.start();
+    // The page reaches the mirror through the proxy of the shared fixtures.
+    localProxy.allowedPorts.add(mirror.port);
     await use(mirror);
+    localProxy.allowedPorts.delete(mirror.port);
     await mirror.stop();
   },
 });
@@ -361,6 +339,8 @@ test("redirects are not followed", async ({ page, site, mirror }) => {
   expect((await lutCatalog(page)).status, "a redirected LUT catalog without an old one").toBe(502);
   expect((await materialCatalog(page)).status, "a redirected material catalog without an old one").toBe(502);
 
+  for (const path of [LUT_CATALOG, MATERIAL_CATALOG]) mirror.files.set(path, originals.get(path)!);
+  await refreshCatalogs(page);
   for (const { path } of [lut, material]) redirect(path, originals.get(path)!);
   expect(await installLut(page), "redirected LUT package").toMatchObject(lutError(502, /^Failed to download LUT package: /));
   expect(await installMaterial(page, material), "redirected material package").toMatchObject(NETWORK_ERROR);
@@ -720,6 +700,11 @@ test("only checks the catalogs at the start and every 6 hours, and never install
   publish(mirror, [makeLut(2)], [makeMaterial(2)]);
   mirror.requests.length = 0;
   await reopen(page, site);
+  // The test builds do not refresh by themselves: turn the original defaults on, then start like the engine.
+  await ok(page, "PUT", "/api/e2e/env", {
+    LUMINA_MATERIAL_SYNC_STARTUP_REFRESH: null, LUMINA_MATERIAL_SYNC_REFRESH_INTERVAL_S: null,
+  });
+  await ok(page, "POST", "/api/e2e/registry/start-refresh");
   const requested = async (checks: number, message: string) => {
     await expect.poll(() => mirror.count(MATERIAL_CATALOG), { message, timeout: 10_000 }).toBe(checks);
     // The page may still use the LUT catalog that was saved before the reload.
@@ -751,8 +736,9 @@ test("only checks the catalogs at the start and every 6 hours, and never install
  * connection, so the old catalog is returned. This test states the upstream behaviour and fails today. It only runs
  * with `LUMINA_KNOWN_DIFFERENCES=1` so that the normal suite stays usable; see handoff-registry.md.
  */
-test("a redirected catalog is an error even when an old one exists (known difference)", async ({ page, site, mirror }) => {
-  test.skip(!process.env.LUMINA_KNOWN_DIFFERENCES, "known difference, see handoff-registry.md");
+// A skipped test must not start the browser, so the choice is made here.
+const knownDifference = process.env.LUMINA_KNOWN_DIFFERENCES ? test : test.skip;
+knownDifference("a redirected catalog is an error even when an old one exists (known difference)", async ({ page, site, mirror }) => {
   const redirect = (path: string, target: Reply) => {
     mirror.files.set(`/moved${path}`, target);
     mirror.files.set(path, { status: 302, headers: { Location: `${mirror.url()}/moved${path}` } });

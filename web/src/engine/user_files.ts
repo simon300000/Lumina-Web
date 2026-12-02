@@ -16,8 +16,8 @@
  *
  * Limits: Times always increase in one thread, but a thread does not know the times of the others. Two tabs
  * that change directories at the same moment can record equal or reversed times. So can a new session
- * after the system clock was set back, a browser that reduces the precision of its clock, and an open tab
- * after the computer was asleep, if the browser stops `performance.now()` during that time. Directories with
+ * after the system clock was set back, and a browser that reduces the precision of its clock. Like a file's
+ * `mtime`, the times follow the system clock. Directories with
  * equal times keep the order of their paths, while upstream keeps the order of the file system.
  */
 import { pyCasefold } from "../lib/py_builtins";
@@ -66,7 +66,7 @@ let lastDirectoryTime = 0;
 
 /** The current time for a directory, in seconds. It is always later than the last one of this thread. */
 export function nextDirectoryTime(): number {
-  const now = (performance.timeOrigin + performance.now()) / 1000;
+  const now = Date.now() / 1000;
   lastDirectoryTime = now > lastDirectoryTime ? now : lastDirectoryTime + 1e-6;
   return lastDirectoryTime;
 }

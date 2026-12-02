@@ -25,7 +25,7 @@
  *      compared with the same changes to a `MaterialTree`. The route needs its own tests.
  *    - `NOT_REPEATED` gives the reason for every other step that is not repeated.
  *    Every step and order of the reference is either compared or in one of these lists.
- * 2. A new time is the time of the high resolution clock in seconds. If this is not later than the last time
+ * 2. A new time is the system clock (`Date.now()`) in seconds, like the `mtime` of a file (changed from `performance.now()` by the coordinator after the first tests were written). If this is not later than the last time
  *    of the same thread, it is the last time + 1e-6. So directories that are changed one after another in one
  *    thread, also within one moment, have strictly increasing times, in the order of the changes.
  *    Threads (tabs) do not share the last time. If their clocks agree and continue, the order is that of the
@@ -201,14 +201,11 @@ function expectIncreasing(values: number[]): void {
 }
 
 beforeEach(async () => {
-  vi.useFakeTimers({ toFake: ["Date"], now: NOW });
   Object.assign(clock, { timeOrigin: clock.timeOrigin + 86_400_000, elapsed: 5000.5, tick: 0 });
-  vi.stubGlobal("performance", {
-    timeOrigin: clock.timeOrigin,
-    now: () => {
-      clock.elapsed += clock.tick;
-      return clock.elapsed;
-    },
+  // The system clock (`Date.now()`), also with the fractions of a millisecond that the tests use.
+  vi.spyOn(Date, "now").mockImplementation(() => {
+    clock.elapsed += clock.tick;
+    return clock.timeOrigin + clock.elapsed;
   });
   vi.stubGlobal("fetch", () => Promise.reject(new Error("These tests do not use the network")));
   await db.transaction(["user_files", "material_dir_times", "kv", "catalog_cache"], "readwrite", async (tx) => {
@@ -721,8 +718,6 @@ describe("time values", () => {
     clock.elapsed += 8000;
     await writeMaterial("丁");
     expect(await times("丁")).toEqual([clockSeconds()]);
-    // The high resolution clock is used, and not `Date`.
-    vi.setSystemTime(NOW + 1e12);
     clock.elapsed += 0.5;
     await writeMaterial("戊");
     expect(await times("戊")).toEqual([clockSeconds()]);

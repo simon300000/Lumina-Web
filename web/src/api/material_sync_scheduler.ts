@@ -5,14 +5,16 @@
 /**
  * Background refresh of the public catalogs. It only refreshes the catalogs: installing a package stays an explicit
  * action. It runs inside the engine Worker of an open page, once at start and then every 6 hours, as long as the page
- * lives (a closed page cannot run it). The environment variables of upstream
- * (`LUMINA_MATERIAL_SYNC_STARTUP_REFRESH`, `LUMINA_MATERIAL_SYNC_REFRESH_INTERVAL_S`) do not exist in a browser, so the
- * defaults apply whenever a source URL is configured. The refresh lock is a Web Lock (`tryLock`): when another open
+ * lives (a closed page cannot run it). The two variables of upstream
+ * (`LUMINA_MATERIAL_SYNC_STARTUP_REFRESH`, `LUMINA_MATERIAL_SYNC_REFRESH_INTERVAL_S`) are read with `getEnv`, so they
+ * can only come from the build (`VITE_<NAME>`) or a test; normally the defaults apply. The refresh lock is a Web Lock (`tryLock`): when another open
  * tab is refreshing, this tab skips the run like `_REFRESH_LOCK.acquire(blocking=False)`.
  */
 import { listMaterialRegistryCatalog } from "../core/single_stage";
 import { lutRegistryUrl, materialRegistryUrl } from "../core/public_resources";
 import { tryLock } from "../engine/db";
+import { pyFloatFromString, pyStrip } from "../lib/py_builtins";
+import { getEnv } from "./environ";
 import { OSError, PyTypeError, RuntimeError, ValueError } from "../engine/errors";
 import { fetchRemoteCatalog } from "./services/lut_registry_sync";
 import { getLogger } from "./structured_logging";
@@ -21,6 +23,8 @@ const log = getLogger("api.material_sync_scheduler");
 type Dict = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 const DEFAULT_REFRESH_INTERVAL_S = 6 * 60 * 60;
+const FALSE_VALUES = new Set(["0", "false", "no", "off"]);
+const TRUE_VALUES = new Set(["1", "true", "yes", "on"]);
 
 async function materialRegistryUrlConfigured(): Promise<boolean> {
   return Boolean((await materialRegistryUrl()) || (await lutRegistryUrl()));
@@ -40,13 +44,26 @@ async function checkResourceCatalogs(): Promise<Dict> {
 }
 
 /** Whether app startup should trigger one refresh. */
-export function materialSyncStartupRefreshEnabled(): Promise<boolean> {
-  return materialRegistryUrlConfigured();
+export async function materialSyncStartupRefreshEnabled(): Promise<boolean> {
+  const raw = getEnv("LUMINA_MATERIAL_SYNC_STARTUP_REFRESH");
+  if (raw === undefined || !pyStrip(raw)) return materialRegistryUrlConfigured();
+  const normalized = pyStrip(raw).toLowerCase();
+  if (FALSE_VALUES.has(normalized)) return false;
+  return TRUE_VALUES.has(normalized);
 }
 
 /** The periodic refresh interval in seconds; 0 when disabled. */
 export async function materialSyncRefreshIntervalS(): Promise<number> {
-  return (await materialRegistryUrlConfigured()) ? DEFAULT_REFRESH_INTERVAL_S : 0;
+  const raw = getEnv("LUMINA_MATERIAL_SYNC_REFRESH_INTERVAL_S");
+  if (raw === undefined || !pyStrip(raw)) return (await materialRegistryUrlConfigured()) ? DEFAULT_REFRESH_INTERVAL_S : 0;
+  let interval: number;
+  try {
+    interval = pyFloatFromString(raw);
+  } catch (error) {
+    if (error instanceof ValueError) return 0;
+    throw error;
+  }
+  return interval > 0 ? interval : 0;
 }
 
 /** Run one non-overlapping public resource catalog check. Null when skipped or failed. */

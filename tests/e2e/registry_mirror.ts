@@ -41,7 +41,7 @@ export class Mirror {
   readonly files = new Map<string, Reply>();
   cors = true;
   /** Keeps the same address while the server is stopped. */
-  private port = 0;
+  port = 0;
   private server: Server | null = null;
 
   /** `127.0.0.1` is another site than the app (`localhost`). */

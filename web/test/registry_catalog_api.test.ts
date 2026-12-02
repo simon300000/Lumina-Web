@@ -12,6 +12,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import * as db from "../src/engine/db";
 import { handleRequest } from "../src/api/app";
+import { resetEnv, setEnv } from "../src/api/environ";
 import * as scheduler from "../src/api/material_sync_scheduler";
 import { SOURCES_KEY, effectivePreferences, saveSourcePreferences, sourceSettingsStatus } from "../src/core/resource_sources";
 import { OSError } from "../src/engine/errors";
@@ -40,7 +41,10 @@ beforeEach(async () => {
   startServer();
   logs.length = 0;
 });
-afterEach(stopServer);
+afterEach(() => {
+  resetEnv();
+  return stopServer();
+});
 
 async function call(method: string, path: string, body: unknown = null): Promise<{ status: number; body: unknown }> {
   const request: EngineRequest = {
@@ -150,6 +154,9 @@ describe("material_sync_scheduler", () => {
   });
 
   test("schedule: at the start and 6 hours after each run", async () => {
+    // The vitest configuration turns the refresh off; this test needs the defaults of the original.
+    setEnv("LUMINA_MATERIAL_SYNC_STARTUP_REFRESH", null);
+    setEnv("LUMINA_MATERIAL_SYNC_REFRESH_INTERVAL_S", null);
     expect(await scheduler.materialSyncStartupRefreshEnabled()).toBe(schedule.startup);
     expect(await scheduler.materialSyncRefreshIntervalS()).toBe(Number(schedule.interval_s));
     const interval = Number(schedule.interval_s) * 1000;
