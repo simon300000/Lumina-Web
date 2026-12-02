@@ -1,0 +1,26 @@
+{
+ "about": "How the web port of the ColorChecker calibration (core/colorchecker/{calibration_core (imported parts), color_metrics, color_models, sampling, gray_normalization, diagnostics, reference, pipeline, detection, strict_pipeline, api}.py and core/colorchecker_adapter.py) is compared with upstream ec3df716 in the arm64 oracle. Written and committed before the references and the code. Tolerances are fixed here and are not changed after the web results are seen.",
+ "scope": "Only what the routes /colorchecker-references, -reference-normalize, -warp-preview, -detect-chart, -calibrate, -release, -confirm and -touch reach. Not ported: reference_import.py (the frontend parses xlsx itself; no route imports it), and the calibration_core functions main excluded (_refine_with_delta_e, compute_calibration_profile, calibrate_with_grid_search, apply_profile_to_linear, compute_ccm_from_colorchecker, solve_gray_axis and what only they use).",
+ "inputs": "Synthetic photos made by tools/oracle/gen_colorchecker.py: a 24-patch chart with the dafan sRGB values on a dark board, warped into a textured scene with a perspective, an illumination gradient, a colour cast and Gaussian noise. No outside images. The RAW strict pipeline gets a synthetic linear image ((u8 / 255) * per-channel gain, all float32), passed in place of the RAW decoder output.",
+ "E": [
+  "list_brand_summaries, DEFAULT_REFERENCE_ID, and the route summary mapping",
+  "normalize_reference: patch indexes, labels, sRGB integers, warnings, source; error class and message for every invalid input",
+  "generate_patch_points and orient_patch_points for both layouts and all orientations",
+  "detection: detected, patchOrientation, mode, reason, candidateCount",
+  "calibration: every string (warnings, reasons, model names, feature names), boolean, key set and list length of the report and display summary; patch_points",
+  "error class and message of failures (insufficient valid patches, invalid options)"
+ ],
+ "N": {
+  "lstsq_and_fit_color_model": "coefficients: |a - b| <= 1e-9 * max(1, |b|). np.linalg.lstsq uses LAPACK dgelsd in Accelerate; the port solves the same minimum-norm problem with a Jacobi SVD.",
+  "color_metrics": "Lab, deltaE76/94/2000, delta_lch on float64: |a - b| <= 1e-9 * max(1, |b|). srgb_to_linear / linear_to_srgb of calibration_core (float32): equal or 1 float32 ulp.",
+  "sample_patch": "float values |a - b| <= 1e-12 * max(1, |b|); pixel_count, rejected_pixel_count and bounds equal.",
+  "gray_normalization": "float values |a - b| <= 1e-9 * max(1, |b|); enabled and failures equal.",
+  "detection_numbers": "corners |dx|, |dy| <= 0.02 px; confidence |d| <= 2e-4; score |d| <= 2e-6.",
+  "report_numbers": "Every number in the calibration report and display summary: |a - b| <= 2e-4 + 1e-6 * |b| (values are rounded to 4-8 digits upstream, so a last-digit flip is allowed). Under keys measured_sRGB, corrected_sRGB: |a - b| <= 1.",
+  "warped_preview": "warp_colorchecker_preview uint8 pixels (decoded from the PNG): max channel difference 1, at most 0.1% of channels differ.",
+  "calibrated_image": "Full calibrated BGR uint8 image: max channel difference 1, at most 0.5% of channels differ (float32 pow and the final truncation to uint8).",
+  "overlay": "Overlay image (drawn rectangles and text on the calibrated preview): at most 1% of channels differ, by any amount."
+ },
+ "not_compared": "PNG and JPEG bytes (pixels are compared instead), log records, timings.",
+ "known_differences": "Each one becomes a skipped test named 'known differences: ...' plus a normal test that checks the list of differing items equals the list in the test file."
+}
