@@ -127,13 +127,14 @@ describe("raster", () => {
       .toBe("[S03] x");
     const optional = await runRasterPipeline({}, s01, steps({ S04: () => { throw new NotPortedError("x"); } }).list);
     expect(optional.error).toBeUndefined();
-    expect((await runRasterPipeline({})).error).toMatch(/^\[S01\] S01 is not ported yet/);
+    // The default S01 is ported: a missing key is upstream's KeyError.
+    expect((await runRasterPipeline({})).error).toBe("[S01] 'image_path'");
   });
 });
 
 describe("preview", () => {
-  test("an unported step is a pipeline error", async () => {
-    expect((await runPreviewPipeline({})).error).toMatch(/^\[P01\] P01 is not ported yet/);
+  test("the default P01 is ported: a missing key is upstream's KeyError", async () => {
+    expect((await runPreviewPipeline({})).error).toBe("[P01] 'image_path'");
   });
 
   test("errors and the vector branch", async () => {

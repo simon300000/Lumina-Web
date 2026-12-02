@@ -181,8 +181,13 @@ describe("custom 3MF templates", () => {
     void PyFloat;
   });
 
-  it("requires an injected store", async () => {
+  it("uses the browser store when none is injected, and requires one without IndexedDB", async () => {
     templates.setTemplateStore(null);
-    await expect(templates.listTemplates()).rejects.toThrow(/Template store has not been set/);
+    if (typeof indexedDB === "undefined") {
+      await expect(templates.listTemplates()).rejects.toThrow(/Template store has not been set/);
+    } else {
+      expect(Array.isArray(await templates.listTemplates())).toBe(true);
+    }
+    templates.setTemplateStore(null);
   });
 });

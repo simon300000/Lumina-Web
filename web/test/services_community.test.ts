@@ -20,7 +20,7 @@ import { normalizeAttribution } from "../src/core/resource_attribution";
 import {
   type Bytes, PreparedContribution, type ResourceKind, contributionPackage, prepareContribution, prepareOwnedRevision,
 } from "../src/core/resource_contribution";
-import { type ParsedLut, setResourceContributionDeps } from "../src/core/resource_contribution_deps";
+import { setResourceContributionDeps } from "../src/core/resource_contribution_deps";
 import { transaction } from "../src/engine/db";
 import {
   DecompressionBombWarning, FileNotFoundError, KeyError, OSError, UnidentifiedImageError,
@@ -176,12 +176,6 @@ async function setUpLibrary(): Promise<void> {
     catalogMaterialSource: (row) => (row.test_source ?? null) as string | null,
     getLutPath: (key) => lutPaths.get(key) ?? null,
     getAllLutFiles: () => [...lutPaths],
-    parseLut(name) {
-      current = name;
-      return { rgb: null, ...recorded("luts", name, "parsed") } as unknown as ParsedLut;
-    },
-    filamentDisplay: () => recorded("luts", current, "filament_display"),
-    lutBoardPreview: () => recorded("luts", current, "lut_board_preview"),
     readInstalledLutIndex: () => ({ luts: world.luts }),
     safeIndexInstalledPath: (row) => row.installed_path ? `${LUT_DIR}/${String(row.installed_path)}` : null,
   });

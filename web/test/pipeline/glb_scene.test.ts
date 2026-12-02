@@ -22,7 +22,7 @@ import {
 } from "../../src/core/pipeline/s11_glb_preview.ts";
 import { readFileBytes, writeFile } from "../../src/engine/storage.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
-import { TextureVisuals, Trimesh } from "../../src/lib/trimesh.ts";
+import { type PBRMaterial, TextureVisuals, Trimesh } from "../../src/lib/trimesh.ts";
 import { checkWatertight, meshVolume } from "../../src/lib/trimesh_ops.ts";
 import { initEarcut } from "../../src/wasm/earcut.ts";
 import { initGeos } from "../../src/wasm/geos.ts";
@@ -95,7 +95,7 @@ describe("S11 scene", () => {
       if ("material" in g.visual) {
         expect(g.visual.dtype).toBe("|u1");
         expect(mesh.visual, name).toBeInstanceOf(TextureVisuals);
-        const { material } = mesh.visual as TextureVisuals;
+        const material = (mesh.visual as TextureVisuals).material as PBRMaterial;
         expect([material.name, [...material.baseColorFactor!]], name)
           .toEqual([g.visual.material, g.visual.base_color_factor]);
       } else {

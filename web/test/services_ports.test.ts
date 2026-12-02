@@ -82,7 +82,8 @@ describe("wirePorts()", () => {
     await expect(getLutPath("x")).resolves.toBeNull();
     await expect(loadTemplate("x")).rejects.toThrow("Invalid custom 3MF template ID");
     expect(typeof contributionDeps.getLutPath).toBe("function");
-    expect(() => contributionDeps.parseLut).toThrow(NotImplementedError);
+    expect(typeof contributionDeps.parseLut).toBe("function");
+    expect(() => contributionDeps.resolveSavedMaterialDir).toThrow(NotImplementedError);
   });
 });
 

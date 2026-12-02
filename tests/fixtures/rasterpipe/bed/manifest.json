@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_bed.py",
+ "source": "Upstream ec3df716 results (BedManager, bed rectangles, bed meshes, empty bed GLBs)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 109350,
+   "sha256": "7ffc49e0a2ffd4e32873e0831bcd50fc7a6375c7e1816a0e301be75f3e0e5038"
+  },
+  "cases.json": {
+   "bytes": 11762,
+   "sha256": "f4944a22986731c7f163237fa74ba69176f02b7264b3890e644b114f474de627"
+  }
+ }
+}

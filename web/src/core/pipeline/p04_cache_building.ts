@@ -9,16 +9,12 @@ import { PyFloat } from "../../lib/python_json";
 import type { ImageArray } from "../../lib/types";
 import { asUint8Image, copyValue, indexMismatch, setDefault, setItem, toImage } from "./pipeline_context";
 import { ensureQuantizedImageInCache } from "./pipeline_utils";
+import { BedManager } from "../../config/bed_manager";
 
 const log = getLogger("core.pipeline.p04_cache_building");
 
 const DEFAULT_GLB_MAX_MESHES = 128;
 
-/**
- * `config.BedManager.DEFAULT_BED` of upstream ec3df716 (config.py:501). config.py is not ported yet and
- * BedManager is not needed as a whole. Replace this with the constant of core/config when it exists.
- */
-const DEFAULT_BED = "256×256 mm";
 
 const MAX_SAFE = BigInt(Number.MAX_SAFE_INTEGER);
 
@@ -153,7 +149,7 @@ export function run<T extends Record<string, any>>(ctx: T): T {
     material_source: materialSource,
     backing_color_id: backingColorId,
     is_dark: isDark,
-    bed_label: DEFAULT_BED,
+    bed_label: BedManager.DEFAULT_BED,
     lut_metadata: lutMetadata,
     lut_match_info: pyGet(ctx, "lut_match_info"),
     // For merged LUTs, the corrected preview_colors and slot_names of P01.

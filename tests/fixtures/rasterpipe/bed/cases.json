@@ -1,0 +1,977 @@
+{
+ "trimesh": "5.2.2",
+ "bed_manager": {
+  "default_bed": "256×256 mm",
+  "choices": [
+   [
+    "180×180 mm",
+    "180×180 mm"
+   ],
+   [
+    "220×220 mm",
+    "220×220 mm"
+   ],
+   [
+    "256×256 mm",
+    "256×256 mm"
+   ],
+   [
+    "300×300 mm",
+    "300×300 mm"
+   ],
+   [
+    "400×400 mm",
+    "400×400 mm"
+   ]
+  ],
+  "all_bed_options": [
+   [
+    "Bambu Lab A1 mini",
+    180,
+    180,
+    "bambu-a1-mini"
+   ],
+   [
+    "Bambu Lab A1",
+    256,
+    256,
+    "bambu-a1"
+   ],
+   [
+    "Bambu Lab P1P",
+    256,
+    256,
+    "bambu-p1p"
+   ],
+   [
+    "Bambu Lab P1S",
+    256,
+    256,
+    "bambu-p1s"
+   ],
+   [
+    "Bambu Lab X1 Carbon",
+    256,
+    256,
+    "bambu-x1c"
+   ],
+   [
+    "Bambu Lab X1E",
+    256,
+    256,
+    "bambu-x1e"
+   ],
+   [
+    "Bambu Lab X2D",
+    256,
+    256,
+    "bambu-lab-x2d"
+   ],
+   [
+    "Bambu Lab A2L",
+    330,
+    320,
+    "bambu-lab-a2l"
+   ],
+   [
+    "Bambu Lab H2D",
+    350,
+    320,
+    "bambu-h2d"
+   ],
+   [
+    "Bambu Lab H2D Pro",
+    350,
+    320,
+    "bambu-h2d-pro"
+   ],
+   [
+    "Bambu Lab H2S",
+    340,
+    320,
+    "bambu-h2s"
+   ],
+   [
+    "Bambu Lab P2S",
+    256,
+    256,
+    "bambu-p2s"
+   ],
+   [
+    "Bambu Lab H2C",
+    330,
+    320,
+    "bambu-h2c"
+   ],
+   [
+    "Bambu Lab H3C",
+    330,
+    320,
+    "bambu-h3c"
+   ],
+   [
+    "Snapmaker U1",
+    270,
+    270,
+    "snapmaker-u1"
+   ],
+   [
+    "Elegoo Centauri Carbon 2",
+    256,
+    256,
+    "elegoo-cc2"
+   ],
+   [
+    "Anycubic Kobra 3 Max",
+    426,
+    420,
+    "anycubic-kobra-3-max"
+   ],
+   [
+    "Anycubic Kobra 3 V2",
+    255,
+    255,
+    "anycubic-kobra-3-v2"
+   ],
+   [
+    "Anycubic Kobra S1",
+    250,
+    250,
+    "anycubic-kobra-s1"
+   ],
+   [
+    "Anycubic Kobra S1 Max",
+    350,
+    350,
+    "anycubic-kobra-s1-max"
+   ],
+   [
+    "Anycubic Kobra X",
+    260,
+    260,
+    "anycubic-kobra-x"
+   ],
+   [
+    "Flashforge AD5X",
+    220,
+    220,
+    "flashforge-ad5x"
+   ],
+   [
+    "Flashforge Creator 5",
+    256,
+    256,
+    "flashforge-creator-5"
+   ],
+   [
+    "Flashforge Creator 5 Pro",
+    256,
+    256,
+    "flashforge-creator-5-pro"
+   ],
+   [
+    "Flashforge Guider 3 Ultra",
+    300,
+    330,
+    "flashforge-guider-3-ultra"
+   ],
+   [
+    "Flashforge Guider4",
+    300,
+    300,
+    "flashforge-guider4"
+   ],
+   [
+    "Flashforge Guider4 Pro",
+    300,
+    300,
+    "flashforge-guider4-pro"
+   ],
+   [
+    "Q2",
+    270,
+    270,
+    "qidi-q2"
+   ],
+   [
+    "Q2C",
+    270,
+    270,
+    "qidi-q2c"
+   ],
+   [
+    "X-Max 4",
+    390,
+    390,
+    "qidi-x-max-4"
+   ],
+   [
+    "X-Plus 5",
+    320,
+    320,
+    "qidi-x-plus-5"
+   ],
+   [
+    "180×180 mm",
+    180,
+    180,
+    null
+   ],
+   [
+    "220×220 mm",
+    220,
+    220,
+    null
+   ],
+   [
+    "256×256 mm",
+    256,
+    256,
+    null
+   ],
+   [
+    "300×300 mm",
+    300,
+    300,
+    null
+   ],
+   [
+    "400×400 mm",
+    400,
+    400,
+    null
+   ]
+  ],
+  "bed_size": [
+   [
+    "180×180 mm",
+    [
+     180,
+     180
+    ]
+   ],
+   [
+    "220×220 mm",
+    [
+     220,
+     220
+    ]
+   ],
+   [
+    "256×256 mm",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "300×300 mm",
+    [
+     300,
+     300
+    ]
+   ],
+   [
+    "400×400 mm",
+    [
+     400,
+     400
+    ]
+   ],
+   [
+    "Bambu Lab A1 mini",
+    [
+     180,
+     180
+    ]
+   ],
+   [
+    "Bambu Lab A1",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "Bambu Lab P1P",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "Bambu Lab P1S",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "Bambu Lab X1 Carbon",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "Bambu Lab X1E",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "Bambu Lab X2D",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "Bambu Lab A2L",
+    [
+     330,
+     320
+    ]
+   ],
+   [
+    "Bambu Lab H2D",
+    [
+     350,
+     320
+    ]
+   ],
+   [
+    "Bambu Lab H2D Pro",
+    [
+     350,
+     320
+    ]
+   ],
+   [
+    "Bambu Lab H2S",
+    [
+     340,
+     320
+    ]
+   ],
+   [
+    "Bambu Lab P2S",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "Bambu Lab H2C",
+    [
+     330,
+     320
+    ]
+   ],
+   [
+    "Bambu Lab H3C",
+    [
+     330,
+     320
+    ]
+   ],
+   [
+    "Snapmaker U1",
+    [
+     270,
+     270
+    ]
+   ],
+   [
+    "Elegoo Centauri Carbon 2",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "Anycubic Kobra 3 Max",
+    [
+     426,
+     420
+    ]
+   ],
+   [
+    "Anycubic Kobra 3 V2",
+    [
+     255,
+     255
+    ]
+   ],
+   [
+    "Anycubic Kobra S1",
+    [
+     250,
+     250
+    ]
+   ],
+   [
+    "Anycubic Kobra S1 Max",
+    [
+     350,
+     350
+    ]
+   ],
+   [
+    "Anycubic Kobra X",
+    [
+     260,
+     260
+    ]
+   ],
+   [
+    "Flashforge AD5X",
+    [
+     220,
+     220
+    ]
+   ],
+   [
+    "Flashforge Creator 5",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "Flashforge Creator 5 Pro",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "Flashforge Guider 3 Ultra",
+    [
+     300,
+     330
+    ]
+   ],
+   [
+    "Flashforge Guider4",
+    [
+     300,
+     300
+    ]
+   ],
+   [
+    "Flashforge Guider4 Pro",
+    [
+     300,
+     300
+    ]
+   ],
+   [
+    "Q2",
+    [
+     270,
+     270
+    ]
+   ],
+   [
+    "Q2C",
+    [
+     270,
+     270
+    ]
+   ],
+   [
+    "X-Max 4",
+    [
+     390,
+     390
+    ]
+   ],
+   [
+    "X-Plus 5",
+    [
+     320,
+     320
+    ]
+   ],
+   [
+    "unknown",
+    [
+     256,
+     256
+    ]
+   ],
+   [
+    "",
+    [
+     256,
+     256
+    ]
+   ]
+  ],
+  "compute_scale": [
+   [
+    180,
+    180,
+    6.666666666666667
+   ],
+   [
+    256,
+    256,
+    4.6875
+   ],
+   [
+    400,
+    400,
+    3.0
+   ],
+   [
+    350,
+    320,
+    3.4285714285714284
+   ],
+   [
+    320,
+    350,
+    3.4285714285714284
+   ],
+   [
+    250.5,
+    210,
+    4.790419161676646
+   ],
+   [
+    1,
+    1,
+    1200.0
+   ]
+  ]
+ },
+ "rects": [
+  {
+   "args": [
+    100,
+    200,
+    null,
+    null
+   ],
+   "result": {
+    "bed_total_w": 1246,
+    "bed_total_h": 1246,
+    "model_x": 449,
+    "model_y": 502,
+    "model_w": 393,
+    "model_h": 196
+   }
+  },
+  {
+   "args": [
+    100,
+    200,
+    60.0,
+    null
+   ],
+   "result": {
+    "bed_total_w": 1246,
+    "bed_total_h": 1246,
+    "model_x": 505,
+    "model_y": 530,
+    "model_w": 281,
+    "model_h": 140
+   }
+  },
+  {
+   "args": [
+    333,
+    17,
+    12.5,
+    "180×180 mm"
+   ],
+   "result": {
+    "bed_total_w": 1266,
+    "bed_total_h": 1266,
+    "model_x": 624,
+    "model_y": -216,
+    "model_w": 83,
+    "model_h": 1632
+   }
+  },
+  {
+   "args": [
+    1,
+    1,
+    0.0,
+    "400×400 mm"
+   ],
+   "result": {
+    "bed_total_w": 1230,
+    "bed_total_h": 1230,
+    "model_x": 629,
+    "model_y": 599,
+    "model_w": 1,
+    "model_h": 1
+   }
+  },
+  {
+   "args": [
+    480,
+    640,
+    255.9,
+    "300×300 mm"
+   ],
+   "result": {
+    "bed_total_w": 1240,
+    "bed_total_h": 1240,
+    "model_x": 128,
+    "model_y": 216,
+    "model_w": 1023,
+    "model_h": 767
+   }
+  },
+  {
+   "args": [
+    50,
+    50,
+    -3.0,
+    "unknown"
+   ],
+   "result": {
+    "bed_total_w": 1246,
+    "bed_total_h": 1246,
+    "model_x": 597,
+    "model_y": 551,
+    "model_w": 98,
+    "model_h": 98
+   }
+  },
+  {
+   "args": [
+    7,
+    9,
+    1000.0,
+    "220×220 mm"
+   ],
+   "result": {
+    "bed_total_w": 1254,
+    "bed_total_h": 1254,
+    "model_x": -2073,
+    "model_y": -1521,
+    "model_w": 5454,
+    "model_h": 4242
+   }
+  },
+  {
+   "args": [
+    120,
+    90,
+    80.0,
+    "Bambu Lab A1 mini"
+   ],
+   "result": {
+    "bed_total_w": 1266,
+    "bed_total_h": 1266,
+    "model_x": 399,
+    "model_y": 244,
+    "model_w": 533,
+    "model_h": 711
+   }
+  },
+  {
+   "args": [
+    120,
+    90,
+    80.0,
+    "Bambu Lab A1"
+   ],
+   "result": {
+    "bed_total_w": 1246,
+    "bed_total_h": 1246,
+    "model_x": 458,
+    "model_y": 350,
+    "model_w": 375,
+    "model_h": 500
+   }
+  },
+  {
+   "args": [
+    120,
+    90,
+    80.0,
+    "Bambu Lab P1P"
+   ],
+   "result": {
+    "bed_total_w": 1246,
+    "bed_total_h": 1246,
+    "model_x": 458,
+    "model_y": 350,
+    "model_w": 375,
+    "model_h": 500
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "args": [
+    180,
+    180,
+    true
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "d5e9dd30ac0060d5",
+     "dtype": "<f8",
+     "shape": [
+      68,
+      3
+     ]
+    },
+    "faces": {
+     "array": "4e3253f2788597dc",
+     "dtype": "<i8",
+     "shape": [
+      66,
+      3
+     ]
+    },
+    "uv": {
+     "array": "d4923215d87cbfa8",
+     "dtype": "<f8",
+     "shape": [
+      68,
+      2
+     ]
+    },
+    "texture": {
+     "array": "42083f65a8a33d94",
+     "dtype": "|u1",
+     "shape": [
+      720,
+      720,
+      3
+     ]
+    },
+    "texture_mode": "RGB"
+   }
+  },
+  {
+   "args": [
+    256,
+    256,
+    false
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "9f2cdaad845ec2cb",
+     "dtype": "<f8",
+     "shape": [
+      68,
+      3
+     ]
+    },
+    "faces": {
+     "array": "4e3253f2788597dc",
+     "dtype": "<i8",
+     "shape": [
+      66,
+      3
+     ]
+    },
+    "uv": {
+     "array": "a862d57dc3c6c04f",
+     "dtype": "<f8",
+     "shape": [
+      68,
+      2
+     ]
+    },
+    "texture": {
+     "array": "66e94cb9aed69c47",
+     "dtype": "|u1",
+     "shape": [
+      1024,
+      1024,
+      3
+     ]
+    },
+    "texture_mode": "RGB"
+   }
+  },
+  {
+   "args": [
+    350,
+    320,
+    true
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "8f1c350f6c0f0cf2",
+     "dtype": "<f8",
+     "shape": [
+      68,
+      3
+     ]
+    },
+    "faces": {
+     "array": "4e3253f2788597dc",
+     "dtype": "<i8",
+     "shape": [
+      66,
+      3
+     ]
+    },
+    "uv": {
+     "array": "e7c523ad6c116f76",
+     "dtype": "<f8",
+     "shape": [
+      68,
+      2
+     ]
+    },
+    "texture": {
+     "array": "4f3d7034efba87f8",
+     "dtype": "|u1",
+     "shape": [
+      1280,
+      1400,
+      3
+     ]
+    },
+    "texture_mode": "RGB"
+   }
+  },
+  {
+   "args": [
+    220,
+    250,
+    false
+   ],
+   "mesh": {
+    "vertices": {
+     "array": "fae74b8a88a30d3f",
+     "dtype": "<f8",
+     "shape": [
+      68,
+      3
+     ]
+    },
+    "faces": {
+     "array": "4e3253f2788597dc",
+     "dtype": "<i8",
+     "shape": [
+      66,
+      3
+     ]
+    },
+    "uv": {
+     "array": "69726468b8afe7f5",
+     "dtype": "<f8",
+     "shape": [
+      68,
+      2
+     ]
+    },
+    "texture": {
+     "array": "685a3586eef29420",
+     "dtype": "|u1",
+     "shape": [
+      1000,
+      880,
+      3
+     ]
+    },
+    "texture_mode": "RGB"
+   }
+  },
+  {
+   "args": [
+    1,
+    1,
+    true
+   ],
+   "mesh": null
+  }
+ ],
+ "glbs": [
+  {
+   "args": [
+    null,
+    null,
+    false
+   ],
+   "file_name": "empty_bed_256x256.glb",
+   "glb": {
+    "array": "0ba1df0a171ec828",
+    "dtype": "|u1",
+    "shape": [
+     11484
+    ]
+   },
+   "sha256": "3324947c0d6e550221f15ac8e283202925a035cd73258621650e7753433523b1"
+  },
+  {
+   "args": [
+    180,
+    180,
+    false
+   ],
+   "file_name": "empty_bed_180x180.glb",
+   "glb": {
+    "array": "4fae57c206c505bb",
+    "dtype": "|u1",
+    "shape": [
+     8212
+    ]
+   },
+   "sha256": "b28b54bd65c0da40ed2064f028e4820d86dc01988984f77871483157fa28f745"
+  },
+  {
+   "args": [
+    256,
+    256,
+    true
+   ],
+   "file_name": "empty_bed_256x256.glb",
+   "glb": {
+    "array": "6b52a86fd1cabd59",
+    "dtype": "|u1",
+    "shape": [
+     11484
+    ]
+   },
+   "sha256": "0398b715a251fccf8a59561d9d5d5e04da2dd69e7a5ed84ee6cc2a55c6b7652c"
+  },
+  {
+   "args": [
+    350,
+    320,
+    false
+   ],
+   "file_name": "empty_bed_350x320.glb",
+   "glb": {
+    "array": "3a83669846543d29",
+    "dtype": "|u1",
+    "shape": [
+     15512
+    ]
+   },
+   "sha256": "e05d5e28e27ab05e4b0ddf96f2016ff65f6f5d0b3a7c0de1fcf24cf9f3ff9f66"
+  },
+  {
+   "args": [
+    400,
+    400,
+    false
+   ],
+   "file_name": "empty_bed_400x400.glb",
+   "glb": {
+    "array": "396af784f1f70ade",
+    "dtype": "|u1",
+    "shape": [
+     19712
+    ]
+   },
+   "sha256": "1bbc4b5b11323d8df4804a063b4de078ca0edcbd652bc1b5f7164d2a6b994d8e"
+  }
+ ]
+}

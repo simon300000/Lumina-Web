@@ -4,6 +4,7 @@
 
 import { AttributeError, PyTypeError, ValueError } from "../engine/errors.ts";
 import { pyInt, pyRoundInt } from "./py_builtins.ts";
+import type { Image } from "./pillow_image.ts";
 import { PyFloat } from "./python_json.ts";
 
 /** Row-major Nx3 vertices. trimesh uses float64; spilled meshes may use float32. */
@@ -162,25 +163,73 @@ export class ColorVisuals {
   }
 }
 
+/** A number for each image object, for material keys (trimesh hashes the image bytes). */
+const imageIds = new WeakMap<Image, number>();
+let imageCount = 0;
+const imageId = (image: Image | null): number | null => {
+  if (image === null) return null;
+  if (!imageIds.has(image)) imageIds.set(image, (imageCount += 1));
+  return imageIds.get(image)!;
+};
+
 /**
  * `trimesh.visual.material.PBRMaterial` with the fields the preview steps set: a name and a base
- * colour. `doubleSided` is false by default, as in trimesh.
+ * colour, and (from {@link SimpleMaterial.toPbr}) a roughness and a base colour texture.
+ * `doubleSided` is false by default, as in trimesh.
  */
 export class PBRMaterial {
   readonly name: string | null;
   /** RGBA, from `to_rgba`. */
   readonly baseColorFactor: Uint8Array | null;
   readonly doubleSided: boolean | null;
+  readonly roughnessFactor: number | null;
+  readonly baseColorTexture: Image | null;
 
-  constructor(options: { name?: string | null; baseColorFactor?: ColorInput | null; doubleSided?: boolean | null } = {}) {
+  constructor(options: {
+    name?: string | null; baseColorFactor?: ColorInput | null; doubleSided?: boolean | null;
+    roughnessFactor?: number | null; baseColorTexture?: Image | null;
+  } = {}) {
     this.name = options.name ?? null;
     this.baseColorFactor = options.baseColorFactor == null ? null : toRgba(options.baseColorFactor).slice(0, 4);
     this.doubleSided = options.doubleSided === undefined ? false : options.doubleSided;
+    this.roughnessFactor = options.roughnessFactor ?? null;
+    this.baseColorTexture = options.baseColorTexture ?? null;
   }
 
-  /** Equal for materials that `hash(material)` treats as the same. */
+  /**
+   * Equal for materials that `hash(material)` treats as the same. Textures compare by object, not by
+   * their bytes as in trimesh.
+   */
   get key(): string {
-    return JSON.stringify([this.baseColorFactor && Array.from(this.baseColorFactor), this.doubleSided, this.name]);
+    return JSON.stringify([
+      this.baseColorFactor && Array.from(this.baseColorFactor), this.doubleSided, this.name,
+      this.roughnessFactor, imageId(this.baseColorTexture),
+    ]);
+  }
+}
+
+/**
+ * `trimesh.visual.material.SimpleMaterial(image=...)` with the default colours and glossiness, as
+ * the bed mesh of the preview uses it.
+ */
+export class SimpleMaterial {
+  readonly image: Image | null;
+  /** RGBA; `to_rgba(None)` is the default colour. */
+  readonly diffuse: Uint8Array;
+  readonly glossiness = 1.0;
+
+  constructor(options: { image?: Image | null; diffuse?: ColorInput | null } = {}) {
+    this.image = options.image ?? null;
+    this.diffuse = options.diffuse == null ? Uint8Array.from(DEFAULT_COLOR) : toRgba(options.diffuse).slice(0, 4);
+  }
+
+  /** `to_pbr`: the specular exponent becomes a roughness. The PBRMaterial has no name. */
+  toPbr(): PBRMaterial {
+    return new PBRMaterial({
+      roughnessFactor: (2 / (this.glossiness + 2)) ** (1.0 / 4.0),
+      baseColorTexture: this.image,
+      baseColorFactor: this.diffuse,
+    });
   }
 }
 
@@ -189,16 +238,19 @@ const noColors = (name: string): never => {
 };
 
 /**
- * `trimesh.visual.TextureVisuals` with a material and no UV coordinates or images, as set by
- * `mesh.visual = TextureVisuals(material=PBRMaterial(...))`. It has no face or vertex colours.
+ * `trimesh.visual.TextureVisuals` with a material and optional UV coordinates (rows of two, one per
+ * vertex), as set by `mesh.visual = TextureVisuals(material=PBRMaterial(...))` or
+ * `TextureVisuals(uv=uv, material=SimpleMaterial(image=img))`. It has no face or vertex colours.
  */
 export class TextureVisuals extends ColorVisuals {
-  readonly material: PBRMaterial;
+  readonly material: PBRMaterial | SimpleMaterial;
+  readonly uv: Float64Array | null;
 
-  constructor(material: PBRMaterial) {
+  constructor(material: PBRMaterial | SimpleMaterial, uv: Float64Array | null = null) {
     // Not bound to a mesh: nothing here needs one.
     super(null as unknown as Trimesh);
     this.material = material;
+    this.uv = uv;
   }
 
   override get kind(): "texture" {
@@ -217,13 +269,15 @@ export class TextureVisuals extends ColorVisuals {
     return noColors("vertex_colors");
   }
 
-  /** `material.main_color`: the base colour of a PBRMaterial. */
+  /** `material.main_color`: the base colour of a PBRMaterial, the diffuse colour of a SimpleMaterial. */
   override get mainColor(): Uint8Array {
-    return this.material.baseColorFactor?.slice() ?? Uint8Array.from(DEFAULT_COLOR);
+    const { material } = this;
+    if (material instanceof SimpleMaterial) return material.diffuse.slice();
+    return material.baseColorFactor?.slice() ?? Uint8Array.from(DEFAULT_COLOR);
   }
 
   override copy(_mesh: Trimesh): TextureVisuals {
-    return new TextureVisuals(this.material);
+    return new TextureVisuals(this.material, this.uv === null ? null : this.uv.slice());
   }
 
   override copyFrom(_other: ColorVisuals): void {
