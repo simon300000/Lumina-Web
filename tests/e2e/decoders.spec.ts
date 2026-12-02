@@ -2,7 +2,7 @@
 // HEIF, RAW and SVG decoding in a real compute Worker of every browser. The expected hashes are from the
 // desktop libraries (tests/fixtures/heicraw). The camera file is not in Git: run tools/fetch-raw-samples.mjs.
 // The failures of downloads and Workers are real. A real lack of memory is not tested.
-import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { E2E_DIST, REPO_DIR, type Page, type Site, api, expect, openApp, test } from "./fixtures";
@@ -104,13 +104,14 @@ test("uploads HEIC files and reports damaged ones", async ({ page }) => {
   expect((await upload(page, join(FIXTURES, "heif/rgb.heic"))).status).toBe(200);
 });
 
+/** Requests of the modules that are only downloaded when first used. Their URLs are `/wasm/<version>/<file>`. */
 const decoderRequests = (site: Site) => site.requests
-  .map((request) => /\/wasm\/(heif|libraw|resvg)\//.exec(request)?.[1])
+  .map((request) => /\/wasm\/[^/]+\/(heif|libraw)\.(js|wasm)$/.exec(request)?.[1])
   .filter((name) => name !== undefined);
 
 test("only downloads a decoder when a file needs it", async ({ page, site }) => {
   await page.waitForTimeout(3000);
-  expect(site.requests.some((request) => request.includes("/wasm/imagecodec/"))).toBe(true);
+  expect(site.requests.some((request) => /\/wasm\/[^/]+\/imagecodec\./.test(request))).toBe(true);
   expect(decoderRequests(site)).toEqual([]);
   expect((await upload(page, join(FIXTURES, "heif/rgb.heic"))).status).toBe(200);
   expect([...new Set(decoderRequests(site))]).toEqual(["heif"]);
@@ -134,15 +135,18 @@ test("uses a decoder offline after its first use", async ({ page, site }) => {
 test("never uses a decoder of another version", async ({ page, site }) => {
   const next = mkdtempSync(join(tmpdir(), "lumina-e2e-"));
   cpSync(E2E_DIST, next, { recursive: true });
-  // Still a valid module: an empty custom section.
-  const wasm = join(next, "wasm/resvg/resvg.wasm");
+  // resvg is downloaded with the site. The server now has other bytes at its URL: still a valid module, with an
+  // empty custom section. The checked copy of this version must be used.
+  const folder = readdirSync(join(next, "wasm")).find((name) => existsSync(join(next, "wasm", name, "resvg.wasm")));
+  expect(folder).toBeDefined();
+  const wasm = join(next, "wasm", folder!, "resvg.wasm");
   writeFileSync(wasm, Buffer.concat([readFileSync(wasm), Buffer.from([0, 2, 1, 0x78])]));
   const svg = join(FIXTURES, "svg/filters.svg");
+  const expected = json("svg.json").cases["heicraw/svg/filters.svg"].width_400.sha256;
   site.directory = next;
-  expect((await decode(page, "svg", svg)).status).toBe(500);
-  expect(decoderRequests(site)).toContain("resvg");
+  expect((await decode(page, "svg", svg)).text).toContain(expected);
   site.directory = E2E_DIST;
-  expect((await decode(page, "svg", svg)).status).toBe(200);
+  expect((await decode(page, "svg", svg)).text).toContain(expected);
 });
 
 test("offline before the first use of a decoder fails without blaming the file, and works again online", async ({ page, site }) => {
@@ -151,7 +155,10 @@ test("offline before the first use of a decoder fails without blaming the file, 
   const raw = await upload(page, join(FIXTURES, "raw/bayer_rggb.dng"));
   expect(raw.status).toBeGreaterThanOrEqual(500);
   expect(raw.text).not.toContain("RAW 文件解码失败");
-  expect((await decode(page, "svg", svg)).status).toBe(500);
+  // resvg is downloaded with the site, so it also works offline.
+  expect((await decode(page, "svg", svg)).text).toContain(
+    json("svg.json").cases["heicraw/svg/filters.svg"].width_400.sha256,
+  );
 
   await site.start();
   expect((await upload(page, join(FIXTURES, "raw/bayer_rggb.dng"))).status).toBe(200);

@@ -8,6 +8,7 @@
  * frees its memory and cannot be left damaged by a crash. Use it in compute Workers.
  */
 import { MemoryError, ValueError } from "../engine/errors";
+import { fetchSiteFile } from "../engine/site_files";
 import type { ImageArray } from "../lib/types";
 
 interface ResvgExports {
@@ -38,8 +39,8 @@ async function compile(): Promise<WebAssembly.Module> {
     const url = new URL("../../../build/wasm/resvg/resvg.wasm", import.meta.url);
     return WebAssembly.compile(getBuiltinModule("node:fs").readFileSync(url));
   }
-  const response = await fetch(new URL("/wasm/resvg/resvg.wasm", location.origin));
-  if (!response.ok) throw new Error(`Cannot load resvg.wasm: HTTP ${response.status}`);
+  // The published URL has the version of the file. A file that cannot be loaded is a ResourceLoadError.
+  const response = await fetchSiteFile("wasm/resvg/resvg.wasm");
   return WebAssembly.compile(await response.arrayBuffer());
 }
 
