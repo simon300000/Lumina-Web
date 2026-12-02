@@ -227,8 +227,8 @@ test("gestures run one at a time and an old revision is refused", async () => {
   ]);
   const session = store.get(id)!;
   expect([...getSelectionMask(session, [1, 4]).data]).toEqual([1, 1, 0, 1]);
-  expect(Object.keys(session.selected_region_masks)).toEqual(["__editor_selection__:2"]);
-  expect(session.selected_region_masks["__editor_selection__:2"]).toBe(session.editor_selection_mask);
+  expect([...session.selected_region_masks.keys()]).toEqual(["__editor_selection__:2"]);
+  expect(session.selected_region_masks.get("__editor_selection__:2")).toBe(session.editor_selection_mask);
 });
 
 test("nothing changes after an error in a gesture, and the next gesture works", async () => {
@@ -237,7 +237,7 @@ test("nothing changes after an error in a gesture, and the next gesture works", 
   storeVisibleRegionComponentCache(id, store, built(0));
   await gesture(store, id, 0, async (cache, current) => mutatePointToggle(cache, current, 2, 0));
   const session = store.get(id)!;
-  store.put(id, "recipe_override_applied_masks", { r: packAppliedRegionMask(session.editor_selection_mask) });
+  store.put(id, "recipe_override_applied_masks", new Map([["r", packAppliedRegionMask(session.editor_selection_mask)]]));
   const before = structuredClone(session);
   await expect(gesture(store, id, 1, async (_cache, current) => {
     current.data.fill(1); // A tool only has a copy of the selection.
@@ -248,7 +248,7 @@ test("nothing changes after an error in a gesture, and the next gesture works", 
     .rejects.toThrow("Coordinates (9, 0) out of bounds for image 4x1.");
   expect(store.get(id)).toEqual(before);
   expect(await gesture(store, id, 1, async (cache, current) => mutatePointToggle(cache, current, 2, 0))).toBe(2);
-  expect(store.get(id)!.selected_region_masks).toEqual({});
+  expect(store.get(id)!.selected_region_masks).toEqual(new Map());
   expect(store.get(id)!.recipe_override_applied_masks).toEqual(before.recipe_override_applied_masks);
 });
 

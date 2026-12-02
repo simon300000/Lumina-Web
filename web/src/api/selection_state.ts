@@ -2,7 +2,10 @@
 // Ported from Lumina-Layers (Lumina Studio) api/selection_state.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// Session fields whose keys are strings are plain objects. The functions here have no `await`. Hold
+// Python dicts keyed by region ID are Maps, because the IDs can come from requests and project files:
+// `selected_region_masks` (region ID → Mask), `recipe_override_applied_masks` (region ID → PackedRegionMask,
+// or a Mask in older sessions) and `selected_region_component_refs`. Other dicts, such as a recipe override
+// or a PackedRegionMask, are plain objects. The functions here have no `await`. Hold
 // `selectionLock` around them where Python does, and take the replacement history lock first.
 import { parseHexColor } from "../core/color_similarity";
 import { type NdArray, isNdArray } from "../core/ndarray";
@@ -89,6 +92,9 @@ function isDict(value: unknown): value is Record<string, unknown> {
 
 const getItem = (dict: Record<string, unknown>, key: string) => Object.hasOwn(dict, key) ? dict[key] : null;
 
+/** A region-ID dict of the session, or an empty one. */
+const regionMap = (value: unknown): Map<string, unknown> => value instanceof Map ? value : new Map();
+
 /** `np.asarray(array, dtype=bool).copy()` */
 function copyMask(array: NdArray): Mask {
   const data = boolData(array);
@@ -137,11 +143,9 @@ export function resolveRecipeOverrideMasks(
   const resolved = new Map<string, Mask>();
   if (!recipeOverrides?.length) return resolved;
 
-  const rawLiveMasks: unknown = sessionData[REGION_MASKS_KEY];
-  const liveMasks = isDict(rawLiveMasks) ? rawLiveMasks : {};
+  const liveMasks = regionMap(sessionData[REGION_MASKS_KEY]);
   const hasSnapshots = Object.hasOwn(sessionData, RECIPE_OVERRIDE_APPLIED_MASKS_KEY);
-  const rawSnapshots: unknown = sessionData[RECIPE_OVERRIDE_APPLIED_MASKS_KEY];
-  const snapshots = isDict(rawSnapshots) ? rawSnapshots : {};
+  const snapshots = regionMap(sessionData[RECIPE_OVERRIDE_APPLIED_MASKS_KEY]);
 
   for (const item of recipeOverrides) {
     if (!isDict(item)) throw new ValueError("Recipe override entry is invalid");
@@ -151,9 +155,9 @@ export function resolveRecipeOverrideMasks(
 
     let mask: Mask | null = null;
     if (hasSnapshots) {
-      mask = unpackAppliedRegionMask(getItem(snapshots, regionId), shape);
+      mask = unpackAppliedRegionMask(snapshots.get(regionId), shape);
     } else {
-      const live = getItem(liveMasks, regionId);
+      const live = liveMasks.get(regionId);
       const candidate = isNdArray(live) ? live : legacyFallback?.(regionId);
       if (candidate) mask = copyMask(candidate);
     }
@@ -189,13 +193,12 @@ export function persistSelectionMask(
     : Math.max(0, pyIntNumber(revision));
   const contentGeneration = pyIntNumber(content_generation);
   const selected = hasPixels(normalized);
-  const rawRegionMasks: unknown = sessionData[REGION_MASKS_KEY];
-  const regionMasks = isDict(rawRegionMasks) ? rawRegionMasks : {};
+  const regionMasks = regionMap(sessionData[REGION_MASKS_KEY]);
 
-  for (const key of Object.keys(regionMasks)) {
-    if (key.startsWith(SELECTION_REGION_PREFIX)) delete regionMasks[key];
+  for (const key of [...regionMasks.keys()]) {
+    if (key.startsWith(SELECTION_REGION_PREFIX)) regionMasks.delete(key);
   }
-  if (selected) regionMasks[selectionRegionId(nextRevision)] = normalized;
+  if (selected) regionMasks.set(selectionRegionId(nextRevision), normalized);
   for (const [key, value] of [
     [SELECTION_MASK_KEY, normalized],
     [SELECTION_REVISION_KEY, nextRevision],

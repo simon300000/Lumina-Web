@@ -110,6 +110,25 @@ function plain(value: any): any {
 }
 const wanted = (value: any) => plain(decode(value));
 
+/**
+ * The Python dicts keyed by region ID are Maps in sessions. The references store them as JSON objects, whose
+ * order JavaScript changes for keys such as "7". Only lookups depend on these inputs, not their order.
+ */
+const MAP_FIELDS = ["selected_region_masks", "recipe_override_applied_masks"];
+const isPlainObject = (value: any) =>
+  value !== null && typeof value === "object" && !isNdArray(value) && Object.getPrototypeOf(value) === Object.prototype;
+function withMaps(session: Record<string, any>): Record<string, any> {
+  for (const key of MAP_FIELDS) {
+    if (isPlainObject(session[key])) session[key] = new Map(Object.entries(session[key]));
+  }
+  return session;
+}
+/** For comparing with the references: the Maps become objects again. */
+function withObjects(session: Record<string, any>): Record<string, any> {
+  return Object.fromEntries(Object.entries(session).map(([key, value]) =>
+    [key, MAP_FIELDS.includes(key) && value instanceof Map ? Object.fromEntries(value) : value]));
+}
+
 function loadCache(name: string): VisibleRegionCache {
   const { data } = load(`cache:${name}:components`);
   return {
@@ -351,7 +370,7 @@ const FUNCTIONS: Record<string, (args: any, testCase: any) => unknown> = {
     return mask;
   },
   persist: (a) => {
-    const session = a.start;
+    const session = withMaps(a.start);
     const masksBefore = session.selected_region_masks;
     const store = recordingStore();
     const inputBefore = digest(a.mask);
@@ -361,20 +380,20 @@ const FUNCTIONS: Record<string, (args: any, testCase: any) => unknown> = {
     ownsMemory(saved);
     return {
       revision,
-      session,
+      session: withObjects(session),
       session_keys: Object.keys(session),
-      region_ids: Object.keys(session.selected_region_masks),
+      region_ids: [...session.selected_region_masks.keys()],
       puts: store.puts,
       store_has_same_objects: Object.entries(store.fields).every(([key, value]) => session[key] === value),
       mask_was_copied: saved.data.buffer !== a.mask.data.buffer,
-      token_is_saved_mask: session.selected_region_masks[selectionRegionId(revision)] === saved,
+      token_is_saved_mask: session.selected_region_masks.get(selectionRegionId(revision)) === saved,
       region_masks_is_same_dict: session.selected_region_masks === masksBefore,
     };
   },
   persist_error: (a) => {
     const old: NdArray<"bool"> = { dtype: "bool", shape: [1, 2], data: Uint8Array.of(1, 0) };
-    const masks = { "__editor_selection__:6": old, "region-1": old };
-    const applied = { r: packAppliedRegionMask(old) };
+    const masks = new Map([["__editor_selection__:6", old], ["region-1", old]]);
+    const applied = new Map([["r", packAppliedRegionMask(old)]]);
     const session = {
       editor_selection_mask: old, editor_selection_revision: 6, selected_region_masks: masks,
       recipe_override_applied_masks: applied,
@@ -389,7 +408,7 @@ const FUNCTIONS: Record<string, (args: any, testCase: any) => unknown> = {
         editor_selection_mask: old, editor_selection_revision: 6, selected_region_masks: masks,
         recipe_override_applied_masks: applied,
       });
-      expect(masks).toEqual({ "__editor_selection__:6": old, "region-1": old });
+      expect(masks).toEqual(new Map([["__editor_selection__:6", old], ["region-1", old]]));
       expect([...old.data]).toEqual([1, 0]);
     }
   },
@@ -411,10 +430,11 @@ const FUNCTIONS: Record<string, (args: any, testCase: any) => unknown> = {
       fallbacks[regionId] ??= legacyMask(regionId)!;
       return fallbacks[regionId] ?? null;
     };
-    const before = plain(a.session);
+    const session = withMaps(a.session);
+    const before = plain(session);
     try {
       const result = resolveRecipeOverrideMasks(
-        a.session, a.overrides, a.shape, a.fallback ? { legacyFallback } : {},
+        session, a.overrides, a.shape, a.fallback ? { legacyFallback } : {},
       );
       const buffers = [...result.values()].map((mask) => {
         ownsMemory(mask);
@@ -425,7 +445,7 @@ const FUNCTIONS: Record<string, (args: any, testCase: any) => unknown> = {
       return result;
     } finally {
       expect(calls).toEqual(testCase.fallback_calls);
-      expect(plain(a.session)).toEqual(before);
+      expect(plain(session)).toEqual(before);
     }
   },
   summary: (a) => {
@@ -531,7 +551,7 @@ test("a sequence of 48 tool gestures", () => {
     if (next) {
       actual.changed = digest(next) !== digest(current);
       if (actual.changed) persistSelectionMask("s", store, session, next, { content_generation: 3 });
-      actual.region_ids = Object.keys(session.selected_region_masks ?? {});
+      actual.region_ids = [...(session.selected_region_masks ?? new Map()).keys()];
       actual.summary = summaryOf(selectionSummary(session, cache, loadImage("paint").matched_rgb));
       actual.mask = session.editor_selection_mask ?? null;
     }
