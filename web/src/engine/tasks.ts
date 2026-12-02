@@ -54,6 +54,8 @@ export const TASKS = {
   "vectorizer.run": async () => (await import("../api/workers/vectorizer_workers")).workerVectorize,
   "converter.preview": async () => (await import("../api/workers/converter_workers")).workerGeneratePreview,
   "converter.model": async () => (await import("../api/workers/converter_workers")).workerGenerateModel,
+  "converter.model_surface": async () =>
+    (await import("../api/workers/converter_workers")).workerGenerateModelSurfaceOverlay,
   "converter.preview_glb": async () => (await import("../api/workers/converter_workers")).workerBuildPreviewGlb,
   "converter.layer_images": async () => (await import("../api/workers/converter_workers")).workerLayerImages,
   "converter.visible_regions": async () => (await import("../api/visible_region_cache")).buildVisibleRegionsWorker,
