@@ -1,0 +1,22 @@
+--- a/cpp/src/source_material_slots.cpp
++++ b/cpp/src/source_material_slots.cpp
+@@ -8,6 +8,8 @@
+ #include <charconv>
+ #include <cctype>
+ #include <iterator>
++#include <limits>
++#include <new>
+ #include <cmath>
+ #include <regex>
+ #include <set>
+@@ -132,6 +134,10 @@
+     const auto result = std::from_chars(first, last, extruder);
+     if (result.ec != std::errc{} || result.ptr != last || extruder < 1) {
+         return std::nullopt;
++    }
++    // Do not truncate the index where std::size_t has 32 bits; a 64-bit build fails to allocate.
++    if (static_cast<unsigned long long>(extruder) > std::numeric_limits<std::size_t>::max()) {
++        throw std::bad_alloc();
+     }
+     return static_cast<std::size_t>(extruder - 1);
+ }
