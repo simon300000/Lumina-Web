@@ -2,7 +2,7 @@
 // Ported from Lumina-Layers (Lumina Studio) api/project_workflows.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// Only `resolve_project_lut` is ported, for the LUT router. The rest of api/project_workflows.py (project
+// Only `resolve_project_lut` (for the LUT router) and `extractor_pages_dir` (for the extractor router) are ported. The rest of api/project_workflows.py (project
 // sessions, imports and exports) is not ported yet.
 import { HTTPException } from "../engine/http";
 import { LUTManager } from "../utils/lut_manager";
@@ -24,4 +24,14 @@ export async function resolveProjectLut(
     }
   }
   return LUTManager.getLutPath(name);
+}
+
+/** The pages folder of an extraction workspace session, or null without one. */
+export function extractorPagesDir(store: SessionStore, sessionId: string | null): string | null {
+  if (!sessionId) return null;
+  const session = store.get(sessionId);
+  if (!session || !session.project_extractor_pages_dir) {
+    throw new HTTPException(404, "Extraction workspace has expired; reopen the project");
+  }
+  return session.project_extractor_pages_dir as string;
 }

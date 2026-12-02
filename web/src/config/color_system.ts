@@ -145,3 +145,14 @@ export class ColorSystem {
     return ColorSystem.RYBW;
   }
 }
+
+// Extractor constants (config.py, after ColorSystem).
+export const PHYSICAL_GRID_SIZE = 34;
+export const DATA_GRID_SIZE = 32;
+export const DST_SIZE = 1000;
+export const CELL_SIZE = DST_SIZE / PHYSICAL_GRID_SIZE;
+/**
+ * Upstream: `OUTPUT_DIR/lumina_lut.json`. Here a name, not a storage path: core/extractor.ts keeps which file of the
+ * engine's storage holds it (see `saveExtractorLut`).
+ */
+export const LUT_FILE_PATH = "output/lumina_lut.json";

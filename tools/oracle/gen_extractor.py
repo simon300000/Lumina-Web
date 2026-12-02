@@ -341,7 +341,14 @@ def session_lut_sha(session_id: str) -> str | None:
     data = store.get(session_id)
     if not data or not data.get("lut_path"):
         return None
-    return file_sha(data["lut_path"])
+    path = data["lut_path"]
+    if not os.path.exists(path):
+        return None
+    # save_keyed_json writes the file's stem as "name". A merged session's LUT is the download copy, whose name is
+    # random (tempfile.mkstemp), so the name is written "<stem>" when it is the stem of the session's LUT path.
+    text = Path(path).read_text(encoding="utf-8")
+    text = text.replace(f'"name": {json.dumps(Path(path).stem, ensure_ascii=False)}', '"name": "<stem>"', 1)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 requests_log: list[dict[str, Any]] = []

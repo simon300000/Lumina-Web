@@ -21,6 +21,7 @@ import { serveFile } from "./file_response";
 import { router as contributionsRouter } from "./routers/contributions";
 import { router as converterRouter } from "./routers/converter";
 import { createE2eRouter } from "./routers/e2e";
+import { router as extractorRouter } from "./routers/extractor";
 import { router as feedbackRouter } from "./routers/feedback";
 import { router as healthRouter } from "./routers/health";
 import { router as lutRouter } from "./routers/lut";
@@ -139,6 +140,7 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 /** Routers in upstream's order. Routes are matched from top to bottom. */
 const ROUTERS: APIRouter[] = [
   converterRouter,
+  extractorRouter,
   feedbackRouter,
   healthRouter,
   lutRouter,

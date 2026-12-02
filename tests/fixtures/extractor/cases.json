@@ -1002,7 +1002,7 @@
       "pixels": "742e41119b880c54a39424d3def2eaa8e8fdea4a542f0518513ad349bb45de3f"
      }
     },
-    "session_lut_sha256": "33306f25fad7480df6e57dfb23c0dde1a7fd66908001cdddeb395c4b332121b8",
+    "session_lut_sha256": "1cfe3340e5faeec921e71ea35fdea1d202f1ed01008f16ae11a985f28d8cbf14",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1045,7 +1045,7 @@
      }
     },
     "files": {},
-    "session_lut_sha256": "33306f25fad7480df6e57dfb23c0dde1a7fd66908001cdddeb395c4b332121b8",
+    "session_lut_sha256": "1cfe3340e5faeec921e71ea35fdea1d202f1ed01008f16ae11a985f28d8cbf14",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1059,7 +1059,7 @@
      "detail": "Clicked cell is outside the valid LUT area"
     },
     "files": {},
-    "session_lut_sha256": "33306f25fad7480df6e57dfb23c0dde1a7fd66908001cdddeb395c4b332121b8",
+    "session_lut_sha256": "1cfe3340e5faeec921e71ea35fdea1d202f1ed01008f16ae11a985f28d8cbf14",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1073,7 +1073,7 @@
      "detail": "Invalid card_index: Card index 3 is outside LUT card range"
     },
     "files": {},
-    "session_lut_sha256": "33306f25fad7480df6e57dfb23c0dde1a7fd66908001cdddeb395c4b332121b8",
+    "session_lut_sha256": "1cfe3340e5faeec921e71ea35fdea1d202f1ed01008f16ae11a985f28d8cbf14",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1121,7 +1121,7 @@
       "pixels": "91139e64a43bd4fdf535c6674b2f3e9bd208de72cd3c0cce6d97d89b8ab1016d"
      }
     },
-    "session_lut_sha256": "1b0cdd9213e5b2cab866042b21528d176897db36a7283f5be0391374dc8717cc",
+    "session_lut_sha256": "2e5c0dfb4679ffbc51782af7917a6256f6d3af715f1bf2b1ec00bf3a32db4e61",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1161,7 +1161,7 @@
       "pixels": "e6f5ed6aedf79254caff4c5d3e744b431c99183294e06f5bf681aba4378ad346"
      }
     },
-    "session_lut_sha256": "70c26542f4b5518f33c6e7bde97b7e91dddc6f24f5d82b740acdc888fb051647",
+    "session_lut_sha256": "8a3dcd46a009dc021e58ed641175dda250ac9fcce7ea4ec831c8f61ccfe33b9c",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1175,7 +1175,7 @@
      "detail": "Manual correction color is invalid. Use a valid hex or RGB color."
     },
     "files": {},
-    "session_lut_sha256": "70c26542f4b5518f33c6e7bde97b7e91dddc6f24f5d82b740acdc888fb051647",
+    "session_lut_sha256": "8a3dcd46a009dc021e58ed641175dda250ac9fcce7ea4ec831c8f61ccfe33b9c",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1189,7 +1189,7 @@
      "detail": "Manual correction target is outside the current LUT. Refresh the preview and try again."
     },
     "files": {},
-    "session_lut_sha256": "70c26542f4b5518f33c6e7bde97b7e91dddc6f24f5d82b740acdc888fb051647",
+    "session_lut_sha256": "8a3dcd46a009dc021e58ed641175dda250ac9fcce7ea4ec831c8f61ccfe33b9c",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1268,7 +1268,7 @@
      "detail": "Confirm the LUT palette before adding it to the local library."
     },
     "files": {},
-    "session_lut_sha256": "70c26542f4b5518f33c6e7bde97b7e91dddc6f24f5d82b740acdc888fb051647",
+    "session_lut_sha256": "8a3dcd46a009dc021e58ed641175dda250ac9fcce7ea4ec831c8f61ccfe33b9c",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1283,7 +1283,7 @@
      "message": "调色板已确认"
     },
     "files": {},
-    "session_lut_sha256": "87de014e366d195f22b42531cee76f7b7f4c179d74d97c7c464d2b97a8753d30",
+    "session_lut_sha256": "9b2f8478341e2619a6211ba36c7ef62e5c42056ec9556e9affed7d862a2bbb75",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1300,7 +1300,7 @@
      "contribution": null
     },
     "files": {},
-    "session_lut_sha256": "87de014e366d195f22b42531cee76f7b7f4c179d74d97c7c464d2b97a8753d30",
+    "session_lut_sha256": "9b2f8478341e2619a6211ba36c7ef62e5c42056ec9556e9affed7d862a2bbb75",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1315,7 +1315,7 @@
      "name": "Custom - Calibration-18fd5e2c06c1d578"
     },
     "files": {},
-    "session_lut_sha256": "87de014e366d195f22b42531cee76f7b7f4c179d74d97c7c464d2b97a8753d30",
+    "session_lut_sha256": "9b2f8478341e2619a6211ba36c7ef62e5c42056ec9556e9affed7d862a2bbb75",
     "session": {
      "color_mode": "4-Color (RYBW)",
      "page": "Page 1",
@@ -1423,7 +1423,7 @@
       "pixels": "c21fa761846d1f354dec76b249e420f150b2258cb6dd88109d2eabc41fcca7aa"
      }
     },
-    "session_lut_sha256": "16cf7c36cf5b228bf43b3ec20f963d223e33b9070aa118090667280ded766cb9",
+    "session_lut_sha256": "5c437aa331897282ff89ff76516d64f6e8cdbb97d3c48c2bb566d03c688c7f73",
     "session": {
      "color_mode": "5-Color Extended",
      "page": "Page 1",
@@ -1507,7 +1507,7 @@
       "pixels": "d26f12aa4babd4bc6408ae2d395e18b7e910c3a28fa1c0a5e4b4e3e9e754eedd"
      }
     },
-    "session_lut_sha256": "cc7dab02f4a955979fbad2316fa30d603110115b1fc2c6394f5bbe0c0647274b",
+    "session_lut_sha256": "eb80e0f076d3d0176f9a1165572f04e10b0a7512bb22911112c63d6a9a5569b5",
     "session": {
      "color_mode": "5-Color Extended",
      "page": "Page 2",
@@ -1612,7 +1612,7 @@
       "pixels": "852772d6beb46d876a979fe66bcdf462b2a340d252fe5c2e8f37c50c0b37c091"
      }
     },
-    "session_lut_sha256": "b0c43d4ad7b2ead64fc42513798f5e87d14d34e54420081d723880d5cb18bb23",
+    "session_lut_sha256": "03e3db6877c6bfee0755f518f926a88b5379ca76303871df850c03b4cbd109bf",
     "session": {
      "project_extractor_merged": true,
      "color_mode": "5-Color Extended",
@@ -1751,7 +1751,7 @@
       "pixels": "a9dabc6a9dd5dc1e437f4ee4cb361e50e1a84f0a06e933ae79365d4a6e918643"
      }
     },
-    "session_lut_sha256": "01095c1136bc45f0038455903aad3d885bcfc904800598b97beddef94a2d8557",
+    "session_lut_sha256": "53b8077968a5a69e334d378f00a9a86d6d93112c216ebf6d718edf2c3314e932",
     "session": {
      "color_mode": "8-Color Max",
      "page": "Page 1",
@@ -1791,7 +1791,7 @@
       "pixels": "159129b1ca5df18bdee970fdb975848b8f83d867e707e0fd16d69421275998ef"
      }
     },
-    "session_lut_sha256": "560193a1e94b5d163cd49919d26f35bb04b315a14fb05b71c539879dd976f21e",
+    "session_lut_sha256": "688b084bf8ac7596ecb35115a8aa66656036232ceae2d5a2bb7c57cdf549e3ab",
     "session": {
      "color_mode": "8-Color Max",
      "page": "Page 1",
@@ -1893,7 +1893,7 @@
       "pixels": "9b03c837e83d10bb6f6ae4047d2064a1ef7f922208b7855c2f8b813169ec1786"
      }
     },
-    "session_lut_sha256": "c3f26261ad5f732e68ea071d3db99ad885b35e796eae568103bd289bb775df1b",
+    "session_lut_sha256": "cfd7c21c13780e4238c640fcf3bdbc944522a5c72af29d6d7d2fb58bd1a68fe7",
     "session": {
      "color_mode": "8-Color Max",
      "page": "Page 2",
@@ -2057,7 +2057,7 @@
       "pixels": "d8f5b070ef70d7b95ca2f001a0e75cd9960c34a81df26138b114b124ca02594c"
      }
     },
-    "session_lut_sha256": "b90bec8577f6a5d5c7958b17c6c870614ffe75d1622e3c3745494a5604b20365",
+    "session_lut_sha256": "aeda241133b744e7d000f5a96d1f749257c160595fbdac840cd481aa5437e7a1",
     "session": {
      "color_mode": "6-Color (RYBWGK 1296)",
      "page": "Page 1",
@@ -2123,7 +2123,7 @@
       "pixels": "88560c09b8f3cb992fb5be7490d669ebe0b80fdcd6898955176cf6af55be8c7a"
      }
     },
-    "session_lut_sha256": "fe4ed684920b4fb8685e3ea31a954f8b09d4837f903e15c167ab0a11c610fd9b",
+    "session_lut_sha256": "b78b1c2b9edcc055ea1fbe748e2845813a8675ce85bf4da2533a410351498080",
     "session": {
      "color_mode": "BW (Black & White)",
      "page": "Page 1",
@@ -2201,7 +2201,7 @@
       "pixels": "0c27a8c575feacfaf1c1d783bdb1c03525170861847526a2f28a4243d427aae1"
      }
     },
-    "session_lut_sha256": "f981f700c9ee430bc1bf67f1444a28c98c722b577b9ae8743b762013c9a4a726",
+    "session_lut_sha256": "5faa7e5fdde1aed6d2a5f0d474457fbd3e4830b0aeb5401a9f7a9a451471989a",
     "session": {
      "color_mode": "4-Color (CMYW)",
      "page": "Page 1",
