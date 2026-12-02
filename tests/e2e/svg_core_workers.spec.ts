@@ -136,6 +136,7 @@ test("six tasks offline", async ({ page, site }) => {
 });
 
 test("six tasks while a new version waits, and after it is used", async ({ context, page, site }) => {
+  test.setTimeout(300_000); // like the other cases here; it was missing in the first run
   await analyze(page, FAST, 4);
   site.directory = createNextVersion();
   await page.evaluate(async () => {
