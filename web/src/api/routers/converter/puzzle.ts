@@ -4,12 +4,11 @@
 
 // Converter puzzle routes: POST /puzzle-layout-preview and POST /generate-puzzle with their helpers.
 // Differences:
-// - Storage has no directories: the temporary work directory is the list of files this request writes, and
-//   they are deleted at the end as TemporaryDirectory does. The LUT snapshot keeps the original file name
-//   behind a random prefix (`<uuid>_<name>`), so names that tell LUT variants apart still match. Project LUTs
-//   with a sibling `dependencies` directory cannot exist in this storage, so that branch is not reachable.
-//   Copying a project materials directory (material archives from a project) raises NotImplementedError (501):
-//   the Web cannot stage project materials yet (api/project_resources.ts).
+// - Storage has no directories: the work directory is a core/projects TempDirectory (`puzzle_pieces_…`), so
+//   the files keep their Python names (the LUT copy keeps its file name below `lut/`). Sessions register project
+//   files one by one, so a project LUT directory counts as session-owned when it holds session files. A copied
+//   project materials directory goes to user files (`puzzle_pieces/<engine>/<id>/materials`), where the
+//   material code reads it, and is removed with the work directory (not after a crash of the page).
 // - The piece 3MF name is passed as `export_only_3mf_path` (`piece-<label>.3mf`); the Worker writes the file
 //   to a new storage path, which is deleted with the work files.
 // - The override masks file is an .npz with one bool array per region id instead of a pickle.
@@ -18,6 +17,8 @@
 // - A cancelled request waits for its running batch, then stops with TaskCancelled, as Python re-raises
 //   CancelledError after waiting.
 import { getSourceKind } from "../../../config/lut_metadata";
+import { packLutSource, unpackLutSource } from "../../../core/projects/dependencies";
+import { TempDirectory } from "../../../core/projects/temp_directory";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
 import { rasterizeBoundaryGeometry } from "../../../core/mesh_generators";
 import { nativeFileExists } from "../../../core/native_reference";
@@ -33,13 +34,14 @@ import { saveRecipeOverrideMasks } from "../../../core/recipe_override_masks";
 import { TaskCancelled } from "../../../core/task_cancellation";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
-  EOFError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, TimeoutError, ValueError,
+  EOFError, FileNotFoundError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, TimeoutError, ValueError,
 } from "../../../engine/errors";
 import { HTTPException } from "../../../engine/http";
+import { changeUserFiles, listUserFiles } from "../../../engine/user_files";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import {
-  fileExists, getEngineId, openFileWriter, readFile, removeFile, writeFile,
+  fileExists, getEngineId, listFilePaths, readFile, removeFile,
 } from "../../../engine/storage";
 import { type NpyArray, saveNpy } from "../../../lib/npy";
 import { type Raster } from "../../../lib/pillow_core";
@@ -609,26 +611,71 @@ function splitextStem(name: string): string {
 /** `Path.is_relative_to` for storage paths. */
 const isRelativeTo = (path: string, other: string) => path === other || path.startsWith(`${other}/`);
 
-/** `_snapshot_puzzle_lut`: detach editable lookup files from the session. */
+/**
+ * `tempfile.TemporaryDirectory(prefix="puzzle_pieces_")`: a storage directory, the files that Workers wrote for
+ * it at their own paths, and a copied materials directory in user files. `remove` deletes all of them.
+ */
+class PuzzleWorkspace {
+  readonly directory = TempDirectory.create("puzzle_pieces");
+  readonly files: string[] = [];
+  userDirectory: string | null = null;
+
+  /** `(work_dir / name).write_bytes(data)`. */
+  async write(name: string, data: Uint8Array | string): Promise<string> {
+    return this.directory.write(name, typeof data === "string" ? new TextEncoder().encode(data) : data);
+  }
+
+  async remove(): Promise<void> {
+    await this.directory.remove();
+    for (const path of this.files) await removeTempPath(path);
+    const userDirectory = this.userDirectory;
+    if (userDirectory !== null) {
+      await changeUserFiles((files) => files.removeDirectory(userDirectory)).catch(() => undefined);
+    }
+  }
+}
+
+/** The directory prefix that contains a storage path (`Path(path).parent`, see core/projects/temp_directory). */
+function storageParent(path: string): string {
+  const slash = path.indexOf("/");
+  const encoded = path.lastIndexOf("_2f");
+  return encoded > slash ? path.slice(0, encoded + 3) : path.slice(0, slash + 1);
+}
+
+/** `_snapshot_puzzle_lut`: detach editable lookup files and project-owned dependencies from the session. */
 async function snapshotPuzzleLut(
-  lutPath: string, workFiles: string[], sessionPaths: string[], lutMetadata: unknown,
+  lutPath: string, work: PuzzleWorkspace, sessionPaths: string[], lutMetadata: unknown,
 ): Promise<string> {
   if (!sessionPaths.some((path) => isRelativeTo(lutPath, path))) {
     if (getSourceKind(lutMetadata) !== "legacy_lookup") return lutPath;
   }
+  const target = work.directory.subdirectory("lut");
+  // Sessions register project files one by one: the parent directory is owned when it holds session files.
+  const parent = storageParent(lutPath);
+  const dependencies = `${parent}dependencies_2f`;
+  if (
+    (await listFilePaths()).some((path) => path.startsWith(dependencies)) &&
+    sessionPaths.some((path) => path.startsWith(parent))
+  ) {
+    return unpackLutSource(await packLutSource(lutPath), target);
+  }
   // Some classic LUT variants infer their metadata from the filename.
   const file = await readFile(lutPath);
-  if (file === null) throw new OSError(`No such file or directory: '${lutPath}'`);
-  const writer = await openFileWriter(`${getEngineId()}/${crypto.randomUUID()}_${baseName(lutPath)}`);
-  workFiles.push(writer.path);
-  try {
-    writer.write(await file.arrayBuffer());
-  } catch (error) {
-    await writer.abort();
-    throw error;
-  }
-  await writer.close();
-  return writer.path;
+  if (file === null) throw new FileNotFoundError(2, "No such file or directory", lutPath);
+  return target.write(baseName(lutPath), new Uint8Array(await file.arrayBuffer()));
+}
+
+/** `shutil.copytree(materials_dir, work_dir / "materials")` for a materials directory in user files. */
+async function copyMaterialsDirectory(materialsDir: string, work: PuzzleWorkspace): Promise<string> {
+  const files = await listUserFiles(materialsDir);
+  if (files.length === 0) throw new FileNotFoundError(2, "No such file or directory", materialsDir);
+  const root = `puzzle_pieces/${getEngineId()}/${work.directory.prefix.slice(work.directory.prefix.indexOf("/") + 1, -1)}`;
+  work.userDirectory = root;
+  const target = `${root}/materials`;
+  await changeUserFiles(async (changes) => {
+    for (const file of files) await changes.write(`${target}${file.path.slice(materialsDir.length)}`, file.blob, file.mtime);
+  });
+  return target;
 }
 
 /** `_remove_temp_path`: best-effort removal for route-local temp files not owned by a session. */
@@ -687,17 +734,15 @@ async function* iterPuzzlePieceResults(
 const imageArrayOf = (array: NdArray): ImageArray =>
   ({ data: array.data, height: array.shape[0]!, width: array.shape[1]!, channels: array.shape[2] ?? 1 }) as ImageArray;
 
-async function savePngArray(array: NdArray, workFiles: string[]): Promise<string> {
+/** `_save_png_array` */
+async function savePngArray(work: PuzzleWorkspace, name: string, array: NdArray): Promise<string> {
   await initImageCodec();
-  const path = await writeFile(encodePng(Image.fromArray(imageArrayOf(array))), ".png");
-  workFiles.push(path);
-  return path;
+  return work.write(name, encodePng(Image.fromArray(imageArrayOf(array))));
 }
 
-async function saveNpyArray(array: NdArray, workFiles: string[]): Promise<string> {
-  const path = await writeFile(saveNpy(array as NpyArray), ".npy");
-  workFiles.push(path);
-  return path;
+/** `_save_npy_array` */
+async function saveNpyArray(work: PuzzleWorkspace, name: string, array: NdArray): Promise<string> {
+  return work.write(name, saveNpy(array as NpyArray));
 }
 
 /** `json.dumps` of a boundary payload: coordinates are floats, the bounding box integers. */
@@ -794,24 +839,24 @@ router.post(
   "/generate-puzzle", { body: PuzzleGenerateBody, response: PuzzleGenerateResponse },
   async ({ body, request: httpRequest }) => {
     // tempfile.TemporaryDirectory: every file written for this request is deleted at the end.
-    const workFiles: string[] = [];
+    const work = new PuzzleWorkspace();
     try {
       return await generatePuzzleInWorkspace(body, {
-        store: sessionStore, registry: fileRegistry, workFiles, signal: httpRequest.signal,
+        store: sessionStore, registry: fileRegistry, work, signal: httpRequest.signal,
       });
     } catch (error) {
       if (error instanceof NotImplementedError) throw new HTTPException(501, error.message);
       throw error;
     } finally {
-      for (const path of workFiles) await removeTempPath(path);
+      await work.remove();
     }
   },
 );
 
 async function generatePuzzleInWorkspace(
   body: t.Infer<typeof PuzzleGenerateBody>,
-  { store, registry, workFiles, signal }: {
-    store: SessionStore; registry: FileRegistry; workFiles: string[]; signal: AbortSignal;
+  { store, registry, work, signal }: {
+    store: SessionStore; registry: FileRegistry; work: PuzzleWorkspace; signal: AbortSignal;
   },
 ): Promise<PuzzleGenerateResponse> {
   const request = body.params;
@@ -962,9 +1007,9 @@ async function generatePuzzleInWorkspace(
   let materialsDir: string | null = sessionData.project_materials_dir ?? null;
   try {
     if (materialPuzzleAnalysis === null) {
-      lutPath = await snapshotPuzzleLut(lutPath!, workFiles, store.getTempFilePaths(sid), cache.lut_metadata ?? null);
+      lutPath = await snapshotPuzzleLut(lutPath!, work, store.getTempFilePaths(sid), cache.lut_metadata ?? null);
     } else if (materialsDir !== null) {
-      throw new NotImplementedError("Copying project materials for puzzle generation is not supported yet");
+      materialsDir = await copyMaterialsDirectory(materialsDir, work);
     }
   } catch (error) {
     if (error instanceof OSError || error instanceof ValueError) {
@@ -1014,10 +1059,10 @@ async function generatePuzzleInWorkspace(
       continue;
     }
 
-    const pieceImagePath = await savePngArray(assets.rgba, workFiles);
-    const pieceMatchedPath = await saveNpyArray(assets.matchedRgb, workFiles);
-    const pieceBoundaryPath = await writeFile(boundaryJson(assets.boundaryPayload), ".json");
-    workFiles.push(pieceBoundaryPath);
+    const piecePrefix = `puzzle_${piece.label}_`;
+    const pieceImagePath = await savePngArray(work, `${piecePrefix}source.png`, assets.rgba);
+    const pieceMatchedPath = await saveNpyArray(work, `${piecePrefix}colors.npy`, assets.matchedRgb);
+    const pieceBoundaryPath = await work.write(`${piecePrefix}boundary.json`, boundaryJson(assets.boundaryPayload));
 
     const workerParams: Record<string, unknown> = {
       ...commonWorkerParams,
@@ -1048,14 +1093,14 @@ async function generatePuzzleInWorkspace(
       material_max_layer_count: dynamicMaterialSettings[2],
       material_delta_e00_tolerance: dynamicMaterialSettings[3],
     };
-    if (assets.backingMask !== null) workerParams.backing_mask_path = await saveNpyArray(assets.backingMask, workFiles);
+    if (assets.backingMask !== null) workerParams.backing_mask_path = await saveNpyArray(work, `${piecePrefix}backing.npy`, assets.backingMask);
     if (materialPuzzleAnalysis !== null) {
       if (assets.maskSolid === null || assets.quantizedImage === null || assets.materialMatrix === null) {
         throw new RuntimeError("Material puzzle worker assets were not prepared.");
       }
-      workerParams.mask_solid_path = await saveNpyArray(assets.maskSolid, workFiles);
-      workerParams.quantized_image_path = await saveNpyArray(assets.quantizedImage, workFiles);
-      workerParams.material_matrix_path = await saveNpyArray(assets.materialMatrix, workFiles);
+      workerParams.mask_solid_path = await saveNpyArray(work, `${piecePrefix}solid.npy`, assets.maskSolid);
+      workerParams.quantized_image_path = await saveNpyArray(work, `${piecePrefix}quantized.npy`, assets.quantizedImage);
+      workerParams.material_matrix_path = await saveNpyArray(work, `${piecePrefix}materials.npy`, assets.materialMatrix);
       workerParams.reuse_preview_analysis = REQUIRED_PREVIEW_ANALYSIS_REUSE;
       const exceedsSelection = () => {
         const solid = truthy(assets.maskSolid!);
@@ -1116,8 +1161,9 @@ async function generatePuzzleInWorkspace(
         }
         workerParams.recipe_overrides = materialRecipeOverrides.map(serializeRecipeOverrideForWorker);
         if (pieceOverrideMasks.size > 0) {
-          const masksPath = await writeFile(saveRecipeOverrideMasks(pieceOverrideMasks as Map<string, NpyArray>), ".npz");
-          workFiles.push(masksPath);
+          const masksPath = await work.write(
+            `${piecePrefix}override_masks.npz`, saveRecipeOverrideMasks(pieceOverrideMasks as Map<string, NpyArray>),
+          );
           workerParams.recipe_override_masks_path = masksPath;
         } else if (exceedsSelection()) {
           throw new HTTPException(409,
@@ -1155,7 +1201,7 @@ async function generatePuzzleInWorkspace(
       const pieceHeightmap = resizePieceArrayNearest(cropArray(heightmap, assets.bboxPx), [
         assets.rgba.shape[1]!, assets.rgba.shape[0]!,
       ]);
-      workerParams.heightmap_path = await savePngArray(pieceHeightmap, workFiles);
+      workerParams.heightmap_path = await savePngArray(work, `${piecePrefix}heightmap.png`, pieceHeightmap);
     }
 
     // Copy the parameters so a later session edit cannot change a bound piece request.
@@ -1169,7 +1215,7 @@ async function generatePuzzleInWorkspace(
   const errors: string[] = [];
   for await (const [piece, result] of iterPuzzlePieceResults(pieceJobs, signal)) {
     if (!(result instanceof Error)) {
-      for (const path of [result.threemf_path, result.glb_path]) if (path) workFiles.push(path);
+      for (const path of [result.threemf_path, result.glb_path]) if (path) work.files.push(path);
     }
     try {
       if (result instanceof Error) throw result;

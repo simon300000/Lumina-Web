@@ -135,7 +135,7 @@ function fakePool() {
       args: [imagePath, lutPath, params],
       files: { image: { png: describePng(await readFileBytes(imagePath)) }, ...(await describeFiles(params)) },
     });
-    if (workerMode === "real") return original(name as never, payload, options);
+    if (workerMode === "real") return (original as (...args: unknown[]) => unknown)(name, payload, options);
     if (workerMode === "none") return { threemf_path: null, glb_path: null, status_msg: "boom" };
     if (workerMode === "no_transform") {
       return { threemf_path: await writeFile(new TextEncoder().encode("PK"), ".3mf"), glb_path: null, status_msg: "ok" };
