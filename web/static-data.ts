@@ -10,6 +10,11 @@ export interface StaticDataEntry {
   to: string;
   /** Only publish files with one of these extensions. */
   extensions?: string[];
+  /**
+   * Only download and cache the files when they are first used, not with the site. They still have a version in
+   * their URL and are checked against their hash.
+   */
+  onDemand?: boolean;
 }
 
 export const STATIC_DATA: StaticDataEntry[] = [
