@@ -22,7 +22,9 @@ export interface MeshExportPartRange {
 
 export type MeshExportPartRangeInput =
   | MeshExportPartRange
-  | readonly [vertexStart: number, vertexStop: number, faceStart: number, faceStop: number];
+  | readonly [vertexStart: number, vertexStop: number, faceStart: number, faceStop: number]
+  /** A row of four, such as a row of a NumPy array. */
+  | Float64Array | Float32Array | Int32Array | Uint32Array;
 
 interface ExportPartContract {
   readonly ranges: readonly MeshExportPartRange[];
@@ -34,11 +36,12 @@ interface ExportPartContract {
 const contracts = new WeakMap<ExportPartMesh, ExportPartContract>();
 
 function coercePartRange(value: MeshExportPartRangeInput): MeshExportPartRange {
-  if (!Array.isArray(value)) return value as MeshExportPartRange;
-  if (value.length !== 4 || !value.every((item) => Number.isFinite(item))) {
+  if (!Array.isArray(value) && !ArrayBuffer.isView(value)) return value as MeshExportPartRange;
+  const items = Array.from(value as ArrayLike<number>);
+  if (items.length !== 4 || !items.every((item) => Number.isFinite(item))) {
     throw new ValueError("Invalid 3MF mesh part range");
   }
-  const [vertexStart, vertexStop, faceStart, faceStop] = value.map(Math.trunc) as
+  const [vertexStart, vertexStop, faceStart, faceStop] = items.map(Math.trunc) as
     [number, number, number, number];
   return { vertexStart, vertexStop, faceStart, faceStop };
 }

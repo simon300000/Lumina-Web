@@ -2,6 +2,10 @@
 // Part of Lumina-Web, a port of Lumina-Layers (Lumina Studio)
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
+import { PyTypeError, ValueError } from "../engine/errors.ts";
+import { pyInt, pyRoundInt } from "./py_builtins.ts";
+import { PyFloat } from "./python_json.ts";
+
 /** Row-major Nx3 vertices. trimesh uses float64; spilled meshes may use float32. */
 export type VertexArray = Float64Array | Float32Array;
 /** Row-major Mx3 vertex indices. */
@@ -10,11 +14,113 @@ export type FaceArray = Int32Array | Uint32Array;
 /** `[minX, minY, minZ, maxX, maxY, maxZ]`, i.e. the flattened 2x3 trimesh `bounds`. */
 export type Bounds = readonly [number, number, number, number, number, number];
 
+/** `trimesh.visual.color.DEFAULT_COLOR`. */
+export const DEFAULT_COLOR: readonly number[] = [102, 102, 102, 255];
+
+/** A colour or colours for `faceColors`: RGB or RGBA, as one colour or one row per face. */
+export type ColorInput = ArrayLike<number | PyFloat> | readonly (ArrayLike<number | PyFloat>)[];
+
+/**
+ * `trimesh.visual.color.to_rgba` for uint8 output. Float input (a Float32Array, a Float64Array, a PyFloat
+ * or a fractional number) is in 0..1; integers wrap like NumPy's astype(uint8). Returns rows of four.
+ */
+function toRgba(values: ColorInput): Uint8Array {
+  const rows = Array.isArray(values) && values.length > 0 && typeof values[0] === "object" &&
+    !(values[0] instanceof PyFloat)
+    ? (values as readonly ArrayLike<number | PyFloat>[]) : [values as ArrayLike<number | PyFloat>];
+  const width = rows[0]!.length;
+  if ((width !== 3 && width !== 4) || rows.some((row) => row.length !== width)) {
+    throw new ValueError("Colors not of appropriate shape!");
+  }
+  const items = rows.flatMap((row) => Array.from(row));
+  const isFloat = rows.some((row) => row instanceof Float32Array || row instanceof Float64Array) ||
+    items.some((item) => item instanceof PyFloat || !Number.isInteger(item));
+  const result = new Uint8Array(rows.length * 4).fill(255);
+  rows.forEach((row, index) => {
+    for (let channel = 0; channel < width; channel += 1) {
+      const value = Number(row[channel]!.valueOf());
+      result[index * 4 + channel] = isFloat
+        // Not finite → 0, then clip(value * 255, 0, 255).round(), which rounds half to even.
+        ? pyRoundInt(Math.min(255, Math.max(0, (Number.isFinite(value) ? value : 0) * 255)))
+        : ((value % 256) + 256) % 256;
+    }
+  });
+  return result;
+}
+
+/** `trimesh.visual.ColorVisuals`, only with face colours. */
+export class ColorVisuals {
+  private colors: Uint8Array | null = null;
+  // A private field, so that JSON and structured copies do not follow the cycle back to the mesh.
+  readonly #mesh: Trimesh;
+
+  constructor(mesh: Trimesh) {
+    this.#mesh = mesh;
+  }
+
+  /** "face" after colours were set, otherwise null. */
+  get kind(): "face" | null {
+    return this.colors === null ? null : "face";
+  }
+
+  /** RGBA for each face, as rows of four. Without colours, the default colour for every face. */
+  get faceColors(): Uint8Array {
+    if (this.colors !== null) return this.colors;
+    const result = new Uint8Array(this.#mesh.faceCount * 4);
+    for (let index = 0; index < result.length; index += 4) result.set(DEFAULT_COLOR, index);
+    return result;
+  }
+
+  /** One colour for the whole mesh, or one per face. `null` removes the colours. */
+  set faceColors(values: ColorInput | null) {
+    if (values === null) {
+      this.colors = null;
+      return;
+    }
+    let colors = toRgba(values);
+    if (colors.length === 4 && !(Array.isArray(values) && typeof values[0] === "object" &&
+      !(values[0] instanceof PyFloat))) {
+      const tiled = new Uint8Array(this.#mesh.faceCount * 4);
+      for (let index = 0; index < tiled.length; index += 4) tiled.set(colors, index);
+      colors = tiled;
+    }
+    this.colors = colors;
+  }
+
+  /** Takes a copy of the face colours of another mesh with the same faces, like `mesh.copy()`. */
+  copyFrom(other: ColorVisuals): void {
+    this.colors = other.colors === null ? null : other.colors.slice();
+  }
+
+  /**
+   * The most common colour. A tie gives the colour that sorts first by alpha, blue, green and red,
+   * because trimesh compares packed rows.
+   */
+  get mainColor(): Uint8Array {
+    if (this.colors === null) return Uint8Array.from(DEFAULT_COLOR);
+    const counts = new Map<number, number>();
+    const colors = this.colors;
+    for (let index = 0; index < colors.length; index += 4) {
+      const key = ((colors[index + 3]! * 256 + colors[index + 2]!) * 256 + colors[index + 1]!) * 256 + colors[index]!;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    let best = -1;
+    let bestCount = 0;
+    for (const [key, count] of counts) {
+      if (count > bestCount || (count === bestCount && key < best)) [best, bestCount] = [key, count];
+    }
+    return Uint8Array.of(best % 256, Math.floor(best / 256) % 256, Math.floor(best / 65536) % 256,
+      Math.floor(best / 16777216));
+  }
+}
+
 /** The part of `trimesh.Trimesh` shared by the mesh pipeline (no processing, no merging). */
 export class Trimesh {
   readonly vertices: VertexArray;
   readonly faces: FaceArray;
   readonly metadata: Record<string, unknown>;
+  /** `mesh.visual` for face colours. */
+  readonly visual: ColorVisuals = new ColorVisuals(this);
   private cachedBounds: Bounds | null | undefined;
 
   constructor(vertices: VertexArray, faces: FaceArray, metadata: Record<string, unknown> = {}) {
@@ -57,12 +163,59 @@ export class Trimesh {
   }
 }
 
-/** Named meshes with identity transforms, like the export use of `trimesh.Scene`. */
+/**
+ * `trimesh.util.unique_name` without `counts`: `start`, or `start_N` with the first free N. A start that
+ * ends in `_<integer>` counts on from that integer.
+ */
+export function uniqueName(start: string | null, contains: { has(name: string): boolean }): string {
+  if (start !== null && start.length > 0 && !contains.has(start)) return start;
+  let increment = 0n;
+  let prefix = "geometry";
+  if (start !== null && start.length > 0) {
+    prefix = start;
+    const split = start.lastIndexOf("_");
+    if (split >= 0) {
+      try {
+        increment = pyInt(start.slice(split + 1));
+        prefix = start.slice(0, split);
+      } catch (error) {
+        // `except BaseException: pass`, for the errors of int().
+        if (!(error instanceof ValueError || error instanceof PyTypeError)) throw error;
+      }
+    }
+  }
+  for (let index = increment + 1n; ; index += 1n) {
+    const check = `${prefix}_${index}`;
+    if (!contains.has(check)) return check;
+  }
+}
+
+/**
+ * Named meshes with identity transforms, like the export use of `trimesh.Scene`. `geometry` keeps the
+ * order in which meshes were added; `nodes` maps each node name to its geometry name.
+ */
 export class Scene {
   readonly geometry = new Map<string, Trimesh>();
+  readonly nodes = new Map<string, string>();
 
-  addGeometry(mesh: Trimesh, name: string): void {
+  /**
+   * `scene.add_geometry(mesh, node_name, geom_name)` without transforms. The geometry name is `geomName`,
+   * else `metadata.name`, else `geometry_<count>`; it and the node name are made unique as in trimesh.
+   * Returns the node name.
+   */
+  addGeometry(mesh: Trimesh, geomName: string | null = null, nodeName: string | null = null): string {
+    let name: string;
+    if (geomName !== null) name = geomName;
+    else if (Object.prototype.hasOwnProperty.call(mesh.metadata, "name")) name = String(mesh.metadata.name);
+    else name = `geometry_${this.geometry.size}`;
+    name = uniqueName(name, this.geometry);
     this.geometry.set(name, mesh);
+    // The graph also holds its base frame "world" once a node was added.
+    const node = nodeName ?? uniqueName(name, {
+      has: (key) => this.nodes.has(key) || (key === "world" && this.nodes.size > 0),
+    });
+    this.nodes.set(node, name);
+    return node;
   }
 
   /**

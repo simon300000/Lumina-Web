@@ -49,11 +49,13 @@ function copyMetadataValue(value: unknown): unknown {
  * shared mesh are immutable here, so unlike trimesh they are not duplicated.
  */
 function copyMesh(mesh: Trimesh): Trimesh {
-  return new Trimesh(
+  const result = new Trimesh(
     mesh.vertices,
     mesh.faces,
     copyMetadataValue(mesh.metadata) as Record<string, unknown>,
   );
+  result.visual.copyFrom(mesh.visual);
+  return result;
 }
 
 /** `str(Path(path).with_suffix(".zip"))` for POSIX paths. */
