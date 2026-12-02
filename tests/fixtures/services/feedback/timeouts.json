@@ -1,0 +1,52 @@
+{
+ "setting_s": 1.0,
+ "bytes": 8388608,
+ "results": [
+  {
+   "name": "normal",
+   "receipt": {
+    "status": "received"
+   },
+   "longer_than_1.5_settings": false
+  },
+  {
+   "name": "slow_upload",
+   "receipt": {
+    "status": "received"
+   },
+   "longer_than_1.5_settings": true
+  },
+  {
+   "name": "upload_stalls",
+   "error": "WriteTimeout",
+   "longer_than_1.5_settings": false
+  },
+  {
+   "name": "no_response",
+   "error": "ReadTimeout",
+   "longer_than_1.5_settings": false
+  },
+  {
+   "name": "slow_response",
+   "receipt": {
+    "status": "received"
+   },
+   "longer_than_1.5_settings": true
+  },
+  {
+   "name": "response_stalls",
+   "error": "ReadTimeout",
+   "longer_than_1.5_settings": false
+  },
+  {
+   "name": "closed_port",
+   "error": "ConnectError",
+   "longer_than_1.5_settings": false
+  },
+  {
+   "name": "unanswered",
+   "error": "ConnectTimeout",
+   "longer_than_1.5_settings": false
+  }
+ ]
+}

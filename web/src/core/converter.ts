@@ -11,7 +11,9 @@
 import { readFileBytes } from "../engine/storage";
 import { loadNpy } from "../lib/npy";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "./material_dynamic_errors";
-import { NotPortedError, type PipelineContext, runPreviewPipeline, runRasterPipeline } from "./pipeline/coordinator";
+import {
+  NotPortedError, type PipelineContext, type PipelineEnvironment, runPreviewPipeline, runRasterPipeline,
+} from "./pipeline/coordinator";
 
 /** Re-raises a typed dynamic-layer failure that a step kept in the context. */
 function raiseDynamicMaterialPipelineError(ctx: PipelineContext): void {
@@ -151,17 +153,21 @@ export type ConvertResult = [
 export async function buildImageModelContext(
   params: PipelineContext,
   stopAfterStep: string | null = null,
+  env: PipelineEnvironment = {},
 ): Promise<PipelineContext> {
   const ctx: PipelineContext = { ...params, progress: params.progress ?? null };
   // The API makes its own GLB preview, so the vector branch does not need a 2D preview.
   ctx.need_2d_preview = false;
   ctx.cover_source_path = ctx.cover_source_path || ctx.image_path;
   if (stopAfterStep) ctx.stop_after_step = stopAfterStep;
-  return runRasterPipeline(ctx);
+  return runRasterPipeline(ctx, undefined, undefined, env);
 }
 
-/** Converts an image to a 3D model: [3mf path, glb path, preview image, status message, recipe path]. */
-export async function convertImageTo3d(params: ConvertParams): Promise<ConvertResult> {
+/**
+ * Converts an image to a 3D model: [3mf path, glb path, preview image, status message, recipe path].
+ * `env.context` is the running compute task, if there is one.
+ */
+export async function convertImageTo3d(params: ConvertParams, env: PipelineEnvironment = {}): Promise<ConvertResult> {
   for (const name of REQUIRED) {
     if (!(name in params)) throw new TypeError(`convertImageTo3d() is missing the parameter ${name}`);
   }
@@ -185,7 +191,7 @@ export async function convertImageTo3d(params: ConvertParams): Promise<ConvertRe
   ctx.separate_backing_color_id = separateBackingColorId;
   ctx.native_filament_profiles = { ...(args.native_filament_profiles ?? {}) };
 
-  const result = await buildImageModelContext({ ...ctx, progress: params.progress ?? null });
+  const result = await buildImageModelContext({ ...ctx, progress: params.progress ?? null }, null, env);
   raiseDynamicMaterialPipelineError(result);
   if (result.error) return [null, null, null, result.error, null];
   return result.result_tuple ?? [null, null, null, "[ERROR] No result", null];
@@ -235,13 +241,16 @@ export const PREVIEW_DEFAULTS = {
 export type PreviewParams = Partial<typeof PREVIEW_DEFAULTS>;
 
 /** The preview: [display image, cache, status message], or [null, null, error]. */
-export async function generatePreviewCached(params: PreviewParams): Promise<[unknown, unknown, string]> {
+export async function generatePreviewCached(
+  params: PreviewParams,
+  env: PipelineEnvironment = {},
+): Promise<[unknown, unknown, string]> {
   for (const name of ["image_path", "lut_path", "target_width_mm", "color_mode"] as const) {
     if (!(name in params)) throw new TypeError(`generatePreviewCached() is missing the parameter ${name}`);
   }
   const unknown = Object.keys(params).filter((key) => !(key in PREVIEW_DEFAULTS));
   if (unknown.length) throw new TypeError(`generatePreviewCached() got unknown parameters: ${unknown.join(", ")}`);
-  const ctx = await runPreviewPipeline({ ...PREVIEW_DEFAULTS, ...params });
+  const ctx = await runPreviewPipeline({ ...PREVIEW_DEFAULTS, ...params }, undefined, undefined, env);
   raiseDynamicMaterialPipelineError(ctx);
   if (ctx.error) return [null, null, ctx.error];
   return [ctx.display_image ?? null, ctx.cache ?? null, ctx.status_msg ?? "[OK]"];

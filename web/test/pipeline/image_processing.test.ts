@@ -10,7 +10,8 @@
 // - The LUT data is input that upstream loaded (tools/oracle/gen_rasterpipe_lut_data.py), because loading
 //   LUT files is another port. That also means the processor gets data that was loaded with the same
 //   settings.
-// - Not tested here: hifi_max8_hue (hue matching) and hifi_model_package (predictive matching) need lutcore;
+// - hifi_max8_hue (hue matching) was moved to the compared cases once lutcore's hue matcher was in main.
+// - Not tested here: hifi_model_package (predictive matching) needs predictive_lut of lutcore;
 //   hifi_svg_shapes needs svg_rasterizer; hifi_large is not in Git. They must throw NotImplementedError
 //   until they are ported, and are not supported until then. The rest of S02 (reuse of the preview and the
 //   material archive) is not ported either.
@@ -33,11 +34,11 @@ await initImageCodec();
 
 const PORTED = [
   "hifi_bw_outline_loop", "hifi_cmyw4_alpha_single", "hifi_cmyw6_photo", "hifi_ext5_alpha",
-  "hifi_fully_transparent", "hifi_keyed_no_cleanup", "hifi_merged_constrained", "hifi_rybw4_photo",
-  "hifi_rybw6_dynamic_range", "pixel_bw_single", "pixel_cmyw4_remap", "pixel_ext5_one_pixel",
+  "hifi_fully_transparent", "hifi_keyed_no_cleanup", "hifi_max8_hue", "hifi_merged_constrained",
+  "hifi_rybw4_photo", "hifi_rybw6_dynamic_range", "pixel_bw_single", "pixel_cmyw4_remap", "pixel_ext5_one_pixel",
   "pixel_max8_coating", "pixel_rybw4", "pixel_rybw6_photo",
 ];
-const NOT_PORTED = ["hifi_max8_hue", "hifi_model_package", "hifi_svg_shapes"];
+const NOT_PORTED = ["hifi_model_package", "hifi_svg_shapes"];
 
 function processor(name: string): LuminaImageProcessor {
   const c = lutData[name];
