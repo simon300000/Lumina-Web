@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_keychain.py",
+ "source": "Upstream ec3df716 results for synthetic sizes",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 32839,
+   "sha256": "7fb95e878dbf63b21666330c823f9a13bfb090e410a97a47105d97f846489bb7"
+  },
+  "footprint.json": {
+   "bytes": 10751,
+   "sha256": "c568467d52db6c058b4829e9dfa6e89472f587053cdaada5e1edde138d5a02de"
+  }
+ }
+}

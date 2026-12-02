@@ -1,0 +1,17 @@
+{
+ "about": "Rules for the order of the plugins when the original opens an image by its path, and when its process has not registered HEIF. They add to rules_open.json. Written after the source had been read, and after the vectorizer had reported what it saw for 30 files: its worker process opens paths and has no HEIF, and Pillow first imports the plugin of the extension. No reference data of these rules existed yet, and the options were not implemented.",
+ "options": {
+  "meaning": "openImageAsync(bytes, { extension, heif }). `extension` is the one of the path that the original opens, with its dot. `heif: false` means that the original's process has not registered HEIF. The names can still change before the implementation.",
+  "default": "Without these options, nothing changes: the order for the first file opened from bytes, with HEIF if it is registered.",
+  "separate_calls": "Each call chooses its own order. It does not change the shared list, so calls at the same time with other options cannot affect it. The rules for accept, ready, prepare, open and errors stay the same.",
+  "not_included": "What the process opened before is not copied: every call is like the first one of a new process. The original on macOS uses a new worker process for each task. On other systems a worker process runs up to 20 tasks by default. That and all other histories are not verified."
+ },
+ "order": {
+  "reference": "For every extension that Pillow 13.0.0 knows, some in upper case, an unknown extension and no extension, with and without HEIF: a new process in the oracle sandbox opens one file that no plugin accepts. Its list of plugins afterwards is the order in which they were tried. The complete lists are compared.",
+  "vectorizer": "The 30 files of the vectorizer (TIFF, WebP and PNG data with ten extensions each) are used only after that team has committed its rules, its generator and its references. They must give the same order and the same plugin for each file.",
+  "implementation": "The order comes from the reference, not from a general copy of Pillow's imports. Extensions of plugins that are not ported also count, because their position decides what is tried first."
+ },
+ "plugins_that_wait_for_this": "HEIF, IM, IMT, IPTC, PCD, SPIDER and TGA, and every other plugin that can be tried before TIFF or WebP, are not registered in the product before these options are in main and their callers use them.",
+ "product": "Each product entry that opens a path is listed with its extension, its process, whether HEIF is registered there, and the team that is responsible for it. Entries that have not been checked are listed as not verified.",
+ "evidence": "Rules first, then references and tests, then one run of the unchanged implementation, and only then the implementation. It also waits for the references of the vectorizer."
+}
