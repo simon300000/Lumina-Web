@@ -19,6 +19,8 @@ import { run as runP05 } from "./p05_palette_extraction";
 import { run as runS06, type VoxelContext } from "./s06_voxel_building";
 import { type MeshContext, run as runS07 } from "./s07_mesh_generation";
 import { type AuxiliaryContext, run as runS08 } from "./s08_auxiliary_meshes";
+import { run as runS09 } from "./s09_export_3mf";
+import { generateModelFilename } from "../naming";
 import { run as runS12 } from "./s12_result_assembly";
 import { run as runS05 } from "./s05_preview_generation";
 import { run as runS10 } from "./s10_color_recipe";
@@ -34,6 +36,13 @@ const s05: Step = async (ctx) => {
 const s06: Step = (ctx, env) => runS06(ctx as VoxelContext, { reserve: env.context?.reserve });
 const s07: Step = (ctx, env) => runS07(ctx as MeshContext, { context: env.context });
 const s08: Step = (ctx, env) => runS08(ctx as AuxiliaryContext, { reserve: env.context?.reserve });
+const s09: Step = (ctx) => runS09(ctx, {
+  generateModelFilename,
+  // Only called when ctx.add_loop is true. The loop itself still needs extrude_polygon (trimesh_ops).
+  validateKeychainExport: () => {
+    throw new NotPortedError("validate_keychain_export is not ported yet: it needs the keychain loop mesh");
+  },
+});
 
 const log = getLogger("core.pipeline.coordinator");
 
@@ -93,7 +102,7 @@ export const RASTER_STEPS: StepDefinition[] = [
   step("S06", s06, 0.35, 0.45),
   step("S07", s07, 0.45, 0.6),
   step("S08", s08, 0.6, 0.68),
-  step("S09", notPorted("S09", "threemf"), 0.68, 0.75),
+  step("S09", s09, 0.68, 0.75),
   step("S10", runS10, 0.75, 0.8, true),
   step("S11", notPorted("S11", "trimesh"), 0.8, 0.9),
   step("S12", runS12, 0.9, 1.0),
