@@ -141,7 +141,7 @@ const LOADERS = {
   load_lut_rgb: StackLUTLoader.loadLutRgb,
 };
 
-it.each(core.loaders.map((c: any) => [c.path, c]))("loaders %s", async (_path, c: any) => {
+it.each((core.loaders as any[]).map((c): [string, any] => [c.path, c]))("loaders %s", async (_path, c: any) => {
   for (const [name, fn] of Object.entries(LOADERS)) {
     const [actual, reference] = messageRule(loaderResult(await fn(c.path)), expectedLoaderResult(c[name]));
     expect(actual, name).toEqual(reference);
@@ -169,7 +169,7 @@ function describeEngine(engine: ColorQueryEngine): unknown {
   };
 }
 
-it.each(core.engines.map((c: any) => [c.id, c]))("engine %s", async (_id, c: any) => {
+it.each((core.engines as any[]).map((c): [string, any] => [c.id, c]))("engine %s", async (_id, c: any) => {
   let engine: ColorQueryEngine;
   try {
     engine = new ColorQueryEngine(c.stack === null ? null : makeArray(c.stack), makeArray(c.rgb), c.color_count,
@@ -202,7 +202,7 @@ it("match_color target errors", async () => {
   }
 });
 
-it.each(expected.swatch.map((c: any) => [c.id, c]))("recipe swatch %s", async (_id, c: any) => {
+it.each((expected.swatch as any[]).map((c): [string, any] => [c.id, c]))("recipe swatch %s", async (_id, c: any) => {
   exports.records.length = 0;
   const options: Record<string, unknown> = {
     blockSizeMm: c.kwargs.block_size_mm, gapMm: c.kwargs.gap_mm, cols: c.kwargs.cols,
