@@ -7,7 +7,8 @@
 // - The cases run in the reference's order through the app (`handleRequest`), with the same form fields.
 // - Each case has the same status and JSON body; 422 bodies of request validation are compared as loc, msg and type.
 //   Masked on both sides only (they hold the current time upstream too): file IDs ("/api/files/<id>") and the
-//   "_YYYYMMDD_HHMMSS" suffix of a directory name that was taken; each returned URL must resolve (fileRegistry) to a file
+//   "_YYYYMMDD_HHMMSS" suffix of a directory name that was taken; and the random material_profile_id
+//   ("profile_<32 hex>", from uuid4) of a new archive (added after the first run); each returned URL must resolve (fileRegistry) to a file
 //   with the same bytes as the saved material.json or Stage A file.
 // - After each case the library has the same files (JSON parsed, other files by SHA-256). The reference leaves out
 //   upstream's "_sync/refresh.lock" (the lock file of its file-based lock; the Web version uses a Web Lock).
@@ -59,7 +60,8 @@ afterAll(() => {
 
 const maskIds = (value: unknown) => JSON.parse(JSON.stringify(value)
   .replace(/\/api\/files\/[0-9a-f-]{32,36}/g, "/api/files/<id>")
-  .replace(/_\d{8}_\d{6}/g, "_<timestamp>")) as unknown;
+  .replace(/_\d{8}_\d{6}/g, "_<timestamp>")
+  .replace(/profile_[0-9a-f]{32}/g, "profile_<uuid>")) as unknown;
 
 async function library(): Promise<Record<string, unknown>> {
   const result: Record<string, unknown> = {};
