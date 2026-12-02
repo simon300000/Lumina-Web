@@ -5,17 +5,27 @@
  *
  * Steps that do not work yet are avoided and listed here, so that this test checks the rest of the flow:
  * - "上传后裁剪" is switched off: /api/convert/crop is not ported (ImagePreprocessor).
- * - Error prompts of routes that are not ported (gradient-card materials, bed sizes, selection, project LUT
- *   source) are closed with "暂不".
+ * - Error prompts of routes that are not ported yet are closed with "暂不". Only the routes in `NOT_PORTED` may
+ *   show one; remove a route there when it works.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { REPO_DIR, expect, openApp, test, type Page } from "./fixtures";
 
-/** Close the error prompts of routes that are not ported yet. */
+/** Routes whose error prompt is expected for now, and who ports them. */
+const NOT_PORTED = [
+  "/api/extractor/gradient-card-materials", // extractor, scheduled by main
+  "/api/convert/selection/", // imageformats
+  "core/projects/dependencies is not connected", // POST /api/lut/project-source
+];
+
+/** Close the error prompts of routes that are not ported yet. Any other prompt fails the test. */
 async function dismissErrors(page: Page): Promise<void> {
-  for (const button of await page.getByRole("button", { name: "暂不" }).all()) {
-    await button.click().catch(() => undefined);
+  for (const prompt of await page.getByRole("alertdialog", { name: "出现了一个错误" }).all()) {
+    const text = await prompt.innerText().catch(() => "");
+    if (text === "") continue; // already closed
+    expect(NOT_PORTED.some((item) => text.includes(item)), text).toBe(true);
+    await prompt.getByRole("button", { name: "暂不" }).click().catch(() => undefined);
   }
 }
 
@@ -58,5 +68,7 @@ test("an image goes from upload to a downloaded 3MF by clicking", async ({ page,
   const bytes = readFileSync(path);
   expect([...bytes.subarray(0, 2)]).toEqual([0x50, 0x4b]);
   expect(bytes.includes(Buffer.from("3D/3dmodel.model"))).toBe(true);
-  expect(file.suggestedFilename()).toMatch(/\.3mf$/);
+  // The name of core/naming.generate_model_filename. The original starts with the name of the uploaded file
+  // ("pixel_art"); here it is still the name of the temporary file (reported to converterapi).
+  expect(file.suggestedFilename()).toMatch(/_Lumina_HiFi_4C_\d{8}_\d{6}\.3mf$/);
 });
