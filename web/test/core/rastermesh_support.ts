@@ -3,6 +3,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect } from "vitest";
+import { getMeshExportPartRanges, meshExportPartsAreConditional } from "../../src/core/mesh_export_parts.ts";
+import type { Scene, Trimesh } from "../../src/lib/trimesh.ts";
 import type { NdArray, SurfaceMesh } from "../../src/core/layered_meshing.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
 import type { TypedArray } from "../../src/lib/types.ts";
@@ -98,7 +100,27 @@ export class Fixture {
     this.expectArray(ranges, [ranges.length / 4, 4], entry.ranges);
     expect(mesh!.exportPartsOnlyWhenUnsafe).toBe(entry.conditional);
   }
+
+  /** A mesh of a scene, with its export parts and the first face colour. */
+  expectTrimesh(mesh: Trimesh, entry: Json, faceColor?: Json): void {
+    const ranges = getMeshExportPartRanges(mesh).flatMap((part) =>
+      [part.vertexStart, part.vertexStop, part.faceStart, part.faceStop]);
+    if (ranges.length === 0) {
+      // Upstream records no ranges as shape (0,).
+      expect(entry.ranges.shape).toEqual([0]);
+      entry = { ...entry, ranges: { dtype: "int64", shape: [0, 4], sha256: digest([], [0, 4], "int64") } };
+    }
+    this.expectMesh({
+      vertices: mesh.vertices as Float64Array, faces: mesh.faces as Uint32Array, metadata: mesh.metadata,
+      exportPartRanges: Float64Array.from(ranges), exportPartsOnlyWhenUnsafe: meshExportPartsAreConditional(mesh),
+    }, entry);
+    if (faceColor !== undefined) expect([...mesh.visual.faceColors.subarray(0, 4)]).toEqual(faceColor);
+  }
 }
+
+/** The registered bytes of the meshes of a scene. */
+export const sceneBytes = (scene: Scene): number =>
+  [...scene.geometry.values()].reduce((total, mesh) => total + mesh.vertices.byteLength + mesh.faces.byteLength, 0);
 
 /** Run a case that returns a result, or fails with a Python error of this class and message. */
 export function expectResult(entry: Json, run: () => Json, check: (result: Json) => void): void {
