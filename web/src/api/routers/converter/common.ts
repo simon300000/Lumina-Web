@@ -7,7 +7,7 @@
 // lookup and `load_session_lut_runtime` are async because files and OpenCV are.
 import { inferMaterialArchiveBaseChannelIdx } from "../../../core/material_lut_synthesis";
 import type { NdArray } from "../../../core/ndarray";
-import { fileExists } from "../../../engine/storage";
+import { lutPathExists } from "../../lut_path";
 import { PrinterConfig } from "../../../config/printer_config";
 import {
   KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError, EOFError,
@@ -549,7 +549,7 @@ export async function loadSessionLutRuntime(
 ): Promise<LoadedLutData | null> {
   const lutPath: unknown = sessionData.lut_path;
   const colorMode: unknown = sessionData.color_mode;
-  if (typeof lutPath !== "string" || !lutPath || !(await fileExists(lutPath))) return null;
+  if (typeof lutPath !== "string" || !lutPath || !(await lutPathExists(lutPath))) return null;
   if (typeof colorMode !== "string" || !colorMode) return null;
   const optionalFloat = (key: string) => (sessionData[key] != null ? Number(sessionData[key]) : null);
   return loadLut(await loadOpenCV(), lutPath, colorMode, {

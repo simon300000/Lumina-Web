@@ -1,0 +1,7902 @@
+{
+ "now": "2026-01-02T00:00:00+00:00",
+ "cases": [
+  {
+   "label": "patch rename",
+   "method": "PATCH",
+   "path": "/api/extractor/gradient-card-materials/Generic White",
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Gradient card material updated successfully",
+    "material": {
+     "material_name": "Generic White 2",
+     "display": {
+      "brand": "Acme",
+      "material_name": "Generic White 2"
+     },
+     "directory_name": "Generic White",
+     "brand": "Acme",
+     "material_type": null,
+     "material_type_source": null,
+     "material_product_id": null,
+     "material_profile_id": null,
+     "contributor_name": null,
+     "created_at": null,
+     "updated_at": "2026-01-02T00:00:00+00:00",
+     "material_file_url": "/api/files/<id>",
+     "stage_a_params_url": "/api/files/<id>",
+     "estimated_rgb": [
+      1,
+      2,
+      3
+     ],
+     "layer_height_mm": null,
+     "mean_delta_e": null,
+     "verification_count": 1,
+     "verification_history": [
+      {
+       "verification_index": 1,
+       "captured_at": "2026-01-02T00:00:00+00:00",
+       "mean_delta_e": null,
+       "rmse_linear": null,
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ],
+       "estimated_k": [
+        3.0,
+        5.0,
+        4.0
+       ],
+       "e_values": [
+        0.6,
+        0.1,
+        0.12
+       ],
+       "k_values": [
+        3.0,
+        5.0,
+        4.0
+       ],
+       "white_c0_values": [
+        0.86,
+        0.88,
+        0.9
+       ],
+       "black_c0_values": [
+        0.02,
+        0.02,
+        0.03
+       ],
+       "white_detected_orientation": null,
+       "black_detected_orientation": null
+      }
+     ],
+     "usage_total": 0,
+     "usage_by_color_mode": {},
+     "usage_last_used_at": null,
+     "usage_last_used_color_mode": null,
+     "sync_material_id": null,
+     "sync_revision_id": null,
+     "sync_channel": null,
+     "sync_official": false
+    }
+   },
+   "json": {
+    "material_name": "  Generic White 2 ",
+    "brand": " Acme ",
+    "estimated_rgb": [
+     1,
+     2,
+     3
+    ]
+   },
+   "registered": [
+    true,
+    true
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "Generic White 2",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": "Acme",
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "Generic White 2",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": "esun",
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "patch keep rgb",
+   "method": "PATCH",
+   "path": "/api/extractor/gradient-card-materials/eSUN/PETG Blue",
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Gradient card material updated successfully",
+    "material": {
+     "material_name": "PETG Blue",
+     "display": {
+      "brand": null,
+      "material_name": "PETG Blue",
+      "material_type": " PETG "
+     },
+     "directory_name": "eSUN/PETG Blue",
+     "brand": null,
+     "material_type": "PETG",
+     "material_type_source": "archive",
+     "material_product_id": null,
+     "material_profile_id": null,
+     "contributor_name": null,
+     "created_at": null,
+     "updated_at": "2026-01-02T00:00:00+00:00",
+     "material_file_url": "/api/files/<id>",
+     "stage_a_params_url": "/api/files/<id>",
+     "estimated_rgb": [
+      20,
+      40,
+      220
+     ],
+     "layer_height_mm": 0.08,
+     "mean_delta_e": null,
+     "verification_count": 2,
+     "verification_history": [
+      {
+       "verification_index": 1,
+       "captured_at": "2026-01-02T00:00:00+00:00",
+       "mean_delta_e": null,
+       "rmse_linear": null,
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "estimated_k": [
+        3.0,
+        5.0,
+        4.0
+       ],
+       "e_values": [
+        0.6,
+        0.1,
+        0.12
+       ],
+       "k_values": [
+        3.0,
+        5.0,
+        4.0
+       ],
+       "white_c0_values": [
+        0.86,
+        0.88,
+        0.9
+       ],
+       "black_c0_values": [
+        0.02,
+        0.02,
+        0.03
+       ],
+       "white_detected_orientation": null,
+       "black_detected_orientation": null
+      }
+     ],
+     "usage_total": 0,
+     "usage_by_color_mode": {},
+     "usage_last_used_at": null,
+     "usage_last_used_color_mode": null,
+     "sync_material_id": null,
+     "sync_revision_id": null,
+     "sync_channel": null,
+     "sync_official": false
+    }
+   },
+   "json": {
+    "material_name": "PETG Blue",
+    "brand": null
+   },
+   "registered": [
+    true,
+    true
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "Generic White 2",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": "Acme",
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "Generic White 2",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "patch blank name",
+   "method": "PATCH",
+   "path": "/api/extractor/gradient-card-materials/eSUN/PETG Blue",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "value_error",
+      "loc": [
+       "body",
+       "material_name"
+      ],
+      "msg": "Value error, material_name is required",
+      "input": "  ",
+      "ctx": {
+       "error": {}
+      }
+     }
+    ]
+   },
+   "json": {
+    "material_name": "  "
+   },
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "Generic White 2",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": "Acme",
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "Generic White 2",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "patch bad rgb length",
+   "method": "PATCH",
+   "path": "/api/extractor/gradient-card-materials/eSUN/PETG Blue",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "value_error",
+      "loc": [
+       "body",
+       "estimated_rgb"
+      ],
+      "msg": "Value error, estimated_rgb must contain exactly 3 channels",
+      "input": [
+       1,
+       2
+      ],
+      "ctx": {
+       "error": {}
+      }
+     }
+    ]
+   },
+   "json": {
+    "material_name": "x",
+    "estimated_rgb": [
+     1,
+     2
+    ]
+   },
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "Generic White 2",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": "Acme",
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "Generic White 2",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "patch rgb out of range",
+   "method": "PATCH",
+   "path": "/api/extractor/gradient-card-materials/eSUN/PETG Blue",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "value_error",
+      "loc": [
+       "body",
+       "estimated_rgb"
+      ],
+      "msg": "Value error, estimated_rgb channels must be integers in [0, 255]",
+      "input": [
+       1,
+       2,
+       256
+      ],
+      "ctx": {
+       "error": {}
+      }
+     }
+    ]
+   },
+   "json": {
+    "material_name": "x",
+    "estimated_rgb": [
+     1,
+     2,
+     256
+    ]
+   },
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "Generic White 2",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": "Acme",
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "Generic White 2",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "patch missing",
+   "method": "PATCH",
+   "path": "/api/extractor/gradient-card-materials/Nope",
+   "status": 404,
+   "body": {
+    "detail": "Saved material directory not found: Nope"
+   },
+   "json": {
+    "material_name": "x"
+   },
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "Generic White 2",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": "Acme",
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "Generic White 2",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "patch dotdot",
+   "method": "PATCH",
+   "path": "/api/extractor/gradient-card-materials/eSUN/../Generic White",
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Gradient card material updated successfully",
+    "material": {
+     "material_name": "x",
+     "display": {
+      "brand": null,
+      "material_name": "x"
+     },
+     "directory_name": "Generic White",
+     "brand": null,
+     "material_type": null,
+     "material_type_source": null,
+     "material_product_id": null,
+     "material_profile_id": null,
+     "contributor_name": null,
+     "created_at": null,
+     "updated_at": "2026-01-02T00:00:00+00:00",
+     "material_file_url": "/api/files/<id>",
+     "stage_a_params_url": "/api/files/<id>",
+     "estimated_rgb": [
+      1,
+      2,
+      3
+     ],
+     "layer_height_mm": null,
+     "mean_delta_e": null,
+     "verification_count": 1,
+     "verification_history": [
+      {
+       "verification_index": 1,
+       "captured_at": "2026-01-02T00:00:00+00:00",
+       "mean_delta_e": null,
+       "rmse_linear": null,
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ],
+       "estimated_k": [
+        3.0,
+        5.0,
+        4.0
+       ],
+       "e_values": [
+        0.6,
+        0.1,
+        0.12
+       ],
+       "k_values": [
+        3.0,
+        5.0,
+        4.0
+       ],
+       "white_c0_values": [
+        0.86,
+        0.88,
+        0.9
+       ],
+       "black_c0_values": [
+        0.02,
+        0.02,
+        0.03
+       ],
+       "white_detected_orientation": null,
+       "black_detected_orientation": null
+      }
+     ],
+     "usage_total": 0,
+     "usage_by_color_mode": {},
+     "usage_last_used_at": null,
+     "usage_last_used_color_mode": null,
+     "sync_material_id": null,
+     "sync_revision_id": null,
+     "sync_channel": null,
+     "sync_official": false
+    }
+   },
+   "json": {
+    "material_name": "x"
+   },
+   "registered": [
+    true,
+    true
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "patch broken archive",
+   "method": "PATCH",
+   "path": "/api/extractor/gradient-card-materials/Broken",
+   "status": 422,
+   "body": {
+    "detail": "Existing material archive is not valid UTF-8 JSON"
+   },
+   "json": {
+    "material_name": "x"
+   },
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "export two",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/export",
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Exported 2 saved materials",
+    "download_url": "/api/files/<id>",
+    "filename": "lumina_materials_2_<timestamp>.zip",
+    "exported_count": 2,
+    "exported_directory_names": [
+     "Generic White",
+     "Bambu Lab/PLA Basic Red"
+    ]
+   },
+   "json": {
+    "directory_names": [
+     "Generic White",
+     "Bambu Lab/PLA Basic Red"
+    ]
+   },
+   "zip": [
+    {
+     "name": "lumina_material_export.json",
+     "json": {
+      "schema_version": "1.0",
+      "kind": "lumina_material_export",
+      "exported_at": "2026-01-02T00:00:00+00:00",
+      "directory_names": [
+       "Generic White",
+       "Bambu Lab/PLA Basic Red"
+      ],
+      "material_count": 2
+     }
+    },
+    {
+     "name": "materials/Generic White/material.json",
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    {
+     "name": "materials/Generic White/stage_A_parameters.json",
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "materials/Bambu Lab/PLA Basic Red/material.json",
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    {
+     "name": "materials/Bambu Lab/PLA Basic Red/stage_A_parameters.json",
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "lumina_material_bundle.json",
+     "json": {
+      "schema_version": "2.0",
+      "kind": "lumina_material_bundle",
+      "exported_at": "2026-01-02T00:00:00+00:00",
+      "material_count": 2,
+      "packages": [
+       {
+        "material_id": "mat_1427966c0ef37ff16351c86dce",
+        "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+        "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+        "channel": "manual",
+        "visibility": "private",
+        "local_directory": "Generic White",
+        "display": {
+         "brand": "",
+         "material_name": "x",
+         "estimated_rgb": [
+          1,
+          2,
+          3
+         ]
+        },
+        "files": [
+         {
+          "path": "materials/Generic White/material.json",
+          "role": "material_archive",
+          "sha256": "b6a04695bffefa9dcab858267935eea6db663251526a3178f18d588399533a52",
+          "bytes": 172,
+          "required": true
+         },
+         {
+          "path": "materials/Generic White/stage_A_parameters.json",
+          "role": "stage_a_parameters",
+          "sha256": "f55488a4200bf4130b059360d93f80d6308b6fe76fa267797f4e0d52634a9307",
+          "bytes": 503,
+          "required": true
+         }
+        ],
+        "compatibility": {
+         "min_app_version": "0.0.0",
+         "material_schema_version": "1"
+        }
+       },
+       {
+        "material_id": "mat_4b2ea509278a312dd7ea313adb",
+        "revision_id": "rev_53a354bf0247267ecca0eb5236",
+        "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+        "channel": "manual",
+        "visibility": "private",
+        "local_directory": "Bambu Lab/PLA Basic Red",
+        "display": {
+         "brand": " bambu lab ",
+         "material_name": "PLA Basic Red",
+         "material_type": "PLA",
+         "name": "Red",
+         "estimated_rgb": [
+          200,
+          30,
+          40
+         ]
+        },
+        "files": [
+         {
+          "path": "materials/Bambu Lab/PLA Basic Red/material.json",
+          "role": "material_archive",
+          "sha256": "a0082a30ddfcddbf34a73ac549f34aa7c9a1682284363cafcb0533b781a041ed",
+          "bytes": 361,
+          "required": true
+         },
+         {
+          "path": "materials/Bambu Lab/PLA Basic Red/stage_A_parameters.json",
+          "role": "stage_a_parameters",
+          "sha256": "f55488a4200bf4130b059360d93f80d6308b6fe76fa267797f4e0d52634a9307",
+          "bytes": 503,
+          "required": true
+         }
+        ],
+        "compatibility": {
+         "min_app_version": "0.0.0",
+         "material_schema_version": "1"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "export one",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/export",
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Exported 1 saved materials",
+    "download_url": "/api/files/<id>",
+    "filename": "lumina_materials_1_<timestamp>.zip",
+    "exported_count": 1,
+    "exported_directory_names": [
+     "eSUN/PETG Blue"
+    ]
+   },
+   "json": {
+    "directory_names": [
+     " eSUN/PETG Blue "
+    ]
+   },
+   "zip": [
+    {
+     "name": "lumina_material_export.json",
+     "json": {
+      "schema_version": "1.0",
+      "kind": "lumina_material_export",
+      "exported_at": "2026-01-02T00:00:00+00:00",
+      "directory_names": [
+       "eSUN/PETG Blue"
+      ],
+      "material_count": 1
+     }
+    },
+    {
+     "name": "materials/eSUN/PETG Blue/material.json",
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    {
+     "name": "materials/eSUN/PETG Blue/stage_A_parameters.json",
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "lumina_material_bundle.json",
+     "json": {
+      "schema_version": "2.0",
+      "kind": "lumina_material_bundle",
+      "exported_at": "2026-01-02T00:00:00+00:00",
+      "material_count": 1,
+      "packages": [
+       {
+        "material_id": "mat_387f3ba60ef9596139d86df500",
+        "revision_id": "rev_5ae60795d3635c49880219189b",
+        "content_hash": "sha256:5ae60795d3635c49880219189b6579f956afcbdcef686a70b1286b0f9f6a6746",
+        "channel": "manual",
+        "visibility": "private",
+        "local_directory": "eSUN/PETG Blue",
+        "display": {
+         "brand": "eSUN",
+         "material_name": "PETG Blue",
+         "material_type": "PETG",
+         "estimated_rgb": [
+          20,
+          40,
+          220
+         ]
+        },
+        "files": [
+         {
+          "path": "materials/eSUN/PETG Blue/material.json",
+          "role": "material_archive",
+          "sha256": "3d4d94122c74eedf1174525509a9ee62411f8e4539d899b53432aa86e4cf73db",
+          "bytes": 269,
+          "required": true
+         },
+         {
+          "path": "materials/eSUN/PETG Blue/stage_A_parameters.json",
+          "role": "stage_a_parameters",
+          "sha256": "71a6d1667c42c0da365e789b4837faf8f94b98069bfe1538f2d0f777787145b3",
+          "bytes": 511,
+          "required": true
+         }
+        ],
+        "compatibility": {
+         "min_app_version": "0.0.0",
+         "material_schema_version": "1"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "export empty",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/export",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "too_short",
+      "loc": [
+       "body",
+       "directory_names"
+      ],
+      "msg": "List should have at least 1 item after validation, not 0",
+      "input": [],
+      "ctx": {
+       "field_type": "List",
+       "min_length": 1,
+       "actual_length": 0
+      }
+     }
+    ]
+   },
+   "json": {
+    "directory_names": []
+   },
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "export blank",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/export",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "value_error",
+      "loc": [
+       "body",
+       "directory_names"
+      ],
+      "msg": "Value error, directory_names must contain non-empty strings",
+      "input": [
+       "a",
+       " "
+      ],
+      "ctx": {
+       "error": {}
+      }
+     }
+    ]
+   },
+   "json": {
+    "directory_names": [
+     "a",
+     " "
+    ]
+   },
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "export missing",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/export",
+   "status": 404,
+   "body": {
+    "detail": "Saved material directory not found: Nope"
+   },
+   "json": {
+    "directory_names": [
+     "Nope"
+    ]
+   },
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "delete",
+   "method": "DELETE",
+   "path": "/api/extractor/gradient-card-materials/Bambu Lab/PLA Basic Red",
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Gradient card material deleted successfully",
+    "directory_name": "Bambu Lab/PLA Basic Red",
+    "material_name": "PLA Basic Red"
+   },
+   "library": {
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "delete again",
+   "method": "DELETE",
+   "path": "/api/extractor/gradient-card-materials/Bambu Lab/PLA Basic Red",
+   "status": 404,
+   "body": {
+    "detail": "Saved material directory not found: Bambu Lab/PLA Basic Red"
+   },
+   "library": {
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "delete dotdot",
+   "method": "DELETE",
+   "path": "/api/extractor/gradient-card-materials/a/../b",
+   "status": 404,
+   "body": {
+    "detail": "Saved material directory not found: b"
+   },
+   "library": {
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Broken/material.json": {
+     "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "delete broken archive",
+   "method": "DELETE",
+   "path": "/api/extractor/gradient-card-materials/Broken",
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Gradient card material deleted successfully",
+    "directory_name": "Broken",
+    "material_name": "Broken"
+   },
+   "library": {
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "import two",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/import",
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Imported 2 saved materials",
+    "imported_count": 2,
+    "imported_materials": [
+     {
+      "material_name": "x",
+      "directory_name": "Generic White_20261202_045649",
+      "brand": null,
+      "verification_count": 1,
+      "created_at": null,
+      "updated_at": "2026-01-02T00:00:00+00:00",
+      "aggregation_method": null,
+      "aggregation_selection": null
+     },
+     {
+      "material_name": "PLA Basic Red",
+      "directory_name": "Bambu Lab/PLA Basic Red",
+      "brand": "bambu lab",
+      "verification_count": 1,
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "aggregation_method": null,
+      "aggregation_selection": null
+     }
+    ]
+   },
+   "files": [
+    [
+     "two.zip",
+     "two.zip"
+    ]
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White_20261202_045649/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White_20261202_045649/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "_sync/index.json": {
+     "json": {
+      "schema_version": "1.0",
+      "last_sync_at": "2026-01-02T00:00:00+00:00",
+      "registries": {},
+      "installed": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+        "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Generic White_20261202_045649",
+        "display_brand": "",
+        "display_name": "x",
+        "display": {
+         "brand": "",
+         "material_name": "x"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "revision_id": "rev_53a354bf0247267ecca0eb5236",
+        "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Bambu Lab/PLA Basic Red",
+        "display_brand": " bambu lab ",
+        "display_name": "PLA Basic Red",
+        "display": {
+         "brand": " bambu lab ",
+         "material_name": "PLA Basic Red",
+         "name": "Red",
+         "material_type": "PLA"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       }
+      },
+      "revisions": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "rev_c30d85b0953a3ffbaa6530cd0f": {
+         "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Generic White_20261202_045649",
+         "display_brand": "",
+         "display_name": "x",
+         "display": {
+          "brand": "",
+          "material_name": "x"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "rev_53a354bf0247267ecca0eb5236": {
+         "revision_id": "rev_53a354bf0247267ecca0eb5236",
+         "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Bambu Lab/PLA Basic Red",
+         "display_brand": " bambu lab ",
+         "display_name": "PLA Basic Red",
+         "display": {
+          "brand": " bambu lab ",
+          "material_name": "PLA Basic Red",
+          "name": "Red",
+          "material_type": "PLA"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       }
+      },
+      "local_overrides": {},
+      "catalog_validators": {}
+     }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "import not zip name",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/import",
+   "status": 422,
+   "body": {
+    "detail": "Uploaded file must be a ZIP archive: two.txt"
+   },
+   "files": [
+    [
+     "two.txt",
+     "two.zip"
+    ]
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White_20261202_045649/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White_20261202_045649/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "_sync/index.json": {
+     "json": {
+      "schema_version": "1.0",
+      "last_sync_at": "2026-01-02T00:00:00+00:00",
+      "registries": {},
+      "installed": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+        "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Generic White_20261202_045649",
+        "display_brand": "",
+        "display_name": "x",
+        "display": {
+         "brand": "",
+         "material_name": "x"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "revision_id": "rev_53a354bf0247267ecca0eb5236",
+        "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Bambu Lab/PLA Basic Red",
+        "display_brand": " bambu lab ",
+        "display_name": "PLA Basic Red",
+        "display": {
+         "brand": " bambu lab ",
+         "material_name": "PLA Basic Red",
+         "name": "Red",
+         "material_type": "PLA"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       }
+      },
+      "revisions": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "rev_c30d85b0953a3ffbaa6530cd0f": {
+         "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Generic White_20261202_045649",
+         "display_brand": "",
+         "display_name": "x",
+         "display": {
+          "brand": "",
+          "material_name": "x"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "rev_53a354bf0247267ecca0eb5236": {
+         "revision_id": "rev_53a354bf0247267ecca0eb5236",
+         "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Bambu Lab/PLA Basic Red",
+         "display_brand": " bambu lab ",
+         "display_name": "PLA Basic Red",
+         "display": {
+          "brand": " bambu lab ",
+          "material_name": "PLA Basic Red",
+          "name": "Red",
+          "material_type": "PLA"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       }
+      },
+      "local_overrides": {},
+      "catalog_validators": {}
+     }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "import garbage",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/import",
+   "status": 422,
+   "body": {
+    "detail": "Malformed ZIP archive"
+   },
+   "files": [
+    [
+     "garbage.zip",
+     "garbage.zip"
+    ]
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White_20261202_045649/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White_20261202_045649/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "_sync/index.json": {
+     "json": {
+      "schema_version": "1.0",
+      "last_sync_at": "2026-01-02T00:00:00+00:00",
+      "registries": {},
+      "installed": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+        "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Generic White_20261202_045649",
+        "display_brand": "",
+        "display_name": "x",
+        "display": {
+         "brand": "",
+         "material_name": "x"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "revision_id": "rev_53a354bf0247267ecca0eb5236",
+        "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Bambu Lab/PLA Basic Red",
+        "display_brand": " bambu lab ",
+        "display_name": "PLA Basic Red",
+        "display": {
+         "brand": " bambu lab ",
+         "material_name": "PLA Basic Red",
+         "name": "Red",
+         "material_type": "PLA"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       }
+      },
+      "revisions": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "rev_c30d85b0953a3ffbaa6530cd0f": {
+         "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Generic White_20261202_045649",
+         "display_brand": "",
+         "display_name": "x",
+         "display": {
+          "brand": "",
+          "material_name": "x"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "rev_53a354bf0247267ecca0eb5236": {
+         "revision_id": "rev_53a354bf0247267ecca0eb5236",
+         "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Bambu Lab/PLA Basic Red",
+         "display_brand": " bambu lab ",
+         "display_name": "PLA Basic Red",
+         "display": {
+          "brand": " bambu lab ",
+          "material_name": "PLA Basic Red",
+          "name": "Red",
+          "material_type": "PLA"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       }
+      },
+      "local_overrides": {},
+      "catalog_validators": {}
+     }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "import unsafe",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/import",
+   "status": 422,
+   "body": {
+    "detail": "Material import ZIP contains an unsafe file path."
+   },
+   "files": [
+    [
+     "unsafe.zip",
+     "unsafe.zip"
+    ]
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White_20261202_045649/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White_20261202_045649/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "_sync/index.json": {
+     "json": {
+      "schema_version": "1.0",
+      "last_sync_at": "2026-01-02T00:00:00+00:00",
+      "registries": {},
+      "installed": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+        "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Generic White_20261202_045649",
+        "display_brand": "",
+        "display_name": "x",
+        "display": {
+         "brand": "",
+         "material_name": "x"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "revision_id": "rev_53a354bf0247267ecca0eb5236",
+        "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Bambu Lab/PLA Basic Red",
+        "display_brand": " bambu lab ",
+        "display_name": "PLA Basic Red",
+        "display": {
+         "brand": " bambu lab ",
+         "material_name": "PLA Basic Red",
+         "name": "Red",
+         "material_type": "PLA"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       }
+      },
+      "revisions": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "rev_c30d85b0953a3ffbaa6530cd0f": {
+         "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Generic White_20261202_045649",
+         "display_brand": "",
+         "display_name": "x",
+         "display": {
+          "brand": "",
+          "material_name": "x"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "rev_53a354bf0247267ecca0eb5236": {
+         "revision_id": "rev_53a354bf0247267ecca0eb5236",
+         "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Bambu Lab/PLA Basic Red",
+         "display_brand": " bambu lab ",
+         "display_name": "PLA Basic Red",
+         "display": {
+          "brand": " bambu lab ",
+          "material_name": "PLA Basic Red",
+          "name": "Red",
+          "material_type": "PLA"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       }
+      },
+      "local_overrides": {},
+      "catalog_validators": {}
+     }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "import rollback",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/import",
+   "status": 422,
+   "body": {
+    "detail": "Malformed ZIP archive"
+   },
+   "files": [
+    [
+     "one.zip",
+     "one.zip"
+    ],
+    [
+     "garbage.zip",
+     "garbage.zip"
+    ]
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White_20261202_045649/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White_20261202_045649/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "_sync/index.json": {
+     "json": {
+      "schema_version": "1.0",
+      "last_sync_at": "2026-01-02T00:00:00+00:00",
+      "registries": {},
+      "installed": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+        "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Generic White_20261202_045649",
+        "display_brand": "",
+        "display_name": "x",
+        "display": {
+         "brand": "",
+         "material_name": "x"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "revision_id": "rev_53a354bf0247267ecca0eb5236",
+        "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Bambu Lab/PLA Basic Red",
+        "display_brand": " bambu lab ",
+        "display_name": "PLA Basic Red",
+        "display": {
+         "brand": " bambu lab ",
+         "material_name": "PLA Basic Red",
+         "name": "Red",
+         "material_type": "PLA"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       },
+       "mat_387f3ba60ef9596139d86df500": {
+        "revision_id": "rev_5ae60795d3635c49880219189b",
+        "content_hash": "sha256:5ae60795d3635c49880219189b6579f956afcbdcef686a70b1286b0f9f6a6746",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "eSUN/PETG Blue_20261202_045649",
+        "display_brand": "eSUN",
+        "display_name": "PETG Blue",
+        "display": {
+         "brand": "eSUN",
+         "material_name": "PETG Blue",
+         "material_type": "PETG"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       }
+      },
+      "revisions": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "rev_c30d85b0953a3ffbaa6530cd0f": {
+         "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Generic White_20261202_045649",
+         "display_brand": "",
+         "display_name": "x",
+         "display": {
+          "brand": "",
+          "material_name": "x"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "rev_53a354bf0247267ecca0eb5236": {
+         "revision_id": "rev_53a354bf0247267ecca0eb5236",
+         "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Bambu Lab/PLA Basic Red",
+         "display_brand": " bambu lab ",
+         "display_name": "PLA Basic Red",
+         "display": {
+          "brand": " bambu lab ",
+          "material_name": "PLA Basic Red",
+          "name": "Red",
+          "material_type": "PLA"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       },
+       "mat_387f3ba60ef9596139d86df500": {
+        "rev_5ae60795d3635c49880219189b": {
+         "revision_id": "rev_5ae60795d3635c49880219189b",
+         "content_hash": "sha256:5ae60795d3635c49880219189b6579f956afcbdcef686a70b1286b0f9f6a6746",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "eSUN/PETG Blue_20261202_045649",
+         "display_brand": "eSUN",
+         "display_name": "PETG Blue",
+         "display": {
+          "brand": "eSUN",
+          "material_name": "PETG Blue",
+          "material_type": "PETG"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       }
+      },
+      "local_overrides": {},
+      "catalog_validators": {}
+     }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "import one",
+   "method": "POST",
+   "path": "/api/extractor/gradient-card-materials/import",
+   "status": 200,
+   "body": {
+    "status": "ok",
+    "message": "Imported 1 saved materials",
+    "imported_count": 1,
+    "imported_materials": [
+     {
+      "material_name": "PETG Blue",
+      "directory_name": "eSUN/PETG Blue_20261202_045649",
+      "brand": null,
+      "verification_count": 2,
+      "created_at": null,
+      "updated_at": "2026-01-02T00:00:00+00:00",
+      "aggregation_method": null,
+      "aggregation_selection": null
+     }
+    ]
+   },
+   "files": [
+    [
+     "one.zip",
+     "one.zip"
+    ]
+   ],
+   "library": {
+    "Bambu Lab/PLA Basic Red/material.json": {
+     "json": {
+      "material_name": "PLA Basic Red",
+      "brand": " bambu lab ",
+      "material_type": "PLA",
+      "created_at": "2026-01-02T03:04:05+00:00",
+      "updated_at": "2026-01-03T03:04:05+00:00",
+      "material_summary": {
+       "estimated_rgb": [
+        200,
+        30,
+        40
+       ],
+       "layer_height_mm": 0.04,
+       "mean_delta_e": 1.25
+      },
+      "display": {
+       "name": "Red"
+      }
+     }
+    },
+    "Bambu Lab/PLA Basic Red/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Brandless/Blank brand/material.json": {
+     "json": {
+      "material_name": "Blank brand",
+      "brand": "   "
+     }
+    },
+    "Brandless/Blank brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Generic White_20261202_045649/material.json": {
+     "json": {
+      "material_name": "x",
+      "material_summary": {
+       "estimated_rgb": [
+        1,
+        2,
+        3
+       ]
+      },
+      "brand": null,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "Generic White_20261202_045649/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "Odd/Number brand/material.json": {
+     "json": {
+      "material_name": "Number brand",
+      "brand": 7
+     }
+    },
+    "Odd/Number brand/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "x",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "_solver_cache/x/material.json": {
+     "json": {
+      "material_name": "cache"
+     }
+    },
+    "_sync/index.json": {
+     "json": {
+      "schema_version": "1.0",
+      "last_sync_at": "2026-01-02T00:00:00+00:00",
+      "registries": {},
+      "installed": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+        "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Generic White_20261202_045649",
+        "display_brand": "",
+        "display_name": "x",
+        "display": {
+         "brand": "",
+         "material_name": "x"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "revision_id": "rev_53a354bf0247267ecca0eb5236",
+        "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "Bambu Lab/PLA Basic Red",
+        "display_brand": " bambu lab ",
+        "display_name": "PLA Basic Red",
+        "display": {
+         "brand": " bambu lab ",
+         "material_name": "PLA Basic Red",
+         "name": "Red",
+         "material_type": "PLA"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       },
+       "mat_387f3ba60ef9596139d86df500": {
+        "revision_id": "rev_5ae60795d3635c49880219189b",
+        "content_hash": "sha256:5ae60795d3635c49880219189b6579f956afcbdcef686a70b1286b0f9f6a6746",
+        "channel": "manual",
+        "source": "package",
+        "local_directory": "eSUN/PETG Blue_20261202_045649",
+        "display_brand": "eSUN",
+        "display_name": "PETG Blue",
+        "display": {
+         "brand": "eSUN",
+         "material_name": "PETG Blue",
+         "material_type": "PETG"
+        },
+        "installed_at": "2026-01-02T00:00:00+00:00",
+        "updated_at": "2026-01-02T00:00:00+00:00"
+       }
+      },
+      "revisions": {
+       "mat_1427966c0ef37ff16351c86dce": {
+        "rev_c30d85b0953a3ffbaa6530cd0f": {
+         "revision_id": "rev_c30d85b0953a3ffbaa6530cd0f",
+         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Generic White_20261202_045649",
+         "display_brand": "",
+         "display_name": "x",
+         "display": {
+          "brand": "",
+          "material_name": "x"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       },
+       "mat_4b2ea509278a312dd7ea313adb": {
+        "rev_53a354bf0247267ecca0eb5236": {
+         "revision_id": "rev_53a354bf0247267ecca0eb5236",
+         "content_hash": "sha256:53a354bf0247267ecca0eb523630be008d7a1b7db0380013de8b1cacbd5cbcfe",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "Bambu Lab/PLA Basic Red",
+         "display_brand": " bambu lab ",
+         "display_name": "PLA Basic Red",
+         "display": {
+          "brand": " bambu lab ",
+          "material_name": "PLA Basic Red",
+          "name": "Red",
+          "material_type": "PLA"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       },
+       "mat_387f3ba60ef9596139d86df500": {
+        "rev_5ae60795d3635c49880219189b": {
+         "revision_id": "rev_5ae60795d3635c49880219189b",
+         "content_hash": "sha256:5ae60795d3635c49880219189b6579f956afcbdcef686a70b1286b0f9f6a6746",
+         "channel": "manual",
+         "source": "package",
+         "local_directory": "eSUN/PETG Blue_20261202_045649",
+         "display_brand": "eSUN",
+         "display_name": "PETG Blue",
+         "display": {
+          "brand": "eSUN",
+          "material_name": "PETG Blue",
+          "material_type": "PETG"
+         },
+         "installed_at": "2026-01-02T00:00:00+00:00",
+         "updated_at": "2026-01-02T00:00:00+00:00"
+        }
+       }
+      },
+      "local_overrides": {},
+      "catalog_validators": {}
+     }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+    },
+    "eSUN/PETG Blue/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "eSUN/PETG Blue_20261202_045649/material.json": {
+     "json": {
+      "material_name": "PETG Blue",
+      "brand": null,
+      "material_type": " PETG ",
+      "material_summary": {
+       "estimated_rgb": [
+        20,
+        40,
+        220
+       ],
+       "layer_height_mm": 0.08
+      },
+      "verification_count": 2,
+      "updated_at": "2026-01-02T00:00:00+00:00"
+     }
+    },
+    "eSUN/PETG Blue_20261202_045649/stage_A_parameters.json": {
+     "json": {
+      "parameters": {
+       "channels": [
+        {
+         "color_name": "PETG Blue",
+         "E": [
+          0.6,
+          0.1,
+          0.12
+         ],
+         "k": [
+          3.0,
+          5.0,
+          4.0
+         ]
+        }
+       ],
+       "substrates": [
+        {
+         "substrate_id": "white",
+         "C0": [
+          0.86,
+          0.88,
+          0.9
+         ]
+        },
+        {
+         "substrate_id": "black",
+         "C0": [
+          0.02,
+          0.02,
+          0.03
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

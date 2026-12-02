@@ -21,6 +21,7 @@ import { serveFile } from "./file_response";
 import { router as contributionsRouter } from "./routers/contributions";
 import { router as converterRouter } from "./routers/converter";
 import { createE2eRouter } from "./routers/e2e";
+import { router as extractorRouter } from "./routers/extractor";
 import { router as feedbackRouter } from "./routers/feedback";
 import { router as fiveColorRouter } from "./routers/five_color";
 import { router as healthRouter } from "./routers/health";
@@ -144,6 +145,7 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
 const ROUTERS: APIRouter[] = [
   converterRouter,
   projectsRouter,
+  extractorRouter,
   feedbackRouter,
   fiveColorRouter,
   healthRouter,

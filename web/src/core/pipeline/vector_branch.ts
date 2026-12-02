@@ -5,8 +5,8 @@
 // The SVG branches of the coordinator: _run_vector_preview_branch (instead of P02-P06) and _run_vector_branch
 // (instead of S02-S12). Loading this module registers them with setVectorBranches().
 //
-// Not ported yet (they raise): the material-archive matcher (MaterialVectorMatcher), and in the generate branch
-// everything for now. Diagnostics that only log (histograms, colour drift) are not ported.
+// Not ported yet (they raise): the dynamic layer count of the material-archive matcher (MaterialVectorMatcher), and
+// in the generate branch everything for now. Diagnostics that only log (histograms, colour drift) are not ported.
 
 import { getLogger } from "../../api/structured_logging.ts";
 import { BedManager } from "../../config/bed_manager.ts";
@@ -18,7 +18,11 @@ import { fileExists, readFileBytes } from "../../engine/storage.ts";
 import { rint } from "../../lib/np_round.ts";
 import { encodePng } from "../../lib/pillow_png.ts";
 import { Image } from "../../lib/pillow_image.ts";
-import { formatGeneral } from "../../lib/py_builtins.ts";
+import { formatGeneral, pyFloatValue, pyInt } from "../../lib/py_builtins.ts";
+import type { TaskContext } from "../../engine/tasks.ts";
+import { DEFAULT_GRID_RESOLUTION } from "../material_cache.ts";
+import type { MaterialParams } from "../material_color_solver.ts";
+import { MaterialVectorMatcher } from "../vector_matchers.ts";
 import { basenameWithoutExtension } from "../../lib/python_path.ts";
 import { exportSceneWithSlicerMetadata } from "../../utils/slicer_3mf_writer.ts";
 import { Stats } from "../../utils/stats.ts";
@@ -48,6 +52,7 @@ import {
 } from "../vector_engine/processor.ts";
 import { buildPreviewCache } from "../vector_engine/preview_cache.ts";
 import { applyRecipeOverridesToAnalysis } from "../vector_engine/recipe_overrides.ts";
+import { applyMatchedRgbOverridesToAnalysis } from "../vector_engine/matched_rgb_overrides.ts";
 import { loadRecipeOverrideMasks } from "../recipe_override_masks.ts";
 import { type Bounds as Bounds3, Scene, Trimesh } from "../../lib/trimesh.ts";
 import { applyTransform } from "../../lib/trimesh_ops.ts";
@@ -65,7 +70,7 @@ import { type PipelineContext, type PipelineEnvironment, setVectorBranches } fro
 import { run as runP06 } from "./p06_bed_rendering.ts";
 import { extractColorPalette } from "./pipeline_utils.ts";
 import { toImage } from "./pipeline_context.ts";
-import type { NpyArray } from "../../lib/npy.ts";
+import { type NpyArray, loadNpy } from "../../lib/npy.ts";
 import type { ImageArray } from "../../lib/types.ts";
 
 const log = getLogger("core.pipeline.vector_branch");
@@ -349,16 +354,77 @@ function configureSvgHoleCompensation(processor: VectorProcessor, ctx: PipelineC
   processor.svg_hole_max_width_mm = Number(ctx.svg_hole_max_width_mm ?? 0.1);
 }
 
-/** `_build_vector_processor(ctx, fallback_color_mode)`: a LUT-backed processor (material archives are not ported). */
+/** `int(value)`, or `fallback()` where Python raises TypeError or ValueError. */
+function intOr(value: unknown, fallback: () => number): number {
+  try {
+    return Number(pyInt(value));
+  } catch (error) {
+    if (error instanceof PyTypeError || error instanceof ValueError) return fallback();
+    throw error;
+  }
+}
+
+/** `float(value)`, or `fallback` where Python raises TypeError or ValueError. */
+function floatOr(value: unknown, fallback: number): number {
+  try {
+    return pyFloatValue(value);
+  } catch (error) {
+    if (error instanceof PyTypeError || error instanceof ValueError) return fallback;
+    throw error;
+  }
+}
+
+/** Python's `a or b`. */
+const or = (a: unknown, b: unknown): unknown => (truthy(a) ? a : b);
+
+/**
+ * `_build_vector_processor(ctx, fallback_color_mode)`: a LUT-backed processor, or a MaterialVectorMatcher for
+ * material_source == "material_archive". `context` lets a candidate runtime build use helper Workers.
+ */
 export async function buildVectorProcessor(
-  cv: OpenCV, ctx: PipelineContext, fallbackColorMode: string,
+  cv: OpenCV, ctx: PipelineContext, fallbackColorMode: string, context?: TaskContext,
 ): Promise<VectorProcessor> {
   const layerHeightMm = resolveVectorLayerHeightMm(ctx);
   const hasHueSettings = "hue_weight" in ctx || "chroma_gate" in ctx;
   const hueWeight = Number(ctx.hue_weight || 0.0) || 0.0;
   const chromaGate = ctx.chroma_gate !== null && ctx.chroma_gate !== undefined ? Number(ctx.chroma_gate) : 15.0;
   if (String(ctx.material_source || "lut") === "material_archive") {
-    throw new VectorNotPortedError("the material-archive vector matcher (MaterialVectorMatcher) is not ported yet");
+    const materials = (or(ctx._material_params, []) as MaterialParams[]);
+    if (!truthy(materials)) {
+      throw new ValueError("material_archive vector branch requires non-empty _material_params; did P01 / S01 validation run?");
+    }
+    const dynamicLayerCountEnabled = truthy(ctx.material_dynamic_layer_count_enabled ?? false);
+    const dynamicMaxLayerCount = intOr(or(or(ctx.material_max_layer_count, ctx.color_layers), 5),
+      () => Number(pyInt(or(ctx.color_layers, 5))));
+    const dynamicMinLayerCount = intOr(or(ctx.material_min_layer_count, 5), () => 5);
+    const dynamicDeltaE00Tolerance = floatOr(
+      ctx.material_delta_e00_tolerance !== null && ctx.material_delta_e00_tolerance !== undefined
+        ? ctx.material_delta_e00_tolerance : 0.5, 0.5);
+    let rawBackingMaterialIndex = ctx.material_backing_material_index ?? null;
+    if (rawBackingMaterialIndex === null) rawBackingMaterialIndex = "material_base_channel_idx" in ctx ? ctx.material_base_channel_idx : 0;
+    const backingMaterialIndex = intOr(or(rawBackingMaterialIndex, 0), () => 0);
+    const layerCount = dynamicLayerCountEnabled ? dynamicMaxLayerCount : Number(pyInt(or(ctx.color_layers, 5)));
+    const substrate = String(or(ctx.material_substrate, "white"));
+    const slotNames = [...(or(ctx.slot_names, []) as string[])];
+    const previewColors = { ...(or(ctx.preview_colors, {}) as Record<number, number[]>) };
+    const colorConf = { ...(or(ctx.color_conf, {}) as Record<string, unknown>) };
+    const gridResolution = Number(pyInt(or(ctx.grid_resolution, DEFAULT_GRID_RESOLUTION)));
+
+    const matcher = await MaterialVectorMatcher.fromMaterials(cv, {
+      materials, layerCount, layerHeightMm, substrate, slotNames, previewColors, colorConf, gridResolution,
+      hueWeight: Number.isNaN(hueWeight) ? 0.0 : hueWeight, dynamicLayerCountEnabled, dynamicMinLayerCount,
+      dynamicMaxLayerCount, dynamicDeltaE00Tolerance, backingMaterialIndex, context,
+    });
+    log.debug("vector diag", {
+      event: "vector_diag_solver_cache_layer_order", stage: "material_vector_matcher_init", layer_count: layerCount,
+      grid_resolution: matcher.actual_grid_resolution, slot_count: slotNames.length, material_count: materials.length,
+      recipe_order: "top_to_bottom", dynamic_layer_count_enabled: dynamicLayerCountEnabled,
+    });
+    const processor = VectorProcessor.fromImgProcessor(matcher, "Material Archive");
+    processor.gradient_color_bands = Math.max(16, Math.min(32, intOr(or(ctx.quantize_colors, 16), () => 16)));
+    processor.layer_height_mm = layerHeightMm;
+    configureSvgHoleCompensation(processor, ctx);
+    return processor;
   }
   const imageProcessor = await LuminaImageProcessor.create(cv, {
     lut_path: ctx.actual_lut_path,
@@ -423,7 +489,7 @@ export async function runVectorPreviewBranch(ctx: PipelineContext, env: Pipeline
   try {
     const { cv, native } = await loadEngines(env);
     let t0 = performance.now();
-    const processor = await buildVectorProcessor(cv, ctx, colorMode);
+    const processor = await buildVectorProcessor(cv, ctx, colorMode, env.context);
     previewTiming.processor_init_s = (performance.now() - t0) / 1000;
     t0 = performance.now();
     const svg = await readFileBytes(imagePath);
@@ -680,7 +746,7 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
 
   try {
     const { cv, native } = await loadEngines(env);
-    const processor = await buildVectorProcessor(cv, ctx, colorMode);
+    const processor = await buildVectorProcessor(cv, ctx, colorMode, env.context);
     processor.enable_fridge_magnet = Boolean(enableFridgeMagnet);
     processor.fridge_magnets = [...fridgeMagnets];
     processor.enable_coating = coatingHeightMm > 0;
@@ -717,7 +783,62 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       throw new CachedPreviewAnalysisError("Required vector preview analysis artifacts are incomplete");
     }
     if (truthy(ctx.matched_rgb_path) && truthy(ctx.mask_solid_path) && editProjectionMode !== "recipe_masks") {
-      throw new VectorNotPortedError("apply_matched_rgb_overrides_to_analysis (region edits) is not ported yet");
+      const matchedRgbOverrideStarted = performance.now();
+      // np.load(path, allow_pickle=False, mmap_mode="r"); the mask is coerced to bool by the projection itself.
+      const loadArray = async (path: unknown): Promise<NpyArray | null> =>
+        truthy(path) ? loadNpy(await readFileBytes(String(path))) : null;
+      try {
+        const cachedMatchedRgb = await loadArray(ctx.matched_rgb_path);
+        const cachedMaskSolid = await loadArray(ctx.mask_solid_path);
+        const cachedMaterialMatrix = await loadArray(ctx.material_matrix_path);
+        const cachedHeightIdentityRgb = await loadArray(ctx.height_identity_rgb_path);
+        const cachedOriginalMatchedRgb = await loadArray(ctx.original_matched_rgb_path);
+        const cachedOriginalMaterialMatrix = await loadArray(ctx.original_material_matrix_path);
+        if (editProjectionSourceShape !== null && (cachedOriginalMatchedRgb === null || cachedOriginalMaterialMatrix === null)) {
+          throw new CachedPreviewAnalysisError("Required vector pristine edit artifacts are incomplete");
+        }
+        const rewritten = applyMatchedRgbOverridesToAnalysis(cv, analysis, {
+          matchedRgb: cachedMatchedRgb, originalMatchedRgb: cachedOriginalMatchedRgb,
+          heightIdentityRgb: cachedHeightIdentityRgb, materialMatrix: cachedMaterialMatrix,
+          originalMaterialMatrix: cachedOriginalMaterialMatrix, maskSolid: cachedMaskSolid,
+          imgProcessor: processor.img_processor, pixelsPerMm: 10.0, sourceGridShape: editProjectionSourceShape,
+          strict: cachedAnalysisRequired,
+          preferCachedMaterialState: Boolean(ctx.material_dynamic_layer_count_enabled ?? false)
+            && String(ctx.material_source || "lut") === "material_archive",
+        });
+        const metrics = analysis.matched_rgb_override_metrics;
+        if (metrics !== null && typeof metrics === "object") {
+          ctx.matched_rgb_override_metrics = { ...metrics };
+          const metricTypes: [string, "int" | "float"][] = [
+            ["component_count", "int"], ["full_canvas_pixel_work", "int"], ["roi_pixel_work", "int"],
+            ["max_roi_pixels", "int"], ["effective_pixel_count", "int"], ["pixel_work_reduction_ratio", "float"],
+          ];
+          for (const [name, type] of metricTypes) {
+            const value = metrics[name];
+            if (value === null || value === undefined) continue;
+            vectorTiming[`matched_rgb_override_${name}`] = type === "int" ? Math.trunc(Number(value)) : Number(value);
+          }
+        }
+        if (rewritten) {
+          log.info("Vector matched RGB overrides applied", {
+            event: "vector_matched_rgb_overrides_applied", shapes_rewritten: rewritten,
+            matched_rgb_path: String(ctx.matched_rgb_path), height_identity_rgb_path: String(ctx.height_identity_rgb_path || ""),
+            mask_solid_path: String(ctx.mask_solid_path),
+          });
+        }
+      } catch (error) {
+        if (!isCoordinatorHandledError(error)) throw error;
+        if (cachedAnalysisRequired) {
+          throw new CachedPreviewAnalysisError("Required vector preview analysis could not be projected");
+        }
+        log.warning("Failed to apply vector matched RGB overrides", {
+          event: "vector_matched_rgb_overrides_failed", error_type: (error as Error).name,
+          error_message: (error as Error).message, matched_rgb_path: String(ctx.matched_rgb_path),
+          height_identity_rgb_path: String(ctx.height_identity_rgb_path || ""), mask_solid_path: String(ctx.mask_solid_path),
+        });
+      } finally {
+        vectorTiming.matched_rgb_override_s = (performance.now() - matchedRgbOverrideStarted) / 1000;
+      }
     }
     // 1a. Per-region recipe overrides (custom recipe dialog and appended layers) before meshing.
     if (truthy(recipeOverrides) && truthy(ctx.recipe_override_masks_path)) {
@@ -912,7 +1033,10 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       slicer: ctx.slicer ?? "BambuStudio",
       nozzleSize: ctx.nozzle_size ?? "0.4",
       projectSlotNames: slotList,
-      materialTypes: ctx.material_types ?? null,
+      // S01 stores the material-archive dict as a plain object; the writer takes a Map.
+      materialTypes: ctx.material_types === null || ctx.material_types === undefined || ctx.material_types instanceof Map
+        ? ctx.material_types ?? null
+        : new Map(Object.entries(ctx.material_types as Record<string, string | null>)),
       backingOutput: ctx.backing_output ?? "same_project",
       externalSpoolMaterial: ctx.external_spool_material ?? null,
       nativeFilamentProfiles: ctx.native_filament_profiles ?? null,
@@ -931,6 +1055,12 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       preserveTemplateFilamentSlots: String(ctx.material_source || "lut") === "material_archive" ? false : null,
     });
     const outPath = exportedPath;
+    // Web only: the name the file has in Python (os.path.basename(out_path)), for the download; the storage path is
+    // random. A separate backing project is a .zip, as the exported path says.
+    const exportedSuffix = /\.[^./]+$/.exec(String(exportedPath))?.[0] ?? "";
+    ctx.out_filename = exportedSuffix && !outputName.endsWith(exportedSuffix)
+      ? outputName.replace(/(?<=[^/])\.[^./]+$/, "") + exportedSuffix
+      : outputName;
     vectorTiming.export_3mf_s = (performance.now() - exportStarted) / 1000;
     if (Boolean(ctx.center_on_bed ?? true)) centerSceneOnPrinterBed(scene, ctx.printer_id ?? "bambu-h2d");
 

@@ -30,7 +30,8 @@ import type { NdArray } from "../../../core/ndarray";
 import {
   EOFError, IndexError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError,
 } from "../../../engine/errors";
-import { HTTPException } from "../../../engine/http";
+import { HTTPException, HttpResponse } from "../../../engine/http";
+import * as t from "../../../engine/schema";
 import { fileExists, readFileBytes } from "../../../engine/storage";
 import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
 import { APIRouter } from "../../../engine/router";
@@ -39,6 +40,8 @@ import { pyRound } from "../../../lib/py_builtins";
 import { COLOR_RGB2LAB, type OpenCV, loadOpenCV } from "../../../wasm/opencv";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
 import { dynamicMaterialResultFromCache } from "../../dynamic_material_response";
+import { lutPathExists } from "../../lut_path";
+import { EDITOR_PROJECT_MAX_BYTES, buildEditorProject, decodeEditorProject } from "../../editor_project";
 import {
   EditorCommitReplayError, advanceEditorContentRevision, beginEditorCommit, failEditorCommit,
   getEditorCommitReceipt, getEditorContentRevision, publishEditorCommit,
@@ -50,6 +53,7 @@ import {
 } from "../../preview_cache_artifacts";
 import {
   REPLACEMENT_CACHE_METADATA_FIELDS, type Checkpoint, canRedo, canUndo, pushReplacementCheckpoint, replacementHistoryLock, restoreFromHistory,
+  restoreReplacementCheckpoint,
   snapshotReplacementState, snapshotSelectionState,
 } from "../../replacement_history";
 import {
@@ -698,29 +702,30 @@ router.get("/selection/{session_id}", { response: SelectionDocumentResponse }, a
   });
 });
 
-router.get("/editor-commit/{session_id}/{operation_id}", { response: EditorCommitStatusResponse }, async ({ path }) => {
-  const { session_id: sessionId, operation_id: operationId } = path;
-  return replacementHistoryLock(sessionId).run(() => {
-    const sessionData = requireSession(sessionStore, sessionId);
-    const receipt = getEditorCommitReceipt(sessionData, operationId) as Record<string, any> | null;
-    if (receipt === null) {
-      return {
-        status: "unknown", operation_id: operationId,
-        editor_content_revision: getEditorContentRevision(sessionData),
-        visible_content_revision: getVisibleRegionGeneration(sessionData),
-      };
-    }
+/** `get_editor_commit_status` without the lock. */
+function commitStatus(sessionId: string, operationId: string): Record<string, unknown> {
+  const sessionData = requireSession(sessionStore, sessionId);
+  const receipt = getEditorCommitReceipt(sessionData, operationId) as Record<string, any> | null;
+  if (receipt === null) {
     return {
-      status: receipt.status ?? "unknown",
-      operation_id: operationId,
-      operation: receipt.operation ?? null,
-      editor_content_revision: Math.trunc(Number(receipt.editor_content_revision ?? getEditorContentRevision(sessionData))),
-      visible_content_revision: Math.trunc(Number(receipt.visible_content_revision ?? getVisibleRegionGeneration(sessionData))),
-      selection_revision: receipt.selection_revision != null ? Math.trunc(Number(receipt.selection_revision)) : null,
-      result: receipt.result ?? null,
+      status: "unknown", operation_id: operationId,
+      editor_content_revision: getEditorContentRevision(sessionData),
+      visible_content_revision: getVisibleRegionGeneration(sessionData),
     };
-  });
-});
+  }
+  return {
+    status: receipt.status ?? "unknown",
+    operation_id: operationId,
+    operation: receipt.operation ?? null,
+    editor_content_revision: Math.trunc(Number(receipt.editor_content_revision ?? getEditorContentRevision(sessionData))),
+    visible_content_revision: Math.trunc(Number(receipt.visible_content_revision ?? getVisibleRegionGeneration(sessionData))),
+    selection_revision: receipt.selection_revision != null ? Math.trunc(Number(receipt.selection_revision)) : null,
+    result: receipt.result ?? null,
+  };
+}
+
+router.get("/editor-commit/{session_id}/{operation_id}", { response: EditorCommitStatusResponse }, async ({ path }) =>
+  replacementHistoryLock(path.session_id).run(() => commitStatus(path.session_id, path.operation_id)));
 
 router.post("/selection/mutate", { body: SelectionMutationRequest, response: SelectionDocumentResponse }, async ({ body }) => {
   const sessionId = body.session_id;
@@ -2014,7 +2019,7 @@ async function resolveRecipeSourceMetadata(
     } as never), null, null];
   }
   const lutPath: unknown = sessionData.lut_path;
-  if (typeof lutPath !== "string" || !lutPath || !(await fileExists(lutPath))) {
+  if (typeof lutPath !== "string" || !lutPath || !(await lutPathExists(lutPath))) {
     throw new HTTPException(409, "LUT/source file missing. Preview again first.");
   }
   const { rgb, stacks, metadata } = await LUTManager.loadLutWithMetadata(lutPath);
@@ -2597,4 +2602,75 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
       throw error;
     }
   });
+});
+
+// ================================================================ step E: editor project files
+
+router.get("/editor-project/{session_id}", {
+  query: { editor_content_revision: t.int().nullable().default(null), selection_revision: t.int().nullable().default(null) },
+}, async ({ path, query }) => {
+  const sessionId = path.session_id;
+  const payload = await replacementSelectionLock(sessionId, async () => {
+    const session = requireSession(sessionStore, sessionId);
+    if ((query.editor_content_revision !== null && query.editor_content_revision !== getEditorContentRevision(session))
+      || (query.selection_revision !== null && query.selection_revision !== getSelectionRevision(session))) {
+      throw new HTTPException(409, "Editor changed while saving; wait for editing to finish and save again.");
+    }
+    try {
+      return await buildEditorProject(session);
+    } catch (error) {
+      if (error instanceof ValueError || error instanceof OSError) throw new HTTPException(422, error.message);
+      throw error;
+    }
+  });
+  return new HttpResponse(payload, { mediaType: "application/gzip", headers: { "Cache-Control": "no-store" } });
+});
+
+router.post("/editor-project/{session_id}/restore", {
+  form: { file: t.file(), operation_id: t.str() }, response: EditorCommitStatusResponse,
+}, async ({ path, form }) => {
+  const sessionId = path.session_id;
+  const store = sessionStore;
+  const registry = fileRegistry;
+  const payload = new Uint8Array(await form.file.slice(0, EDITOR_PROJECT_MAX_BYTES + 1).arrayBuffer());
+  const operationId = form.operation_id;
+  const cache = await replacementSelectionLock(sessionId, async (history, selectionHeld) => {
+    const session = requireSession(store, sessionId);
+    if (getEditorContentRevision(session) !== 0 || getSelectionRevision(session) !== 0) {
+      throw new HTTPException(409, "Project edits can only initialize a fresh preview session.");
+    }
+    let checkpoint: Record<string, any>;
+    try {
+      checkpoint = await decodeEditorProject(payload, session, { allowResize: true });
+    } catch (error) {
+      if (error instanceof ValueError || error instanceof OSError) throw new HTTPException(422, error.message);
+      throw error;
+    }
+    beginEditorCommit(sessionId, store, session, { operationId, operation: "project_restore" });
+    const restoredCache = checkpoint.preview_cache_arrays as Record<string, any>;
+    delete checkpoint.preview_cache_arrays;
+    restoreReplacementCheckpoint(sessionId, store, session, checkpoint);
+    session.preview_cache = await persistPreviewCache(sessionId, store, restoredCache);
+    if (session.gradient_region_id_map == null) await recomputeGradientGroupsIntoSession(restoredCache, sessionId, store);
+    invalidateAndPrewarmVisibleRegionCache(sessionId, store, session, restoredCache);
+    const mask: unknown = session.editor_selection_mask;
+    if (mask !== null && typeof mask === "object" && "shape" in mask) {
+      persistSelectionMask(sessionId, store, session, mask as NdArray, {
+        content_generation: getVisibleRegionGeneration(session), revision: getSelectionRevision(session),
+      });
+    }
+    const previewId = await registry.registerBytes(sessionId,
+      await renderStyledPreviewBytes(view(restoredCache.matched_rgb)!, restoredCache), "preview_project_restored.png");
+    const revision = advanceEditorContentRevision(sessionId, store, session);
+    await selectionAfterContentCommit(sessionId, store, session, restoredCache, selectionHeld);
+    const result = editorCommitResult(session, { cache: restoredCache, previewUrl: `/api/files/${previewId}`, previewGlbUrl: null });
+    publishEditorCommit(sessionId, store, session, {
+      operationId, editorContentRevision: revision, selectionRevision: getSelectionRevision(session), result,
+    });
+    void history;
+    return restoredCache;
+  });
+  // _schedule_or_run_overridden_glb_build with the default generate_segmented_glb
+  scheduleGlbBuildBestEffort(sessionId, store, registry, await persistPreviewCache(sessionId, store, cache));
+  return replacementHistoryLock(sessionId).run(() => commitStatus(sessionId, operationId));
 });

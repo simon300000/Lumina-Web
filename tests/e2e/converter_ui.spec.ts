@@ -99,7 +99,5 @@ test("an SVG goes from upload to a 3D preview and a downloaded 3MF by clicking",
   await page.getByRole("button", { name: "预览", exact: true }).click();
   await expect(page.getByRole("heading", { name: "分层预览" })).toBeVisible({ timeout: 60_000 });
   await glbLoaded;
-  // Not checked yet: the vector branch does not pass its generate_model_filename name ("…_Lumina_Vector_4C_…") to
-  // the download, which is named "<uuid>.3mf" (reported to main).
-  await downloadModel(page, null);
+  await downloadModel(page, "Vector");
 });

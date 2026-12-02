@@ -51,7 +51,10 @@ from utils.lut_manager import LUTManager
 OUT = FIXTURES / "registry_projects"
 WORK = DATA / "registry_projects"
 if OUT.exists():
-    shutil.rmtree(OUT)
+    # web_saved/ is made by the Web (registry_projects_web_saved_gen.test.ts) and gen_registry_projects_web.py.
+    for child in OUT.iterdir():
+        if child.name != "web_saved":
+            shutil.rmtree(child) if child.is_dir() else child.unlink()
 if WORK.exists():
     shutil.rmtree(WORK)
 (OUT / "lum").mkdir(parents=True)

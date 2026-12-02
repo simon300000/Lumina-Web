@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_archive.py",
+ "source": "Upstream ec3df716 results on tests/fixtures/common inputs",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 32082,
+   "sha256": "38e3d3a64fb78b92ebefcb96999179e636f823d784fbc14d2954985ec9df6516"
+  },
+  "cases.json": {
+   "bytes": 42208,
+   "sha256": "160c10de3071a7550b87c2c1e238d60d44e593277e42383b6dffb6816a3a2a6e"
+  }
+ }
+}

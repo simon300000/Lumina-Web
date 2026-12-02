@@ -521,7 +521,10 @@ async function validateUploadedLutFile(path: string, extension: string): Promise
 const MAX_LUT_SIZE = 50 * 1024 * 1024;
 
 /** Upload a LUT file to the Custom preset directory. `.npy` files are saved as Keyed JSON. */
-router.post("/upload", { form: { file: t.file() } }, async ({ form: { file } }) => {
+router.post("/upload", { form: { file: t.file() } }, ({ form: { file } }) => uploadLut(file));
+
+/** `upload_lut()`: also called by `POST /api/extractor/{session_id}/install-lut`. */
+export async function uploadLut(file: File): Promise<{ status: string; message: string; name: string }> {
   const filename = file.name || "unknown";
   let stem: string;
   let extension: string;
@@ -583,7 +586,7 @@ router.post("/upload", { form: { file: t.file() } }, async ({ form: { file } }) 
   } finally {
     await removeFile(tmpPath);
   }
-});
+}
 
 // ---- merge and compare ----
 

@@ -12,9 +12,8 @@
 // - `pool.submit_timed` does not exist: queue_wait_ms, worker_execution_ms and result_delivery_ms are 0.
 // - Embedding a project revision writes a new file; the old one is deleted.
 // - A missing module answers 501 with its name (NotImplementedError): core.color_card.generate_color_card_svg,
-//   worker_generate_model_surface_overlay, core.single_stage.record_material_usage,
-//   infer_material_archive_base_channel_idx, and the worker's core.converter.generate_final_model.
-//   ModelSurfaceError does not exist yet, so the model-surface error mapping is not reachable.
+//   core.single_stage.record_material_usage, infer_material_archive_base_channel_idx, and the worker's
+//   core.converter.generate_final_model.
 import { PrinterConfig } from "../../../config/printer_config";
 import {
   CachedPreviewAnalysisError, CoatingLayerHeightError, ExternalSpoolSelectionError, KeychainPlacementError,
@@ -70,11 +69,12 @@ import {
   BATCH_DOWNLOAD_TTL_SECONDS, LUT_DATA_UNAVAILABLE_DETAIL, PREVIEW_CACHE_INVALID_DETAIL,
   PREVIEW_CACHE_UNAVAILABLE_DETAIL, PREVIEW_COLOR_PALETTE_UNAVAILABLE_DETAIL, RECIPE_OVERRIDE_APPLIED_MASKS_KEY,
   SOURCE_IMAGE_UNAVAILABLE_DETAIL, ensureMaterialMatrixSignedCapacity, handleCoreError, imageToPngBytes,
-  isRouterHandledError, publicPipelineValidationDetail, requireSession, resolveMaterialBackingIndex,
+  isRouterHandledError, publicModelSurfaceErrorDetail, publicPipelineValidationDetail, requireSession, resolveMaterialBackingIndex,
   resolveSessionDynamicMaterialSettings, validateMaterialArchiveReliefMinimumHeight, validateSvgHoleCompensation,
   validateUniqueDynamicMaterialSelection,
 } from "./common";
 import { requireMaterialSelection } from "./export_materials";
+import { ModelSurfaceError } from "../../../core/model_surface/types";
 import { buildGenerationWorkerParams } from "./generation_params";
 
 export const router = new APIRouter();
@@ -1740,14 +1740,17 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
   const workerStarted = performance.now();
   let result: ModelWorkerResult;
   try {
-    if (usesSurfaceWorker) {
-      throw new NotImplementedError("worker_generate_model_surface_overlay is not ported to Lumina-Web yet");
-    }
     result = await workerPool.submit(
-      "converter.model", { image_path: imagePath, lut_path: lutPath!, params: workerParams }, { signal },
+      usesSurfaceWorker ? "converter.model_surface" : "converter.model",
+      { image_path: imagePath, lut_path: lutPath!, params: workerParams }, { signal },
     );
   } catch (error) {
     if (EXPORT_INPUT_ERRORS.some((cls) => error instanceof cls)) throw toHttpException(error, "3MF inputs");
+    if (error instanceof ModelSurfaceError) {
+      const detail = publicModelSurfaceErrorDetail(error);
+      if (detail === null) throw new HTTPException(500, MODEL_GENERATION_FAILED_DETAIL);
+      throw new HTTPException(422, detail);
+    }
     if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
       handleCoreError(error, "3MF generation");
     }

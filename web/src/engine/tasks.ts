@@ -55,6 +55,8 @@ export const TASKS = {
   "converter.preview": async () => (await import("../api/workers/converter_workers")).workerGeneratePreview,
   "converter.model": async () => (await import("../api/workers/converter_workers")).workerGenerateModel,
   "converter.puzzle_piece": async () => (await import("../api/workers/converter_workers_extra")).submitPuzzleWorker,
+  "converter.model_surface": async () =>
+    (await import("../api/workers/converter_workers")).workerGenerateModelSurfaceOverlay,
   "converter.preview_glb": async () => (await import("../api/workers/converter_workers")).workerBuildPreviewGlb,
   "converter.layer_images": async () => (await import("../api/workers/converter_workers")).workerLayerImages,
   "converter.visible_regions": async () => (await import("../api/visible_region_cache")).buildVisibleRegionsWorker,
@@ -62,6 +64,7 @@ export const TASKS = {
   "vector.material": async () => (await import("../core/vector_material_meshing")).buildMaterialMesh,
   "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
   "material.candidate_predict": async () => (await import("../core/material_candidate_cache")).predictCandidateChunkTask,
+  "material.dynamic_search": async () => (await import("../core/material_dynamic_solver")).searchExactBlockTask,
   "vector.legacy_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySvgWorker,
   "vector.legacy_surface_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySurfaceSvgWorker,
   "system.validate_heightmap": async () => (await import("../api/workers/system_images")).validateHeightmap,

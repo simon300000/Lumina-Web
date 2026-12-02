@@ -101,19 +101,36 @@ export interface ReplacementMatcher {
  * `_rematch_static_vector_replacement_records`: copies of the records whose `matched_hex` is the current LUT match
  * of their quantized colour. Anything that is not a list is returned unchanged.
  */
-export function rematchStaticVectorReplacementRecords(records: unknown, processor: ReplacementMatcher): unknown {
-  if (!Array.isArray(records)) return records;
-  const matcher = processor.img_processor;
-  if (truthy(matcher.dynamic_layer_count_enabled)) return records;
+function parseReplacementRecords(records: unknown[]): [Record_, Rgb | null][] {
   const parsed: [Record_, Rgb | null][] = [];
   for (const item of records) {
     if (!isDict(item) || item instanceof Map) continue;
     const quantized = pyOr(get(item, "quantized"), get(item, "quantized_hex"));
     parsed.push([{ ...item }, typeof quantized === "string" ? replacementHexToRgb(quantized) : null]);
   }
-  if (matcher.solve_for_fills !== undefined && parsed.some(([, rgb]) => rgb !== null)) {
-    throw new Error("solve_for_fills of replacement records (material archive) is not ported yet");
-  }
+  return parsed;
+}
+
+/**
+ * The solve step of `_rematch_static_vector_replacement_records`: the sorted source colours of the records, which a
+ * material-archive matcher solves (`solve_for_fills(sorted(source_colors))`) before they are re-matched. The solve
+ * is async here, so analyzeSvg awaits it first and then calls rematchStaticVectorReplacementRecords.
+ */
+export function replacementSourceColorsToSolve(records: unknown, processor: ReplacementMatcher): Rgb[] {
+  if (!Array.isArray(records)) return [];
+  const matcher = processor.img_processor;
+  if (truthy(matcher.dynamic_layer_count_enabled) || matcher.solve_for_fills === undefined) return [];
+  const unique = new Map<string, Rgb>();
+  for (const [, rgb] of parseReplacementRecords(records)) if (rgb !== null) unique.set(rgbKey(rgb), rgb);
+  return [...unique.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+}
+
+export function rematchStaticVectorReplacementRecords(records: unknown, processor: ReplacementMatcher): unknown {
+  if (!Array.isArray(records)) return records;
+  const matcher = processor.img_processor;
+  if (truthy(matcher.dynamic_layer_count_enabled)) return records;
+  // A material-archive matcher has solved the source colours already (replacementSourceColorsToSolve).
+  const parsed = parseReplacementRecords(records);
   return parsed.map(([item, sourceRgb]) => {
     if (sourceRgb === null) return item;
     const [index] = processor.matchLutIndexForRgb(sourceRgb);

@@ -122,8 +122,11 @@ describe("P03 against the saved preview steps", () => {
 });
 
 describe("branches that are not ported", () => {
-  test("a material archive", async () => {
-    await expect(runP03({ material_source: "material_archive" }, { cv })).rejects.toThrow(NotPortedError);
+  test("a material archive with dynamic layer counts", async () => {
+    await expect(runP03({
+      material_source: "material_archive", image_path: "x.png", target_width_mm: 1, modeling_mode: "pixel",
+      quantize_colors: 4, _material_params: [], material_dynamic_layer_count_enabled: true,
+    }, { cv })).rejects.toThrow(NotPortedError);
   });
   test("a missing key is a KeyError", async () => {
     await expect(runP03({ material_source: "lut" }, { cv })).rejects.toThrow("'actual_lut_path'");
