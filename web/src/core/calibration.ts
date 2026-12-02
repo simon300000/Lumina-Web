@@ -29,7 +29,6 @@ import { LUTMetadata, paletteEntry } from "../config/lut_metadata";
 import { PrinterConfig } from "../config/printer_config";
 import { DEFAULT_PRINTER_ID, DEFAULT_SLICER_ID } from "../config/printers";
 import { Stats } from "../utils/stats";
-import { exportSceneWithBambuMetadata } from "../utils/bambu_3mf_writer";
 import { publishFile } from "../utils/threemf_io";
 import { type NdArray, buildLabeledSurfaceMesh } from "./layered_meshing";
 import {
@@ -341,6 +340,9 @@ async function exportBoard(
   scene: Scene, filename: string, slotNames: readonly string[], previewColors: Readonly<Record<number, number[]>>,
   colorMode: string, device: ExportDevice,
 ): Promise<CalibrationOutput> {
+  // Imported when used: LUT modules import this file for the colour selections, and the 3MF writer is not
+  // needed there (a static import also makes test mocks of the writer wait on themselves).
+  const { exportSceneWithBambuMetadata } = await import("../utils/bambu_3mf_writer");
   const path = await exportSceneWithBambuMetadata({
     scene,
     outputPath: filename,
