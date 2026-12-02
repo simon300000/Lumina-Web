@@ -1,0 +1,35 @@
+{
+ "generator": "gen_mesh_export.py",
+ "source": "Synthetic inputs; expected values from Lumina-Layers ec3df716",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "backing_infill.json": {
+   "bytes": 79783,
+   "sha256": "c587f32755ebd5b20968027974d963b9e354c544a469644c98cb831a0147ab6a"
+  },
+  "copy_mesh_array.json": {
+   "bytes": 8510,
+   "sha256": "fae0aeeeddf66cd83a45ef0549921e7888883f785db7b1380d87b742836ffada"
+  },
+  "export_materials.json": {
+   "bytes": 22078,
+   "sha256": "d74834a5fa368ca3085cb1c9752a1aacd4e10c7ed3fb8f5603b28008e3bf7e7a"
+  },
+  "export_plates.json": {
+   "bytes": 9761,
+   "sha256": "fac57f0b165a6fe654e9d12d1c0e3d504a19d252fe0cb07536cf712033e20ac0"
+  },
+  "mesh_export_parts.json": {
+   "bytes": 10241,
+   "sha256": "4afffc677fcb186256292a2857f54c81f66ea5db7c92099d4acaae5abcedd712"
+  },
+  "writer_domain.json": {
+   "bytes": 13472,
+   "sha256": "e2f7972288ff65076092a66ee915023bacf329a8621ab7c02c1ed907b06fc8a9"
+  },
+  "writer_domain.npz": {
+   "bytes": 528097,
+   "sha256": "264bae284f7bc1cb7947bc1ce02cc56c5d98263e299aa40608c7158185eff939"
+  }
+ }
+}

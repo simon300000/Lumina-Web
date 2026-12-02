@@ -1,0 +1,4454 @@
+{
+ "slicers": [
+  {
+   "id": "BambuStudio",
+   "display_name": "BambuStudio"
+  },
+  {
+   "id": "OrcaSlicer",
+   "display_name": "OrcaSlicer"
+  },
+  {
+   "id": "SnapmakerOrca",
+   "display_name": "Snapmaker Orca"
+  },
+  {
+   "id": "ElegooSlicer",
+   "display_name": "ElegooSlicer"
+  },
+  {
+   "id": "AnycubicSlicerNext",
+   "display_name": "Anycubic Slicer Next"
+  },
+  {
+   "id": "FlashStudio",
+   "display_name": "Flash Studio Desktop"
+  },
+  {
+   "id": "QIDIStudio",
+   "display_name": "QIDI Studio"
+  },
+  {
+   "id": "PrusaSlicer",
+   "display_name": "PrusaSlicer 3.0.0-alpha13"
+  }
+ ],
+ "defaultSlicerId": "BambuStudio",
+ "defaultPrinterId": "bambu-h2d",
+ "aliases": {
+  "bambu": "BambuStudio",
+  "bambu_studio": "BambuStudio",
+  "bambu studio": "BambuStudio",
+  "bambustudio": "BambuStudio",
+  "orca": "OrcaSlicer",
+  "orca_slicer": "OrcaSlicer",
+  "orcaslicer": "OrcaSlicer",
+  "snapmaker": "SnapmakerOrca",
+  "snapmaker_orca": "SnapmakerOrca",
+  "snapmaker orca": "SnapmakerOrca",
+  "snapmakerorca": "SnapmakerOrca",
+  "elegoo": "ElegooSlicer",
+  "elegoo_slicer": "ElegooSlicer",
+  "elegoo slicer": "ElegooSlicer",
+  "elegooslicer": "ElegooSlicer",
+  "anycubic": "AnycubicSlicerNext",
+  "anycubic_slicer": "AnycubicSlicerNext",
+  "anycubic_slicer_next": "AnycubicSlicerNext",
+  "anycubic slicer": "AnycubicSlicerNext",
+  "anycubic slicer next": "AnycubicSlicerNext",
+  "anycubicslicer": "AnycubicSlicerNext",
+  "anycubicslicernext": "AnycubicSlicerNext",
+  "flashforge": "FlashStudio",
+  "flash_studio": "FlashStudio",
+  "flash studio": "FlashStudio",
+  "flash studio desktop": "FlashStudio",
+  "flashstudio": "FlashStudio",
+  "qidi": "QIDIStudio",
+  "qidi_studio": "QIDIStudio",
+  "qidi studio": "QIDIStudio",
+  "qidistudio": "QIDIStudio",
+  "prusa": "PrusaSlicer",
+  "prusa_slicer": "PrusaSlicer",
+  "prusa slicer": "PrusaSlicer",
+  "prusaslicer": "PrusaSlicer"
+ },
+ "printerProfiles": [
+  {
+   "id": "bambu-a1-mini",
+   "displayName": "Bambu Lab A1 mini",
+   "brand": "Bambu Lab",
+   "bedWidth": 180,
+   "bedDepth": 180,
+   "bedHeight": 180,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-a1",
+   "displayName": "Bambu Lab A1",
+   "brand": "Bambu Lab",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 256,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-p1p",
+   "displayName": "Bambu Lab P1P",
+   "brand": "Bambu Lab",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 256,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-p1s",
+   "displayName": "Bambu Lab P1S",
+   "brand": "Bambu Lab",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 250,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-x1c",
+   "displayName": "Bambu Lab X1 Carbon",
+   "brand": "Bambu Lab",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 256,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-x1e",
+   "displayName": "Bambu Lab X1E",
+   "brand": "Bambu Lab",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 256,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-lab-x2d",
+   "displayName": "Bambu Lab X2D",
+   "brand": "Bambu Lab",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 261,
+   "nozzleCount": 2,
+   "isDualHead": true,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-lab-a2l",
+   "displayName": "Bambu Lab A2L",
+   "brand": "Bambu Lab",
+   "bedWidth": 330,
+   "bedDepth": 320,
+   "bedHeight": 325,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-h2d",
+   "displayName": "Bambu Lab H2D",
+   "brand": "Bambu Lab",
+   "bedWidth": 350,
+   "bedDepth": 320,
+   "bedHeight": 325,
+   "nozzleCount": 2,
+   "isDualHead": true,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-h2d-pro",
+   "displayName": "Bambu Lab H2D Pro",
+   "brand": "Bambu Lab",
+   "bedWidth": 350,
+   "bedDepth": 320,
+   "bedHeight": 325,
+   "nozzleCount": 2,
+   "isDualHead": true,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-h2s",
+   "displayName": "Bambu Lab H2S",
+   "brand": "Bambu Lab",
+   "bedWidth": 340,
+   "bedDepth": 320,
+   "bedHeight": 340,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-p2s",
+   "displayName": "Bambu Lab P2S",
+   "brand": "Bambu Lab",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 250,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-h2c",
+   "displayName": "Bambu Lab H2C",
+   "brand": "Bambu Lab",
+   "bedWidth": 330,
+   "bedDepth": 320,
+   "bedHeight": 325,
+   "nozzleCount": 2,
+   "isDualHead": true,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "bambu-h3c",
+   "displayName": "Bambu Lab H3C",
+   "brand": "Bambu Lab",
+   "bedWidth": 330,
+   "bedDepth": 320,
+   "bedHeight": 325,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "snapmaker-u1",
+   "displayName": "Snapmaker U1",
+   "brand": "Snapmaker",
+   "bedWidth": 270,
+   "bedDepth": 270,
+   "bedHeight": 270,
+   "nozzleCount": 4,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "elegoo-cc2",
+   "displayName": "Elegoo Centauri Carbon 2",
+   "brand": "Elegoo",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 256,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "anycubic-kobra-3-max",
+   "displayName": "Anycubic Kobra 3 Max",
+   "brand": "Anycubic",
+   "bedWidth": 426,
+   "bedDepth": 420,
+   "bedHeight": 501,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "anycubic-kobra-3-v2",
+   "displayName": "Anycubic Kobra 3 V2",
+   "brand": "Anycubic",
+   "bedWidth": 255,
+   "bedDepth": 255,
+   "bedHeight": 260,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "anycubic-kobra-s1",
+   "displayName": "Anycubic Kobra S1",
+   "brand": "Anycubic",
+   "bedWidth": 250,
+   "bedDepth": 250,
+   "bedHeight": 250,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "anycubic-kobra-s1-max",
+   "displayName": "Anycubic Kobra S1 Max",
+   "brand": "Anycubic",
+   "bedWidth": 350,
+   "bedDepth": 350,
+   "bedHeight": 350,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "anycubic-kobra-x",
+   "displayName": "Anycubic Kobra X",
+   "brand": "Anycubic",
+   "bedWidth": 260,
+   "bedDepth": 260,
+   "bedHeight": 260,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "flashforge-ad5x",
+   "displayName": "Flashforge AD5X",
+   "brand": "Flashforge",
+   "bedWidth": 220,
+   "bedDepth": 220,
+   "bedHeight": 220,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.25",
+    "0.4"
+   ]
+  },
+  {
+   "id": "flashforge-creator-5",
+   "displayName": "Flashforge Creator 5",
+   "brand": "Flashforge",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 256,
+   "nozzleCount": 4,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.25",
+    "0.4"
+   ]
+  },
+  {
+   "id": "flashforge-creator-5-pro",
+   "displayName": "Flashforge Creator 5 Pro",
+   "brand": "Flashforge",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 256,
+   "nozzleCount": 4,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.25",
+    "0.4"
+   ]
+  },
+  {
+   "id": "flashforge-guider-3-ultra",
+   "displayName": "Flashforge Guider 3 Ultra",
+   "brand": "Flashforge",
+   "bedWidth": 300,
+   "bedDepth": 330,
+   "bedHeight": 600,
+   "nozzleCount": 2,
+   "isDualHead": true,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.4"
+   ]
+  },
+  {
+   "id": "flashforge-guider4",
+   "displayName": "Flashforge Guider4",
+   "brand": "Flashforge",
+   "bedWidth": 300,
+   "bedDepth": 300,
+   "bedHeight": 300,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.25",
+    "0.4"
+   ]
+  },
+  {
+   "id": "flashforge-guider4-pro",
+   "displayName": "Flashforge Guider4 Pro",
+   "brand": "Flashforge",
+   "bedWidth": 300,
+   "bedDepth": 300,
+   "bedHeight": 300,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.25",
+    "0.4"
+   ]
+  },
+  {
+   "id": "qidi-q2",
+   "displayName": "Q2",
+   "brand": "QIDI",
+   "bedWidth": 270,
+   "bedDepth": 270,
+   "bedHeight": 256,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "qidi-q2c",
+   "displayName": "Q2C",
+   "brand": "QIDI",
+   "bedWidth": 270,
+   "bedDepth": 270,
+   "bedHeight": 256,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "qidi-x-max-4",
+   "displayName": "X-Max 4",
+   "brand": "QIDI",
+   "bedWidth": 390,
+   "bedDepth": 390,
+   "bedHeight": 340,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4"
+   ]
+  },
+  {
+   "id": "qidi-x-plus-5",
+   "displayName": "X-Plus 5",
+   "brand": "QIDI",
+   "bedWidth": 320,
+   "bedDepth": 320,
+   "bedHeight": 300,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.4"
+   ]
+  }
+ ],
+ "normalizeSlicer": [
+  {
+   "input": "bambu",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "BAMBU",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "Bambu",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "  bambu\t",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "bambu",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "bambu_studio",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "BAMBU_STUDIO",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "Bambu_Studio",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "  bambu_studio\t",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "bambu_studio",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "bambu studio",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "BAMBU STUDIO",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "Bambu Studio",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "  bambu studio\t",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "bambu_studio",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "bambustudio",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "BAMBUSTUDIO",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "Bambustudio",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "  bambustudio\t",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "bambustudio",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "orca",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "ORCA",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "Orca",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "  orca\t",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "orca",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "orca_slicer",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "ORCA_SLICER",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "Orca_Slicer",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "  orca_slicer\t",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "orca_slicer",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "orcaslicer",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "ORCASLICER",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "Orcaslicer",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "  orcaslicer\t",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "orcaslicer",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "snapmaker",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "SNAPMAKER",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "Snapmaker",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "  snapmaker\t",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "snapmaker",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "snapmaker_orca",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "SNAPMAKER_ORCA",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "Snapmaker_Orca",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "  snapmaker_orca\t",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "snapmaker_orca",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "snapmaker orca",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "SNAPMAKER ORCA",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "Snapmaker Orca",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "  snapmaker orca\t",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "snapmaker_orca",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "snapmakerorca",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "SNAPMAKERORCA",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "Snapmakerorca",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "  snapmakerorca\t",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "snapmakerorca",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "elegoo",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "ELEGOO",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "Elegoo",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "  elegoo\t",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "elegoo",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "elegoo_slicer",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "ELEGOO_SLICER",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "Elegoo_Slicer",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "  elegoo_slicer\t",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "elegoo_slicer",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "elegoo slicer",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "ELEGOO SLICER",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "Elegoo Slicer",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "  elegoo slicer\t",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "elegoo_slicer",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "elegooslicer",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "ELEGOOSLICER",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "Elegooslicer",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "  elegooslicer\t",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "elegooslicer",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "anycubic",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "ANYCUBIC",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "Anycubic",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "  anycubic\t",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubic",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubic_slicer",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "ANYCUBIC_SLICER",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "Anycubic_Slicer",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "  anycubic_slicer\t",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubic_slicer",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubic_slicer_next",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "ANYCUBIC_SLICER_NEXT",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "Anycubic_Slicer_Next",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "  anycubic_slicer_next\t",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubic_slicer_next",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubic slicer",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "ANYCUBIC SLICER",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "Anycubic Slicer",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "  anycubic slicer\t",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubic_slicer",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubic slicer next",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "ANYCUBIC SLICER NEXT",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "Anycubic Slicer Next",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "  anycubic slicer next\t",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubic_slicer_next",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubicslicer",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "ANYCUBICSLICER",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "Anycubicslicer",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "  anycubicslicer\t",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubicslicer",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubicslicernext",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "ANYCUBICSLICERNEXT",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "Anycubicslicernext",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "  anycubicslicernext\t",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "anycubicslicernext",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "flashforge",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "FLASHFORGE",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "Flashforge",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "  flashforge\t",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "flashforge",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "flash_studio",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "FLASH_STUDIO",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "Flash_Studio",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "  flash_studio\t",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "flash_studio",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "flash studio",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "FLASH STUDIO",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "Flash Studio",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "  flash studio\t",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "flash_studio",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "flash studio desktop",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "FLASH STUDIO DESKTOP",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "Flash Studio Desktop",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "  flash studio desktop\t",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "flash_studio_desktop",
+   "output": "flash_studio_desktop"
+  },
+  {
+   "input": "flashstudio",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "FLASHSTUDIO",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "Flashstudio",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "  flashstudio\t",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "flashstudio",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "qidi",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "QIDI",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "Qidi",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "  qidi\t",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "qidi",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "qidi_studio",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "QIDI_STUDIO",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "Qidi_Studio",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "  qidi_studio\t",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "qidi_studio",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "qidi studio",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "QIDI STUDIO",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "Qidi Studio",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "  qidi studio\t",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "qidi_studio",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "qidistudio",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "QIDISTUDIO",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "Qidistudio",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "  qidistudio\t",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "qidistudio",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "prusa",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "PRUSA",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "Prusa",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "  prusa\t",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "prusa",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "prusa_slicer",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "PRUSA_SLICER",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "Prusa_Slicer",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "  prusa_slicer\t",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "prusa_slicer",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "prusa slicer",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "PRUSA SLICER",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "Prusa Slicer",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "  prusa slicer\t",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "prusa_slicer",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "prusaslicer",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "PRUSASLICER",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "Prusaslicer",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "  prusaslicer\t",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "prusaslicer",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "BambuStudio",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "OrcaSlicer",
+   "output": "OrcaSlicer"
+  },
+  {
+   "input": "SnapmakerOrca",
+   "output": "SnapmakerOrca"
+  },
+  {
+   "input": "ElegooSlicer",
+   "output": "ElegooSlicer"
+  },
+  {
+   "input": "AnycubicSlicerNext",
+   "output": "AnycubicSlicerNext"
+  },
+  {
+   "input": "FlashStudio",
+   "output": "FlashStudio"
+  },
+  {
+   "input": "QIDIStudio",
+   "output": "QIDIStudio"
+  },
+  {
+   "input": "PrusaSlicer",
+   "output": "PrusaSlicer"
+  },
+  {
+   "input": "",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "   ",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "　",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "Unknown",
+   "output": "Unknown"
+  },
+  {
+   "input": " unknown ",
+   "output": "unknown"
+  },
+  {
+   "input": "BAMBU",
+   "output": "BambuStudio"
+  },
+  {
+   "input": "Bambu Studio",
+   "output": "Bambu Studio"
+  },
+  {
+   "input": "İstanbul",
+   "output": "İstanbul"
+  },
+  {
+   "input": "ß",
+   "output": "ß"
+  },
+  {
+   "input": "\u001cbambu\u001d",
+   "output": "BambuStudio"
+  }
+ ],
+ "normalizePrinter": [
+  {
+   "input": "bambu-a1-mini",
+   "output": "bambu-a1-mini"
+  },
+  {
+   "input": "bambu-a1",
+   "output": "bambu-a1"
+  },
+  {
+   "input": "bambu-p1p",
+   "output": "bambu-p1p"
+  },
+  {
+   "input": "bambu-p1s",
+   "output": "bambu-p1s"
+  },
+  {
+   "input": "bambu-x1c",
+   "output": "bambu-x1c"
+  },
+  {
+   "input": "bambu-x1e",
+   "output": "bambu-x1e"
+  },
+  {
+   "input": "bambu-lab-x2d",
+   "output": "bambu-lab-x2d"
+  },
+  {
+   "input": "bambu-lab-a2l",
+   "output": "bambu-lab-a2l"
+  },
+  {
+   "input": "bambu-h2d",
+   "output": "bambu-h2d"
+  },
+  {
+   "input": "bambu-h2d-pro",
+   "output": "bambu-h2d-pro"
+  },
+  {
+   "input": "bambu-h2s",
+   "output": "bambu-h2s"
+  },
+  {
+   "input": "bambu-p2s",
+   "output": "bambu-p2s"
+  },
+  {
+   "input": "bambu-h2c",
+   "output": "bambu-h2c"
+  },
+  {
+   "input": "bambu-h3c",
+   "output": "bambu-h3c"
+  },
+  {
+   "input": "snapmaker-u1",
+   "output": "snapmaker-u1"
+  },
+  {
+   "input": "elegoo-cc2",
+   "output": "elegoo-cc2"
+  },
+  {
+   "input": "anycubic-kobra-3-max",
+   "output": "anycubic-kobra-3-max"
+  },
+  {
+   "input": "anycubic-kobra-3-v2",
+   "output": "anycubic-kobra-3-v2"
+  },
+  {
+   "input": "anycubic-kobra-s1",
+   "output": "anycubic-kobra-s1"
+  },
+  {
+   "input": "anycubic-kobra-s1-max",
+   "output": "anycubic-kobra-s1-max"
+  },
+  {
+   "input": "anycubic-kobra-x",
+   "output": "anycubic-kobra-x"
+  },
+  {
+   "input": "flashforge-ad5x",
+   "output": "flashforge-ad5x"
+  },
+  {
+   "input": "flashforge-creator-5",
+   "output": "flashforge-creator-5"
+  },
+  {
+   "input": "flashforge-creator-5-pro",
+   "output": "flashforge-creator-5-pro"
+  },
+  {
+   "input": "flashforge-guider-3-ultra",
+   "output": "flashforge-guider-3-ultra"
+  },
+  {
+   "input": "flashforge-guider4",
+   "output": "flashforge-guider4"
+  },
+  {
+   "input": "flashforge-guider4-pro",
+   "output": "flashforge-guider4-pro"
+  },
+  {
+   "input": "qidi-q2",
+   "output": "qidi-q2"
+  },
+  {
+   "input": "qidi-q2c",
+   "output": "qidi-q2c"
+  },
+  {
+   "input": "qidi-x-max-4",
+   "output": "qidi-x-max-4"
+  },
+  {
+   "input": "qidi-x-plus-5",
+   "output": "qidi-x-plus-5"
+  },
+  {
+   "input": "",
+   "output": "bambu-h2d"
+  },
+  {
+   "input": "  ",
+   "output": "bambu-h2d"
+  },
+  {
+   "input": "BAMBU_H2D",
+   "output": "bambu-h2d"
+  },
+  {
+   "input": " Bambu_H2D ",
+   "output": "bambu-h2d"
+  },
+  {
+   "input": "bambu_a1_mini",
+   "output": "bambu-a1-mini"
+  },
+  {
+   "input": "Bambu-A1",
+   "output": "bambu-a1"
+  },
+  {
+   "input": "unknown-printer",
+   "output": "unknown-printer"
+  },
+  {
+   "input": "xxxxx",
+   "output": "xxxxx"
+  },
+  {
+   "input": "prusa",
+   "output": "prusa"
+  },
+  {
+   "input": "prusa-mk4s",
+   "output": "prusa-mk4s"
+  },
+  {
+   "input": "prusa-core-one",
+   "output": "prusa-core-one"
+  },
+  {
+   "input": "PRUSA_MK4S",
+   "output": "prusa-mk4s"
+  },
+  {
+   "input": "bambu h2d",
+   "output": "bambu h2d"
+  },
+  {
+   "input": "__proto__",
+   "output": "--proto--"
+  },
+  {
+   "input": "constructor",
+   "output": "constructor"
+  },
+  {
+   "input": "toString",
+   "output": "tostring"
+  },
+  {
+   "input": "prusa-core-one-one",
+   "output": "prusa-core-one-one"
+  },
+  {
+   "input": "prusa-coreone",
+   "output": "prusa-coreone"
+  },
+  {
+   "input": "prusa-core-one-indx-4t",
+   "output": "prusa-core-one-indx-4t"
+  },
+  {
+   "input": "prusa-coreone-indx-4t",
+   "output": "prusa-coreone-indx-4t"
+  },
+  {
+   "input": "prusa-core-one-indx-8t",
+   "output": "prusa-core-one-indx-8t"
+  },
+  {
+   "input": "prusa-coreone-indx-8t",
+   "output": "prusa-coreone-indx-8t"
+  },
+  {
+   "input": "prusa-core-one-one-mmu3",
+   "output": "prusa-core-one-one-mmu3"
+  },
+  {
+   "input": "prusa-coreone-mmu3",
+   "output": "prusa-coreone-mmu3"
+  },
+  {
+   "input": "prusa-core-one-l-l",
+   "output": "prusa-core-one-l-l"
+  },
+  {
+   "input": "prusa-coreonel",
+   "output": "prusa-coreonel"
+  },
+  {
+   "input": "prusa-core-one-l-l-mmu3",
+   "output": "prusa-core-one-l-l-mmu3"
+  },
+  {
+   "input": "prusa-coreonel-mmu3",
+   "output": "prusa-coreonel-mmu3"
+  },
+  {
+   "input": "prusa-signature-oak",
+   "output": "prusa-signature-oak"
+  },
+  {
+   "input": "prusa-coreoneoak",
+   "output": "prusa-coreoneoak"
+  },
+  {
+   "input": "prusa-mini-mini",
+   "output": "prusa-mini-mini"
+  },
+  {
+   "input": "prusa-mini",
+   "output": "prusa-mini"
+  },
+  {
+   "input": "prusa-mk2-5",
+   "output": "prusa-mk2-5"
+  },
+  {
+   "input": "prusa-mk2-5",
+   "output": "prusa-mk2-5"
+  },
+  {
+   "input": "prusa-mk2-5s",
+   "output": "prusa-mk2-5s"
+  },
+  {
+   "input": "prusa-mk2-5s",
+   "output": "prusa-mk2-5s"
+  },
+  {
+   "input": "prusa-mk2-5s-mmu2s",
+   "output": "prusa-mk2-5s-mmu2s"
+  },
+  {
+   "input": "prusa-mk2-5s-mmu2s",
+   "output": "prusa-mk2-5s-mmu2s"
+  },
+  {
+   "input": "prusa-mk2s",
+   "output": "prusa-mk2s"
+  },
+  {
+   "input": "prusa-mk2s",
+   "output": "prusa-mk2s"
+  },
+  {
+   "input": "prusa-mk3",
+   "output": "prusa-mk3"
+  },
+  {
+   "input": "prusa-mk3",
+   "output": "prusa-mk3"
+  },
+  {
+   "input": "prusa-mk3-5-mk3-5s",
+   "output": "prusa-mk3-5-mk3-5s"
+  },
+  {
+   "input": "prusa-mk3-5",
+   "output": "prusa-mk3-5"
+  },
+  {
+   "input": "prusa-mk3-5-mk3-5s-mmu3",
+   "output": "prusa-mk3-5-mk3-5s-mmu3"
+  },
+  {
+   "input": "prusa-mk3-5-mmu3",
+   "output": "prusa-mk3-5-mmu3"
+  },
+  {
+   "input": "prusa-mk3-9",
+   "output": "prusa-mk3-9"
+  },
+  {
+   "input": "prusa-mk3-9",
+   "output": "prusa-mk3-9"
+  },
+  {
+   "input": "prusa-mk3-9-mmu3",
+   "output": "prusa-mk3-9-mmu3"
+  },
+  {
+   "input": "prusa-mk3-9-mmu3",
+   "output": "prusa-mk3-9-mmu3"
+  },
+  {
+   "input": "prusa-mk3-9s",
+   "output": "prusa-mk3-9s"
+  },
+  {
+   "input": "prusa-mk3-9s",
+   "output": "prusa-mk3-9s"
+  },
+  {
+   "input": "prusa-mk3-9s-mmu3",
+   "output": "prusa-mk3-9s-mmu3"
+  },
+  {
+   "input": "prusa-mk3-9s-mmu3",
+   "output": "prusa-mk3-9s-mmu3"
+  },
+  {
+   "input": "prusa-mk3s-mk3s",
+   "output": "prusa-mk3s-mk3s"
+  },
+  {
+   "input": "prusa-mk3s",
+   "output": "prusa-mk3s"
+  },
+  {
+   "input": "prusa-mk3s-mk3s-mmu2s",
+   "output": "prusa-mk3s-mk3s-mmu2s"
+  },
+  {
+   "input": "prusa-mk3s-mmu2s",
+   "output": "prusa-mk3s-mmu2s"
+  },
+  {
+   "input": "prusa-mk3s-mk3s-mmu3",
+   "output": "prusa-mk3s-mk3s-mmu3"
+  },
+  {
+   "input": "prusa-mk3s-mmu3",
+   "output": "prusa-mk3s-mmu3"
+  },
+  {
+   "input": "prusa-mk4",
+   "output": "prusa-mk4"
+  },
+  {
+   "input": "prusa-mk4",
+   "output": "prusa-mk4"
+  },
+  {
+   "input": "prusa-mk4-mmu3",
+   "output": "prusa-mk4-mmu3"
+  },
+  {
+   "input": "prusa-mk4-mmu3",
+   "output": "prusa-mk4-mmu3"
+  },
+  {
+   "input": "prusa-mk4s",
+   "output": "prusa-mk4s"
+  },
+  {
+   "input": "prusa-mk4s",
+   "output": "prusa-mk4s"
+  },
+  {
+   "input": "prusa-mk4s-mmu3",
+   "output": "prusa-mk4s-mmu3"
+  },
+  {
+   "input": "prusa-mk4s-mmu3",
+   "output": "prusa-mk4s-mmu3"
+  },
+  {
+   "input": "prusa-xl",
+   "output": "prusa-xl"
+  },
+  {
+   "input": "prusa-xl",
+   "output": "prusa-xl"
+  },
+  {
+   "input": "prusa-xl-2t",
+   "output": "prusa-xl-2t"
+  },
+  {
+   "input": "prusa-xl-2t",
+   "output": "prusa-xl-2t"
+  },
+  {
+   "input": "prusa-xl-5t",
+   "output": "prusa-xl-5t"
+  },
+  {
+   "input": "prusa-xl-5t",
+   "output": "prusa-xl-5t"
+  },
+  {
+   "input": "prusa-xl",
+   "output": "prusa-xl"
+  },
+  {
+   "input": "prusa-xlp",
+   "output": "prusa-xlp"
+  },
+  {
+   "input": "prusa-xl-2t",
+   "output": "prusa-xl-2t"
+  },
+  {
+   "input": "prusa-xlp-2t",
+   "output": "prusa-xlp-2t"
+  },
+  {
+   "input": "prusa-xl-5t",
+   "output": "prusa-xl-5t"
+  },
+  {
+   "input": "prusa-xlp-5t",
+   "output": "prusa-xlp-5t"
+  }
+ ],
+ "getPrinterProfile": [
+  {
+   "input": "bambu-a1-mini",
+   "output": {
+    "id": "bambu-a1-mini",
+    "displayName": "Bambu Lab A1 mini",
+    "brand": "Bambu Lab",
+    "bedWidth": 180,
+    "bedDepth": 180,
+    "bedHeight": 180,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-a1",
+   "output": {
+    "id": "bambu-a1",
+    "displayName": "Bambu Lab A1",
+    "brand": "Bambu Lab",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 256,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-p1p",
+   "output": {
+    "id": "bambu-p1p",
+    "displayName": "Bambu Lab P1P",
+    "brand": "Bambu Lab",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 256,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-p1s",
+   "output": {
+    "id": "bambu-p1s",
+    "displayName": "Bambu Lab P1S",
+    "brand": "Bambu Lab",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 250,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-x1c",
+   "output": {
+    "id": "bambu-x1c",
+    "displayName": "Bambu Lab X1 Carbon",
+    "brand": "Bambu Lab",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 256,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-x1e",
+   "output": {
+    "id": "bambu-x1e",
+    "displayName": "Bambu Lab X1E",
+    "brand": "Bambu Lab",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 256,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-lab-x2d",
+   "output": {
+    "id": "bambu-lab-x2d",
+    "displayName": "Bambu Lab X2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 261,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-lab-a2l",
+   "output": {
+    "id": "bambu-lab-a2l",
+    "displayName": "Bambu Lab A2L",
+    "brand": "Bambu Lab",
+    "bedWidth": 330,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-h2d",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-h2d-pro",
+   "output": {
+    "id": "bambu-h2d-pro",
+    "displayName": "Bambu Lab H2D Pro",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-h2s",
+   "output": {
+    "id": "bambu-h2s",
+    "displayName": "Bambu Lab H2S",
+    "brand": "Bambu Lab",
+    "bedWidth": 340,
+    "bedDepth": 320,
+    "bedHeight": 340,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-p2s",
+   "output": {
+    "id": "bambu-p2s",
+    "displayName": "Bambu Lab P2S",
+    "brand": "Bambu Lab",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 250,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-h2c",
+   "output": {
+    "id": "bambu-h2c",
+    "displayName": "Bambu Lab H2C",
+    "brand": "Bambu Lab",
+    "bedWidth": 330,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu-h3c",
+   "output": {
+    "id": "bambu-h3c",
+    "displayName": "Bambu Lab H3C",
+    "brand": "Bambu Lab",
+    "bedWidth": 330,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "snapmaker-u1",
+   "output": {
+    "id": "snapmaker-u1",
+    "displayName": "Snapmaker U1",
+    "brand": "Snapmaker",
+    "bedWidth": 270,
+    "bedDepth": 270,
+    "bedHeight": 270,
+    "nozzleCount": 4,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "elegoo-cc2",
+   "output": {
+    "id": "elegoo-cc2",
+    "displayName": "Elegoo Centauri Carbon 2",
+    "brand": "Elegoo",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 256,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "anycubic-kobra-3-max",
+   "output": {
+    "id": "anycubic-kobra-3-max",
+    "displayName": "Anycubic Kobra 3 Max",
+    "brand": "Anycubic",
+    "bedWidth": 426,
+    "bedDepth": 420,
+    "bedHeight": 501,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "anycubic-kobra-3-v2",
+   "output": {
+    "id": "anycubic-kobra-3-v2",
+    "displayName": "Anycubic Kobra 3 V2",
+    "brand": "Anycubic",
+    "bedWidth": 255,
+    "bedDepth": 255,
+    "bedHeight": 260,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "anycubic-kobra-s1",
+   "output": {
+    "id": "anycubic-kobra-s1",
+    "displayName": "Anycubic Kobra S1",
+    "brand": "Anycubic",
+    "bedWidth": 250,
+    "bedDepth": 250,
+    "bedHeight": 250,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "anycubic-kobra-s1-max",
+   "output": {
+    "id": "anycubic-kobra-s1-max",
+    "displayName": "Anycubic Kobra S1 Max",
+    "brand": "Anycubic",
+    "bedWidth": 350,
+    "bedDepth": 350,
+    "bedHeight": 350,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "anycubic-kobra-x",
+   "output": {
+    "id": "anycubic-kobra-x",
+    "displayName": "Anycubic Kobra X",
+    "brand": "Anycubic",
+    "bedWidth": 260,
+    "bedDepth": 260,
+    "bedHeight": 260,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "flashforge-ad5x",
+   "output": {
+    "id": "flashforge-ad5x",
+    "displayName": "Flashforge AD5X",
+    "brand": "Flashforge",
+    "bedWidth": 220,
+    "bedDepth": 220,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.25",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "flashforge-creator-5",
+   "output": {
+    "id": "flashforge-creator-5",
+    "displayName": "Flashforge Creator 5",
+    "brand": "Flashforge",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 256,
+    "nozzleCount": 4,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.25",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "flashforge-creator-5-pro",
+   "output": {
+    "id": "flashforge-creator-5-pro",
+    "displayName": "Flashforge Creator 5 Pro",
+    "brand": "Flashforge",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 256,
+    "nozzleCount": 4,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.25",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "flashforge-guider-3-ultra",
+   "output": {
+    "id": "flashforge-guider-3-ultra",
+    "displayName": "Flashforge Guider 3 Ultra",
+    "brand": "Flashforge",
+    "bedWidth": 300,
+    "bedDepth": 330,
+    "bedHeight": 600,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "flashforge-guider4",
+   "output": {
+    "id": "flashforge-guider4",
+    "displayName": "Flashforge Guider4",
+    "brand": "Flashforge",
+    "bedWidth": 300,
+    "bedDepth": 300,
+    "bedHeight": 300,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.25",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "flashforge-guider4-pro",
+   "output": {
+    "id": "flashforge-guider4-pro",
+    "displayName": "Flashforge Guider4 Pro",
+    "brand": "Flashforge",
+    "bedWidth": 300,
+    "bedDepth": 300,
+    "bedHeight": 300,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.25",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "qidi-q2",
+   "output": {
+    "id": "qidi-q2",
+    "displayName": "Q2",
+    "brand": "QIDI",
+    "bedWidth": 270,
+    "bedDepth": 270,
+    "bedHeight": 256,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "qidi-q2c",
+   "output": {
+    "id": "qidi-q2c",
+    "displayName": "Q2C",
+    "brand": "QIDI",
+    "bedWidth": 270,
+    "bedDepth": 270,
+    "bedHeight": 256,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "qidi-x-max-4",
+   "output": {
+    "id": "qidi-x-max-4",
+    "displayName": "X-Max 4",
+    "brand": "QIDI",
+    "bedWidth": 390,
+    "bedDepth": 390,
+    "bedHeight": 340,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "qidi-x-plus-5",
+   "output": {
+    "id": "qidi-x-plus-5",
+    "displayName": "X-Plus 5",
+    "brand": "QIDI",
+    "bedWidth": 320,
+    "bedDepth": 320,
+    "bedHeight": 300,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "  ",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "BAMBU_H2D",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": " Bambu_H2D ",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu_a1_mini",
+   "output": {
+    "id": "bambu-a1-mini",
+    "displayName": "Bambu Lab A1 mini",
+    "brand": "Bambu Lab",
+    "bedWidth": 180,
+    "bedDepth": 180,
+    "bedHeight": 180,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "Bambu-A1",
+   "output": {
+    "id": "bambu-a1",
+    "displayName": "Bambu Lab A1",
+    "brand": "Bambu Lab",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 256,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "unknown-printer",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "xxxxx",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk4s",
+   "output": {
+    "id": "prusa-mk4s",
+    "displayName": "Prusa MK4S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-core-one",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "PRUSA_MK4S",
+   "output": {
+    "id": "prusa-mk4s",
+    "displayName": "Prusa MK4S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "bambu h2d",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "__proto__",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "constructor",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "toString",
+   "output": {
+    "id": "bambu-h2d",
+    "displayName": "Bambu Lab H2D",
+    "brand": "Bambu Lab",
+    "bedWidth": 350,
+    "bedDepth": 320,
+    "bedHeight": 325,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-core-one-one",
+   "output": {
+    "id": "prusa-core-one-one",
+    "displayName": "Prusa CORE One & One+",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 220,
+    "bedHeight": 270,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-coreone",
+   "output": {
+    "id": "prusa-coreone",
+    "displayName": "Prusa CORE One & One+",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 220,
+    "bedHeight": 270,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-core-one-indx-4t",
+   "output": {
+    "id": "prusa-core-one-indx-4t",
+    "displayName": "Prusa CORE One INDX 4T",
+    "brand": "Prusa",
+    "bedWidth": 248,
+    "bedDepth": 205,
+    "bedHeight": 270,
+    "nozzleCount": 4,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-coreone-indx-4t",
+   "output": {
+    "id": "prusa-coreone-indx-4t",
+    "displayName": "Prusa CORE One INDX 4T",
+    "brand": "Prusa",
+    "bedWidth": 248,
+    "bedDepth": 205,
+    "bedHeight": 270,
+    "nozzleCount": 4,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-core-one-indx-8t",
+   "output": {
+    "id": "prusa-core-one-indx-8t",
+    "displayName": "Prusa CORE One INDX 8T",
+    "brand": "Prusa",
+    "bedWidth": 248,
+    "bedDepth": 205,
+    "bedHeight": 270,
+    "nozzleCount": 8,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-coreone-indx-8t",
+   "output": {
+    "id": "prusa-coreone-indx-8t",
+    "displayName": "Prusa CORE One INDX 8T",
+    "brand": "Prusa",
+    "bedWidth": 248,
+    "bedDepth": 205,
+    "bedHeight": 270,
+    "nozzleCount": 8,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-core-one-one-mmu3",
+   "output": {
+    "id": "prusa-core-one-one-mmu3",
+    "displayName": "Prusa CORE One & One+ MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 220,
+    "bedHeight": 270,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-coreone-mmu3",
+   "output": {
+    "id": "prusa-coreone-mmu3",
+    "displayName": "Prusa CORE One & One+ MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 220,
+    "bedHeight": 270,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-core-one-l-l",
+   "output": {
+    "id": "prusa-core-one-l-l",
+    "displayName": "Prusa CORE One L & L+",
+    "brand": "Prusa",
+    "bedWidth": 300,
+    "bedDepth": 300,
+    "bedHeight": 330,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-coreonel",
+   "output": {
+    "id": "prusa-coreonel",
+    "displayName": "Prusa CORE One L & L+",
+    "brand": "Prusa",
+    "bedWidth": 300,
+    "bedDepth": 300,
+    "bedHeight": 330,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-core-one-l-l-mmu3",
+   "output": {
+    "id": "prusa-core-one-l-l-mmu3",
+    "displayName": "Prusa CORE One L & L+ MMU3",
+    "brand": "Prusa",
+    "bedWidth": 300,
+    "bedDepth": 300,
+    "bedHeight": 330,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-coreonel-mmu3",
+   "output": {
+    "id": "prusa-coreonel-mmu3",
+    "displayName": "Prusa CORE One L & L+ MMU3",
+    "brand": "Prusa",
+    "bedWidth": 300,
+    "bedDepth": 300,
+    "bedHeight": 330,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-signature-oak",
+   "output": {
+    "id": "prusa-signature-oak",
+    "displayName": "Prusa Signature Oak",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 220,
+    "bedHeight": 270,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-coreoneoak",
+   "output": {
+    "id": "prusa-coreoneoak",
+    "displayName": "Prusa Signature Oak",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 220,
+    "bedHeight": 270,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mini-mini",
+   "output": {
+    "id": "prusa-mini-mini",
+    "displayName": "Prusa MINI & MINI+",
+    "brand": "Prusa",
+    "bedWidth": 180,
+    "bedDepth": 180,
+    "bedHeight": 180,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mini",
+   "output": {
+    "id": "prusa-mini",
+    "displayName": "Prusa MINI & MINI+",
+    "brand": "Prusa",
+    "bedWidth": 180,
+    "bedDepth": 180,
+    "bedHeight": 180,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk2-5",
+   "output": {
+    "id": "prusa-mk2-5",
+    "displayName": "Prusa MK2.5",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 200,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk2-5",
+   "output": {
+    "id": "prusa-mk2-5",
+    "displayName": "Prusa MK2.5",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 200,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk2-5s",
+   "output": {
+    "id": "prusa-mk2-5s",
+    "displayName": "Prusa MK2.5S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 200,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk2-5s",
+   "output": {
+    "id": "prusa-mk2-5s",
+    "displayName": "Prusa MK2.5S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 200,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk2-5s-mmu2s",
+   "output": {
+    "id": "prusa-mk2-5s-mmu2s",
+    "displayName": "Prusa MK2.5S MMU2S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 200,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk2-5s-mmu2s",
+   "output": {
+    "id": "prusa-mk2-5s-mmu2s",
+    "displayName": "Prusa MK2.5S MMU2S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 200,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk2s",
+   "output": {
+    "id": "prusa-mk2s",
+    "displayName": "Prusa MK2S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 200,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk2s",
+   "output": {
+    "id": "prusa-mk2s",
+    "displayName": "Prusa MK2S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 200,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3",
+   "output": {
+    "id": "prusa-mk3",
+    "displayName": "Prusa MK3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3",
+   "output": {
+    "id": "prusa-mk3",
+    "displayName": "Prusa MK3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-5-mk3-5s",
+   "output": {
+    "id": "prusa-mk3-5-mk3-5s",
+    "displayName": "Prusa MK3.5 & MK3.5S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-5",
+   "output": {
+    "id": "prusa-mk3-5",
+    "displayName": "Prusa MK3.5 & MK3.5S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-5-mk3-5s-mmu3",
+   "output": {
+    "id": "prusa-mk3-5-mk3-5s-mmu3",
+    "displayName": "Prusa MK3.5 & MK3.5S MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-5-mmu3",
+   "output": {
+    "id": "prusa-mk3-5-mmu3",
+    "displayName": "Prusa MK3.5 & MK3.5S MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-9",
+   "output": {
+    "id": "prusa-mk3-9",
+    "displayName": "Prusa MK3.9",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-9",
+   "output": {
+    "id": "prusa-mk3-9",
+    "displayName": "Prusa MK3.9",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-9-mmu3",
+   "output": {
+    "id": "prusa-mk3-9-mmu3",
+    "displayName": "Prusa MK3.9 MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-9-mmu3",
+   "output": {
+    "id": "prusa-mk3-9-mmu3",
+    "displayName": "Prusa MK3.9 MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-9s",
+   "output": {
+    "id": "prusa-mk3-9s",
+    "displayName": "Prusa MK3.9S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-9s",
+   "output": {
+    "id": "prusa-mk3-9s",
+    "displayName": "Prusa MK3.9S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-9s-mmu3",
+   "output": {
+    "id": "prusa-mk3-9s-mmu3",
+    "displayName": "Prusa MK3.9S MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3-9s-mmu3",
+   "output": {
+    "id": "prusa-mk3-9s-mmu3",
+    "displayName": "Prusa MK3.9S MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3s-mk3s",
+   "output": {
+    "id": "prusa-mk3s-mk3s",
+    "displayName": "Prusa MK3S & MK3S+",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3s",
+   "output": {
+    "id": "prusa-mk3s",
+    "displayName": "Prusa MK3S & MK3S+",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3s-mk3s-mmu2s",
+   "output": {
+    "id": "prusa-mk3s-mk3s-mmu2s",
+    "displayName": "Prusa MK3S & MK3S+ MMU2S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3s-mmu2s",
+   "output": {
+    "id": "prusa-mk3s-mmu2s",
+    "displayName": "Prusa MK3S & MK3S+ MMU2S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3s-mk3s-mmu3",
+   "output": {
+    "id": "prusa-mk3s-mk3s-mmu3",
+    "displayName": "Prusa MK3S & MK3S+ MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk3s-mmu3",
+   "output": {
+    "id": "prusa-mk3s-mmu3",
+    "displayName": "Prusa MK3S & MK3S+ MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 210,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk4",
+   "output": {
+    "id": "prusa-mk4",
+    "displayName": "Prusa MK4",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk4",
+   "output": {
+    "id": "prusa-mk4",
+    "displayName": "Prusa MK4",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk4-mmu3",
+   "output": {
+    "id": "prusa-mk4-mmu3",
+    "displayName": "Prusa MK4 MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk4-mmu3",
+   "output": {
+    "id": "prusa-mk4-mmu3",
+    "displayName": "Prusa MK4 MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk4s",
+   "output": {
+    "id": "prusa-mk4s",
+    "displayName": "Prusa MK4S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk4s",
+   "output": {
+    "id": "prusa-mk4s",
+    "displayName": "Prusa MK4S",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk4s-mmu3",
+   "output": {
+    "id": "prusa-mk4s-mmu3",
+    "displayName": "Prusa MK4S MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-mk4s-mmu3",
+   "output": {
+    "id": "prusa-mk4s-mmu3",
+    "displayName": "Prusa MK4S MMU3",
+    "brand": "Prusa",
+    "bedWidth": 250,
+    "bedDepth": 210,
+    "bedHeight": 220,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xl",
+   "output": {
+    "id": "prusa-xl",
+    "displayName": "Prusa XL",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xl",
+   "output": {
+    "id": "prusa-xl",
+    "displayName": "Prusa XL",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xl-2t",
+   "output": {
+    "id": "prusa-xl-2t",
+    "displayName": "Prusa XL 2T",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xl-2t",
+   "output": {
+    "id": "prusa-xl-2t",
+    "displayName": "Prusa XL 2T",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xl-5t",
+   "output": {
+    "id": "prusa-xl-5t",
+    "displayName": "Prusa XL 5T",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 5,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xl-5t",
+   "output": {
+    "id": "prusa-xl-5t",
+    "displayName": "Prusa XL 5T",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 5,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xl",
+   "output": {
+    "id": "prusa-xl",
+    "displayName": "Prusa XL",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xlp",
+   "output": {
+    "id": "prusa-xlp",
+    "displayName": "Prusa XL+",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xl-2t",
+   "output": {
+    "id": "prusa-xl-2t",
+    "displayName": "Prusa XL 2T",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xlp-2t",
+   "output": {
+    "id": "prusa-xlp-2t",
+    "displayName": "Prusa XL+ 2T",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 2,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xl-5t",
+   "output": {
+    "id": "prusa-xl-5t",
+    "displayName": "Prusa XL 5T",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 5,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  },
+  {
+   "input": "prusa-xlp-5t",
+   "output": {
+    "id": "prusa-xlp-5t",
+    "displayName": "Prusa XL+ 5T",
+    "brand": "Prusa",
+    "bedWidth": 360,
+    "bedDepth": 360,
+    "bedHeight": 360,
+    "nozzleCount": 5,
+    "isDualHead": true,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.4"
+    ]
+   }
+  }
+ ],
+ "normalizeNozzle": [
+  {
+   "input": null,
+   "output": null
+  },
+  {
+   "input": "",
+   "output": null
+  },
+  {
+   "input": " ",
+   "output": null
+  },
+  {
+   "input": "0.4",
+   "output": "0.4"
+  },
+  {
+   "input": "0.40",
+   "output": "0.4"
+  },
+  {
+   "input": "0.4mm",
+   "output": "0.4"
+  },
+  {
+   "input": " 0.4 MM ",
+   "output": "0.4"
+  },
+  {
+   "input": "0.4mmmm",
+   "output": "0.4"
+  },
+  {
+   "input": "0.25",
+   "output": "0.2"
+  },
+  {
+   "input": "0.250",
+   "output": "0.2"
+  },
+  {
+   "input": ".4",
+   "output": "0.4"
+  },
+  {
+   "input": "4e-1",
+   "output": "0.4"
+  },
+  {
+   "input": "+0.4",
+   "output": "0.4"
+  },
+  {
+   "input": "-0.4",
+   "output": "-0.4"
+  },
+  {
+   "input": "0.2",
+   "output": "0.2"
+  },
+  {
+   "input": "0.6",
+   "output": "0.6"
+  },
+  {
+   "input": "0.8",
+   "output": "0.8"
+  },
+  {
+   "input": "1",
+   "output": "1.0"
+  },
+  {
+   "input": "1.0",
+   "output": "1.0"
+  },
+  {
+   "input": "1.",
+   "output": "1.0"
+  },
+  {
+   "input": "2e0",
+   "output": "2.0"
+  },
+  {
+   "input": "0.45",
+   "output": "0.5"
+  },
+  {
+   "input": "0.05",
+   "output": "0.1"
+  },
+  {
+   "input": "0.15",
+   "output": "0.1"
+  },
+  {
+   "input": "0.35",
+   "output": "0.3"
+  },
+  {
+   "input": "0.55",
+   "output": "0.6"
+  },
+  {
+   "input": "0.125",
+   "output": "0.1"
+  },
+  {
+   "input": "0.375",
+   "output": "0.4"
+  },
+  {
+   "input": "0.0",
+   "output": "0.0"
+  },
+  {
+   "input": "-0.0",
+   "output": "-0.0"
+  },
+  {
+   "input": "0",
+   "output": "0.0"
+  },
+  {
+   "input": "1e3",
+   "output": "1000.0"
+  },
+  {
+   "input": "1E+3",
+   "output": "1000.0"
+  },
+  {
+   "input": "123456789.125",
+   "output": "123456789.1"
+  },
+  {
+   "input": "1_0.5",
+   "output": "10.5"
+  },
+  {
+   "input": "1__0",
+   "output": null
+  },
+  {
+   "input": "_1",
+   "output": null
+  },
+  {
+   "input": "0.4_",
+   "output": null
+  },
+  {
+   "input": "nan",
+   "output": "nan"
+  },
+  {
+   "input": "NaN",
+   "output": "nan"
+  },
+  {
+   "input": "-nan",
+   "output": "nan"
+  },
+  {
+   "input": "inf",
+   "output": "inf"
+  },
+  {
+   "input": "-Infinity",
+   "output": "-inf"
+  },
+  {
+   "input": "infinity",
+   "output": "inf"
+  },
+  {
+   "input": "snan",
+   "output": null
+  },
+  {
+   "input": "abc",
+   "output": null
+  },
+  {
+   "input": "0,4",
+   "output": null
+  },
+  {
+   "input": "0.4.0",
+   "output": null
+  },
+  {
+   "input": "0x10",
+   "output": null
+  },
+  {
+   "input": "1e400",
+   "output": "inf"
+  },
+  {
+   "input": "1e-400",
+   "output": "0.0"
+  },
+  {
+   "input": "0.1234567890123456789012345678901",
+   "output": "0.1"
+  },
+  {
+   "input": "12345678901234567890123456789012",
+   "output": "12345678901234566802609541218304.0"
+  },
+  {
+   "input": "5e-324",
+   "output": "0.0"
+  },
+  {
+   "input": "0.30000000000000004",
+   "output": "0.3"
+  },
+  {
+   "input": "00.40",
+   "output": "0.4"
+  },
+  {
+   "input": "  0.4\n",
+   "output": "0.4"
+  },
+  {
+   "input": "0.4　",
+   "output": "0.4"
+  },
+  {
+   "input": 0.4,
+   "output": "0.4"
+  },
+  {
+   "input": 0.25,
+   "output": "0.2"
+  },
+  {
+   "input": 0.45,
+   "output": "0.5"
+  },
+  {
+   "input": 0.35,
+   "output": "0.3"
+  },
+  {
+   "input": 0.125,
+   "output": "0.1"
+  },
+  {
+   "input": 0.0,
+   "output": "0.0"
+  },
+  {
+   "input": 1,
+   "output": "1.0"
+  },
+  {
+   "input": 1.0,
+   "output": "1.0"
+  },
+  {
+   "input": 2.5,
+   "output": "2.5"
+  },
+  {
+   "input": 0,
+   "output": "0.0"
+  },
+  {
+   "input": 12345678901234567890,
+   "output": "12345678901234567168.0"
+  },
+  {
+   "input": 1e-05,
+   "output": "0.0"
+  },
+  {
+   "input": 1e+22,
+   "output": "10000000000000000000000.0"
+  },
+  {
+   "input": 1e+16,
+   "output": "10000000000000000.0"
+  },
+  {
+   "input": 1.2345678901234568e+17,
+   "output": "123456789012345680.0"
+  },
+  {
+   "input": true,
+   "output": null
+  },
+  {
+   "input": false,
+   "output": null
+  },
+  {
+   "input": [],
+   "output": null
+  },
+  {
+   "input": {},
+   "output": null
+  },
+  {
+   "input": "True",
+   "output": null
+  },
+  {
+   "input": "0.4 mm",
+   "output": "0.4"
+  },
+  {
+   "input": "mm",
+   "output": null
+  },
+  {
+   "input": "m",
+   "output": null
+  },
+  {
+   "input": "٠.٤",
+   "output": "0.4"
+  },
+  {
+   "input": "０.４mm",
+   "output": "0.4"
+  },
+  {
+   "input": "٤e١",
+   "output": "40.0"
+  },
+  {
+   "input": "²",
+   "output": null
+  },
+  {
+   "input": "①",
+   "output": null
+  }
+ ],
+ "formatNozzle": [
+  {
+   "input": null,
+   "output": null
+  },
+  {
+   "input": "",
+   "output": null
+  },
+  {
+   "input": " ",
+   "output": null
+  },
+  {
+   "input": "0.4",
+   "output": "0.4"
+  },
+  {
+   "input": "0.40",
+   "output": "0.4"
+  },
+  {
+   "input": "0.4mm",
+   "output": "0.4"
+  },
+  {
+   "input": " 0.4 MM ",
+   "output": "0.4"
+  },
+  {
+   "input": "0.4mmmm",
+   "output": "0.4"
+  },
+  {
+   "input": "0.25",
+   "output": "0.25"
+  },
+  {
+   "input": "0.250",
+   "output": "0.25"
+  },
+  {
+   "input": ".4",
+   "output": "0.4"
+  },
+  {
+   "input": "4e-1",
+   "output": "0.4"
+  },
+  {
+   "input": "+0.4",
+   "output": "0.4"
+  },
+  {
+   "input": "-0.4",
+   "output": "-0.4"
+  },
+  {
+   "input": "0.2",
+   "output": "0.2"
+  },
+  {
+   "input": "0.6",
+   "output": "0.6"
+  },
+  {
+   "input": "0.8",
+   "output": "0.8"
+  },
+  {
+   "input": "1",
+   "output": "1.0"
+  },
+  {
+   "input": "1.0",
+   "output": "1.0"
+  },
+  {
+   "input": "1.",
+   "output": "1.0"
+  },
+  {
+   "input": "2e0",
+   "output": "2.0"
+  },
+  {
+   "input": "0.45",
+   "output": "0.45"
+  },
+  {
+   "input": "0.05",
+   "output": "0.05"
+  },
+  {
+   "input": "0.15",
+   "output": "0.15"
+  },
+  {
+   "input": "0.35",
+   "output": "0.35"
+  },
+  {
+   "input": "0.55",
+   "output": "0.55"
+  },
+  {
+   "input": "0.125",
+   "output": "0.125"
+  },
+  {
+   "input": "0.375",
+   "output": "0.375"
+  },
+  {
+   "input": "0.0",
+   "output": "0.0"
+  },
+  {
+   "input": "-0.0",
+   "output": "-0.0"
+  },
+  {
+   "input": "0",
+   "output": "0.0"
+  },
+  {
+   "input": "1e3",
+   "output": "1000.0"
+  },
+  {
+   "input": "1E+3",
+   "output": "1000.0"
+  },
+  {
+   "input": "123456789.125",
+   "output": "123456789.125"
+  },
+  {
+   "input": "1_0.5",
+   "output": "10.5"
+  },
+  {
+   "input": "1__0",
+   "output": "10.0"
+  },
+  {
+   "input": "_1",
+   "output": "1.0"
+  },
+  {
+   "input": "0.4_",
+   "output": "0.4"
+  },
+  {
+   "input": "nan",
+   "output": "NaN.0"
+  },
+  {
+   "input": "NaN",
+   "output": "NaN.0"
+  },
+  {
+   "input": "-nan",
+   "output": "-NaN.0"
+  },
+  {
+   "input": "inf",
+   "output": "Infinity.0"
+  },
+  {
+   "input": "-Infinity",
+   "output": "-Infinity.0"
+  },
+  {
+   "input": "infinity",
+   "output": "Infinity.0"
+  },
+  {
+   "input": "snan",
+   "error": {
+    "type": "InvalidOperation",
+    "message": "[<class 'decimal.InvalidOperation'>]"
+   }
+  },
+  {
+   "input": "abc",
+   "output": null
+  },
+  {
+   "input": "0,4",
+   "output": null
+  },
+  {
+   "input": "0.4.0",
+   "output": null
+  },
+  {
+   "input": "0x10",
+   "output": null
+  },
+  {
+   "input": "1e400",
+   "output": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0"
+  },
+  {
+   "input": "1e-400",
+   "output": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "input": "0.1234567890123456789012345678901",
+   "output": "0.1234567890123456789012345679"
+  },
+  {
+   "input": "12345678901234567890123456789012",
+   "output": "12345678901234567890123456790000.0"
+  },
+  {
+   "input": "5e-324",
+   "output": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005"
+  },
+  {
+   "input": "0.30000000000000004",
+   "output": "0.30000000000000004"
+  },
+  {
+   "input": "00.40",
+   "output": "0.4"
+  },
+  {
+   "input": "  0.4\n",
+   "output": "0.4"
+  },
+  {
+   "input": "0.4　",
+   "output": "0.4"
+  },
+  {
+   "input": 0.4,
+   "output": "0.4"
+  },
+  {
+   "input": 0.25,
+   "output": "0.25"
+  },
+  {
+   "input": 0.45,
+   "output": "0.45"
+  },
+  {
+   "input": 0.35,
+   "output": "0.35"
+  },
+  {
+   "input": 0.125,
+   "output": "0.125"
+  },
+  {
+   "input": 0.0,
+   "output": "0.0"
+  },
+  {
+   "input": 1,
+   "output": "1.0"
+  },
+  {
+   "input": 1.0,
+   "output": "1.0"
+  },
+  {
+   "input": 2.5,
+   "output": "2.5"
+  },
+  {
+   "input": 0,
+   "output": "0.0"
+  },
+  {
+   "input": 12345678901234567890,
+   "output": "12345678901234567890.0"
+  },
+  {
+   "input": 1e-05,
+   "output": "0.00001"
+  },
+  {
+   "input": 1e+22,
+   "output": "10000000000000000000000.0"
+  },
+  {
+   "input": 1e+16,
+   "output": "10000000000000000.0"
+  },
+  {
+   "input": 1.2345678901234568e+17,
+   "output": "123456789012345680.0"
+  },
+  {
+   "input": true,
+   "output": null
+  },
+  {
+   "input": false,
+   "output": null
+  },
+  {
+   "input": [],
+   "output": null
+  },
+  {
+   "input": {},
+   "output": null
+  },
+  {
+   "input": "True",
+   "output": null
+  },
+  {
+   "input": "0.4 mm",
+   "output": "0.4"
+  },
+  {
+   "input": "mm",
+   "output": null
+  },
+  {
+   "input": "m",
+   "output": null
+  },
+  {
+   "input": "٠.٤",
+   "output": "0.4"
+  },
+  {
+   "input": "０.４mm",
+   "output": "0.4"
+  },
+  {
+   "input": "٤e١",
+   "output": "40.0"
+  },
+  {
+   "input": "²",
+   "output": null
+  },
+  {
+   "input": "①",
+   "output": null
+  }
+ ],
+ "listPrinterProfiles": [
+  "bambu-a1-mini",
+  "bambu-a1",
+  "bambu-p1p",
+  "bambu-p1s",
+  "bambu-x1c",
+  "bambu-x1e",
+  "bambu-lab-x2d",
+  "bambu-lab-a2l",
+  "bambu-h2d",
+  "bambu-h2d-pro",
+  "bambu-h2s",
+  "bambu-p2s",
+  "bambu-h2c",
+  "bambu-h3c",
+  "snapmaker-u1",
+  "elegoo-cc2",
+  "anycubic-kobra-3-max",
+  "anycubic-kobra-3-v2",
+  "anycubic-kobra-s1",
+  "anycubic-kobra-s1-max",
+  "anycubic-kobra-x",
+  "flashforge-ad5x",
+  "flashforge-creator-5",
+  "flashforge-creator-5-pro",
+  "flashforge-guider-3-ultra",
+  "flashforge-guider4",
+  "flashforge-guider4-pro",
+  "qidi-q2",
+  "qidi-q2c",
+  "qidi-x-max-4",
+  "qidi-x-plus-5"
+ ],
+ "specialFloats": {
+  "nan": {
+   "normalize": {
+    "output": "nan"
+   },
+   "format": {
+    "output": "NaN.0"
+   }
+  },
+  "inf": {
+   "normalize": {
+    "output": "inf"
+   },
+   "format": {
+    "output": "Infinity.0"
+   }
+  },
+  "-inf": {
+   "normalize": {
+    "output": "-inf"
+   },
+   "format": {
+    "output": "-Infinity.0"
+   }
+  },
+  "-0.0": {
+   "normalize": {
+    "output": "-0.0"
+   },
+   "format": {
+    "output": "-0.0"
+   }
+  }
+ }
+}
