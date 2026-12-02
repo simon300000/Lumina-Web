@@ -1,0 +1,14 @@
+--- a/libheif/plugins/decoder_libde265.cc
++++ b/libheif/plugins/decoder_libde265.cc
+@@ -210,9 +210,8 @@
+ #endif
+ 
+ #if defined(__EMSCRIPTEN__)
+-  // Speed up decoding from JavaScript.
+-  de265_set_parameter_bool(decoder->ctx, DE265_DECODER_PARAM_DISABLE_DEBLOCKING, 1);
+-  de265_set_parameter_bool(decoder->ctx, DE265_DECODER_PARAM_DISABLE_SAO, 1);
++  // Lumina-Web: keep the deblocking and SAO filters, which native builds use. Without them, the pixels
++  // are wrong.
+ #else
+   int nThreads = (options->num_threads ? options->num_threads : 1);
+ 
