@@ -2,10 +2,12 @@
 // Ported from Lumina-Layers (Lumina Studio) api/file_bridge.py @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// Ported so far: upload_to_tempfile and ensure_png_tempfile. The decoders for HEIC/HEIF and RAW are part of
-// the Web version, so upstream's answers for missing optional dependencies are never used.
+// Ported so far: upload_to_tempfile, ensure_png_tempfile and upload_to_ndarray. The decoders for HEIC/HEIF
+// and RAW are part of the Web version, so upstream's answers for missing optional dependencies are never used.
+import { OSError, ValueError } from "../engine/errors";
 import { HTTPException } from "../engine/http";
 import { removeFile, writeFile } from "../engine/storage";
+import type { ImageArray } from "../lib/types";
 import { workerPool } from "./dependencies";
 
 export const HEIC_EXTENSIONS: ReadonlySet<string> = new Set([".heic", ".heif"]);
@@ -58,5 +60,37 @@ export async function ensurePngTempfile(file: File, { signal }: { signal?: Abort
     return pngPath;
   } finally {
     await removeFile(uploadPath);
+  }
+}
+
+const UPLOAD_IMAGE_UNREADABLE_DETAIL = "无法解码图像文件: 请重新上传有效的 PNG、JPEG、HEIC 或 RAW 图片后再试。";
+
+/**
+ * `upload_to_ndarray`: an RGB uint8 (height, width, 3) array with the EXIF orientation applied (not for
+ * RAW, as upstream). Decodes in the calling thread, as upstream does in the server process. Errors:
+ * ValueError with upstream's texts.
+ */
+export async function uploadToNdarray(file: File): Promise<ImageArray<Uint8Array>> {
+  const contents = new Uint8Array(await file.arrayBuffer());
+  const extension = fileExtension(file.name).toLowerCase();
+  if (RAW_EXTENSIONS.has(extension)) {
+    // Loaded only here, so that the decoders are not loaded at startup.
+    const [{ decodeRawToPil }, { loadLibRaw }] = await Promise.all([
+      import("./workers/file_bridge_workers"), import("../wasm/libraw"),
+    ]);
+    return decodeRawToPil(await loadLibRaw(), contents).toUint8Array();
+  }
+  try {
+    const { initImageCodec, openImageAsync } = await import("../lib/pillow_open");
+    await initImageCodec();
+    let image = (await openImageAsync(contents)).exifTranspose();
+    if (image.mode !== "RGB") image = image.convert("RGB");
+    return image.toUint8Array();
+  } catch (error) {
+    // UnidentifiedImageError is an OSError.
+    if (error instanceof OSError || error instanceof ValueError) {
+      throw new ValueError(UPLOAD_IMAGE_UNREADABLE_DETAIL, { cause: error });
+    }
+    throw error;
   }
 }

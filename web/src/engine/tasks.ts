@@ -59,6 +59,7 @@ export const TASKS = {
   "converter.visible_regions": async () => (await import("../api/visible_region_cache")).buildVisibleRegionsWorker,
   "vector.material": async () => (await import("../core/vector_material_meshing")).buildMaterialMesh,
   "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
+  "material.candidate_predict": async () => (await import("../core/material_candidate_cache")).predictCandidateChunkTask,
   "vector.legacy_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySvgWorker,
   "vector.legacy_surface_svg": async () => (await import("../core/vector_engine/legacy_worker")).legacySurfaceSvgWorker,
   "system.validate_heightmap": async () => (await import("../api/workers/system_images")).validateHeightmap,

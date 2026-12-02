@@ -1808,6 +1808,9 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
         downloadFilename = withSuffix(downloadFilename, pathSuffix(threemfPath));
       }
       threemfPath = await embedGeneratedProject(threemfPath, request.project_revision_file_id, registry);
+      // Python's default name is os.path.basename(threemf_path); the Web's storage name is random, so the
+      // worker reports the name Python's file has.
+      downloadFilename ??= result.threemf_filename ?? null;
       downloadId = await registry.registerPath(crypto.randomUUID(), threemfPath, downloadFilename ?? undefined, {
         ttlSeconds: BATCH_DOWNLOAD_TTL_SECONDS,
       });

@@ -3,7 +3,9 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import { APIRouter } from "../../../engine/router";
-import { fileExists } from "../../../engine/storage";
+import { OSError } from "../../../engine/errors";
+import { fileExists as storageFileExists } from "../../../engine/storage";
+import { libraryPathExists } from "../../../utils/lut_manager";
 import { fileRegistry, sessionStore } from "../../dependencies";
 import { getPreviewCacheMetadata, isPreviewCacheArtifactRef } from "../../preview_cache_artifacts";
 import { collectCheckpointArtifactPaths } from "../../replacement_history";
@@ -13,6 +15,24 @@ import { getLogger } from "../../structured_logging";
 
 export const router = new APIRouter();
 const log = getLogger("api.routers.converter.cleanup");
+
+/**
+ * `os.path.exists(path)`: a file of the engine's storage or of the user's library (a session's lut_path can be
+ * a library path such as "lut-preset/Custom/x.json"). A path that is neither is false, never an error.
+ */
+async function fileExists(path: string): Promise<boolean> {
+  try {
+    if (await storageFileExists(path)) return true;
+  } catch (error) {
+    if (!(error instanceof OSError)) throw error;
+  }
+  try {
+    return await libraryPathExists(path);
+  } catch (error) {
+    if (error instanceof OSError) return false;
+    throw error;
+  }
+}
 
 /** Keep the active editor cache and history until the source session closes. */
 async function collectPreviewCacheArtifactPaths(sessionData: SessionData | null): Promise<Set<string>> {

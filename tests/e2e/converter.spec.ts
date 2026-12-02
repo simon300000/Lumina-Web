@@ -35,12 +35,17 @@ function postForm(
   }, [url, fields] as const);
 }
 
-/** GET a file and return its status, size and first bytes. */
-function download(page: Page, url: string): Promise<{ status: number; size: number; head: number[] }> {
+/** GET a file and return its status, size, first bytes and Content-Disposition. */
+function download(
+  page: Page, url: string,
+): Promise<{ status: number; size: number; head: number[]; disposition: string | null }> {
   return page.evaluate(async (target) => {
     const response = await fetch(target);
     const bytes = new Uint8Array(await response.arrayBuffer());
-    return { status: response.status, size: bytes.length, head: [...bytes.subarray(0, 4)] };
+    return {
+      status: response.status, size: bytes.length, head: [...bytes.subarray(0, 4)],
+      disposition: response.headers.get("content-disposition"),
+    };
   }, url);
 }
 
@@ -88,6 +93,14 @@ test("an uploaded LUT image goes from preview to a 3MF download", async ({ page,
   });
   const threemf = await download(page, generated.download_url);
   expect([threemf.status, threemf.head.slice(0, 2)]).toEqual([200, [0x50, 0x4b]]);
+  // The download is named like the original's output file (model filename of S09), not like the storage path.
+  expect(threemf.disposition).toMatch(/filename="?[^"]*_Lumina_HiFi_4C_[^"]*\.3mf"?/);
+
+  // The session's lut_path is a library path ("lut-preset/Custom/..."): it exists, and nothing fails.
+  const cleanup = await apiJson<{ status: string; cleaned: number }>(page, "POST", "/api/convert/cleanup-session-files", {
+    session_id: sessionId, keep_file_ids: [],
+  });
+  expect(cleanup.status).toBe("success");
 });
 
 test("a ColorChecker photo and its artifact get bounded public previews", async ({ page, site }) => {

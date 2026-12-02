@@ -65,6 +65,11 @@ export type PipelineContext = Record<string, any>;
 export interface PipelineEnvironment {
   /** The compute task, for helper Workers and the memory budget. Without it, work runs in this thread. */
   context?: TaskContext;
+  /**
+   * Web only: convert_image_to_3d writes here the name the 3MF file has in Python (S09's `out_filename`), for
+   * the download name; the storage path itself is a random name.
+   */
+  output?: { out_filename?: string | null };
 }
 
 export type Step = (ctx: PipelineContext, env: PipelineEnvironment) => PipelineContext | Promise<PipelineContext>;

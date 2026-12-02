@@ -396,6 +396,8 @@ export interface ModelWorkerResult {
   status_msg: string;
   x_mirrored?: boolean;
   mirror_span_mm?: number;
+  /** Web only: the name the 3MF file has in Python (`os.path.basename(threemf_path)`), for the download name. */
+  threemf_filename?: string | null;
 }
 
 const fileBytes = async (path: unknown): Promise<number | null> => {
@@ -450,6 +452,7 @@ export async function workerGenerateModel(
   await ensureMachineRegistrySource();
   setTemplateStore(new BrowserTemplateStore());
   const exportTransformMetadata: Record<string, unknown> = {};
+  const output: { out_filename?: string | null } = {};
   let resultTuple: Awaited<ReturnType<typeof generateFinalModel>>;
   try {
     resultTuple = await generateFinalModel({
@@ -457,7 +460,7 @@ export async function workerGenerateModel(
       lut_path: lutPath,
       export_transform_metadata: exportTransformMetadata,
       ...normalized,
-    } as Parameters<typeof generateFinalModel>[0], { context });
+    } as Parameters<typeof generateFinalModel>[0], { context, output });
   } catch (error) {
     if (
       error instanceof CachedPreviewAnalysisError || error instanceof ValueError || error instanceof PyTypeError ||
@@ -479,7 +482,9 @@ export async function workerGenerateModel(
     glb_path: glbPath,
     glb_bytes: await fileBytes(glbPath),
   });
-  const result: ModelWorkerResult = { threemf_path: threemfPath, glb_path: glbPath, status_msg: statusMsg };
+  const result: ModelWorkerResult = {
+    threemf_path: threemfPath, glb_path: glbPath, status_msg: statusMsg, threemf_filename: output.out_filename ?? null,
+  };
   const xMirrored = exportTransformMetadata.x_mirrored;
   const mirrorSpanMm = exportTransformMetadata.mirror_span_mm;
   if (typeof xMirrored === "boolean" && typeof mirrorSpanMm === "number") {

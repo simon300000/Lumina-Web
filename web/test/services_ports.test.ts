@@ -61,30 +61,31 @@ beforeAll(async () => {
 // ------------------------------------------------------------------------------------------------ wiring
 
 describe("wirePorts()", () => {
-  it("connects what main implements; preview_resources still fails clearly", async () => {
+  it("connects everything main implements, including the real preview_resources", async () => {
     const { systemPorts } = await import("../src/api/system_ports");
     const { getLutPath, loadTemplate } = await import("../src/api/feedback_ports");
     const { contributionDeps } = await import("../src/core/resource_contribution_deps");
     const { getPrintPhotoCodec } = await import("../src/api/print_photo_codec");
-    const { NotImplementedError } = await import("../src/engine/errors");
     expect(typeof systemPorts().heightmapLoadAndValidate).toBe("function");
     expect(typeof systemPorts().prepareBrowserPreview).toBe("function");
     expect(getPrintPhotoCodec()).toBeTruthy();
     // threemf and lutcore are connected (tested with the real modules in services_ports2.test.ts);
-    // preview_resources and the registry functions of contributions are not in main yet.
+    // the registry functions of contributions are connected in services_ports2.test.ts.
     for (const name of ["listPrinterProfiles", "supportedSlicers", "defaultSlicerId", "loadMachineRegistry",
       "machineRegistryAssetExists", "resolveInstalledBedModel", "templates"] as const) {
       expect(systemPorts()[name], name).toBeDefined();
     }
+    // converterapi connects the three functions of `api/preview_resources` directly: the port members are the real ones.
+    const preview = await import("../src/api/preview_resources");
     for (const name of ["validatePreviewContext", "registerPreviewResourceUpload", "registerPreviewForArtifact"] as const) {
-      expect(() => systemPorts()[name], name).toThrow(NotImplementedError);
+      expect(systemPorts()[name], name).toBe(preview[name]);
     }
     await expect(getLutPath("x")).resolves.toBeNull();
     await expect(loadTemplate("x")).rejects.toThrow("Invalid custom 3MF template ID");
     expect(typeof contributionDeps.getLutPath).toBe("function");
     expect(typeof contributionDeps.parseLut).toBe("function");
     expect(typeof contributionDeps.resolveSavedMaterialDir).toBe("function");
-    expect(() => contributionDeps.measuredGradientPreview).toThrow(NotImplementedError);
+    expect(typeof contributionDeps.measuredGradientPreview).toBe("function");
   });
 });
 
