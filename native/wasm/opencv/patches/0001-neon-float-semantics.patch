@@ -1,5 +1,5 @@
---- a/modules/core/include/opencv2/core/hal/intrin_wasm.hpp	2026-12-02 02:06:19
-+++ b/modules/core/include/opencv2/core/hal/intrin_wasm.hpp	2026-12-02 02:06:19
+--- a/modules/core/include/opencv2/core/hal/intrin_wasm.hpp
++++ b/modules/core/include/opencv2/core/hal/intrin_wasm.hpp
 @@ -814,34 +814,48 @@
      return v_uint8x16(wasm_i8x16_shuffle(abcd, efgh, 0,1,2,3,4,5,6,7,16,17,18,19,20,21,22,23));
  }

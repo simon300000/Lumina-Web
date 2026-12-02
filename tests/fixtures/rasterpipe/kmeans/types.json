@@ -1,0 +1,167 @@
+{
+ "luts": [
+  {
+   "lut": "bw.npy",
+   "mode": "BW (Black & White)",
+   "entries": 32,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i8",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "cmyw4.npy",
+   "mode": "4-Color (CMYW)",
+   "entries": 1024,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i8",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "rybw4.npy",
+   "mode": "4-Color (RYBW)",
+   "entries": 1024,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i8",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "cmyw6.npy",
+   "mode": "6-Color (CMYWGK 1296)",
+   "entries": 1296,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i8",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "ext5.npy",
+   "mode": "5-Color Extended",
+   "entries": 2468,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i8",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "max8.npy",
+   "mode": "8-Color Max",
+   "entries": 2738,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i8",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "merged.npz",
+   "mode": "Merged",
+   "entries": 155,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i4",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "merged_placeholder.npy",
+   "mode": "Merged",
+   "entries": 102,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i4",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "rybw4_flat.json",
+   "mode": "4-Color (RYBW)",
+   "entries": 24,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i4",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "rybw4_keyed.json",
+   "mode": "4-Color (RYBW)",
+   "entries": 94,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i4",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "rybw4_keyed.msgpack",
+   "mode": "4-Color (RYBW)",
+   "entries": 94,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i4",
+   "allclose": [
+    [
+     "<f8",
+     "<f8"
+    ]
+   ]
+  },
+  {
+   "lut": "model_package.msgpack",
+   "mode": "4-Color (RYBW)",
+   "entries": 0,
+   "lut_rgb": "|u1",
+   "lut_lab": "<f8",
+   "ref_stacks": "<i4",
+   "allclose": []
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "generator": "gen_rasterpipe_recipe_order.py",
+ "source": "Upstream ec3df716 results for synthetic input",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 115875,
+   "sha256": "3b02d7cbe4fae0529143d63d42ad66cd85898ae1c52551e3a41b0d564ead065b"
+  }
+ }
+}

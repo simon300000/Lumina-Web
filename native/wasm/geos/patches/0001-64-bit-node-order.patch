@@ -1,0 +1,141 @@
+--- a/src/operation/overlayng/OverlayGraph.cpp
++++ b/src/operation/overlayng/OverlayGraph.cpp
+@@ -12,6 +12,12 @@
+  *
+  **********************************************************************/
+ 
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <cstring>
++#include <limits>
++
+ #include <geos/operation/overlayng/OverlayGraph.h>
+ 
+ #include <geos/operation/overlayng/Edge.h>
+@@ -42,14 +48,122 @@
+     return edges;
+ }
+ 
++/*
++ * Lumina-Web: nodeMap is a std::unordered_map, so its iteration order depends on
++ * the width of size_t. It decides the order of point results and which location
++ * is reported by a TopologyException. These helpers give the order that 64-bit
++ * libc++ (the Shapely macOS wheels) uses, following its __hash_table.
++ */
++static std::uint64_t
++hash64(double v)
++{
++    std::uint64_t bits = 0;
++    if (v != 0.0) {  // 0.0 and -0.0 have the same hash
++        std::memcpy(&bits, &v, sizeof bits);
++    }
++    return bits;
++}
++
++static std::uint64_t
++constrainHash(std::uint64_t h, std::uint64_t bc)
++{
++    return !(bc & (bc - 1)) ? h & (bc - 1) : h % bc;
++}
++
++static std::vector<std::size_t>
++libcxx64Order(const std::vector<std::uint64_t>& hashes)
++{
++    // Index 0 is the list head; node i is stored at index i + 1. 0 also means null.
++    const std::size_t n = hashes.size();
++    std::vector<std::size_t> next(n + 1, 0);
++    constexpr std::size_t none = std::numeric_limits<std::size_t>::max();
++    std::vector<std::size_t> buckets;
++    std::uint64_t bc = 0;
++    auto bucketOf = [&](std::size_t node) { return static_cast<std::size_t>(constrainHash(hashes[node - 1], bc)); };
++
++    for (std::size_t node = 1; node <= n; node++) {
++        if (node > bc) {
++            // __rehash_unique with a load factor of 1
++            bool power2 = bc > 2 && !(bc & (bc - 1));
++            std::size_t count = std::max<std::size_t>(
++                static_cast<std::size_t>(2 * bc + !power2),
++                static_cast<std::size_t>(std::ceil(static_cast<float>(node))));
++            if (count == 1) {
++                count = 2;
++            }
++            else if (count & (count - 1)) {
++                count = std::__next_prime(count);
++            }
++            bc = count;
++            buckets.assign(count, none);
++            std::size_t previous = 0;
++            std::size_t current = next[0];
++            if (current) {
++                std::size_t previousBucket = bucketOf(current);
++                buckets[previousBucket] = previous;
++                previous = current;
++                for (current = next[current]; current; current = next[previous]) {
++                    std::size_t bucket = bucketOf(current);
++                    if (bucket == previousBucket) {
++                        previous = current;
++                    }
++                    else if (buckets[bucket] == none) {
++                        buckets[bucket] = previous;
++                        previous = current;
++                        previousBucket = bucket;
++                    }
++                    else {
++                        next[previous] = next[current];
++                        next[current] = next[buckets[bucket]];
++                        next[buckets[bucket]] = current;
++                    }
++                }
++            }
++        }
++        std::size_t bucket = bucketOf(node);
++        std::size_t previous = buckets[bucket];
++        if (previous == none) {
++            next[node] = next[0];
++            next[0] = node;
++            buckets[bucket] = 0;
++            if (next[node]) {
++                buckets[bucketOf(next[node])] = node;
++            }
++        }
++        else {
++            next[node] = next[previous];
++            next[previous] = node;
++        }
++    }
++
++    std::vector<std::size_t> order;
++    order.reserve(n);
++    for (std::size_t node = next[0]; node; node = next[node]) {
++        order.push_back(node - 1);
++    }
++    return order;
++}
++
+ /*public*/
+ std::vector<OverlayEdge*>
+ OverlayGraph::getNodeEdges()
+ {
++    // Nodes in insertion order: the first edge that starts at each coordinate.
++    std::vector<OverlayEdge*> nodes;
++    std::vector<std::uint64_t> hashes;
++    nodes.reserve(nodeMap.size());
++    hashes.reserve(nodeMap.size());
++    for (OverlayEdge* edge : edges) {
++        const Coordinate& orig = edge->orig();
++        if (getNodeEdge(orig) == edge) {
++            nodes.push_back(edge);
++            hashes.push_back(hash64(orig.x) ^ (hash64(orig.y) << 1));
++        }
++    }
+     std::vector<OverlayEdge*> nodeEdges;
+-    nodeEdges.reserve(nodeMap.size());
+-    for (const auto& nodeMapPair : nodeMap) {
+-        nodeEdges.push_back(nodeMapPair.second);
++    nodeEdges.reserve(nodes.size());
++    for (std::size_t index : libcxx64Order(hashes)) {
++        nodeEdges.push_back(nodes[index]);
+     }
+     return nodeEdges;
+ }

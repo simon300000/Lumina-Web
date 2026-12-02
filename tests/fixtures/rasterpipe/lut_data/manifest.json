@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_lut_data.py",
+ "source": "Upstream ec3df716 LUT data for the raster cases of gen_raster.py",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 113711,
+   "sha256": "d680075a1f187cb077c8c6ab3ee89c0dff20ef3698f45d4a347599ea15e77e39"
+  },
+  "cases.json": {
+   "bytes": 25261,
+   "sha256": "92c6f9829ba13037d9fd7ac48ce787fb3e1d62d8307caaacb580f4776643c092"
+  }
+ }
+}
