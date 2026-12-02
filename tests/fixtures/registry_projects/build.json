@@ -1,0 +1,796 @@
+{
+ "snapshots": [
+  {
+   "name": "ok_shared_content",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      },
+      "resource_refs": [
+       "a",
+       "b"
+      ]
+     }
+    ],
+    "assets": [
+     {
+      "asset_id": "a",
+      "data": "c2FtZQ==",
+      "media_type": "text/plain",
+      "filename": "a.txt"
+     },
+     {
+      "asset_id": "b",
+      "data": "c2FtZQ==",
+      "media_type": "text/plain"
+     },
+     {
+      "asset_id": "c",
+      "data": "c2FtZQ==",
+      "media_type": "text/plain",
+      "role": "resource"
+     }
+    ],
+    "thumbnail": {
+     "asset_id": "thumbnail",
+     "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg==",
+     "media_type": "image/png",
+     "role": "resource"
+    }
+   },
+   "members": [
+    {
+     "name": "manifest.json",
+     "compress_type": 8,
+     "text": "{\"containerVersion\":1,\"createdAt\":\"c\",\"degradedFields\":[],\"documents\":[{\"documentId\":\"d\",\"kind\":\"converter\",\"path\":\"documents/d.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"d\",\"format\":\"lumina-project\",\"modifiedAt\":\"m\",\"name\":\"N\",\"projectId\":\"p1\",\"requiredCapabilities\":[],\"resources\":[{\"assetId\":\"a\",\"byteSize\":4,\"filename\":\"a.txt\",\"mediaType\":\"text/plain\",\"path\":\"assets/0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5\",\"role\":\"asset\",\"sha256\":\"0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5\"},{\"assetId\":\"b\",\"byteSize\":4,\"mediaType\":\"text/plain\",\"path\":\"assets/0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5\",\"role\":\"asset\",\"sha256\":\"0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5\"},{\"assetId\":\"c\",\"byteSize\":4,\"mediaType\":\"text/plain\",\"path\":\"resources/0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5\",\"role\":\"resource\",\"sha256\":\"0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5\"}],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":67,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"e124007e0371a272f11e7fbc2414aff5a1095f3a46ad29771ea1bf3f8a5b07ca\"},\"warnings\":[],\"workflowKinds\":[\"converter\"]}"
+    },
+    {
+     "name": "project.json",
+     "compress_type": 8,
+     "text": "{\"documentIds\":[\"d\"],\"entryDocumentId\":\"d\",\"name\":\"N\",\"projectId\":\"p1\",\"resourceRefs\":[\"a\",\"b\",\"c\"],\"revisionId\":\"r1\",\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}"
+    },
+    {
+     "name": "documents/d.json",
+     "compress_type": 8,
+     "text": "{\"documentId\":\"d\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{\"b\":[2.0,\"é\"],\"k\":1.5},\"requiredCapabilities\":[],\"resourceRefs\":[\"a\",\"b\"],\"schemaVersion\":1}"
+    },
+    {
+     "name": "assets/0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5",
+     "compress_type": 8,
+     "sha256": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5",
+     "size": 4
+    },
+    {
+     "name": "resources/0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5",
+     "compress_type": 8,
+     "sha256": "0967115f2813a3541eaef77de9d9d5773f1c0c04314b0bbfe4ff3b3b1c55b5d5",
+     "size": 4
+    },
+    {
+     "name": "preview/thumbnail.png",
+     "compress_type": 8,
+     "sha256": "e124007e0371a272f11e7fbc2414aff5a1095f3a46ad29771ea1bf3f8a5b07ca",
+     "size": 67
+    }
+   ]
+  },
+  {
+   "name": "ok_unicode_sorting",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "é": 1,
+       "z": 2,
+       "B": 3,
+       "😀": 4,
+       "￿": 5
+      }
+     }
+    ],
+    "name": "名字"
+   },
+   "members": [
+    {
+     "name": "manifest.json",
+     "compress_type": 8,
+     "text": "{\"containerVersion\":1,\"createdAt\":\"c\",\"degradedFields\":[],\"documents\":[{\"documentId\":\"d\",\"kind\":\"converter\",\"path\":\"documents/d.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"d\",\"format\":\"lumina-project\",\"modifiedAt\":\"m\",\"name\":\"名字\",\"projectId\":\"p1\",\"requiredCapabilities\":[],\"resources\":[],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[],\"workflowKinds\":[\"converter\"]}"
+    },
+    {
+     "name": "project.json",
+     "compress_type": 8,
+     "text": "{\"documentIds\":[\"d\"],\"entryDocumentId\":\"d\",\"name\":\"名字\",\"projectId\":\"p1\",\"resourceRefs\":[],\"revisionId\":\"r1\",\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}"
+    },
+    {
+     "name": "documents/d.json",
+     "compress_type": 8,
+     "text": "{\"documentId\":\"d\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{\"B\":3,\"z\":2,\"é\":1,\"￿\":5,\"😀\":4},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+    }
+   ]
+  },
+  {
+   "name": "no_documents",
+   "spec": {
+    "documents": []
+   },
+   "error": "ProjectValidationError",
+   "message": "project must contain at least one document",
+   "cause": null
+  },
+  {
+   "name": "duplicate_documents",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     },
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ]
+   },
+   "error": "ProjectValidationError",
+   "message": "document identities must be unique",
+   "cause": null
+  },
+  {
+   "name": "entry_missing",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "entry_document_id": "x"
+   },
+   "error": "ProjectValidationError",
+   "message": "entry_document_id is not present",
+   "cause": null
+  },
+  {
+   "name": "asset_key_mismatch",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "assets": [
+     {
+      "asset_id": "a",
+      "key": "b",
+      "data": "eA==",
+      "media_type": "a/b"
+     }
+    ]
+   },
+   "error": "ProjectValidationError",
+   "message": "asset map key does not match asset_id",
+   "cause": null
+  },
+  {
+   "name": "missing_assets_sorted",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      },
+      "resource_refs": [
+       "zz",
+       "aa"
+      ]
+     }
+    ]
+   },
+   "error": "ProjectValidationError",
+   "message": "document references missing assets: ['aa', 'zz']",
+   "cause": null
+  },
+  {
+   "name": "thumbnail_wrong_role",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "thumbnail": {
+     "asset_id": "thumbnail",
+     "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg==",
+     "media_type": "image/png",
+     "role": "asset"
+    }
+   },
+   "error": "ProjectValidationError",
+   "message": "thumbnail must use the resource role",
+   "cause": null
+  },
+  {
+   "name": "thumbnail_not_png",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "thumbnail": {
+     "asset_id": "thumbnail",
+     "data": "R0lGODlhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "media_type": "image/png",
+     "role": "resource"
+    }
+   },
+   "error": "ProjectFormatError",
+   "message": "project thumbnail is not a valid PNG",
+   "cause": null
+  },
+  {
+   "name": "thumbnail_zero",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "thumbnail": {
+     "asset_id": "thumbnail",
+     "data": "iVBORw0KGgoAAAANSUhEUgAAAAAAAAAECAIAAAA=",
+     "media_type": "image/png",
+     "role": "resource"
+    }
+   },
+   "error": "ProjectFormatError",
+   "message": "project thumbnail dimensions are invalid",
+   "cause": null
+  },
+  {
+   "name": "thumbnail_huge",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "thumbnail": {
+     "asset_id": "thumbnail",
+     "data": "iVBORw0KGgoAAAANSUhEUgAAE4gAABOICAIAAAA=",
+     "media_type": "image/png",
+     "role": "resource"
+    }
+   },
+   "error": "ProjectResourceLimitError",
+   "message": "project thumbnail exceeds decoded pixel limit",
+   "cause": null
+  },
+  {
+   "name": "thumbnail_limit_exact",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "thumbnail": {
+     "asset_id": "thumbnail",
+     "data": "iVBORw0KGgoAAAANSUhEUgAAEAAAABAACAIAAAA=",
+     "media_type": "image/png",
+     "role": "resource"
+    }
+   },
+   "members": [
+    {
+     "name": "manifest.json",
+     "compress_type": 8,
+     "text": "{\"containerVersion\":1,\"createdAt\":\"c\",\"degradedFields\":[],\"documents\":[{\"documentId\":\"d\",\"kind\":\"converter\",\"path\":\"documents/d.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"d\",\"format\":\"lumina-project\",\"modifiedAt\":\"m\",\"name\":\"N\",\"projectId\":\"p1\",\"requiredCapabilities\":[],\"resources\":[],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":{\"byteSize\":29,\"mediaType\":\"image/png\",\"path\":\"preview/thumbnail.png\",\"sha256\":\"cbccd9c4a510ee50bfb63ad37781278305f57ea81dc82df90ad2ccc6b67b517a\"},\"warnings\":[],\"workflowKinds\":[\"converter\"]}"
+    },
+    {
+     "name": "project.json",
+     "compress_type": 8,
+     "text": "{\"documentIds\":[\"d\"],\"entryDocumentId\":\"d\",\"name\":\"N\",\"projectId\":\"p1\",\"resourceRefs\":[],\"revisionId\":\"r1\",\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}"
+    },
+    {
+     "name": "documents/d.json",
+     "compress_type": 8,
+     "text": "{\"documentId\":\"d\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{\"b\":[2.0,\"é\"],\"k\":1.5},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+    },
+    {
+     "name": "preview/thumbnail.png",
+     "compress_type": 8,
+     "sha256": "cbccd9c4a510ee50bfb63ad37781278305f57ea81dc82df90ad2ccc6b67b517a",
+     "size": 29
+    }
+   ]
+  },
+  {
+   "name": "name_empty",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "name": ""
+   },
+   "error": "ProjectValidationError",
+   "message": "project name is required and bounded",
+   "cause": null
+  },
+  {
+   "name": "workflow_kind_empty",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "workflow_kinds": [
+     ""
+    ]
+   },
+   "error": "ProjectValidationError",
+   "message": "workflow_kinds must be non-empty strings",
+   "cause": null
+  },
+  {
+   "name": "project_id_invalid",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "project_id": "-x"
+   },
+   "error": "ProjectValidationError",
+   "message": "project_id is not a valid project identity",
+   "cause": null
+  },
+  {
+   "name": "project_id_long",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "project_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "error": "ProjectValidationError",
+   "message": "project_id is not a valid project identity",
+   "cause": null
+  },
+  {
+   "name": "project_id_128",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "project_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "members": [
+    {
+     "name": "manifest.json",
+     "compress_type": 8,
+     "text": "{\"containerVersion\":1,\"createdAt\":\"c\",\"degradedFields\":[],\"documents\":[{\"documentId\":\"d\",\"kind\":\"converter\",\"path\":\"documents/d.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"d\",\"format\":\"lumina-project\",\"modifiedAt\":\"m\",\"name\":\"N\",\"projectId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"requiredCapabilities\":[],\"resources\":[],\"revisionId\":\"r1\",\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[],\"workflowKinds\":[\"converter\"]}"
+    },
+    {
+     "name": "project.json",
+     "compress_type": 8,
+     "text": "{\"documentIds\":[\"d\"],\"entryDocumentId\":\"d\",\"name\":\"N\",\"projectId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"resourceRefs\":[],\"revisionId\":\"r1\",\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}"
+    },
+    {
+     "name": "documents/d.json",
+     "compress_type": 8,
+     "text": "{\"documentId\":\"d\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{\"b\":[2.0,\"é\"],\"k\":1.5},\"requiredCapabilities\":[],\"resourceRefs\":[],\"schemaVersion\":1}"
+    }
+   ]
+  },
+  {
+   "name": "project_id_newline",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "project_id": "abc\n"
+   },
+   "error": "ProjectValidationError",
+   "message": "project_id is not a valid project identity",
+   "cause": null
+  },
+  {
+   "name": "source_revision_invalid",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "source_revision_id": "a b"
+   },
+   "error": "ProjectValidationError",
+   "message": "source_revision_id is not a valid project identity",
+   "cause": null
+  },
+  {
+   "name": "capability_empty",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "required_capabilities": [
+     ""
+    ]
+   },
+   "error": "ProjectValidationError",
+   "message": "required capabilities must be non-empty strings",
+   "cause": null
+  },
+  {
+   "name": "warning_empty",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "k": 1.5,
+       "b": [
+        2.0,
+        "é"
+       ]
+      }
+     }
+    ],
+    "warnings": [
+     ""
+    ]
+   },
+   "error": "ProjectValidationError",
+   "message": "warnings must contain non-empty strings",
+   "cause": null
+  },
+  {
+   "name": "payload_runtime_key",
+   "spec": {
+    "documents": [
+     {
+      "document_id": "d",
+      "kind": "converter",
+      "schema_version": 1,
+      "payload": {
+       "x": [
+        {
+         "previewUrl": 1
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "error": "ProjectValidationError",
+   "message": "runtime-only field is not project data: previewUrl",
+   "cause": null
+  }
+ ],
+ "blobs": [
+  {
+   "name": "ok",
+   "spec": {
+    "asset_id": "a",
+    "data": "eA==",
+    "media_type": "image/png",
+    "filename": "x.png"
+   },
+   "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+  },
+  {
+   "name": "bad_id",
+   "spec": {
+    "asset_id": ".a",
+    "data": "eA==",
+    "media_type": "image/png"
+   },
+   "error": "ProjectValidationError",
+   "message": "asset_id is not a valid project identity",
+   "cause": null
+  },
+  {
+   "name": "media_empty",
+   "spec": {
+    "asset_id": "a",
+    "data": "eA==",
+    "media_type": ""
+   },
+   "error": "ProjectValidationError",
+   "message": "asset media_type is invalid",
+   "cause": null
+  },
+  {
+   "name": "role_bad",
+   "spec": {
+    "asset_id": "a",
+    "data": "eA==",
+    "media_type": "a/b",
+    "role": "other"
+   },
+   "error": "ProjectValidationError",
+   "message": "asset role must be asset or resource",
+   "cause": null
+  },
+  {
+   "name": "filename_slash",
+   "spec": {
+    "asset_id": "a",
+    "data": "eA==",
+    "media_type": "a/b",
+    "filename": "a/b"
+   },
+   "error": "ProjectValidationError",
+   "message": "asset filename must be a plain filename",
+   "cause": null
+  },
+  {
+   "name": "svg_by_name",
+   "spec": {
+    "asset_id": "a",
+    "data": "PGEgSFJFRiA9ICdodHRwczovL3gnPg==",
+    "media_type": "a/b",
+    "filename": "X.SVG"
+   },
+   "error": "ProjectValidationError",
+   "message": "SVG assets must not contain scripts or external references",
+   "cause": null
+  },
+  {
+   "name": "svg_onload",
+   "spec": {
+    "asset_id": "a",
+    "data": "PHN2ZyBvbmxvYWQ9eD4=",
+    "media_type": "image/svg+xml"
+   },
+   "error": "ProjectValidationError",
+   "message": "SVG assets must not contain scripts or external references",
+   "cause": null
+  },
+  {
+   "name": "svg_import",
+   "spec": {
+    "asset_id": "a",
+    "data": "PHN0eWxlPkBpbXBvcnQgIHVybCh4KTwvc3R5bGU+",
+    "media_type": "image/svg+xml"
+   },
+   "error": "ProjectValidationError",
+   "message": "SVG assets must not contain scripts or external references",
+   "cause": null
+  },
+  {
+   "name": "svg_protocol_relative",
+   "spec": {
+    "asset_id": "a",
+    "data": "PGltYWdlIHNyYz0iLy9oL3giLz4=",
+    "media_type": "image/svg+xml"
+   },
+   "error": "ProjectValidationError",
+   "message": "SVG assets must not contain scripts or external references",
+   "cause": null
+  },
+  {
+   "name": "svg_data_uri_ok",
+   "spec": {
+    "asset_id": "a",
+    "data": "PGltYWdlIGhyZWY9J2RhdGE6eCcvPg==",
+    "media_type": "image/svg+xml"
+   },
+   "sha256": "c8c5152861c0459d131042e10bc4845b1d6a6871141a231dea40efb780480e4e"
+  },
+  {
+   "name": "svg_nbsp_ok",
+   "spec": {
+    "asset_id": "a",
+    "data": "PKBzY3JpcHQ+",
+    "media_type": "image/svg+xml"
+   },
+   "sha256": "2ec5ba0035ddf5fb2de5036588e88f34b611acb6b033ac2fcf28ffb652815a53"
+  },
+  {
+   "name": "svg_tab_script",
+   "spec": {
+    "asset_id": "a",
+    "data": "PAkKc2NyaXB0Pg==",
+    "media_type": "image/svg+xml"
+   },
+   "error": "ProjectValidationError",
+   "message": "SVG assets must not contain scripts or external references",
+   "cause": null
+  },
+  {
+   "name": "not_svg_with_script",
+   "spec": {
+    "asset_id": "a",
+    "data": "PHNjcmlwdD4=",
+    "media_type": "text/html"
+   },
+   "sha256": "5b63e5b2097fc6906601e85e381d998a7db971aca73c9213dc2b107ccab734d4"
+  }
+ ]
+}

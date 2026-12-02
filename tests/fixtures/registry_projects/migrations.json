@@ -1,0 +1,233 @@
+[
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "name": "Old",
+   "recipe": {
+    "converter": {
+     "size": 60.0,
+     "lut": "x"
+    }
+   },
+   "asset": {
+    "img": {
+     "encoding": "base64",
+     "payload_b64": "cG5n",
+     "mime_type": "image/png",
+     "filename": "a.png"
+    },
+    "skip_encoding": {
+     "encoding": "hex",
+     "payload_b64": "00"
+    },
+    "skip_payload": {
+     "encoding": "base64",
+     "payload_b64": 5
+    },
+    "skip_descriptor": "text",
+    "nomime": {
+     "encoding": "base64",
+     "payload_b64": ""
+    }
+   }
+  },
+  "manifest": "{\"containerVersion\":1,\"degradedFields\":[\"converter.color_ops.spatial_region_edits\",\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter\",\"kind\":\"converter\",\"path\":\"documents/converter.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter\",\"format\":\"lumina-project\",\"name\":\"Old\",\"requiredCapabilities\":[],\"resources\":[{\"assetId\":\"img\",\"byteSize\":3,\"filename\":\"a.png\",\"mediaType\":\"image/png\",\"path\":\"assets/8f8cbb7dcf46e0bc7d53265749a6c17d116093a6ba95e442764060c76fd4a86c\",\"role\":\"asset\",\"sha256\":\"8f8cbb7dcf46e0bc7d53265749a6c17d116093a6ba95e442764060c76fd4a86c\"},{\"assetId\":\"nomime\",\"byteSize\":0,\"mediaType\":\"application/octet-stream\",\"path\":\"assets/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"role\":\"asset\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}],\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[\"Legacy lumina-recipe did not contain spatial edits or model-surface data.\"],\"workflowKinds\":[\"converter\"]}",
+  "project": "{\"documentIds\":[\"converter\"],\"entryDocumentId\":\"converter\",\"name\":\"Old\",\"resourceRefs\":[\"img\",\"nomime\"],\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}",
+  "documents": [
+   "{\"documentId\":\"converter\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{\"legacyRecipe\":{\"lut\":\"x\",\"size\":60.0},\"modelSurface\":null,\"spatialEdits\":null},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[\"img\",\"nomime\"],\"schemaVersion\":1}"
+  ],
+  "assets": [
+   {
+    "asset_id": "img",
+    "data": "cG5n",
+    "media_type": "image/png",
+    "filename": "a.png",
+    "role": "asset"
+   },
+   {
+    "asset_id": "nomime",
+    "data": "",
+    "media_type": "application/octet-stream",
+    "filename": null,
+    "role": "asset"
+   }
+  ]
+ },
+ {
+  "input": {
+   "format": "lumina-recipe"
+  },
+  "manifest": "{\"containerVersion\":1,\"degradedFields\":[\"converter.color_ops.spatial_region_edits\",\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter\",\"kind\":\"converter\",\"path\":\"documents/converter.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter\",\"format\":\"lumina-project\",\"name\":\"Imported Lumina project\",\"requiredCapabilities\":[],\"resources\":[],\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[\"Legacy lumina-recipe did not contain spatial edits or model-surface data.\"],\"workflowKinds\":[\"converter\"]}",
+  "project": "{\"documentIds\":[\"converter\"],\"entryDocumentId\":\"converter\",\"name\":\"Imported Lumina project\",\"resourceRefs\":[],\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}",
+  "documents": [
+   "{\"documentId\":\"converter\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{\"legacyRecipe\":{},\"modelSurface\":null,\"spatialEdits\":null},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[],\"schemaVersion\":1}"
+  ],
+  "assets": []
+ },
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "name": "",
+   "recipe": [
+    1
+   ],
+   "asset": []
+  },
+  "manifest": "{\"containerVersion\":1,\"degradedFields\":[\"converter.color_ops.spatial_region_edits\",\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter\",\"kind\":\"converter\",\"path\":\"documents/converter.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter\",\"format\":\"lumina-project\",\"name\":\"Imported Lumina project\",\"requiredCapabilities\":[],\"resources\":[],\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[\"Legacy lumina-recipe did not contain spatial edits or model-surface data.\"],\"workflowKinds\":[\"converter\"]}",
+  "project": "{\"documentIds\":[\"converter\"],\"entryDocumentId\":\"converter\",\"name\":\"Imported Lumina project\",\"resourceRefs\":[],\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}",
+  "documents": [
+   "{\"documentId\":\"converter\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{\"legacyRecipe\":{},\"modelSurface\":null,\"spatialEdits\":null},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[],\"schemaVersion\":1}"
+  ],
+  "assets": []
+ },
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "name": 12.0,
+   "recipe": {
+    "converter": [
+     1
+    ]
+   }
+  },
+  "manifest": "{\"containerVersion\":1,\"degradedFields\":[\"converter.color_ops.spatial_region_edits\",\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter\",\"kind\":\"converter\",\"path\":\"documents/converter.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter\",\"format\":\"lumina-project\",\"name\":\"12.0\",\"requiredCapabilities\":[],\"resources\":[],\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[\"Legacy lumina-recipe did not contain spatial edits or model-surface data.\"],\"workflowKinds\":[\"converter\"]}",
+  "project": "{\"documentIds\":[\"converter\"],\"entryDocumentId\":\"converter\",\"name\":\"12.0\",\"resourceRefs\":[],\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}",
+  "documents": [
+   "{\"documentId\":\"converter\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{\"legacyRecipe\":{},\"modelSurface\":null,\"spatialEdits\":null},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[],\"schemaVersion\":1}"
+  ],
+  "assets": []
+ },
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "name": [
+    "x",
+    1.5,
+    null
+   ]
+  },
+  "manifest": "{\"containerVersion\":1,\"degradedFields\":[\"converter.color_ops.spatial_region_edits\",\"converter.model_surface\"],\"documents\":[{\"documentId\":\"converter\",\"kind\":\"converter\",\"path\":\"documents/converter.json\",\"schemaVersion\":1}],\"entryDocumentId\":\"converter\",\"format\":\"lumina-project\",\"name\":\"['x', 1.5, None]\",\"requiredCapabilities\":[],\"resources\":[],\"schemaVersion\":1,\"thumbnail\":null,\"warnings\":[\"Legacy lumina-recipe did not contain spatial edits or model-surface data.\"],\"workflowKinds\":[\"converter\"]}",
+  "project": "{\"documentIds\":[\"converter\"],\"entryDocumentId\":\"converter\",\"name\":\"['x', 1.5, None]\",\"resourceRefs\":[],\"sourceProjectId\":null,\"sourceRevisionId\":null,\"workflowKinds\":[\"converter\"]}",
+  "documents": [
+   "{\"documentId\":\"converter\",\"inputRevisionIds\":[],\"kind\":\"converter\",\"payload\":{\"legacyRecipe\":{},\"modelSurface\":null,\"spatialEdits\":null},\"requiredCapabilities\":[\"converter.v1\"],\"resourceRefs\":[],\"schemaVersion\":1}"
+  ],
+  "assets": []
+ },
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "asset": {
+    "a": {
+     "encoding": "base64",
+     "payload_b64": "!!!"
+    }
+   }
+  },
+  "error": "ProjectFormatError",
+  "message": "legacy asset is invalid: a",
+  "cause": "Error"
+ },
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "asset": {
+    "a": {
+     "encoding": "base64",
+     "payload_b64": "YQ"
+    }
+   }
+  },
+  "error": "ProjectFormatError",
+  "message": "legacy asset is invalid: a",
+  "cause": "Error"
+ },
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "asset": {
+    "a b": {
+     "encoding": "base64",
+     "payload_b64": "YQ=="
+    }
+   }
+  },
+  "error": "ProjectValidationError",
+  "message": "asset_id is not a valid project identity",
+  "cause": null
+ },
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "asset": {
+    "a": {
+     "encoding": "base64",
+     "payload_b64": "YQ==",
+     "filename": "x/y"
+    }
+   }
+  },
+  "error": "ProjectValidationError",
+  "message": "asset filename must be a plain filename",
+  "cause": null
+ },
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "asset": {
+    "a": {
+     "encoding": "base64",
+     "payload_b64": "YQ==",
+     "mime_type": "x"
+    }
+   }
+  },
+  "error": "ProjectValidationError",
+  "message": "asset media_type is invalid",
+  "cause": null
+ },
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "asset": {
+    "a": {
+     "encoding": "base64",
+     "payload_b64": "PHNjcmlwdD4=",
+     "mime_type": "image/svg+xml"
+    }
+   }
+  },
+  "error": "ProjectValidationError",
+  "message": "SVG assets must not contain scripts or external references",
+  "cause": null
+ },
+ {
+  "input": {
+   "format": "lumina-recipe",
+   "recipe": {
+    "converter": {
+     "sessionId": "abc"
+    }
+   }
+  },
+  "error": "ProjectValidationError",
+  "message": "runtime-only field is not project data: sessionId",
+  "cause": null
+ },
+ {
+  "input": {
+   "format": "lumina-project"
+  },
+  "error": "ProjectFormatError",
+  "message": "legacy input is not a lumina-recipe",
+  "cause": null
+ },
+ {
+  "input": [
+   1,
+   2
+  ],
+  "error": "ProjectFormatError",
+  "message": "legacy input is not a lumina-recipe",
+  "cause": null
+ }
+]
