@@ -97,6 +97,9 @@ function plainState(state: Record<string, unknown>, root: TempDirectory): unknow
     }
     if (value instanceof Map) return Object.fromEntries([...value].map(([k, v]) => [k, convert(v)]));
     if (Array.isArray(value)) return value.map(convert);
+    if (value !== null && typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype) {
+      return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, convert(v)]));
+    }
     return value;
   };
   return JSON.parse(pyJsonDumps(convert(state)));
