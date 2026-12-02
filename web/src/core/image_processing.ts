@@ -66,6 +66,9 @@ export interface LutData {
 }
 
 export interface ProcessorSettings {
+  /** The LUT file, as upstream's processor keeps it (S10 writes its name in the recipe report). */
+  lut_path?: string;
+  color_mode?: string;
   hue_weight?: number;
   chroma_gate?: number;
   model_enable?: boolean;
@@ -125,6 +128,16 @@ export class LuminaImageProcessor {
   lastUniqueColors = 0;
   lastPixelSkipCount = 0;
   readonly lut: LutData;
+  readonly lut_path: string | undefined;
+  readonly color_mode: string;
+
+  get lut_rgb(): LutColors {
+    return this.lut.lut_rgb;
+  }
+
+  get ref_stacks(): MaterialMatrix {
+    return this.lut.ref_stacks;
+  }
   last_match_info: Record<string, unknown>;
 
   constructor(cv: OpenCV, settings: ProcessorSettings, lutData: LutData) {
@@ -137,6 +150,8 @@ export class LuminaImageProcessor {
     this.auto_dynamic_range = settings.auto_dynamic_range ?? false;
     this.svg_pixels_per_mm = normalizeSvgPixelsPerMm(settings.svg_pixels_per_mm ?? null);
     this.lut = lutData;
+    this.lut_path = settings.lut_path;
+    this.color_mode = settings.color_mode ?? "";
     this.last_match_info = this.initialMatchInfo();
     if (this.use_lut_constrained && this.hue_weight > 0) {
       log.info("Hue protection ignored for LUT-constrained matching", {
