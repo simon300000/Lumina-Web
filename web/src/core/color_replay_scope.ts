@@ -4,7 +4,9 @@
 
 // Which pixels belong to an edit of a whole colour, in a form that survives a change of material or size.
 import { zlibSync } from "fflate";
-import { NotImplementedError } from "../engine/errors";
+import { ValueError, ZlibError } from "../engine/errors";
+import { zlibDecompress } from "../lib/zlib";
+import { EditProjectionGrid } from "./edit_projection";
 import type { NdArray } from "./ndarray";
 
 export type ColorScope = {
@@ -43,7 +45,60 @@ export function captureColorScope(
   return { shape: rgb.shape.slice(0, 2), bits: toBase64(zlibSync(packed)) };
 }
 
-/** Restore saved pixels on the current grid. This needs the zlib reader requested from lib/inflate.ts. */
-export function decodeColorScope(_scope: Record<string, unknown>, _solid: NdArray<"bool">): NdArray<"bool"> {
-  throw new NotImplementedError("decode_color_scope needs a zlib reader that reports where the data ends");
+const BASE64 = /[A-Za-z0-9+/]/;
+
+/** Whether `base64.b64decode(text, validate=True)` accepts `text` (binascii strict mode). */
+function isStrictBase64(text: string): boolean {
+  let quad = 0;
+  let pads = 0;
+  let padding = false;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === "=") {
+      padding = true;
+      if (quad === 0) return false;
+      if (quad >= 2 && quad + ++pads >= 4) return i + 1 === text.length;
+      continue;
+    }
+    if (!BASE64.test(char) || padding) return false;
+    pads = 0;
+    quad = (quad + 1) % 4;
+  }
+  return quad === 0;
+}
+
+/** Restore saved pixels on the current grid with the normal edit projection. */
+export function decodeColorScope(scope: Record<string, unknown>, solid: NdArray<"bool">): NdArray<"bool"> {
+  const shape = scope.shape;
+  if (!Array.isArray(shape) || shape.length !== 2 || shape.some((n) => !Number.isInteger(n) || n <= 0)) {
+    throw new ValueError("Color edit scope has invalid dimensions");
+  }
+  const [height, width] = shape as [number, number];
+  const count = height * width;
+  const bits = scope.bits;
+  const damaged = () => new ValueError("Color edit scope is damaged");
+  if (!Object.hasOwn(scope, "bits") || typeof bits !== "string") throw damaged();
+  // Python raises this ValueError of b64decode before it validates, and does not turn it into "damaged".
+  if (/[^\x00-\x7f]/.test(bits)) throw new ValueError("string argument should contain only ASCII characters");
+  if (!isStrictBase64(bits)) throw damaged();
+  const packed = Uint8Array.from(atob(bits), (char) => char.charCodeAt(0));
+  let result;
+  try {
+    result = zlibDecompress(packed, Math.ceil(count / 8) + 1);
+  } catch (error) {
+    if (error instanceof ZlibError) throw damaged();
+    throw error;
+  }
+  if (result.data.length !== Math.ceil(count / 8) || !result.eof || result.unusedData.length) {
+    throw new ValueError("Color edit scope size does not match its dimensions");
+  }
+  const mask: NdArray<"bool"> = { dtype: "bool", shape: [height, width], data: new Uint8Array(count) };
+  for (let i = 0; i < count; i++) mask.data[i] = (result.data[i >> 3] >> (7 - (i & 7))) & 1;
+  if (solid.shape.length === 2 && solid.shape[0] === height && solid.shape[1] === width) {
+    for (let i = 0; i < count; i++) mask.data[i] &= solid.data[i] ? 1 : 0;
+    return mask;
+  }
+  const [targetHeight, targetWidth] = solid.shape;
+  return new EditProjectionGrid([height, width], [targetHeight, targetWidth], targetHeight * targetWidth)
+    .projectMask(mask, solid);
 }
