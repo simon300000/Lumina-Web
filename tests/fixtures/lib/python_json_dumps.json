@@ -1,0 +1,7292 @@
+{
+ "python": "3.12.16",
+ "values": {
+  "null": null,
+  "true": true,
+  "text": "x",
+  "integer": {
+   "int": "1"
+  },
+  "float": {
+   "float": "0x1.0000000000000p+0"
+  },
+  "empty array": {
+   "array": []
+  },
+  "empty object": {
+   "object": []
+  },
+  "empty text": "",
+  "array": {
+   "array": [
+    {
+     "int": "1"
+    },
+    {
+     "int": "2"
+    },
+    {
+     "int": "3"
+    }
+   ]
+  },
+  "object": {
+   "object": [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "b",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  },
+  "one item": {
+   "array": [
+    {
+     "int": "1"
+    }
+   ]
+  },
+  "one key": {
+   "object": [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ]
+   ]
+  },
+  "empty containers inside": {
+   "array": [
+    {
+     "array": []
+    },
+    {
+     "object": []
+    },
+    {
+     "array": [
+      {
+       "array": []
+      }
+     ]
+    },
+    {
+     "array": [
+      {
+       "object": []
+      }
+     ]
+    },
+    {
+     "object": [
+      [
+       "a",
+       {
+        "array": []
+       }
+      ],
+      [
+       "b",
+       {
+        "object": []
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "nested": {
+   "object": [
+    [
+     "a",
+     {
+      "array": [
+       {
+        "int": "1"
+       },
+       {
+        "array": [
+         {
+          "int": "2"
+         },
+         {
+          "array": [
+           {
+            "int": "3"
+           },
+           {
+            "object": [
+             [
+              "b",
+              {
+               "array": [
+                {
+                 "int": "4"
+                },
+                {
+                 "object": [
+                  [
+                   "c",
+                   {
+                    "object": []
+                   }
+                  ]
+                 ]
+                }
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "object": [
+         [
+          "d",
+          null
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "e",
+     {
+      "object": [
+       [
+        "f",
+        {
+         "object": [
+          [
+           "g",
+           {
+            "array": [
+             true,
+             false,
+             null
+            ]
+           }
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "keys like integers": {
+   "object": [
+    [
+     "2",
+     "two"
+    ],
+    [
+     "1",
+     "one"
+    ],
+    [
+     "10",
+     "ten"
+    ],
+    [
+     "01",
+     "zero one"
+    ],
+    [
+     "-1",
+     "minus"
+    ],
+    [
+     "",
+     "empty"
+    ],
+    [
+     "a",
+     "a"
+    ]
+   ]
+  },
+  "nested keys like integers": {
+   "array": [
+    {
+     "object": [
+      [
+       "2",
+       {
+        "object": [
+         [
+          "1",
+          {
+           "int": "0"
+          }
+         ],
+         [
+          "0",
+          {
+           "int": "1"
+          }
+         ]
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "object": [
+      [
+       "b",
+       {
+        "object": [
+         [
+          "10",
+          {
+           "array": []
+          }
+         ],
+         [
+          "9",
+          {
+           "object": []
+          }
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "prototype keys": {
+   "object": [
+    [
+     "__proto__",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "constructor",
+     {
+      "object": [
+       [
+        "toString",
+        {
+         "array": []
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "keys to sort": {
+   "object": [
+    [
+     "b",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "a",
+     {
+      "object": [
+       [
+        "z",
+        {
+         "int": "1"
+        }
+       ],
+       [
+        "y",
+        {
+         "int": "2"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "￿",
+     {
+      "int": "3"
+     }
+    ],
+    [
+     "😀",
+     {
+      "int": "4"
+     }
+    ],
+    [
+     "B",
+     {
+      "int": "5"
+     }
+    ],
+    [
+     "",
+     {
+      "int": "6"
+     }
+    ],
+    [
+     "é",
+     {
+      "int": "7"
+     }
+    ]
+   ]
+  },
+  "floats": {
+   "array": [
+    {
+     "float": "0x0.0p+0"
+    },
+    {
+     "float": "-0x0.0p+0"
+    },
+    {
+     "float": "0x1.0000000000000p+0"
+    },
+    {
+     "float": "-0x1.8000000000000p+0"
+    },
+    {
+     "float": "0x1.1c37937e08000p+53"
+    },
+    {
+     "float": "0x1.c6bf526340000p+49"
+    },
+    {
+     "float": "0x1.b69b4ba630f35p+56"
+    },
+    {
+     "float": "0x1.4f8b588e368f1p-17"
+    },
+    {
+     "float": "0x1.a36e2eb1c432dp-14"
+    },
+    {
+     "float": "0x1.999999999999ap-4"
+    },
+    {
+     "float": "0x1.249ad2594c37dp+332"
+    },
+    {
+     "float": "0x0.0000000000001p-1022"
+    },
+    {
+     "float": "0x1.fffffffffffffp+1023"
+    }
+   ]
+  },
+  "special floats": {
+   "array": [
+    {
+     "float": "nan"
+    },
+    {
+     "float": "inf"
+    },
+    {
+     "float": "-inf"
+    },
+    {
+     "object": [
+      [
+       "a",
+       {
+        "float": "nan"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "integers": {
+   "array": [
+    {
+     "int": "0"
+    },
+    {
+     "int": "-1"
+    },
+    {
+     "int": "9007199254740991"
+    },
+    {
+     "int": "9007199254740992"
+    },
+    {
+     "int": "9007199254740993"
+    },
+    {
+     "int": "-9223372036854775808"
+    },
+    {
+     "int": "18446744073709551616"
+    },
+    {
+     "int": "10000000000000000000000000000000000000000"
+    },
+    {
+     "int": "-10000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  "text escapes": {
+   "array": [
+    "\"\\/\b\f\n\r\t",
+    "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f",
+    "",
+    "  ",
+    "<a>&"
+   ]
+  },
+  "not ASCII": {
+   "object": [
+    [
+     "中文",
+     "测试"
+    ],
+    [
+     "é",
+     "é"
+    ],
+    [
+     "😀",
+     {
+      "array": [
+       "􏿿",
+       "￿",
+       "﻿"
+      ]
+     }
+    ]
+   ]
+  },
+  "lone surrogates": {
+   "object": [
+    [
+     {
+      "utf16": [
+       55296
+      ]
+     },
+     {
+      "utf16": [
+       57343
+      ]
+     }
+    ],
+    [
+     {
+      "utf16": [
+       97,
+       56320,
+       98
+      ]
+     },
+     {
+      "array": [
+       {
+        "utf16": [
+         56320,
+         55296
+        ]
+       },
+       {
+        "utf16": [
+         120,
+         55357
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  "text with separators": {
+   "array": [
+    ", : ,\n",
+    {
+     "object": [
+      [
+       ", ",
+       ": "
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "name": "null",
+   "options": {},
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": null
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 0
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 1
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 2
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 4
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 8
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": -1
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": -4
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "null"
+  },
+  {
+   "name": "null",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "null"
+  },
+  {
+   "name": "true",
+   "options": {},
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": null
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 0
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 1
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 2
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 4
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 8
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": -1
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": -4
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "true"
+  },
+  {
+   "name": "true",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "true"
+  },
+  {
+   "name": "text",
+   "options": {},
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": null
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 0
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 1
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 2
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 4
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 8
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": -1
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": -4
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "text",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "\"x\""
+  },
+  {
+   "name": "integer",
+   "options": {},
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": null
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 0
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 1
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 2
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 4
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 8
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": -1
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": -4
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "1"
+  },
+  {
+   "name": "integer",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "1"
+  },
+  {
+   "name": "float",
+   "options": {},
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": null
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 0
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 1
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 2
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 4
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 8
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": -1
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": -4
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "float",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "1.0"
+  },
+  {
+   "name": "empty array",
+   "options": {},
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": null
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 0
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 1
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 2
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 4
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 8
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": -1
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": -4
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty array",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "[]"
+  },
+  {
+   "name": "empty object",
+   "options": {},
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": null
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 0
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 1
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 2
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 4
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 8
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": -1
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": -4
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty object",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "{}"
+  },
+  {
+   "name": "empty text",
+   "options": {},
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": null
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 0
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 1
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 2
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 4
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 8
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": -1
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": -4
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "empty text",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "\"\""
+  },
+  {
+   "name": "array",
+   "options": {},
+   "output": "[1, 2, 3]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": null
+   },
+   "output": "[1, 2, 3]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 0
+   },
+   "output": "[\n1,\n2,\n3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 1
+   },
+   "output": "[\n 1,\n 2,\n 3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 2
+   },
+   "output": "[\n  1,\n  2,\n  3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 4
+   },
+   "output": "[\n    1,\n    2,\n    3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 8
+   },
+   "output": "[\n        1,\n        2,\n        3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": -1
+   },
+   "output": "[\n1,\n2,\n3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": -4
+   },
+   "output": "[\n1,\n2,\n3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "[1, 2, 3]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "[\n1,\n2,\n3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "[\n  1,\n  2,\n  3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "[\n    1,\n    2,\n    3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[1, 2, 3]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\n  1,\n  2,\n  3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[1,2,3]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[1, 2, 3]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[1 ;\n2 ;\n3]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[123]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n1,\n2,\n3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n1, \n2, \n3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n1 ;\n\n2 ;\n\n3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n1\n2\n3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n  1,\n  2,\n  3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n  1, \n  2, \n  3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n  1 ;\n\n  2 ;\n\n  3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n  1\n  2\n  3\n]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "[1, 2, 3]"
+  },
+  {
+   "name": "array",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "[\n    1,\n    2,\n    3\n]"
+  },
+  {
+   "name": "object",
+   "options": {},
+   "output": "{\"a\": 1, \"b\": 2}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": null
+   },
+   "output": "{\"a\": 1, \"b\": 2}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 0
+   },
+   "output": "{\n\"a\": 1,\n\"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 1
+   },
+   "output": "{\n \"a\": 1,\n \"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 2
+   },
+   "output": "{\n  \"a\": 1,\n  \"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 4
+   },
+   "output": "{\n    \"a\": 1,\n    \"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 8
+   },
+   "output": "{\n        \"a\": 1,\n        \"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": -1
+   },
+   "output": "{\n\"a\": 1,\n\"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": -4
+   },
+   "output": "{\n\"a\": 1,\n\"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "{\"a\": 1, \"b\": 2}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "{\n\"a\": 1,\n\"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"a\": 1,\n  \"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "{\n    \"a\": 1,\n    \"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\"a\": 1, \"b\": 2}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"a\": 1,\n  \"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\"a\":1,\"b\":2}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\"a\": 1, \"b\": 2}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\"a\" = 1 ;\n\"b\" = 2}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\"a\"1\"b\"2}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n\"a\":1,\n\"b\":2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n\"a\": 1, \n\"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n\"a\" = 1 ;\n\n\"b\" = 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n\"a\"1\n\"b\"2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n  \"a\":1,\n  \"b\":2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n  \"a\": 1, \n  \"b\": 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n  \"a\" = 1 ;\n\n  \"b\" = 2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n  \"a\"1\n  \"b\"2\n}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "{\"a\": 1, \"b\": 2}"
+  },
+  {
+   "name": "object",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "{\n    \"a\": 1,\n    \"b\": 2\n}"
+  },
+  {
+   "name": "one item",
+   "options": {},
+   "output": "[1]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": null
+   },
+   "output": "[1]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 0
+   },
+   "output": "[\n1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 1
+   },
+   "output": "[\n 1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 2
+   },
+   "output": "[\n  1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 4
+   },
+   "output": "[\n    1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 8
+   },
+   "output": "[\n        1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": -1
+   },
+   "output": "[\n1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": -4
+   },
+   "output": "[\n1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "[1]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "[\n1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "[\n  1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "[\n    1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[1]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\n  1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[1]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[1]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[1]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[1]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n  1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n  1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n  1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n  1\n]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "[1]"
+  },
+  {
+   "name": "one item",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "[\n    1\n]"
+  },
+  {
+   "name": "one key",
+   "options": {},
+   "output": "{\"a\": 1}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": null
+   },
+   "output": "{\"a\": 1}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 0
+   },
+   "output": "{\n\"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 1
+   },
+   "output": "{\n \"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 2
+   },
+   "output": "{\n  \"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 4
+   },
+   "output": "{\n    \"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 8
+   },
+   "output": "{\n        \"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": -1
+   },
+   "output": "{\n\"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": -4
+   },
+   "output": "{\n\"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "{\"a\": 1}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "{\n\"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "{\n    \"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\"a\": 1}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\"a\":1}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\"a\": 1}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\"a\" = 1}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\"a\"1}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n\"a\":1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n\"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n\"a\" = 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n\"a\"1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n  \"a\":1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n  \"a\": 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n  \"a\" = 1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n  \"a\"1\n}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "{\"a\": 1}"
+  },
+  {
+   "name": "one key",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "{\n    \"a\": 1\n}"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {},
+   "output": "[[], {}, [[]], [{}], {\"a\": [], \"b\": {}}]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": null
+   },
+   "output": "[[], {}, [[]], [{}], {\"a\": [], \"b\": {}}]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 0
+   },
+   "output": "[\n[],\n{},\n[\n[]\n],\n[\n{}\n],\n{\n\"a\": [],\n\"b\": {}\n}\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 1
+   },
+   "output": "[\n [],\n {},\n [\n  []\n ],\n [\n  {}\n ],\n {\n  \"a\": [],\n  \"b\": {}\n }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 2
+   },
+   "output": "[\n  [],\n  {},\n  [\n    []\n  ],\n  [\n    {}\n  ],\n  {\n    \"a\": [],\n    \"b\": {}\n  }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 4
+   },
+   "output": "[\n    [],\n    {},\n    [\n        []\n    ],\n    [\n        {}\n    ],\n    {\n        \"a\": [],\n        \"b\": {}\n    }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 8
+   },
+   "output": "[\n        [],\n        {},\n        [\n                []\n        ],\n        [\n                {}\n        ],\n        {\n                \"a\": [],\n                \"b\": {}\n        }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": -1
+   },
+   "output": "[\n[],\n{},\n[\n[]\n],\n[\n{}\n],\n{\n\"a\": [],\n\"b\": {}\n}\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": -4
+   },
+   "output": "[\n[],\n{},\n[\n[]\n],\n[\n{}\n],\n{\n\"a\": [],\n\"b\": {}\n}\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "[[], {}, [[]], [{}], {\"a\": [], \"b\": {}}]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "[\n[],\n{},\n[\n[]\n],\n[\n{}\n],\n{\n\"a\": [],\n\"b\": {}\n}\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "[\n  [],\n  {},\n  [\n    []\n  ],\n  [\n    {}\n  ],\n  {\n    \"a\": [],\n    \"b\": {}\n  }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "[\n    [],\n    {},\n    [\n        []\n    ],\n    [\n        {}\n    ],\n    {\n        \"a\": [],\n        \"b\": {}\n    }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[[], {}, [[]], [{}], {\"a\": [], \"b\": {}}]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\n  [],\n  {},\n  [\n    []\n  ],\n  [\n    {}\n  ],\n  {\n    \"a\": [],\n    \"b\": {}\n  }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[[],{},[[]],[{}],{\"a\":[],\"b\":{}}]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[[], {}, [[]], [{}], {\"a\": [], \"b\": {}}]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[[] ;\n{} ;\n[[]] ;\n[{}] ;\n{\"a\" = [] ;\n\"b\" = {}}]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[[]{}[[]][{}]{\"a\"[]\"b\"{}}]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n[],\n{},\n[\n[]\n],\n[\n{}\n],\n{\n\"a\":[],\n\"b\":{}\n}\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n[], \n{}, \n[\n[]\n], \n[\n{}\n], \n{\n\"a\": [], \n\"b\": {}\n}\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n[] ;\n\n{} ;\n\n[\n[]\n] ;\n\n[\n{}\n] ;\n\n{\n\"a\" = [] ;\n\n\"b\" = {}\n}\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n[]\n{}\n[\n[]\n]\n[\n{}\n]\n{\n\"a\"[]\n\"b\"{}\n}\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n  [],\n  {},\n  [\n    []\n  ],\n  [\n    {}\n  ],\n  {\n    \"a\":[],\n    \"b\":{}\n  }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n  [], \n  {}, \n  [\n    []\n  ], \n  [\n    {}\n  ], \n  {\n    \"a\": [], \n    \"b\": {}\n  }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n  [] ;\n\n  {} ;\n\n  [\n    []\n  ] ;\n\n  [\n    {}\n  ] ;\n\n  {\n    \"a\" = [] ;\n\n    \"b\" = {}\n  }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n  []\n  {}\n  [\n    []\n  ]\n  [\n    {}\n  ]\n  {\n    \"a\"[]\n    \"b\"{}\n  }\n]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "[[], {}, [[]], [{}], {\"a\": [], \"b\": {}}]"
+  },
+  {
+   "name": "empty containers inside",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "[\n    [],\n    {},\n    [\n        []\n    ],\n    [\n        {}\n    ],\n    {\n        \"a\": [],\n        \"b\": {}\n    }\n]"
+  },
+  {
+   "name": "nested",
+   "options": {},
+   "output": "{\"a\": [1, [2, [3, {\"b\": [4, {\"c\": {}}]}]], {\"d\": null}], \"e\": {\"f\": {\"g\": [true, false, null]}}}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": null
+   },
+   "output": "{\"a\": [1, [2, [3, {\"b\": [4, {\"c\": {}}]}]], {\"d\": null}], \"e\": {\"f\": {\"g\": [true, false, null]}}}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 0
+   },
+   "output": "{\n\"a\": [\n1,\n[\n2,\n[\n3,\n{\n\"b\": [\n4,\n{\n\"c\": {}\n}\n]\n}\n]\n],\n{\n\"d\": null\n}\n],\n\"e\": {\n\"f\": {\n\"g\": [\ntrue,\nfalse,\nnull\n]\n}\n}\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 1
+   },
+   "output": "{\n \"a\": [\n  1,\n  [\n   2,\n   [\n    3,\n    {\n     \"b\": [\n      4,\n      {\n       \"c\": {}\n      }\n     ]\n    }\n   ]\n  ],\n  {\n   \"d\": null\n  }\n ],\n \"e\": {\n  \"f\": {\n   \"g\": [\n    true,\n    false,\n    null\n   ]\n  }\n }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 2
+   },
+   "output": "{\n  \"a\": [\n    1,\n    [\n      2,\n      [\n        3,\n        {\n          \"b\": [\n            4,\n            {\n              \"c\": {}\n            }\n          ]\n        }\n      ]\n    ],\n    {\n      \"d\": null\n    }\n  ],\n  \"e\": {\n    \"f\": {\n      \"g\": [\n        true,\n        false,\n        null\n      ]\n    }\n  }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 4
+   },
+   "output": "{\n    \"a\": [\n        1,\n        [\n            2,\n            [\n                3,\n                {\n                    \"b\": [\n                        4,\n                        {\n                            \"c\": {}\n                        }\n                    ]\n                }\n            ]\n        ],\n        {\n            \"d\": null\n        }\n    ],\n    \"e\": {\n        \"f\": {\n            \"g\": [\n                true,\n                false,\n                null\n            ]\n        }\n    }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 8
+   },
+   "output": "{\n        \"a\": [\n                1,\n                [\n                        2,\n                        [\n                                3,\n                                {\n                                        \"b\": [\n                                                4,\n                                                {\n                                                        \"c\": {}\n                                                }\n                                        ]\n                                }\n                        ]\n                ],\n                {\n                        \"d\": null\n                }\n        ],\n        \"e\": {\n                \"f\": {\n                        \"g\": [\n                                true,\n                                false,\n                                null\n                        ]\n                }\n        }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": -1
+   },
+   "output": "{\n\"a\": [\n1,\n[\n2,\n[\n3,\n{\n\"b\": [\n4,\n{\n\"c\": {}\n}\n]\n}\n]\n],\n{\n\"d\": null\n}\n],\n\"e\": {\n\"f\": {\n\"g\": [\ntrue,\nfalse,\nnull\n]\n}\n}\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": -4
+   },
+   "output": "{\n\"a\": [\n1,\n[\n2,\n[\n3,\n{\n\"b\": [\n4,\n{\n\"c\": {}\n}\n]\n}\n]\n],\n{\n\"d\": null\n}\n],\n\"e\": {\n\"f\": {\n\"g\": [\ntrue,\nfalse,\nnull\n]\n}\n}\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "{\"a\": [1, [2, [3, {\"b\": [4, {\"c\": {}}]}]], {\"d\": null}], \"e\": {\"f\": {\"g\": [true, false, null]}}}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "{\n\"a\": [\n1,\n[\n2,\n[\n3,\n{\n\"b\": [\n4,\n{\n\"c\": {}\n}\n]\n}\n]\n],\n{\n\"d\": null\n}\n],\n\"e\": {\n\"f\": {\n\"g\": [\ntrue,\nfalse,\nnull\n]\n}\n}\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"a\": [\n    1,\n    [\n      2,\n      [\n        3,\n        {\n          \"b\": [\n            4,\n            {\n              \"c\": {}\n            }\n          ]\n        }\n      ]\n    ],\n    {\n      \"d\": null\n    }\n  ],\n  \"e\": {\n    \"f\": {\n      \"g\": [\n        true,\n        false,\n        null\n      ]\n    }\n  }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "{\n    \"a\": [\n        1,\n        [\n            2,\n            [\n                3,\n                {\n                    \"b\": [\n                        4,\n                        {\n                            \"c\": {}\n                        }\n                    ]\n                }\n            ]\n        ],\n        {\n            \"d\": null\n        }\n    ],\n    \"e\": {\n        \"f\": {\n            \"g\": [\n                true,\n                false,\n                null\n            ]\n        }\n    }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\"a\": [1, [2, [3, {\"b\": [4, {\"c\": {}}]}]], {\"d\": null}], \"e\": {\"f\": {\"g\": [true, false, null]}}}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"a\": [\n    1,\n    [\n      2,\n      [\n        3,\n        {\n          \"b\": [\n            4,\n            {\n              \"c\": {}\n            }\n          ]\n        }\n      ]\n    ],\n    {\n      \"d\": null\n    }\n  ],\n  \"e\": {\n    \"f\": {\n      \"g\": [\n        true,\n        false,\n        null\n      ]\n    }\n  }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\"a\":[1,[2,[3,{\"b\":[4,{\"c\":{}}]}]],{\"d\":null}],\"e\":{\"f\":{\"g\":[true,false,null]}}}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\"a\": [1, [2, [3, {\"b\": [4, {\"c\": {}}]}]], {\"d\": null}], \"e\": {\"f\": {\"g\": [true, false, null]}}}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\"a\" = [1 ;\n[2 ;\n[3 ;\n{\"b\" = [4 ;\n{\"c\" = {}}]}]] ;\n{\"d\" = null}] ;\n\"e\" = {\"f\" = {\"g\" = [true ;\nfalse ;\nnull]}}}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\"a\"[1[2[3{\"b\"[4{\"c\"{}}]}]]{\"d\"null}]\"e\"{\"f\"{\"g\"[truefalsenull]}}}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n\"a\":[\n1,\n[\n2,\n[\n3,\n{\n\"b\":[\n4,\n{\n\"c\":{}\n}\n]\n}\n]\n],\n{\n\"d\":null\n}\n],\n\"e\":{\n\"f\":{\n\"g\":[\ntrue,\nfalse,\nnull\n]\n}\n}\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n\"a\": [\n1, \n[\n2, \n[\n3, \n{\n\"b\": [\n4, \n{\n\"c\": {}\n}\n]\n}\n]\n], \n{\n\"d\": null\n}\n], \n\"e\": {\n\"f\": {\n\"g\": [\ntrue, \nfalse, \nnull\n]\n}\n}\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n\"a\" = [\n1 ;\n\n[\n2 ;\n\n[\n3 ;\n\n{\n\"b\" = [\n4 ;\n\n{\n\"c\" = {}\n}\n]\n}\n]\n] ;\n\n{\n\"d\" = null\n}\n] ;\n\n\"e\" = {\n\"f\" = {\n\"g\" = [\ntrue ;\n\nfalse ;\n\nnull\n]\n}\n}\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n\"a\"[\n1\n[\n2\n[\n3\n{\n\"b\"[\n4\n{\n\"c\"{}\n}\n]\n}\n]\n]\n{\n\"d\"null\n}\n]\n\"e\"{\n\"f\"{\n\"g\"[\ntrue\nfalse\nnull\n]\n}\n}\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n  \"a\":[\n    1,\n    [\n      2,\n      [\n        3,\n        {\n          \"b\":[\n            4,\n            {\n              \"c\":{}\n            }\n          ]\n        }\n      ]\n    ],\n    {\n      \"d\":null\n    }\n  ],\n  \"e\":{\n    \"f\":{\n      \"g\":[\n        true,\n        false,\n        null\n      ]\n    }\n  }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n  \"a\": [\n    1, \n    [\n      2, \n      [\n        3, \n        {\n          \"b\": [\n            4, \n            {\n              \"c\": {}\n            }\n          ]\n        }\n      ]\n    ], \n    {\n      \"d\": null\n    }\n  ], \n  \"e\": {\n    \"f\": {\n      \"g\": [\n        true, \n        false, \n        null\n      ]\n    }\n  }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n  \"a\" = [\n    1 ;\n\n    [\n      2 ;\n\n      [\n        3 ;\n\n        {\n          \"b\" = [\n            4 ;\n\n            {\n              \"c\" = {}\n            }\n          ]\n        }\n      ]\n    ] ;\n\n    {\n      \"d\" = null\n    }\n  ] ;\n\n  \"e\" = {\n    \"f\" = {\n      \"g\" = [\n        true ;\n\n        false ;\n\n        null\n      ]\n    }\n  }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n  \"a\"[\n    1\n    [\n      2\n      [\n        3\n        {\n          \"b\"[\n            4\n            {\n              \"c\"{}\n            }\n          ]\n        }\n      ]\n    ]\n    {\n      \"d\"null\n    }\n  ]\n  \"e\"{\n    \"f\"{\n      \"g\"[\n        true\n        false\n        null\n      ]\n    }\n  }\n}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "{\"a\": [1, [2, [3, {\"b\": [4, {\"c\": {}}]}]], {\"d\": null}], \"e\": {\"f\": {\"g\": [true, false, null]}}}"
+  },
+  {
+   "name": "nested",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "{\n    \"a\": [\n        1,\n        [\n            2,\n            [\n                3,\n                {\n                    \"b\": [\n                        4,\n                        {\n                            \"c\": {}\n                        }\n                    ]\n                }\n            ]\n        ],\n        {\n            \"d\": null\n        }\n    ],\n    \"e\": {\n        \"f\": {\n            \"g\": [\n                true,\n                false,\n                null\n            ]\n        }\n    }\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {},
+   "output": "{\"2\": \"two\", \"1\": \"one\", \"10\": \"ten\", \"01\": \"zero one\", \"-1\": \"minus\", \"\": \"empty\", \"a\": \"a\"}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": null
+   },
+   "output": "{\"2\": \"two\", \"1\": \"one\", \"10\": \"ten\", \"01\": \"zero one\", \"-1\": \"minus\", \"\": \"empty\", \"a\": \"a\"}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 0
+   },
+   "output": "{\n\"2\": \"two\",\n\"1\": \"one\",\n\"10\": \"ten\",\n\"01\": \"zero one\",\n\"-1\": \"minus\",\n\"\": \"empty\",\n\"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 1
+   },
+   "output": "{\n \"2\": \"two\",\n \"1\": \"one\",\n \"10\": \"ten\",\n \"01\": \"zero one\",\n \"-1\": \"minus\",\n \"\": \"empty\",\n \"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 2
+   },
+   "output": "{\n  \"2\": \"two\",\n  \"1\": \"one\",\n  \"10\": \"ten\",\n  \"01\": \"zero one\",\n  \"-1\": \"minus\",\n  \"\": \"empty\",\n  \"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 4
+   },
+   "output": "{\n    \"2\": \"two\",\n    \"1\": \"one\",\n    \"10\": \"ten\",\n    \"01\": \"zero one\",\n    \"-1\": \"minus\",\n    \"\": \"empty\",\n    \"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 8
+   },
+   "output": "{\n        \"2\": \"two\",\n        \"1\": \"one\",\n        \"10\": \"ten\",\n        \"01\": \"zero one\",\n        \"-1\": \"minus\",\n        \"\": \"empty\",\n        \"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": -1
+   },
+   "output": "{\n\"2\": \"two\",\n\"1\": \"one\",\n\"10\": \"ten\",\n\"01\": \"zero one\",\n\"-1\": \"minus\",\n\"\": \"empty\",\n\"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": -4
+   },
+   "output": "{\n\"2\": \"two\",\n\"1\": \"one\",\n\"10\": \"ten\",\n\"01\": \"zero one\",\n\"-1\": \"minus\",\n\"\": \"empty\",\n\"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "{\"2\": \"two\", \"1\": \"one\", \"10\": \"ten\", \"01\": \"zero one\", \"-1\": \"minus\", \"\": \"empty\", \"a\": \"a\"}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "{\n\"2\": \"two\",\n\"1\": \"one\",\n\"10\": \"ten\",\n\"01\": \"zero one\",\n\"-1\": \"minus\",\n\"\": \"empty\",\n\"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"2\": \"two\",\n  \"1\": \"one\",\n  \"10\": \"ten\",\n  \"01\": \"zero one\",\n  \"-1\": \"minus\",\n  \"\": \"empty\",\n  \"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "{\n    \"2\": \"two\",\n    \"1\": \"one\",\n    \"10\": \"ten\",\n    \"01\": \"zero one\",\n    \"-1\": \"minus\",\n    \"\": \"empty\",\n    \"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\"\": \"empty\", \"-1\": \"minus\", \"01\": \"zero one\", \"1\": \"one\", \"10\": \"ten\", \"2\": \"two\", \"a\": \"a\"}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"\": \"empty\",\n  \"-1\": \"minus\",\n  \"01\": \"zero one\",\n  \"1\": \"one\",\n  \"10\": \"ten\",\n  \"2\": \"two\",\n  \"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\"2\":\"two\",\"1\":\"one\",\"10\":\"ten\",\"01\":\"zero one\",\"-1\":\"minus\",\"\":\"empty\",\"a\":\"a\"}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\"2\": \"two\", \"1\": \"one\", \"10\": \"ten\", \"01\": \"zero one\", \"-1\": \"minus\", \"\": \"empty\", \"a\": \"a\"}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\"2\" = \"two\" ;\n\"1\" = \"one\" ;\n\"10\" = \"ten\" ;\n\"01\" = \"zero one\" ;\n\"-1\" = \"minus\" ;\n\"\" = \"empty\" ;\n\"a\" = \"a\"}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\"2\"\"two\"\"1\"\"one\"\"10\"\"ten\"\"01\"\"zero one\"\"-1\"\"minus\"\"\"\"empty\"\"a\"\"a\"}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n\"2\":\"two\",\n\"1\":\"one\",\n\"10\":\"ten\",\n\"01\":\"zero one\",\n\"-1\":\"minus\",\n\"\":\"empty\",\n\"a\":\"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n\"2\": \"two\", \n\"1\": \"one\", \n\"10\": \"ten\", \n\"01\": \"zero one\", \n\"-1\": \"minus\", \n\"\": \"empty\", \n\"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n\"2\" = \"two\" ;\n\n\"1\" = \"one\" ;\n\n\"10\" = \"ten\" ;\n\n\"01\" = \"zero one\" ;\n\n\"-1\" = \"minus\" ;\n\n\"\" = \"empty\" ;\n\n\"a\" = \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n\"2\"\"two\"\n\"1\"\"one\"\n\"10\"\"ten\"\n\"01\"\"zero one\"\n\"-1\"\"minus\"\n\"\"\"empty\"\n\"a\"\"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n  \"2\":\"two\",\n  \"1\":\"one\",\n  \"10\":\"ten\",\n  \"01\":\"zero one\",\n  \"-1\":\"minus\",\n  \"\":\"empty\",\n  \"a\":\"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n  \"2\": \"two\", \n  \"1\": \"one\", \n  \"10\": \"ten\", \n  \"01\": \"zero one\", \n  \"-1\": \"minus\", \n  \"\": \"empty\", \n  \"a\": \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n  \"2\" = \"two\" ;\n\n  \"1\" = \"one\" ;\n\n  \"10\" = \"ten\" ;\n\n  \"01\" = \"zero one\" ;\n\n  \"-1\" = \"minus\" ;\n\n  \"\" = \"empty\" ;\n\n  \"a\" = \"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n  \"2\"\"two\"\n  \"1\"\"one\"\n  \"10\"\"ten\"\n  \"01\"\"zero one\"\n  \"-1\"\"minus\"\n  \"\"\"empty\"\n  \"a\"\"a\"\n}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "{\"2\": \"two\", \"1\": \"one\", \"10\": \"ten\", \"01\": \"zero one\", \"-1\": \"minus\", \"\": \"empty\", \"a\": \"a\"}"
+  },
+  {
+   "name": "keys like integers",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "{\n    \"2\": \"two\",\n    \"1\": \"one\",\n    \"10\": \"ten\",\n    \"01\": \"zero one\",\n    \"-1\": \"minus\",\n    \"\": \"empty\",\n    \"a\": \"a\"\n}"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {},
+   "output": "[{\"2\": {\"1\": 0, \"0\": 1}}, {\"b\": {\"10\": [], \"9\": {}}}]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": null
+   },
+   "output": "[{\"2\": {\"1\": 0, \"0\": 1}}, {\"b\": {\"10\": [], \"9\": {}}}]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 0
+   },
+   "output": "[\n{\n\"2\": {\n\"1\": 0,\n\"0\": 1\n}\n},\n{\n\"b\": {\n\"10\": [],\n\"9\": {}\n}\n}\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 1
+   },
+   "output": "[\n {\n  \"2\": {\n   \"1\": 0,\n   \"0\": 1\n  }\n },\n {\n  \"b\": {\n   \"10\": [],\n   \"9\": {}\n  }\n }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 2
+   },
+   "output": "[\n  {\n    \"2\": {\n      \"1\": 0,\n      \"0\": 1\n    }\n  },\n  {\n    \"b\": {\n      \"10\": [],\n      \"9\": {}\n    }\n  }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 4
+   },
+   "output": "[\n    {\n        \"2\": {\n            \"1\": 0,\n            \"0\": 1\n        }\n    },\n    {\n        \"b\": {\n            \"10\": [],\n            \"9\": {}\n        }\n    }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 8
+   },
+   "output": "[\n        {\n                \"2\": {\n                        \"1\": 0,\n                        \"0\": 1\n                }\n        },\n        {\n                \"b\": {\n                        \"10\": [],\n                        \"9\": {}\n                }\n        }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": -1
+   },
+   "output": "[\n{\n\"2\": {\n\"1\": 0,\n\"0\": 1\n}\n},\n{\n\"b\": {\n\"10\": [],\n\"9\": {}\n}\n}\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": -4
+   },
+   "output": "[\n{\n\"2\": {\n\"1\": 0,\n\"0\": 1\n}\n},\n{\n\"b\": {\n\"10\": [],\n\"9\": {}\n}\n}\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "[{\"2\": {\"1\": 0, \"0\": 1}}, {\"b\": {\"10\": [], \"9\": {}}}]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "[\n{\n\"2\": {\n\"1\": 0,\n\"0\": 1\n}\n},\n{\n\"b\": {\n\"10\": [],\n\"9\": {}\n}\n}\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "[\n  {\n    \"2\": {\n      \"1\": 0,\n      \"0\": 1\n    }\n  },\n  {\n    \"b\": {\n      \"10\": [],\n      \"9\": {}\n    }\n  }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "[\n    {\n        \"2\": {\n            \"1\": 0,\n            \"0\": 1\n        }\n    },\n    {\n        \"b\": {\n            \"10\": [],\n            \"9\": {}\n        }\n    }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[{\"2\": {\"0\": 1, \"1\": 0}}, {\"b\": {\"10\": [], \"9\": {}}}]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\n  {\n    \"2\": {\n      \"0\": 1,\n      \"1\": 0\n    }\n  },\n  {\n    \"b\": {\n      \"10\": [],\n      \"9\": {}\n    }\n  }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[{\"2\":{\"1\":0,\"0\":1}},{\"b\":{\"10\":[],\"9\":{}}}]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[{\"2\": {\"1\": 0, \"0\": 1}}, {\"b\": {\"10\": [], \"9\": {}}}]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[{\"2\" = {\"1\" = 0 ;\n\"0\" = 1}} ;\n{\"b\" = {\"10\" = [] ;\n\"9\" = {}}}]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[{\"2\"{\"1\"0\"0\"1}}{\"b\"{\"10\"[]\"9\"{}}}]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n{\n\"2\":{\n\"1\":0,\n\"0\":1\n}\n},\n{\n\"b\":{\n\"10\":[],\n\"9\":{}\n}\n}\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n{\n\"2\": {\n\"1\": 0, \n\"0\": 1\n}\n}, \n{\n\"b\": {\n\"10\": [], \n\"9\": {}\n}\n}\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n{\n\"2\" = {\n\"1\" = 0 ;\n\n\"0\" = 1\n}\n} ;\n\n{\n\"b\" = {\n\"10\" = [] ;\n\n\"9\" = {}\n}\n}\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n{\n\"2\"{\n\"1\"0\n\"0\"1\n}\n}\n{\n\"b\"{\n\"10\"[]\n\"9\"{}\n}\n}\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n  {\n    \"2\":{\n      \"1\":0,\n      \"0\":1\n    }\n  },\n  {\n    \"b\":{\n      \"10\":[],\n      \"9\":{}\n    }\n  }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n  {\n    \"2\": {\n      \"1\": 0, \n      \"0\": 1\n    }\n  }, \n  {\n    \"b\": {\n      \"10\": [], \n      \"9\": {}\n    }\n  }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n  {\n    \"2\" = {\n      \"1\" = 0 ;\n\n      \"0\" = 1\n    }\n  } ;\n\n  {\n    \"b\" = {\n      \"10\" = [] ;\n\n      \"9\" = {}\n    }\n  }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n  {\n    \"2\"{\n      \"1\"0\n      \"0\"1\n    }\n  }\n  {\n    \"b\"{\n      \"10\"[]\n      \"9\"{}\n    }\n  }\n]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "[{\"2\": {\"1\": 0, \"0\": 1}}, {\"b\": {\"10\": [], \"9\": {}}}]"
+  },
+  {
+   "name": "nested keys like integers",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "[\n    {\n        \"2\": {\n            \"1\": 0,\n            \"0\": 1\n        }\n    },\n    {\n        \"b\": {\n            \"10\": [],\n            \"9\": {}\n        }\n    }\n]"
+  },
+  {
+   "name": "prototype keys",
+   "options": {},
+   "output": "{\"__proto__\": 1, \"constructor\": {\"toString\": []}}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": null
+   },
+   "output": "{\"__proto__\": 1, \"constructor\": {\"toString\": []}}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 0
+   },
+   "output": "{\n\"__proto__\": 1,\n\"constructor\": {\n\"toString\": []\n}\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 1
+   },
+   "output": "{\n \"__proto__\": 1,\n \"constructor\": {\n  \"toString\": []\n }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 2
+   },
+   "output": "{\n  \"__proto__\": 1,\n  \"constructor\": {\n    \"toString\": []\n  }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 4
+   },
+   "output": "{\n    \"__proto__\": 1,\n    \"constructor\": {\n        \"toString\": []\n    }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 8
+   },
+   "output": "{\n        \"__proto__\": 1,\n        \"constructor\": {\n                \"toString\": []\n        }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": -1
+   },
+   "output": "{\n\"__proto__\": 1,\n\"constructor\": {\n\"toString\": []\n}\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": -4
+   },
+   "output": "{\n\"__proto__\": 1,\n\"constructor\": {\n\"toString\": []\n}\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "{\"__proto__\": 1, \"constructor\": {\"toString\": []}}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "{\n\"__proto__\": 1,\n\"constructor\": {\n\"toString\": []\n}\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"__proto__\": 1,\n  \"constructor\": {\n    \"toString\": []\n  }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "{\n    \"__proto__\": 1,\n    \"constructor\": {\n        \"toString\": []\n    }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\"__proto__\": 1, \"constructor\": {\"toString\": []}}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"__proto__\": 1,\n  \"constructor\": {\n    \"toString\": []\n  }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\"__proto__\":1,\"constructor\":{\"toString\":[]}}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\"__proto__\": 1, \"constructor\": {\"toString\": []}}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\"__proto__\" = 1 ;\n\"constructor\" = {\"toString\" = []}}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\"__proto__\"1\"constructor\"{\"toString\"[]}}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n\"__proto__\":1,\n\"constructor\":{\n\"toString\":[]\n}\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n\"__proto__\": 1, \n\"constructor\": {\n\"toString\": []\n}\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n\"__proto__\" = 1 ;\n\n\"constructor\" = {\n\"toString\" = []\n}\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n\"__proto__\"1\n\"constructor\"{\n\"toString\"[]\n}\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n  \"__proto__\":1,\n  \"constructor\":{\n    \"toString\":[]\n  }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n  \"__proto__\": 1, \n  \"constructor\": {\n    \"toString\": []\n  }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n  \"__proto__\" = 1 ;\n\n  \"constructor\" = {\n    \"toString\" = []\n  }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n  \"__proto__\"1\n  \"constructor\"{\n    \"toString\"[]\n  }\n}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "{\"__proto__\": 1, \"constructor\": {\"toString\": []}}"
+  },
+  {
+   "name": "prototype keys",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "{\n    \"__proto__\": 1,\n    \"constructor\": {\n        \"toString\": []\n    }\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {},
+   "output": "{\"b\": 1, \"a\": {\"z\": 1, \"y\": 2}, \"\\uffff\": 3, \"\\ud83d\\ude00\": 4, \"B\": 5, \"\": 6, \"\\u00e9\": 7}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": null
+   },
+   "output": "{\"b\": 1, \"a\": {\"z\": 1, \"y\": 2}, \"\\uffff\": 3, \"\\ud83d\\ude00\": 4, \"B\": 5, \"\": 6, \"\\u00e9\": 7}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 0
+   },
+   "output": "{\n\"b\": 1,\n\"a\": {\n\"z\": 1,\n\"y\": 2\n},\n\"\\uffff\": 3,\n\"\\ud83d\\ude00\": 4,\n\"B\": 5,\n\"\": 6,\n\"\\u00e9\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 1
+   },
+   "output": "{\n \"b\": 1,\n \"a\": {\n  \"z\": 1,\n  \"y\": 2\n },\n \"\\uffff\": 3,\n \"\\ud83d\\ude00\": 4,\n \"B\": 5,\n \"\": 6,\n \"\\u00e9\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 2
+   },
+   "output": "{\n  \"b\": 1,\n  \"a\": {\n    \"z\": 1,\n    \"y\": 2\n  },\n  \"\\uffff\": 3,\n  \"\\ud83d\\ude00\": 4,\n  \"B\": 5,\n  \"\": 6,\n  \"\\u00e9\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 4
+   },
+   "output": "{\n    \"b\": 1,\n    \"a\": {\n        \"z\": 1,\n        \"y\": 2\n    },\n    \"\\uffff\": 3,\n    \"\\ud83d\\ude00\": 4,\n    \"B\": 5,\n    \"\": 6,\n    \"\\u00e9\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 8
+   },
+   "output": "{\n        \"b\": 1,\n        \"a\": {\n                \"z\": 1,\n                \"y\": 2\n        },\n        \"\\uffff\": 3,\n        \"\\ud83d\\ude00\": 4,\n        \"B\": 5,\n        \"\": 6,\n        \"\\u00e9\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": -1
+   },
+   "output": "{\n\"b\": 1,\n\"a\": {\n\"z\": 1,\n\"y\": 2\n},\n\"\\uffff\": 3,\n\"\\ud83d\\ude00\": 4,\n\"B\": 5,\n\"\": 6,\n\"\\u00e9\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": -4
+   },
+   "output": "{\n\"b\": 1,\n\"a\": {\n\"z\": 1,\n\"y\": 2\n},\n\"\\uffff\": 3,\n\"\\ud83d\\ude00\": 4,\n\"B\": 5,\n\"\": 6,\n\"\\u00e9\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "{\"b\": 1, \"a\": {\"z\": 1, \"y\": 2}, \"￿\": 3, \"😀\": 4, \"B\": 5, \"\": 6, \"é\": 7}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "{\n\"b\": 1,\n\"a\": {\n\"z\": 1,\n\"y\": 2\n},\n\"￿\": 3,\n\"😀\": 4,\n\"B\": 5,\n\"\": 6,\n\"é\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"b\": 1,\n  \"a\": {\n    \"z\": 1,\n    \"y\": 2\n  },\n  \"￿\": 3,\n  \"😀\": 4,\n  \"B\": 5,\n  \"\": 6,\n  \"é\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "{\n    \"b\": 1,\n    \"a\": {\n        \"z\": 1,\n        \"y\": 2\n    },\n    \"￿\": 3,\n    \"😀\": 4,\n    \"B\": 5,\n    \"\": 6,\n    \"é\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\"\": 6, \"B\": 5, \"a\": {\"y\": 2, \"z\": 1}, \"b\": 1, \"é\": 7, \"￿\": 3, \"😀\": 4}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"\": 6,\n  \"B\": 5,\n  \"a\": {\n    \"y\": 2,\n    \"z\": 1\n  },\n  \"b\": 1,\n  \"é\": 7,\n  \"￿\": 3,\n  \"😀\": 4\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\"b\":1,\"a\":{\"z\":1,\"y\":2},\"\\uffff\":3,\"\\ud83d\\ude00\":4,\"B\":5,\"\":6,\"\\u00e9\":7}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\"b\": 1, \"a\": {\"z\": 1, \"y\": 2}, \"\\uffff\": 3, \"\\ud83d\\ude00\": 4, \"B\": 5, \"\": 6, \"\\u00e9\": 7}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\"b\" = 1 ;\n\"a\" = {\"z\" = 1 ;\n\"y\" = 2} ;\n\"\\uffff\" = 3 ;\n\"\\ud83d\\ude00\" = 4 ;\n\"B\" = 5 ;\n\"\" = 6 ;\n\"\\u00e9\" = 7}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\"b\"1\"a\"{\"z\"1\"y\"2}\"\\uffff\"3\"\\ud83d\\ude00\"4\"B\"5\"\"6\"\\u00e9\"7}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n\"b\":1,\n\"a\":{\n\"z\":1,\n\"y\":2\n},\n\"\\uffff\":3,\n\"\\ud83d\\ude00\":4,\n\"B\":5,\n\"\":6,\n\"\\u00e9\":7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n\"b\": 1, \n\"a\": {\n\"z\": 1, \n\"y\": 2\n}, \n\"\\uffff\": 3, \n\"\\ud83d\\ude00\": 4, \n\"B\": 5, \n\"\": 6, \n\"\\u00e9\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n\"b\" = 1 ;\n\n\"a\" = {\n\"z\" = 1 ;\n\n\"y\" = 2\n} ;\n\n\"\\uffff\" = 3 ;\n\n\"\\ud83d\\ude00\" = 4 ;\n\n\"B\" = 5 ;\n\n\"\" = 6 ;\n\n\"\\u00e9\" = 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n\"b\"1\n\"a\"{\n\"z\"1\n\"y\"2\n}\n\"\\uffff\"3\n\"\\ud83d\\ude00\"4\n\"B\"5\n\"\"6\n\"\\u00e9\"7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n  \"b\":1,\n  \"a\":{\n    \"z\":1,\n    \"y\":2\n  },\n  \"\\uffff\":3,\n  \"\\ud83d\\ude00\":4,\n  \"B\":5,\n  \"\":6,\n  \"\\u00e9\":7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n  \"b\": 1, \n  \"a\": {\n    \"z\": 1, \n    \"y\": 2\n  }, \n  \"\\uffff\": 3, \n  \"\\ud83d\\ude00\": 4, \n  \"B\": 5, \n  \"\": 6, \n  \"\\u00e9\": 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n  \"b\" = 1 ;\n\n  \"a\" = {\n    \"z\" = 1 ;\n\n    \"y\" = 2\n  } ;\n\n  \"\\uffff\" = 3 ;\n\n  \"\\ud83d\\ude00\" = 4 ;\n\n  \"B\" = 5 ;\n\n  \"\" = 6 ;\n\n  \"\\u00e9\" = 7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n  \"b\"1\n  \"a\"{\n    \"z\"1\n    \"y\"2\n  }\n  \"\\uffff\"3\n  \"\\ud83d\\ude00\"4\n  \"B\"5\n  \"\"6\n  \"\\u00e9\"7\n}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "{\"b\": 1, \"a\": {\"z\": 1, \"y\": 2}, \"\\uffff\": 3, \"\\ud83d\\ude00\": 4, \"B\": 5, \"\": 6, \"\\u00e9\": 7}"
+  },
+  {
+   "name": "keys to sort",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "{\n    \"b\": 1,\n    \"a\": {\n        \"z\": 1,\n        \"y\": 2\n    },\n    \"\\uffff\": 3,\n    \"\\ud83d\\ude00\": 4,\n    \"B\": 5,\n    \"\": 6,\n    \"\\u00e9\": 7\n}"
+  },
+  {
+   "name": "floats",
+   "options": {},
+   "output": "[0.0, -0.0, 1.0, -1.5, 1e+16, 1000000000000000.0, 1.2345678901234568e+17, 1e-05, 0.0001, 0.1, 1e+100, 5e-324, 1.7976931348623157e+308]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": null
+   },
+   "output": "[0.0, -0.0, 1.0, -1.5, 1e+16, 1000000000000000.0, 1.2345678901234568e+17, 1e-05, 0.0001, 0.1, 1e+100, 5e-324, 1.7976931348623157e+308]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 0
+   },
+   "output": "[\n0.0,\n-0.0,\n1.0,\n-1.5,\n1e+16,\n1000000000000000.0,\n1.2345678901234568e+17,\n1e-05,\n0.0001,\n0.1,\n1e+100,\n5e-324,\n1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 1
+   },
+   "output": "[\n 0.0,\n -0.0,\n 1.0,\n -1.5,\n 1e+16,\n 1000000000000000.0,\n 1.2345678901234568e+17,\n 1e-05,\n 0.0001,\n 0.1,\n 1e+100,\n 5e-324,\n 1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 2
+   },
+   "output": "[\n  0.0,\n  -0.0,\n  1.0,\n  -1.5,\n  1e+16,\n  1000000000000000.0,\n  1.2345678901234568e+17,\n  1e-05,\n  0.0001,\n  0.1,\n  1e+100,\n  5e-324,\n  1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 4
+   },
+   "output": "[\n    0.0,\n    -0.0,\n    1.0,\n    -1.5,\n    1e+16,\n    1000000000000000.0,\n    1.2345678901234568e+17,\n    1e-05,\n    0.0001,\n    0.1,\n    1e+100,\n    5e-324,\n    1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 8
+   },
+   "output": "[\n        0.0,\n        -0.0,\n        1.0,\n        -1.5,\n        1e+16,\n        1000000000000000.0,\n        1.2345678901234568e+17,\n        1e-05,\n        0.0001,\n        0.1,\n        1e+100,\n        5e-324,\n        1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": -1
+   },
+   "output": "[\n0.0,\n-0.0,\n1.0,\n-1.5,\n1e+16,\n1000000000000000.0,\n1.2345678901234568e+17,\n1e-05,\n0.0001,\n0.1,\n1e+100,\n5e-324,\n1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": -4
+   },
+   "output": "[\n0.0,\n-0.0,\n1.0,\n-1.5,\n1e+16,\n1000000000000000.0,\n1.2345678901234568e+17,\n1e-05,\n0.0001,\n0.1,\n1e+100,\n5e-324,\n1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "[0.0, -0.0, 1.0, -1.5, 1e+16, 1000000000000000.0, 1.2345678901234568e+17, 1e-05, 0.0001, 0.1, 1e+100, 5e-324, 1.7976931348623157e+308]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "[\n0.0,\n-0.0,\n1.0,\n-1.5,\n1e+16,\n1000000000000000.0,\n1.2345678901234568e+17,\n1e-05,\n0.0001,\n0.1,\n1e+100,\n5e-324,\n1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "[\n  0.0,\n  -0.0,\n  1.0,\n  -1.5,\n  1e+16,\n  1000000000000000.0,\n  1.2345678901234568e+17,\n  1e-05,\n  0.0001,\n  0.1,\n  1e+100,\n  5e-324,\n  1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "[\n    0.0,\n    -0.0,\n    1.0,\n    -1.5,\n    1e+16,\n    1000000000000000.0,\n    1.2345678901234568e+17,\n    1e-05,\n    0.0001,\n    0.1,\n    1e+100,\n    5e-324,\n    1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[0.0, -0.0, 1.0, -1.5, 1e+16, 1000000000000000.0, 1.2345678901234568e+17, 1e-05, 0.0001, 0.1, 1e+100, 5e-324, 1.7976931348623157e+308]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\n  0.0,\n  -0.0,\n  1.0,\n  -1.5,\n  1e+16,\n  1000000000000000.0,\n  1.2345678901234568e+17,\n  1e-05,\n  0.0001,\n  0.1,\n  1e+100,\n  5e-324,\n  1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[0.0,-0.0,1.0,-1.5,1e+16,1000000000000000.0,1.2345678901234568e+17,1e-05,0.0001,0.1,1e+100,5e-324,1.7976931348623157e+308]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[0.0, -0.0, 1.0, -1.5, 1e+16, 1000000000000000.0, 1.2345678901234568e+17, 1e-05, 0.0001, 0.1, 1e+100, 5e-324, 1.7976931348623157e+308]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[0.0 ;\n-0.0 ;\n1.0 ;\n-1.5 ;\n1e+16 ;\n1000000000000000.0 ;\n1.2345678901234568e+17 ;\n1e-05 ;\n0.0001 ;\n0.1 ;\n1e+100 ;\n5e-324 ;\n1.7976931348623157e+308]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[0.0-0.01.0-1.51e+161000000000000000.01.2345678901234568e+171e-050.00010.11e+1005e-3241.7976931348623157e+308]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n0.0,\n-0.0,\n1.0,\n-1.5,\n1e+16,\n1000000000000000.0,\n1.2345678901234568e+17,\n1e-05,\n0.0001,\n0.1,\n1e+100,\n5e-324,\n1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n0.0, \n-0.0, \n1.0, \n-1.5, \n1e+16, \n1000000000000000.0, \n1.2345678901234568e+17, \n1e-05, \n0.0001, \n0.1, \n1e+100, \n5e-324, \n1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n0.0 ;\n\n-0.0 ;\n\n1.0 ;\n\n-1.5 ;\n\n1e+16 ;\n\n1000000000000000.0 ;\n\n1.2345678901234568e+17 ;\n\n1e-05 ;\n\n0.0001 ;\n\n0.1 ;\n\n1e+100 ;\n\n5e-324 ;\n\n1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n0.0\n-0.0\n1.0\n-1.5\n1e+16\n1000000000000000.0\n1.2345678901234568e+17\n1e-05\n0.0001\n0.1\n1e+100\n5e-324\n1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n  0.0,\n  -0.0,\n  1.0,\n  -1.5,\n  1e+16,\n  1000000000000000.0,\n  1.2345678901234568e+17,\n  1e-05,\n  0.0001,\n  0.1,\n  1e+100,\n  5e-324,\n  1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n  0.0, \n  -0.0, \n  1.0, \n  -1.5, \n  1e+16, \n  1000000000000000.0, \n  1.2345678901234568e+17, \n  1e-05, \n  0.0001, \n  0.1, \n  1e+100, \n  5e-324, \n  1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n  0.0 ;\n\n  -0.0 ;\n\n  1.0 ;\n\n  -1.5 ;\n\n  1e+16 ;\n\n  1000000000000000.0 ;\n\n  1.2345678901234568e+17 ;\n\n  1e-05 ;\n\n  0.0001 ;\n\n  0.1 ;\n\n  1e+100 ;\n\n  5e-324 ;\n\n  1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n  0.0\n  -0.0\n  1.0\n  -1.5\n  1e+16\n  1000000000000000.0\n  1.2345678901234568e+17\n  1e-05\n  0.0001\n  0.1\n  1e+100\n  5e-324\n  1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "[0.0, -0.0, 1.0, -1.5, 1e+16, 1000000000000000.0, 1.2345678901234568e+17, 1e-05, 0.0001, 0.1, 1e+100, 5e-324, 1.7976931348623157e+308]"
+  },
+  {
+   "name": "floats",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "[\n    0.0,\n    -0.0,\n    1.0,\n    -1.5,\n    1e+16,\n    1000000000000000.0,\n    1.2345678901234568e+17,\n    1e-05,\n    0.0001,\n    0.1,\n    1e+100,\n    5e-324,\n    1.7976931348623157e+308\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {},
+   "output": "[NaN, Infinity, -Infinity, {\"a\": NaN}]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": null
+   },
+   "output": "[NaN, Infinity, -Infinity, {\"a\": NaN}]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 0
+   },
+   "output": "[\nNaN,\nInfinity,\n-Infinity,\n{\n\"a\": NaN\n}\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 1
+   },
+   "output": "[\n NaN,\n Infinity,\n -Infinity,\n {\n  \"a\": NaN\n }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 2
+   },
+   "output": "[\n  NaN,\n  Infinity,\n  -Infinity,\n  {\n    \"a\": NaN\n  }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 4
+   },
+   "output": "[\n    NaN,\n    Infinity,\n    -Infinity,\n    {\n        \"a\": NaN\n    }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 8
+   },
+   "output": "[\n        NaN,\n        Infinity,\n        -Infinity,\n        {\n                \"a\": NaN\n        }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": -1
+   },
+   "output": "[\nNaN,\nInfinity,\n-Infinity,\n{\n\"a\": NaN\n}\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": -4
+   },
+   "output": "[\nNaN,\nInfinity,\n-Infinity,\n{\n\"a\": NaN\n}\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "[NaN, Infinity, -Infinity, {\"a\": NaN}]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "[\nNaN,\nInfinity,\n-Infinity,\n{\n\"a\": NaN\n}\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "[\n  NaN,\n  Infinity,\n  -Infinity,\n  {\n    \"a\": NaN\n  }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "[\n    NaN,\n    Infinity,\n    -Infinity,\n    {\n        \"a\": NaN\n    }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[NaN, Infinity, -Infinity, {\"a\": NaN}]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\n  NaN,\n  Infinity,\n  -Infinity,\n  {\n    \"a\": NaN\n  }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[NaN,Infinity,-Infinity,{\"a\":NaN}]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[NaN, Infinity, -Infinity, {\"a\": NaN}]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[NaN ;\nInfinity ;\n-Infinity ;\n{\"a\" = NaN}]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[NaNInfinity-Infinity{\"a\"NaN}]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\nNaN,\nInfinity,\n-Infinity,\n{\n\"a\":NaN\n}\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\nNaN, \nInfinity, \n-Infinity, \n{\n\"a\": NaN\n}\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\nNaN ;\n\nInfinity ;\n\n-Infinity ;\n\n{\n\"a\" = NaN\n}\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\nNaN\nInfinity\n-Infinity\n{\n\"a\"NaN\n}\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n  NaN,\n  Infinity,\n  -Infinity,\n  {\n    \"a\":NaN\n  }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n  NaN, \n  Infinity, \n  -Infinity, \n  {\n    \"a\": NaN\n  }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n  NaN ;\n\n  Infinity ;\n\n  -Infinity ;\n\n  {\n    \"a\" = NaN\n  }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n  NaN\n  Infinity\n  -Infinity\n  {\n    \"a\"NaN\n  }\n]"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "error": "ValueError",
+   "message": "Out of range float values are not JSON compliant: nan"
+  },
+  {
+   "name": "special floats",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "error": "ValueError",
+   "message": "Out of range float values are not JSON compliant: nan"
+  },
+  {
+   "name": "integers",
+   "options": {},
+   "output": "[0, -1, 9007199254740991, 9007199254740992, 9007199254740993, -9223372036854775808, 18446744073709551616, 10000000000000000000000000000000000000000, -10000000000000000000000000000000000000000]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": null
+   },
+   "output": "[0, -1, 9007199254740991, 9007199254740992, 9007199254740993, -9223372036854775808, 18446744073709551616, 10000000000000000000000000000000000000000, -10000000000000000000000000000000000000000]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 0
+   },
+   "output": "[\n0,\n-1,\n9007199254740991,\n9007199254740992,\n9007199254740993,\n-9223372036854775808,\n18446744073709551616,\n10000000000000000000000000000000000000000,\n-10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 1
+   },
+   "output": "[\n 0,\n -1,\n 9007199254740991,\n 9007199254740992,\n 9007199254740993,\n -9223372036854775808,\n 18446744073709551616,\n 10000000000000000000000000000000000000000,\n -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 2
+   },
+   "output": "[\n  0,\n  -1,\n  9007199254740991,\n  9007199254740992,\n  9007199254740993,\n  -9223372036854775808,\n  18446744073709551616,\n  10000000000000000000000000000000000000000,\n  -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 4
+   },
+   "output": "[\n    0,\n    -1,\n    9007199254740991,\n    9007199254740992,\n    9007199254740993,\n    -9223372036854775808,\n    18446744073709551616,\n    10000000000000000000000000000000000000000,\n    -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 8
+   },
+   "output": "[\n        0,\n        -1,\n        9007199254740991,\n        9007199254740992,\n        9007199254740993,\n        -9223372036854775808,\n        18446744073709551616,\n        10000000000000000000000000000000000000000,\n        -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": -1
+   },
+   "output": "[\n0,\n-1,\n9007199254740991,\n9007199254740992,\n9007199254740993,\n-9223372036854775808,\n18446744073709551616,\n10000000000000000000000000000000000000000,\n-10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": -4
+   },
+   "output": "[\n0,\n-1,\n9007199254740991,\n9007199254740992,\n9007199254740993,\n-9223372036854775808,\n18446744073709551616,\n10000000000000000000000000000000000000000,\n-10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "[0, -1, 9007199254740991, 9007199254740992, 9007199254740993, -9223372036854775808, 18446744073709551616, 10000000000000000000000000000000000000000, -10000000000000000000000000000000000000000]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "[\n0,\n-1,\n9007199254740991,\n9007199254740992,\n9007199254740993,\n-9223372036854775808,\n18446744073709551616,\n10000000000000000000000000000000000000000,\n-10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "[\n  0,\n  -1,\n  9007199254740991,\n  9007199254740992,\n  9007199254740993,\n  -9223372036854775808,\n  18446744073709551616,\n  10000000000000000000000000000000000000000,\n  -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "[\n    0,\n    -1,\n    9007199254740991,\n    9007199254740992,\n    9007199254740993,\n    -9223372036854775808,\n    18446744073709551616,\n    10000000000000000000000000000000000000000,\n    -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[0, -1, 9007199254740991, 9007199254740992, 9007199254740993, -9223372036854775808, 18446744073709551616, 10000000000000000000000000000000000000000, -10000000000000000000000000000000000000000]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\n  0,\n  -1,\n  9007199254740991,\n  9007199254740992,\n  9007199254740993,\n  -9223372036854775808,\n  18446744073709551616,\n  10000000000000000000000000000000000000000,\n  -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[0,-1,9007199254740991,9007199254740992,9007199254740993,-9223372036854775808,18446744073709551616,10000000000000000000000000000000000000000,-10000000000000000000000000000000000000000]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[0, -1, 9007199254740991, 9007199254740992, 9007199254740993, -9223372036854775808, 18446744073709551616, 10000000000000000000000000000000000000000, -10000000000000000000000000000000000000000]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[0 ;\n-1 ;\n9007199254740991 ;\n9007199254740992 ;\n9007199254740993 ;\n-9223372036854775808 ;\n18446744073709551616 ;\n10000000000000000000000000000000000000000 ;\n-10000000000000000000000000000000000000000]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[0-1900719925474099190071992547409929007199254740993-92233720368547758081844674407370955161610000000000000000000000000000000000000000-10000000000000000000000000000000000000000]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n0,\n-1,\n9007199254740991,\n9007199254740992,\n9007199254740993,\n-9223372036854775808,\n18446744073709551616,\n10000000000000000000000000000000000000000,\n-10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n0, \n-1, \n9007199254740991, \n9007199254740992, \n9007199254740993, \n-9223372036854775808, \n18446744073709551616, \n10000000000000000000000000000000000000000, \n-10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n0 ;\n\n-1 ;\n\n9007199254740991 ;\n\n9007199254740992 ;\n\n9007199254740993 ;\n\n-9223372036854775808 ;\n\n18446744073709551616 ;\n\n10000000000000000000000000000000000000000 ;\n\n-10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n0\n-1\n9007199254740991\n9007199254740992\n9007199254740993\n-9223372036854775808\n18446744073709551616\n10000000000000000000000000000000000000000\n-10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n  0,\n  -1,\n  9007199254740991,\n  9007199254740992,\n  9007199254740993,\n  -9223372036854775808,\n  18446744073709551616,\n  10000000000000000000000000000000000000000,\n  -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n  0, \n  -1, \n  9007199254740991, \n  9007199254740992, \n  9007199254740993, \n  -9223372036854775808, \n  18446744073709551616, \n  10000000000000000000000000000000000000000, \n  -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n  0 ;\n\n  -1 ;\n\n  9007199254740991 ;\n\n  9007199254740992 ;\n\n  9007199254740993 ;\n\n  -9223372036854775808 ;\n\n  18446744073709551616 ;\n\n  10000000000000000000000000000000000000000 ;\n\n  -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n  0\n  -1\n  9007199254740991\n  9007199254740992\n  9007199254740993\n  -9223372036854775808\n  18446744073709551616\n  10000000000000000000000000000000000000000\n  -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "[0, -1, 9007199254740991, 9007199254740992, 9007199254740993, -9223372036854775808, 18446744073709551616, 10000000000000000000000000000000000000000, -10000000000000000000000000000000000000000]"
+  },
+  {
+   "name": "integers",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "[\n    0,\n    -1,\n    9007199254740991,\n    9007199254740992,\n    9007199254740993,\n    -9223372036854775808,\n    18446744073709551616,\n    10000000000000000000000000000000000000000,\n    -10000000000000000000000000000000000000000\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {},
+   "output": "[\"\\\"\\\\/\\b\\f\\n\\r\\t\", \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\", \"\\u007f\\u0080\\u009f\", \"\\u2028\\u2029\", \"<a>&\"]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": null
+   },
+   "output": "[\"\\\"\\\\/\\b\\f\\n\\r\\t\", \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\", \"\\u007f\\u0080\\u009f\", \"\\u2028\\u2029\", \"<a>&\"]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 0
+   },
+   "output": "[\n\"\\\"\\\\/\\b\\f\\n\\r\\t\",\n\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n\"\\u007f\\u0080\\u009f\",\n\"\\u2028\\u2029\",\n\"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 1
+   },
+   "output": "[\n \"\\\"\\\\/\\b\\f\\n\\r\\t\",\n \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n \"\\u007f\\u0080\\u009f\",\n \"\\u2028\\u2029\",\n \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 2
+   },
+   "output": "[\n  \"\\\"\\\\/\\b\\f\\n\\r\\t\",\n  \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n  \"\\u007f\\u0080\\u009f\",\n  \"\\u2028\\u2029\",\n  \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 4
+   },
+   "output": "[\n    \"\\\"\\\\/\\b\\f\\n\\r\\t\",\n    \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n    \"\\u007f\\u0080\\u009f\",\n    \"\\u2028\\u2029\",\n    \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 8
+   },
+   "output": "[\n        \"\\\"\\\\/\\b\\f\\n\\r\\t\",\n        \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n        \"\\u007f\\u0080\\u009f\",\n        \"\\u2028\\u2029\",\n        \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": -1
+   },
+   "output": "[\n\"\\\"\\\\/\\b\\f\\n\\r\\t\",\n\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n\"\\u007f\\u0080\\u009f\",\n\"\\u2028\\u2029\",\n\"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": -4
+   },
+   "output": "[\n\"\\\"\\\\/\\b\\f\\n\\r\\t\",\n\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n\"\\u007f\\u0080\\u009f\",\n\"\\u2028\\u2029\",\n\"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "[\"\\\"\\\\/\\b\\f\\n\\r\\t\", \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\", \"\", \"  \", \"<a>&\"]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "[\n\"\\\"\\\\/\\b\\f\\n\\r\\t\",\n\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n\"\",\n\"  \",\n\"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "[\n  \"\\\"\\\\/\\b\\f\\n\\r\\t\",\n  \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n  \"\",\n  \"  \",\n  \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "[\n    \"\\\"\\\\/\\b\\f\\n\\r\\t\",\n    \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n    \"\",\n    \"  \",\n    \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\"\\\"\\\\/\\b\\f\\n\\r\\t\", \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\", \"\", \"  \", \"<a>&\"]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\n  \"\\\"\\\\/\\b\\f\\n\\r\\t\",\n  \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n  \"\",\n  \"  \",\n  \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\"\\\"\\\\/\\b\\f\\n\\r\\t\",\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\"\\u007f\\u0080\\u009f\",\"\\u2028\\u2029\",\"<a>&\"]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\"\\\"\\\\/\\b\\f\\n\\r\\t\", \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\", \"\\u007f\\u0080\\u009f\", \"\\u2028\\u2029\", \"<a>&\"]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\"\\\"\\\\/\\b\\f\\n\\r\\t\" ;\n\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\" ;\n\"\\u007f\\u0080\\u009f\" ;\n\"\\u2028\\u2029\" ;\n\"<a>&\"]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\"\\\"\\\\/\\b\\f\\n\\r\\t\"\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\"\"\\u007f\\u0080\\u009f\"\"\\u2028\\u2029\"\"<a>&\"]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n\"\\\"\\\\/\\b\\f\\n\\r\\t\",\n\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n\"\\u007f\\u0080\\u009f\",\n\"\\u2028\\u2029\",\n\"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n\"\\\"\\\\/\\b\\f\\n\\r\\t\", \n\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\", \n\"\\u007f\\u0080\\u009f\", \n\"\\u2028\\u2029\", \n\"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n\"\\\"\\\\/\\b\\f\\n\\r\\t\" ;\n\n\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\" ;\n\n\"\\u007f\\u0080\\u009f\" ;\n\n\"\\u2028\\u2029\" ;\n\n\"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n\"\\\"\\\\/\\b\\f\\n\\r\\t\"\n\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\"\n\"\\u007f\\u0080\\u009f\"\n\"\\u2028\\u2029\"\n\"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n  \"\\\"\\\\/\\b\\f\\n\\r\\t\",\n  \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n  \"\\u007f\\u0080\\u009f\",\n  \"\\u2028\\u2029\",\n  \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n  \"\\\"\\\\/\\b\\f\\n\\r\\t\", \n  \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\", \n  \"\\u007f\\u0080\\u009f\", \n  \"\\u2028\\u2029\", \n  \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n  \"\\\"\\\\/\\b\\f\\n\\r\\t\" ;\n\n  \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\" ;\n\n  \"\\u007f\\u0080\\u009f\" ;\n\n  \"\\u2028\\u2029\" ;\n\n  \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n  \"\\\"\\\\/\\b\\f\\n\\r\\t\"\n  \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\"\n  \"\\u007f\\u0080\\u009f\"\n  \"\\u2028\\u2029\"\n  \"<a>&\"\n]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "[\"\\\"\\\\/\\b\\f\\n\\r\\t\", \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\", \"\\u007f\\u0080\\u009f\", \"\\u2028\\u2029\", \"<a>&\"]"
+  },
+  {
+   "name": "text escapes",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "[\n    \"\\\"\\\\/\\b\\f\\n\\r\\t\",\n    \"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\",\n    \"\\u007f\\u0080\\u009f\",\n    \"\\u2028\\u2029\",\n    \"<a>&\"\n]"
+  },
+  {
+   "name": "not ASCII",
+   "options": {},
+   "output": "{\"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\", \"\\u00e9\": \"e\\u0301\", \"\\ud83d\\ude00\": [\"\\udbff\\udfff\", \"\\uffff\", \"\\ufeff\"]}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": null
+   },
+   "output": "{\"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\", \"\\u00e9\": \"e\\u0301\", \"\\ud83d\\ude00\": [\"\\udbff\\udfff\", \"\\uffff\", \"\\ufeff\"]}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 0
+   },
+   "output": "{\n\"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\",\n\"\\u00e9\": \"e\\u0301\",\n\"\\ud83d\\ude00\": [\n\"\\udbff\\udfff\",\n\"\\uffff\",\n\"\\ufeff\"\n]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 1
+   },
+   "output": "{\n \"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\",\n \"\\u00e9\": \"e\\u0301\",\n \"\\ud83d\\ude00\": [\n  \"\\udbff\\udfff\",\n  \"\\uffff\",\n  \"\\ufeff\"\n ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 2
+   },
+   "output": "{\n  \"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\",\n  \"\\u00e9\": \"e\\u0301\",\n  \"\\ud83d\\ude00\": [\n    \"\\udbff\\udfff\",\n    \"\\uffff\",\n    \"\\ufeff\"\n  ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 4
+   },
+   "output": "{\n    \"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\",\n    \"\\u00e9\": \"e\\u0301\",\n    \"\\ud83d\\ude00\": [\n        \"\\udbff\\udfff\",\n        \"\\uffff\",\n        \"\\ufeff\"\n    ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 8
+   },
+   "output": "{\n        \"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\",\n        \"\\u00e9\": \"e\\u0301\",\n        \"\\ud83d\\ude00\": [\n                \"\\udbff\\udfff\",\n                \"\\uffff\",\n                \"\\ufeff\"\n        ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": -1
+   },
+   "output": "{\n\"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\",\n\"\\u00e9\": \"e\\u0301\",\n\"\\ud83d\\ude00\": [\n\"\\udbff\\udfff\",\n\"\\uffff\",\n\"\\ufeff\"\n]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": -4
+   },
+   "output": "{\n\"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\",\n\"\\u00e9\": \"e\\u0301\",\n\"\\ud83d\\ude00\": [\n\"\\udbff\\udfff\",\n\"\\uffff\",\n\"\\ufeff\"\n]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "{\"中文\": \"测试\", \"é\": \"é\", \"😀\": [\"􏿿\", \"￿\", \"﻿\"]}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "{\n\"中文\": \"测试\",\n\"é\": \"é\",\n\"😀\": [\n\"􏿿\",\n\"￿\",\n\"﻿\"\n]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"中文\": \"测试\",\n  \"é\": \"é\",\n  \"😀\": [\n    \"􏿿\",\n    \"￿\",\n    \"﻿\"\n  ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "{\n    \"中文\": \"测试\",\n    \"é\": \"é\",\n    \"😀\": [\n        \"􏿿\",\n        \"￿\",\n        \"﻿\"\n    ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\"é\": \"é\", \"中文\": \"测试\", \"😀\": [\"􏿿\", \"￿\", \"﻿\"]}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "{\n  \"é\": \"é\",\n  \"中文\": \"测试\",\n  \"😀\": [\n    \"􏿿\",\n    \"￿\",\n    \"﻿\"\n  ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\"\\u4e2d\\u6587\":\"\\u6d4b\\u8bd5\",\"\\u00e9\":\"e\\u0301\",\"\\ud83d\\ude00\":[\"\\udbff\\udfff\",\"\\uffff\",\"\\ufeff\"]}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\", \"\\u00e9\": \"e\\u0301\", \"\\ud83d\\ude00\": [\"\\udbff\\udfff\", \"\\uffff\", \"\\ufeff\"]}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\"\\u4e2d\\u6587\" = \"\\u6d4b\\u8bd5\" ;\n\"\\u00e9\" = \"e\\u0301\" ;\n\"\\ud83d\\ude00\" = [\"\\udbff\\udfff\" ;\n\"\\uffff\" ;\n\"\\ufeff\"]}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\"\\u4e2d\\u6587\"\"\\u6d4b\\u8bd5\"\"\\u00e9\"\"e\\u0301\"\"\\ud83d\\ude00\"[\"\\udbff\\udfff\"\"\\uffff\"\"\\ufeff\"]}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n\"\\u4e2d\\u6587\":\"\\u6d4b\\u8bd5\",\n\"\\u00e9\":\"e\\u0301\",\n\"\\ud83d\\ude00\":[\n\"\\udbff\\udfff\",\n\"\\uffff\",\n\"\\ufeff\"\n]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n\"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\", \n\"\\u00e9\": \"e\\u0301\", \n\"\\ud83d\\ude00\": [\n\"\\udbff\\udfff\", \n\"\\uffff\", \n\"\\ufeff\"\n]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n\"\\u4e2d\\u6587\" = \"\\u6d4b\\u8bd5\" ;\n\n\"\\u00e9\" = \"e\\u0301\" ;\n\n\"\\ud83d\\ude00\" = [\n\"\\udbff\\udfff\" ;\n\n\"\\uffff\" ;\n\n\"\\ufeff\"\n]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n\"\\u4e2d\\u6587\"\"\\u6d4b\\u8bd5\"\n\"\\u00e9\"\"e\\u0301\"\n\"\\ud83d\\ude00\"[\n\"\\udbff\\udfff\"\n\"\\uffff\"\n\"\\ufeff\"\n]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n  \"\\u4e2d\\u6587\":\"\\u6d4b\\u8bd5\",\n  \"\\u00e9\":\"e\\u0301\",\n  \"\\ud83d\\ude00\":[\n    \"\\udbff\\udfff\",\n    \"\\uffff\",\n    \"\\ufeff\"\n  ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n  \"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\", \n  \"\\u00e9\": \"e\\u0301\", \n  \"\\ud83d\\ude00\": [\n    \"\\udbff\\udfff\", \n    \"\\uffff\", \n    \"\\ufeff\"\n  ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n  \"\\u4e2d\\u6587\" = \"\\u6d4b\\u8bd5\" ;\n\n  \"\\u00e9\" = \"e\\u0301\" ;\n\n  \"\\ud83d\\ude00\" = [\n    \"\\udbff\\udfff\" ;\n\n    \"\\uffff\" ;\n\n    \"\\ufeff\"\n  ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n  \"\\u4e2d\\u6587\"\"\\u6d4b\\u8bd5\"\n  \"\\u00e9\"\"e\\u0301\"\n  \"\\ud83d\\ude00\"[\n    \"\\udbff\\udfff\"\n    \"\\uffff\"\n    \"\\ufeff\"\n  ]\n}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "{\"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\", \"\\u00e9\": \"e\\u0301\", \"\\ud83d\\ude00\": [\"\\udbff\\udfff\", \"\\uffff\", \"\\ufeff\"]}"
+  },
+  {
+   "name": "not ASCII",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "{\n    \"\\u4e2d\\u6587\": \"\\u6d4b\\u8bd5\",\n    \"\\u00e9\": \"e\\u0301\",\n    \"\\ud83d\\ude00\": [\n        \"\\udbff\\udfff\",\n        \"\\uffff\",\n        \"\\ufeff\"\n    ]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {},
+   "output": "{\"\\ud800\": \"\\udfff\", \"a\\udc00b\": [\"\\udc00\\ud800\", \"x\\ud83d\"]}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": null
+   },
+   "output": "{\"\\ud800\": \"\\udfff\", \"a\\udc00b\": [\"\\udc00\\ud800\", \"x\\ud83d\"]}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 0
+   },
+   "output": "{\n\"\\ud800\": \"\\udfff\",\n\"a\\udc00b\": [\n\"\\udc00\\ud800\",\n\"x\\ud83d\"\n]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 1
+   },
+   "output": "{\n \"\\ud800\": \"\\udfff\",\n \"a\\udc00b\": [\n  \"\\udc00\\ud800\",\n  \"x\\ud83d\"\n ]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 2
+   },
+   "output": "{\n  \"\\ud800\": \"\\udfff\",\n  \"a\\udc00b\": [\n    \"\\udc00\\ud800\",\n    \"x\\ud83d\"\n  ]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 4
+   },
+   "output": "{\n    \"\\ud800\": \"\\udfff\",\n    \"a\\udc00b\": [\n        \"\\udc00\\ud800\",\n        \"x\\ud83d\"\n    ]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 8
+   },
+   "output": "{\n        \"\\ud800\": \"\\udfff\",\n        \"a\\udc00b\": [\n                \"\\udc00\\ud800\",\n                \"x\\ud83d\"\n        ]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": -1
+   },
+   "output": "{\n\"\\ud800\": \"\\udfff\",\n\"a\\udc00b\": [\n\"\\udc00\\ud800\",\n\"x\\ud83d\"\n]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": -4
+   },
+   "output": "{\n\"\\ud800\": \"\\udfff\",\n\"a\\udc00b\": [\n\"\\udc00\\ud800\",\n\"x\\ud83d\"\n]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": {
+    "utf16": [
+     123,
+     34,
+     55296,
+     34,
+     58,
+     32,
+     34,
+     57343,
+     34,
+     44,
+     32,
+     34,
+     97,
+     56320,
+     98,
+     34,
+     58,
+     32,
+     91,
+     34,
+     56320,
+     55296,
+     34,
+     44,
+     32,
+     34,
+     120,
+     55357,
+     34,
+     93,
+     125
+    ]
+   }
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": {
+    "utf16": [
+     123,
+     10,
+     34,
+     55296,
+     34,
+     58,
+     32,
+     34,
+     57343,
+     34,
+     44,
+     10,
+     34,
+     97,
+     56320,
+     98,
+     34,
+     58,
+     32,
+     91,
+     10,
+     34,
+     56320,
+     55296,
+     34,
+     44,
+     10,
+     34,
+     120,
+     55357,
+     34,
+     10,
+     93,
+     10,
+     125
+    ]
+   }
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": {
+    "utf16": [
+     123,
+     10,
+     32,
+     32,
+     34,
+     55296,
+     34,
+     58,
+     32,
+     34,
+     57343,
+     34,
+     44,
+     10,
+     32,
+     32,
+     34,
+     97,
+     56320,
+     98,
+     34,
+     58,
+     32,
+     91,
+     10,
+     32,
+     32,
+     32,
+     32,
+     34,
+     56320,
+     55296,
+     34,
+     44,
+     10,
+     32,
+     32,
+     32,
+     32,
+     34,
+     120,
+     55357,
+     34,
+     10,
+     32,
+     32,
+     93,
+     10,
+     125
+    ]
+   }
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": {
+    "utf16": [
+     123,
+     10,
+     32,
+     32,
+     32,
+     32,
+     34,
+     55296,
+     34,
+     58,
+     32,
+     34,
+     57343,
+     34,
+     44,
+     10,
+     32,
+     32,
+     32,
+     32,
+     34,
+     97,
+     56320,
+     98,
+     34,
+     58,
+     32,
+     91,
+     10,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     34,
+     56320,
+     55296,
+     34,
+     44,
+     10,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     32,
+     34,
+     120,
+     55357,
+     34,
+     10,
+     32,
+     32,
+     32,
+     32,
+     93,
+     10,
+     125
+    ]
+   }
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": {
+    "utf16": [
+     123,
+     34,
+     97,
+     56320,
+     98,
+     34,
+     58,
+     32,
+     91,
+     34,
+     56320,
+     55296,
+     34,
+     44,
+     32,
+     34,
+     120,
+     55357,
+     34,
+     93,
+     44,
+     32,
+     34,
+     55296,
+     34,
+     58,
+     32,
+     34,
+     57343,
+     34,
+     125
+    ]
+   }
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": {
+    "utf16": [
+     123,
+     10,
+     32,
+     32,
+     34,
+     97,
+     56320,
+     98,
+     34,
+     58,
+     32,
+     91,
+     10,
+     32,
+     32,
+     32,
+     32,
+     34,
+     56320,
+     55296,
+     34,
+     44,
+     10,
+     32,
+     32,
+     32,
+     32,
+     34,
+     120,
+     55357,
+     34,
+     10,
+     32,
+     32,
+     93,
+     44,
+     10,
+     32,
+     32,
+     34,
+     55296,
+     34,
+     58,
+     32,
+     34,
+     57343,
+     34,
+     10,
+     125
+    ]
+   }
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\"\\ud800\":\"\\udfff\",\"a\\udc00b\":[\"\\udc00\\ud800\",\"x\\ud83d\"]}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\"\\ud800\": \"\\udfff\", \"a\\udc00b\": [\"\\udc00\\ud800\", \"x\\ud83d\"]}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\"\\ud800\" = \"\\udfff\" ;\n\"a\\udc00b\" = [\"\\udc00\\ud800\" ;\n\"x\\ud83d\"]}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\"\\ud800\"\"\\udfff\"\"a\\udc00b\"[\"\\udc00\\ud800\"\"x\\ud83d\"]}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n\"\\ud800\":\"\\udfff\",\n\"a\\udc00b\":[\n\"\\udc00\\ud800\",\n\"x\\ud83d\"\n]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n\"\\ud800\": \"\\udfff\", \n\"a\\udc00b\": [\n\"\\udc00\\ud800\", \n\"x\\ud83d\"\n]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n\"\\ud800\" = \"\\udfff\" ;\n\n\"a\\udc00b\" = [\n\"\\udc00\\ud800\" ;\n\n\"x\\ud83d\"\n]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n\"\\ud800\"\"\\udfff\"\n\"a\\udc00b\"[\n\"\\udc00\\ud800\"\n\"x\\ud83d\"\n]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "{\n  \"\\ud800\":\"\\udfff\",\n  \"a\\udc00b\":[\n    \"\\udc00\\ud800\",\n    \"x\\ud83d\"\n  ]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "{\n  \"\\ud800\": \"\\udfff\", \n  \"a\\udc00b\": [\n    \"\\udc00\\ud800\", \n    \"x\\ud83d\"\n  ]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "{\n  \"\\ud800\" = \"\\udfff\" ;\n\n  \"a\\udc00b\" = [\n    \"\\udc00\\ud800\" ;\n\n    \"x\\ud83d\"\n  ]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "{\n  \"\\ud800\"\"\\udfff\"\n  \"a\\udc00b\"[\n    \"\\udc00\\ud800\"\n    \"x\\ud83d\"\n  ]\n}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "{\"\\ud800\": \"\\udfff\", \"a\\udc00b\": [\"\\udc00\\ud800\", \"x\\ud83d\"]}"
+  },
+  {
+   "name": "lone surrogates",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "{\n    \"\\ud800\": \"\\udfff\",\n    \"a\\udc00b\": [\n        \"\\udc00\\ud800\",\n        \"x\\ud83d\"\n    ]\n}"
+  },
+  {
+   "name": "text with separators",
+   "options": {},
+   "output": "[\", : ,\\n\", {\", \": \": \"}]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": null
+   },
+   "output": "[\", : ,\\n\", {\", \": \": \"}]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 0
+   },
+   "output": "[\n\", : ,\\n\",\n{\n\", \": \": \"\n}\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 1
+   },
+   "output": "[\n \", : ,\\n\",\n {\n  \", \": \": \"\n }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 2
+   },
+   "output": "[\n  \", : ,\\n\",\n  {\n    \", \": \": \"\n  }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 4
+   },
+   "output": "[\n    \", : ,\\n\",\n    {\n        \", \": \": \"\n    }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 8
+   },
+   "output": "[\n        \", : ,\\n\",\n        {\n                \", \": \": \"\n        }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": -1
+   },
+   "output": "[\n\", : ,\\n\",\n{\n\", \": \": \"\n}\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": -4
+   },
+   "output": "[\n\", : ,\\n\",\n{\n\", \": \": \"\n}\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": null,
+    "ensure_ascii": false
+   },
+   "output": "[\", : ,\\n\", {\", \": \": \"}]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 0,
+    "ensure_ascii": false
+   },
+   "output": "[\n\", : ,\\n\",\n{\n\", \": \": \"\n}\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 2,
+    "ensure_ascii": false
+   },
+   "output": "[\n  \", : ,\\n\",\n  {\n    \", \": \": \"\n  }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 4,
+    "ensure_ascii": false
+   },
+   "output": "[\n    \", : ,\\n\",\n    {\n        \", \": \": \"\n    }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": null,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\", : ,\\n\", {\", \": \": \"}]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 2,
+    "sort_keys": true,
+    "ensure_ascii": false
+   },
+   "output": "[\n  \", : ,\\n\",\n  {\n    \", \": \": \"\n  }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": null,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\", : ,\\n\",{\", \":\": \"}]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": null,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\", : ,\\n\", {\", \": \": \"}]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": null,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\", : ,\\n\" ;\n{\", \" = \": \"}]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": null,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\", : ,\\n\"{\", \"\": \"}]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n\", : ,\\n\",\n{\n\", \":\": \"\n}\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 0,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n\", : ,\\n\", \n{\n\", \": \": \"\n}\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 0,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n\", : ,\\n\" ;\n\n{\n\", \" = \": \"\n}\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 0,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n\", : ,\\n\"\n{\n\", \"\": \"\n}\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ",",
+     ":"
+    ]
+   },
+   "output": "[\n  \", : ,\\n\",\n  {\n    \", \":\": \"\n  }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 2,
+    "separators": [
+     ", ",
+     ": "
+    ]
+   },
+   "output": "[\n  \", : ,\\n\", \n  {\n    \", \": \": \"\n  }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 2,
+    "separators": [
+     " ;\n",
+     " = "
+    ]
+   },
+   "output": "[\n  \", : ,\\n\" ;\n\n  {\n    \", \" = \": \"\n  }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 2,
+    "separators": [
+     "",
+     ""
+    ]
+   },
+   "output": "[\n  \", : ,\\n\"\n  {\n    \", \"\": \"\n  }\n]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": null,
+    "allow_nan": false
+   },
+   "output": "[\", : ,\\n\", {\", \": \": \"}]"
+  },
+  {
+   "name": "text with separators",
+   "options": {
+    "indent": 4,
+    "allow_nan": false
+   },
+   "output": "[\n    \", : ,\\n\",\n    {\n        \", \": \": \"\n    }\n]"
+  }
+ ]
+}
