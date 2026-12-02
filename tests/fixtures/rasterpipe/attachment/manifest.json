@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_attachment.py",
+ "source": "Upstream ec3df716 results for synthetic masks and shapes (formulas)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 3439,
+   "sha256": "a7f01c01aa2723b2193edc540c158a6a3ce4876a2cffaeee9abc58ce0104257b"
+  },
+  "cases.json": {
+   "bytes": 65970,
+   "sha256": "c0c7b144a30e4fa38e3639c0398e702835593ab5c285bceb61165091d3f50d8b"
+  }
+ }
+}

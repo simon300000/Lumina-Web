@@ -2,6 +2,9 @@
 
 /** Tasks for the browser tests. They are only included with `LUMINA_E2E=1`. */
 import { CoreValidationError } from "../core/errors";
+import { type EmscriptenModule, loadWasm } from "../wasm/loader";
+import { BuiltinError } from "./errors";
+import { siteFileUrl } from "./site_files";
 import { checkTaskCancelled } from "../core/task_cancellation";
 import { openFileWriter } from "./storage";
 import type { TaskContext } from "./tasks";
@@ -76,7 +79,7 @@ const tasks = {
   },
   /** Reads a cached file and then keeps its Worker busy, so that the next task needs another Worker. */
   "e2e.fetch": async () => async (payload: { id: string; ms: number }) => {
-    const response = await fetch(`/data/machine_registry/registry.json?id=${payload.id}`);
+    const response = await fetch(`${siteFileUrl("data/machine_registry/registry.json")}?id=${payload.id}`);
     await response.arrayBuffer();
     await new Promise((resolve) => setTimeout(resolve, payload.ms));
     // Only the service worker adds this header. Without it, the request did not go through the service worker.
@@ -121,6 +124,68 @@ const tasks = {
       return "done";
     }
     return new Promise(() => undefined);
+  },
+  /**
+   * Loads a small WASM module and returns the versions of its JavaScript and WASM. Like upstream code, it treats
+   * the usual Python errors as a problem with the user's file. A resource that cannot be loaded is not one.
+   */
+  "e2e.lazy": async () => async (payload: { name: string; ms?: number }): Promise<number[] | string> => {
+    try {
+      const module = await loadWasm<EmscriptenModule & { versions: number[] }>(payload.name);
+      await new Promise((resolve) => setTimeout(resolve, payload.ms ?? 0));
+      return module.versions;
+    } catch (error) {
+      if (error instanceof BuiltinError) return "the image is damaged";
+      throw error;
+    }
+  },
+  /** Registers memory, and then ends in one way. Returns the estimates from before and after that. */
+  "e2e.register": async () => async (
+    payload: {
+      bytes: number;
+      end: "finish" | "fail" | "spin" | "block" | "crash" | "thread" | "helpers" | "helper-crash" | "helper-thread";
+    },
+    context: TaskContext,
+  ): Promise<(number | null)[]> => {
+    const { bytes, end } = payload;
+    const estimates = [context.availableBytes ?? null];
+    context.reserve!(bytes);
+    estimates.push(context.availableBytes ?? null);
+    if (end === "fail") throw new CoreValidationError("e2e validation error");
+    if (end === "spin") for (;;) checkTaskCancelled();
+    if (end === "block") {
+      const stop = performance.now() + 20_000;
+      while (performance.now() < stop);
+    }
+    if (end === "crash") {
+      self.close();
+      return new Promise(() => undefined);
+    }
+    if (end === "thread") {
+      new Worker("/wasm/missing/missing.js", { type: "module" });
+      return new Promise(() => undefined);
+    }
+    if (end.startsWith("helper")) {
+      const helperEnd = end === "helper-crash" ? "crash" : end === "helper-thread" ? "thread" : "finish";
+      const payloads = [0, 1, 2, 3].map((index) => (
+        { bytes, end: index === 3 ? helperEnd : "finish" } as const
+      ));
+      await context.map("e2e.register", payloads);
+      estimates.push(context.availableBytes ?? null);
+    }
+    return estimates;
+  },
+  "e2e.workerId": async () => async (index: number): Promise<{ index: number; worker: string }> => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return { index, worker: self.location.href };
+  },
+  "e2e.helperCount": async () => async (
+    payload: { count: number; maxWorkers: number },
+    context: TaskContext,
+  ): Promise<{ order: number[]; workers: string[] }> => {
+    const indices = Array.from({ length: payload.count }, (_, index) => index);
+    const results = await context.map("e2e.workerId", indices, () => [], payload.maxWorkers);
+    return { order: results.map(({ index }) => index), workers: results.map(({ worker }) => worker) };
   },
   "e2e.geos": async () => (await import("./e2e_geos")).runGeosCheck,
   /** Leaves an unfinished file open until its Worker is stopped. */

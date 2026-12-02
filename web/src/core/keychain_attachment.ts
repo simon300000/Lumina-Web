@@ -1,0 +1,210 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Ported from Lumina-Layers (Lumina Studio) core/keychain_attachment.py @ ec3df716
+// https://github.com/lumina-layer-studio/Lumina-Layers
+//
+// Places keychain loops in artwork millimetres. Call initGeos() first.
+// Not ported yet: vector_keychain_body (it needs vector_structure) and validate_keychain_export (it needs
+// trimesh).
+
+import type { ImageArray } from "../lib/types";
+import {
+  type Geometry,
+  GeometryCollection,
+  MultiPoint,
+  Point,
+  Polygon,
+  box,
+  convexHull,
+  getParts,
+  nearestPoints,
+  scale,
+  translate,
+  unionAll,
+} from "../wasm/geos";
+import { KeychainPlacementError } from "./errors";
+import { KEYCHAIN_JOINT_INSET_MM, keychainLoopFootprint } from "./geometry_utils";
+import { checkTaskCancelled } from "./task_cancellation";
+
+const CLEARANCE_EPSILON_MM = 1e-5;
+const EDGES_PER_BATCH = 2048;
+
+type Bounds = readonly [number, number, number, number];
+type XY = [x: number, y: number];
+
+export class LoopProfile {
+  readonly width: number;
+  readonly length: number;
+  readonly hole: number;
+  readonly angle: number;
+
+  constructor(width: number, length: number, hole: number, angle: number) {
+    this.width = width;
+    this.length = length;
+    this.hole = hole;
+    this.angle = angle;
+  }
+
+  footprint(): Polygon {
+    return keychainLoopFootprint(this.width, this.length, this.hole, 0, 0, this.angle);
+  }
+}
+
+function presetTarget([x0, y0, x1, y1]: Bounds, preset: string): Point {
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  const cornerInset = Math.min(2 * KEYCHAIN_JOINT_INSET_MM, (x1 - x0) / 2);
+  switch (preset) {
+    case "top-left": return new Point(x0 + cornerInset, y1);
+    case "top-right": return new Point(x1 - cornerInset, y1);
+    case "left-center": return new Point(x0, cy);
+    case "right-center": return new Point(x1, cy);
+    case "bottom-center": return new Point(cx, y0);
+    default: return new Point(cx, y1);
+  }
+}
+
+const localBounds = (point: Point, radius: number): Bounds =>
+  [point.x - radius, point.y - radius, point.x + radius, point.y + radius];
+
+/**
+ * The translations for which a convex profile touches the body: body ⊕ (-profile). The reflected profile is
+ * swept along every edge, and the body is added at one of its corners. This keeps bays and holes.
+ */
+function contactRegion(body: Geometry, shape: Polygon): Geometry {
+  if (body.isEmpty || shape.isEmpty) return new GeometryCollection();
+  const kernel: XY[] = [];
+  const outline = shape.rings[0];
+  for (let i = 0; i < outline.length - 2; i += 2) kernel.push([-outline[i], -outline[i + 1]]);
+
+  const pieces: Geometry[] = [translate(body, kernel[0][0], kernel[0][1])];
+  for (const polygon of getParts(getParts(body))) {
+    if (!(polygon instanceof Polygon)) continue;
+    for (const ring of polygon.rings) {
+      const edges = ring.length / 2 - 1;
+      for (let start = 0; start < edges; start += EDGES_PER_BATCH) {
+        checkTaskCancelled();
+        const swept: MultiPoint[] = [];
+        for (let edge = start; edge < Math.min(edges, start + EDGES_PER_BATCH); edge++) {
+          const corners: XY[] = [];
+          for (const end of [edge, edge + 1]) {
+            for (const [x, y] of kernel) corners.push([ring[end * 2] + x, ring[end * 2 + 1] + y]);
+          }
+          swept.push(new MultiPoint(corners));
+        }
+        pieces.push(unionAll(convexHull(swept)));
+      }
+    }
+  }
+  return unionAll(pieces);
+}
+
+function seatLoop(body: Geometry, profile: LoopProfile, target: Point): XY {
+  const loop = profile.footprint();
+  const outer = new Polygon(loop.exterior);
+  const bore = new Polygon(loop.interiors[0]);
+  const occupiedBore = contactRegion(body, bore).buffer(CLEARANCE_EPSILON_MM);
+  // If these smaller outlines touch, the overlap contains a disk with a diameter of 0.4 mm, also at corners.
+  const radius = KEYCHAIN_JOINT_INSET_MM / 2;
+  const joint = contactRegion(body.buffer(-radius), outer.buffer(-radius) as Polygon);
+  let viable = joint.difference(occupiedBore);
+  if (viable.isEmpty) {
+    // A narrow feature may be too small for that disk. Keep the hole clear and overlap as much as possible.
+    const contact = contactRegion(body, outer);
+    viable = contact.buffer(-CLEARANCE_EPSILON_MM).difference(occupiedBore);
+    // The draft can still be edited when there is no place that keeps the hole clear.
+    if (viable.isEmpty) viable = joint.isEmpty ? contact : joint;
+  }
+  if (viable.isEmpty) throw KeychainPlacementError.detached();
+  const [anchor] = nearestPoints(viable, target);
+  return [anchor.x, anchor.y];
+}
+
+/** The anchor for a vector body. */
+export function solveVectorLoop(body: Geometry, profile: LoopProfile, preset: string): XY {
+  if (body.isEmpty) throw KeychainPlacementError.detached();
+  const target = presetTarget(body.bounds, preset);
+  // The nearest point of the body limits the search, also if the target is between separate islands.
+  const reach = Math.max(profile.width, profile.length);
+  const radius = target.distance(body) + 3 * reach;
+  return seatLoop(body.intersection(box(...localBounds(target, radius))), profile, target);
+}
+
+/** The polygon of all nonzero pixels, with its holes. `col` and `row` are the position of the first pixel. */
+export function rasterFootprint(mask: ImageArray, col: number, row: number): Geometry {
+  const { data, height, width } = mask;
+  const boxes: Polygon[] = [];
+  // Equal rows make one stripe, so that large areas need few boxes.
+  for (let top = 0, bottom: number; top < height; top = bottom) {
+    bottom = top + 1;
+    const start = top * width;
+    while (bottom < height) {
+      let same = true;
+      for (let x = 0; same && x < width; x++) same = !data[start + x] === !data[bottom * width + x];
+      if (!same) break;
+      bottom++;
+    }
+    for (let x = 0; x < width; x++) {
+      if (!data[start + x]) continue;
+      const left = x;
+      while (x < width && data[start + x]) x++;
+      // "0 -" because integers in Python have no -0
+      boxes.push(box(col + left, 0 - row - bottom, col + x, 0 - row - top));
+    }
+  }
+  return unionAll(boxes);
+}
+
+/** The anchor, and the center of the body, for a raster. Both use artwork millimetres. */
+export function solveRasterLoop(
+  mask: ImageArray,
+  pixelScaleX: number,
+  pixelScaleY: number,
+  profile: LoopProfile,
+  preset: string,
+): [anchor: XY, center: XY] {
+  const { data, height, width } = mask;
+  let [firstRow, lastRow, firstCol, lastCol] = [height, -1, width, -1];
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (!data[y * width + x]) continue;
+      firstRow = Math.min(firstRow, y);
+      lastRow = y;
+      firstCol = Math.min(firstCol, x);
+      lastCol = Math.max(lastCol, x);
+    }
+  }
+  if (lastRow < 0) throw KeychainPlacementError.detached();
+
+  const bounds: Bounds = [
+    firstCol * pixelScaleX, (height - lastRow - 1) * pixelScaleY,
+    (lastCol + 1) * pixelScaleX, (height - firstRow) * pixelScaleY,
+  ];
+  const target = presetTarget(bounds, preset);
+  const reach = Math.max(profile.width, profile.length);
+  let radius = 3 * reach;
+  let body: Geometry = new GeometryCollection();
+  for (;;) {
+    checkTaskCancelled();
+    const [left, bottom, right, top] = localBounds(target, radius);
+    const c0 = Math.max(0, Math.floor(left / pixelScaleX));
+    const c1 = Math.min(width, Math.ceil(right / pixelScaleX));
+    const r0 = Math.max(0, height - Math.ceil(top / pixelScaleY));
+    const r1 = Math.min(height, height - Math.floor(bottom / pixelScaleY));
+    const localWidth = Math.max(0, c1 - c0);
+    const localHeight = Math.max(0, r1 - r0);
+    const local = new Uint8Array(localWidth * localHeight);
+    for (let y = 0; y < localHeight; y++) {
+      const from = (r0 + y) * width + c0;
+      local.set(data.subarray(from, from + localWidth), y * localWidth);
+    }
+    if (local.some((value) => value !== 0)) {
+      const geometry = rasterFootprint({ data: local, height: localHeight, width: localWidth, channels: 1 }, c0, r0);
+      body = translate(scale(geometry, pixelScaleX, pixelScaleY, [0, 0]), 0, height * pixelScaleY);
+      if (radius >= target.distance(body) + 2 * reach) break;
+    }
+    if (r0 === 0 && c0 === 0 && r1 === height && c1 === width) break;
+    radius *= 2;
+  }
+  const center: XY = [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2];
+  return [seatLoop(body, profile, target), center];
+}
