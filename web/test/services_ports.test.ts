@@ -70,14 +70,19 @@ describe("wirePorts()", () => {
     expect(typeof systemPorts().heightmapLoadAndValidate).toBe("function");
     expect(typeof systemPorts().prepareBrowserPreview).toBe("function");
     expect(getPrintPhotoCodec()).toBeTruthy();
-    // threemf, preview_resources, lutcore and registry are not in main yet.
+    // threemf: printers, machine registry and templates.
     for (const name of ["listPrinterProfiles", "supportedSlicers", "defaultSlicerId", "loadMachineRegistry",
-      "machineRegistryAssetExists", "resolveInstalledBedModel", "templates", "validatePreviewContext",
+      "resolveInstalledBedModel", "templates"] as const) {
+      expect(systemPorts()[name], name).toBeTruthy();
+    }
+    expect(systemPorts().defaultSlicerId).toBe("BambuStudio");
+    expect(typeof loadTemplate).toBe("function");
+    // services, preview_resources, lutcore and registry are not in main yet.
+    for (const name of ["machineRegistryAssetExists", "validatePreviewContext",
       "registerPreviewResourceUpload", "registerPreviewForArtifact"] as const) {
       expect(() => systemPorts()[name], name).toThrow(NotImplementedError);
     }
     expect(() => getLutPath("x")).toThrow(NotImplementedError);
-    expect(() => loadTemplate("x")).toThrow(NotImplementedError);
     expect(() => contributionDeps.getLutPath).toThrow(NotImplementedError);
   });
 });

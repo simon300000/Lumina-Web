@@ -70,8 +70,11 @@ export function wirePorts(): void {
     resolveInstalledBedModel: (profile) => resolveInstalledBedModel(profile as DeviceProfile),
     templates: {
       listTemplates: () => listTemplates(),
-      importTemplate: async (payload, name, options) =>
-        (await importTemplate(payload, name, options)) as Record<string, unknown> & { id: string },
+      importTemplate: async (payload, name, options) => {
+        // The import reads the project with fatcat, which this Worker loads on first use.
+        await (await import("../wasm/fatcat")).loadFatcat();
+        return (await importTemplate(payload, name, options)) as Record<string, unknown> & { id: string };
+      },
       deleteTemplate: (templateId) => deleteTemplate(templateId),
     },
   });
