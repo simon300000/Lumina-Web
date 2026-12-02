@@ -18,6 +18,7 @@ import { activeRequests, fileRegistry, sessionStore, workerPool } from "./depend
 import { resourceLoadException, toHttpException } from "./errors";
 import { startFeedbackCleanup } from "./feedback_assembler";
 import { serveFile } from "./file_response";
+import { router as calibrationRouter } from "./routers/calibration";
 import { router as contributionsRouter } from "./routers/contributions";
 import { router as converterRouter } from "./routers/converter";
 import { createE2eRouter } from "./routers/e2e";
@@ -145,6 +146,7 @@ const ROUTERS: APIRouter[] = [
   converterRouter,
   projectsRouter,
   feedbackRouter,
+  calibrationRouter,
   fiveColorRouter,
   healthRouter,
   lutRouter,
