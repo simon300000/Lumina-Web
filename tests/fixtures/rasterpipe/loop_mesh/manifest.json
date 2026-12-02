@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_loop_mesh.py",
+ "source": "Upstream ec3df716 results for synthetic input",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 481461,
+   "sha256": "f54345b5bce4b5b62af4bdcd771d4167dec58bd81d2d5585e2073dec42572680"
+  },
+  "cases.json": {
+   "bytes": 43629,
+   "sha256": "7b6c9a9cb312c968ccbf837b8dd745f1d51275f97c5803a821af9ac918979043"
+  }
+ }
+}

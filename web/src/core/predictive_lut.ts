@@ -12,6 +12,7 @@
 // Upstream caches model packages and recipe files by path for the life of the process; here they are read each
 // time, so a replaced file is not served from a stale cache.
 import { LUTMetadata, getSupportedModes, isPredictiveLut } from "../config/lut_metadata";
+import { decodeUtf8 } from "../lib/utf8";
 import { OverflowError, PyTypeError, ValueError } from "../engine/errors";
 import { pyInt, pyStr, pyTypeName } from "../lib/py_builtins";
 import { PyFloat } from "../lib/python_json";
@@ -170,7 +171,7 @@ async function loadNativePackageModes(packagePath: string): Promise<Map<string, 
 
 async function loadNativeRecipeModes(recipePath: string): Promise<Map<string, PredictiveModeRuntime>> {
   // Not yet Python's UnicodeDecodeError for invalid UTF-8: the shared decoder is not in main.
-  const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await readNativeFile(recipePath));
+  const text = decodeUtf8(await readNativeFile(recipePath));
   const runtimePackage = buildRecipeRuntimePayload(lutJsonLoads(text));
   return loadPredictiveModes(new LUTMetadata({
     extensions: new Map([["runtime_package", runtimePackage]]), capabilities: ["predictive_match"],

@@ -59,6 +59,7 @@ pybind11_add_module(
   MODULE
   src/bindings.cpp
   src/coordinate_projection.cpp
+  src/coordinate_projection_bindings.cpp
   src/geometry_kernel.cpp
   src/paint_command.cpp
   src/result.cpp
@@ -111,6 +112,7 @@ pybind11_add_module(
   _lumina_svg_compensation
   MODULE
   src/hole_compensation.cpp
+  src/hole_compensation_bindings.cpp
 )
 target_link_libraries(_lumina_svg_compensation PRIVATE Clipper2)
 target_compile_options(

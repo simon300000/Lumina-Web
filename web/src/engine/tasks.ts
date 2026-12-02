@@ -49,6 +49,8 @@ export const TASKS = {
   "feedback.hash": async () => (await import("../api/workers/feedback_worker")).hashFiles,
   "feedback.proof_of_work": async () => (await import("../api/workers/feedback_worker")).solveProofOfWork,
   ...e2eTasks,
+  "file_bridge.heicToPng": async () => (await import("../api/workers/file_bridge_workers")).workerHeicToPng,
+  "file_bridge.rawToPng": async () => (await import("../api/workers/file_bridge_workers")).workerRawToPng,
   "vectorizer.run": async () => (await import("../api/workers/vectorizer_workers")).workerVectorize,
   "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
   "system.validate_heightmap": async () => (await import("../api/workers/system_images")).validateHeightmap,

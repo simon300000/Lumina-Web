@@ -974,6 +974,147 @@
   "error": "Can't export empty scenes!"
  },
  {
+  "name": "scene metadata",
+  "metadata": {
+   "layered_coordinate_domain": {
+    "origin": [
+     0.0,
+     -2.5
+    ],
+    "scale": 1,
+    "unit": "mm"
+   },
+   "_private": 1,
+   "certified": true,
+   "gltf_extensions": {
+    "EXT_example": {
+     "a": 1.5
+    }
+   }
+  },
+  "geometry": [
+   {
+    "geom": "Red",
+    "node": "Red",
+    "vertices": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      10,
+      0,
+      0
+     ],
+     [
+      10,
+      20,
+      0
+     ],
+     [
+      0,
+      20,
+      0
+     ],
+     [
+      0,
+      0,
+      1.5
+     ],
+     [
+      10,
+      0,
+      1.5
+     ],
+     [
+      10,
+      20,
+      1.5
+     ],
+     [
+      0,
+      20,
+      1.5
+     ]
+    ],
+    "faces": [
+     [
+      0,
+      2,
+      1
+     ],
+     [
+      0,
+      3,
+      2
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      4,
+      6,
+      7
+     ],
+     [
+      0,
+      1,
+      5
+     ],
+     [
+      0,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      6
+     ],
+     [
+      1,
+      6,
+      5
+     ],
+     [
+      2,
+      3,
+      7
+     ],
+     [
+      2,
+      7,
+      6
+     ],
+     [
+      3,
+      0,
+      4
+     ],
+     [
+      3,
+      4,
+      7
+     ]
+    ],
+    "metadata": {
+     "gltf_extensions": {
+      "EXT_mesh": {
+       "b": [
+        1,
+        2
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "glb": "Z2xURgIAAABIBAAAPAMAAEpTT057InNjZW5lIjowLCJzY2VuZXMiOlt7ImV4dHJhcyI6eyJsYXllcmVkX2Nvb3JkaW5hdGVfZG9tYWluIjp7Im9yaWdpbiI6WzAuMCwtMi41XSwic2NhbGUiOjEsInVuaXQiOiJtbSJ9LCJjZXJ0aWZpZWQiOnRydWV9LCJub2RlcyI6WzBdfV0sImFzc2V0Ijp7InZlcnNpb24iOiIyLjAiLCJnZW5lcmF0b3IiOiJodHRwczovL2dpdGh1Yi5jb20vbWlrZWRoL3RyaW1lc2gifSwiYWNjZXNzb3JzIjpbeyJjb21wb25lbnRUeXBlIjo1MTI1LCJ0eXBlIjoiU0NBTEFSIiwiYnVmZmVyVmlldyI6MCwiY291bnQiOjM2LCJtYXgiOls3XSwibWluIjpbMF19LHsiY29tcG9uZW50VHlwZSI6NTEyNiwidHlwZSI6IlZFQzMiLCJieXRlT2Zmc2V0IjowLCJidWZmZXJWaWV3IjoxLCJjb3VudCI6OCwibWF4IjpbMTAuMCwyMC4wLDEuNV0sIm1pbiI6WzAuMCwwLjAsMC4wXX1dLCJtZXNoZXMiOlt7Im5hbWUiOiJSZWQiLCJleHRyYXMiOnt9LCJwcmltaXRpdmVzIjpbeyJhdHRyaWJ1dGVzIjp7IlBPU0lUSU9OIjoxfSwiaW5kaWNlcyI6MCwibW9kZSI6NH1dLCJleHRlbnNpb25zIjp7IkVYVF9tZXNoIjp7ImIiOlsxLDJdfX19XSwiZXh0ZW5zaW9ucyI6eyJFWFRfZXhhbXBsZSI6eyJhIjoxLjV9fSwibm9kZXMiOlt7Im5hbWUiOiJSZWQiLCJtZXNoIjowfV0sImV4dGVuc2lvbnNVc2VkIjpbIkVYVF9leGFtcGxlIiwiRVhUX21lc2giXSwiYnVmZmVycyI6W3siYnl0ZUxlbmd0aCI6MjQwfV0sImJ1ZmZlclZpZXdzIjpbeyJidWZmZXIiOjAsImJ5dGVPZmZzZXQiOjAsImJ5dGVMZW5ndGgiOjE0NH0seyJidWZmZXIiOjAsImJ5dGVPZmZzZXQiOjE0NCwiYnl0ZUxlbmd0aCI6OTZ9XX0gICDwAAAAQklOAAAAAAACAAAAAQAAAAAAAAADAAAAAgAAAAQAAAAFAAAABgAAAAQAAAAGAAAABwAAAAAAAAABAAAABQAAAAAAAAAFAAAABAAAAAEAAAACAAAABgAAAAEAAAAGAAAABQAAAAIAAAADAAAABwAAAAIAAAAHAAAABgAAAAMAAAAAAAAABAAAAAMAAAAEAAAABwAAAAAAAAAAAAAAAAAAAAAAIEEAAAAAAAAAAAAAIEEAAKBBAAAAAAAAAAAAAKBBAAAAAAAAAAAAAAAAAADAPwAAIEEAAAAAAADAPwAAIEEAAKBBAADAPwAAAAAAAKBBAADAPw=="
+ },
+ {
   "name": "postprocessor",
   "postprocessor": "sort",
   "geometry": [
