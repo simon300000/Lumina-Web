@@ -533,6 +533,10 @@ test("documents with text elements are only listed", () => {
  *   with the real OpenCV module (gradients: random/27, 45, 161, 197, 200, 204, 284, 297, 304, 324, 343). With the
  *   inputs of the reference, every gradient of these runs gives the same image, indexes, contours and shapes. With
  *   the results of the reference's sin/cos/tan/atan2 (legacy_svg_sources.test.ts) all 19 runs have no difference.
+ *   Those 19 runs are not known differences: they are listed in UNRESOLVED below.
+ * - stroke expansion (`expand: true`): VectorProcessor.expand_stroke_to_fill defaults to False and no product code
+ *   sets it to True; expanded strokes only reach the product through surface artwork. In the main flow
+ *   (`expand: false`) only damaged/bad_number and viewport/use_symbol_transform differ among the documents.
  * The last test checks that exactly these cases differ. With `-t` it can fail, because it uses the results of the
  * tests above. Without OpenCV, cases that were skipped are not expected to differ.
  */
@@ -657,8 +661,10 @@ const KNOWN_DIFFERENCES: Record<string, readonly string[]> = {
 /**
  * UNRESOLVED (not known differences, not passed; main decides): the 19 random runs that only run with the real OpenCV
  * module (gradients). They can change the number of parts (7 runs), boundaries by up to about 0.01 mm and areas by up
- * to about 0.04 mm2; the colours and the area of each colour stay the same. Cause found in legacysvg-cv 08525b9f: the
- * last bits of sin/cos/tan/atan2 (see the comment above). Listed separately until main accepts or rejects them.
+ * to about 0.04 mm2; in the runs compared the colours stay the same and the area of each colour changes by up to about
+ * 3e-5 (relative), but the effect on the colours and areas of the final model has not been analysed. Cause found in
+ * legacysvg-cv 08525b9f: the last bits of sin/cos/tan/atan2 (see the comment above). Not passed and not known
+ * differences; listed separately until main accepts or rejects them.
  */
 const UNRESOLVED: Record<string, readonly string[]> = {
   "random": [
