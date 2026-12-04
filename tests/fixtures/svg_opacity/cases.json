@@ -1,0 +1,284 @@
+{
+ "files": [
+  {
+   "name": "plain",
+   "result": false
+  },
+  {
+   "name": "opacity_attr",
+   "result": true
+  },
+  {
+   "name": "opacity_one",
+   "result": false
+  },
+  {
+   "name": "opacity_negative",
+   "result": false
+  },
+  {
+   "name": "opacity_nan",
+   "result": false
+  },
+  {
+   "name": "opacity_exponent",
+   "result": true
+  },
+  {
+   "name": "opacity_spaces",
+   "result": true
+  },
+  {
+   "name": "opacity_hex_text",
+   "result": false
+  },
+  {
+   "name": "opacity_underscore",
+   "result": true
+  },
+  {
+   "name": "opacity_important",
+   "result": true
+  },
+  {
+   "name": "fill_opacity_percent",
+   "result": true
+  },
+  {
+   "name": "fill_opacity_percent_space",
+   "result": true
+  },
+  {
+   "name": "fill_opacity_100_percent",
+   "result": false
+  },
+  {
+   "name": "stroke_opacity_zero",
+   "result": true
+  },
+  {
+   "name": "style_attr",
+   "result": true
+  },
+  {
+   "name": "style_upper",
+   "result": true
+  },
+  {
+   "name": "style_opaque",
+   "result": false
+  },
+  {
+   "name": "hex4_partial",
+   "result": true
+  },
+  {
+   "name": "hex4_opaque",
+   "result": false
+  },
+  {
+   "name": "hex4_bad",
+   "result": false
+  },
+  {
+   "name": "hex8_partial",
+   "result": true
+  },
+  {
+   "name": "hex8_opaque",
+   "result": false
+  },
+  {
+   "name": "hex8_plus",
+   "result": true
+  },
+  {
+   "name": "hex8_space",
+   "result": true
+  },
+  {
+   "name": "hex8_bad",
+   "result": false
+  },
+  {
+   "name": "hex6",
+   "result": false
+  },
+  {
+   "name": "rgba_comma",
+   "result": true
+  },
+  {
+   "name": "rgba_opaque",
+   "result": false
+  },
+  {
+   "name": "rgb_slash",
+   "result": false
+  },
+  {
+   "name": "hsla_slash",
+   "result": true
+  },
+  {
+   "name": "rgba_no_alpha",
+   "result": false
+  },
+  {
+   "name": "rgba_word_boundary",
+   "result": false
+  },
+  {
+   "name": "rgba_in_style",
+   "result": true
+  },
+  {
+   "name": "namespaced_attr",
+   "result": true
+  },
+  {
+   "name": "stylesheet_class",
+   "result": true
+  },
+  {
+   "name": "stylesheet_unused",
+   "result": false
+  },
+  {
+   "name": "stylesheet_child",
+   "result": false
+  },
+  {
+   "name": "stylesheet_star",
+   "result": true
+  },
+  {
+   "name": "stylesheet_compound",
+   "result": true
+  },
+  {
+   "name": "stylesheet_compound_miss",
+   "result": false
+  },
+  {
+   "name": "stylesheet_two_ids",
+   "result": false
+  },
+  {
+   "name": "stylesheet_list",
+   "result": true
+  },
+  {
+   "name": "stylesheet_empty_selector",
+   "result": false
+  },
+  {
+   "name": "stylesheet_cdata",
+   "result": true
+  },
+  {
+   "name": "stylesheet_opaque",
+   "result": false
+  },
+  {
+   "name": "stylesheet_tag_on_svg",
+   "result": true
+  },
+  {
+   "name": "malformed",
+   "result": false
+  },
+  {
+   "name": "empty",
+   "result": false
+  },
+  {
+   "name": "not_svg",
+   "result": false
+  },
+  {
+   "name": "missing",
+   "result": false
+  }
+ ],
+ "modes": [
+  [
+   "5-Color Extended",
+   true
+  ],
+  [
+   "5-color extended",
+   true
+  ],
+  [
+   "4-Color (RYBW)",
+   false
+  ],
+  [
+   "6-Color",
+   false
+  ],
+  [
+   "Extended 5 Color",
+   true
+  ],
+  [
+   "",
+   false
+  ],
+  [
+   null,
+   false
+  ]
+ ],
+ "fallback": [
+  [
+   "opacity_attr.svg",
+   "5-Color Extended",
+   "vector",
+   true
+  ],
+  [
+   "plain.svg",
+   "5-Color Extended",
+   "vector",
+   false
+  ],
+  [
+   "opacity_attr.svg",
+   "4-Color (RYBW)",
+   "vector",
+   false
+  ],
+  [
+   "opacity_attr.svg",
+   "5-Color Extended",
+   "high-fidelity",
+   false
+  ],
+  [
+   "opacity_attr.svg",
+   "5-Color Extended",
+   null,
+   false
+  ],
+  [
+   "missing.svg",
+   "5-Color Extended",
+   "vector",
+   false
+  ],
+  [
+   null,
+   "5-Color Extended",
+   "vector",
+   false
+  ],
+  [
+   "opacity_attr.png",
+   "5-Color Extended",
+   "vector",
+   false
+  ]
+ ]
+}
