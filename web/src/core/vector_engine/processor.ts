@@ -9,14 +9,12 @@
 // parse_warnings and _last_image_vectorizer_bounds). The mesh (block B) reads the fields marked "mesh". Tell the
 // mesh owner before changing one of them.
 //
-// Not ported yet, and raising VectorNotPortedError instead: the dynamic material projection of replacements (and
-// the dynamic layer count of MaterialVectorMatcher), and the hue-aware matcher (hue_weight > 0).
 // `_build_small_shape_match_overrides` has no caller upstream and is not ported.
 
 import { ColorSystem } from "../../config/color_system.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
 import { getLogger } from "../../api/structured_logging.ts";
-import { ImportError, ValueError } from "../../engine/errors.ts";
+import { AttributeError, ImportError, ValueError } from "../../engine/errors.ts";
 import { LUTManager } from "../../utils/lut_manager.ts";
 import { buildPalettePreviewColors } from "../pipeline/preview_color_utils.ts";
 import * as svgCore from "../../wasm/svg_core.ts";
@@ -48,7 +46,8 @@ import { type LegacyProcessor, parseSvg } from "./legacy_parse.ts";
 import { isVectorHandledError } from "./legacy_normalize.ts";
 import { loadParseClipCacheArtifact } from "./parse_clip_cache.ts";
 import {
-  normaliseVectorReplacementInput, rematchStaticVectorReplacementRecords, replacementSourceColorsToSolve,
+  normaliseVectorReplacementInput, projectDynamicReplacementTargets, rematchStaticVectorReplacementRecords,
+  replacementSourceColorsToSolve,
 } from "./replacements.ts";
 import { ColorReplacementManager } from "../color_replacement.ts";
 
@@ -66,7 +65,7 @@ export interface VectorColorMatcher {
   /** `LuminaImageProcessor._rgb_to_lab`: OpenCV's 8-bit Lab of (N, 3) uint8 RGB, as float64. */
   _rgb_to_lab(rgb: Uint8Array): Float64Array;
   /** Only with hue_weight > 0. */
-  hue_matcher?: unknown;
+  hue_matcher?: VectorHueMatcher | null;
   /** Only a material archive (MaterialVectorMatcher, core/vector_matchers.ts) has these. */
   color_conf?: Record<string, unknown>;
   slot_names?: string[];
@@ -84,7 +83,7 @@ export interface VectorColorMatcher {
 /** The matcher of a LUT-backed LuminaImageProcessor (web/src/core/image_processing.ts). */
 export function lutMatcher(processor: {
   cv: OpenCV; lut_rgb: LutColors; ref_stacks: MaterialMatrix; lut: { lut_lab: Float64Array; kdtree: VectorColorMatcher["kdtree"] };
-  lut_path: string | undefined; hue_matcher: unknown;
+  lut_path: string | undefined; hue_matcher: VectorHueMatcher | null | undefined;
 }): VectorColorMatcher {
   return {
     lut_rgb: processor.lut_rgb,
@@ -99,6 +98,11 @@ export function lutMatcher(processor: {
 
 /** A not-yet-ported step. A plain Error on purpose: no Python-style handler may catch it and go on. */
 export class VectorNotPortedError extends Error {}
+
+/** The slice of HueAwareColorMatcher (core/color_matching_hue_aware.ts) that _match_lut_index_for_rgb uses. */
+export interface VectorHueMatcher {
+  matchColorsBatch(inputRgb: Uint8Array): ArrayLike<number>;
+}
 
 export interface AnalyzeSvgOptions {
   /** `loadNativeModule(threads)`; null when svg-core is unavailable (then the legacy parser is used). */
@@ -467,9 +471,27 @@ export class VectorProcessor implements LegacyProcessor {
     const { byMatched, bySource, legacy } = normaliseVectorReplacementInput(rematched);
     const dynamicReplacementProjection = Boolean((byMatched.size || bySource.size)
       && matcher.solve_for_clipped_shapes !== undefined && matcher.dynamic_layer_count_enabled);
+    let matchedShapes: MatchedShape[];
     if (dynamicReplacementProjection && clippedShapes.length) {
-      throw new VectorNotPortedError("the dynamic material projection of replacements is not ported yet");
-    }
+      // A replacement names a palette match: establish it from the original geometry, project every matching
+      // shape to its target, then solve the final table (which owns the metadata and the KDTree).
+      let solveStarted = now();
+      await matcher.solve_for_clipped_shapes!(clippedShapes, { scaleFactor });
+      stageTimings.material_solve_s = (stageTimings.material_solve_s as number) + (now() - solveStarted);
+      const preflightInput = this.withNearFillMatchQueries(clippedShapes);
+      const preflightMatched = this.matchColors(preflightInput, null, numChannels, numLayers);
+      const [matchInputShapes, projectedCount] = projectDynamicReplacementTargets(
+        preflightInput, preflightMatched, byMatched, bySource);
+      if (projectedCount) {
+        solveStarted = now();
+        await matcher.solve_for_clipped_shapes!(matchInputShapes, { scaleFactor });
+        stageTimings.material_solve_s = (stageTimings.material_solve_s as number) + (now() - solveStarted);
+        // The final match_color already is the exact target: no palette remap after the final lookup.
+        matchedShapes = this.matchColors(matchInputShapes, null, numChannels, numLayers);
+      } else {
+        matchedShapes = preflightMatched;
+      }
+    } else {
     let replacementManager: ColorReplacementManager | null = null;
     if (legacy.size) {
       try {
@@ -504,7 +526,8 @@ export class VectorProcessor implements LegacyProcessor {
       }
     }
     const matchInput = this.withNearFillMatchQueries(clippedShapes);
-    const matchedShapes = this.matchColors(matchInput, replacementManager, numChannels, numLayers);
+    matchedShapes = this.matchColors(matchInput, replacementManager, numChannels, numLayers);
+    }
 
     if (stageTimings.geometry_backend !== "native" && !this.svg_hole_compensation_enabled) {
       clippedShapes.forEach((item, index) => {
@@ -650,10 +673,21 @@ export class VectorProcessor implements LegacyProcessor {
       if (exactIndex !== null) return [Math.trunc(exactIndex), 0.0];
     }
     const queryLab = matcher._rgb_to_lab(Uint8Array.from(queryRgb));
-    if (matcher.hue_matcher !== undefined && matcher.hue_matcher !== null) {
-      throw new VectorNotPortedError("the hue-aware matcher of analyze_svg (hue_weight > 0) is not ported yet");
+    const hueMatcher = matcher.hue_matcher;
+    if (hueMatcher !== undefined && hueMatcher !== null) {
+      const lutIdx = Math.trunc(Number(hueMatcher.matchColorsBatch(Uint8Array.from(queryRgb))[0]));
+      const lutLab = matcher.lut_lab;
+      if (lutLab === undefined) throw new AttributeError("object has no attribute 'lut_lab'");
+      // np.linalg.norm of the 3-vector: sqrt of the sum of squares, summed in order.
+      let sum = 0;
+      for (let i = 0; i < 3; i += 1) {
+        const d = queryLab[i]! - lutLab[3 * lutIdx + i]!;
+        sum += d * d;
+      }
+      return [lutIdx, Math.sqrt(sum)];
     }
-    if (matcher.kdtree === null) throw new VectorNotPortedError("a LUT without a KDTree is not supported here");
+    // The original calls self.img_processor.kdtree.query: None has no attribute 'query'.
+    if (matcher.kdtree === null) throw new AttributeError("'NoneType' object has no attribute 'query'");
     const { distances, indices } = matcher.kdtree.query(queryLab);
     return [indices[0]!, distances[0]!];
   }

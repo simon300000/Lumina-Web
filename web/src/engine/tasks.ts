@@ -55,6 +55,7 @@ export const TASKS = {
   "converter.preview": async () => (await import("../api/workers/converter_workers")).workerGeneratePreview,
   "converter.model": async () => (await import("../api/workers/converter_workers")).workerGenerateModel,
   "converter.puzzle_piece": async () => (await import("../api/workers/converter_workers_extra")).submitPuzzleWorker,
+  "converter.batch_item": async () => (await import("../api/workers/converter_workers_extra")).workerBatchConvertItem,
   "converter.model_surface": async () =>
     (await import("../api/workers/converter_workers")).workerGenerateModelSurfaceOverlay,
   "converter.preview_glb": async () => (await import("../api/workers/converter_workers")).workerBuildPreviewGlb,
