@@ -84,7 +84,7 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
   let modelingMode = required(ctx, "modeling_mode");
   const materialSource = ctx.material_source ?? "lut";
 
-  if (shouldUseOpacitySafeSvgRasterFallback(imagePath, colorMode, modelingMode)) {
+  if (await shouldUseOpacitySafeSvgRasterFallback(imagePath, colorMode, modelingMode)) {
     modelingMode = "high-fidelity";
     ctx.modeling_mode = modelingMode;
     ctx.svg_vector_opacity_fallback = true;

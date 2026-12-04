@@ -1,0 +1,207 @@
+{
+ "generator": "gen_svg_opacity.py",
+ "source": "synthetic SVG files written by tools/oracle/gen_svg_opacity.py",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 3699,
+   "sha256": "b3f0b581eedb6f0f3e0e3d69d452f45720f628de29cd44129a6455a388b86a4d"
+  },
+  "svg/empty.svg": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "svg/fill_opacity_100_percent.svg": {
+   "bytes": 132,
+   "sha256": "e8d3c7d3cefb66cb3481c69c8d6ecbcc3f23866a7a7452fc4d777595a062aedc"
+  },
+  "svg/fill_opacity_percent.svg": {
+   "bytes": 131,
+   "sha256": "ad0261985f3850f2cc286cfe533cf8b800218900509ba3310f06ce1dd3bda444"
+  },
+  "svg/fill_opacity_percent_space.svg": {
+   "bytes": 132,
+   "sha256": "32531c65dbebe395c7be0fff3b48ce333d144a0769788149b61911a5d9494b3a"
+  },
+  "svg/hex4_bad.svg": {
+   "bytes": 125,
+   "sha256": "e32fea662d7d9cfd878876340fb5dfd54598bbc89a1f114ea3b790c0e7f8bafc"
+  },
+  "svg/hex4_opaque.svg": {
+   "bytes": 125,
+   "sha256": "09f89ebb279a777846f487ad57230fd3bdc771a9e347f2a222ff695b09da0c4e"
+  },
+  "svg/hex4_partial.svg": {
+   "bytes": 125,
+   "sha256": "f9cd15b7612f7a709a05616e9fb68e71f2a41f552c4663a4b04a7cb8893325e9"
+  },
+  "svg/hex6.svg": {
+   "bytes": 127,
+   "sha256": "80ed82b12ef7ede57541a07770b6e5e5ef32231cab709ceb479a882cf66eea66"
+  },
+  "svg/hex8_bad.svg": {
+   "bytes": 129,
+   "sha256": "c190964af09f03fe1450750375e6c236d5aa02f31b6e36a6a1c2a7b271d86600"
+  },
+  "svg/hex8_opaque.svg": {
+   "bytes": 129,
+   "sha256": "125a4935435d97bab05e5cec3f6831ebe529c8d03d90a9f5fb943486b536820d"
+  },
+  "svg/hex8_partial.svg": {
+   "bytes": 129,
+   "sha256": "0dbacfb22f06ba6d59d20c6ac344130201e01086c3ed32ec878c51b509e88caf"
+  },
+  "svg/hex8_plus.svg": {
+   "bytes": 129,
+   "sha256": "720a030fdb2577f25f843fdf73fdff73a9c52fef6b5fb65b64d04b6f7daea16a"
+  },
+  "svg/hex8_space.svg": {
+   "bytes": 129,
+   "sha256": "7c5037d61b8cdcb23ce70788852ba5b2b2e7a2f29c29f409d93450446e4e500c"
+  },
+  "svg/hsla_slash.svg": {
+   "bytes": 144,
+   "sha256": "b1abd7b4b3a5f5a938073fe5fe97da5f5e302e4f3ef637639481f5fa4a546a07"
+  },
+  "svg/malformed.svg": {
+   "bytes": 67,
+   "sha256": "65476f8a7dab4d9eba434ed1f86fd639b76ce118ce460182d1de09cba6de4c52"
+  },
+  "svg/namespaced_attr.svg": {
+   "bytes": 150,
+   "sha256": "8830c6a9f9cd7fafa597b35a9a3735b06ae1696e5b0a71df9617c070f3ade8bd"
+  },
+  "svg/not_svg.svg": {
+   "bytes": 6,
+   "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03"
+  },
+  "svg/opacity_attr.svg": {
+   "bytes": 141,
+   "sha256": "f0516348031119e8227081c7bc1d3357feed749057a95982329ebe0093dac33c"
+  },
+  "svg/opacity_exponent.svg": {
+   "bytes": 127,
+   "sha256": "6e02b28d8cb8855d8e1d2482b0908ad244eb3a572be656e6e46ede75f3ccb7fd"
+  },
+  "svg/opacity_hex_text.svg": {
+   "bytes": 126,
+   "sha256": "4639ec775ecc12f9f04cd87b1f98778f8f06f8511eac1d60ac9cb6c40cea8aaf"
+  },
+  "svg/opacity_important.svg": {
+   "bytes": 137,
+   "sha256": "5c49b9ad7264db301bca4d36898bcb8b0affde54cd5ee7e4375bf1ae2ca216ac"
+  },
+  "svg/opacity_nan.svg": {
+   "bytes": 126,
+   "sha256": "20fb8b64d67f851def0fc1a66069b1cc4a9b269e0cb5adc704cf207611575287"
+  },
+  "svg/opacity_negative.svg": {
+   "bytes": 127,
+   "sha256": "b3a4aa8f9e8b67f8deacdb722776cc0dcdef0b59fad1833c98cb9d4572c9996d"
+  },
+  "svg/opacity_one.svg": {
+   "bytes": 139,
+   "sha256": "6c8521141a0e3324d8a2ea1d0430247359b22dee4cd707692340f4a1f44ad880"
+  },
+  "svg/opacity_spaces.svg": {
+   "bytes": 130,
+   "sha256": "85ab23f693db490f7fb0df159b109693cde6aa0702783982018dac9ae8480da7"
+  },
+  "svg/opacity_underscore.svg": {
+   "bytes": 128,
+   "sha256": "66b5e784d0bfd6eae36478a577440c0a0583fca9a8d48b0bef2a3907112d4a36"
+  },
+  "svg/plain.svg": {
+   "bytes": 127,
+   "sha256": "80ed82b12ef7ede57541a07770b6e5e5ef32231cab709ceb479a882cf66eea66"
+  },
+  "svg/rgb_slash.svg": {
+   "bytes": 138,
+   "sha256": "eb44b4d4235ec5e39f8704a75495fe0e1f88f814dc9ee89df460ae277b74951d"
+  },
+  "svg/rgba_comma.svg": {
+   "bytes": 140,
+   "sha256": "b11e25ad29b64fecc39c43fe7bf37246d5a6fe1408eedaea253ddccd06fd3451"
+  },
+  "svg/rgba_in_style.svg": {
+   "bytes": 144,
+   "sha256": "eb636d8c8ff8f21e0173de1eb3a17a1f39b215d303c7ae9578e139abc4cf0317"
+  },
+  "svg/rgba_no_alpha.svg": {
+   "bytes": 133,
+   "sha256": "e2bdabd00353b8dc09852ee28a605385d00875236e646bdbc22e69a79af70d05"
+  },
+  "svg/rgba_opaque.svg": {
+   "bytes": 135,
+   "sha256": "63b8c1f147d205fc447c24331b5460596954ac45b6659da8f34b370a4671f59b"
+  },
+  "svg/rgba_word_boundary.svg": {
+   "bytes": 136,
+   "sha256": "9f8f92a2f27a565fcaea5f4cde4cce5754ba8d713e565136a96b24e563c9b2e6"
+  },
+  "svg/stroke_opacity_zero.svg": {
+   "bytes": 145,
+   "sha256": "98c9aa387bf4f7e6819743becdc47469e9d3741d6c5a47d330c19e8ba76bcbd8"
+  },
+  "svg/style_attr.svg": {
+   "bytes": 152,
+   "sha256": "b99ab07e8f826e3a642766327af33fbe99cde3e9e89628a0c441018afa635b9d"
+  },
+  "svg/style_opaque.svg": {
+   "bytes": 163,
+   "sha256": "004f67d8bc6b20dd67df2a66320b6a3121b0507ae54ec2d2325fca81ca3f1040"
+  },
+  "svg/style_upper.svg": {
+   "bytes": 139,
+   "sha256": "72ef8865bdbeb615a3cb6db731eb1297e48339576f34ce753334f809b5465bc7"
+  },
+  "svg/stylesheet_cdata.svg": {
+   "bytes": 159,
+   "sha256": "6afe35e41e82b5b7a80d9ea7eff6424d938631543892fd5afd729fb36b834cc4"
+  },
+  "svg/stylesheet_child.svg": {
+   "bytes": 158,
+   "sha256": "78bcfe654c05a890055a572bafb72eece5bc53ebcea55175c78f91948e79bef5"
+  },
+  "svg/stylesheet_class.svg": {
+   "bytes": 162,
+   "sha256": "e4a69af545937f10bff2aa926afb21dc06d6566328ca849dae2df651fa002fdd"
+  },
+  "svg/stylesheet_compound.svg": {
+   "bytes": 174,
+   "sha256": "f62f447f054fa4e4a318aecd050498fc693dcafcc9f61f410e9ff8ab1d7ed257"
+  },
+  "svg/stylesheet_compound_miss.svg": {
+   "bytes": 174,
+   "sha256": "a0a02f7c57e2bf34274b0a15cf4e50046cd0fcfdaf725cc8ad39368827c3d25a"
+  },
+  "svg/stylesheet_empty_selector.svg": {
+   "bytes": 143,
+   "sha256": "d114e79c7a3116c08425434a801d834b625da635e7d6204694eb632b8edca4b8"
+  },
+  "svg/stylesheet_list.svg": {
+   "bytes": 167,
+   "sha256": "2e70aceb41eb7390735e4af2af6a7b7f4f3fe84f895aefadfea723445aa68e1e"
+  },
+  "svg/stylesheet_opaque.svg": {
+   "bytes": 146,
+   "sha256": "eb9ff35139e71fec2c0c15f730e4df8065e06f2748962e5181ca1ce7cb508ded"
+  },
+  "svg/stylesheet_star.svg": {
+   "bytes": 144,
+   "sha256": "d93721e3129cc44df31849c0737e866989b4f9adaba693f57919a0e24cc81cef"
+  },
+  "svg/stylesheet_tag_on_svg.svg": {
+   "bytes": 147,
+   "sha256": "b8cf249713946fdaf16faa0bb2e1079656b58fd822f5facf833c7e8955b3e46b"
+  },
+  "svg/stylesheet_two_ids.svg": {
+   "bytes": 157,
+   "sha256": "a8b04ea77edff650a4205ddd410b7ad6930db27792473c6f2d543673a163435d"
+  },
+  "svg/stylesheet_unused.svg": {
+   "bytes": 157,
+   "sha256": "56e82020ea637fda919b8ee52ab7a1d94bd304bef8d6e67d2a5b3da8dd44a0b9"
+  }
+ }
+}
