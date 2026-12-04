@@ -77,6 +77,26 @@ test("an uploaded LUT image goes from preview to a 3MF download", async ({ page,
   const groups = await apiJson<{ status: string }>(page, "GET", `/api/convert/gradient-groups/${sessionId}`);
   expect(groups.status).toBe("ok");
 
+  // The editor project of this session restores the preview parameters of a new preview of the same image.
+  const editor = await page.evaluate(async (sid) => {
+    const response = await fetch(`/api/convert/editor-project/${sid}`);
+    const body = new Uint8Array(await response.arrayBuffer());
+    return { status: response.status, bytes: [...body], text: response.ok ? "" : new TextDecoder().decode(body) };
+  }, sessionId);
+  expect(editor.status, editor.text).toBe(200);
+  const restored = await postForm(page, "/api/convert/preview", {
+    image: "", source_kind: "legacy_single", lut_name: lutName, color_mode: COLOR_MODE, target_width_mm: "30",
+    modeling_mode: "high-fidelity", quantize_colors: "8", project_editor: editor.bytes,
+  });
+  expect(restored.status, restored.text).toBe(200);
+  const wrongMode = await postForm(page, "/api/convert/preview", {
+    image: "", source_kind: "legacy_single", lut_name: lutName, color_mode: COLOR_MODE, target_width_mm: "12",
+    modeling_mode: "vector", quantize_colors: "8", project_editor: editor.bytes,
+  });
+  expect(wrongMode).toEqual({
+    status: 422, text: '{"detail":"Project edit source or mode does not match the current preview"}',
+  });
+
   // The segmented GLB preview is built in the background.
   let glb: { status: string; glb_url?: string | null } = { status: "pending" };
   for (const started = Date.now(); glb.status === "pending" && Date.now() - started < 120_000;) {

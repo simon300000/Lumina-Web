@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_s03_projection.py",
+ "source": "Upstream ec3df716 results for synthetic input (fixed seed) and the rybw4 fixture LUT",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 12484,
+   "sha256": "bd9772813075a510fd833864c2196efd1a8c99c79b52b756b509c975c66584a9"
+  },
+  "cases.json": {
+   "bytes": 53423,
+   "sha256": "d7a23a1bbea6b9bdfc0dbb722d15634aee02746604aee70a4a3b30cf0a737dd7"
+  }
+ }
+}

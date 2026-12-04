@@ -54,7 +54,7 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
   }
   quantizeColors = clampQuantizeColors(quantizeColors);
 
-  if (shouldUseOpacitySafeSvgRasterFallback(imagePath, colorMode, modelingMode)) {
+  if (await shouldUseOpacitySafeSvgRasterFallback(imagePath, colorMode, modelingMode)) {
     modelingMode = "high-fidelity";
     ctx.modeling_mode = modelingMode;
     ctx.svg_vector_opacity_fallback = true;

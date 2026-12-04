@@ -829,7 +829,7 @@ async function tryBuildAnalyticVectorGlb(
   if (!payload.ownsVectorSource || typeof artifactPath !== "string" || !artifactPath) decline("source_unavailable");
   if (typeof provenance !== "string") decline("source_unavailable");
   // Every module the quick path uses must be initialised in this Worker first.
-  const [cv] = await Promise.all([loadOpenCV(), initGeos(), initEarcut()]);
+  const [cv] = await Promise.all([loadOpenCV(), initGeos(), initEarcut(), initManifold()]);
   let native: NativeSvgModule | null = null;
   try {
     native = await loadNativeModule(context?.threads ?? 1);
