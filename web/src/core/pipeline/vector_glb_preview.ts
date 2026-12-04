@@ -7,15 +7,20 @@
 // build_vector_quick_preview_parts and export_vector_quick_preview_glb, with the buffer postprocessor of the V2
 // exporters (_optimize_v2_glb_buffers). Also _vector_backing_rgba of async_glb.
 //
-// Not ported: the V1 and V2 exporters and the scene-reuse exporter (no product caller in the Web), and the
-// manifold3d fallback of _mesh_from_analytic_extrusion for a polygon that earcut cannot extrude into a
-// watertight prism: it raises NotPortedError, so the caller falls back to the ordinary preview GLB.
+// Not ported: the V1 and V2 exporters and the scene-reuse exporter (no product caller in the Web).
+// A polygon that earcut cannot extrude into a watertight prism (for example a hole that touches the shell at a point)
+// takes the fallback of _mesh_from_analytic_extrusion: _mesh_from_extrusion_v2 with
+// s11_glb_preview._build_color_extruded_mesh_v2 (rasterio rasterize/shapes and the Manifold 3.5.5 WASM; call
+// initManifold() first). Upstream composes several components with CrossSection.compose / Manifold.compose; here
+// they are one EvenOdd CrossSection (the same region), so a mask of several components may be triangulated
+// differently.
 
+import { getLogger } from "../../api/structured_logging.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
 import { AttributeError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors.ts";
 import { rint } from "../../lib/np_round.ts";
 import { PyFloat, pyJsonDumps, toNumber } from "../../lib/python_json.ts";
-import { shapes as rioShapes } from "../../lib/rasterio_features.ts";
+import { type Affine, type PolygonRings, rasterize as rioRasterize, shapes as rioShapes } from "../../lib/rasterio_features.ts";
 import { distanceTransformIndices } from "../../lib/label.ts";
 import { PBRMaterial, Scene, TextureVisuals, Trimesh } from "../../lib/trimesh.ts";
 import { type GltfAccessor, type GltfBufferItems, type GltfTree, exportSceneGlb } from "../../lib/trimesh_gltf.ts";
@@ -25,6 +30,7 @@ import {
   type Geometry, type MaybeGeometry, MultiPolygon, Polygon, ShapelyError, box, getNumCoordinates, makeValid,
   scale as shapelyScale, translate as shapelyTranslate, unionAll, withSTRtree,
 } from "../../wasm/geos.ts";
+import { CrossSection, type Manifold } from "../../wasm/manifold.ts";
 import type { OpenCV } from "../../wasm/opencv.ts";
 import type { NativeSvgModule } from "../native_svg_adapter.ts";
 import type { SvgCoordinateDomain } from "../svg_coordinate_domain.ts";
@@ -46,6 +52,9 @@ const QUICK_PREVIEW_MAX_SHAPES = 20_000;
 const QUICK_PREVIEW_MAX_COORDINATES = 4_000_000;
 const QUICK_PREVIEW_MAX_SIMPLIFY_MM = 0.008;
 const ANALYTIC_MIN_AREA_MM2 = 1e-12;
+const ANALYTIC_TOPOLOGY_FALLBACK_PIXELS_PER_MM = 10.0;
+// The fallback logs as upstream's s11_glb_preview kernel does.
+const log = getLogger("core.pipeline.s11_glb_preview");
 
 export type VectorPreviewRole = "color" | "backing" | "outline" | "auxiliary";
 export type VectorPreviewFallbackReason =
@@ -695,8 +704,153 @@ const isAnalyticFallbackError = (error: unknown): boolean =>
   !(error instanceof NotPortedError) && [AttributeError, PyTypeError, ValueError, RuntimeError, RangeError]
     .some((type) => error instanceof type);
 
+/**
+ * `_mesh_from_extrusion_v2` (without face colours): the footprints rasterized at `pixelsPerMm` (all_touched), the
+ * mask extruded by `buildColorExtrudedMeshV2` in pixel units, then scaled to millimetres between zMin and zMax.
+ */
+function meshFromExtrusionV2(rawFootprints: readonly Geometry[], zMin: number, zMax: number, pixelsPerMm: number): Trimesh {
+  const footprints = rawFootprints.map((footprint) => validGeometry(footprint)).filter((g) => g !== null);
+  if (footprints.length === 0) throw new RuntimeError("V2 vector GLB extrusion has no valid footprints");
+  const bounds = footprints.map((footprint) => footprint.bounds);
+  const minx = Math.min(...bounds.map((b) => b[0]));
+  const miny = Math.min(...bounds.map((b) => b[1]));
+  const maxx = Math.max(...bounds.map((b) => b[2]));
+  const maxy = Math.max(...bounds.map((b) => b[3]));
+  const width = Math.max(1, Math.ceil((maxx - minx) * pixelsPerMm));
+  const height = Math.max(1, Math.ceil((maxy - miny) * pixelsPerMm));
+  const transform: Affine = [1.0 / pixelsPerMm, 0, minx, 0, -1.0 / pixelsPerMm, maxy];
+  const polygons: PolygonRings[] = footprints.flatMap((footprint) => polygonComponents(footprint)).map((p) => p.rings);
+  const mask = rioRasterize(polygons, width, height, transform);
+  if (!mask.some((v) => v !== 0)) throw new RuntimeError("V2 vector GLB footprint rasterized to an empty mask");
+  const zHeight = zMax - zMin;
+  if (zHeight <= 0) throw new RuntimeError("V2 vector GLB extrusion has non-positive height");
+  const totalLayers = Math.max(1, rint(zHeight * pixelsPerMm));
+  const mesh = buildColorExtrudedMeshV2(mask, width, height, totalLayers);
+  if (mesh === null) throw new RuntimeError("V2 vector GLB mesh kernel returned no mesh");
+  const vertices = Float64Array.from(mesh.vertices);
+  const zScale = zHeight / totalLayers;
+  for (let i = 0; i < vertices.length; i += 3) {
+    vertices[i] = vertices[i]! * (1.0 / pixelsPerMm) + minx;
+    vertices[i + 1] = vertices[i + 1]! * (1.0 / pixelsPerMm) + miny;
+    vertices[i + 2] = vertices[i + 2]! * zScale + zMin;
+  }
+  return new Trimesh(vertices, Uint32Array.from(mesh.faces));
+}
+
+/**
+ * `s11_glb_preview._build_color_extruded_mesh_v2` without face colours: the 4-connected regions of the mask
+ * (rasterio shapes, Y flipped so that image-up is world-up) extruded `totalLayers` high with Manifold, vertices sorted
+ * by x, y, z. Null on an empty mask or when Manifold fails.
+ */
+function buildColorExtrudedMeshV2(mask: Uint8Array, width: number, height: number, totalLayers: number): Trimesh | null {
+  if (!mask.some((v) => v !== 0)) return null;
+  const components: Float64Array[][] = [];
+  try {
+    for (const item of rioShapes(mask, width, height, { mask, connectivity: 4 })) {
+      if (item.value !== 1) continue;
+      const contours: Float64Array[] = [];
+      for (const ring of item.rings) {
+        let points = ring.length / 2;
+        if (points >= 2 && Math.abs(ring[0]! - ring[2 * points - 2]!) <= 1e-8 + 1e-5 * Math.abs(ring[2 * points - 2]!)
+          && Math.abs(ring[1]! - ring[2 * points - 1]!) <= 1e-8 + 1e-5 * Math.abs(ring[2 * points - 1]!)) points -= 1;
+        if (points < 3) continue;
+        const contour = ring.slice(0, 2 * points);
+        for (let i = 1; i < contour.length; i += 2) contour[i] = height - contour[i]!;
+        contours.push(contour);
+      }
+      if (contours.length) components.push(contours);
+    }
+  } catch (error) {
+    if (!(error instanceof Error)) throw error;
+    log.warning("rasterio.features.shapes failed", {
+      event: "glb_kernel_v2_polygonize_failed", error_type: error.name, error_message: error.message,
+    });
+    return null;
+  }
+  if (!components.length) return null;
+
+  const owned: Manifold[] = [];
+  const meshOf = (solid: Manifold) => {
+    const mesh = solid.toMesh();
+    const count = mesh.vertProperties.length / mesh.numProp;
+    const vertices = new Float64Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
+      for (let k = 0; k < 3; k += 1) vertices[3 * i + k] = mesh.vertProperties[i * mesh.numProp + k]!;
+    }
+    return { vertices, faces: mesh.triVerts };
+  };
+  try {
+    let data: { vertices: Float64Array; faces: Uint32Array } | null = null;
+    try {
+      const combined = new CrossSection(components.flat(), "EvenOdd").extrude(totalLayers);
+      owned.push(combined);
+      if (!combined.isEmpty()) data = meshOf(combined);
+    } catch (error) {
+      if (!(error instanceof Error)) throw error;
+      data = null;
+    }
+    if (data === null) {
+      const pieces: { vertices: Float64Array; faces: Uint32Array }[] = [];
+      for (const [componentIdx, contours] of components.entries()) {
+        let solid: Manifold;
+        try {
+          solid = new CrossSection(contours, "EvenOdd").extrude(totalLayers);
+          owned.push(solid);
+        } catch (error) {
+          if (!(error instanceof Error)) throw error;
+          log.warning("v2 kernel per-component extrude failed, aborting color", {
+            event: "glb_kernel_v2_no_manifolds", components: components.length, failed_component_index: componentIdx,
+            error_type: error.name, error_message: error.message.slice(0, 200), fallback_kernel: "shapely_v1",
+          });
+          return null;
+        }
+        if (solid.isEmpty()) {
+          log.warning("v2 kernel produced empty manifold for non-empty component", {
+            event: "glb_kernel_v2_no_manifolds", components: components.length, failed_component_index: componentIdx,
+            error_type: "EmptyManifold", error_message: "CrossSection.extrude returned an empty Manifold",
+            fallback_kernel: "shapely_v1",
+          });
+          return null;
+        }
+        pieces.push(meshOf(solid));
+      }
+      // Manifold.compose: the solids side by side, without a boolean.
+      let offset = 0;
+      const vertices = new Float64Array(pieces.reduce((total, piece) => total + piece.vertices.length, 0));
+      const faces = new Uint32Array(pieces.reduce((total, piece) => total + piece.faces.length, 0));
+      let faceAt = 0;
+      for (const piece of pieces) {
+        vertices.set(piece.vertices, offset * 3);
+        for (let i = 0; i < piece.faces.length; i += 1) faces[faceAt + i] = piece.faces[i]! + offset;
+        faceAt += piece.faces.length;
+        offset += piece.vertices.length / 3;
+      }
+      data = { vertices, faces };
+    }
+    if (data.vertices.length === 0 || data.faces.length === 0) return null;
+    return sortMeshVerticesSpatially(data.vertices, data.faces);
+  } finally {
+    for (const solid of owned) solid.delete();
+  }
+}
+
+/** `_sort_mesh_vertices_spatially_for_gzip`: vertices in np.lexsort((z, y, x)) order (stable), faces renumbered. */
+function sortMeshVerticesSpatially(vertices: Float64Array, faces: Uint32Array): Trimesh {
+  const count = vertices.length / 3;
+  const order = Array.from({ length: count }, (_v, i) => i).sort((a, b) =>
+    vertices[3 * a]! - vertices[3 * b]! || vertices[3 * a + 1]! - vertices[3 * b + 1]!
+    || vertices[3 * a + 2]! - vertices[3 * b + 2]! || a - b);
+  const inverse = new Uint32Array(count);
+  const sorted = new Float64Array(vertices.length);
+  order.forEach((from, to) => {
+    inverse[from] = to;
+    sorted.set(vertices.subarray(3 * from, 3 * from + 3), 3 * to);
+  });
+  return new Trimesh(sorted, faces.map((index) => inverse[index]!));
+}
+
 /** `_mesh_from_analytic_extrusion`: earcut prisms of the footprint polygons, without a pixel grid. */
-function meshFromAnalyticExtrusion(extrusion: VectorPreviewExtrusion): Trimesh {
+export function meshFromAnalyticExtrusion(extrusion: VectorPreviewExtrusion): Trimesh {
   const footprints = extrusion.footprints_validated
     ? extrusion.footprints
     : extrusion.footprints.map((footprint) => validGeometry(footprint)).filter((footprint) => footprint !== null);
@@ -716,8 +870,8 @@ function meshFromAnalyticExtrusion(extrusion: VectorPreviewExtrusion): Trimesh {
       }
     } catch (error) {
       if (!isAnalyticFallbackError(error)) throw error;
-      // Upstream extrudes this polygon on a 10 px/mm grid with manifold3d (_mesh_from_extrusion_v2).
-      throw new NotPortedError(`the manifold3d fallback of the analytic vector GLB extrusion (${String(error)})`);
+      meshes.push(meshFromExtrusionV2([polygon], extrusion.z_min, extrusion.z_max, ANALYTIC_TOPOLOGY_FALLBACK_PIXELS_PER_MM));
+      continue;
     }
     const vertices = Float64Array.from(piece.vertices);
     for (let i = 2; i < vertices.length; i += 3) vertices[i] = vertices[i]! * zHeight + extrusion.z_min;
