@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Time limits of uploads. They are NOT the same as upstream's, because `fetch` shows neither the connection nor
 // the upload progress. `timeouts.json` has results of upstream's real code and httpx
-// (`tools/oracle/gen_services_feedback_timeouts.py`). Tests named "differs" describe when the web version stops
-// earlier or later than upstream.
+// (`tools/oracle/gen_services_feedback_timeouts.py`). Tests named "known differences:" describe when the web version
+// stops earlier or later than upstream. The user decided (via the coordinator, 2026-12) to accept the upload limit that
+// grows with the body size at 16 KiB/s as a known difference. It is no longer marked as not passed, and the behavior
+// is unchanged. The last test checks that the list of known differences has not changed.
 import { type AddressInfo, type Server, type Socket, createServer } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resetEnv, setEnv } from "../src/api/environ";
@@ -98,12 +100,12 @@ describe("simulated network, with the default setting of 180 seconds", () => {
     expect(await simulate(0, {})).toEqual(timedOut(180_000));
   });
 
-  it("differs: without a body, connecting also uses the time for waiting", async () => {
+  it("known differences: without a body, connecting also uses the time for waiting", async () => {
     // Upstream allows 15 seconds for connecting and then 180 seconds for waiting.
     expect(await simulate(0, { headersMs: 10_000 + 175_000 })).toEqual(timedOut(180_000));
   });
 
-  it("differs: a connection that is never answered stops later than after 15 seconds", async () => {
+  it("known differences: a connection that is never answered stops later than after 15 seconds", async () => {
     expect(await simulate(0, {})).toEqual(timedOut(180_000));
     expect(await simulate(MIB, {})).toEqual(timedOut(180_000 + 64_000));
   });
@@ -111,7 +113,7 @@ describe("simulated network, with the default setting of 180 seconds", () => {
   it.each([
     // size, limit in seconds: 180 + size / 16 KiB
     [MIB, 244], [10 * MIB, 820], [100 * MIB, 6580], [1024 * MIB, 65_716],
-  ])("differs: %i bytes, a server or an upload that stops", async (size, seconds) => {
+  ])("known differences: %i bytes, a server or an upload that stops", async (size, seconds) => {
     // Upstream stops 180 seconds after the last progress. Here the limit starts with the request.
     expect(await simulate(size, {})).toEqual(timedOut(seconds * 1000));
   });
@@ -126,7 +128,7 @@ describe("simulated network, with the default setting of 180 seconds", () => {
     // size in MiB, speed in KiB/s, time of the upload, result. Upstream finishes all of them.
     [1, 8, 128, "ok"], [1, 5, 204.8, "ok"], [1, 4, 256, "stopped"], [10, 8, 1280, "stopped"],
     [10, 15, 682.667, "ok"], [100, 8, 12_800, "stopped"], [100, 15, 6826.667, "stopped"],
-  ])("differs: %i MiB at %i KiB/s", async (size, speed, seconds, result) => {
+  ])("known differences: %i MiB at %i KiB/s", async (size, speed, seconds, result) => {
     const upload = (size * MIB) / (speed * KIB) * 1000;
     expect(upload / 1000).toBeCloseTo(seconds, 3);
     expect(await simulate(size * MIB, { headersMs: upload })).toEqual(result === "ok"
@@ -227,7 +229,7 @@ describe("real connections", () => {
     },
   );
 
-  it.each(["upload_stalls", "no_response"])("differs: %s stops later, by the time for sending", async (kind) => {
+  it.each(["upload_stalls", "no_response"])("known differences: %s stops later, by the time for sending", async (kind) => {
     // Upstream: one second after the last progress.
     expect(timeouts.results.find(({ name }) => name === kind)!["longer_than_1.5_settings"]).toBe(false);
     setEnv(SETTING, "0.2");

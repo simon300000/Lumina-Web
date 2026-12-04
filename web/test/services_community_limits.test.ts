@@ -5,7 +5,9 @@
  * Reference and comparison rules: `tools/oracle/gen_services_community_limits.py`.
  *
  * A browser does not report upload progress, so uploads do NOT follow the original rule. The tests named
- * "differs" describe when the web version stops earlier or later.
+ * "known differences:" describe when the web version stops earlier or later. The user decided (via the coordinator,
+ * 2026-12) to accept this upload limit, which grows with the body size at 16 KiB/s, as a known difference. It is no
+ * longer marked as not passed. The behavior is unchanged. The last test checks that the list has not changed.
  */
 import { readFileSync } from "node:fs";
 import { type AddressInfo, type Server, type Socket, createServer } from "node:net";
@@ -127,7 +129,7 @@ describe("the timers of a request", () => {
     ["1 MB", 45_000, 1_000_000, 107_500],
     ["10 MB", 45_000, 10_000_000, 670_000],
     ["50 MiB", 45_000, 50 * 1024 * 1024, 3_321_800],
-  ])("differs: without reply headers, %s stops after the limit plus the upload time", async (_name, limit, size, expected) => {
+  ])("known differences: without reply headers, %s stops after the limit plus the upload time", async (_name, limit, size, expected) => {
     stubFetch();
     expect(await timeout({ idleTimeoutMs: limit, uploadMs: size / RATE })).toBe(expected);
   });
@@ -252,7 +254,7 @@ describe("transfers with a server on this machine", () => {
 
   const original = (wanted: string) => cases.find(({ name }) => name === wanted)!;
 
-  test("differs: an upload that is slower than assumed stops while it still makes progress", async () => {
+  test("known differences: an upload that is slower than assumed stops while it still makes progress", async () => {
     const { body_bytes, result } = original("upload_slow");
     expect(result).toBe("200");
     const slow = await send("upload_slow", body_bytes, LIMIT);
@@ -269,13 +271,13 @@ describe("transfers with a server on this machine", () => {
     expect(sent.time()).toBeGreaterThan(LIMIT * 3);
   });
 
-  test("differs: an upload continues after a pause that is longer than the limit", async () => {
+  test("known differences: an upload continues after a pause that is longer than the limit", async () => {
     const { body_bytes, result } = original("upload_pause");
     expect(result).toBe("WriteTimeout");
     expect(outcome(await (await send("upload_pause", body_bytes, PAUSE * 2)).result)).toBe("200");
   });
 
-  test("differs: after a fast upload, the wait for a reply also includes the unused upload time", async () => {
+  test("known differences: after a fast upload, the wait for a reply also includes the unused upload time", async () => {
     const { body_bytes, result } = original("no_answer_after_upload");
     expect(result).toBe("ReadTimeout");
     const sent = await send("no_answer_after_upload", body_bytes, PAUSE * 2);
