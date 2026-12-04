@@ -470,10 +470,22 @@ const DESCR: Record<string, string> = {
 
 /** numpy.save(): byte-identical to NumPy for C-contiguous little-endian arrays. */
 export function saveNpy(array: NpyArray): Uint8Array {
+  const [header, body] = saveNpyParts(array);
+  const out = new Uint8Array(header.length + body.length);
+  out.set(header);
+  out.set(body, header.length);
+  return out;
+}
+
+/**
+ * The bytes of saveNpy() as [header, data]. For numeric arrays the data is a view of `array.data` (no copy), so
+ * large arrays can be written in parts; it must not change until the bytes have been written.
+ */
+export function saveNpyParts(array: NpyArray): [Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>] {
   const { dtype, shape } = array;
   const count = shape.reduce((a, b) => a * b, 1);
   if (array.data.length !== count) throw new Error('npy data length ' + array.data.length + ' does not match shape ' + shape.join('x'));
-  let body: Uint8Array;
+  let body: Uint8Array<ArrayBuffer>;
   let descr: string;
   if (array.dtype === 'str') {
     const cps = array.data.map((s) => [...s].map((c) => c.codePointAt(0)!));
@@ -491,7 +503,7 @@ export function saveNpy(array: NpyArray): Uint8Array {
     descr = DESCR[dtype];
     if (!descr) throw new Error('cannot save dtype ' + dtype);
     const data = array.data;
-    body = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+    body = new Uint8Array(data.buffer as ArrayBuffer, data.byteOffset, data.byteLength);
   }
   const shapeText = '(' + shape.join(', ') + (shape.length === 1 ? ',' : '') + ')';
   let header = "{'descr': '" + descr + "', 'fortran_order': False, 'shape': " + shapeText + ', }';
@@ -499,13 +511,93 @@ export function saveNpy(array: NpyArray): Uint8Array {
   const hlen = header.length + 1;
   const pad = 64 - ((10 + hlen) % 64);
   header += ' '.repeat(pad) + '\n';
-  const out = new Uint8Array(10 + header.length + body.length);
-  out.set(MAGIC);
-  out[6] = 1;
-  new DataView(out.buffer).setUint16(8, header.length, true);
-  for (let i = 0; i < header.length; i++) out[10 + i] = header.charCodeAt(i);
-  out.set(body, 10 + header.length);
-  return out;
+  const head = new Uint8Array(10 + header.length);
+  head.set(MAGIC);
+  head[6] = 1;
+  new DataView(head.buffer).setUint16(8, header.length, true);
+  for (let i = 0; i < header.length; i++) head[10 + i] = header.charCodeAt(i);
+  return [head, body];
+}
+
+/**
+ * loadNpy() of a .npy that arrives in chunks of `size` bytes in all (for example a ZIP member). A C-order
+ * little-endian numeric array whose data fills the rest exactly is copied straight into its typed array; anything
+ * else is joined and given to loadNpy(), so results and errors are those of loadNpy().
+ */
+export async function loadNpyChunks(chunks: AsyncIterable<Uint8Array>, size: number): Promise<NpyArray> {
+  const iterator = chunks[Symbol.asyncIterator]();
+  const prefix: Uint8Array[] = [];
+  let prefixSize = 0;
+  const joinRest = async (): Promise<NpyArray> => {
+    for (let next = await iterator.next(); !next.done; next = await iterator.next()) {
+      prefix.push(next.value.slice());
+      prefixSize += next.value.length;
+    }
+    return loadNpy(joined());
+  };
+  const joined = () => {
+    const all = new Uint8Array(prefixSize);
+    let offset = 0;
+    for (const part of prefix) {
+      all.set(part, offset);
+      offset += part.length;
+    }
+    return all;
+  };
+  // Read until the header is complete (or the stream ends).
+  let needed = 12;
+  for (;;) {
+    if (prefixSize >= needed) {
+      const head = joined();
+      const major = head[6];
+      if (!MAGIC.every((b, i) => head[i] === b) || head[7] !== 0 || (major !== 1 && major !== 2)) return joinRest();
+      const view = new DataView(head.buffer);
+      const end = major === 1 ? 10 + view.getUint16(8, true) : 12 + view.getUint32(8, true);
+      if (prefixSize >= end) break;
+      needed = end;
+    }
+    const next = await iterator.next();
+    if (next.done) return joinRest();
+    prefix.push(next.value.slice());
+    prefixSize += next.value.length;
+  }
+  const head = joined();
+  let parsed: ParsedHeader;
+  try {
+    parsed = parseHeader(head, head[6]);
+  } catch {
+    return joinRest();
+  }
+  const { start, headerLen, shape, fortran, descr } = parsed;
+  const m = typeof descr === 'string' ? /^([<=|]?)([a-zA-Z?])(\d*)$/.exec(descr) : null;
+  const info = m ? (m[2] === '?' && !m[3] ? NUMERIC.b1 : NUMERIC[m[2] + m[3]]) : undefined;
+  const count = shape.reduce((a, b) => a * b, 1);
+  if (
+    !info || !info[2] || (fortran && shape.length > 1) || shape.some((x) => x < 0) ||
+    !Number.isSafeInteger(count) || start + headerLen + count * info[1] !== size
+  ) {
+    return joinRest();
+  }
+  const [dtype, itemSize, ctor] = info;
+  const buffer = new ArrayBuffer(count * itemSize);
+  const bytes = new Uint8Array(buffer);
+  let offset = 0;
+  const put = (chunk: Uint8Array) => {
+    if (offset + chunk.length > bytes.length) throw valueError('npy data is longer than its header says');
+    bytes.set(chunk, offset);
+    offset += chunk.length;
+  };
+  put(head.subarray(start + headerLen));
+  prefix.length = 0;
+  for (let next = await iterator.next(); !next.done; next = await iterator.next()) put(next.value);
+  if (offset !== bytes.length) {
+    throw valueError(
+      'Failed to read all data for array. Expected ' + pyRepr(parsed.shapeLit) + ' = ' + count + ' elements, could only read ' +
+        Math.floor(offset / itemSize) + ' elements. (file seems not fully written?)',
+    );
+  }
+  if (dtype === 'bool') for (let i = 0; i < bytes.length; i++) if (bytes[i] > 1) bytes[i] = 1;
+  return { dtype, shape, data: new ctor(buffer) } as NpyArray;
 }
 
 /** numpy.lib.npyio.NpzFile with lazily decoded members. */

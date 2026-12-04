@@ -20,7 +20,7 @@ import { type NpyArray, loadNpy } from "../lib/npy";
 import { type JsonValue, PyFloat, compareCodePoints, pyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json";
 import { decodeUtf8 } from "../lib/utf8";
 import { openZipFile } from "../lib/zip_file";
-import { defaultCacheDirectory, pyEqual } from "./material_cache";
+import { defaultCacheDirectory, pyEqual, readNpyMember } from "./material_cache";
 import type { MaterialParams } from "./material_color_solver";
 import {
   buildDynamicCatalogCacheKey, metadataBytes, withDynamicCatalogKeyLock, writeCatalogPayloadUnlocked,
@@ -225,9 +225,9 @@ async function loadArtifact(
     let raw: NpyArray;
     let arrays: NpyArray[];
     try {
-      raw = loadNpy(await zip.read(members.get("metadata_json")!));
+      raw = await readNpyMember(zip, members.get("metadata_json")!);
       arrays = [];
-      for (const field of ARRAY_FIELDS) arrays.push(loadNpy(await zip.read(members.get(field)!)));
+      for (const field of ARRAY_FIELDS) arrays.push(await readNpyMember(zip, members.get(field)!));
     } catch (error) {
       // Member flags and methods can be corrupt despite a readable central directory.
       if (error instanceof NotImplementedError || error instanceof RuntimeError) return null;
