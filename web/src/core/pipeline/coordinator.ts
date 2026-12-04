@@ -74,9 +74,6 @@ export interface PipelineEnvironment {
 
 export type Step = (ctx: PipelineContext, env: PipelineEnvironment) => PipelineContext | Promise<PipelineContext>;
 
-const notPorted = (label: string, needs: string): Step => () => {
-  throw new NotPortedError(`${label} is not ported yet: it needs ${needs}`);
-};
 
 /** The errors that upstream catches and turns into ctx["error"]. */
 const isHandledError = (error: unknown): boolean =>
