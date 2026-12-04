@@ -95,7 +95,6 @@ const MAX_DYNAMIC_LAYER_COUNT = 30;
 /** No environment variables in the browser: the optional limits are unset. */
 const getEnv = (_name: string): string | undefined => undefined;
 
-const notPorted = (what: string): HTTPException => new HTTPException(501, `${what} is not ported to Lumina-Web yet`);
 
 function getLargeFormatSvgPreviewCacheMaxBytes(): number | null {
   const raw = getEnv(LARGE_FORMAT_SVG_PREVIEW_CACHE_MAX_BYTES_ENV);
