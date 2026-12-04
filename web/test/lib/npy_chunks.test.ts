@@ -30,7 +30,8 @@ function npyWithHeader(header: string, body: Uint8Array): Uint8Array {
 }
 
 describe("npy in parts", () => {
-  const big = new Float32Array(700_000).map((_, i) => Math.sin(i));
+  // 1.2 MB: more than one 1 MiB chunk of ZipFileWriter, kept small because deep equality of large arrays is slow.
+  const big = new Float32Array(300_000).map((_, i) => Math.sin(i));
   const arrays: Record<string, NpyArray> = {
     big: { dtype: "float32", shape: [big.length / 2, 2], data: big },
     recipes: { dtype: "uint8", shape: [5, 3], data: Uint8Array.from({ length: 15 }, (_, i) => i * 7) },
@@ -59,7 +60,7 @@ describe("npy in parts", () => {
         expect(await zip.read(name)).toEqual(saveNpy(array));
         expect(await loadMember(zip, name)).toEqual(loadNpy(saveNpy(array)));
       }
-    });
+    }, 30_000);
   }
 
   it("falls back to loadNpy for other layouts and for errors", async () => {
