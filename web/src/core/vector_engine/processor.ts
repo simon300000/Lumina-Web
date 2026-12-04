@@ -14,7 +14,7 @@
 import { ColorSystem } from "../../config/color_system.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
 import { getLogger } from "../../api/structured_logging.ts";
-import { ImportError, ValueError } from "../../engine/errors.ts";
+import { AttributeError, ImportError, ValueError } from "../../engine/errors.ts";
 import { LUTManager } from "../../utils/lut_manager.ts";
 import { buildPalettePreviewColors } from "../pipeline/preview_color_utils.ts";
 import * as svgCore from "../../wasm/svg_core.ts";
@@ -65,7 +65,7 @@ export interface VectorColorMatcher {
   /** `LuminaImageProcessor._rgb_to_lab`: OpenCV's 8-bit Lab of (N, 3) uint8 RGB, as float64. */
   _rgb_to_lab(rgb: Uint8Array): Float64Array;
   /** Only with hue_weight > 0. */
-  hue_matcher?: unknown;
+  hue_matcher?: VectorHueMatcher | null;
   /** Only a material archive (MaterialVectorMatcher, core/vector_matchers.ts) has these. */
   color_conf?: Record<string, unknown>;
   slot_names?: string[];
@@ -83,7 +83,7 @@ export interface VectorColorMatcher {
 /** The matcher of a LUT-backed LuminaImageProcessor (web/src/core/image_processing.ts). */
 export function lutMatcher(processor: {
   cv: OpenCV; lut_rgb: LutColors; ref_stacks: MaterialMatrix; lut: { lut_lab: Float64Array; kdtree: VectorColorMatcher["kdtree"] };
-  lut_path: string | undefined; hue_matcher: unknown;
+  lut_path: string | undefined; hue_matcher: VectorHueMatcher | null | undefined;
 }): VectorColorMatcher {
   return {
     lut_rgb: processor.lut_rgb,
@@ -98,6 +98,11 @@ export function lutMatcher(processor: {
 
 /** A not-yet-ported step. A plain Error on purpose: no Python-style handler may catch it and go on. */
 export class VectorNotPortedError extends Error {}
+
+/** The slice of HueAwareColorMatcher (core/color_matching_hue_aware.ts) that _match_lut_index_for_rgb uses. */
+export interface VectorHueMatcher {
+  matchColorsBatch(inputRgb: Uint8Array): ArrayLike<number>;
+}
 
 export interface AnalyzeSvgOptions {
   /** `loadNativeModule(threads)`; null when svg-core is unavailable (then the legacy parser is used). */
@@ -668,10 +673,21 @@ export class VectorProcessor implements LegacyProcessor {
       if (exactIndex !== null) return [Math.trunc(exactIndex), 0.0];
     }
     const queryLab = matcher._rgb_to_lab(Uint8Array.from(queryRgb));
-    if (matcher.hue_matcher !== undefined && matcher.hue_matcher !== null) {
-      throw new VectorNotPortedError("the hue-aware matcher of analyze_svg (hue_weight > 0) is not ported yet");
+    const hueMatcher = matcher.hue_matcher;
+    if (hueMatcher !== undefined && hueMatcher !== null) {
+      const lutIdx = Math.trunc(Number(hueMatcher.matchColorsBatch(Uint8Array.from(queryRgb))[0]));
+      const lutLab = matcher.lut_lab;
+      if (lutLab === undefined) throw new AttributeError("object has no attribute 'lut_lab'");
+      // np.linalg.norm of the 3-vector: sqrt of the sum of squares, summed in order.
+      let sum = 0;
+      for (let i = 0; i < 3; i += 1) {
+        const d = queryLab[i]! - lutLab[3 * lutIdx + i]!;
+        sum += d * d;
+      }
+      return [lutIdx, Math.sqrt(sum)];
     }
-    if (matcher.kdtree === null) throw new VectorNotPortedError("a LUT without a KDTree is not supported here");
+    // The original calls self.img_processor.kdtree.query: None has no attribute 'query'.
+    if (matcher.kdtree === null) throw new AttributeError("'NoneType' object has no attribute 'query'");
     const { distances, indices } = matcher.kdtree.query(queryLab);
     return [indices[0]!, distances[0]!];
   }
