@@ -342,7 +342,7 @@ test("redirects are not followed", async ({ page, site, mirror }) => {
   for (const path of [LUT_CATALOG, MATERIAL_CATALOG]) mirror.files.set(path, originals.get(path)!);
   await refreshCatalogs(page);
   for (const { path } of [lut, material]) redirect(path, originals.get(path)!);
-  expect(await installLut(page), "redirected LUT package").toMatchObject(lutError(502, /^Failed to download LUT package: /));
+  expect(await installLut(page), "redirected LUT package").toMatchObject(lutError(502, "LUT package download failed with status 302"));
   expect(await installMaterial(page, material), "redirected material package").toMatchObject(NETWORK_ERROR);
   expect(mirror.count(lut.path), "the LUT package was requested").toBeGreaterThan(0);
   expect(mirror.count(material.path), "the material package was requested").toBeGreaterThan(0);
@@ -749,14 +749,11 @@ test("only checks the catalogs at the start and every 6 hours, and never install
 });
 
 /**
- * KNOWN DIFFERENCE, NOT PASSED. Upstream raises an error for a redirected catalog even when an old catalog exists
- * (a 3xx response is not retryable). With `redirect: "error"` (plan 5.2) the browser cannot tell a redirect from a lost
- * connection, so the old catalog is returned. This test states the upstream behaviour and fails today. It only runs
- * with `LUMINA_KNOWN_DIFFERENCES=1` so that the normal suite stays usable; see handoff-registry.md.
+ * A redirected catalog is an error even when an old catalog exists (a 3xx response is not retryable), like upstream.
+ * This needs `redirect: "manual"`: with `"error"` (the plan text) the browser cannot tell a redirect from a lost
+ * connection and the old catalog would be returned. The user decided to deviate from the plan here.
  */
-// A skipped test must not start the browser, so the choice is made here.
-const knownDifference = process.env.LUMINA_KNOWN_DIFFERENCES ? test : test.skip;
-knownDifference("a redirected catalog is an error even when an old one exists (known difference)", async ({ page, site, mirror }) => {
+test("a redirected catalog is an error even when an old one exists", async ({ page, site, mirror }) => {
   const redirect = (path: string, target: Reply) => {
     mirror.files.set(`/moved${path}`, target);
     mirror.files.set(path, { status: 302, headers: { Location: `${mirror.url()}/moved${path}` } });

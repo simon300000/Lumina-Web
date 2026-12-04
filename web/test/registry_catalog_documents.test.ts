@@ -7,7 +7,7 @@
 // retry must be identical. Objects are compared by field. Requests of one step are compared sorted, because
 // upstream reads previews in threads. These cases are not compared, because a browser cannot cause them:
 // - ETag, If-None-Match and 304. The web version does not use them (plan 5.2), and the reference never sends an ETag.
-// - Redirects. `redirect: "error"` reports them as a ConnectError, like a connection failure.
+// - Redirects. `redirect: "manual"` reports them as a 302 HTTPStatusError (the browser hides the real status).
 // - Two causes of a timeout. When a server accepts the connection but does not answer, httpx raises ReadTimeout
 //   and the browser version ConnectTimeout. Both are retried. Only timeouts in the body are compared.
 // - Error texts of a failed connection come from the system or the browser. The mocks use the same texts.

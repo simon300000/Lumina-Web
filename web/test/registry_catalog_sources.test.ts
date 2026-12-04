@@ -5,7 +5,7 @@
 // Tolerance (set before any web result was seen): none. Every field must be identical, including error types and
 // error texts, the int or float type of numbers, and the text of the saved settings file. Objects are compared by
 // field. These cases are not compared, because a browser cannot cause them:
-// - Redirects with a Location header. `redirect: "error"` reports them as a ConnectError.
+// - Redirects with a Location header. `redirect: "manual"` gives an opaque redirect that is reported as a 302 HTTPStatusError.
 // - Environment variables. The reference runs without them.
 // - Settings that are not UTF-8 (the settings are text in IndexedDB), and raw SSL and socket errors.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -189,6 +189,18 @@ describe("http_client", () => {
       expect(error).toBeInstanceOf(errors.ValueError);
       expect(progress).toEqual([2, 5]);
       expect(state).toEqual({ pulled: 2, cancelled: true });
+    });
+
+    test("an opaque redirect is a non-retryable 3xx HTTPStatusError, like httpx", async () => {
+      const response = new Response(null, { status: 200 });
+      Object.defineProperty(response, "type", { value: "opaqueredirect" });
+      Object.defineProperty(response, "status", { value: 0 });
+      vi.stubGlobal("fetch", () => Promise.resolve(response));
+      const error = await http.publicGet(url).catch((reason: unknown) => reason);
+      expect(error).toBeInstanceOf(http.HTTPStatusError);
+      expect((error as http.HTTPStatusError).response.status_code).toBe(302);
+      expect((error as Error).message).toMatch(/^Redirect response '302 Found' for url /);
+      expect(retryable(error)).toBe(false);
     });
 
     test("an error of onResponse cancels the body and is not changed", async () => {

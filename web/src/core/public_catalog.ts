@@ -5,7 +5,7 @@
 /**
  * Read the portable public catalog without querying a Registry or GitHub API. Catalogs are small JSON indexes.
  * Previews and immutable packages stay separate. Static hosts never receive account credentials and redirects
- * remain forbidden (`redirect: "error"` in `http_client.publicGet`).
+ * remain forbidden (`redirect: "manual"` in `http_client.publicGet`, an error for a 3xx response).
  *
  * Differences from upstream: no `If-None-Match` is sent and no ETag is read (plan 5.2); after the 300 seconds the
  * browser checks the document itself with `cache: "no-cache"`. A document is read with `pyJsonLoads`, so floats
