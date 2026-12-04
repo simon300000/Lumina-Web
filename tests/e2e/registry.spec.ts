@@ -355,35 +355,51 @@ test("redirects are not followed", async ({ page, site, mirror }) => {
 /**
  * The mirror must have stopped soon after the app's limit.
  *
- * Firefox fails here: it does not stop the download of a cancelled `fetch` in a Worker that is controlled by a
- * service worker with a `fetch` listener, even if the listener ignores the request. `AbortController`,
- * `reader.cancel()` and `Worker.terminate()` make no difference. Without the listener, or in the page, it stops.
+ * What the app does is the same in every browser: `publicGet` throws at the first chunk over the limit and calls
+ * `reader.cancel()` (unit-tested with a mock body in `registry_catalog_sources.test.ts`). The app's error is returned
+ * while the mirror is still sending, so `sentAtReturn` (what the mirror had sent when the app's call returned) must
+ * be close to the limit in every browser.
+ *
+ * Firefox is different in what the mirror can see afterwards: it does not stop the download of a cancelled `fetch`
+ * in a Worker that is controlled by a service worker with a `fetch` listener, even if the listener ignores the
+ * request. `AbortController`, `reader.cancel()` and `Worker.terminate()` make no difference. Without the listener,
+ * or in the page, it stops. So the connection checks (closed early, aborted) only apply to other browsers.
  */
-async function expectStopped(mirror: Mirror, path: string, limit: number): Promise<void> {
+function sentNow(mirror: Mirror, path: string): number {
   const requests = mirror.requests.filter((request) => request.path === path);
   expect(requests, `${path} must be requested once`).toHaveLength(1);
+  return requests[0]!.sent;
+}
+
+async function expectStopped(mirror: Mirror, path: string, limit: number, sentAtReturn: number, browserName: string): Promise<void> {
+  const requests = mirror.requests.filter((request) => request.path === path);
+  expect(requests, `${path} must be requested once`).toHaveLength(1);
+  // Soft: a failed test shows the result of every download.
+  expect.soft(sentAtReturn, `${path}: ${sentAtReturn} bytes were sent when the app returned the error`).toBeLessThanOrEqual(limit + IN_FLIGHT_BYTES);
+  if (browserName === "firefox") return;
   await expect.poll(() => requests[0]!.done, { message: `${path}: the connection must close`, timeout: 30_000 }).toBe(true);
   const { sent, aborted } = requests[0]!;
   test.info().annotations.push({ type: "bytes sent", description: `${path}: ${(sent / MIB).toFixed(0)} MiB` });
-  // Soft: a failed test shows the result of every download.
   expect.soft(aborted, `${path}: the download must be aborted`).toBe(true);
   expect.soft(sent, `${path}: sent ${sent} of ${STREAM_BYTES} bytes`).toBeLessThanOrEqual(limit + IN_FLIGHT_BYTES);
 }
 
-test("stops reading a catalog at 8 MiB", async ({ page, site, mirror }) => {
+test("stops reading a catalog at 8 MiB", async ({ page, site, mirror, browserName }) => {
   for (const path of [LUT_CATALOG, MATERIAL_CATALOG]) {
     mirror.files.set(path, { stream: { bytes: STREAM_BYTES, contentLength: false } });
   }
   await openWithMirror(page, site, mirror.url());
   expect(await lutCatalog(page)).toMatchObject(lutError(502, "LUT catalog response is invalid"));
+  const lutSent = sentNow(mirror, LUT_CATALOG);
   expect((await materialCatalog(page)).status).toBe(422);
-  await expectStopped(mirror, LUT_CATALOG, 8 * MIB);
-  await expectStopped(mirror, MATERIAL_CATALOG, 8 * MIB);
+  const materialSent = sentNow(mirror, MATERIAL_CATALOG);
+  await expectStopped(mirror, LUT_CATALOG, 8 * MIB, lutSent, browserName);
+  await expectStopped(mirror, MATERIAL_CATALOG, 8 * MIB, materialSent, browserName);
 });
 
 for (const contentLength of [true, false]) {
   test(`stops downloading packages that are too large ${contentLength ? "with" : "without"} Content-Length`, async ({
-    page, site, mirror,
+    page, site, mirror, browserName,
   }) => {
     const [lut, material] = [makeLut(), makeMaterial()];
     publish(mirror, [lut], [material]);
@@ -392,10 +408,12 @@ for (const contentLength of [true, false]) {
     expect(await installLut(page)).toMatchObject(lutError(422, contentLength
       ? `LUT package exceeds maximum size: ${STREAM_BYTES} > ${256 * MIB}`
       : "LUT package bytes exceed package_bytes"));
+    const lutSent = sentNow(mirror, lut.path);
     expect(await installMaterial(page, material)).toMatchObject(PACKAGE_ERROR);
+    const materialSent = sentNow(mirror, material.path);
     expect(await library(page), "nothing is installed").toEqual({});
-    await expectStopped(mirror, lut.path, lut.package.length);
-    await expectStopped(mirror, material.path, contentLength ? 0 : 100 * MIB);
+    await expectStopped(mirror, lut.path, lut.package.length, lutSent, browserName);
+    await expectStopped(mirror, material.path, contentLength ? 0 : 100 * MIB, materialSent, browserName);
   });
 }
 
