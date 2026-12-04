@@ -1,0 +1,15 @@
+{
+ "generator": "gen_rasterpipe_archive_dynamic.py",
+ "source": "Upstream ec3df716 results on tests/fixtures/common inputs and synthetic materials",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 42468,
+   "sha256": "f2cc2de0f80621ce5a858efdf3136ec00e17b30726dfa72cab8f3ada29bc2fb0"
+  },
+  "cases.json": {
+   "bytes": 300783,
+   "sha256": "0c356d8dc4fe748053521b2684c9a990de9b943b32831bce3f6ab1a2a410a722"
+  }
+ }
+}
