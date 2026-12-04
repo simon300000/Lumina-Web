@@ -21,7 +21,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { beforeAll, describe, expect, test } from "vitest";
 import type { MaterialParams } from "../../src/core/material_color_solver.ts";
-import { NotPortedError } from "../../src/core/pipeline/not_ported.ts";
 import { run as runP03 } from "../../src/core/pipeline/p03_core_processing.ts";
 import { run as runS02 } from "../../src/core/pipeline/s02_image_processing.ts";
 import {
@@ -148,14 +147,6 @@ describe("P03 material-archive branch", () => {
     const ctx = await caseCtx(c.input);
     expect(await runP03(ctx, { cv })).toBe(ctx);
     compareCtx(ctx, c);
-  });
-
-  test("dynamic layer counts are not ported", async () => {
-    const ctx = {
-      material_source: "material_archive", image_path: "x.png", target_width_mm: 1, modeling_mode: "pixel",
-      quantize_colors: 4, _material_params: [ALL[0]], material_dynamic_layer_count_enabled: true,
-    };
-    await expect(runP03(ctx, { cv })).rejects.toThrow(NotPortedError);
   });
 });
 
