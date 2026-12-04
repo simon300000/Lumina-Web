@@ -40,6 +40,11 @@ export class Site {
   /** The ports of all sites of this process. They stay allowed in `LocalProxy`, as pages can outlive their server. */
   static readonly ports = new Set<number>();
   readonly requests: string[] = [];
+  /**
+   * Paths that fail on purpose: status 500, or a connection that is closed without an answer. This works for
+   * every client, also the service worker, which Playwright cannot intercept in Firefox and WebKit.
+   */
+  readonly failures = new Map<string, "status 500" | "aborted">();
   /** Keeps the same origin while the server is stopped. */
   private port = 0;
   private server: Server | null = null;
@@ -54,6 +59,15 @@ export class Site {
     this.server = createServer((request, response) => {
       const path = decodeURIComponent(new URL(request.url!, "http://localhost").pathname);
       this.requests.push(`${request.method} ${path}`);
+      const failure = this.failures.get(path);
+      if (failure === "aborted") {
+        request.socket.destroy();
+        return;
+      }
+      if (failure === "status 500") {
+        response.writeHead(500, { "Content-Type": "text/plain" }).end("error");
+        return;
+      }
       let file = join(this.directory, path === "/" ? "index.html" : path);
       if (!statSync(file, { throwIfNoEntry: false })?.isFile()) file = join(this.directory, "index.html");
       response.setHeader("Content-Type", MIME[extname(file)] ?? "application/octet-stream");

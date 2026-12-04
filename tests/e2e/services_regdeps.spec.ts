@@ -16,15 +16,12 @@ const expected = reference.cases.find((item) => item.name === "read_oserror")!;
 const REGISTRY = registryPath(E2E_DIST);
 
 for (const failure of ["status 500", "aborted"] as const) {
-  test(`printers fall back to the base list when registry.json cannot be downloaded (${failure})`, async ({ page, context, site }) => {
+  test(`printers fall back to the base list when registry.json cannot be downloaded (${failure})`, async ({ page, site }) => {
     await openApp(page, site);
-    let requested = 0;
-    // The site's own file, not an external service.
-    await context.route(`${site.url}${REGISTRY}`, async (route) => {
-      requested += 1;
-      if (failure === "aborted") await route.abort("failed");
-      else await route.fulfill({ status: 500, body: "error" });
-    });
+    // The site's own file, not an external service. The site fails it, because Playwright cannot route the
+    // requests of the service worker in Firefox and WebKit.
+    site.failures.set(REGISTRY, failure);
+    const before = site.requests.filter((request) => request === `GET ${REGISTRY}`).length;
     // Remove the copy that the service worker installed, then start a new engine.
     await page.evaluate(async (path) => {
       for (const name of await caches.keys()) {
@@ -41,6 +38,6 @@ for (const failure of ["status 500", "aborted"] as const) {
     expect({ status: printers.status, body: JSON.parse(printers.text) as unknown }).toEqual(expected.printers);
     const bed = await api(page, "GET", `/api/system/machine-registry/bed-model?${reference.bed_query}`);
     expect({ status: bed.status, body: JSON.parse(bed.text) as unknown }).toEqual(expected.bed_model);
-    expect(requested).toBeGreaterThan(0);
+    expect(site.requests.filter((request) => request === `GET ${REGISTRY}`).length).toBeGreaterThan(before);
   });
 }
