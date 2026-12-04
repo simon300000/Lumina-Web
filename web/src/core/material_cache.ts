@@ -27,14 +27,14 @@ import { fma } from "../lib/fma";
 import { CKDTree } from "../lib/kdtree";
 import { dot, mean } from "../lib/np_reduce";
 import { argpartitionRows, argsortRows, argsortStable, lexsort } from "../lib/np_sort";
-import { type NpyArray, loadNpy, saveNpy } from "../lib/npy";
+import { type NpyArray, loadNpyChunks, saveNpyParts } from "../lib/npy";
 import { pyBool, pyRepr, pyRound, pyTypeName } from "../lib/py_builtins";
 import { degrees, floatMod, numpySin, radians } from "../lib/py_math";
 import {
   type JsonValue, PyFloat, compareCodePoints, floatRepr, pyFloat, pyJsonDumps, pyJsonLoads,
 } from "../lib/python_json";
 import { decodeUtf8 } from "../lib/utf8";
-import { ZipFileWriter, openZipFile } from "../lib/zip_file";
+import { type ZipFile, ZipFileWriter, openZipFile } from "../lib/zip_file";
 import { COLOR_RGB2Lab, type OpenCV } from "../wasm/opencv";
 import {
   type ColorSuggestion, DEFAULT_SUGGEST_MIN_SPACING, DEFAULT_SUGGEST_TOP_K, MIN_LAYER_COUNT,
@@ -243,7 +243,8 @@ export async function writeCacheNpz(key: string, arrays: Record<string, NpyArray
   try {
     const zip = new ZipFileWriter((chunk) => writer.write(chunk));
     for (const [name, array] of Object.entries(arrays)) {
-      await zip.add(`${name}.npy`, new Blob([saveNpy(array) as Uint8Array<ArrayBuffer>]), "deflate");
+      // Header and a view of the data: no whole copy of the array (it can be over 1 GB).
+      await zip.add(`${name}.npy`, saveNpyParts(array), "deflate");
     }
     zip.finish();
   } catch (error) {
@@ -258,7 +259,7 @@ export async function writeCacheNpz(key: string, arrays: Record<string, NpyArray
 export class CacheNpz {
   readonly #names = new Map<string, string>();
 
-  private constructor(private readonly zip: Awaited<ReturnType<typeof openZipFile>>) {
+  private constructor(private readonly zip: ZipFile) {
     for (const name of zip.names) {
       this.#names.set(name.endsWith(".npy") ? name.slice(0, -4) : name, name);
       this.#names.set(name, name);
@@ -279,8 +280,18 @@ export class CacheNpz {
   async get(name: string): Promise<NpyArray> {
     const member = this.#names.get(name);
     if (member === undefined) throw new KeyError(`${name} is not a file in the archive`);
-    return loadNpy(await this.zip.read(member));
+    return readNpyMember(this.zip, member);
   }
+}
+
+/**
+ * `np.load` of one .npy member of a ZIP, decompressed straight into its typed array where possible
+ * (instead of joining the member, then copying its data out of it).
+ */
+export function readNpyMember(zip: ZipFile, member: string): Promise<NpyArray> {
+  let size = 0;
+  for (const entry of zip.entries) if (entry.name === member) size = entry.size;
+  return loadNpyChunks(zip.stream(member), size);
 }
 
 /** `npz_path.with_name(npz_path.stem + ".meta.json")`. */

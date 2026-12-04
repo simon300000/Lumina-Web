@@ -27,7 +27,7 @@ import { type ZipFile, openZipFile } from "../lib/zip_file";
 import type { OpenCV } from "../wasm/opencv";
 import {
   cacheFileExists, cacheMetaPathFor, defaultCacheDirectory, describeMaterial, findCacheRecord,
-  legacyMaterialEnumerationKey, newCacheId, pyEqual, writeCacheNpz,
+  legacyMaterialEnumerationKey, newCacheId, pyEqual, readNpyMember, writeCacheNpz,
 } from "./material_cache";
 import { HYBRID_CANDIDATE_ALGORITHM_VERSION } from "./material_candidate_cache";
 import { type MaterialParams, rgbToLab } from "./material_color_solver";
@@ -564,7 +564,7 @@ async function loadCatalogUnlocked(
     if (members.size !== PAYLOAD_FIELDS.length || !PAYLOAD_FIELDS.every((field) => members.has(field))) {
       corruption("dynamic catalog payload fields are invalid");
     }
-    const load = async (field: string) => loadNpy(await zip.read(members.get(field)!));
+    const load = (field: string) => readNpyMember(zip, members.get(field)!);
     const metadataRaw = await load("metadata_json");
     if (metadataRaw.dtype !== "uint8" || metadataRaw.shape.length !== 1) {
       corruption("dynamic catalog metadata_json encoding is invalid");
