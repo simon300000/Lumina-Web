@@ -9,8 +9,6 @@
 // parse_warnings and _last_image_vectorizer_bounds). The mesh (block B) reads the fields marked "mesh". Tell the
 // mesh owner before changing one of them.
 //
-// Not ported yet, and raising VectorNotPortedError instead: the dynamic material projection of replacements (and
-// the dynamic layer count of MaterialVectorMatcher), and the hue-aware matcher (hue_weight > 0).
 // `_build_small_shape_match_overrides` has no caller upstream and is not ported.
 
 import { ColorSystem } from "../../config/color_system.ts";
@@ -48,7 +46,8 @@ import { type LegacyProcessor, parseSvg } from "./legacy_parse.ts";
 import { isVectorHandledError } from "./legacy_normalize.ts";
 import { loadParseClipCacheArtifact } from "./parse_clip_cache.ts";
 import {
-  normaliseVectorReplacementInput, rematchStaticVectorReplacementRecords, replacementSourceColorsToSolve,
+  normaliseVectorReplacementInput, projectDynamicReplacementTargets, rematchStaticVectorReplacementRecords,
+  replacementSourceColorsToSolve,
 } from "./replacements.ts";
 import { ColorReplacementManager } from "../color_replacement.ts";
 
@@ -467,9 +466,27 @@ export class VectorProcessor implements LegacyProcessor {
     const { byMatched, bySource, legacy } = normaliseVectorReplacementInput(rematched);
     const dynamicReplacementProjection = Boolean((byMatched.size || bySource.size)
       && matcher.solve_for_clipped_shapes !== undefined && matcher.dynamic_layer_count_enabled);
+    let matchedShapes: MatchedShape[];
     if (dynamicReplacementProjection && clippedShapes.length) {
-      throw new VectorNotPortedError("the dynamic material projection of replacements is not ported yet");
-    }
+      // A replacement names a palette match: establish it from the original geometry, project every matching
+      // shape to its target, then solve the final table (which owns the metadata and the KDTree).
+      let solveStarted = now();
+      await matcher.solve_for_clipped_shapes!(clippedShapes, { scaleFactor });
+      stageTimings.material_solve_s = (stageTimings.material_solve_s as number) + (now() - solveStarted);
+      const preflightInput = this.withNearFillMatchQueries(clippedShapes);
+      const preflightMatched = this.matchColors(preflightInput, null, numChannels, numLayers);
+      const [matchInputShapes, projectedCount] = projectDynamicReplacementTargets(
+        preflightInput, preflightMatched, byMatched, bySource);
+      if (projectedCount) {
+        solveStarted = now();
+        await matcher.solve_for_clipped_shapes!(matchInputShapes, { scaleFactor });
+        stageTimings.material_solve_s = (stageTimings.material_solve_s as number) + (now() - solveStarted);
+        // The final match_color already is the exact target: no palette remap after the final lookup.
+        matchedShapes = this.matchColors(matchInputShapes, null, numChannels, numLayers);
+      } else {
+        matchedShapes = preflightMatched;
+      }
+    } else {
     let replacementManager: ColorReplacementManager | null = null;
     if (legacy.size) {
       try {
@@ -504,7 +521,8 @@ export class VectorProcessor implements LegacyProcessor {
       }
     }
     const matchInput = this.withNearFillMatchQueries(clippedShapes);
-    const matchedShapes = this.matchColors(matchInput, replacementManager, numChannels, numLayers);
+    matchedShapes = this.matchColors(matchInput, replacementManager, numChannels, numLayers);
+    }
 
     if (stageTimings.geometry_backend !== "native" && !this.svg_hole_compensation_enabled) {
       clippedShapes.forEach((item, index) => {

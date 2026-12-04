@@ -1,0 +1,11 @@
+{
+ "generator": "gen_vector_dynamic_replacement.py",
+ "source": "SVG of tests/fixtures/common and material archives of tests/fixtures/material_solver (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 248253,
+   "sha256": "818226b04b2f790d1a8900f97a8b115f951f09490df1ac5c2dadab0992ee70d5"
+  }
+ }
+}
