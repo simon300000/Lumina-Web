@@ -4,6 +4,7 @@
 // color_recipe_logger tests.
 import { expect, test } from "vitest";
 import { run } from "../../src/core/pipeline/s10_color_recipe.ts";
+import { setLogSink } from "../../src/api/structured_logging.ts";
 import { readFileBytes } from "../../src/engine/storage.ts";
 
 const lutRgb = { dtype: "uint8", shape: [2, 3], data: Uint8Array.of(255, 255, 255, 0, 0, 0) };
@@ -35,6 +36,31 @@ test("more than 1,200,000 solid pixels skip the report", async () => {
   const ctx = await run(image(1_200_001));
   expect(ctx.color_recipe_path).toBeNull();
   expect(ctx.color_recipe_filename).toBeUndefined();
+});
+
+// S02 hands matched_rgb on as an ImageArray (and P03 masks as ImageArrays); upstream has numpy arrays. The report
+// must be the same as with { dtype, shape, data }, and nothing may be logged as failed.
+test("matched_rgb and mask_solid as ImageArrays give the same report", async () => {
+  const events: string[] = [];
+  setLogSink((text: string) => events.push(JSON.parse(text).event));
+  try {
+    const shaped = await run(image(4));
+    const forms = image(4);
+    const ctx = await run({
+      ...forms,
+      matched_rgb: { data: forms.matched_rgb.data, height: 1, width: 4, channels: 3 },
+      mask_solid: { data: forms.mask_solid.data, height: 1, width: 4, channels: 1 },
+    } as any);
+    expect(events).not.toContain("s10_color_recipe_report_failed");
+    expect(ctx.color_recipe_path).toEqual(expect.any(String));
+    const [a, b] = await Promise.all([readFileBytes(shaped.color_recipe_path), readFileBytes(ctx.color_recipe_path)]);
+    // The reports may differ only in their time stamp lines.
+    const strip = (bytes: Uint8Array) =>
+      new TextDecoder().decode(bytes).split("\n").filter((line) => !/\d{4}-\d{2}-\d{2}/.test(line));
+    expect(strip(b)).toEqual(strip(a));
+  } finally {
+    setLogSink(() => {});
+  }
 });
 
 test("a failed report is only logged", async () => {

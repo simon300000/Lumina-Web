@@ -11,7 +11,7 @@
 import { getLogger } from "../../api/structured_logging";
 import { KeyError } from "../../engine/errors";
 import { type RecipeProcessor, ColorRecipeLogger } from "../../utils/color_recipe_logger";
-import { toImage } from "./pipeline_context";
+import { toImage, toShaped } from "./pipeline_context";
 
 const log = getLogger("core.pipeline.s10_color_recipe");
 
@@ -48,7 +48,9 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
     try {
       const modelFilename = outPath.slice(outPath.lastIndexOf("/") + 1);
       const report = await ColorRecipeLogger.createFromProcessor(
-        processor, modelFilename, matchedRgb, materialMatrix, maskSolid, metadata,
+        // Either array form (toShaped): S02 hands matched_rgb on as an ImageArray.
+        processor, modelFilename, toShaped(matchedRgb) as any, toShaped(materialMatrix) as any,
+        toShaped(maskSolid, { mask: true }) as any, metadata,
       );
       colorRecipePath = report.path;
       ctx.color_recipe_filename = report.filename;

@@ -5,6 +5,7 @@
 // S02: loads the LUT metadata, then either reuses the arrays of the preview analysis or processes the image
 // with LuminaImageProcessor. matched_rgb becomes an ImageArray, as the later steps (S06) take it; mask_solid
 // and material_matrix stay { dtype, shape, data } with upstream's dtypes.
+// Later steps read mask_solid in either form (toImage, toShaped in pipeline_context), as P03 hands on ImageArrays.
 // - preview_analysis_reuse_is_required (core/preview_analysis_cache.py, converterapi) is one comparison and is
 //   written here.
 // - A material archive reuses the preview arrays or runs P03's material-archive branch (runMaterialArchiveBranch,

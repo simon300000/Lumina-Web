@@ -33,6 +33,7 @@ import { generatePreviewFilename } from "../naming";
 import { resolveLayerHeightMm } from "../print_layers";
 import { checkTaskCancelled } from "../task_cancellation";
 import { NotPortedError } from "./not_ported";
+import { type NpyImage, toImage } from "./pipeline_context";
 import { BedManager } from "../../config/bed_manager";
 import { createBedMesh } from "./p06_bed_rendering";
 
@@ -385,9 +386,10 @@ export function sortTriangleIndexBuffersForGzip(bufferItems: GltfBufferItems, tr
 
 /** The keys of the preview cache that generate_segmented_glb reads. */
 export interface SegmentedGlbCache {
-  matched_rgb?: ImageArray | null;
-  mask_solid?: ImageArray | null;
-  backing_mask?: ImageArray | null;
+  /** Either array form (toImage). */
+  matched_rgb?: ImageArray | NpyImage | null;
+  mask_solid?: ImageArray | NpyImage | null;
+  backing_mask?: ImageArray | NpyImage | null;
   target_width_mm?: unknown;
   layer_height_mm?: unknown;
   material_source?: unknown;
@@ -661,12 +663,13 @@ export function buildSegmentedGlbScene(
   } = {},
 ): SegmentedGlbScene | null {
   checkTaskCancelled();
-  let rgb = cache.matched_rgb ?? null;
-  let solid = cache.mask_solid ?? null;
+  // Either array form (see toImage): S02 hands mask_solid on as { dtype, shape, data }, P03 as an ImageArray.
+  let rgb = cache.matched_rgb == null ? null : toImage(cache.matched_rgb);
+  let solid = cache.mask_solid == null ? null : toImage(cache.mask_solid);
   if (rgb === null || solid === null) return null;
   let identity = resolveHeightIdentityRgb(cache, rgb);
   let materialMatrix = materialMatrixForSegmentedGlb(cache, solid);
-  let backing = cache.backing_mask ?? null;
+  let backing = cache.backing_mask == null ? null : toImage(cache.backing_mask);
   if (backing !== null && (backing.height !== solid.height || backing.width !== solid.width)) {
     log.warning("Backing mask shape mismatch; falling back to mask_solid", {
       event: "segmented_glb_backing_mask_mismatch",
@@ -855,7 +858,7 @@ export async function generateSegmentedGlb(
     return path;
   } catch (error) {
     if (!isSegmentedGlbError(error)) throw error;
-    const rgb = cache.matched_rgb!;
+    const rgb = toImage(cache.matched_rgb!);
     const factor = resolveGlbDownsampleFactor(rgb.width * rgb.height);
     logSegmentedGlbFailure(error, {
       width: factor > 1 ? Math.floor(rgb.width / factor) : rgb.width,
@@ -913,7 +916,8 @@ export async function generateEmptyBedGlb(
 /** The S11 keys of the pipeline context. */
 export interface GlbPreviewContext extends Record<string, unknown> {
   matched_rgb: ImageArray;
-  mask_solid: ImageArray;
+  /** Either array form (toImage): S02 gives { dtype, shape, data }, P03 an ImageArray. */
+  mask_solid: ImageArray | NpyImage;
   pixel_scale: number;
   image_path: string;
   total_layers?: number;
@@ -976,7 +980,9 @@ async function previewCache(ctx: GlbPreviewContext): Promise<{
     if (!(key in ctx)) throw new KeyError(key);
   }
   ctx.progress?.(0.90, "生成 3D 预览中... | Generating 3D preview...");
-  const { matched_rgb: rgb, mask_solid: mask, pixel_scale: pixelScale } = ctx;
+  const { pixel_scale: pixelScale } = ctx;
+  const rgb = toImage(ctx.matched_rgb);
+  const mask = toImage(ctx.mask_solid);
   const cache: SegmentedGlbCache & Record<string, unknown> = {
     matched_rgb: rgb,
     mask_solid: mask,
