@@ -226,7 +226,7 @@ const get = (params: Record<string, unknown>, key: string, fallback: unknown = n
   Object.hasOwn(params, key) ? params[key] : fallback;
 
 /** `tempfile.mkstemp(suffix=…)`-style name. */
-function mkstempName(suffix: string): string {
+export function mkstempName(suffix: string): string {
   const letters = "abcdefghijklmnopqrstuvwxyz0123456789_";
   const random = crypto.getRandomValues(new Uint8Array(8));
   return `tmp${Array.from(random, (value) => letters[value % letters.length]).join("")}${suffix}`;
