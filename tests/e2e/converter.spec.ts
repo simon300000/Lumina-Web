@@ -77,6 +77,13 @@ test("an uploaded LUT image goes from preview to a 3MF download", async ({ page,
   const groups = await apiJson<{ status: string }>(page, "GET", `/api/convert/gradient-groups/${sessionId}`);
   expect(groups.status).toBe("ok");
 
+  // Visible regions read mask_solid and matched_rgb from the session's preview cache (P04's arrays, as the worker
+  // saved them). The pixel at x 1 is the red stripe of the 24 px image, scaled to the preview width.
+  const region = await apiJson<{ color_hex: string; pixel_count: number }>(page, "POST", "/api/convert/region-detect", {
+    session_id: sessionId, x: 1, y: 1,
+  });
+  expect(region.pixel_count).toBeGreaterThan(0);
+
   // The editor project of this session restores the preview parameters of a new preview of the same image.
   const editor = await page.evaluate(async (sid) => {
     const response = await fetch(`/api/convert/editor-project/${sid}`);
