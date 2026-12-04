@@ -52,6 +52,11 @@ export class StartedWorker {
     this.pending.push({ message, transfer: list, sent });
   }
 
+  /** An event for the current Worker, as on a native Worker. Tests use it for errors that a Worker reports late. */
+  dispatchEvent(event: Event): boolean {
+    return this.worker.dispatchEvent(event);
+  }
+
   terminate(): void {
     this.stopped = true;
     clearTimeout(this.timer);
