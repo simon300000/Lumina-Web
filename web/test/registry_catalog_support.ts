@@ -67,7 +67,7 @@ async function mockFetch(input: RequestInfo | URL, init?: RequestInit): Promise<
   const url = input instanceof Request ? input.url : String(input);
   // Plan 5.2: anonymous, no redirects, and no request headers.
   expect(init).toEqual({
-    method: "GET", cache: "no-cache", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
+    method: "GET", cache: "no-cache", credentials: "omit", redirect: "manual", referrerPolicy: "no-referrer",
     signal: expect.any(AbortSignal) as AbortSignal,
   });
   requests.push(url);

@@ -55,7 +55,7 @@ describe("download", () => {
     expect(requests.map(([url]) => url)).toEqual([`${BASE}/luts/catalog.json`, `${BASE}/luts/packages/test.zip`]);
     for (const [, init] of requests) {
       expect(init).toMatchObject({
-        cache: "no-cache", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
+        cache: "no-cache", credentials: "omit", redirect: "manual", referrerPolicy: "no-referrer",
       });
       expect([...new Headers(init.headers)]).toEqual([]);
     }

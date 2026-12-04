@@ -4,12 +4,15 @@
 
 /**
  * The part of `httpx` that the public catalog and package code relies on: its error classes and one GET with
- * the fixed options of plan 5.2: `credentials: "omit"`, `redirect: "error"`, `referrerPolicy: "no-referrer"`,
- * `cache: "no-cache"` and no custom request headers. The upstream code used `httpx.Client(follow_redirects=False)`.
+ * the fixed options of plan 5.2: `credentials: "omit"`, `referrerPolicy: "no-referrer"`, `cache: "no-cache"` and no
+ * custom request headers. The upstream code used `httpx.Client(follow_redirects=False)`.
  *
- * Difference from upstream: with `redirect: "error"` the browser rejects a redirect with the same `TypeError` as an
- * unreachable server or a missing CORS header, so a redirect cannot be told apart from a network failure here. It is
- * reported as `ConnectError` (httpx reported a non-retryable `HTTPStatusError` for a 3xx response).
+ * Deliberate deviation from plan 5.2, decided by the user: the plan text says `redirect: "error"`; here it is
+ * `redirect: "manual"`. With `"error"` the browser rejects a redirect with the same `TypeError` as an unreachable server
+ * or a missing CORS header, so a redirect could not be told from a lost connection and the stale catalog would be
+ * returned. With `"manual"` the redirect is not followed and shows up as an `opaqueredirect` response (status 0, the
+ * real status and `Location` are hidden by the browser), which is reported like httpx does: a non-retryable
+ * `HTTPStatusError` for a 3xx response (502, no stale catalog). The status in the message is always 302.
  */
 import { ValueError, registerError } from "../engine/errors";
 
@@ -154,7 +157,7 @@ export async function publicGet(url: string, options: GetOptions = {}): Promise<
         method: "GET",
         cache: "no-cache",
         credentials: "omit",
-        redirect: "error",
+        redirect: "manual",
         referrerPolicy: "no-referrer",
         signal: controller.signal,
       });
@@ -162,7 +165,9 @@ export async function publicGet(url: string, options: GetOptions = {}): Promise<
       return fail(error);
     }
     phase = "read";
-    const failure = statusError(response.status, response.headers, url);
+    // `redirect: "manual"` gives an opaque response without status or headers, or (non-browser fetch) the real 3xx.
+    const failure =
+      response.type === "opaqueredirect" ? statusError(302, response.headers, url) : statusError(response.status, response.headers, url);
     if (failure) {
       await response.body?.cancel().catch(() => undefined);
       throw failure;

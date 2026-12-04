@@ -178,7 +178,7 @@ export function installFetch(): void {
     const url = new URL(input instanceof Request ? input.url : input);
     server.requests.push(url.href);
     const { cache, credentials, redirect, referrerPolicy } = init;
-    const expected = ["no-cache", "omit", "error", "no-referrer"];
+    const expected = ["no-cache", "omit", "manual", "no-referrer"];
     if ([cache, credentials, redirect, referrerPolicy].join() !== expected.join()) {
       throw new Error(`Unexpected request options: ${JSON.stringify(init)}`);
     }
