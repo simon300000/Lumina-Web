@@ -14,7 +14,6 @@ import { describe, expect, test } from "vitest";
 import { LuminaImageProcessor } from "../../src/core/image_processing.ts";
 import { run as runP03, type P03ProcessorSettings } from "../../src/core/pipeline/p03_core_processing.ts";
 import { run as runP04 } from "../../src/core/pipeline/p04_cache_building.ts";
-import { NotPortedError } from "../../src/core/pipeline/not_ported.ts";
 import { openFileWriter, writeFile } from "../../src/engine/storage.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
 import { initImageCodec } from "../../src/lib/pillow_open.ts";
@@ -121,13 +120,7 @@ describe("P03 against the saved preview steps", () => {
   });
 });
 
-describe("branches that are not ported", () => {
-  test("a material archive with dynamic layer counts", async () => {
-    await expect(runP03({
-      material_source: "material_archive", image_path: "x.png", target_width_mm: 1, modeling_mode: "pixel",
-      quantize_colors: 4, _material_params: [], material_dynamic_layer_count_enabled: true,
-    }, { cv })).rejects.toThrow(NotPortedError);
-  });
+describe("errors", () => {
   test("a missing key is a KeyError", async () => {
     await expect(runP03({ material_source: "lut" }, { cv })).rejects.toThrow("'actual_lut_path'");
   });

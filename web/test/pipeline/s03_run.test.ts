@@ -9,8 +9,8 @@
 //   replacements, the three path overrides and an authoritative material matrix. The processor is
 //   LuminaImageProcessor.create with common/luts/rybw4.npy, stored as luts/rybw4.npy. The .npy files of the
 //   paths are written to storage; "missing" is a path that does not exist.
-// Not covered (NotPortedError): edit_projection, a material archive with dynamic layers, and
-// replacement records with a source_scope. Material-archive replacements are in archive_branch.test.ts.
+// Not covered (NotPortedError): edit_projection and replacement records with a source_scope. Material-archive
+// replacements are in archive_branch.test.ts (fixed layer counts) and archive_dynamic.test.ts (dynamic ones).
 // Reference data must not be changed to make a test pass.
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
@@ -129,10 +129,6 @@ describe("S03 with edits", async () => {
 
   test.each([
     ["edit_projection", { edit_projection: { mode: "delta", source_shape: [12, 16] } }],
-    ["a material archive with dynamic layers", {
-      material_source: "material_archive", _material_params: [{}], material_dynamic_layer_count_enabled: true,
-      color_replacements: { [hex]: "#ffffff" },
-    }],
     ["a source_scope", { replacement_regions: [{ matched: hex, replacement: "#ffffff", source_scope: {} }] }],
   ])("%s is not ported", async (_, extra) => {
     const ctx = {

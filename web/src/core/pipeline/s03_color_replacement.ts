@@ -7,8 +7,7 @@
 // engine/storage, and np.load is loadNpy. As upstream does, global replacements and the matched_rgb_path
 // override write the recipes into the material matrix that was given (in place).
 // Not ported yet (they throw NotPortedError): edit_projection (needs core/edit_projection of converterapi),
-// replacements in a material archive with dynamic layers (also for recipe overrides), and replacement records
-// with a source_scope (needs core/color_replay_scope).
+// and replacement records with a source_scope (needs core/color_replay_scope).
 // recipe_override_masks_path: upstream unpickles {region_id: mask}; here it is converterapi's .npz
 // (core/recipe_override_masks.ts). A file that cannot be read gives no masks, as a failed unpickle does.
 
@@ -35,6 +34,10 @@ import {
 } from "../material_color_solver";
 import { loadSolverCache, loadSolverRuntime } from "../material_lut_provider";
 import { checkTaskCancelled } from "../task_cancellation";
+import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../material_dynamic_errors";
+import type { TaskContext } from "../../engine/tasks";
+import { isArrayValue, recordDynamicMaterialError, shapedOf, solveDynamicMaterialTargets } from "./material_dynamic_layers";
+import { countVisibleRgb } from "./processing_ops/color_histogram";
 import { NotPortedError } from "./not_ported";
 import { asUint8Image, isDict, toImage } from "./pipeline_context";
 import { hexToRgbTuple } from "./pipeline_utils";
@@ -573,6 +576,131 @@ export async function applyMaterialArchiveColorReplacements(
   return [newMatchedRgb, newMaterialMatrix, applied];
 }
 
+/** The errors that upstream turns into material_dynamic_layer_error (_record_dynamic_material_error). */
+const sameShapeOf = (a: readonly number[], b: readonly number[]): boolean =>
+  a.length === b.length && a.every((n, i) => n === b[i]);
+
+export const isDynamicMaterialError = (error: unknown): error is Error =>
+  error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError ||
+  error instanceof PyTypeError || error instanceof ValueError;
+
+/** The keyword arguments of `_apply_dynamic_material_archive_color_replacements` after the materials. */
+export interface DynamicArchiveReplacementSettings {
+  backingMaterialIndex: number;
+  minLayerCount: number;
+  maxLayerCount: number;
+  deltaE00Tolerance: number;
+  layerHeightMm: number;
+  substrate: string;
+  dynamicLayerInfo: Record<string, any> | null | undefined;
+  materialSolverInfo: Record<string, any> | null | undefined;
+}
+
+/**
+ * _apply_dynamic_material_archive_color_replacements: the replacement targets are written into a copy of the
+ * target map, the complete current target set is solved again with the exact dynamic solver, and every target is
+ * rebuilt from that solve (matched RGB and padded print recipes). Returns matched_rgb, material_matrix, the number of
+ * jobs, the dynamic layer info, the merged solver info and the target map (the given objects when nothing applies).
+ * Inconsistent inputs are a DynamicMaterialCandidateError.
+ */
+export async function applyDynamicMaterialArchiveColorReplacements(
+  cv: OpenCV,
+  matchedRgb: ImageArray,
+  materialMatrix: Matrix,
+  maskSolid: unknown,
+  targetRgbMap: unknown,
+  colorReplacements: readonly ReplacementJob[] | Map<string, string>,
+  materials: readonly MaterialParams[],
+  settings: DynamicArchiveReplacementSettings,
+  context?: TaskContext,
+): Promise<[ImageArray, Matrix, number, Record<string, any>, Record<string, any>, ImageArray]> {
+  const maxLayerCount = Math.trunc(settings.maxLayerCount);
+  const fail = (message: string, phase: string, target?: readonly number[]) =>
+    new DynamicMaterialCandidateError(message, { layer_count: maxLayerCount, phase, target_srgb: target ?? null });
+  const currentInfo: Record<string, any> = structuredClone(pyBool(settings.dynamicLayerInfo) ? settings.dynamicLayerInfo! : {});
+  const currentSolverInfo: Record<string, any> =
+    structuredClone(pyBool(settings.materialSolverInfo) ? settings.materialSolverInfo! : {});
+  if (!isArrayValue(targetRgbMap)) throw fail("dynamic target RGB map is unavailable or inconsistent", "target_map");
+  const shaped = shapedOf(targetRgbMap)!;
+  if (!sameShapeOf(shaped.shape as number[], [matchedRgb.height, matchedRgb.width, matchedRgb.channels])) {
+    throw fail("dynamic target RGB map is unavailable or inconsistent", "target_map");
+  }
+  const targetMap: ImageArray = asUint8Image(targetRgbMap);
+  const size = colorReplacements instanceof Map ? colorReplacements.size : colorReplacements.length;
+  if (size === 0) return [matchedRgb, materialMatrix, 0, currentInfo, currentSolverInfo, targetMap];
+  if (materials.length === 0) throw fail("selected material parameters are unavailable", "runtime_load");
+  if (materialMatrix.shape.length !== 3 || materialMatrix.shape[2] !== maxLayerCount) {
+    throw fail("dynamic material matrix width does not match configured maximum", "result_validation");
+  }
+
+  const solid = maskPixels(maskSolid);
+  const updated: ImageArray = { ...targetMap, data: targetMap.data.slice() };
+  const jobs: [number[], Uint8Array][] = [];
+  const sourceJobs = colorReplacements instanceof Map
+    ? colorReplacementJobs(colorReplacements, matchedRgb, solid)
+    : colorReplacements;
+  for (const [replacementHex, mask] of sourceJobs) {
+    let target: [number, number, number];
+    try {
+      target = hexToRgbTuple(replacementHex);
+    } catch (error) {
+      if (!(error instanceof ValueError)) throw error;
+      log.warning("Invalid dynamic material replacement skipped", {
+        event: "dynamic_material_replacement_invalid_hex", error_type: error.name, error_message: error.message,
+        replacement_hex: String(replacementHex),
+      });
+      continue;
+    }
+    jobs.push([target, mask]);
+    paint(updated, mask, target);
+  }
+  if (jobs.length === 0) return [matchedRgb, materialMatrix, 0, currentInfo, currentSolverInfo, targetMap];
+
+  const maskImage: ImageArray = { data: solid, height: matchedRgb.height, width: matchedRgb.width, channels: 1 };
+  const { colors: targetRows, counts: targetCounts } = countVisibleRgb(updated, maskImage);
+  const rowCount = targetRows.length / 3;
+  if (rowCount === 0) {
+    throw fail("dynamic replacement target image contains no printable colours", "target_map", jobs[0]![0]);
+  }
+  const [, , , newInfo, newSolverInfo] = await solveDynamicMaterialTargets(cv, {
+    uniqueColors: { data: targetRows, shape: [rowCount, 3] }, pixelCounts: targetCounts, materials,
+    backingMaterialIndex: Math.trunc(settings.backingMaterialIndex), layerHeightMm: settings.layerHeightMm,
+    substrate: settings.substrate, minLayerCount: Math.trunc(settings.minLayerCount), maxLayerCount,
+    deltaE00Tolerance: settings.deltaE00Tolerance,
+  }, context);
+  const entries = new Map<number, Record<string, any>>();
+  const solvedColors = isDict(newInfo) ? newInfo.colors : null;
+  for (const entry of Array.isArray(solvedColors) ? solvedColors : []) {
+    if (!isDict(entry)) continue;
+    const target = entry.target_srgb;
+    if (Array.isArray(target) && target.length === 3) {
+      const [r, g, b] = target.map((v: unknown) => pyIntNumber(v));
+      entries.set(((r! << 16) | (g! << 8) | b!) >>> 0, entry);
+    }
+  }
+
+  const newRgb: ImageArray = { ...matchedRgb, data: matchedRgb.data.slice() };
+  const newMatrix = { ...materialMatrix, shape: [...materialMatrix.shape], data: (materialMatrix.data as any).slice() } as Matrix;
+  for (let row = 0; row < rowCount; row++) {
+    const target = [...targetRows.subarray(row * 3, row * 3 + 3)];
+    const entry = entries.get(((target[0]! << 16) | (target[1]! << 8) | target[2]!) >>> 0);
+    if (entry === undefined) {
+      throw fail("no dynamic metadata entry is available for a replacement target", "exact_search", target);
+    }
+    const achieved = entry.matched_srgb;
+    const printRecipe = entry.print_recipe_top_to_bottom;
+    if (!Array.isArray(achieved) || achieved.length !== 3 || !Array.isArray(printRecipe) ||
+      printRecipe.length !== maxLayerCount) {
+      throw fail("dynamic replacement metadata is inconsistent", "result_validation", target);
+    }
+    const mask = colorMask(updated, target, solid);
+    paint(newRgb, mask, achieved.map((v: unknown) => pyIntNumber(v) & 255));
+    assignRow(newMatrix, mask, printRecipe.map((v: unknown) => pyIntNumber(v)));
+  }
+  Object.assign(currentSolverInfo, newSolverInfo);
+  return [newRgb, newMatrix, jobs.length, newInfo, currentSolverInfo, updated];
+}
+
 /**
  * S03 run(): global and region replacements, and the matched_rgb, height identity and material matrix
  * overrides of a cached analysis. The ctx is changed and returned.
@@ -650,7 +778,7 @@ function asInt32(matrix: Matrix): Matrix {
   return { dtype: "int32", shape: [...matrix.shape], data } as Matrix;
 }
 
-/** The recipe overrides by region_id (the LUT path; dynamic material layers are not ported). */
+/** The recipe overrides by region_id (the LUT path and material archives with fixed or dynamic layer counts). */
 async function applyRecipeOverrides(
   ctx: Record<string, any>, recipeOverrides: unknown, masksPath: unknown, matchedRgb: ImageArray,
   materialMatrix: Matrix, solid: Uint8Array, maskSolid: ImageArray,
@@ -671,21 +799,30 @@ async function applyRecipeOverrides(
   const baseChannelIdx = lutMetadata !== null
     ? pyIntNumber(or(lutMetadata.base_channel_idx, 0))
     : pyIntNumber(or(pyGet(ctx, "material_base_channel_idx", 0), 0));
-  if (pyBool(pyGet(ctx, "material_dynamic_layer_count_enabled", false))) {
-    throw new NotPortedError("Recipe overrides with dynamic material layers are not ported yet");
-  }
+  const dynamic = pyBool(pyGet(ctx, "material_dynamic_layer_count_enabled", false));
   const overrides = pyIterate(recipeOverrides) as unknown[];
-  let targetLayers = Math.max(
-    materialMatrix.shape[2]!,
-    ...overrides.filter(isDict).map((item) => pyIterate(pyGet(item, "recipe", [])).length),
-    0,
-  );
-  const requestedColorLayers = pyGet(ctx, "color_layers");
-  if (requestedColorLayers != null) targetLayers = Math.max(targetLayers, pyIntNumber(requestedColorLayers));
-  materialMatrix = padMaterialMatrixLayers(
-    materialMatrix as unknown as MaterialMatrix, targetLayers, baseChannelIdx, targetOrder,
-    { dtype: "uint8", shape: [maskSolid.height, maskSolid.width], data: solid },
-  ) as unknown as Matrix;
+  let targetLayers: number;
+  if (dynamic) {
+    // Dynamic matrices already have the configured print width; overrides must keep it.
+    targetLayers = pyIntNumber(or(pyGet(ctx, "material_max_layer_count"), 10));
+    if (materialMatrix.shape[2] !== targetLayers) {
+      throw new DynamicMaterialCandidateError("dynamic material matrix width does not match configured maximum", {
+        layer_count: targetLayers, phase: "recipe_overrides",
+      });
+    }
+  } else {
+    targetLayers = Math.max(
+      materialMatrix.shape[2]!,
+      ...overrides.filter(isDict).map((item) => pyIterate(pyGet(item, "recipe", [])).length),
+      0,
+    );
+    const requestedColorLayers = pyGet(ctx, "color_layers");
+    if (requestedColorLayers != null) targetLayers = Math.max(targetLayers, pyIntNumber(requestedColorLayers));
+    materialMatrix = padMaterialMatrixLayers(
+      materialMatrix as unknown as MaterialMatrix, targetLayers, baseChannelIdx, targetOrder,
+      { dtype: "uint8", shape: [maskSolid.height, maskSolid.width], data: solid },
+    ) as unknown as Matrix;
+  }
 
   const lutPaletteLength = resolveRecipeNativePaletteLength(ctx, lutMetadata);
   const [virtualRegistry, perRegionVirtualMaps] = buildVirtualMaterialRegistry(overrides, lutPaletteLength);
@@ -702,13 +839,50 @@ async function applyRecipeOverrides(
     if (!anyOf(effective)) continue;
 
     let recipeRaw = pyIterate(pyGet(item, "recipe", [])).map((v: unknown) => pyIntNumber(v));
+    let dynamicPrintRecipe: number[] | null = null;
+    if (dynamic) {
+      // The saved print recipe must be the actual recipe padded with the backing material to the print width.
+      const actual = pyGet(item, "actual_recipe_top_to_bottom");
+      const savedPrint = pyGet(item, "print_recipe_top_to_bottom");
+      const actualCount = pyGet(item, "actual_layer_count");
+      const paddingCount = pyGet(item, "padding_layer_count");
+      const minimumLayers = pyIntNumber(or(pyGet(ctx, "material_min_layer_count"), 5));
+      let backingIndex = pyGet(ctx, "material_backing_material_index");
+      if (backingIndex === null || backingIndex === undefined) backingIndex = pyGet(ctx, "material_base_channel_idx", 0);
+      const actualLength = Array.isArray(actual) ? actual.length : -1;
+      const inconsistent = () =>
+        !Array.isArray(actual) ||
+        pyIntNumber(or(actualCount, -1)) !== actualLength ||
+        !(minimumLayers <= actualLength && actualLength <= targetLayers) ||
+        !Array.isArray(savedPrint) ||
+        savedPrint.length !== targetLayers ||
+        pyIntNumber(or(paddingCount, 0)) !== targetLayers - actualLength ||
+        savedPrint.slice(0, actualLength).some((v: unknown, i: number) => pyIntNumber(v) !== pyIntNumber(actual[i])) ||
+        savedPrint.slice(actualLength).some((v: unknown) => pyIntNumber(v) !== pyIntNumber(backingIndex));
+      if (inconsistent()) {
+        throw new DynamicMaterialCandidateError("dynamic recipe override metadata is inconsistent", {
+          layer_count: targetLayers, phase: "recipe_overrides",
+        });
+      }
+      recipeRaw = (actual as unknown[]).map((v) => pyIntNumber(v));
+      dynamicPrintRecipe = (savedPrint as unknown[]).map((v) => pyIntNumber(v));
+    }
     const localMap = perRegionVirtualMaps.get(regionId);
-    if (localMap !== undefined && localMap.size > 0) recipeRaw = recipeRaw.map((v) => localMap.get(v) ?? v);
-    const recipeOrder = pyStr(pyGet(item, "layer_order", targetOrder));
-    const normalized = padRecipeToLayerCount(
-      convertRecipeBetweenOrders(recipeRaw, recipeOrder, targetOrder), materialMatrix.shape[2]!, baseChannelIdx,
-      targetOrder === "Bottom2Top" ? "Bottom2Top" : "Top2Bottom",
-    );
+    if (localMap !== undefined && localMap.size > 0) {
+      recipeRaw = recipeRaw.map((v) => localMap.get(v) ?? v);
+      if (dynamicPrintRecipe !== null) dynamicPrintRecipe = dynamicPrintRecipe.map((v) => localMap.get(v) ?? v);
+    }
+    let recipeOrder = pyStr(pyGet(item, "layer_order", targetOrder));
+    let normalized: number[];
+    if (dynamicPrintRecipe !== null) {
+      normalized = dynamicPrintRecipe;
+      recipeOrder = "Top2Bottom";
+    } else {
+      normalized = padRecipeToLayerCount(
+        convertRecipeBetweenOrders(recipeRaw, recipeOrder, targetOrder), materialMatrix.shape[2]!, baseChannelIdx,
+        targetOrder === "Bottom2Top" ? "Bottom2Top" : "Top2Bottom",
+      );
+    }
     const maxIndex = normalized.length ? Math.max(...normalized) : 0;
     const limit = INTEGER_MAX[materialMatrix.dtype];
     if (limit !== undefined && BigInt(maxIndex) > limit) materialMatrix = asInt32(materialMatrix);
@@ -898,14 +1072,40 @@ export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
     const layerHeightMm = pyFloatValue(or(pyGet(ctx, "layer_height_mm"), 0.08));
     const substrate = pyStr(or(pyGet(ctx, "material_substrate"), "white"));
     const gridResolution = pyGet(ctx, "grid_resolution");
-    if (pyBool(pyGet(ctx, "material_dynamic_layer_count_enabled", false))) {
-      throw new NotPortedError("Colour replacements with dynamic material layers are not ported yet");
-    }
     let applied: number;
-    [matchedRgb, materialMatrix, applied] = await applyMaterialArchiveColorReplacements(
-      await loadOpenCV(), matchedRgb, materialMatrix, maskSolid, jobs,
-      { materials, layerCount, layerHeightMm, substrate, gridResolution },
-    );
+    if (pyBool(pyGet(ctx, "material_dynamic_layer_count_enabled", false))) {
+      let backingIndex = pyGet(ctx, "material_backing_material_index");
+      if (backingIndex === null || backingIndex === undefined) backingIndex = pyGet(ctx, "material_base_channel_idx", 0);
+      let dynamicLayerInfo: Record<string, any>;
+      let materialSolverInfo: Record<string, any>;
+      let quantizedImage: ImageArray;
+      try {
+        [matchedRgb, materialMatrix, applied, dynamicLayerInfo, materialSolverInfo, quantizedImage] =
+          await applyDynamicMaterialArchiveColorReplacements(
+            await loadOpenCV(), matchedRgb, materialMatrix, maskSolid, pyGet(ctx, "quantized_image"), jobs, materials, {
+              backingMaterialIndex: pyIntNumber(backingIndex),
+              minLayerCount: pyIntNumber(or(pyGet(ctx, "material_min_layer_count"), 5)),
+              maxLayerCount: pyIntNumber(or(pyGet(ctx, "material_max_layer_count"), 10)),
+              deltaE00Tolerance: pyFloatValue(pyGet(ctx, "material_delta_e00_tolerance", 0.5)),
+              layerHeightMm, substrate,
+              dynamicLayerInfo: pyGet(ctx, "material_dynamic_layer_info"),
+              materialSolverInfo: pyGet(ctx, "material_solver_info"),
+            },
+          );
+      } catch (error) {
+        if (!isDynamicMaterialError(error)) throw error;
+        return recordDynamicMaterialError(ctx, error);
+      }
+      (ctx as Record<string, any>).material_dynamic_layer_info = dynamicLayerInfo;
+      (ctx as Record<string, any>).material_solver_info = materialSolverInfo;
+      (ctx as Record<string, any>).quantized_image = quantizedImage;
+      (ctx as Record<string, any>).color_layers = materialMatrix.shape[2];
+    } else {
+      [matchedRgb, materialMatrix, applied] = await applyMaterialArchiveColorReplacements(
+        await loadOpenCV(), matchedRgb, materialMatrix, maskSolid, jobs,
+        { materials, layerCount, layerHeightMm, substrate, gridResolution },
+      );
+    }
     log.debug(`Applied ${applied} material-archive color replacements`);
   } else if (jobs.length > 0) {
     log.debug(`Applying ${jobs.length} color replacements`);
