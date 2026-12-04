@@ -254,7 +254,7 @@ function injectVectorKeychainLoop(
 }
 
 /** `_resolve_vector_outline_base_aux_style`: the outline colour and material of the backing slot. */
-function resolveVectorOutlineBaseAuxStyle(
+export function resolveVectorOutlineBaseAuxStyle(
   ctx: PipelineContext, previewColors: Map<number | string, unknown>, slotNames: readonly string[],
 ): [number[], string | null] {
   let baseIdx: number;
@@ -304,7 +304,7 @@ function vectorOutlineExportSizeOk(analysis: VectorAnalysis, scaleFactor: number
 }
 
 /** `_generate_vector_outline_mesh`: the structural ring extruded over the body's Z range, in print orientation. */
-function generateVectorOutlineMesh(
+export function generateVectorOutlineMesh(
   analysis: VectorAnalysis, outlineWidthMm: number, baseAuxColor: number[], baseAuxMaterialName: string | null,
   ctx: PipelineContext, exportColorMode: unknown,
 ): Trimesh | null {
