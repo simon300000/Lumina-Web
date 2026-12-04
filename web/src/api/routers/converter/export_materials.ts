@@ -3,14 +3,11 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Native material and build-plate preflight API. The selection itself is core/export_material_selection
-// (threemf); this file supplies its dependencies. Those whose modules are not in main throw
-// NotImplementedError: material_lut_provider.load_materials (material archives),
-// LUTManager.resolve_source_selection (a request without a session LUT path) and
-// core.converter._resolve_material_archive_backing_color_id (separate backing of a material archive).
-// The routes answer such a NotImplementedError with 501.
+// (threemf); this file supplies its dependencies.
 import { ColorSystem } from "../../../config/color_system";
 import type { LUTMetadata } from "../../../config/lut_metadata";
 import { CoreValidationError } from "../../../core/errors";
+import { resolveMaterialArchiveBackingColorId } from "../../../core/converter";
 import { loadMaterials } from "../../../core/material_lut_provider";
 import {
   type MaterialSelection, type MaterialSelectionDependencies, requireExportMaterialSelection,
@@ -38,10 +35,6 @@ import { requireSession } from "./common";
 
 export const router = new APIRouter();
 
-const notPorted = (what: string) => (): never => {
-  throw new NotImplementedError(`${what} is not ported to Lumina-Web yet`);
-};
-
 /** The functions of other modules that core/export_material_selection needs. */
 export const MATERIAL_SELECTION_DEPENDENCIES: MaterialSelectionDependencies = {
   loadMaterials: (directoryNames, options) => loadMaterials(directoryNames, options),
@@ -62,7 +55,8 @@ export const MATERIAL_SELECTION_DEPENDENCIES: MaterialSelectionDependencies = {
   buildPalettePreviewColors: (palette, colorConfig) => buildPalettePreviewColors(palette as never, colorConfig as never),
   // `getattr(metadata, …, None)`: no metadata is an empty one.
   buildLutMaterialTypes: (metadata, names) => buildLutMaterialTypes((metadata ?? {}) as LUTMetadata, names),
-  resolveMaterialArchiveBackingColorId: notPorted("core.converter._resolve_material_archive_backing_color_id"),
+  resolveMaterialArchiveBackingColorId: (selectedMaterials, index) =>
+    resolveMaterialArchiveBackingColorId(selectedMaterials as readonly string[] | null, index),
 };
 
 /** `model_dump(mode="json")` of a validated request: sets become lists. */
