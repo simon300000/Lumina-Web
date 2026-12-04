@@ -21,7 +21,7 @@ import {
 } from "../../lib/py_builtins";
 import { PyFloat } from "../../lib/python_json";
 import type { ImageArray } from "../../lib/types";
-import { asUint8Image, copyValue, indexMismatch, isDict, iterate, setItem } from "./pipeline_context";
+import { asUint8Image, copyValue, indexMismatch, isDict, iterate, setItem, toImage } from "./pipeline_context";
 import { countVisibleRgb } from "./processing_ops/color_histogram";
 import { LUTManager } from "../../utils/lut_manager";
 
@@ -129,7 +129,9 @@ function coveredBy(rgb: ImageArray, mask: ImageArray): ImageArray {
 export function extractColorPalette(previewCache: unknown): PaletteEntry[] {
   if (previewCache === null || previewCache === undefined) return [];
   const rawRgb = pyGet(previewCache, "matched_rgb");
-  const maskSolid = pyGet(previewCache, "mask_solid") as ImageArray | null;
+  const rawMask = pyGet(previewCache, "mask_solid");
+  // Either array form (toImage).
+  const maskSolid = rawMask === null || rawMask === undefined ? null : toImage(rawMask);
   if (rawRgb === null || rawRgb === undefined || maskSolid === null || maskSolid === undefined) return [];
   // np.asarray(matched_rgb[..., :3], dtype=np.uint8): an ImageArray, or { dtype, shape, data }.
   const matchedRgb = asUint8Image(rawRgb);

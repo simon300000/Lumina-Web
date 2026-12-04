@@ -85,7 +85,8 @@ export function run<T extends Record<string, any>>(ctx: T): T {
   /** An ImageArray, or { dtype, shape, data } for an image that is not uint8. */
   const matchedRgb = pyGetItem(ctx, "matched_rgb");
   const materialMatrix = pyGetItem(ctx, "material_matrix");
-  const maskSolid = pyGetItem(ctx, "mask_solid") as ImageArray;
+  // Either array form (toImage).
+  const maskSolid = toImage(pyGetItem(ctx, "mask_solid"));
   const targetW = pyGetItem(ctx, "target_w");
   const targetH = pyGetItem(ctx, "target_h");
   const targetWidthMm = plain(pyGetItem(ctx, "target_width_mm"));

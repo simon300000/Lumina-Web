@@ -81,6 +81,29 @@ export function previewColorMap(value: unknown): unknown {
   return new Map(Object.entries(value).map(([key, color]) => [/^-?\d+$/.test(key) ? Number(key) : key, color]));
 }
 
+const DTYPE_OF_DATA: Record<string, string> = {
+  Uint8Array: "uint8", Uint8ClampedArray: "uint8", Int8Array: "int8", Uint16Array: "uint16", Int16Array: "int16",
+  Uint32Array: "uint32", Int32Array: "int32", BigInt64Array: "int64", BigUint64Array: "uint64",
+  Float32Array: "float32", Float64Array: "float64",
+};
+
+/**
+ * Upstream has one numpy array where the Web has two forms: steps keep images and masks as ImageArrays (P03, S02's
+ * matched_rgb) or as { dtype, shape, data } (S02's mask_solid and material_matrix). Readers take either form
+ * through toImage (image-style code) or toShaped (shape-style code), without a copy.
+ * toShaped: a { dtype, shape, data } as it is; an ImageArray with shape (H, W) for one channel, else (H, W, C),
+ * and the dtype of its data ("bool" with `mask`).
+ */
+export function toShaped<T = NpyImage>(value: any, { mask = false }: { mask?: boolean } = {}): T {
+  if (typeof value?.dtype === "string") return value as T;
+  const { data, height, width, channels = 1 } = value as ImageArray<any>;
+  return {
+    dtype: mask ? "bool" : DTYPE_OF_DATA[data.constructor.name] ?? "uint8",
+    shape: channels === 1 ? [height, width] : [height, width, channels],
+    data,
+  } as T;
+}
+
 /** The image of an ImageArray or of a { dtype, shape, data }, without a conversion. */
 export function toImage(value: any): ImageArray<any> {
   if (typeof value?.dtype === "string") {

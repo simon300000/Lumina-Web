@@ -31,6 +31,7 @@ import type { BackingMetadata, Mask } from "./s06_voxel_building.ts";
 import {
   type MeshContext, diagonalMatrix, meshBytes, toTrimesh, transformMesh,
 } from "./s07_mesh_generation.ts";
+import { toShaped } from "./pipeline_context.ts";
 
 const log = getLogger("core.pipeline.s08_auxiliary_meshes");
 
@@ -45,7 +46,8 @@ type PreviewColors = Map<number | string, Rgba> | Record<string, Rgba>;
 
 /** The S08 keys of the pipeline context. Keys and defaults are those of upstream. */
 export interface AuxiliaryContext extends Omit<MeshContext, "preview_colors"> {
-  mask_solid: Mask;
+  /** Either array form (toShaped). */
+  mask_solid: Mask | ImageArray;
   matched_rgb: ImageArray;
   target_w?: number;
   total_layers: number;
@@ -407,7 +409,8 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
   const validSlotNames = ctx.valid_slot_names!;
   const volume = ctx.full_matrix;
   const zEdges = ctx.voxel_z_edges ?? null;
-  const mask = ctx.mask_solid;
+  // Either array form (toShaped): S02 gives { dtype, shape, data }, the vector branch ImageArrays.
+  const mask = toShaped<Mask>(ctx.mask_solid, { mask: true });
   const rgb = ctx.matched_rgb;
   const targetH = ctx.target_h;
   const targetW = ctx.target_w ?? mask.shape[1];

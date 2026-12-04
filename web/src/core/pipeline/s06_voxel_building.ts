@@ -17,6 +17,7 @@ import type { HeightmapStats } from "../heightmap_loader.ts";
 import { MeshArrays, type NdArray, type PyInt, equalMasks } from "../layered_meshing.ts";
 import { DEFAULT_LAYER_HEIGHT, resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
 import { checkTaskCancelled } from "../task_cancellation.ts";
+import { toShaped } from "./pipeline_context.ts";
 
 const log = getLogger("core.pipeline.s06_voxel_building");
 
@@ -80,7 +81,7 @@ export interface VoxelContext {
   material_layer_height_mm?: unknown;
   structure_mode?: string;
   backing_color_id?: number;
-  backing_mask?: NdArray | null;
+  backing_mask?: NdArray | ImageArray | null;
   color_mode?: string;
   enable_cloisonne?: boolean;
   wire_width_mm?: number;
@@ -791,11 +792,13 @@ export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory 
   const start = performance.now();
   const allocations = new MeshArrays(options.reserve);
   const {
-    material_matrix: material, mask_solid: solid, color_mode: colorMode = "4-Color", pixel_scale: pixelScale,
+    material_matrix: material, mask_solid: rawSolid, color_mode: colorMode = "4-Color", pixel_scale: pixelScale,
     enable_cloisonne: enableCloisonne = false, enable_relief: enableRelief = false,
     color_height_map: colorHeightMap, height_mode: heightMode = "color", heightmap_path: heightmapPath = null,
     enable_fridge_magnet: enableFridgeMagnet = false,
   } = ctx;
+  // Either array form (toShaped): S02 gives { dtype, shape, data }, the vector branch ImageArrays.
+  const solid = toShaped<Mask>(rawSolid, { mask: true });
   let { spacer_thick: spacerThick, structure_mode: structureMode = "单面" } = ctx;
   const layerHeightMm = resolveLayerHeightMm(ctx);
   ctx.layer_height_mm = layerHeightMm;
@@ -817,7 +820,10 @@ export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory 
   let metadata: BackingMetadata;
   try {
     checkTaskCancelled();
-    const build = { backingMask: ctx.backing_mask, layerHeightMm, allocations };
+    const build = {
+      backingMask: ctx.backing_mask == null ? ctx.backing_mask : toShaped<NdArray>(ctx.backing_mask),
+      layerHeightMm, allocations,
+    };
     let result: VoxelResult;
     if (colorMode.includes("5-Color Extended")) {
       // Always single-sided and face-up. Relief is not compatible.

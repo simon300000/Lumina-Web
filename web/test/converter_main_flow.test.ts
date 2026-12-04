@@ -8,6 +8,7 @@ import { beforeAll, expect, test } from "vitest";
 import {
   type PreviewWorkerParams, workerBuildPreviewGlb, workerGenerateModel, workerGeneratePreview,
 } from "../src/api/workers/converter_workers";
+import { setLogSink } from "../src/api/structured_logging";
 import { loadRecipeOverrideMasks, saveRecipeOverrideMasks } from "../src/core/recipe_override_masks";
 import {
   ConverterSourceValidationError, SOURCE_SVG_INVALID_ERROR, validateConverterSource,
@@ -63,13 +64,29 @@ test("preview, segmented GLB and 3MF tasks", async () => {
   expect(new TextDecoder().decode((await readFileBytes(glb.path!)).subarray(0, 4))).toBe("glTF");
   expect(glb.has_color_contours).toBe(true);
 
-  const model = await workerGenerateModel({
-    image_path: PREVIEW.image_path, lut_path: PREVIEW.lut_path,
-    params: { target_width_mm: 12, color_mode: "4-Color (RYBW)", modeling_mode: "high-fidelity", spacer_thick: 1.2,
-      structure_mode: "双面", add_loop: false, loop_width: 4, loop_length: 8, loop_hole: 2.5, loop_pos: null },
-  });
+  const events: string[] = [];
+  setLogSink((text: string) => events.push(JSON.parse(text).event));
+  let model;
+  try {
+    model = await workerGenerateModel({
+      image_path: PREVIEW.image_path, lut_path: PREVIEW.lut_path,
+      params: { target_width_mm: 12, color_mode: "4-Color (RYBW)", modeling_mode: "high-fidelity", spacer_thick: 1.2,
+        structure_mode: "双面", add_loop: false, loop_width: 4, loop_length: 8, loop_hole: 2.5, loop_pos: null },
+    });
+  } finally {
+    setLogSink(() => {});
+  }
   expect(model.status_msg).not.toMatch(/^\[S\d\d\]|ERROR/);
   await isZip(model.threemf_path);
+  // S10 writes its report (S02 hands matched_rgb on as an ImageArray), and the preview GLB of /generate (S11,
+  // with S02's { dtype, shape, data } mask_solid) has upstream's backing plate, as the preview GLB does.
+  expect(events).not.toContain("s10_color_recipe_report_failed");
+  const glbJson = (bytes: Uint8Array) => JSON.parse(new TextDecoder().decode(
+    bytes.subarray(20, 20 + new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true)),
+  ));
+  const nodeNames = (bytes: Uint8Array) => glbJson(bytes).nodes.map((node: { name?: string }) => node.name);
+  expect(nodeNames(await readFileBytes(glb.path!))).toContain("backing_plate");
+  expect(nodeNames(await readFileBytes(model.glb_path!))).toContain("backing_plate");
 }, 300_000);
 
 test("recipe override mask files keep any region_id", () => {

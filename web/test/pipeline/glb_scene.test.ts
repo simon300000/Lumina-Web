@@ -179,6 +179,19 @@ describe("S11 run", () => {
       .toBe(true);
   });
 
+  // S02 (/generate) hands mask_solid on as { dtype: "bool", shape, data }; P03 (preview) as an ImageArray. Upstream
+  // has one numpy array for both, so the GLB must be the same, every byte (with the backing plate).
+  test.each(reference.cases.filter((c: any) => c.exported).map((c: any) => [c.name, c]) as [string, any][])(
+    "mask_solid as { dtype, shape, data }: %s", { timeout: 60_000 }, async (_, c) => {
+      const ctx = context(c);
+      const mask = ctx.mask_solid as any;
+      (ctx as Record<string, unknown>).mask_solid = { dtype: "bool", shape: [mask.height, mask.width], data: mask.data };
+      expect(c.nodes.map(([name]: [string]) => name)).toContain("backing_plate");
+      await run(ctx, { cv });
+      expect(Buffer.from(await readFileBytes(ctx.glb_path!)).equals(Buffer.from(array(c.glb.bytes).data))).toBe(true);
+    },
+  );
+
   // The material-archive branch is compared in glb_archive.test.ts; a matrix that is not an array is ignored.
   test("a material matrix that is not an array gives the LUT meshes", async () => {
     const ctx = { ...context(reference.cases[0]) };
