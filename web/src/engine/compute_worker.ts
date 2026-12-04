@@ -6,6 +6,7 @@ import { checkTaskCancelled, taskCancellationScope } from "../core/task_cancella
 import { wasmMemoryBytes } from "../wasm/loader";
 import { type ComputeRequest, type ComputeResponse, ComputeWorker, startComputeWorker } from "./compute_client";
 import { serializeError } from "./errors";
+import { StartedWorker } from "./started_worker";
 import { setEngineId } from "./storage";
 import { TaskMemory } from "./task_memory";
 import { type TaskContext, loadTask, resultTransferList } from "./tasks";
@@ -102,19 +103,20 @@ let started: Promise<void> | null = null;
  * Watch the threads of WASM modules from the moment they are created. Emscripten creates them before it sets
  * their error handlers, ignores `messageerror`, and waits forever for a thread that failed. A module cannot
  * continue after that, so stop this whole Worker. The task then cannot handle it as one of its own errors.
+ * A thread whose script never starts is created again (see `StartedWorker`).
  */
 function watchThreads(): void {
   const NativeWorker = scope.Worker;
   let crashed = false;
   // This only changes `Worker` in this compute Worker, so it only sees threads that were created here.
-  scope.Worker = class extends NativeWorker {
+  scope.Worker = class extends StartedWorker {
     /** The module stopped this thread, so its late events do not matter. */
-    private terminated = false;
+    private readonly state: { terminated: boolean };
 
     constructor(url: string | URL, options?: WorkerOptions) {
-      super(url, options);
+      const state = { terminated: false };
       const fail = (event: Event) => {
-        if (this.terminated || crashed) return;
+        if (state.terminated || crashed) return;
         crashed = true;
         log.error("A thread of a WASM module failed", {
           event: "worker_thread_failed",
@@ -124,15 +126,22 @@ function watchThreads(): void {
         });
         post({ type: "crashed" });
       };
-      this.addEventListener("error", fail);
-      this.addEventListener("messageerror", fail);
+      super(() => {
+        const worker = new NativeWorker(url, options);
+        worker.addEventListener("error", fail);
+        worker.addEventListener("messageerror", fail);
+        return worker;
+      }, (restarts) => log.warning("A thread of a WASM module did not start and was started again", {
+        event: "worker_thread_restarted", url: String(url), restarts,
+      }));
+      this.state = state;
     }
 
     override terminate(): void {
-      this.terminated = true;
+      this.state.terminated = true;
       super.terminate();
     }
-  };
+  } as unknown as typeof Worker;
 }
 
 function handleMessage({ data }: MessageEvent<ComputeRequest>): void {

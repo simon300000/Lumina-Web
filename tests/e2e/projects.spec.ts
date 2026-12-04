@@ -25,6 +25,17 @@ test("a project is saved as .lum and opened again with its LUT", async ({ page, 
   await page.addInitScript(() => {
     delete (window as unknown as Record<string, unknown>).showSaveFilePicker;
     delete (window as unknown as Record<string, unknown>).showOpenFilePicker;
+    // In Firefox, Playwright's file chooser fires "cancel" on the input before "change" (seen in a probe: cancel
+    // with no file, then change with one). The original resolves its picker with null on "cancel", so "打开"
+    // would do nothing. A user who picks a file gets only "change", and this test never cancels a picker.
+    const handler = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "oncancel")!;
+    Object.defineProperty(HTMLElement.prototype, "oncancel", {
+      configurable: true,
+      get: handler.get,
+      set(value) {
+        if (!(this instanceof HTMLInputElement && this.type === "file")) handler.set!.call(this, value);
+      },
+    });
   });
   await openApp(page, site);
   await page.getByRole("button", { name: "知道了" }).click();
