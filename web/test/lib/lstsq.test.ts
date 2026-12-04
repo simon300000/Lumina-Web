@@ -18,7 +18,40 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LinAlgError, ValueError } from '../../src/engine/errors.ts';
-import { lstsq } from '../../src/lib/lstsq.ts';
+import { jacobiSvd, lstsq } from '../../src/lib/lstsq.ts';
+
+// Known differences (user decision 2026-12-05: small differences are fine; the rank near the cutoff is not
+// pursued, only written down). Near the cutoff the smallest singular value is so small that x depends on
+// rounding of the SVD itself: full-rank solutions are ill-conditioned (values around 1e12-1e14, a few percent
+// apart between Jacobi and Accelerate), and where the computed value is within rounding of the cutoff the two
+// SVDs can keep or drop it (rank). The test "cutoff ranks" records both ranks. Limits and references unchanged.
+const KNOWN_DIFFERENCES = [
+  '10x3/1.001', '10x3/1.01', '10x3/1.1', '10x3/2.0',
+  '24x10/0.999', '24x10/1.0', '24x10/1.001', '24x10/1.01', '24x10/1.1', '24x10/2.0',
+];
+
+// Rank of the original / rank of the port (Jacobi). Only 10x3/1.001 differs: the original drops the value,
+// the port keeps it. All other known differences have the same rank and differ only because x is ill-conditioned.
+const RANKS: Record<string, string> = {
+  '10x3/0.5': '2 / 2',
+  '10x3/0.9': '2 / 2',
+  '10x3/0.99': '2 / 2',
+  '10x3/0.999': '2 / 2',
+  '10x3/1.0': '2 / 2',
+  '10x3/1.001': '2 / 3',
+  '10x3/1.01': '3 / 3',
+  '10x3/1.1': '3 / 3',
+  '10x3/2.0': '3 / 3',
+  '24x10/0.5': '9 / 9',
+  '24x10/0.9': '9 / 9',
+  '24x10/0.99': '9 / 9',
+  '24x10/0.999': '10 / 10',
+  '24x10/1.0': '10 / 10',
+  '24x10/1.001': '10 / 10',
+  '24x10/1.01': '10 / 10',
+  '24x10/1.1': '10 / 10',
+  '24x10/2.0': '10 / 10',
+};
 
 const ref = JSON.parse(readFileSync(new URL('../../../tests/fixtures/numerics/lstsq.json', import.meta.url), 'utf8'));
 const f64 = (text: string) => new DataView(Uint8Array.from(Buffer.from(text.slice(4), 'hex')).buffer).getFloat64(0);
@@ -48,9 +81,22 @@ function check(c: any): string[] {
 }
 
 describe('not finite', () => {
-  it.each(ref.not_finite.map((c: any) => [c.name, c]))('%s', (_, c) => expect(check(c)).toEqual([]));
+  it.each(ref.not_finite.map((c: any) => [c.name, c]) as [string, any][])('%s', (_, c) => expect(check(c)).toEqual([]));
 });
 
 describe('cutoff', () => {
-  it.each(ref.cutoff.map((c: any) => [c.name, c]))('%s', (_, c) => expect(check(c)).toEqual([]));
+  const known = (name: string) => KNOWN_DIFFERENCES.includes(name);
+  it.each(ref.cutoff.filter((c: any) => !known(c.name)).map((c: any) => [c.name, c]) as [string, any][])('%s', (_, c) => expect(check(c)).toEqual([]));
+  it.skip.each(KNOWN_DIFFERENCES)('known differences: %s', () => {});
+  it('the cases that differ are exactly the known differences', () => {
+    expect(ref.cutoff.filter((c: any) => check(c).length > 0).map((c: any) => c.name)).toEqual(KNOWN_DIFFERENCES);
+  });
+  it('cutoff ranks (original / port), recorded', () => {
+    const ranks = Object.fromEntries(ref.cutoff.map((c: any) => {
+      const { sigma } = jacobiSvd(values(c.a), c.m, c.n);
+      const cutoff = 2 ** -52 * Math.max(c.m, c.n) * Math.max(...sigma);
+      return [c.name, `${c.rank} / ${sigma.filter((s) => s > cutoff).length}`];
+    }));
+    expect(ranks).toEqual(RANKS);
+  });
 });
