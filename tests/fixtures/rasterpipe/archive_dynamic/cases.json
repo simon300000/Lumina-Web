@@ -1225,7 +1225,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -1241,7 +1241,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -1257,7 +1257,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 1.1754005830152892
+     "p03_s": 0.5208867089822888
     }
    }
   },
@@ -2137,7 +2137,7 @@
      "layer_count": 5,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.006068540969863534,
+     "elapsed_seconds": 0.008381584018934518,
      "unique_color_count": 6,
      "mean_delta_e": 22.578637869326972,
      "max_delta_e": 38.37199479349397,
@@ -2153,7 +2153,7 @@
      "layer_count": 5,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.006068540969863534,
+     "elapsed_seconds": 0.008381584018934518,
      "unique_color_count": 6,
      "mean_delta_e": 22.578637869326972,
      "max_delta_e": 38.37199479349397,
@@ -2169,7 +2169,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.009582666971255094
+     "p03_s": 0.012675375037360936
     }
    }
   },
@@ -3301,7 +3301,7 @@
      "layer_count": 7,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.004099457990378141,
+     "elapsed_seconds": 0.010215709044132382,
      "unique_color_count": 4,
      "mean_delta_e": 13.711586138894583,
      "max_delta_e": 21.031875939831785,
@@ -3317,7 +3317,7 @@
      "layer_count": 7,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.004099457990378141,
+     "elapsed_seconds": 0.010215709044132382,
      "unique_color_count": 4,
      "mean_delta_e": 13.711586138894583,
      "max_delta_e": 21.031875939831785,
@@ -3333,7 +3333,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.005655749992001802
+     "p03_s": 0.01328683301107958
     }
    }
   },
@@ -3501,7 +3501,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 6.04201341047883e-06,
+     "elapsed_seconds": 3.2167008612304926e-05,
      "unique_color_count": 0,
      "mean_delta_e": 0.0,
      "max_delta_e": 0.0,
@@ -3517,7 +3517,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 6.04201341047883e-06,
+     "elapsed_seconds": 3.2167008612304926e-05,
      "unique_color_count": 0,
      "mean_delta_e": 0.0,
      "max_delta_e": 0.0,
@@ -3533,7 +3533,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.00021129200467839837
+     "p03_s": 0.0009016249678097665
     }
    }
   },
@@ -4880,7 +4880,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.0033632920240052044,
+     "elapsed_seconds": 0.004120750003494322,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -4896,7 +4896,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.0033632920240052044,
+     "elapsed_seconds": 0.004120750003494322,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -4912,7 +4912,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.006740958022419363
+     "p03_s": 0.011013332987204194
     }
    }
   },
@@ -6061,7 +6061,7 @@
      "layer_count": 7,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.0013899169862270355,
+     "elapsed_seconds": 0.0029833330190740526,
      "unique_color_count": 4,
      "mean_delta_e": 13.711586138894583,
      "max_delta_e": 21.031875939831785,
@@ -6077,7 +6077,7 @@
      "layer_count": 7,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.0013899169862270355,
+     "elapsed_seconds": 0.0029833330190740526,
      "unique_color_count": 4,
      "mean_delta_e": 13.711586138894583,
      "max_delta_e": 21.031875939831785,
@@ -6093,7 +6093,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.004243375035002828
+     "p03_s": 0.009509958035778254
     }
    }
   },
@@ -6255,7 +6255,7 @@
     },
     "preview_matrix_reuse": true,
     "_preview_timings": {
-     "p03_s": 0.000240666966419667
+     "p03_s": 0.0003840409917756915
     }
    }
   },
@@ -7018,7 +7018,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -7629,7 +7629,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -8242,7 +8242,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -8951,7 +8951,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -9506,7 +9506,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -9527,9 +9527,10 @@
      ]
     },
     "_hifi_timings": {
-     "color_replace_s": 0.0024956249981187284
+     "color_replace_s": 0.006196915986947715
     }
-   }
+   },
+   "changed_in_place": {}
   },
   {
    "name": "replacements_without_target_map",
@@ -10120,7 +10121,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -10193,7 +10194,8 @@
      "phase": "target_map"
     },
     "error": "[P03] 动态耗材层数求解失败。 / Dynamic material layer solve failed."
-   }
+   },
+   "changed_in_place": {}
   },
   {
    "name": "overrides",
@@ -10792,7 +10794,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -10939,7 +10941,18 @@
      ]
     },
     "_hifi_timings": {
-     "color_replace_s": 0.0024792919866740704
+     "color_replace_s": 0.002272250014357269
+    }
+   },
+   "changed_in_place": {
+    "material_matrix": {
+     "array": "r_overrides/inplace81",
+     "dtype": "int32",
+     "shape": [
+      32,
+      32,
+      6
+     ]
     }
    }
   },
@@ -10959,7 +10972,7 @@
     "material_max_layer_count": 6,
     "material_delta_e00_tolerance": 0.5,
     "matched_rgb": {
-     "array": "r_override_virtual/in81",
+     "array": "r_override_virtual/in82",
      "dtype": "uint8",
      "shape": [
       32,
@@ -10968,7 +10981,7 @@
      ]
     },
     "material_matrix": {
-     "array": "r_override_virtual/in82",
+     "array": "r_override_virtual/in83",
      "dtype": "int32",
      "shape": [
       32,
@@ -10977,7 +10990,7 @@
      ]
     },
     "mask_solid": {
-     "array": "r_override_virtual/in83",
+     "array": "r_override_virtual/in84",
      "dtype": "bool",
      "shape": [
       32,
@@ -10985,7 +10998,7 @@
      ]
     },
     "quantized_image": {
-     "array": "r_override_virtual/in84",
+     "array": "r_override_virtual/in85",
      "dtype": "uint8",
      "shape": [
       32,
@@ -11540,7 +11553,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -11623,7 +11636,7 @@
     [
      "b",
      {
-      "array": "r_override_virtual/mask85",
+      "array": "r_override_virtual/mask86",
       "dtype": "bool",
       "shape": [
        32,
@@ -11698,7 +11711,7 @@
      ]
     },
     "height_identity_rgb": {
-     "array": "r_override_virtual/86",
+     "array": "r_override_virtual/87",
      "dtype": "uint8",
      "shape": [
       32,
@@ -11707,7 +11720,27 @@
      ]
     },
     "_hifi_timings": {
-     "color_replace_s": 6.554101128131151e-05
+     "color_replace_s": 0.00026291602989658713
+    }
+   },
+   "changed_in_place": {
+    "matched_rgb": {
+     "array": "r_override_virtual/inplace88",
+     "dtype": "uint8",
+     "shape": [
+      32,
+      32,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "r_override_virtual/inplace89",
+     "dtype": "int32",
+     "shape": [
+      32,
+      32,
+      6
+     ]
     }
    }
   },
@@ -11727,7 +11760,7 @@
     "material_max_layer_count": 6,
     "material_delta_e00_tolerance": 0.5,
     "matched_rgb": {
-     "array": "r_override_bad_padding/in87",
+     "array": "r_override_bad_padding/in90",
      "dtype": "uint8",
      "shape": [
       32,
@@ -11736,7 +11769,7 @@
      ]
     },
     "material_matrix": {
-     "array": "r_override_bad_padding/in88",
+     "array": "r_override_bad_padding/in91",
      "dtype": "int32",
      "shape": [
       32,
@@ -11745,7 +11778,7 @@
      ]
     },
     "mask_solid": {
-     "array": "r_override_bad_padding/in89",
+     "array": "r_override_bad_padding/in92",
      "dtype": "bool",
      "shape": [
       32,
@@ -11753,7 +11786,7 @@
      ]
     },
     "quantized_image": {
-     "array": "r_override_bad_padding/in90",
+     "array": "r_override_bad_padding/in93",
      "dtype": "uint8",
      "shape": [
       32,
@@ -12308,7 +12341,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -12373,7 +12406,7 @@
     [
      "a",
      {
-      "array": "r_override_bad_padding/mask91",
+      "array": "r_override_bad_padding/mask94",
       "dtype": "bool",
       "shape": [
        32,
@@ -12385,7 +12418,8 @@
    "error": [
     "DynamicMaterialCandidateError",
     "dynamic material candidate failed: layer_count=6 phase=recipe_overrides: dynamic recipe override metadata is inconsistent"
-   ]
+   ],
+   "changed_in_place": {}
   },
   {
    "name": "override_bad_backing",
@@ -12403,7 +12437,7 @@
     "material_max_layer_count": 6,
     "material_delta_e00_tolerance": 0.5,
     "matched_rgb": {
-     "array": "r_override_bad_backing/in92",
+     "array": "r_override_bad_backing/in95",
      "dtype": "uint8",
      "shape": [
       32,
@@ -12412,7 +12446,7 @@
      ]
     },
     "material_matrix": {
-     "array": "r_override_bad_backing/in93",
+     "array": "r_override_bad_backing/in96",
      "dtype": "int32",
      "shape": [
       32,
@@ -12421,7 +12455,7 @@
      ]
     },
     "mask_solid": {
-     "array": "r_override_bad_backing/in94",
+     "array": "r_override_bad_backing/in97",
      "dtype": "bool",
      "shape": [
       32,
@@ -12429,7 +12463,7 @@
      ]
     },
     "quantized_image": {
-     "array": "r_override_bad_backing/in95",
+     "array": "r_override_bad_backing/in98",
      "dtype": "uint8",
      "shape": [
       32,
@@ -12984,7 +13018,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -13049,7 +13083,7 @@
     [
      "a",
      {
-      "array": "r_override_bad_backing/mask96",
+      "array": "r_override_bad_backing/mask99",
       "dtype": "bool",
       "shape": [
        32,
@@ -13061,7 +13095,8 @@
    "error": [
     "DynamicMaterialCandidateError",
     "dynamic material candidate failed: layer_count=6 phase=recipe_overrides: dynamic recipe override metadata is inconsistent"
-   ]
+   ],
+   "changed_in_place": {}
   },
   {
    "name": "override_too_short",
@@ -13079,7 +13114,7 @@
     "material_max_layer_count": 6,
     "material_delta_e00_tolerance": 0.5,
     "matched_rgb": {
-     "array": "r_override_too_short/in97",
+     "array": "r_override_too_short/in100",
      "dtype": "uint8",
      "shape": [
       32,
@@ -13088,7 +13123,7 @@
      ]
     },
     "material_matrix": {
-     "array": "r_override_too_short/in98",
+     "array": "r_override_too_short/in101",
      "dtype": "int32",
      "shape": [
       32,
@@ -13097,7 +13132,7 @@
      ]
     },
     "mask_solid": {
-     "array": "r_override_too_short/in99",
+     "array": "r_override_too_short/in102",
      "dtype": "bool",
      "shape": [
       32,
@@ -13105,7 +13140,7 @@
      ]
     },
     "quantized_image": {
-     "array": "r_override_too_short/in100",
+     "array": "r_override_too_short/in103",
      "dtype": "uint8",
      "shape": [
       32,
@@ -13660,7 +13695,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -13724,7 +13759,7 @@
     [
      "a",
      {
-      "array": "r_override_too_short/mask101",
+      "array": "r_override_too_short/mask104",
       "dtype": "bool",
       "shape": [
        32,
@@ -13736,7 +13771,8 @@
    "error": [
     "DynamicMaterialCandidateError",
     "dynamic material candidate failed: layer_count=6 phase=recipe_overrides: dynamic recipe override metadata is inconsistent"
-   ]
+   ],
+   "changed_in_place": {}
   },
   {
    "name": "override_matrix_width",
@@ -13754,7 +13790,7 @@
     "material_max_layer_count": 6,
     "material_delta_e00_tolerance": 0.5,
     "matched_rgb": {
-     "array": "r_override_matrix_width/in102",
+     "array": "r_override_matrix_width/in105",
      "dtype": "uint8",
      "shape": [
       32,
@@ -13763,7 +13799,7 @@
      ]
     },
     "material_matrix": {
-     "array": "r_override_matrix_width/in103",
+     "array": "r_override_matrix_width/in106",
      "dtype": "int32",
      "shape": [
       32,
@@ -13772,7 +13808,7 @@
      ]
     },
     "mask_solid": {
-     "array": "r_override_matrix_width/in104",
+     "array": "r_override_matrix_width/in107",
      "dtype": "bool",
      "shape": [
       32,
@@ -13780,7 +13816,7 @@
      ]
     },
     "quantized_image": {
-     "array": "r_override_matrix_width/in105",
+     "array": "r_override_matrix_width/in108",
      "dtype": "uint8",
      "shape": [
       32,
@@ -14335,7 +14371,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -14400,7 +14436,7 @@
     [
      "a",
      {
-      "array": "r_override_matrix_width/mask106",
+      "array": "r_override_matrix_width/mask109",
       "dtype": "bool",
       "shape": [
        32,
@@ -14412,7 +14448,8 @@
    "error": [
     "DynamicMaterialCandidateError",
     "dynamic material candidate failed: layer_count=6 phase=recipe_overrides: dynamic material matrix width does not match configured maximum"
-   ]
+   ],
+   "changed_in_place": {}
   },
   {
    "name": "override_not_applied_region",
@@ -14430,7 +14467,7 @@
     "material_max_layer_count": 6,
     "material_delta_e00_tolerance": 0.5,
     "matched_rgb": {
-     "array": "r_override_not_applied_region/in107",
+     "array": "r_override_not_applied_region/in110",
      "dtype": "uint8",
      "shape": [
       32,
@@ -14439,7 +14476,7 @@
      ]
     },
     "material_matrix": {
-     "array": "r_override_not_applied_region/in108",
+     "array": "r_override_not_applied_region/in111",
      "dtype": "int32",
      "shape": [
       32,
@@ -14448,7 +14485,7 @@
      ]
     },
     "mask_solid": {
-     "array": "r_override_not_applied_region/in109",
+     "array": "r_override_not_applied_region/in112",
      "dtype": "bool",
      "shape": [
       32,
@@ -14456,7 +14493,7 @@
      ]
     },
     "quantized_image": {
-     "array": "r_override_not_applied_region/in110",
+     "array": "r_override_not_applied_region/in113",
      "dtype": "uint8",
      "shape": [
       32,
@@ -15011,7 +15048,7 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 1.154477957985364,
+     "elapsed_seconds": 0.5091412499896251,
      "unique_color_count": 6,
      "mean_delta_e": 17.095593963011783,
      "max_delta_e": 37.41957739973672,
@@ -15076,7 +15113,7 @@
     [
      "x",
      {
-      "array": "r_override_not_applied_region/mask111",
+      "array": "r_override_not_applied_region/mask114",
       "dtype": "bool",
       "shape": [
        32,
@@ -15112,7 +15149,7 @@
    ],
    "changed": {
     "height_identity_rgb": {
-     "array": "r_override_not_applied_region/112",
+     "array": "r_override_not_applied_region/115",
      "dtype": "uint8",
      "shape": [
       32,
@@ -15121,9 +15158,10 @@
      ]
     },
     "_hifi_timings": {
-     "color_replace_s": 3.858399577438831e-05
+     "color_replace_s": 7.800001185387373e-05
     }
-   }
+   },
+   "changed_in_place": {}
   }
  ],
  "numpy": "2.5.5"

@@ -74,7 +74,8 @@ def store(prefix: str, value: Any, seen: dict[int, str]) -> Any:
     if isinstance(value, np.ndarray):
         if id(value) not in seen:
             name = f"{prefix}{len(arrays)}"
-            arrays[name] = np.ascontiguousarray(value)
+            # A copy: the state when stored, even if upstream later changes the array in place.
+            arrays[name] = np.array(value, copy=True, order="C")
             seen[id(value)] = name
         return {"array": seen[id(value)], "dtype": value.dtype.name, "shape": list(value.shape)}
     if isinstance(value, BaseException):
@@ -310,11 +311,17 @@ def s03_run_cases() -> list[dict[str, Any]]:
             "masks": None if masks is None else [[k, store(f"r_{name}/mask", v, {})] for k, v in masks.items()],
         }
         before = dict(ctx)
+        snapshot = {k: v.copy() for k, v in ctx.items() if isinstance(v, np.ndarray)}
         try:
             assert s03.run(ctx) is ctx
             record.update(outputs(before, ctx, f"r_{name}/"))
         except Exception as exc:  # noqa: BLE001 - the error is the reference
             record["error"] = error(exc)
+        # Input arrays that are still the same object but were changed in place, with their state afterwards.
+        record["changed_in_place"] = {
+            k: store(f"r_{name}/inplace", v, {}) for k, v in ctx.items()
+            if k in snapshot and before[k] is v
+            and (v.shape != snapshot[k].shape or not np.array_equal(v, snapshot[k]))}
         cases.append(record)
     return cases
 

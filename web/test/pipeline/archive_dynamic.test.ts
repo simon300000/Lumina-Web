@@ -19,13 +19,10 @@
 //   merged solver infos, and the values of _preview_timings and _hifi_timings).
 // - material_dynamic_layer_error.exception (the exception object) is compared by its type name only.
 // - Errors that upstream raises are compared by type name and message.
-// - S03 run inputs: the generator stored the input arrays of a case without copying them, so an array that upstream
-//   changed in place (matched_rgb and material_matrix of recipe overrides) holds its state after the run in
-//   arrays.npz. The inputs are therefore the arrays of the P03 case they were copied from (s03_run_ctx), and a stored
-//   input that differs from them is compared with the Web array after the run (it is the same object upstream).
-//   Inputs that are not copies of the P03 case (the five-layer matrix) are used as stored. This rule was added
-//   after the first Web run of override_virtual (its height_identity_rgb, the copy before the overrides, did not
-//   match the stored matched_rgb input).
+// - S03 run: the inputs are used as stored (copies taken before the run). Input arrays that upstream changed in
+//   place (changed_in_place: still the same object afterwards) are compared with the Web array after the run, also
+//   when the run raised. (The first reference stored these inputs after the run; the generator was fixed and the
+//   reference regenerated once, without looking at the Web results again.)
 // - The materials are the synthetic ones of tests/fixtures/material_cache. Recipe override masks, a pickle
 //   upstream, are stored in converterapi's npz format (saveRecipeOverrideMasks).
 // No known differences. Reference data must not be changed to make a test pass.
@@ -201,8 +198,6 @@ describe("S03 run, dynamic layer counts", () => {
   test.each(reference.s03_run.map((c: any) => [c.name, c]) as [string, any][])("%s", { timeout: 300_000 }, async (_name, c: any) => {
     const base = p03Case("pixel_art_m3_5_6");
     const ctx: Record<string, any> = {};
-    // Input arrays that upstream changed in place (see the header) and their state afterwards.
-    const changedInPlace: [string, any][] = [];
     for (const key of c.keys_in as string[]) {
       if (key === "_material_params") {
         ctx[key] = base.input.materials.map((i: number) => ALL[i]);
@@ -211,32 +206,24 @@ describe("S03 run, dynamic layer counts", () => {
         ctx[key] = await writeFile(saveRecipeOverrideMasks(masks), ".npz");
       } else {
         const value = c.inputs[key];
-        if (!isRef(value)) {
-          ctx[key] = structuredClone(value);
-          continue;
-        }
-        const original = base.changed[key];
-        const stored = refArray(value);
-        if (original === undefined || JSON.stringify(original.shape) !== JSON.stringify(value.shape)) {
-          ctx[key] = ctxArray(value);
-          continue;
-        }
-        ctx[key] = ctxArray(original);
-        const before = Array.from(refArray(original).data, Number);
-        if (Array.from(stored.data, Number).some((v, i) => v !== before[i])) changedInPlace.push([key, value]);
+        ctx[key] = isRef(value) ? ctxArray(value) : structuredClone(value);
       }
     }
+    const inputs = { ...ctx };
+    const compareInPlace = () => {
+      for (const [key, value] of Object.entries(c.changed_in_place) as [string, any][]) {
+        expect(ctx[key], `${key} is the input object`).toBe(inputs[key]);
+        compareValue(ctx[key], value, `${key} (changed in place)`);
+      }
+    };
     if (c.error) {
-      expect(changedInPlace).toEqual([]);
       const error = await runS03(ctx).then(() => null, (e: Error) => e);
       expect([error?.constructor.name, error?.message]).toEqual(c.error);
+      compareInPlace();
       return;
     }
     expect(await runS03(ctx)).toBe(ctx);
     compareCtx(ctx, c);
-    for (const [key, value] of changedInPlace) {
-      expect(c.changed[key], `${key} is the input object upstream`).toBeUndefined();
-      compareValue(ctx[key], value, `${key} (changed in place)`);
-    }
+    compareInPlace();
   });
 });
