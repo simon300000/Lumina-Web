@@ -40,6 +40,13 @@ class FakeWorker {
     this.onerror!({ preventDefault: () => undefined });
   }
 
+  /** A WASM module could not reserve its memory, as svg-core reports it. */
+  reservation(): void {
+    const cause = { registered: "WasmMemoryReservationError", name: "WasmMemoryReservationError", message: "Out of memory", fields: {} };
+    const error = { registered: "MemoryError", name: "MemoryError", message: "Out of memory", fields: {}, cause };
+    this.onmessage!({ data: { type: "error", error, wasmBytes: 0 } });
+  }
+
   /** A thread of a WASM module failed. */
   thread(): void {
     this.onmessage!({ data: { type: "crashed" } });
@@ -221,5 +228,26 @@ describe("Worker pool", () => {
     started[1].finish();
     started[2].finish();
     await Promise.all([second, third]);
+  });
+
+  it("runs a task once more on a new Worker if a WASM module could not reserve its memory", async () => {
+    const { started, submit } = createPool();
+    const first = submit();
+    const second = submit();
+    started[1].finish();
+    await expect(second).resolves.toBe("done");
+    // started[1] is idle and holds memory. It is stopped, and the task runs again in a new Worker.
+    started[0].reservation();
+    await settled();
+    expect([started[0].isTerminated, started[1].isTerminated, started.length]).toEqual([true, true, 3]);
+    started[2].finish();
+    await expect(first).resolves.toBe("done");
+
+    // Only once.
+    const third = submit();
+    started[3].reservation();
+    await settled();
+    started[4].reservation();
+    await expect(third).rejects.toMatchObject({ name: "MemoryError" });
   });
 });
