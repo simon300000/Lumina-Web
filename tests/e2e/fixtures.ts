@@ -149,7 +149,7 @@ export const test = siteTest.extend<{ externalRequests: string[] }, { localProxy
   // eslint-disable-next-line no-empty-pattern
   externalRequests: async ({}, use) => use([]),
   // Tests without a page do not start a browser, so the checks are part of the context.
-  context: async ({ context, browserName, localProxy, externalRequests }, use) => {
+  context: async ({ context, browserName, localProxy, externalRequests }, use, testInfo) => {
     context.on("request", (request) => {
       const url = new URL(request.url());
       if (!/^https?:$/.test(url.protocol)) return;
@@ -161,8 +161,9 @@ export const test = siteTest.extend<{ externalRequests: string[] }, { localProxy
     const refused = localProxy.takeRefused();
     refusedCount += refused.length;
     attemptedCount += externalRequests.length;
-    // WebKit connects directly to this machine, so there is nothing to count.
-    if (browserName !== "webkit") expect(localProxy.forwarded.length, "the browser did not use the proxy").toBeGreaterThan(before);
+    // WebKit connects directly to this machine, so there is nothing to count. A test that is skipped after its
+    // page was created may not have loaded anything. The checks below still apply to it.
+    if (browserName !== "webkit" && testInfo.status !== "skipped") expect(localProxy.forwarded.length, "the browser did not use the proxy").toBeGreaterThan(before);
     expect(refused, "the proxy refused requests to other hosts or ports").toEqual([]);
     expect(externalRequests, "requests to other hosts or ports were attempted").toEqual([]);
   },
