@@ -19,9 +19,8 @@ import { CachedPreviewAnalysisError } from "../errors";
 import { LuminaImageProcessor, type ModelingMode } from "../image_processing";
 import { rethrowSiteErrors } from "../native_reference";
 import type { TaskContext } from "../../engine/tasks";
-import { NotPortedError } from "./not_ported";
 import { runMaterialArchiveBranch } from "./p03_core_processing";
-import { toImage } from "./pipeline_context";
+import { asUint8Image, toImage } from "./pipeline_context";
 import { KeyError } from "../../engine/errors";
 
 const log = getLogger("core.pipeline.s02_image_processing");
@@ -86,7 +85,8 @@ async function loadReusedPreviewAnalysis(ctx: Record<string, any>): Promise<[Npy
     return null;
   }
   if (matchedRgb.dtype !== "uint8") {
-    throw new NotPortedError(`Reusing a matched_rgb of dtype ${matchedRgb.dtype} (astype(np.uint8)) is not ported yet`);
+    // astype(np.uint8), with NumPy's casts (asUint8Image, checked in casts.test.ts).
+    matchedRgb = { dtype: "uint8", shape: matchedRgb.shape, data: asUint8Image(matchedRgb).data } as NpyArray;
   }
   if (maskSolid.dtype !== "bool") {
     // astype(bool): nonzero is True.

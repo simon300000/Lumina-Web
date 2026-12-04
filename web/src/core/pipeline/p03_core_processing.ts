@@ -5,19 +5,20 @@
 // P03: quantization and LUT matching of the preview, through LuminaImageProcessor. The ctx keeps upstream's
 // key names; image_path is a path of engine/storage. Like the other steps take them, uint8 images and bool
 // masks are ImageArrays (a mask is a Uint8Array of 0 and 1) and material matrices are { dtype, shape, data }.
-// The material archive (material_source == "material_archive") with a fixed layer count is
+// The material archive (material_source == "material_archive"), with a fixed or a dynamic layer count
+// (material_dynamic_layer_count_enabled, also the reuse of a dynamic preview analysis), is
 // runMaterialArchiveBranch; its MaterialParams are ctx._material_params, as upstream.
-// Not ported yet (they throw NotPortedError): dynamic material layer counts
-// (material_dynamic_layer_count_enabled, also the reuse of a dynamic preview analysis), and
-// replacement records with a source_scope (color_replay_scope, see s03_color_replacement).
+// Not ported yet (they throw NotPortedError): replacement records with a source_scope (color_replay_scope, see
+// s03_color_replacement).
 // Predictive matching (model packages) fails inside LuminaImageProcessor until it is ported there.
 
 import { normalizeSvgPixelsPerMm } from "../../api/schemas/converter";
 import { getLogger } from "../../api/structured_logging";
-import { MemoryError, RuntimeError, ValueError } from "../../engine/errors";
+import { MemoryError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
 import { readFileBytes } from "../../engine/storage";
 import type { TaskContext } from "../../engine/tasks";
 import { KDTree } from "../../lib/kdtree";
+import { loadNpy, type NpyArray } from "../../lib/npy";
 import { mean } from "../../lib/np_reduce";
 import { argsort, searchsorted, unique } from "../../lib/np_sort";
 import { Image } from "../../lib/pillow_image";
@@ -25,7 +26,7 @@ import { openImageAsync } from "../../lib/pillow_open";
 import { pyBool, pyFloatValue, pyGet, pyGetItem, pyIntNumber, pyStr } from "../../lib/py_builtins";
 import { loadOpenCV, type OpenCV } from "../../wasm/opencv";
 import { LuminaImageProcessor, type ModelingMode } from "../image_processing";
-import { cleanupIsolatedPixels } from "../isolated_pixel_cleanup";
+import { cleanupIsolatedPixels, cleanupIsolatedPixelsWithTargetMap } from "../isolated_pixel_cleanup";
 import { DEFAULT_GRID_RESOLUTION, MaterialSolverCache } from "../material_cache";
 import type { MaterialCandidateRuntime } from "../material_candidate_cache";
 import {
@@ -34,9 +35,11 @@ import {
 import { shouldRunCrossNFallback } from "../material_layer_fallback_policy";
 import { loadSolverCache, loadSolverRuntime } from "../material_lut_provider";
 import { resolveLayerHeightMm } from "../print_layers";
-import { NotPortedError } from "./not_ported";
 import type { ImageArray } from "../../lib/types";
-import { setDefault, setItem, toImage } from "./pipeline_context";
+import { isDict, setDefault, setItem, toImage } from "./pipeline_context";
+import {
+  recomputeDynamicMaterialBenefitCurve, recordDynamicMaterialError, solveDynamicMaterialTargets,
+} from "./material_dynamic_layers";
 import { applyBilateralFilter } from "./processing_ops/bilateral_filter";
 import { countVisibleRgb } from "./processing_ops/color_histogram";
 import { applyAutoDynamicRange, computeTargetLRange } from "./processing_ops/dynamic_range_compressor";
@@ -44,7 +47,8 @@ import { quantizeColors } from "./processing_ops/kmeans_quantizer";
 import { applyMedianFilter } from "./processing_ops/median_filter";
 import { rasterizeSvg } from "./processing_ops/svg_rasterizer";
 import {
-  type Matrix, applyLutColorReplacements, applyMaterialArchiveColorReplacements, resolveReplayedColorReplacementJobs,
+  type Matrix, applyDynamicMaterialArchiveColorReplacements, applyLutColorReplacements,
+  applyMaterialArchiveColorReplacements, isDynamicMaterialError, resolveReplayedColorReplacementJobs,
 } from "./s03_color_replacement";
 
 const log = getLogger("core.pipeline.p03_core_processing");
@@ -162,12 +166,58 @@ function deltaStats(deltaE: Float64Array): [number, number] {
   return [mean(deltaE) as number, max];
 }
 
+/** The four arrays of a dynamic preview analysis, as the ctx holds them. */
+interface DynamicPreviewAnalysis {
+  matchedRgb: ImageArray;
+  maskSolid: ImageArray;
+  quantizedImage: ImageArray;
+  materialMatrix: Matrix;
+}
+
+const sameShape = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((n, i) => n === b[i]);
+
 /**
- * _run_material_archive_branch with a fixed layer count: the image is quantized (SVG fill-palette snapping, pixel
+ * _load_dynamic_preview_analysis (called only when reuse is requested in dynamic mode): matched_rgb, mask_solid,
+ * quantized_image and the authoritative material_matrix from their .npy paths. A missing path, a shape or a dtype
+ * that does not fit is a ValueError; a file that cannot be read an OSError.
+ */
+async function loadDynamicPreviewAnalysis(ctx: Record<string, any>, maxLayerCount: number): Promise<DynamicPreviewAnalysis> {
+  const keys = ["matched_rgb", "mask_solid", "quantized_image", "material_matrix"] as const;
+  const paths = keys.map((key) => pyGet(ctx, `${key}_path`));
+  const missing = keys.filter((_, i) => typeof paths[i] !== "string" || paths[i] === "");
+  if (missing.length > 0) {
+    throw new ValueError(`dynamic preview-analysis reuse requires ${[...missing].sort().join(", ")}`);
+  }
+  const [matched, mask, quantized, matrix] = await Promise.all(
+    paths.map(async (path) => loadNpy(await readFileBytes(path as string))),
+  ) as [NpyArray, NpyArray, NpyArray, NpyArray];
+  if (matched.dtype !== "uint8" || matched.shape.length !== 3 || matched.shape[2] !== 3) {
+    throw new ValueError("dynamic preview matched_rgb must be HxWx3 uint8");
+  }
+  const imageShape = matched.shape.slice(0, 2);
+  if (mask.dtype !== "bool" || !sameShape(mask.shape, imageShape)) {
+    throw new ValueError("dynamic preview mask_solid must be HxW bool");
+  }
+  if (quantized.dtype !== "uint8" || !sameShape(quantized.shape, matched.shape)) {
+    throw new ValueError("dynamic preview quantized_image must match matched_rgb");
+  }
+  if (matrix.dtype !== "int32" || matrix.shape.length !== 3 || !sameShape(matrix.shape.slice(0, 2), imageShape) ||
+    matrix.shape[2] !== maxLayerCount) {
+    throw new ValueError("dynamic preview material_matrix must be HxWxmax_layer_count int32");
+  }
+  return {
+    matchedRgb: toImage(matched), maskSolid: toImage(mask), quantizedImage: toImage(quantized),
+    materialMatrix: matrix as unknown as Matrix,
+  };
+}
+
+/**
+ * _run_material_archive_branch: the image is quantized (SVG fill-palette snapping, pixel
  * colours within the budget or masked K-Means, or bilateral + median + K-Means), the unique colours are solved
  * with a persisted solver cache or a bounded candidate runtime (with the cross-N fallback where the runtime covers
- * every recipe), isolated pixels are cleaned up, and replacement records of a re-preview are replayed. Dynamic layer
- * counts throw NotPortedError.
+ * every recipe), isolated pixels are cleaned up, and replacement records of a re-preview are replayed. With dynamic
+ * layer counts the exact dynamic solver takes the place of the solver cache (or a dynamic preview analysis is
+ * reused), and its errors are recorded in material_dynamic_layer_error.
  */
 export async function runMaterialArchiveBranch<T extends Record<string, any>>(
   ctx: T, deps: P03Dependencies = {},
@@ -178,13 +228,74 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
   const modelingMode = pyGetItem(ctx, "modeling_mode");
   const quantizeColorsN = pyGetItem(ctx, "quantize_colors");
   const materials = pyGetItem(ctx, "_material_params") as readonly MaterialParams[];
-  const layerCount = pyIntNumber(or(pyGet(ctx, "color_layers"), 5));
-  if (pyBool(pyGet(ctx, "material_dynamic_layer_count_enabled", false))) {
-    throw new NotPortedError("P03 with dynamic material layer counts is not ported yet (material_dynamic_*)");
-  }
+  const fixedLayerCount = pyIntNumber(or(pyGet(ctx, "color_layers"), 5));
+  const dynamic = pyBool(pyGet(ctx, "material_dynamic_layer_count_enabled", false));
+  // Dynamic-only values are read as given; the solver config validates them when dynamic mode is on.
+  const dynamicMinLayerCount = pyGet(ctx, "material_min_layer_count", 5);
+  const dynamicMaxLayerCount = pyGet(ctx, "material_max_layer_count", 10);
+  const dynamicTolerance = pyGet(ctx, "material_delta_e00_tolerance", 0.5);
+  let layerCount = fixedLayerCount;
   const layerHeightMm = resolveLayerHeightMm(ctx);
   const substrate = pyStr(or(pyGet(ctx, "material_substrate"), "white"));
   const requestedGrid = pyIntNumber(or(pyGet(ctx, "grid_resolution"), DEFAULT_GRID_RESOLUTION));
+
+  // ---- Reuse of a dynamic preview analysis (puzzle workers) ----
+  let reused: DynamicPreviewAnalysis | null = null;
+  if (dynamic && pyBool(pyGet(ctx, "reuse_preview_analysis"))) {
+    try {
+      reused = await loadDynamicPreviewAnalysis(ctx, pyIntNumber(dynamicMaxLayerCount));
+    } catch (error) {
+      if (!(error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError)) throw error;
+      setItem(
+        ctx, "error",
+        "[P03] 动态拼图预览分析资产无效，请重新预览。 / Dynamic puzzle preview-analysis assets are invalid. Re-run preview.",
+      );
+      log.warning("Dynamic preview-analysis reuse rejected", {
+        event: "p03_dynamic_preview_reuse_rejected", error_type: error.name, error_message: error.message,
+      });
+      return ctx;
+    }
+  }
+  if (reused !== null) {
+    const { matchedRgb, maskSolid, quantizedImage, materialMatrix } = reused;
+    const [targetH, targetW] = [maskSolid.height, maskSolid.width];
+    layerCount = materialMatrix.shape[2]!;
+    const solidCount = maskSolid.data.reduce((n, v) => n + (v ? 1 : 0), 0);
+    setItem(ctx, "matched_rgb", matchedRgb);
+    setItem(ctx, "material_matrix", materialMatrix);
+    setItem(ctx, "mask_solid", maskSolid);
+    setItem(ctx, "target_w", targetW);
+    setItem(ctx, "target_h", targetH);
+    setItem(ctx, "pixel_scale", targetWidthMm / Math.max(1, targetW));
+    setItem(ctx, "debug_data", null);
+    setItem(ctx, "quantized_image", quantizedImage);
+    setItem(ctx, "lut_match_info", null);
+    setItem(ctx, "color_layers", layerCount);
+    setItem(ctx, "material_dynamic_layer_info", {
+      enabled: true,
+      min_layer_count: pyIntNumber(dynamicMinLayerCount),
+      max_layer_count: layerCount,
+      benefit_curve_scope: "all_printable_pixels",
+      benefit_curve_pixel_count: solidCount,
+      preview_matrix_reuse: true,
+    });
+    setItem(ctx, "material_solver_info", {
+      path: "preview_matrix_reuse",
+      layer_count: layerCount,
+      layer_height_mm: layerHeightMm,
+      substrate,
+      unique_color_count: solidCount > 0 ? countVisibleRgb(quantizedImage, maskSolid).colors.length / 3 : 0,
+    });
+    setItem(ctx, "mode_info", { mode: pyGet(ctx, "modeling_mode"), lut_match_mode: "material_archive" });
+    setItem(ctx, "preview_matrix_reuse", true);
+    const elapsed = (performance.now() - t0) / 1000;
+    setItem(setDefault(ctx, "_preview_timings", {}), "p03_s", elapsed);
+    log.debug(`material_archive preview matrix reused: ${elapsed.toFixed(3)}s`, {
+      event: "p03_dynamic_preview_matrix_reused", target_width: targetW, target_height: targetH,
+      layer_count: layerCount,
+    });
+    return ctx;
+  }
   const cv = deps.cv ?? await sharedOpenCV();
 
   // ---- Load and resize ----
@@ -234,7 +345,7 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
   // ---- Persisted solver cache (also the L* targets of auto dynamic range) ----
   let cache: MaterialSolverCache | MaterialCandidateRuntime | null = null;
   let actualGrid: number | null = null;
-  try {
+  if (!dynamic) try {
     [cache, actualGrid] = await loadSolverCache(materials, layerCount, layerHeightMm, substrate, {
       gridResolution: requestedGrid,
     });
@@ -298,17 +409,41 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
     const processed = applyMedianFilter(cv, applyBilateralFilter(cv, rgb, 10), 0);
     quantizedImage = quantizeColors(cv, processed, quantizeColorsN);
   }
-  const { colors: uniqueColors } = countVisibleRgb(quantizedImage, maskSolid);
+  const { colors: uniqueColors, counts: pixelCounts } = countVisibleRgb(quantizedImage, maskSolid);
   const colorCount = uniqueColors.length / 3;
   log.debug(`${colorCount} visible unique colors after quantization (svg=${isSvg ? "True" : "False"})`);
 
   // ---- Resolve recipes: persisted cache or a bounded runtime ----
   const solverT0 = performance.now();
   let solverMeta: Record<string, unknown> = {};
-  let matchedUnique: Uint8Array;
-  let recipesUnique: Int32Array;
-  let deltaE: Float64Array;
-  if (cache === null && colorCount > 0) {
+  let matchedUnique!: Uint8Array;
+  let recipesUnique!: Int32Array;
+  let deltaE!: Float64Array;
+  let solverPath = "cache";
+  let dynamicLayerInfo: Record<string, any> | null = null;
+  let backingMaterialIndex: unknown = null;
+  if (dynamic) {
+    backingMaterialIndex = pyGet(ctx, "material_backing_material_index");
+    if (backingMaterialIndex === null || backingMaterialIndex === undefined) {
+      backingMaterialIndex = pyGet(ctx, "material_base_channel_idx");
+    }
+    try {
+      const [matched, recipes, delta, info, meta] = await solveDynamicMaterialTargets(cv, {
+        uniqueColors: { data: uniqueColors, shape: [colorCount, 3] }, pixelCounts, materials,
+        backingMaterialIndex: backingMaterialIndex as number, layerHeightMm, substrate,
+        minLayerCount: dynamicMinLayerCount as number, maxLayerCount: dynamicMaxLayerCount as number,
+        deltaE00Tolerance: dynamicTolerance as number,
+      }, deps.context);
+      [matchedUnique, recipesUnique, deltaE] = [matched.data, recipes.data, delta.data];
+      dynamicLayerInfo = info;
+      solverMeta = meta;
+    } catch (error) {
+      if (!isDynamicMaterialError(error)) throw error;
+      return recordDynamicMaterialError(ctx, error);
+    }
+    layerCount = pyIntNumber(dynamicLayerInfo!.max_layer_count);
+    solverPath = "dynamic_exact";
+  } else if (cache === null && colorCount > 0) {
     try {
       [cache, actualGrid] = await loadSolverRuntime(cv, materials, layerCount, layerHeightMm, substrate, {
         gridResolution: requestedGrid, context: deps.context,
@@ -327,7 +462,7 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
       return ctx;
     }
   }
-  if (cache !== null && colorCount > 0) {
+  if (!dynamic && cache !== null && colorCount > 0) {
     const cacheMode = String(cache.mode ?? "bucketed");
     const metadata: Record<string, unknown> = (pyBool(cache.metadata) ? cache.metadata : {}) as Record<string, unknown>;
     const cacheLayerCount = Math.trunc(cache.layerCount);
@@ -355,7 +490,7 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
         layer_count: cacheLayerCount, valid_cell_count: cacheValidCellCount, unique_color_count: colorCount,
       },
     );
-  } else if (colorCount === 0) {
+  } else if (!dynamic && colorCount === 0) {
     matchedUnique = new Uint8Array(0);
     recipesUnique = new Int32Array(0);
     deltaE = new Float64Array(0);
@@ -370,15 +505,14 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
       cache_max_delta_e: 0.0,
       cache_mode: cache !== null ? String(cache.mode ?? "candidate_hybrid") : "none",
     };
-  } else {
+  } else if (!dynamic) {
     setItem(ctx, "error", "[P03] 未能加载或构建耗材求解运行时。 / No material solver runtime could be loaded or built.");
     return ctx;
   }
-  const solverPath = "cache";
   const solverElapsed = (performance.now() - solverT0) / 1000;
 
   // ---- "N-layer recipe not worse than a smaller N + white padding", where the runtime covers M**N ----
-  if (shouldRunCrossNFallback({
+  if (!dynamic && shouldRunCrossNFallback({
     solverPath, runtime: cache, uniqueColorCount: colorCount, materialCount: materials.length, layerCount,
   })) {
     const fallbackT0 = performance.now();
@@ -392,7 +526,7 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
 
   // ---- Layer order: solver Bottom2Top -> pipeline Top2Bottom ----
   const recipeLayers = colorCount > 0 ? recipesUnique.length / colorCount : layerCount;
-  if (recipeLayers > 1) {
+  if (!dynamic && recipeLayers > 1) {
     const reversed = new Int32Array(recipesUnique.length);
     for (let row = 0; row < colorCount; row++) {
       for (let l = 0; l < recipeLayers; l++) {
@@ -423,7 +557,19 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
 
   // ---- Isolated pixel cleanup (before replacements, so reset returns to the same cleaned grid) ----
   if (pyBool(pyGet(ctx, "enable_cleanup", true))) {
-    ({ rgb: matchedRgb, materialMatrix } = cleanupIsolatedPixels(materialMatrix, matchedRgb));
+    if (dynamic) {
+      // The target map follows the cleaned recipes, and the benefit curve is weighted by it again.
+      ({ rgb: matchedRgb, materialMatrix, targetRgbMap: quantizedImage } =
+        cleanupIsolatedPixelsWithTargetMap(materialMatrix, matchedRgb, quantizedImage));
+      if (isDict(dynamicLayerInfo)) {
+        const colors = dynamicLayerInfo.colors;
+        dynamicLayerInfo.benefit_curve = recomputeDynamicMaterialBenefitCurve(
+          null, Array.isArray(colors) ? colors : [], quantizedImage, maskSolid,
+        );
+      }
+    } else {
+      ({ rgb: matchedRgb, materialMatrix } = cleanupIsolatedPixels(materialMatrix, matchedRgb));
+    }
   }
   // Transparent pixels are air.
   const layers = materialMatrix.channels;
@@ -434,17 +580,52 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
   let currentMatrix: Matrix = { dtype: "int32", shape: [targetH, targetW, layers], data: materialMatrix.data };
   const originalMatchedRgb = currentMatched;
   const originalMaterialMatrix = currentMatrix;
+  const originalQuantizedImage = quantizedImage;
+  const solverElapsedSeconds = solverElapsed;
+  const [meanDeltaE, maxDeltaE] = deltaStats(deltaE);
+  const originalDynamicLayerInfo = isDict(dynamicLayerInfo) ? structuredClone(dynamicLayerInfo) : null;
+  const originalMaterialSolverInfo: Record<string, unknown> = {
+    path: solverPath,
+    layer_count: layerCount,
+    layer_height_mm: layerHeightMm,
+    substrate,
+    elapsed_seconds: solverElapsedSeconds,
+    unique_color_count: colorCount,
+    mean_delta_e: meanDeltaE,
+    max_delta_e: maxDeltaE,
+    ...structuredClone(solverMeta),
+  };
 
   // ---- Replacements chosen before a re-preview ----
   const replacements = resolveReplayedColorReplacementJobs(
     pyGet(ctx, "replacement_regions"), currentMatched, quantizedImage, maskSolid,
   );
-  if (replacements.length > 0) {
-    let applied: number;
+  let applied = 0;
+  if (replacements.length > 0 && dynamic) {
+    try {
+      let replacementSolverMeta: Record<string, unknown>;
+      [currentMatched, currentMatrix, applied, dynamicLayerInfo, replacementSolverMeta, quantizedImage] =
+        await applyDynamicMaterialArchiveColorReplacements(
+          cv, currentMatched, currentMatrix, maskSolid, quantizedImage, replacements, materials, {
+            backingMaterialIndex: pyIntNumber(backingMaterialIndex),
+            minLayerCount: pyIntNumber(dynamicMinLayerCount),
+            maxLayerCount: pyIntNumber(dynamicMaxLayerCount),
+            deltaE00Tolerance: pyFloatValue(dynamicTolerance),
+            layerHeightMm, substrate, dynamicLayerInfo, materialSolverInfo: originalMaterialSolverInfo,
+          }, deps.context,
+        );
+      Object.assign(solverMeta, replacementSolverMeta);
+    } catch (error) {
+      if (!isDynamicMaterialError(error)) throw error;
+      return recordDynamicMaterialError(ctx, error);
+    }
+  } else if (replacements.length > 0) {
     [currentMatched, currentMatrix, applied] = await applyMaterialArchiveColorReplacements(
       cv, currentMatched, currentMatrix, maskSolid, replacements,
       { materials, layerCount, layerHeightMm, substrate, gridResolution: actualGrid || requestedGrid },
     );
+  }
+  if (replacements.length > 0) {
     log.debug(`Applied ${applied} material-archive preview color replacements`, {
       event: "material_archive_preview_replacements_applied", replacement_count: replacements.length,
       applied_replacement_count: applied,
@@ -452,7 +633,6 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
   }
 
   // ---- Output ----
-  const [meanDeltaE, maxDeltaE] = deltaStats(deltaE);
   setItem(ctx, "matched_rgb", currentMatched);
   setItem(ctx, "material_matrix", currentMatrix);
   setItem(ctx, "original_matched_rgb", originalMatchedRgb);
@@ -464,8 +644,24 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
   setItem(ctx, "pixel_scale", pixelScale);
   setItem(ctx, "debug_data", null);
   setItem(ctx, "quantized_image", quantizedImage);
-  setItem(ctx, "original_quantized_image", quantizedImage);
+  setItem(ctx, "original_quantized_image", originalQuantizedImage);
   setItem(ctx, "lut_match_info", null);
+  if (dynamic) {
+    if (isDict(dynamicLayerInfo)) {
+      // Replacements and cleanup can change target ownership after the solve: record the final coverage.
+      if (applied > 0) {
+        const colors = dynamicLayerInfo.colors;
+        dynamicLayerInfo.benefit_curve = recomputeDynamicMaterialBenefitCurve(
+          null, Array.isArray(colors) ? colors : [], quantizedImage, maskSolid,
+        );
+      }
+      dynamicLayerInfo.benefit_curve_scope = "all_printable_pixels";
+      dynamicLayerInfo.benefit_curve_pixel_count = maskSolid.data.reduce((n, v) => n + (v ? 1 : 0), 0);
+    }
+    setItem(ctx, "color_layers", layerCount);
+    setItem(ctx, "material_dynamic_layer_info", dynamicLayerInfo);
+    if (originalDynamicLayerInfo !== null) setItem(ctx, "original_material_dynamic_layer_info", originalDynamicLayerInfo);
+  }
   setItem(ctx, "material_solver_info", {
     path: solverPath,
     layer_count: layerCount,
@@ -477,6 +673,7 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
     max_delta_e: maxDeltaE,
     ...solverMeta,
   });
+  if (dynamic) setItem(ctx, "original_material_solver_info", originalMaterialSolverInfo);
   // S04 and S12 read mode_info; there is no LUT matcher in a material archive.
   setItem(ctx, "mode_info", {
     mode: pyGet(ctx, "modeling_mode"),

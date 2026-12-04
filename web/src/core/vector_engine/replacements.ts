@@ -140,3 +140,49 @@ export function rematchStaticVectorReplacementRecords(records: unknown, processo
     return item;
   });
 }
+
+/** `_normalise_rgb_tuple`: (r, g, b) of int(value[i]) clipped to 0..255, or null for malformed metadata. */
+export function normaliseRgbTuple(value: unknown): Rgb | null {
+  if (value === null || value === undefined || typeof value !== "object" || !("length" in value)) return null;
+  const items = value as ArrayLike<unknown>;
+  if (items.length < 3) return null;
+  const out: number[] = [];
+  for (let i = 0; i < 3; i += 1) {
+    const item = items[i];
+    let n: number;
+    if (typeof item === "bigint") n = Number(item);
+    else if (typeof item === "boolean") n = Number(item);
+    else if (typeof item === "number" && Number.isFinite(item)) n = Math.trunc(item);
+    else return null;
+    out.push(Math.max(0, Math.min(255, n)));
+  }
+  return out as Rgb;
+}
+
+/**
+ * `_project_dynamic_replacement_targets`: with the dynamic material layer count, the shapes whose source colour or
+ * preflight palette match has a replacement target get that target as match_color (shallow copies). Returns the
+ * shapes and the number projected.
+ */
+export function projectDynamicReplacementTargets<T extends Record<string, unknown>>(
+  matchInputShapes: readonly T[], preflightMatchedShapes: readonly Record<string, unknown>[],
+  targetsByMatched: ReadonlyMap<string, Rgb>, targetsBySource: ReadonlyMap<string, Rgb>,
+): [T[], number] {
+  const projected: T[] = [];
+  let count = 0;
+  matchInputShapes.forEach((item, index) => {
+    const matchedShape = index < preflightMatchedShapes.length ? preflightMatchedShapes[index] : null;
+    const matchedRgb = matchedShape !== null && matchedShape !== undefined && isDict(matchedShape)
+      ? normaliseRgbTuple(matchedShape.matched_rgb) : null;
+    const sourceRgb = normaliseRgbTuple(item.color);
+    let replacement = sourceRgb === null ? undefined : targetsBySource.get(rgbKey(sourceRgb));
+    if (replacement === undefined) replacement = matchedRgb === null ? undefined : targetsByMatched.get(rgbKey(matchedRgb));
+    if (replacement === undefined) {
+      projected.push(item);
+      return;
+    }
+    projected.push({ ...item, match_color: replacement });
+    count += 1;
+  });
+  return [projected, count];
+}
