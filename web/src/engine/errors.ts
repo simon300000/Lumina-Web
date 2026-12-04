@@ -200,15 +200,6 @@ registerError("RecursionError", RecursionError);
 export class MemoryError extends BuiltinError {}
 registerError("MemoryError", MemoryError);
 
-/**
- * A WASM module could not reserve its memory when it started. Not an error of Python; it stays a `MemoryError`
- * for upstream code. WebKit 27.2 keeps about 14 WASM memories with a 4 GiB maximum alive in one page, in all of
- * its Workers together, and a shared memory cannot use another kind. Memories of idle Workers count as well, so
- * the pool frees them and runs the task again (`worker_pool.ts`).
- */
-export class WasmMemoryReservationError extends MemoryError {}
-registerError("WasmMemoryReservationError", WasmMemoryReservationError);
-
 export class EOFError extends BuiltinError {}
 registerError("EOFError", EOFError);
 

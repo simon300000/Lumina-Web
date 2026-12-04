@@ -22,8 +22,9 @@ export interface EmscriptenModule {
   _free(pointer: number): void;
 }
 
-import { WasmMemoryReservationError } from "../engine/errors";
-import { ResourceLoadError, fetchSiteFile, moduleFiles, siteFileUrl } from "../engine/site_files";
+import {
+  ResourceLoadError, WasmMemoryReservationError, fetchSiteFile, moduleFiles, siteFileUrl,
+} from "../engine/site_files";
 
 type ModuleFactory = (options: Record<string, unknown>) => Promise<EmscriptenModule>;
 
