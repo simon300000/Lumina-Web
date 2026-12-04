@@ -524,6 +524,9 @@ async function streamingCandidateSelection(
   const rowBytes = N * recipeBytes + 3 + 12;
   const common = { materialCount, layerCount: N, materials, layerHeightMm, substrate, recipeDtype, executionRows };
   let reserved = 0;
+  // Bytes of the returned arrays: they stay registered until the task ends, since the caller keeps them.
+  let kept = 0;
+  let succeeded = false;
   const reserve = (bytes: number) => {
     context?.reserve?.(bytes);
     reserved += bytes;
@@ -533,6 +536,7 @@ async function streamingCandidateSelection(
     if (totalCount <= budget) {
       const exactCount = totalCount;
       reserve(exactCount * (rowBytes + 1));
+      kept = exactCount * (rowBytes + 1);
       const recipes = newRecipes(recipeDtype, exactCount * N);
       const achievedSrgb = new Uint8Array(exactCount * 3);
       const achievedLab = new Float32Array(exactCount * 3);
@@ -558,10 +562,12 @@ async function streamingCandidateSelection(
         }
         start += rows;
       });
+      succeeded = true;
       return { recipes, achievedSrgb, achievedLab, pinnedMask, workerCount, buildInfo: null };
     }
 
     reserve(budget * (rowBytes + 1 + 4));
+    kept = budget * (rowBytes + 1);
     const selected = newRecipes(recipeDtype, budget * N);
     const selectedSrgb = new Uint8Array(budget * 3);
     const selectedLab = new Float32Array(budget * 3);
@@ -670,6 +676,7 @@ async function streamingCandidateSelection(
     }));
     await predictInOrder(cv, payloads, workerCount, rowBytes, context, (batch) => consumeBatch(batch, false));
 
+    succeeded = true;
     return {
       recipes: selected.subarray(0, selectedCount * N),
       achievedSrgb: selectedSrgb.subarray(0, selectedCount * 3),
@@ -679,8 +686,8 @@ async function streamingCandidateSelection(
       buildInfo,
     };
   } finally {
-    // The selected arrays now belong to the caller.
-    context?.reserve?.(-reserved);
+    // Release the temporaries; the selected arrays belong to the caller and stay registered until the task ends.
+    context?.reserve?.(-(succeeded ? reserved - kept : reserved));
   }
 }
 

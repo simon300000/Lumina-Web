@@ -239,7 +239,12 @@ describe.each(builds)("build %s", (name, b) => {
     // dp3x11 streams a single chunk, which runs here rather than as a task.
     if (name !== "dp3x11") expect(context.calls).toBeGreaterThan(0);
     expect(context.peak).toBeGreaterThan(0);
-    expect(context.reserved).toBe(0);
+    // The returned arrays stay registered until the task ends (recipes, sRGB, Lab and the pinned mask per row).
+    const N = runtime.layerCount;
+    const rows = runtime.candidateRecipes.length / N;
+    const recipeBytes = runtime.candidateRecipes.BYTES_PER_ELEMENT;
+    expect(context.reserved).toBeGreaterThanOrEqual(rows * (N * recipeBytes + 3 + 12 + 1));
+    expect(context.reserved).toBeLessThanOrEqual(context.peak);
   });
 
   it("loads upstream's file", async () => {

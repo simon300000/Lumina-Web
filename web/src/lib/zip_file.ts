@@ -236,8 +236,13 @@ export class ZipFileWriter {
     this.offset += chunk.length;
   }
 
-  async add(name: string, data: Blob, method: "store" | "deflate" = "deflate"): Promise<void> {
-    if (data.size >= MAX_32) throw new OSError("ZIP files and entries of 4 GiB or more are not supported");
+  /**
+   * Add an entry. `data` is a Blob or the entry's bytes in parts; parts are read in chunks without joining them
+   * (for large typed-array views) and must not change until add() returns.
+   */
+  async add(name: string, data: Blob | readonly Uint8Array[], method: "store" | "deflate" = "deflate"): Promise<void> {
+    const size = data instanceof Blob ? data.size : data.reduce((total, part) => total + part.length, 0);
+    if (size >= MAX_32) throw new OSError("ZIP files and entries of 4 GiB or more are not supported");
     const nameBytes = new TextEncoder().encode(name);
     const methodId = method === "deflate" ? 8 : 0;
     const headerOffset = this.offset;
@@ -254,19 +259,32 @@ export class ZipFileWriter {
     let crc = 0;
     const deflate = new Deflate({ level: 6 }, (chunk) => this.put(chunk as Uint8Array<ArrayBuffer>));
     let position = 0;
-    do {
-      const stop = Math.min(data.size, position + CHUNK_BYTES);
-      const chunk = new Uint8Array(await data.slice(position, stop).arrayBuffer());
-      if (chunk.length !== stop - position) throw new OSError(`Could not read all of ${name}`);
+    const write = (chunk: Uint8Array<ArrayBuffer>) => {
       crc = crc32(chunk, crc);
-      position = stop;
-      if (methodId === 8) deflate.push(chunk, position === data.size);
+      position += chunk.length;
+      if (methodId === 8) deflate.push(chunk, position === size);
       else this.put(chunk);
-    } while (position < data.size);
+    };
+    if (data instanceof Blob) {
+      do {
+        const stop = Math.min(size, position + CHUNK_BYTES);
+        const chunk = new Uint8Array(await data.slice(position, stop).arrayBuffer());
+        if (chunk.length !== stop - position) throw new OSError(`Could not read all of ${name}`);
+        write(chunk);
+      } while (position < size);
+    } else if (size === 0) {
+      write(new Uint8Array(0));
+    } else {
+      for (const part of data) {
+        for (let offset = 0; offset < part.length; offset += CHUNK_BYTES) {
+          write(part.subarray(offset, offset + CHUNK_BYTES) as Uint8Array<ArrayBuffer>);
+        }
+      }
+    }
 
     common.setUint32(10, crc, true);
     common.setUint32(14, this.offset - start, true);
-    common.setUint32(18, data.size, true);
+    common.setUint32(18, size, true);
     this.put(new Uint8Array([0x50, 0x4b, 7, 8, ...new Uint8Array(common.buffer, 10, 12)]));
 
     const tail = new DataView(new ArrayBuffer(14));

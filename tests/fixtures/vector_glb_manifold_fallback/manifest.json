@@ -1,0 +1,11 @@
+{
+ "generator": "gen_vector_glb_manifold_fallback.py",
+ "source": "synthetic footprints written in tools/oracle/gen_vector_glb_manifold_fallback.py",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 99223,
+   "sha256": "d6c4d2beab2ade48d66e7737bd996f2b7c8b08b57962bb3b2a9452fd11c253d8"
+  }
+ }
+}
