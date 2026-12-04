@@ -533,6 +533,7 @@ export async function workerGenerateLargeFormatSvgNative(
       }
 
       const materialTypes = workerCtx.material_types;
+      const nativeFilamentProfiles = get(params, "native_filament_profiles");
       const tile3mfPath = await exportSceneWithBambuMetadata({
         scene,
         outputPath: tileName,
@@ -548,7 +549,9 @@ export async function workerGenerateLargeFormatSvgNative(
           ? materialTypes ?? null
           : new Map(Object.entries(materialTypes as Record<string, string | null>)),
         externalSpoolMaterial: (get(params, "external_spool_material") ?? null) as string | null,
-        nativeFilamentProfiles: (get(params, "native_filament_profiles") ?? null) as never,
+        // A JSON object in the payload; the writer takes a Map (a Python dict).
+        nativeFilamentProfiles: nativeFilamentProfiles instanceof Map ? nativeFilamentProfiles
+          : nativeFilamentProfiles ? new Map(Object.entries(nativeFilamentProfiles as Record<string, string>)) : null,
         enableBaseLayerHeightModifier: pyBool(get(workerCtx, "enable_base_layer_height_modifier", true)),
         enableWipeTowerAutoPlacement: pyBool(get(workerCtx, "enable_wipe_tower_auto_placement", true)),
         enableRelief: pyBool(get(workerCtx, "enable_relief", false)),

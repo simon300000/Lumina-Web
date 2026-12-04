@@ -11,8 +11,8 @@
 //   archive (BadZipFile, EOFError) counts like a pickle.PickleError.
 // - LargeFormatCachedAnalysisError is core.errors.CachedPreviewAnalysisError.
 // - Tiles of the raster path are compute tasks (`converter.model`) that also stop when the client cancels its
-//   request; after a fatal tile failure, the tiles still queued are cancelled through an AbortController, as
-//   `_discard_pending_awaitables` cancels their futures.
+//   request. As in Python, where `pool.submit` is a coroutine, a tile starts only when it is awaited (tiles run
+//   one after another), so after a fatal failure the later tiles never start (`_discard_pending_awaitables`).
 import { CachedPreviewAnalysisError } from "../../../core/errors";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
 import { nativeFileExists } from "../../../core/native_reference";
@@ -708,19 +708,18 @@ async function generateLargeFormatRaster(
     request.enable_relief && (request.height_mode || "color") === "heightmap"
       ? (sessionData.heightmap_grayscale ?? null) : null;
 
-  // Tiles still queued after a fatal failure are cancelled through this controller.
-  const discard = new AbortController();
-  const tileSignal = AbortSignal.any([signal, discard.signal]);
   const savedNpy = async (array: NpyArray): Promise<string> => {
     const path = await writeFile(saveNpy(array), ".npy");
     routeLocalCleanupPaths.add(path);
     return path;
   };
   try {
-    const futures: Promise<ModelWorkerResult>[] = [];
+    // `pool.submit(...)` is a coroutine in Python: a tile is queued only when it is awaited, so tiles run one
+    // after another and `_discard_pending_awaitables` closes the ones never started. Each entry starts its task.
+    const futures: (() => Promise<ModelWorkerResult>)[] = [];
     const tileLabels: string[] = [];
     const tileIds: string[] = [];
-    try {
+    {
       for (let r = 0; r < rows; r += 1) {
         for (let c = 0; c < cols; c += 1) {
           const x0Mm = c * tileWidthMm;
@@ -818,24 +817,16 @@ async function generateLargeFormatRaster(
           const tileId = `R${r + 1}C${c + 1}`;
           tileLabels.push(formatLargeFormatTileLabel({ sourceBasename, tileLabel: tileId }));
           tileIds.push(tileId);
-          const future = workerPool.submit(
-            "converter.model", { image_path: tilePath!, lut_path: lutPath, params: tileParams }, { signal: tileSignal },
-          );
-          // Awaited below in order; a future that is never awaited must not be an unhandled rejection.
-          future.catch(() => undefined);
-          futures.push(future);
+          const payload = { image_path: tilePath!, lut_path: lutPath, params: tileParams };
+          futures.push(() => workerPool.submit("converter.model", payload, { signal }));
         }
       }
-    } catch (error) {
-      // Python leaves submitted futures running when preparing a later tile fails; they are only collected here.
-      for (const future of futures) future.catch(() => undefined);
-      throw error;
     }
 
     for (let futureIndex = 0; futureIndex < futures.length; futureIndex += 1) {
       const label = tileLabels[futureIndex]!;
       try {
-        const result = await futures[futureIndex]!;
+        const result = await futures[futureIndex]!();
         const glbPath = result.glb_path ?? null;
         if (glbPath && (await pathExists(glbPath))) cleanupPaths.add(glbPath);
         const tp = result.threemf_path ?? null;
@@ -850,20 +841,13 @@ async function generateLargeFormatRaster(
           errors.push(`${label}: generation failed — ${result.status_msg ?? "unknown"}`);
         }
       } catch (error) {
-        if (error instanceof MemoryError || isMemoryError(error)) {
-          discard.abort();
-          throw error;
-        }
-        if (error instanceof BrokenProcessPool) {
-          discard.abort();
-          throw new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
-        }
+        // A fatal error leaves the later tiles unstarted (_discard_pending_awaitables).
+        if (error instanceof MemoryError || isMemoryError(error)) throw error;
+        if (error instanceof BrokenProcessPool) throw new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
         if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
-          discard.abort();
           handleCoreError(error, "large-format tile generation");
         }
         if (EXPORT_INPUT_ERRORS.some((cls) => error instanceof cls)) {
-          discard.abort();
           throw toHttpException(error, "large-format tile inputs");
         }
         if (isRouterHandledError(error)) {
@@ -871,7 +855,6 @@ async function generateLargeFormatRaster(
           errors.push(`${label}: ${error.message}`);
           continue;
         }
-        discard.abort();
         throw error;
       }
     }
