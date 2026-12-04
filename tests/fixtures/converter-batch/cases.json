@@ -1,0 +1,2927 @@
+{
+ "inputs": {
+  "images": {
+   "a": "89504e470d0a1a0a0000000d4948445200000018000000120802000000ce8e89c90000005449444154789c63fcffff3f032ab82b6a8b262277e2089a085bc209341126062a01a6e16b10e31d111b3282f6ff61735ab98869f81ac4f8eb0e0319417b1723f50f3eaf310d3a8318196cc8095accd43ff8bc0600edab1924146c53460000000049454e44ae426082",
+   "b": "89504e470d0a1a0a0000000d494844520000001e0000001408060000009aab8dc40000007849444154789c63bc2362c3800dc89d38822ef41f44b0259cc0aafeff6173ace277456db18a33310c10601ab5985e80f1d71dec125812d17f72121196440a062c3003e90d9806c2d29169312383cd09ac714cad4484aba463621820c0346a31bd00e3ffffffffd33211e14aa44c0c030498462d66a0130000735324254dee53160000000049454e44ae426082",
+   "c": "89504e470d0a1a0a0000000d49484452000000140000001c0802000000eeb808370000005749444154789c63fc7587010db0259c4013f97fd81c4de4aea82d0303031303058069686a6664b02136789081dc89232335c0feffff4f64f02003482a1c91017647c486c8e041069054382203ecd76819461218a2651800633025382968bce50000000049454e44ae426082",
+   "v1": "3c73766720786d6c6e733d22687474703a2f2f7777772e77332e6f72672f323030302f737667222077696474683d2232306d6d22206865696768743d2231306d6d222076696577426f783d22302030203230203130223e3c7265637420783d22302220793d2230222077696474683d22362e363636363722206865696768743d223130222066696c6c3d2223666666666666222f3e3c7265637420783d22362e36363636372220793d2230222077696474683d22362e363636363722206865696768743d223130222066696c6c3d2223646331343363222f3e3c7265637420783d2231332e333333332220793d2230222077696474683d22362e363636363722206865696768743d223130222066696c6c3d2223303034306338222f3e3c2f7376673e",
+   "v2": "3c73766720786d6c6e733d22687474703a2f2f7777772e77332e6f72672f323030302f737667222077696474683d2231326d6d22206865696768743d2231366d6d222076696577426f783d22302030203132203136223e3c7265637420783d22302220793d2230222077696474683d223622206865696768743d223136222066696c6c3d2223666164633030222f3e3c7265637420783d22362220793d2230222077696474683d223622206865696768743d223136222066696c6c3d2223666666666666222f3e3c2f7376673e",
+   "bad": "6e6f7420616e20696d616765"
+  },
+  "lut": "common/luts/rybw4.npy",
+  "lut_suffix": "_RYBW4.npy"
+ },
+ "base_form": {
+  "lut_name": "rybw4",
+  "color_mode": "4-Color (RYBW)",
+  "target_width_mm": "6"
+ },
+ "upload_names": {
+  "a": "alpha.png",
+  "b": "beta.png",
+  "c": "gamma.png",
+  "v1": "vec_one.svg",
+  "v2": "vec_two.svg",
+  "bad": "notes.txt"
+ },
+ "masks": [
+  "the temporary upload names of item N → <imageN>: basename, stem, and in model names (\"<name>_Lumina_\") the stem without core.naming's temporary prefix",
+  "generation times in the single-model 3MF names (_YYYYMMDD_HHMMSS.3mf) → _<date>_<time>.3mf",
+  "UUIDs (8-4-4-4-12 hex) → <uuidN>, numbered in order of first appearance in the package",
+  "ZIP entry date/time fields (not recorded)"
+ ],
+ "cases": [
+  {
+   "name": "validation_no_images",
+   "images": [],
+   "form": {},
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "missing",
+      "loc": [
+       "body",
+       "images"
+      ],
+      "msg": "Field required"
+     }
+    ]
+   },
+   "lut_calls": [],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "validation_spacer",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "spacer_thick": "0.1"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "greater_than_equal",
+      "loc": [
+       "body",
+       "spacer_thick"
+      ],
+      "msg": "Input should be greater than or equal to 0.2"
+     }
+    ]
+   },
+   "lut_calls": [],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "backing_output",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "backing_output": "separate_project"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Independent backing projects are available for single-model generation, not batch merging."
+   },
+   "lut_calls": [],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "custom_template",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "custom_3mf_template_id": "tpl"
+   },
+   "files": {},
+   "modes": {},
+   "status": 400,
+   "response": {
+    "detail": "Custom 3MF templates are not supported for this export."
+   },
+   "lut_calls": [],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "material_source_invalid",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "material_source": "paint"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Invalid material_source: paint. Expected one of: lut, material_archive."
+   },
+   "lut_calls": [],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "archive_without_materials",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "material_source": "material_archive"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Batch material archive mode requires selected_materials"
+   },
+   "lut_calls": [],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "source_selection_invalid",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "source_kind": "native_bundle"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Choose a valid LUT or complete native material source, then try again."
+   },
+   "lut_calls": [],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "lut_not_found",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "lut_name": "nope"
+   },
+   "files": {},
+   "modes": {},
+   "status": 404,
+   "response": {
+    "detail": "LUT not found: nope"
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "nope",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "project_resources_mismatch",
+   "images": [
+    "a"
+   ],
+   "form": {},
+   "files": {
+    "project_materials": "78"
+   },
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Project resources do not match the selected color source"
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "native_profiles_invalid",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "native_filament_profiles": "[1]"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Native filament or coating material selections are invalid."
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "coating_invalid",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "coating_material": "{\"source\": \"x\"}"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Native filament or coating material selections are invalid."
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "svg_hole_png",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "svg_hole_compensation_enabled": "true"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "SVG hole compensation requires an SVG in vector mode / SVG 孔洞补偿需要矢量模式的 SVG 输入"
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "modeling_mode_invalid",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "modeling_mode": "voxel"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Invalid modeling_mode: voxel"
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "color_card",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "modeling_mode": "color-card"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Batch conversion does not support color-card mode. Use single-image preview and generate instead."
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "svg_pixels_step",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "svg_pixels_per_mm": "10.25"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "svg_pixels_per_mm must use 0.1 increments"
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "relief_heightmap",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "enable_relief": "true",
+    "height_mode": "heightmap",
+    "color_height_map": "{\"#ffffff\": 1.5}"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Batch heightmap relief is not supported. Use color relief or single-image generation."
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "relief_without_map",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "enable_relief": "true"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "Batch relief requires color_height_map"
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "relief_map_invalid",
+   "images": [
+    "a"
+   ],
+   "form": {
+    "enable_relief": "true",
+    "color_height_map": "[1]"
+   },
+   "files": {},
+   "modes": {},
+   "status": 422,
+   "response": {
+    "detail": "color_height_map must be a JSON object"
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "unsupported_upload",
+   "images": [
+    "a",
+    "bad"
+   ],
+   "form": {},
+   "files": {},
+   "modes": {
+    "a": "none"
+   },
+   "status": 422,
+   "response": {
+    "detail": "不支持的图像文件类型: 请上传 PNG、JPEG、SVG、WebP、HEIC/HEIF、RAW、BMP、GIF 或 TIFF 图片。"
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [
+    {
+     "image": "a",
+     "image_sha256": "da8da54d7022234d82f971bdde631df3d5be003e11afa3386318b78544843388",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    }
+   ],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "worker_broken_pool",
+   "images": [
+    "a",
+    "b"
+   ],
+   "form": {},
+   "files": {},
+   "modes": {
+    "a": "none",
+    "b": {
+     "raise": "BrokenProcessPool",
+     "message": "gone"
+    }
+   },
+   "status": 503,
+   "response": {
+    "detail": "Batch generation worker became unavailable. Try the batch again."
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [
+    {
+     "image": "a",
+     "image_sha256": "da8da54d7022234d82f971bdde631df3d5be003e11afa3386318b78544843388",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    },
+    {
+     "image": "b",
+     "image_sha256": "12fec19058b1a284ba29d484ac7f3842135ba7fcfa848032c0f21d24324feff6",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    }
+   ],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "all_failed",
+   "images": [
+    "a",
+    "b",
+    "c"
+   ],
+   "form": {},
+   "files": {},
+   "modes": {
+    "a": "none",
+    "b": {
+     "raise": "ValueError",
+     "message": "bad item"
+    },
+    "c": "none"
+   },
+   "status": 200,
+   "response": {
+    "status": "failed",
+    "message": "Batch complete: 0/3 succeeded",
+    "download_url": null,
+    "threemf_disk_path": null,
+    "preview_3d_url": null,
+    "preview_items": [],
+    "results": [
+     {
+      "filename": "alpha.png",
+      "status": "failed",
+      "error": "This file could not be converted. Re-upload it or check the server log for details.",
+      "download_url": null
+     },
+     {
+      "filename": "beta.png",
+      "status": "failed",
+      "error": "This file could not be converted. Re-upload it or check the server log for details.",
+      "download_url": null
+     },
+     {
+      "filename": "gamma.png",
+      "status": "failed",
+      "error": "This file could not be converted. Re-upload it or check the server log for details.",
+      "download_url": null
+     }
+    ],
+    "warnings": []
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [
+    {
+     "image": "a",
+     "image_sha256": "da8da54d7022234d82f971bdde631df3d5be003e11afa3386318b78544843388",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    },
+    {
+     "image": "b",
+     "image_sha256": "12fec19058b1a284ba29d484ac7f3842135ba7fcfa848032c0f21d24324feff6",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    },
+    {
+     "image": "c",
+     "image_sha256": "7f9aabc62ee7dd8715d710388d6e3b791278dc93aa3a22c148fe780a39d4ac1f",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    }
+   ],
+   "worker_results": [],
+   "downloads": {}
+  },
+  {
+   "name": "real_three",
+   "images": [
+    "a",
+    "b",
+    "c"
+   ],
+   "form": {
+    "spacer_thick": "0.8",
+    "quantize_colors": "8",
+    "enable_wipe_tower_auto_placement": "false"
+   },
+   "files": {},
+   "modes": {},
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Batch complete: 3/3 succeeded",
+    "download_url": "<file>",
+    "threemf_disk_path": null,
+    "preview_3d_url": "<file>",
+    "preview_items": [
+     {
+      "url": "<file>",
+      "filename": "<image0>",
+      "tx_mm": 164.0,
+      "ty_mm": 155.800003,
+      "width_mm": 6.0,
+      "depth_mm": 4.5
+     },
+     {
+      "url": "<file>",
+      "filename": "<image1>",
+      "tx_mm": 172.0,
+      "ty_mm": 155.800003,
+      "width_mm": 6.0,
+      "depth_mm": 4.0
+     },
+     {
+      "url": "<file>",
+      "filename": "<image2>",
+      "tx_mm": 180.0,
+      "ty_mm": 155.800003,
+      "width_mm": 6.0,
+      "depth_mm": 8.399993999999992
+     }
+    ],
+    "results": [
+     {
+      "filename": "alpha.png",
+      "status": "success",
+      "error": null,
+      "download_url": null
+     },
+     {
+      "filename": "beta.png",
+      "status": "success",
+      "error": null,
+      "download_url": null
+     },
+     {
+      "filename": "gamma.png",
+      "status": "success",
+      "error": null,
+      "download_url": null
+     }
+    ],
+    "warnings": []
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [
+    {
+     "image": "a",
+     "image_sha256": "da8da54d7022234d82f971bdde631df3d5be003e11afa3386318b78544843388",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": false,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 8,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 0.8,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    },
+    {
+     "image": "b",
+     "image_sha256": "12fec19058b1a284ba29d484ac7f3842135ba7fcfa848032c0f21d24324feff6",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": false,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 8,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 0.8,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    },
+    {
+     "image": "c",
+     "image_sha256": "7f9aabc62ee7dd8715d710388d6e3b791278dc93aa3a22c148fe780a39d4ac1f",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": false,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 8,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 0.8,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    }
+   ],
+   "worker_results": [
+    {
+     "image": "a",
+     "keys": [
+      "metadata_sidecar_path",
+      "preview_glb_path",
+      "status_msg",
+      "threemf_path",
+      "xy_bbox_mm"
+     ],
+     "xy_bbox_mm": [
+      6.0,
+      4.5
+     ],
+     "status_msg": "Conversion complete (High-Fidelity)! Resolution: 60x45px",
+     "threemf": true,
+     "glb": {
+      "sha256": "8e883f0a5d62f6d16528389283a380082c1067c18d50267b74e70919f00315f0"
+     },
+     "sidecar": {
+      "schema_version": 1,
+      "source_filename": "<image0>",
+      "xy_bbox_mm": {
+       "width_mm": 6.0,
+       "depth_mm": 4.5
+      },
+      "slots": [
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFFFFF",
+        "slot_id": 0,
+        "slot_name": "White"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#C12E1F",
+        "slot_id": 1,
+        "slot_name": "Red"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#F4EE2A",
+        "slot_id": 2,
+        "slot_name": "Yellow"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#0A2989",
+        "slot_id": 3,
+        "slot_name": "Blue"
+       }
+      ]
+     }
+    },
+    {
+     "image": "b",
+     "keys": [
+      "metadata_sidecar_path",
+      "preview_glb_path",
+      "status_msg",
+      "threemf_path",
+      "xy_bbox_mm"
+     ],
+     "xy_bbox_mm": [
+      6.0,
+      4.0
+     ],
+     "status_msg": "Conversion complete (High-Fidelity)! Resolution: 60x40px",
+     "threemf": true,
+     "glb": {
+      "sha256": "f68a215e0892c9fe72d4278047b0852f9c915751b309e9c76a43b72f46258ebd"
+     },
+     "sidecar": {
+      "schema_version": 1,
+      "source_filename": "<image1>",
+      "xy_bbox_mm": {
+       "width_mm": 6.0,
+       "depth_mm": 4.0
+      },
+      "slots": [
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFFFFF",
+        "slot_id": 0,
+        "slot_name": "White"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#C12E1F",
+        "slot_id": 1,
+        "slot_name": "Red"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#F4EE2A",
+        "slot_id": 2,
+        "slot_name": "Yellow"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#0A2989",
+        "slot_id": 3,
+        "slot_name": "Blue"
+       }
+      ]
+     }
+    },
+    {
+     "image": "c",
+     "keys": [
+      "metadata_sidecar_path",
+      "preview_glb_path",
+      "status_msg",
+      "threemf_path",
+      "xy_bbox_mm"
+     ],
+     "xy_bbox_mm": [
+      6.0,
+      8.399993999999992
+     ],
+     "status_msg": "Conversion complete (High-Fidelity)! Resolution: 60x84px",
+     "threemf": true,
+     "glb": {
+      "sha256": "80737b0b12e7351d2faca53263ea2e74ab8abc1498922363c5c9007326094393"
+     },
+     "sidecar": {
+      "schema_version": 1,
+      "source_filename": "<image2>",
+      "xy_bbox_mm": {
+       "width_mm": 6.0,
+       "depth_mm": 8.399993999999992
+      },
+      "slots": [
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFFFFF",
+        "slot_id": 0,
+        "slot_name": "White"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#C12E1F",
+        "slot_id": 1,
+        "slot_name": "Red"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#F4EE2A",
+        "slot_id": 2,
+        "slot_name": "Yellow"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#0A2989",
+        "slot_id": 3,
+        "slot_name": "Blue"
+       }
+      ]
+     }
+    }
+   ],
+   "downloads": {
+    "batch": {
+     "filename": "batch.3mf",
+     "ttl_seconds": 3600,
+     "lifecycle": "ephemeral",
+     "is_public": true,
+     "owner": "batch-merge",
+     "package": [
+      {
+       "name": "Metadata/model_settings.config",
+       "size": 12683,
+       "sha256": "715641f2a0b1f5fe79645e9fa3c6ee4788d688bea6aed2e4b00ed12a1958d596",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n    <object id=\"8\">\n        <metadata key=\"extruder\" value=\"1\"/>\n        <part id=\"4\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"White\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"0\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"1\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"5\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Red\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"1\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"2\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"6\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Yellow\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"2\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"3\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"7\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Blue\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"3\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"4\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <metadata face_count=\"740\"/>\n        <metadata key=\"lumina_merged_slots_json\" value=\"[{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#FFFFFF&quot;,&quot;slot_id&quot;:0,&quot;slot_name&quot;:&quot;White&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#C12E1F&quot;,&quot;slot_id&quot;:1,&quot;slot_name&quot;:&quot;Red&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#F4EE2A&quot;,&quot;slot_id&quot;:2,&quot;slot_name&quot;:&quot;Yellow&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#0A2989&quot;,&quot;slot_id&quot;:3,&quot;slot_name&quot;:&quot;Blue&quot;}]\"/>\n    </object>\n    <object id=\"13\">\n        <metadata key=\"extruder\" value=\"1\"/>\n        <part id=\"9\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"White\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"0\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"1\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"10\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Red\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"1\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"2\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"11\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Yellow\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"2\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"3\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"12\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Blue\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"3\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"4\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <metadata face_count=\"982\"/>\n        <metadata key=\"lumina_merged_slots_json\" value=\"[{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#FFFFFF&quot;,&quot;slot_id&quot;:0,&quot;slot_name&quot;:&quot;White&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#C12E1F&quot;,&quot;slot_id&quot;:1,&quot;slot_name&quot;:&quot;Red&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#F4EE2A&quot;,&quot;slot_id&quot;:2,&quot;slot_name&quot;:&quot;Yellow&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#0A2989&quot;,&quot;slot_id&quot;:3,&quot;slot_name&quot;:&quot;Blue&quot;}]\"/>\n    </object>\n    <object id=\"18\">\n        <metadata key=\"extruder\" value=\"1\"/>\n        <part id=\"14\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"White\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image2>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"0\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"1\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"15\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Red\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image2>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"1\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"2\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"16\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Yellow\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image2>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"2\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"3\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"17\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Blue\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 1.6 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image2>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"3\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8\"/>\n            <metadata key=\"extruder\" value=\"4\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <metadata face_count=\"1086\"/>\n        <metadata key=\"lumina_merged_slots_json\" value=\"[{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#FFFFFF&quot;,&quot;slot_id&quot;:0,&quot;slot_name&quot;:&quot;White&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#C12E1F&quot;,&quot;slot_id&quot;:1,&quot;slot_name&quot;:&quot;Red&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#F4EE2A&quot;,&quot;slot_id&quot;:2,&quot;slot_name&quot;:&quot;Yellow&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#0A2989&quot;,&quot;slot_id&quot;:3,&quot;slot_name&quot;:&quot;Blue&quot;}]\"/>\n    </object>\n    <plate>\n        <metadata key=\"plater_id\" value=\"1\"/>\n        <metadata key=\"plater_name\" value=\"\"/>\n        <metadata key=\"locked\" value=\"false\"/>\n        <metadata key=\"bed_type\" value=\"Textured PEI Plate\"/>\n        <metadata key=\"filament_map_mode\" value=\"Auto For Flush\"/>\n        <model_instance>\n            <metadata key=\"object_id\" value=\"8\"/>\n            <metadata key=\"instance_id\" value=\"0\"/>\n            <metadata key=\"identify_id\" value=\"1\"/>\n        </model_instance>\n        <model_instance>\n            <metadata key=\"object_id\" value=\"13\"/>\n            <metadata key=\"instance_id\" value=\"0\"/>\n            <metadata key=\"identify_id\" value=\"2\"/>\n        </model_instance>\n        <model_instance>\n            <metadata key=\"object_id\" value=\"18\"/>\n            <metadata key=\"instance_id\" value=\"0\"/>\n            <metadata key=\"identify_id\" value=\"3\"/>\n        </model_instance>\n    </plate>\n    <assemble>\n        <assemble_item object_id=\"8\" instance_id=\"0\" transform=\"1 0 0 0 1 0 0 0 1 -8 -1.9499969999999962 0\" offset=\"-8 -1.9499969999999962 0\"/>\n        <assemble_item object_id=\"13\" instance_id=\"0\" transform=\"1 0 0 0 1 0 0 0 1 0 -2.1999969999999962 0\" offset=\"0 -2.1999969999999962 0\"/>\n        <assemble_item object_id=\"18\" instance_id=\"0\" transform=\"1 0 0 0 1 0 0 0 1 8 0 0\" offset=\"8 0 0\"/>\n    </assemble>\n</config>\n"
+      },
+      {
+       "name": "Metadata/project_settings.config",
+       "size": 58408,
+       "sha256": "4766478246689ba002ece2fc0c30287e6362fc0757c511ce8b2d346d15f705c8",
+       "text": null
+      },
+      {
+       "name": "Metadata/slice_info.config",
+       "size": 217,
+       "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n    <header>\n        <header_item key=\"X-BBL-Client-Type\" value=\"slicer\"/>\n        <header_item key=\"X-BBL-Client-Version\" value=\"02.09.01.70\"/>\n    </header>\n</config>\n"
+      },
+      {
+       "name": "Metadata/lumina_wipe_tower_placement.json",
+       "size": 182,
+       "sha256": "5448c8328300bda5f8fce892b7113e6483ccc89bbfbd8c14032120e2eeb42998",
+       "text": "{\n  \"adapted\": false,\n  \"available\": false,\n  \"enabled\": false,\n  \"reason\": \"disabled_by_user\",\n  \"requires_manual_adjustment\": false,\n  \"schema_version\": 1,\n  \"warning_code\": null\n}"
+      },
+      {
+       "name": "Metadata/filament_sequence.json",
+       "size": 72,
+       "sha256": "b22b4b14fba3081538bb78d2304ff061b72ccaf6b742d1edd5bf13ceb3242884",
+       "text": "{\"plate_1\":{\"nozzle_sequence\":[],\"optimal_assignment\":[],\"sequence\":[]}}"
+      },
+      {
+       "name": "Metadata/cut_information.xml",
+       "size": 336,
+       "sha256": "c1d29b89a9208b016370bcc440e7221b961f09a1d77fea1eaf47226acde6dcd1",
+       "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<objects>\n    <object id=\"1\">\n        <cut_id id=\"0\" check_sum=\"1\" connectors_cnt=\"0\"/>\n    </object>\n    <object id=\"2\">\n        <cut_id id=\"0\" check_sum=\"1\" connectors_cnt=\"0\"/>\n    </object>\n    <object id=\"3\">\n        <cut_id id=\"0\" check_sum=\"1\" connectors_cnt=\"0\"/>\n    </object>\n</objects>\n"
+      },
+      {
+       "name": "3D/3dmodel.model",
+       "size": 2221,
+       "sha256": "672afec335b0540d33e57ec5a9af117d70058eb728814a41af84201f521a47f7",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<model unit=\"millimeter\" xml:lang=\"en-US\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\" xmlns:p=\"http://schemas.microsoft.com/3dmanufacturing/production/2015/06\" xmlns:BambuStudio=\"http://schemas.bambulab.com/package/2021\" requiredextensions=\"p\">\n  <metadata name=\"Application\">BambuStudio-02.09.01.70</metadata>\n  <metadata name=\"BambuStudio:3mfVersion\">1</metadata>\n  <resources>\n    <object id=\"8\" type=\"model\" name=\"<image0>\" p:UUID=\"<uuid0>\">\n      <components>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"4\" p:UUID=\"<uuid1>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"5\" p:UUID=\"<uuid2>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"6\" p:UUID=\"<uuid3>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"7\" p:UUID=\"<uuid4>\"/>\n      </components>\n    </object>\n    <object id=\"13\" type=\"model\" name=\"<image1>\" p:UUID=\"<uuid5>\">\n      <components>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"9\" p:UUID=\"<uuid6>\"/>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"10\" p:UUID=\"<uuid7>\"/>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"11\" p:UUID=\"<uuid8>\"/>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"12\" p:UUID=\"<uuid9>\"/>\n      </components>\n    </object>\n    <object id=\"18\" type=\"model\" name=\"<image2>\" p:UUID=\"<uuid10>\">\n      <components>\n        <component p:path=\"/3D/Objects/object_3.model\" objectid=\"14\" p:UUID=\"<uuid11>\"/>\n        <component p:path=\"/3D/Objects/object_3.model\" objectid=\"15\" p:UUID=\"<uuid12>\"/>\n        <component p:path=\"/3D/Objects/object_3.model\" objectid=\"16\" p:UUID=\"<uuid13>\"/>\n        <component p:path=\"/3D/Objects/object_3.model\" objectid=\"17\" p:UUID=\"<uuid14>\"/>\n      </components>\n    </object>\n  </resources>\n  <build p:UUID=\"<uuid15>\">\n    <item objectid=\"8\" transform=\"1 0 0 0 1 0 0 0 1 -8 -1.94999695 0\" p:UUID=\"<uuid16>\" printable=\"1\"/>\n    <item objectid=\"13\" transform=\"1 0 0 0 1 0 0 0 1 0 -2.19999695 0\" p:UUID=\"<uuid17>\" printable=\"1\"/>\n    <item objectid=\"18\" transform=\"1 0 0 0 1 0 0 0 1 8 0 0\" p:UUID=\"<uuid18>\" printable=\"1\"/>\n  </build>\n</model>\n"
+      },
+      {
+       "name": "_rels/.rels",
+       "size": 264,
+       "sha256": "da56d67179744a9b2ab1442f8bdf5dbff772a0a4895f76d6dbd3f2ccdb5c620f",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\n  <Relationship Target=\"/3D/3dmodel.model\" Id=\"rel0\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n</Relationships>\n"
+      },
+      {
+       "name": "3D/_rels/3dmodel.model.rels",
+       "size": 1346,
+       "sha256": "8c0e6a87eba4c4bcf11456a037e2aa870dc3e13d36cf06055e6a5a82ef1700ec",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\n  <Relationship Target=\"/Metadata/model_settings.config\" Id=\"bambuRel0\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/project_settings.config\" Id=\"bambuRel1\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/slice_info.config\" Id=\"bambuRel2\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/lumina_wipe_tower_placement.json\" Id=\"bambuRel3\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/filament_sequence.json\" Id=\"bambuRel4\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/cut_information.xml\" Id=\"bambuRel5\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/3D/Objects/object_1.model\" Id=\"rel-obj-1\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n  <Relationship Target=\"/3D/Objects/object_2.model\" Id=\"rel-obj-2\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n  <Relationship Target=\"/3D/Objects/object_3.model\" Id=\"rel-obj-3\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n</Relationships>\n"
+      },
+      {
+       "name": "[Content_Types].xml",
+       "size": 1526,
+       "sha256": "c02db11e245c31ff9f5c0a0e59518886bfc2aa84b78c189d197c317f1ab609b3",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">\n  <Default Extension=\"config\" ContentType=\"text/xml\"/>\n  <Default Extension=\"json\" ContentType=\"application/json\"/>\n  <Default Extension=\"model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Default Extension=\"png\" ContentType=\"image/png\"/>\n  <Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>\n  <Default Extension=\"xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/3D/3dmodel.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/3D/Objects/object_1.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/3D/Objects/object_2.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/3D/Objects/object_3.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/Metadata/cut_information.xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/filament_sequence.json\" ContentType=\"application/json\"/>\n  <Override PartName=\"/Metadata/lumina_wipe_tower_placement.json\" ContentType=\"application/json\"/>\n  <Override PartName=\"/Metadata/model_settings.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/project_settings.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/slice_info.config\" ContentType=\"text/xml\"/>\n</Types>\n"
+      },
+      {
+       "name": "3D/Objects/object_1.model",
+       "size": 50112,
+       "sha256": "84fa4214f1931a2940816fcaeef087bef7e1248c5937da3aa1ff9c6153b96cd8",
+       "text": null
+      },
+      {
+       "name": "3D/Objects/object_2.model",
+       "size": 65599,
+       "sha256": "677b911627b2bdaaf9a0da89510ca78b1778f79d38db64561dc1befdf1fcbb19",
+       "text": null
+      },
+      {
+       "name": "3D/Objects/object_3.model",
+       "size": 76295,
+       "sha256": "c9de4464ecff5a57a25b948c16ebfe9e3d749f26ee0bb02f5229d2ce6ec9b39c",
+       "text": null
+      }
+     ]
+    },
+    "preview0": {
+     "filename": "batch_preview_1.glb",
+     "ttl_seconds": 3600,
+     "lifecycle": "ephemeral",
+     "is_public": true,
+     "owner": "batch-preview",
+     "glb": {
+      "size": 8204,
+      "sha256": "8e883f0a5d62f6d16528389283a380082c1067c18d50267b74e70919f00315f0"
+     }
+    },
+    "preview1": {
+     "filename": "batch_preview_2.glb",
+     "ttl_seconds": 3600,
+     "lifecycle": "ephemeral",
+     "is_public": true,
+     "owner": "batch-preview",
+     "glb": {
+      "size": 9248,
+      "sha256": "f68a215e0892c9fe72d4278047b0852f9c915751b309e9c76a43b72f46258ebd"
+     }
+    },
+    "preview2": {
+     "filename": "batch_preview_3.glb",
+     "ttl_seconds": 3600,
+     "lifecycle": "ephemeral",
+     "is_public": true,
+     "owner": "batch-preview",
+     "glb": {
+      "size": 10212,
+      "sha256": "80737b0b12e7351d2faca53263ea2e74ab8abc1498922363c5c9007326094393"
+     }
+    }
+   }
+  },
+  {
+   "name": "partial_failure",
+   "images": [
+    "a",
+    "b",
+    "c"
+   ],
+   "form": {},
+   "files": {},
+   "modes": {
+    "b": {
+     "raise": "ValueError",
+     "message": "bad item"
+    }
+   },
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Batch complete: 2/3 succeeded",
+    "download_url": "<file>",
+    "threemf_disk_path": null,
+    "preview_3d_url": "<file>",
+    "preview_items": [
+     {
+      "url": "<file>",
+      "filename": "<image0>",
+      "tx_mm": 168.0,
+      "ty_mm": 155.800003,
+      "width_mm": 6.0,
+      "depth_mm": 4.5
+     },
+     {
+      "url": "<file>",
+      "filename": "<image2>",
+      "tx_mm": 176.0,
+      "ty_mm": 155.800003,
+      "width_mm": 6.0,
+      "depth_mm": 8.399993999999992
+     }
+    ],
+    "results": [
+     {
+      "filename": "alpha.png",
+      "status": "success",
+      "error": null,
+      "download_url": null
+     },
+     {
+      "filename": "beta.png",
+      "status": "failed",
+      "error": "This file could not be converted. Re-upload it or check the server log for details.",
+      "download_url": null
+     },
+     {
+      "filename": "gamma.png",
+      "status": "success",
+      "error": null,
+      "download_url": null
+     }
+    ],
+    "warnings": []
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [
+    {
+     "image": "a",
+     "image_sha256": "da8da54d7022234d82f971bdde631df3d5be003e11afa3386318b78544843388",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    },
+    {
+     "image": "b",
+     "image_sha256": "12fec19058b1a284ba29d484ac7f3842135ba7fcfa848032c0f21d24324feff6",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    },
+    {
+     "image": "c",
+     "image_sha256": "7f9aabc62ee7dd8715d710388d6e3b791278dc93aa3a22c148fe780a39d4ac1f",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    }
+   ],
+   "worker_results": [
+    {
+     "image": "a",
+     "keys": [
+      "metadata_sidecar_path",
+      "preview_glb_path",
+      "status_msg",
+      "threemf_path",
+      "xy_bbox_mm"
+     ],
+     "xy_bbox_mm": [
+      6.0,
+      4.5
+     ],
+     "status_msg": "Conversion complete (High-Fidelity)! Resolution: 60x45px",
+     "threemf": true,
+     "glb": {
+      "sha256": "548da3bd661aef0e6d98a19fb2ce8e35292d93a659cc7ef30f5efb19e34a5dde"
+     },
+     "sidecar": {
+      "schema_version": 1,
+      "source_filename": "<image0>",
+      "xy_bbox_mm": {
+       "width_mm": 6.0,
+       "depth_mm": 4.5
+      },
+      "slots": [
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFFFFF",
+        "slot_id": 0,
+        "slot_name": "White"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#C12E1F",
+        "slot_id": 1,
+        "slot_name": "Red"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#F4EE2A",
+        "slot_id": 2,
+        "slot_name": "Yellow"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#0A2989",
+        "slot_id": 3,
+        "slot_name": "Blue"
+       }
+      ]
+     }
+    },
+    {
+     "image": "c",
+     "keys": [
+      "metadata_sidecar_path",
+      "preview_glb_path",
+      "status_msg",
+      "threemf_path",
+      "xy_bbox_mm"
+     ],
+     "xy_bbox_mm": [
+      6.0,
+      8.399993999999992
+     ],
+     "status_msg": "Conversion complete (High-Fidelity)! Resolution: 60x84px",
+     "threemf": true,
+     "glb": {
+      "sha256": "d9cbeaa8ddcdf349381a487d59f61d146d72a01ddb7a73fe73b5442e50af86cd"
+     },
+     "sidecar": {
+      "schema_version": 1,
+      "source_filename": "<image2>",
+      "xy_bbox_mm": {
+       "width_mm": 6.0,
+       "depth_mm": 8.399993999999992
+      },
+      "slots": [
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFFFFF",
+        "slot_id": 0,
+        "slot_name": "White"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#C12E1F",
+        "slot_id": 1,
+        "slot_name": "Red"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#F4EE2A",
+        "slot_id": 2,
+        "slot_name": "Yellow"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#0A2989",
+        "slot_id": 3,
+        "slot_name": "Blue"
+       }
+      ]
+     }
+    }
+   ],
+   "downloads": {
+    "batch": {
+     "filename": "batch.3mf",
+     "ttl_seconds": 3600,
+     "lifecycle": "ephemeral",
+     "is_public": true,
+     "owner": "batch-merge",
+     "package": [
+      {
+       "name": "Metadata/model_settings.config",
+       "size": 8543,
+       "sha256": "719966789345676a55e79813beca439b2829ea81dffa1f11e440a8173cfdb195",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n    <object id=\"7\">\n        <metadata key=\"extruder\" value=\"1\"/>\n        <part id=\"3\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"White\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"0\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"1\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"4\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Red\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"1\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"2\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"5\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Yellow\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"2\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"3\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"6\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Blue\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"3\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"4\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <metadata face_count=\"740\"/>\n        <metadata key=\"lumina_merged_slots_json\" value=\"[{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#FFFFFF&quot;,&quot;slot_id&quot;:0,&quot;slot_name&quot;:&quot;White&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#C12E1F&quot;,&quot;slot_id&quot;:1,&quot;slot_name&quot;:&quot;Red&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#F4EE2A&quot;,&quot;slot_id&quot;:2,&quot;slot_name&quot;:&quot;Yellow&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#0A2989&quot;,&quot;slot_id&quot;:3,&quot;slot_name&quot;:&quot;Blue&quot;}]\"/>\n    </object>\n    <object id=\"12\">\n        <metadata key=\"extruder\" value=\"1\"/>\n        <part id=\"8\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"White\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image2>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"0\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"1\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"9\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Red\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image2>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"1\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"2\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"10\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Yellow\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image2>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"2\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"3\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"11\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Blue\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image2>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"3\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"4\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <metadata face_count=\"1086\"/>\n        <metadata key=\"lumina_merged_slots_json\" value=\"[{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#FFFFFF&quot;,&quot;slot_id&quot;:0,&quot;slot_name&quot;:&quot;White&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#C12E1F&quot;,&quot;slot_id&quot;:1,&quot;slot_name&quot;:&quot;Red&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#F4EE2A&quot;,&quot;slot_id&quot;:2,&quot;slot_name&quot;:&quot;Yellow&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#0A2989&quot;,&quot;slot_id&quot;:3,&quot;slot_name&quot;:&quot;Blue&quot;}]\"/>\n    </object>\n    <plate>\n        <metadata key=\"plater_id\" value=\"1\"/>\n        <metadata key=\"plater_name\" value=\"\"/>\n        <metadata key=\"locked\" value=\"false\"/>\n        <metadata key=\"bed_type\" value=\"Textured PEI Plate\"/>\n        <metadata key=\"filament_map_mode\" value=\"Auto For Flush\"/>\n        <model_instance>\n            <metadata key=\"object_id\" value=\"7\"/>\n            <metadata key=\"instance_id\" value=\"0\"/>\n            <metadata key=\"identify_id\" value=\"1\"/>\n        </model_instance>\n        <model_instance>\n            <metadata key=\"object_id\" value=\"12\"/>\n            <metadata key=\"instance_id\" value=\"0\"/>\n            <metadata key=\"identify_id\" value=\"2\"/>\n        </model_instance>\n    </plate>\n    <assemble>\n        <assemble_item object_id=\"7\" instance_id=\"0\" transform=\"1 0 0 0 1 0 0 0 1 -4 -1.9499969999999962 0\" offset=\"-4 -1.9499969999999962 0\"/>\n        <assemble_item object_id=\"12\" instance_id=\"0\" transform=\"1 0 0 0 1 0 0 0 1 4 0 0\" offset=\"4 0 0\"/>\n    </assemble>\n</config>\n"
+      },
+      {
+       "name": "Metadata/project_settings.config",
+       "size": 58574,
+       "sha256": "e6af723971bd5e4cad0bc2c10f11a6ecf2d902cc8941b5c4674d1ea2e9d9a328",
+       "text": null
+      },
+      {
+       "name": "Metadata/slice_info.config",
+       "size": 217,
+       "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n    <header>\n        <header_item key=\"X-BBL-Client-Type\" value=\"slicer\"/>\n        <header_item key=\"X-BBL-Client-Version\" value=\"02.09.01.70\"/>\n    </header>\n</config>\n"
+      },
+      {
+       "name": "Metadata/lumina_wipe_tower_placement.json",
+       "size": 709,
+       "sha256": "e0bff56ce58ded0d9122dbde8d494bfae2ec2016c85fc9d9c725e24f48015b7f",
+       "text": "{\n  \"adapted\": true,\n  \"available\": true,\n  \"enabled\": true,\n  \"model_bounds_mm\": [\n    168.0,\n    155.800003,\n    182.0,\n    164.199997\n  ],\n  \"model_brim_requires_review\": false,\n  \"model_outer_bounds_mm\": [\n    161.0,\n    148.800003,\n    189.0,\n    171.199997\n  ],\n  \"model_translation_mm\": [\n    0.0,\n    0.0\n  ],\n  \"placement_applied\": true,\n  \"reason\": \"adapted_right\",\n  \"requires_manual_adjustment\": false,\n  \"schema_version\": 1,\n  \"tower\": {\n    \"estimated_depth_mm\": 153.5,\n    \"outer_bounds_mm\": [\n      242.67999999999998,\n      119.09,\n      323.0,\n      200.91\n    ],\n    \"rotation_deg\": 0.0,\n    \"width_mm\": 30.0,\n    \"x_mm\": 248.83999999999997,\n    \"y_mm\": 125.25\n  },\n  \"warning_code\": null\n}"
+      },
+      {
+       "name": "Metadata/filament_sequence.json",
+       "size": 72,
+       "sha256": "b22b4b14fba3081538bb78d2304ff061b72ccaf6b742d1edd5bf13ceb3242884",
+       "text": "{\"plate_1\":{\"nozzle_sequence\":[],\"optimal_assignment\":[],\"sequence\":[]}}"
+      },
+      {
+       "name": "Metadata/cut_information.xml",
+       "size": 244,
+       "sha256": "e504cda717688f73e34d5f9f9926e0516a00887e9733594611406c93b1b42450",
+       "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<objects>\n    <object id=\"1\">\n        <cut_id id=\"0\" check_sum=\"1\" connectors_cnt=\"0\"/>\n    </object>\n    <object id=\"2\">\n        <cut_id id=\"0\" check_sum=\"1\" connectors_cnt=\"0\"/>\n    </object>\n</objects>\n"
+      },
+      {
+       "name": "3D/3dmodel.model",
+       "size": 1639,
+       "sha256": "3e6be865a97d1f9f5d20a800c867d5d0a853b32e1471b085b9f990dfff48daed",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<model unit=\"millimeter\" xml:lang=\"en-US\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\" xmlns:p=\"http://schemas.microsoft.com/3dmanufacturing/production/2015/06\" xmlns:BambuStudio=\"http://schemas.bambulab.com/package/2021\" requiredextensions=\"p\">\n  <metadata name=\"Application\">BambuStudio-02.09.01.70</metadata>\n  <metadata name=\"BambuStudio:3mfVersion\">1</metadata>\n  <resources>\n    <object id=\"7\" type=\"model\" name=\"<image0>\" p:UUID=\"<uuid0>\">\n      <components>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"3\" p:UUID=\"<uuid1>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"4\" p:UUID=\"<uuid2>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"5\" p:UUID=\"<uuid3>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"6\" p:UUID=\"<uuid4>\"/>\n      </components>\n    </object>\n    <object id=\"12\" type=\"model\" name=\"<image2>\" p:UUID=\"<uuid5>\">\n      <components>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"8\" p:UUID=\"<uuid6>\"/>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"9\" p:UUID=\"<uuid7>\"/>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"10\" p:UUID=\"<uuid8>\"/>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"11\" p:UUID=\"<uuid9>\"/>\n      </components>\n    </object>\n  </resources>\n  <build p:UUID=\"<uuid10>\">\n    <item objectid=\"7\" transform=\"1 0 0 0 1 0 0 0 1 -4 -1.94999695 0\" p:UUID=\"<uuid11>\" printable=\"1\"/>\n    <item objectid=\"12\" transform=\"1 0 0 0 1 0 0 0 1 4 0 0\" p:UUID=\"<uuid12>\" printable=\"1\"/>\n  </build>\n</model>\n"
+      },
+      {
+       "name": "_rels/.rels",
+       "size": 264,
+       "sha256": "da56d67179744a9b2ab1442f8bdf5dbff772a0a4895f76d6dbd3f2ccdb5c620f",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\n  <Relationship Target=\"/3D/3dmodel.model\" Id=\"rel0\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n</Relationships>\n"
+      },
+      {
+       "name": "3D/_rels/3dmodel.model.rels",
+       "size": 1209,
+       "sha256": "760099a528597066c95df752074293470d08b8b59c43cd6c174782665c4d3c83",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\n  <Relationship Target=\"/Metadata/model_settings.config\" Id=\"bambuRel0\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/project_settings.config\" Id=\"bambuRel1\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/slice_info.config\" Id=\"bambuRel2\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/lumina_wipe_tower_placement.json\" Id=\"bambuRel3\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/filament_sequence.json\" Id=\"bambuRel4\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/cut_information.xml\" Id=\"bambuRel5\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/3D/Objects/object_1.model\" Id=\"rel-obj-1\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n  <Relationship Target=\"/3D/Objects/object_2.model\" Id=\"rel-obj-2\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n</Relationships>\n"
+      },
+      {
+       "name": "[Content_Types].xml",
+       "size": 1405,
+       "sha256": "fd571693d4614717c661ebabfe73c5f079d648971ee11cd4734bbb99a8df9c11",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">\n  <Default Extension=\"config\" ContentType=\"text/xml\"/>\n  <Default Extension=\"json\" ContentType=\"application/json\"/>\n  <Default Extension=\"model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Default Extension=\"png\" ContentType=\"image/png\"/>\n  <Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>\n  <Default Extension=\"xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/3D/3dmodel.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/3D/Objects/object_1.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/3D/Objects/object_2.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/Metadata/cut_information.xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/filament_sequence.json\" ContentType=\"application/json\"/>\n  <Override PartName=\"/Metadata/lumina_wipe_tower_placement.json\" ContentType=\"application/json\"/>\n  <Override PartName=\"/Metadata/model_settings.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/project_settings.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/slice_info.config\" ContentType=\"text/xml\"/>\n</Types>\n"
+      },
+      {
+       "name": "3D/Objects/object_1.model",
+       "size": 49466,
+       "sha256": "e9e6a5c6d4e7e72e48502618133fc14e9740a1a1beb40760699b22c145b42b9c",
+       "text": null
+      },
+      {
+       "name": "3D/Objects/object_2.model",
+       "size": 75455,
+       "sha256": "cbff955ee5a87976f77cf215e14b80acc1d761152b113a912b49d784f1a2838c",
+       "text": null
+      }
+     ]
+    },
+    "preview0": {
+     "filename": "batch_preview_1.glb",
+     "ttl_seconds": 3600,
+     "lifecycle": "ephemeral",
+     "is_public": true,
+     "owner": "batch-preview",
+     "glb": {
+      "size": 8148,
+      "sha256": "548da3bd661aef0e6d98a19fb2ce8e35292d93a659cc7ef30f5efb19e34a5dde"
+     }
+    },
+    "preview1": {
+     "filename": "batch_preview_2.glb",
+     "ttl_seconds": 3600,
+     "lifecycle": "ephemeral",
+     "is_public": true,
+     "owner": "batch-preview",
+     "glb": {
+      "size": 10156,
+      "sha256": "d9cbeaa8ddcdf349381a487d59f61d146d72a01ddb7a73fe73b5442e50af86cd"
+     }
+    }
+   }
+  },
+  {
+   "name": "merge_unavailable",
+   "images": [
+    "a",
+    "c"
+   ],
+   "form": {},
+   "files": {},
+   "modes": {
+    "c": "bad_sidecar"
+   },
+   "status": 200,
+   "response": {
+    "status": "partial",
+    "message": "Generated 2/2 models; download completed items separately.",
+    "download_url": null,
+    "threemf_disk_path": null,
+    "preview_3d_url": null,
+    "preview_items": [],
+    "results": [
+     {
+      "filename": "alpha.png",
+      "status": "success",
+      "error": null,
+      "download_url": "<file>"
+     },
+     {
+      "filename": "gamma.png",
+      "status": "success",
+      "error": null,
+      "download_url": "<file>"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "merge-unavailable",
+      "message": "The merged project could not be written. Completed models are available individually."
+     }
+    ]
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [
+    {
+     "image": "a",
+     "image_sha256": "da8da54d7022234d82f971bdde631df3d5be003e11afa3386318b78544843388",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    },
+    {
+     "image": "c",
+     "image_sha256": "7f9aabc62ee7dd8715d710388d6e3b791278dc93aa3a22c148fe780a39d4ac1f",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "high-fidelity",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Double-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    }
+   ],
+   "worker_results": [
+    {
+     "image": "a",
+     "keys": [
+      "metadata_sidecar_path",
+      "preview_glb_path",
+      "status_msg",
+      "threemf_path",
+      "xy_bbox_mm"
+     ],
+     "xy_bbox_mm": [
+      6.0,
+      4.5
+     ],
+     "status_msg": "Conversion complete (High-Fidelity)! Resolution: 60x45px",
+     "threemf": true,
+     "glb": {
+      "sha256": "548da3bd661aef0e6d98a19fb2ce8e35292d93a659cc7ef30f5efb19e34a5dde"
+     },
+     "sidecar": {
+      "schema_version": 1,
+      "source_filename": "<image0>",
+      "xy_bbox_mm": {
+       "width_mm": 6.0,
+       "depth_mm": 4.5
+      },
+      "slots": [
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFFFFF",
+        "slot_id": 0,
+        "slot_name": "White"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#C12E1F",
+        "slot_id": 1,
+        "slot_name": "Red"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#F4EE2A",
+        "slot_id": 2,
+        "slot_name": "Yellow"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#0A2989",
+        "slot_id": 3,
+        "slot_name": "Blue"
+       }
+      ]
+     }
+    },
+    {
+     "image": "c",
+     "keys": [
+      "metadata_sidecar_path",
+      "preview_glb_path",
+      "status_msg",
+      "threemf_path",
+      "xy_bbox_mm"
+     ],
+     "xy_bbox_mm": [
+      6.0,
+      8.399993999999992
+     ],
+     "status_msg": "Conversion complete (High-Fidelity)! Resolution: 60x84px",
+     "threemf": true,
+     "glb": {
+      "sha256": "d9cbeaa8ddcdf349381a487d59f61d146d72a01ddb7a73fe73b5442e50af86cd"
+     },
+     "sidecar": {
+      "schema_version": 1,
+      "source_filename": "<image1>",
+      "xy_bbox_mm": {
+       "width_mm": 6.0,
+       "depth_mm": 8.399993999999992
+      },
+      "slots": [
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFFFFF",
+        "slot_id": 0,
+        "slot_name": "White"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#C12E1F",
+        "slot_id": 1,
+        "slot_name": "Red"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#F4EE2A",
+        "slot_id": 2,
+        "slot_name": "Yellow"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#0A2989",
+        "slot_id": 3,
+        "slot_name": "Blue"
+       }
+      ]
+     }
+    }
+   ],
+   "downloads": {
+    "item0": {
+     "filename": "1_alpha.3mf",
+     "ttl_seconds": 3600,
+     "lifecycle": "ephemeral",
+     "is_public": true,
+     "owner": "batch-item",
+     "package": [
+      {
+       "name": "Metadata/model_settings.config",
+       "size": 3886,
+       "sha256": "5c7dc3bc6bd438f759a2a840b4f8a587e2ddeefd084de470030c13636b57bd7f",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n    <object id=\"6\">\n        <metadata key=\"extruder\" value=\"1\"/>\n        <part id=\"2\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"White\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"0\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"1\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"3\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Red\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"1\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"2\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"4\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Yellow\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"2\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"3\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"5\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Blue\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 162.25 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"3\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"4\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n    </object>\n    <plate>\n        <metadata key=\"plater_id\" value=\"1\"/>\n        <metadata key=\"plater_name\" value=\"\"/>\n        <metadata key=\"locked\" value=\"false\"/>\n        <metadata key=\"bed_type\" value=\"Textured PEI Plate\"/>\n        <metadata key=\"filament_map_mode\" value=\"Auto For Flush\"/>\n        <metadata key=\"pick_file\" value=\"Metadata/pick_1.png\"/>\n        <metadata key=\"thumbnail_file\" value=\"Metadata/plate_1.png\"/>\n        <metadata key=\"thumbnail_no_light_file\" value=\"Metadata/plate_no_light_1.png\"/>\n        <metadata key=\"top_file\" value=\"Metadata/top_1.png\"/>\n        <model_instance>\n            <metadata key=\"object_id\" value=\"6\"/>\n            <metadata key=\"instance_id\" value=\"0\"/>\n            <metadata key=\"identify_id\" value=\"1\"/>\n        </model_instance>\n    </plate>\n</config>\n"
+      },
+      {
+       "name": "Metadata/project_settings.config",
+       "size": 58574,
+       "sha256": "e6af723971bd5e4cad0bc2c10f11a6ecf2d902cc8941b5c4674d1ea2e9d9a328",
+       "text": null
+      },
+      {
+       "name": "Metadata/slice_info.config",
+       "size": 217,
+       "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n    <header>\n        <header_item key=\"X-BBL-Client-Type\" value=\"slicer\"/>\n        <header_item key=\"X-BBL-Client-Version\" value=\"02.09.01.70\"/>\n    </header>\n</config>\n"
+      },
+      {
+       "name": "Metadata/lumina_wipe_tower_placement.json",
+       "size": 693,
+       "sha256": "995e21f5399f5fc327d5ae07d0f4c57773bba92f19efbe208df3615ec276fb8e",
+       "text": "{\n  \"adapted\": true,\n  \"available\": true,\n  \"enabled\": true,\n  \"model_bounds_mm\": [\n    172.0,\n    157.75,\n    178.0,\n    162.25\n  ],\n  \"model_brim_requires_review\": false,\n  \"model_outer_bounds_mm\": [\n    165.0,\n    150.75,\n    185.0,\n    169.25\n  ],\n  \"model_translation_mm\": [\n    0.0,\n    0.0\n  ],\n  \"placement_applied\": true,\n  \"reason\": \"adapted_right\",\n  \"requires_manual_adjustment\": false,\n  \"schema_version\": 1,\n  \"tower\": {\n    \"estimated_depth_mm\": 153.5,\n    \"outer_bounds_mm\": [\n      242.67999999999998,\n      119.09,\n      323.0,\n      200.91\n    ],\n    \"rotation_deg\": 0.0,\n    \"width_mm\": 30.0,\n    \"x_mm\": 248.83999999999997,\n    \"y_mm\": 125.25\n  },\n  \"warning_code\": null\n}"
+      },
+      {
+       "name": "Metadata/filament_sequence.json",
+       "size": 27,
+       "sha256": "8ce4379badaaa5aed9da0c30f865dff46957f2ad297da4f41d442b1742e94449",
+       "text": "{\"plate_1\":{\"sequence\":[]}}"
+      },
+      {
+       "name": "Metadata/cut_information.xml",
+       "size": 152,
+       "sha256": "a95d5dc2115a777778d5b2c5b60780ba01d90fac54316c4ac0a3fd588ebaecde",
+       "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<objects>\n    <object id=\"6\">\n        <cut_id id=\"0\" check_sum=\"1\" connectors_cnt=\"0\"/>\n    </object>\n</objects>\n"
+      },
+      {
+       "name": "Metadata/plate_1.png",
+       "png": [
+        "RGB",
+        512,
+        512,
+        "36a809689567d59b94b5d57f799b34796139621735265544fddaf12615dc7bda"
+       ]
+      },
+      {
+       "name": "Metadata/plate_no_light_1.png",
+       "png": [
+        "RGB",
+        512,
+        512,
+        "36a809689567d59b94b5d57f799b34796139621735265544fddaf12615dc7bda"
+       ]
+      },
+      {
+       "name": "Metadata/top_1.png",
+       "png": [
+        "RGBA",
+        2,
+        2,
+        "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+       ]
+      },
+      {
+       "name": "Metadata/pick_1.png",
+       "png": [
+        "RGBA",
+        2,
+        2,
+        "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+       ]
+      },
+      {
+       "name": "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+       "png": [
+        "RGB",
+        240,
+        180,
+        "71925944c97bccfcd72243908a342991404481afd29bcfc89941efd6edb6af6d"
+       ]
+      },
+      {
+       "name": "Auxiliaries/.thumbnails/thumbnail_middle.png",
+       "png": [
+        "RGB",
+        680,
+        510,
+        "9421144daac7f732b48da3480b003c1614147c8b61072671c92f170e98ff6b2a"
+       ]
+      },
+      {
+       "name": "Auxiliaries/.thumbnails/thumbnail_small.png",
+       "png": [
+        "RGB",
+        251,
+        188,
+        "1858616cfa5940aacf499f8660fbe36880c1d72f21dcc0fea354bf5a43f7b0da"
+       ]
+      },
+      {
+       "name": "3D/3dmodel.model",
+       "size": 1010,
+       "sha256": "bb7a11ce68c3ef17c2409051e76b718b9c35f18a37251d1691d40b21ff7e8702",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<model unit=\"millimeter\" xml:lang=\"en-US\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\" xmlns:p=\"http://schemas.microsoft.com/3dmanufacturing/production/2015/06\" xmlns:BambuStudio=\"http://schemas.bambulab.com/package/2021\" requiredextensions=\"p\">\n  <metadata name=\"Application\">BambuStudio-02.09.01.70</metadata>\n  <metadata name=\"BambuStudio:3mfVersion\">1</metadata>\n  <resources>\n    <object id=\"6\" type=\"model\" p:UUID=\"<uuid0>\">\n      <components>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"2\" p:UUID=\"<uuid1>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"3\" p:UUID=\"<uuid2>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"4\" p:UUID=\"<uuid3>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"5\" p:UUID=\"<uuid4>\"/>\n      </components>\n    </object>\n  </resources>\n  <build p:UUID=\"<uuid5>\">\n    <item objectid=\"6\" p:UUID=\"<uuid6>\" printable=\"1\"/>\n  </build>\n</model>\n"
+      },
+      {
+       "name": "_rels/.rels",
+       "size": 758,
+       "sha256": "8829d00e2caba0bbee3c7425399bb3205c983d2694db8c8d2116af4a7ef260ae",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\n  <Relationship Target=\"/Auxiliaries/.thumbnails/thumbnail_3mf.png\" Id=\"cover-rel-1\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail\"/>\n  <Relationship Target=\"/Auxiliaries/.thumbnails/thumbnail_middle.png\" Id=\"cover-rel-2\" Type=\"http://schemas.bambulab.com/package/2021/cover-thumbnail-middle\"/>\n  <Relationship Target=\"/Auxiliaries/.thumbnails/thumbnail_small.png\" Id=\"cover-rel-3\" Type=\"http://schemas.bambulab.com/package/2021/cover-thumbnail-small\"/>\n  <Relationship Target=\"/3D/3dmodel.model\" Id=\"rel0\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n</Relationships>\n"
+      },
+      {
+       "name": "3D/_rels/3dmodel.model.rels",
+       "size": 1072,
+       "sha256": "64beb3d6346f798947decd18133292ef62d6ccd65af8d8c9daa8fca8ff2c6464",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\n  <Relationship Target=\"/Metadata/model_settings.config\" Id=\"bambuRel0\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/project_settings.config\" Id=\"bambuRel1\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/slice_info.config\" Id=\"bambuRel2\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/lumina_wipe_tower_placement.json\" Id=\"bambuRel3\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/filament_sequence.json\" Id=\"bambuRel4\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/cut_information.xml\" Id=\"bambuRel5\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/3D/Objects/object_1.model\" Id=\"rel-obj-1\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n</Relationships>\n"
+      },
+      {
+       "name": "[Content_Types].xml",
+       "size": 1855,
+       "sha256": "f53f7faf87e935e2b87383b9a41d741400dfe4fd39ea51a8bbab08767e456e06",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">\n  <Default Extension=\"config\" ContentType=\"text/xml\"/>\n  <Default Extension=\"json\" ContentType=\"application/json\"/>\n  <Default Extension=\"model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Default Extension=\"png\" ContentType=\"image/png\"/>\n  <Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>\n  <Default Extension=\"xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/3D/3dmodel.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/3D/Objects/object_1.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/Auxiliaries/.thumbnails/thumbnail_3mf.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Auxiliaries/.thumbnails/thumbnail_middle.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Auxiliaries/.thumbnails/thumbnail_small.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Metadata/cut_information.xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/filament_sequence.json\" ContentType=\"application/json\"/>\n  <Override PartName=\"/Metadata/lumina_wipe_tower_placement.json\" ContentType=\"application/json\"/>\n  <Override PartName=\"/Metadata/model_settings.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/pick_1.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Metadata/plate_1.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Metadata/plate_no_light_1.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Metadata/project_settings.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/slice_info.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/top_1.png\" ContentType=\"image/png\"/>\n</Types>\n"
+      },
+      {
+       "name": "3D/Objects/object_1.model",
+       "size": 49249,
+       "sha256": "79e33a95d4c115fad691a721d577a7a49e85f0c64f6709e3114db0d305f6b44a",
+       "text": null
+      }
+     ]
+    },
+    "item1": {
+     "filename": "2_gamma.3mf",
+     "ttl_seconds": 3600,
+     "lifecycle": "ephemeral",
+     "is_public": true,
+     "owner": "batch-item",
+     "package": [
+      {
+       "name": "Metadata/model_settings.config",
+       "size": 3882,
+       "sha256": "6cbe0ba51acbaf900bcff8c50b7d973aead37633cc6d6e5303abfe3dfe3d6d1a",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n    <object id=\"6\">\n        <metadata key=\"extruder\" value=\"1\"/>\n        <part id=\"2\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"White\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"0\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"1\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"3\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Red\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"1\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"2\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"4\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Yellow\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"2\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"3\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"5\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Blue\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 178 0 1 0 164.2 0 0 1 2 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_HiFi_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"3\"/>\n            <metadata key=\"source_offset_x\" value=\"175\"/>\n            <metadata key=\"source_offset_y\" value=\"160\"/>\n            <metadata key=\"source_offset_z\" value=\"1\"/>\n            <metadata key=\"extruder\" value=\"4\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n    </object>\n    <plate>\n        <metadata key=\"plater_id\" value=\"1\"/>\n        <metadata key=\"plater_name\" value=\"\"/>\n        <metadata key=\"locked\" value=\"false\"/>\n        <metadata key=\"bed_type\" value=\"Textured PEI Plate\"/>\n        <metadata key=\"filament_map_mode\" value=\"Auto For Flush\"/>\n        <metadata key=\"pick_file\" value=\"Metadata/pick_1.png\"/>\n        <metadata key=\"thumbnail_file\" value=\"Metadata/plate_1.png\"/>\n        <metadata key=\"thumbnail_no_light_file\" value=\"Metadata/plate_no_light_1.png\"/>\n        <metadata key=\"top_file\" value=\"Metadata/top_1.png\"/>\n        <model_instance>\n            <metadata key=\"object_id\" value=\"6\"/>\n            <metadata key=\"instance_id\" value=\"0\"/>\n            <metadata key=\"identify_id\" value=\"1\"/>\n        </model_instance>\n    </plate>\n</config>\n"
+      },
+      {
+       "name": "Metadata/project_settings.config",
+       "size": 58574,
+       "sha256": "e6af723971bd5e4cad0bc2c10f11a6ecf2d902cc8941b5c4674d1ea2e9d9a328",
+       "text": null
+      },
+      {
+       "name": "Metadata/slice_info.config",
+       "size": 217,
+       "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n    <header>\n        <header_item key=\"X-BBL-Client-Type\" value=\"slicer\"/>\n        <header_item key=\"X-BBL-Client-Version\" value=\"02.09.01.70\"/>\n    </header>\n</config>\n"
+      },
+      {
+       "name": "Metadata/lumina_wipe_tower_placement.json",
+       "size": 715,
+       "sha256": "185b56a5018d1ce28a0b8eff326232cd9624f85a77ef77ddb30cb747d61a6b2c",
+       "text": "{\n  \"adapted\": true,\n  \"available\": true,\n  \"enabled\": true,\n  \"model_bounds_mm\": [\n    172.0,\n    155.8,\n    178.0,\n    164.20000000000002\n  ],\n  \"model_brim_requires_review\": false,\n  \"model_outer_bounds_mm\": [\n    165.0,\n    148.8,\n    185.0,\n    171.20000000000002\n  ],\n  \"model_translation_mm\": [\n    0.0,\n    0.0\n  ],\n  \"placement_applied\": true,\n  \"reason\": \"adapted_right\",\n  \"requires_manual_adjustment\": false,\n  \"schema_version\": 1,\n  \"tower\": {\n    \"estimated_depth_mm\": 153.5,\n    \"outer_bounds_mm\": [\n      242.67999999999998,\n      119.09,\n      323.0,\n      200.91\n    ],\n    \"rotation_deg\": 0.0,\n    \"width_mm\": 30.0,\n    \"x_mm\": 248.83999999999997,\n    \"y_mm\": 125.25\n  },\n  \"warning_code\": null\n}"
+      },
+      {
+       "name": "Metadata/filament_sequence.json",
+       "size": 27,
+       "sha256": "8ce4379badaaa5aed9da0c30f865dff46957f2ad297da4f41d442b1742e94449",
+       "text": "{\"plate_1\":{\"sequence\":[]}}"
+      },
+      {
+       "name": "Metadata/cut_information.xml",
+       "size": 152,
+       "sha256": "a95d5dc2115a777778d5b2c5b60780ba01d90fac54316c4ac0a3fd588ebaecde",
+       "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<objects>\n    <object id=\"6\">\n        <cut_id id=\"0\" check_sum=\"1\" connectors_cnt=\"0\"/>\n    </object>\n</objects>\n"
+      },
+      {
+       "name": "Metadata/plate_1.png",
+       "png": [
+        "RGB",
+        512,
+        512,
+        "60160e0527a4696aa67d103b2fb3b084ab27477e965dd53704af4ab5024e8644"
+       ]
+      },
+      {
+       "name": "Metadata/plate_no_light_1.png",
+       "png": [
+        "RGB",
+        512,
+        512,
+        "60160e0527a4696aa67d103b2fb3b084ab27477e965dd53704af4ab5024e8644"
+       ]
+      },
+      {
+       "name": "Metadata/top_1.png",
+       "png": [
+        "RGBA",
+        2,
+        2,
+        "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+       ]
+      },
+      {
+       "name": "Metadata/pick_1.png",
+       "png": [
+        "RGBA",
+        2,
+        2,
+        "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+       ]
+      },
+      {
+       "name": "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+       "png": [
+        "RGB",
+        240,
+        180,
+        "9caec7ef4d777443a9a6ffb85fe073774b8408eea265b84dc2d0bb2f71227609"
+       ]
+      },
+      {
+       "name": "Auxiliaries/.thumbnails/thumbnail_middle.png",
+       "png": [
+        "RGB",
+        680,
+        510,
+        "d57595be00f02f553372375e52a0bbc9c03a1c4edf26c8840ad22bc2f99e256f"
+       ]
+      },
+      {
+       "name": "Auxiliaries/.thumbnails/thumbnail_small.png",
+       "png": [
+        "RGB",
+        251,
+        188,
+        "55261d540c1a7b1e6ad8dfe0c4854bf86eac9c9201eb37c275a2b7a09f7d87b3"
+       ]
+      },
+      {
+       "name": "3D/3dmodel.model",
+       "size": 1010,
+       "sha256": "bb7a11ce68c3ef17c2409051e76b718b9c35f18a37251d1691d40b21ff7e8702",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<model unit=\"millimeter\" xml:lang=\"en-US\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\" xmlns:p=\"http://schemas.microsoft.com/3dmanufacturing/production/2015/06\" xmlns:BambuStudio=\"http://schemas.bambulab.com/package/2021\" requiredextensions=\"p\">\n  <metadata name=\"Application\">BambuStudio-02.09.01.70</metadata>\n  <metadata name=\"BambuStudio:3mfVersion\">1</metadata>\n  <resources>\n    <object id=\"6\" type=\"model\" p:UUID=\"<uuid0>\">\n      <components>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"2\" p:UUID=\"<uuid1>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"3\" p:UUID=\"<uuid2>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"4\" p:UUID=\"<uuid3>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"5\" p:UUID=\"<uuid4>\"/>\n      </components>\n    </object>\n  </resources>\n  <build p:UUID=\"<uuid5>\">\n    <item objectid=\"6\" p:UUID=\"<uuid6>\" printable=\"1\"/>\n  </build>\n</model>\n"
+      },
+      {
+       "name": "_rels/.rels",
+       "size": 758,
+       "sha256": "8829d00e2caba0bbee3c7425399bb3205c983d2694db8c8d2116af4a7ef260ae",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\n  <Relationship Target=\"/Auxiliaries/.thumbnails/thumbnail_3mf.png\" Id=\"cover-rel-1\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail\"/>\n  <Relationship Target=\"/Auxiliaries/.thumbnails/thumbnail_middle.png\" Id=\"cover-rel-2\" Type=\"http://schemas.bambulab.com/package/2021/cover-thumbnail-middle\"/>\n  <Relationship Target=\"/Auxiliaries/.thumbnails/thumbnail_small.png\" Id=\"cover-rel-3\" Type=\"http://schemas.bambulab.com/package/2021/cover-thumbnail-small\"/>\n  <Relationship Target=\"/3D/3dmodel.model\" Id=\"rel0\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n</Relationships>\n"
+      },
+      {
+       "name": "3D/_rels/3dmodel.model.rels",
+       "size": 1072,
+       "sha256": "64beb3d6346f798947decd18133292ef62d6ccd65af8d8c9daa8fca8ff2c6464",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\n  <Relationship Target=\"/Metadata/model_settings.config\" Id=\"bambuRel0\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/project_settings.config\" Id=\"bambuRel1\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/slice_info.config\" Id=\"bambuRel2\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/lumina_wipe_tower_placement.json\" Id=\"bambuRel3\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/filament_sequence.json\" Id=\"bambuRel4\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/cut_information.xml\" Id=\"bambuRel5\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/3D/Objects/object_1.model\" Id=\"rel-obj-1\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n</Relationships>\n"
+      },
+      {
+       "name": "[Content_Types].xml",
+       "size": 1855,
+       "sha256": "f53f7faf87e935e2b87383b9a41d741400dfe4fd39ea51a8bbab08767e456e06",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">\n  <Default Extension=\"config\" ContentType=\"text/xml\"/>\n  <Default Extension=\"json\" ContentType=\"application/json\"/>\n  <Default Extension=\"model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Default Extension=\"png\" ContentType=\"image/png\"/>\n  <Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>\n  <Default Extension=\"xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/3D/3dmodel.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/3D/Objects/object_1.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/Auxiliaries/.thumbnails/thumbnail_3mf.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Auxiliaries/.thumbnails/thumbnail_middle.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Auxiliaries/.thumbnails/thumbnail_small.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Metadata/cut_information.xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/filament_sequence.json\" ContentType=\"application/json\"/>\n  <Override PartName=\"/Metadata/lumina_wipe_tower_placement.json\" ContentType=\"application/json\"/>\n  <Override PartName=\"/Metadata/model_settings.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/pick_1.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Metadata/plate_1.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Metadata/plate_no_light_1.png\" ContentType=\"image/png\"/>\n  <Override PartName=\"/Metadata/project_settings.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/slice_info.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/top_1.png\" ContentType=\"image/png\"/>\n</Types>\n"
+      },
+      {
+       "name": "3D/Objects/object_1.model",
+       "size": 75236,
+       "sha256": "545a952ea4a1d6ed9bd94f4e359b96ab57d2f50bb5cbf602df1db09789879e57",
+       "text": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "vector_svg",
+   "images": [
+    "v1",
+    "v2"
+   ],
+   "form": {
+    "modeling_mode": "vector",
+    "structure_mode": "Single-sided"
+   },
+   "files": {},
+   "modes": {},
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Batch complete: 2/2 succeeded",
+    "download_url": "<file>",
+    "threemf_disk_path": null,
+    "preview_3d_url": null,
+    "preview_items": [],
+    "results": [
+     {
+      "filename": "vec_one.svg",
+      "status": "success",
+      "error": null,
+      "download_url": null
+     },
+     {
+      "filename": "vec_two.svg",
+      "status": "success",
+      "error": null,
+      "download_url": null
+     }
+    ],
+    "warnings": []
+   },
+   "lut_calls": [
+    {
+     "source_kind": "legacy_single",
+     "lut_name": "rybw4",
+     "material_type": null,
+     "vendor": null,
+     "db_names": []
+    }
+   ],
+   "worker_calls": [
+    {
+     "image": "v1",
+     "image_sha256": "9c64bf462c93453e92ece87279b691de7a192db78f3106cfb7f680b4c8c03e0c",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "vector",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Single-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    },
+    {
+     "image": "v2",
+     "image_sha256": "09c00fc9d17715e52303bec3fef23565341b3a61e9bb18a4709cd48559433809",
+     "args": {
+      "artifact_prefix": "batch-<run>-",
+      "auto_dynamic_range": false,
+      "backing_infill_density_percent": 100,
+      "build_plate_id": null,
+      "chroma_gate": 15.0,
+      "coating_height_mm": 0.08,
+      "coating_material": null,
+      "color_height_map": null,
+      "color_layers": null,
+      "color_mode": "4-Color (RYBW)",
+      "device_profile_id": null,
+      "enable_base_layer_height_modifier": true,
+      "enable_cleanup": true,
+      "enable_coating": false,
+      "enable_outline": false,
+      "enable_relief": false,
+      "enable_wipe_tower_auto_placement": true,
+      "external_spool_material": null,
+      "height_mode": "color",
+      "heightmap_max_height": 5.0,
+      "high_precision_3d_preview": false,
+      "hue_weight": 0.0,
+      "image_path": "<image>",
+      "layer_height_mm": null,
+      "lut_path": "<lut>",
+      "material_backing_material_index": 0,
+      "material_delta_e00_tolerance": 0.5,
+      "material_dynamic_layer_count_enabled": false,
+      "material_grid_resolution": null,
+      "material_layer_count": null,
+      "material_layer_height_mm": null,
+      "material_max_layer_count": 10,
+      "material_min_layer_count": 5,
+      "material_source": "lut",
+      "materials_dir": null,
+      "model_enable": false,
+      "model_margin": null,
+      "model_only": false,
+      "model_threshold": null,
+      "modeling_mode_value": "vector",
+      "native_filament_profiles": {},
+      "nozzle_size": "0.4",
+      "outline_width": 2.0,
+      "printer_id": "bambu-h2d",
+      "quantize_colors": 48,
+      "selected_materials": [],
+      "separate_backing": false,
+      "slicer": "BambuStudio",
+      "spacer_thick": 1.2,
+      "structure_mode": "Single-sided",
+      "svg_hole_compensation_enabled": false,
+      "svg_hole_max_area_mm2": 0.5,
+      "svg_hole_max_width_mm": 0.1,
+      "svg_pixels_per_mm": 10.0,
+      "target_width_mm": 6.0,
+      "use_lut_constrained": false
+     }
+    }
+   ],
+   "worker_results": [
+    {
+     "image": "v1",
+     "keys": [
+      "metadata_sidecar_path",
+      "preview_glb_path",
+      "status_msg",
+      "threemf_path",
+      "xy_bbox_mm"
+     ],
+     "xy_bbox_mm": [
+      6.0238037106,
+      3.0239257806
+     ],
+     "status_msg": "Vector conversion complete! Objects merged by material.",
+     "threemf": true,
+     "glb": null,
+     "sidecar": {
+      "schema_version": 1,
+      "source_filename": "<image0>",
+      "xy_bbox_mm": {
+       "width_mm": 6.0238037106,
+       "depth_mm": 3.0239257806
+      },
+      "slots": [
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFFFFF",
+        "slot_id": 0,
+        "slot_name": "White"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#DC143C",
+        "slot_id": 1,
+        "slot_name": "Red"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFE600",
+        "slot_id": 2,
+        "slot_name": "Slot 3"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#0064F0",
+        "slot_id": 3,
+        "slot_name": "Blue"
+       }
+      ]
+     }
+    },
+    {
+     "image": "v2",
+     "keys": [
+      "metadata_sidecar_path",
+      "preview_glb_path",
+      "status_msg",
+      "threemf_path",
+      "xy_bbox_mm"
+     ],
+     "xy_bbox_mm": [
+      6.0397949209,
+      8.039794920899999
+     ],
+     "status_msg": "Vector conversion complete! Objects merged by material.",
+     "threemf": true,
+     "glb": null,
+     "sidecar": {
+      "schema_version": 1,
+      "source_filename": "<image1>",
+      "xy_bbox_mm": {
+       "width_mm": 6.0397949209,
+       "depth_mm": 8.039794920899999
+      },
+      "slots": [
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFFFFF",
+        "slot_id": 0,
+        "slot_name": "White"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#DC143C",
+        "slot_id": 1,
+        "slot_name": "Red"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#FFE600",
+        "slot_id": 2,
+        "slot_name": "Yellow"
+       },
+       {
+        "material_id": "GFA00",
+        "preview_color": "#0064F0",
+        "slot_id": 3,
+        "slot_name": "Slot 4"
+       }
+      ]
+     }
+    }
+   ],
+   "downloads": {
+    "batch": {
+     "filename": "batch.3mf",
+     "ttl_seconds": 3600,
+     "lifecycle": "ephemeral",
+     "is_public": true,
+     "owner": "batch-merge",
+     "package": [
+      {
+       "name": "Metadata/model_settings.config",
+       "size": 7228,
+       "sha256": "d972633f31b7a26f72d681151ad75975ab50b428f131f136d66d203e856fa590",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n    <object id=\"6\">\n        <metadata key=\"extruder\" value=\"1\"/>\n        <part id=\"3\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"White\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 0.011962890625 0 1 0 0.011962890625 0 0 1 1.605 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_Vector_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"0\"/>\n            <metadata key=\"source_offset_x\" value=\"-2.99993896484375\"/>\n            <metadata key=\"source_offset_y\" value=\"-1.5\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8025\"/>\n            <metadata key=\"extruder\" value=\"1\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"4\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Red\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 -2 0 1 0 0 0 0 1 0.4 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_Vector_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"1\"/>\n            <metadata key=\"source_offset_x\" value=\"-4\"/>\n            <metadata key=\"source_offset_y\" value=\"-1.5\"/>\n            <metadata key=\"source_offset_z\" value=\"0.2\"/>\n            <metadata key=\"extruder\" value=\"2\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"5\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Blue\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 -4 0 1 0 0 0 0 1 0.32 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image0>_Lumina_Vector_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"2\"/>\n            <metadata key=\"source_offset_x\" value=\"-5\"/>\n            <metadata key=\"source_offset_y\" value=\"-1.5\"/>\n            <metadata key=\"source_offset_z\" value=\"0.16\"/>\n            <metadata key=\"extruder\" value=\"4\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <metadata face_count=\"84\"/>\n        <metadata key=\"lumina_merged_slots_json\" value=\"[{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#FFFFFF&quot;,&quot;slot_id&quot;:0,&quot;slot_name&quot;:&quot;White&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#DC143C&quot;,&quot;slot_id&quot;:1,&quot;slot_name&quot;:&quot;Red&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#FFE600&quot;,&quot;slot_id&quot;:2,&quot;slot_name&quot;:&quot;Slot 3&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#0064F0&quot;,&quot;slot_id&quot;:3,&quot;slot_name&quot;:&quot;Blue&quot;}]\"/>\n    </object>\n    <object id=\"10\">\n        <metadata key=\"extruder\" value=\"1\"/>\n        <part id=\"7\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"White\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 0.0198974609375 0 1 0 0.0198974609375 0 0 1 1.605 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_Vector_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"0\"/>\n            <metadata key=\"source_offset_x\" value=\"-3\"/>\n            <metadata key=\"source_offset_y\" value=\"-4\"/>\n            <metadata key=\"source_offset_z\" value=\"0.8025\"/>\n            <metadata key=\"extruder\" value=\"1\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"8\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Red\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 0 0 1 0 0 0 0 1 0.4 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_Vector_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"1\"/>\n            <metadata key=\"source_offset_x\" value=\"-1.5\"/>\n            <metadata key=\"source_offset_y\" value=\"-4\"/>\n            <metadata key=\"source_offset_z\" value=\"0.36\"/>\n            <metadata key=\"extruder\" value=\"2\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <part id=\"9\" subtype=\"normal_part\">\n            <metadata key=\"name\" value=\"Yellow\"/>\n            <metadata key=\"matrix\" value=\"1 0 0 0 0 1 0 0 0 0 1 0.32 0 0 0 1\"/>\n            <metadata key=\"source_file\" value=\"<image1>_Lumina_Vector_4C_<date>_<time>.3mf\"/>\n            <metadata key=\"source_object_id\" value=\"0\"/>\n            <metadata key=\"source_volume_id\" value=\"2\"/>\n            <metadata key=\"source_offset_x\" value=\"-1.5\"/>\n            <metadata key=\"source_offset_y\" value=\"-4\"/>\n            <metadata key=\"source_offset_z\" value=\"0.16\"/>\n            <metadata key=\"extruder\" value=\"3\"/>\n            <mesh_stat edges_fixed=\"0\" degenerate_facets=\"0\" facets_removed=\"0\" facets_reversed=\"0\" backwards_edges=\"0\"/>\n        </part>\n        <metadata face_count=\"48\"/>\n        <metadata key=\"lumina_merged_slots_json\" value=\"[{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#FFFFFF&quot;,&quot;slot_id&quot;:0,&quot;slot_name&quot;:&quot;White&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#DC143C&quot;,&quot;slot_id&quot;:1,&quot;slot_name&quot;:&quot;Red&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#FFE600&quot;,&quot;slot_id&quot;:2,&quot;slot_name&quot;:&quot;Yellow&quot;},{&quot;material_id&quot;:&quot;GFA00&quot;,&quot;preview_color&quot;:&quot;#0064F0&quot;,&quot;slot_id&quot;:3,&quot;slot_name&quot;:&quot;Slot 4&quot;}]\"/>\n    </object>\n    <plate>\n        <metadata key=\"plater_id\" value=\"1\"/>\n        <metadata key=\"plater_name\" value=\"\"/>\n        <metadata key=\"locked\" value=\"false\"/>\n        <metadata key=\"bed_type\" value=\"Textured PEI Plate\"/>\n        <metadata key=\"filament_map_mode\" value=\"Auto For Flush\"/>\n        <model_instance>\n            <metadata key=\"object_id\" value=\"6\"/>\n            <metadata key=\"instance_id\" value=\"0\"/>\n            <metadata key=\"identify_id\" value=\"1\"/>\n        </model_instance>\n        <model_instance>\n            <metadata key=\"object_id\" value=\"10\"/>\n            <metadata key=\"instance_id\" value=\"0\"/>\n            <metadata key=\"identify_id\" value=\"2\"/>\n        </model_instance>\n    </plate>\n    <assemble>\n        <assemble_item object_id=\"6\" instance_id=\"0\" transform=\"1 0 0 0 1 0 0 0 1 173.98004150425001 158.99206542955 -0\" offset=\"173.98004150425001 158.99206542955 -0\"/>\n        <assemble_item object_id=\"10\" instance_id=\"0\" transform=\"1 0 0 0 1 0 0 0 1 182.01190185485001 163.99999999955 -0\" offset=\"182.01190185485001 163.99999999955 -0\"/>\n    </assemble>\n</config>\n"
+      },
+      {
+       "name": "Metadata/project_settings.config",
+       "size": 58574,
+       "sha256": "808961ae7208298b88ba8836267fab58a3e5939dc5c8bb8cfe96b9de138e259b",
+       "text": null
+      },
+      {
+       "name": "Metadata/slice_info.config",
+       "size": 217,
+       "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config>\n    <header>\n        <header_item key=\"X-BBL-Client-Type\" value=\"slicer\"/>\n        <header_item key=\"X-BBL-Client-Version\" value=\"02.09.01.70\"/>\n    </header>\n</config>\n"
+      },
+      {
+       "name": "Metadata/lumina_wipe_tower_placement.json",
+       "size": 804,
+       "sha256": "bb6757f2832e4ffbb0679aaa3c2ba69a576e6c2493a52cceab62931e7eee3813",
+       "text": "{\n  \"adapted\": true,\n  \"available\": true,\n  \"enabled\": true,\n  \"model_bounds_mm\": [\n    167.96820068425,\n    155.98010253955,\n    182.03179931575002,\n    164.01989746045\n  ],\n  \"model_brim_requires_review\": false,\n  \"model_outer_bounds_mm\": [\n    160.96820068425,\n    148.98010253955,\n    189.03179931575002,\n    171.01989746045\n  ],\n  \"model_translation_mm\": [\n    0.0,\n    0.0\n  ],\n  \"placement_applied\": true,\n  \"reason\": \"adapted_right\",\n  \"requires_manual_adjustment\": false,\n  \"schema_version\": 1,\n  \"tower\": {\n    \"estimated_depth_mm\": 153.5,\n    \"outer_bounds_mm\": [\n      242.74319999680003,\n      119.1215999984,\n      323.00000000000006,\n      200.8784000016\n    ],\n    \"rotation_deg\": 0.0,\n    \"width_mm\": 30.0,\n    \"x_mm\": 248.87159999840003,\n    \"y_mm\": 125.25\n  },\n  \"warning_code\": null\n}"
+      },
+      {
+       "name": "Metadata/filament_sequence.json",
+       "size": 72,
+       "sha256": "b22b4b14fba3081538bb78d2304ff061b72ccaf6b742d1edd5bf13ceb3242884",
+       "text": "{\"plate_1\":{\"nozzle_sequence\":[],\"optimal_assignment\":[],\"sequence\":[]}}"
+      },
+      {
+       "name": "Metadata/cut_information.xml",
+       "size": 244,
+       "sha256": "e504cda717688f73e34d5f9f9926e0516a00887e9733594611406c93b1b42450",
+       "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<objects>\n    <object id=\"1\">\n        <cut_id id=\"0\" check_sum=\"1\" connectors_cnt=\"0\"/>\n    </object>\n    <object id=\"2\">\n        <cut_id id=\"0\" check_sum=\"1\" connectors_cnt=\"0\"/>\n    </object>\n</objects>\n"
+      },
+      {
+       "name": "Metadata/layer_config_ranges.xml",
+       "size": 548,
+       "sha256": "62f42363b044e333d1cc82af159564574fbac5103b0c5d1dac7caa9e6fec26ce",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<objects>\n    <object id=\"1\">\n        <range min_z=\"0.40000000000000002\" max_z=\"1.6000000000000001\">\n            <option opt_key=\"extruder\">0</option>\n            <option opt_key=\"layer_height\">0.20000000000000001</option>\n        </range>\n    </object>\n    <object id=\"2\">\n        <range min_z=\"0.40000000000000002\" max_z=\"1.6000000000000001\">\n            <option opt_key=\"extruder\">0</option>\n            <option opt_key=\"layer_height\">0.20000000000000001</option>\n        </range>\n    </object>\n</objects>\n"
+      },
+      {
+       "name": "3D/3dmodel.model",
+       "size": 1481,
+       "sha256": "aac23aef19573b5a49ff3082fd961ab4172e336bd491cf190231425bae918630",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<model unit=\"millimeter\" xml:lang=\"en-US\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\" xmlns:p=\"http://schemas.microsoft.com/3dmanufacturing/production/2015/06\" xmlns:BambuStudio=\"http://schemas.bambulab.com/package/2021\" requiredextensions=\"p\">\n  <metadata name=\"Application\">BambuStudio-02.09.01.70</metadata>\n  <metadata name=\"BambuStudio:3mfVersion\">1</metadata>\n  <resources>\n    <object id=\"6\" type=\"model\" name=\"<image0>\" p:UUID=\"<uuid0>\">\n      <components>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"3\" p:UUID=\"<uuid1>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"4\" p:UUID=\"<uuid2>\"/>\n        <component p:path=\"/3D/Objects/object_1.model\" objectid=\"5\" p:UUID=\"<uuid3>\"/>\n      </components>\n    </object>\n    <object id=\"10\" type=\"model\" name=\"<image1>\" p:UUID=\"<uuid4>\">\n      <components>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"7\" p:UUID=\"<uuid5>\"/>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"8\" p:UUID=\"<uuid6>\"/>\n        <component p:path=\"/3D/Objects/object_2.model\" objectid=\"9\" p:UUID=\"<uuid7>\"/>\n      </components>\n    </object>\n  </resources>\n  <build p:UUID=\"<uuid8>\">\n    <item objectid=\"6\" transform=\"1 0 0 0 1 0 0 0 1 173.980042 158.992065 -0\" p:UUID=\"<uuid9>\" printable=\"1\"/>\n    <item objectid=\"10\" transform=\"1 0 0 0 1 0 0 0 1 182.011902 164 -0\" p:UUID=\"<uuid10>\" printable=\"1\"/>\n  </build>\n</model>\n"
+      },
+      {
+       "name": "_rels/.rels",
+       "size": 264,
+       "sha256": "da56d67179744a9b2ab1442f8bdf5dbff772a0a4895f76d6dbd3f2ccdb5c620f",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\n  <Relationship Target=\"/3D/3dmodel.model\" Id=\"rel0\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n</Relationships>\n"
+      },
+      {
+       "name": "3D/_rels/3dmodel.model.rels",
+       "size": 1342,
+       "sha256": "914b8955ad5d8f6ad1977111ecad01b08867581ab6d152bf551f1933ae764d71",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\n  <Relationship Target=\"/Metadata/model_settings.config\" Id=\"bambuRel0\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/project_settings.config\" Id=\"bambuRel1\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/slice_info.config\" Id=\"bambuRel2\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/lumina_wipe_tower_placement.json\" Id=\"bambuRel3\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/filament_sequence.json\" Id=\"bambuRel4\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/cut_information.xml\" Id=\"bambuRel5\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/Metadata/layer_config_ranges.xml\" Id=\"bambuRel6\" Type=\"http://schemas.bambulab.com/package/2021/settings\"/>\n  <Relationship Target=\"/3D/Objects/object_1.model\" Id=\"rel-obj-1\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n  <Relationship Target=\"/3D/Objects/object_2.model\" Id=\"rel-obj-2\" Type=\"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\"/>\n</Relationships>\n"
+      },
+      {
+       "name": "[Content_Types].xml",
+       "size": 1487,
+       "sha256": "85b4797b70c41bac60c369687cecbdc6a9e0f262af09e757a46993e07da23c68",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">\n  <Default Extension=\"config\" ContentType=\"text/xml\"/>\n  <Default Extension=\"json\" ContentType=\"application/json\"/>\n  <Default Extension=\"model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Default Extension=\"png\" ContentType=\"image/png\"/>\n  <Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>\n  <Default Extension=\"xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/3D/3dmodel.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/3D/Objects/object_1.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/3D/Objects/object_2.model\" ContentType=\"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\"/>\n  <Override PartName=\"/Metadata/cut_information.xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/filament_sequence.json\" ContentType=\"application/json\"/>\n  <Override PartName=\"/Metadata/layer_config_ranges.xml\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/lumina_wipe_tower_placement.json\" ContentType=\"application/json\"/>\n  <Override PartName=\"/Metadata/model_settings.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/project_settings.config\" ContentType=\"text/xml\"/>\n  <Override PartName=\"/Metadata/slice_info.config\" ContentType=\"text/xml\"/>\n</Types>\n"
+      },
+      {
+       "name": "3D/Objects/object_1.model",
+       "size": 6397,
+       "sha256": "292642778b3cbd10ae7e448d800c8cce36aa90968838e0bfa2eedef7aba33ba1",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<model unit=\"millimeter\" xml:lang=\"en-US\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\" xmlns:p=\"http://schemas.microsoft.com/3dmanufacturing/production/2015/06\" xmlns:BambuStudio=\"http://schemas.bambulab.com/package/2021\">\n<metadata name=\"BambuStudio:3mfVersion\">1</metadata>\n<resources>\n<basematerials id=\"1\">\n<base name=\"White\" displaycolor=\"#FFFFFF\"/>\n<base name=\"Red\" displaycolor=\"#DC143C\"/>\n<base name=\"Yellow\" displaycolor=\"#FFE600\"/>\n<base name=\"Blue\" displaycolor=\"#0064F0\"/>\n</basematerials>\n<basematerials id=\"2\">\n<base name=\"White\" displaycolor=\"#FFFFFF\"/>\n<base name=\"Red\" displaycolor=\"#DC143C\"/>\n<base name=\"Yellow\" displaycolor=\"#FFE600\"/>\n<base name=\"Blue\" displaycolor=\"#0064F0\"/>\n</basematerials>\n<object id=\"3\" name=\"White\" type=\"model\" pid=\"1\" pindex=\"0\" p:UUID=\"<uuid11>\">\n<mesh>\n<vertices>\n<vertex x=\"0\" y=\"0\" z=\"0\"/>\n<vertex x=\"-2\" y=\"0\" z=\"0\"/>\n<vertex x=\"-2\" y=\"-3\" z=\"0\"/>\n<vertex x=\"0\" y=\"-3\" z=\"0\"/>\n<vertex x=\"0\" y=\"0\" z=\"0.400000006\"/>\n<vertex x=\"-2\" y=\"0\" z=\"0.400000006\"/>\n<vertex x=\"-2\" y=\"-3\" z=\"0.400000006\"/>\n<vertex x=\"0\" y=\"-3\" z=\"0.400000006\"/>\n<vertex x=\"0.0119628906\" y=\"0.0119628906\" z=\"0.405000001\"/>\n<vertex x=\"-6.01184082\" y=\"0.0119628906\" z=\"0.405000001\"/>\n<vertex x=\"-6.01184082\" y=\"-3.01196289\" z=\"0.405000001\"/>\n<vertex x=\"0.0119628906\" y=\"-3.01196289\" z=\"0.405000001\"/>\n<vertex x=\"0.0119628906\" y=\"0.0119628906\" z=\"1.60500002\"/>\n<vertex x=\"-6.01184082\" y=\"0.0119628906\" z=\"1.60500002\"/>\n<vertex x=\"-6.01184082\" y=\"-3.01196289\" z=\"1.60500002\"/>\n<vertex x=\"0.0119628906\" y=\"-3.01196289\" z=\"1.60500002\"/>\n</vertices>\n<triangles>\n<triangle v1=\"0\" v2=\"3\" v3=\"2\"/>\n<triangle v1=\"1\" v2=\"0\" v3=\"2\"/>\n<triangle v1=\"6\" v2=\"7\" v3=\"4\"/>\n<triangle v1=\"6\" v2=\"4\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"1\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"5\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"0\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"4\" v3=\"7\"/>\n<triangle v1=\"1\" v2=\"2\" v3=\"6\"/>\n<triangle v1=\"1\" v2=\"6\" v3=\"5\"/>\n<triangle v1=\"2\" v2=\"3\" v3=\"7\"/>\n<triangle v1=\"2\" v2=\"7\" v3=\"6\"/>\n<triangle v1=\"8\" v2=\"11\" v3=\"10\"/>\n<triangle v1=\"9\" v2=\"8\" v3=\"10\"/>\n<triangle v1=\"14\" v2=\"15\" v3=\"12\"/>\n<triangle v1=\"14\" v2=\"12\" v3=\"13\"/>\n<triangle v1=\"8\" v2=\"9\" v3=\"13\"/>\n<triangle v1=\"8\" v2=\"13\" v3=\"12\"/>\n<triangle v1=\"11\" v2=\"8\" v3=\"12\"/>\n<triangle v1=\"11\" v2=\"12\" v3=\"15\"/>\n<triangle v1=\"9\" v2=\"10\" v3=\"14\"/>\n<triangle v1=\"9\" v2=\"14\" v3=\"13\"/>\n<triangle v1=\"10\" v2=\"11\" v3=\"15\"/>\n<triangle v1=\"10\" v2=\"15\" v3=\"14\"/>\n</triangles>\n</mesh>\n</object>\n<object id=\"4\" name=\"Red\" type=\"model\" pid=\"1\" pindex=\"1\" p:UUID=\"<uuid12>\">\n<mesh>\n<vertices>\n<vertex x=\"-2\" y=\"0\" z=\"0\"/>\n<vertex x=\"-4\" y=\"0\" z=\"0\"/>\n<vertex x=\"-4\" y=\"-3\" z=\"0\"/>\n<vertex x=\"-2\" y=\"-3\" z=\"0\"/>\n<vertex x=\"-2\" y=\"0\" z=\"0.400000006\"/>\n<vertex x=\"-4\" y=\"0\" z=\"0.400000006\"/>\n<vertex x=\"-4\" y=\"-3\" z=\"0.400000006\"/>\n<vertex x=\"-2\" y=\"-3\" z=\"0.400000006\"/>\n<vertex x=\"-4\" y=\"0\" z=\"0.0799999982\"/>\n<vertex x=\"-6\" y=\"0\" z=\"0.0799999982\"/>\n<vertex x=\"-6\" y=\"-3\" z=\"0.0799999982\"/>\n<vertex x=\"-4\" y=\"-3\" z=\"0.0799999982\"/>\n<vertex x=\"-4\" y=\"0\" z=\"0.159999996\"/>\n<vertex x=\"-6\" y=\"0\" z=\"0.159999996\"/>\n<vertex x=\"-6\" y=\"-3\" z=\"0.159999996\"/>\n<vertex x=\"-4\" y=\"-3\" z=\"0.159999996\"/>\n<vertex x=\"-4\" y=\"0\" z=\"0.319999993\"/>\n<vertex x=\"-6\" y=\"0\" z=\"0.319999993\"/>\n<vertex x=\"-6\" y=\"-3\" z=\"0.319999993\"/>\n<vertex x=\"-4\" y=\"-3\" z=\"0.319999993\"/>\n<vertex x=\"-4\" y=\"0\" z=\"0.400000006\"/>\n<vertex x=\"-6\" y=\"0\" z=\"0.400000006\"/>\n<vertex x=\"-6\" y=\"-3\" z=\"0.400000006\"/>\n<vertex x=\"-4\" y=\"-3\" z=\"0.400000006\"/>\n</vertices>\n<triangles>\n<triangle v1=\"0\" v2=\"3\" v3=\"2\"/>\n<triangle v1=\"1\" v2=\"0\" v3=\"2\"/>\n<triangle v1=\"6\" v2=\"7\" v3=\"4\"/>\n<triangle v1=\"6\" v2=\"4\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"1\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"5\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"0\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"4\" v3=\"7\"/>\n<triangle v1=\"1\" v2=\"2\" v3=\"6\"/>\n<triangle v1=\"1\" v2=\"6\" v3=\"5\"/>\n<triangle v1=\"2\" v2=\"3\" v3=\"7\"/>\n<triangle v1=\"2\" v2=\"7\" v3=\"6\"/>\n<triangle v1=\"8\" v2=\"11\" v3=\"10\"/>\n<triangle v1=\"9\" v2=\"8\" v3=\"10\"/>\n<triangle v1=\"14\" v2=\"15\" v3=\"12\"/>\n<triangle v1=\"14\" v2=\"12\" v3=\"13\"/>\n<triangle v1=\"8\" v2=\"9\" v3=\"13\"/>\n<triangle v1=\"8\" v2=\"13\" v3=\"12\"/>\n<triangle v1=\"11\" v2=\"8\" v3=\"12\"/>\n<triangle v1=\"11\" v2=\"12\" v3=\"15\"/>\n<triangle v1=\"9\" v2=\"10\" v3=\"14\"/>\n<triangle v1=\"9\" v2=\"14\" v3=\"13\"/>\n<triangle v1=\"10\" v2=\"11\" v3=\"15\"/>\n<triangle v1=\"10\" v2=\"15\" v3=\"14\"/>\n<triangle v1=\"16\" v2=\"19\" v3=\"18\"/>\n<triangle v1=\"17\" v2=\"16\" v3=\"18\"/>\n<triangle v1=\"22\" v2=\"23\" v3=\"20\"/>\n<triangle v1=\"22\" v2=\"20\" v3=\"21\"/>\n<triangle v1=\"16\" v2=\"17\" v3=\"21\"/>\n<triangle v1=\"16\" v2=\"21\" v3=\"20\"/>\n<triangle v1=\"19\" v2=\"16\" v3=\"20\"/>\n<triangle v1=\"19\" v2=\"20\" v3=\"23\"/>\n<triangle v1=\"17\" v2=\"18\" v3=\"22\"/>\n<triangle v1=\"17\" v2=\"22\" v3=\"21\"/>\n<triangle v1=\"18\" v2=\"19\" v3=\"23\"/>\n<triangle v1=\"18\" v2=\"23\" v3=\"22\"/>\n</triangles>\n</mesh>\n</object>\n<object id=\"5\" name=\"Blue\" type=\"model\" pid=\"1\" pindex=\"3\" p:UUID=\"<uuid13>\">\n<mesh>\n<vertices>\n<vertex x=\"-4\" y=\"0\" z=\"0\"/>\n<vertex x=\"-6\" y=\"0\" z=\"0\"/>\n<vertex x=\"-6\" y=\"-3\" z=\"0\"/>\n<vertex x=\"-4\" y=\"-3\" z=\"0\"/>\n<vertex x=\"-4\" y=\"0\" z=\"0.0799999982\"/>\n<vertex x=\"-6\" y=\"0\" z=\"0.0799999982\"/>\n<vertex x=\"-6\" y=\"-3\" z=\"0.0799999982\"/>\n<vertex x=\"-4\" y=\"-3\" z=\"0.0799999982\"/>\n<vertex x=\"-4\" y=\"0\" z=\"0.159999996\"/>\n<vertex x=\"-6\" y=\"0\" z=\"0.159999996\"/>\n<vertex x=\"-6\" y=\"-3\" z=\"0.159999996\"/>\n<vertex x=\"-4\" y=\"-3\" z=\"0.159999996\"/>\n<vertex x=\"-4\" y=\"0\" z=\"0.319999993\"/>\n<vertex x=\"-6\" y=\"0\" z=\"0.319999993\"/>\n<vertex x=\"-6\" y=\"-3\" z=\"0.319999993\"/>\n<vertex x=\"-4\" y=\"-3\" z=\"0.319999993\"/>\n</vertices>\n<triangles>\n<triangle v1=\"0\" v2=\"3\" v3=\"2\"/>\n<triangle v1=\"1\" v2=\"0\" v3=\"2\"/>\n<triangle v1=\"6\" v2=\"7\" v3=\"4\"/>\n<triangle v1=\"6\" v2=\"4\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"1\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"5\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"0\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"4\" v3=\"7\"/>\n<triangle v1=\"1\" v2=\"2\" v3=\"6\"/>\n<triangle v1=\"1\" v2=\"6\" v3=\"5\"/>\n<triangle v1=\"2\" v2=\"3\" v3=\"7\"/>\n<triangle v1=\"2\" v2=\"7\" v3=\"6\"/>\n<triangle v1=\"8\" v2=\"11\" v3=\"10\"/>\n<triangle v1=\"9\" v2=\"8\" v3=\"10\"/>\n<triangle v1=\"14\" v2=\"15\" v3=\"12\"/>\n<triangle v1=\"14\" v2=\"12\" v3=\"13\"/>\n<triangle v1=\"8\" v2=\"9\" v3=\"13\"/>\n<triangle v1=\"8\" v2=\"13\" v3=\"12\"/>\n<triangle v1=\"11\" v2=\"8\" v3=\"12\"/>\n<triangle v1=\"11\" v2=\"12\" v3=\"15\"/>\n<triangle v1=\"9\" v2=\"10\" v3=\"14\"/>\n<triangle v1=\"9\" v2=\"14\" v3=\"13\"/>\n<triangle v1=\"10\" v2=\"11\" v3=\"15\"/>\n<triangle v1=\"10\" v2=\"15\" v3=\"14\"/>\n</triangles>\n</mesh>\n</object>\n</resources>\n<build/>\n</model>\n"
+      },
+      {
+       "name": "3D/Objects/object_2.model",
+       "size": 4201,
+       "sha256": "68711f4ee39485c38eefc6ba2adfe988adf7f81bc75f83b4cd2520cee473943b",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<model unit=\"millimeter\" xml:lang=\"en-US\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\" xmlns:p=\"http://schemas.microsoft.com/3dmanufacturing/production/2015/06\" xmlns:BambuStudio=\"http://schemas.bambulab.com/package/2021\">\n<metadata name=\"BambuStudio:3mfVersion\">1</metadata>\n<resources>\n<basematerials id=\"1\">\n<base name=\"White\" displaycolor=\"#FFFFFF\"/>\n<base name=\"Red\" displaycolor=\"#DC143C\"/>\n<base name=\"Yellow\" displaycolor=\"#FFE600\"/>\n<base name=\"Blue\" displaycolor=\"#0064F0\"/>\n</basematerials>\n<basematerials id=\"2\">\n<base name=\"White\" displaycolor=\"#FFFFFF\"/>\n<base name=\"Red\" displaycolor=\"#DC143C\"/>\n<base name=\"Yellow\" displaycolor=\"#FFE600\"/>\n<base name=\"Blue\" displaycolor=\"#0064F0\"/>\n</basematerials>\n<object id=\"7\" name=\"White\" type=\"model\" pid=\"2\" pindex=\"0\" p:UUID=\"<uuid14>\">\n<mesh>\n<vertices>\n<vertex x=\"-3\" y=\"0\" z=\"0\"/>\n<vertex x=\"-6\" y=\"0\" z=\"0\"/>\n<vertex x=\"-6\" y=\"-8\" z=\"0\"/>\n<vertex x=\"-3\" y=\"-8\" z=\"0\"/>\n<vertex x=\"-3\" y=\"0\" z=\"0.400000006\"/>\n<vertex x=\"-6\" y=\"0\" z=\"0.400000006\"/>\n<vertex x=\"-6\" y=\"-8\" z=\"0.400000006\"/>\n<vertex x=\"-3\" y=\"-8\" z=\"0.400000006\"/>\n<vertex x=\"0.0198974609\" y=\"0.0198974609\" z=\"0.405000001\"/>\n<vertex x=\"-6.01989746\" y=\"0.0198974609\" z=\"0.405000001\"/>\n<vertex x=\"-6.01989746\" y=\"-8.01989746\" z=\"0.405000001\"/>\n<vertex x=\"0.0198974609\" y=\"-8.01989746\" z=\"0.405000001\"/>\n<vertex x=\"0.0198974609\" y=\"0.0198974609\" z=\"1.60500002\"/>\n<vertex x=\"-6.01989746\" y=\"0.0198974609\" z=\"1.60500002\"/>\n<vertex x=\"-6.01989746\" y=\"-8.01989746\" z=\"1.60500002\"/>\n<vertex x=\"0.0198974609\" y=\"-8.01989746\" z=\"1.60500002\"/>\n</vertices>\n<triangles>\n<triangle v1=\"0\" v2=\"3\" v3=\"2\"/>\n<triangle v1=\"1\" v2=\"0\" v3=\"2\"/>\n<triangle v1=\"6\" v2=\"7\" v3=\"4\"/>\n<triangle v1=\"6\" v2=\"4\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"1\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"5\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"0\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"4\" v3=\"7\"/>\n<triangle v1=\"1\" v2=\"2\" v3=\"6\"/>\n<triangle v1=\"1\" v2=\"6\" v3=\"5\"/>\n<triangle v1=\"2\" v2=\"3\" v3=\"7\"/>\n<triangle v1=\"2\" v2=\"7\" v3=\"6\"/>\n<triangle v1=\"8\" v2=\"11\" v3=\"10\"/>\n<triangle v1=\"9\" v2=\"8\" v3=\"10\"/>\n<triangle v1=\"14\" v2=\"15\" v3=\"12\"/>\n<triangle v1=\"14\" v2=\"12\" v3=\"13\"/>\n<triangle v1=\"8\" v2=\"9\" v3=\"13\"/>\n<triangle v1=\"8\" v2=\"13\" v3=\"12\"/>\n<triangle v1=\"11\" v2=\"8\" v3=\"12\"/>\n<triangle v1=\"11\" v2=\"12\" v3=\"15\"/>\n<triangle v1=\"9\" v2=\"10\" v3=\"14\"/>\n<triangle v1=\"9\" v2=\"14\" v3=\"13\"/>\n<triangle v1=\"10\" v2=\"11\" v3=\"15\"/>\n<triangle v1=\"10\" v2=\"15\" v3=\"14\"/>\n</triangles>\n</mesh>\n</object>\n<object id=\"8\" name=\"Red\" type=\"model\" pid=\"2\" pindex=\"1\" p:UUID=\"<uuid15>\">\n<mesh>\n<vertices>\n<vertex x=\"0\" y=\"0\" z=\"0.319999993\"/>\n<vertex x=\"-3\" y=\"0\" z=\"0.319999993\"/>\n<vertex x=\"-3\" y=\"-8\" z=\"0.319999993\"/>\n<vertex x=\"0\" y=\"-8\" z=\"0.319999993\"/>\n<vertex x=\"0\" y=\"0\" z=\"0.400000006\"/>\n<vertex x=\"-3\" y=\"0\" z=\"0.400000006\"/>\n<vertex x=\"-3\" y=\"-8\" z=\"0.400000006\"/>\n<vertex x=\"0\" y=\"-8\" z=\"0.400000006\"/>\n</vertices>\n<triangles>\n<triangle v1=\"0\" v2=\"3\" v3=\"2\"/>\n<triangle v1=\"1\" v2=\"0\" v3=\"2\"/>\n<triangle v1=\"6\" v2=\"7\" v3=\"4\"/>\n<triangle v1=\"6\" v2=\"4\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"1\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"5\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"0\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"4\" v3=\"7\"/>\n<triangle v1=\"1\" v2=\"2\" v3=\"6\"/>\n<triangle v1=\"1\" v2=\"6\" v3=\"5\"/>\n<triangle v1=\"2\" v2=\"3\" v3=\"7\"/>\n<triangle v1=\"2\" v2=\"7\" v3=\"6\"/>\n</triangles>\n</mesh>\n</object>\n<object id=\"9\" name=\"Yellow\" type=\"model\" pid=\"2\" pindex=\"2\" p:UUID=\"<uuid16>\">\n<mesh>\n<vertices>\n<vertex x=\"0\" y=\"0\" z=\"0\"/>\n<vertex x=\"-3\" y=\"0\" z=\"0\"/>\n<vertex x=\"-3\" y=\"-8\" z=\"0\"/>\n<vertex x=\"0\" y=\"-8\" z=\"0\"/>\n<vertex x=\"0\" y=\"0\" z=\"0.319999993\"/>\n<vertex x=\"-3\" y=\"0\" z=\"0.319999993\"/>\n<vertex x=\"-3\" y=\"-8\" z=\"0.319999993\"/>\n<vertex x=\"0\" y=\"-8\" z=\"0.319999993\"/>\n</vertices>\n<triangles>\n<triangle v1=\"0\" v2=\"3\" v3=\"2\"/>\n<triangle v1=\"1\" v2=\"0\" v3=\"2\"/>\n<triangle v1=\"6\" v2=\"7\" v3=\"4\"/>\n<triangle v1=\"6\" v2=\"4\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"1\" v3=\"5\"/>\n<triangle v1=\"0\" v2=\"5\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"0\" v3=\"4\"/>\n<triangle v1=\"3\" v2=\"4\" v3=\"7\"/>\n<triangle v1=\"1\" v2=\"2\" v3=\"6\"/>\n<triangle v1=\"1\" v2=\"6\" v3=\"5\"/>\n<triangle v1=\"2\" v2=\"3\" v3=\"7\"/>\n<triangle v1=\"2\" v2=\"7\" v3=\"6\"/>\n</triangles>\n</mesh>\n</object>\n</resources>\n<build/>\n</model>\n"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
