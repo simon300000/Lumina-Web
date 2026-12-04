@@ -6,19 +6,23 @@
 // is { dtype, shape, data }; mask_solid and region masks may be either (a mask is 0 or 1). Paths are paths of
 // engine/storage, and np.load is loadNpy. As upstream does, global replacements and the matched_rgb_path
 // override write the recipes into the material matrix that was given (in place).
-// Not ported yet (they throw NotPortedError): edit_projection (needs core/edit_projection of converterapi),
-// and replacement records with a source_scope (needs core/color_replay_scope).
+// edit_projection (core/edit_projection) replays preview edits onto a grid of another size; replacement records
+// with a source_scope are decoded with core/color_replay_scope.
 // recipe_override_masks_path: upstream unpickles {region_id: mask}; here it is converterapi's .npz
 // (core/recipe_override_masks.ts). A file that cannot be read gives no masks, as a failed unpickle does.
 
 import { getLogger } from "../../api/structured_logging";
 import {
-  AttributeError, BadZipFile, ImportError, OSError, PyTypeError, RuntimeError, ValueError,
+  AttributeError, BadZipFile, ImportError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
 } from "../../engine/errors";
+import { decodeColorScope } from "../color_replay_scope";
+import { EditProjectionGrid } from "../edit_projection";
+import { CachedPreviewAnalysisError } from "../errors";
+import type { NdArray } from "../ndarray";
 import { readFileBytes } from "../../engine/storage";
 import { loadNpy, type NpyArray } from "../../lib/npy";
 import {
-  pyBool, pyFloatValue, pyGet, pyGetItem, pyIntNumber, pyIterate, pyLower, pyStr, pyStrip, pyTypeName,
+  pyBool, pyFloatValue, pyGet, pyGetItem, pyInt, pyIntNumber, pyIterate, pyLower, pyStr, pyStrip, pyTypeName,
 } from "../../lib/py_builtins";
 import type { ImageArray, TypedArray } from "../../lib/types";
 import { Cv2Error, loadOpenCV, type OpenCV } from "../../wasm/opencv";
@@ -38,7 +42,6 @@ import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../ma
 import type { TaskContext } from "../../engine/tasks";
 import { isArrayValue, recordDynamicMaterialError, shapedOf, solveDynamicMaterialTargets } from "./material_dynamic_layers";
 import { countVisibleRgb } from "./processing_ops/color_histogram";
-import { NotPortedError } from "./not_ported";
 import { asUint8Image, isDict, toImage } from "./pipeline_context";
 import { hexToRgbTuple } from "./pipeline_utils";
 import { rgbToLab } from "./processing_ops/lut_color_matcher";
@@ -297,8 +300,8 @@ export function colorReplacementJobs(
 }
 
 /**
- * _resolve_replayed_color_replacement_jobs: the masks of replacement records. Records with a source_scope
- * throw NotPortedError (color_replay_scope).
+ * _resolve_replayed_color_replacement_jobs: the masks of replacement records (a record with a source_scope selects
+ * the pixels it captured).
  */
 export function resolveReplayedColorReplacementJobs(
   replacementRecords: unknown,
@@ -335,8 +338,14 @@ export function resolveReplayedColorReplacementJobs(
       if (error instanceof PyTypeError || error instanceof ValueError) continue;
       throw error;
     }
-    if (pyGet(item, "source_scope") !== null) {
-      throw new NotPortedError("Replacement records with a source_scope need color_replay_scope, which is not ported yet");
+    const sourceScope = pyGet(item, "source_scope");
+    if (sourceScope !== null && sourceScope !== undefined) {
+      // Captured scopes keep the original pixel ownership across material and size changes.
+      const selected = decodeColorScope(
+        sourceScope as Record<string, unknown>, { dtype: "bool", shape: [matched.height, matched.width], data: solid },
+      );
+      if (anyOf(selected.data)) resolved.push([replacementHex, selected.data]);
+      continue;
     }
     const matchedMask = colorMask(matched, sourceRgb, solid);
     const quantizedHex = or(pyGet(item, "quantized"), pyGet(item, "quantized_hex"));
@@ -398,6 +407,104 @@ async function loadArray(path: unknown): Promise<NpyArray> {
 
 const isLoadError = (error: unknown): error is Error =>
   error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError;
+
+/** _load_required_edit_array: one fail-closed preview edit artifact. */
+async function loadRequiredEditArray(path: unknown, fieldName: string): Promise<NpyArray> {
+  if (typeof path !== "string" || path === "") {
+    throw new CachedPreviewAnalysisError(`Required preview edit artifact is missing: ${fieldName}`);
+  }
+  try {
+    return await loadArray(path);
+  } catch (error) {
+    if (!isLoadError(error)) throw error;
+    throw new CachedPreviewAnalysisError(`Required preview edit artifact is unreadable: ${fieldName}`);
+  }
+}
+
+/** _resolve_edit_projection_grid: the validated edit projection metadata as a grid, and its mode. */
+function resolveEditProjectionGrid(
+  ctx: Record<string, any>, targetShape: [number, number],
+): [EditProjectionGrid, "delta" | "recipe_masks"] {
+  const projection = pyGet(ctx, "edit_projection");
+  if (!isDict(projection)) throw new CachedPreviewAnalysisError("Required edit projection metadata is invalid");
+  const sourceShapeRaw = pyGet(projection, "source_shape");
+  const mode = pyStr(or(pyGet(projection, "mode"), ""));
+  if (!Array.isArray(sourceShapeRaw) || sourceShapeRaw.length !== 2 || (mode !== "delta" && mode !== "recipe_masks")) {
+    throw new CachedPreviewAnalysisError("Required edit projection source grid is invalid");
+  }
+  try {
+    const sourceShape: [number, number] = [Number(pyInt(sourceShapeRaw[0])), Number(pyInt(sourceShapeRaw[1]))];
+    return [new EditProjectionGrid(sourceShape, targetShape), mode];
+  } catch (error) {
+    if (!(error instanceof PyTypeError || error instanceof ValueError || error instanceof OverflowError)) throw error;
+    throw new CachedPreviewAnalysisError("Required edit projection grid is invalid");
+  }
+}
+
+const boolMask = (data: Uint8Array, shape: number[]): NdArray<"bool"> => ({ dtype: "bool", shape, data });
+
+/**
+ * _replay_projected_preview_edits: only the committed preview deltas (edited vs original preview arrays) are
+ * projected onto the fresh analysis of the current size. Returns matched RGB, material matrix, the height
+ * identity (a copy of the fresh matched RGB) and the grid.
+ */
+async function replayProjectedPreviewEdits(
+  ctx: Record<string, any>, freshRgb: ImageArray, freshMaterial: Matrix, targetMaskSolid: ImageArray,
+): Promise<[ImageArray, Matrix, ImageArray, EditProjectionGrid]> {
+  const [grid, mode] = resolveEditProjectionGrid(ctx, [targetMaskSolid.height, targetMaskSolid.width]);
+  if (mode !== "delta") throw new CachedPreviewAnalysisError("Preview edit projection mode is not delta");
+  const [sh, sw] = grid.sourceShape;
+  const [th, tw] = grid.targetShape;
+  const editedRgb = await loadRequiredEditArray(pyGet(ctx, "matched_rgb_path"), "matched_rgb");
+  const pristineRgb = await loadRequiredEditArray(pyGet(ctx, "original_matched_rgb_path"), "original_matched_rgb");
+  const sourceSolidRaw = await loadRequiredEditArray(pyGet(ctx, "mask_solid_path"), "mask_solid");
+  const editedMaterial = await loadRequiredEditArray(pyGet(ctx, "material_matrix_path"), "material_matrix");
+  const pristineMaterial = await loadRequiredEditArray(
+    pyGet(ctx, "original_material_matrix_path"), "original_material_matrix",
+  );
+  const same = (shape: readonly number[], want: readonly number[]) =>
+    shape.length === want.length && shape.every((n, i) => n === want[i]);
+  const materialFits = (m: { shape: readonly number[]; dtype: string }, h: number, w: number) =>
+    m.shape.length === 3 && m.shape[0] === h && m.shape[1] === w && m.shape[2]! > 0;
+  const valid =
+    same(editedRgb.shape, [sh, sw, 3]) && same(pristineRgb.shape, editedRgb.shape) &&
+    editedRgb.dtype === "uint8" && pristineRgb.dtype === "uint8" &&
+    same(sourceSolidRaw.shape, [sh, sw]) && sourceSolidRaw.dtype === "bool" &&
+    materialFits(editedMaterial, sh, sw) && materialFits(pristineMaterial, sh, sw) &&
+    isIntegerDtype(editedMaterial.dtype) && isIntegerDtype(pristineMaterial.dtype) &&
+    freshRgb.channels === 3 && freshRgb.height === th && freshRgb.width === tw &&
+    materialFits(freshMaterial, th, tw) &&
+    targetMaskSolid.channels === 1;
+  if (!valid) throw new CachedPreviewAnalysisError("Required preview edit artifacts are structurally incompatible");
+
+  const sourceSolid = boolMask(maskPixels(sourceSolidRaw), [sh, sw]);
+  const targetSolid = boolMask(maskPixels(targetMaskSolid), [th, tw]);
+  const fresh = { dtype: "uint8", shape: [th, tw, 3], data: freshRgb.data } as unknown as NdArray;
+  const [replayedRgb, rgbChanged] = grid.replay(
+    editedRgb as unknown as NdArray, pristineRgb as unknown as NdArray, fresh, { sourceSolid, targetSolid },
+  );
+  const metadata = pyGet(ctx, "lut_metadata") ?? null;
+  const baseChannelIdx = metadata !== null && "base_channel_idx" in metadata
+    ? metadata.base_channel_idx : pyGet(ctx, "material_base_channel_idx", 0);
+  const layerOrder = metadata !== null && "layer_order" in metadata ? metadata.layer_order : "Top2Bottom";
+  const [replayedMaterial, materialChanged] = grid.replayMaterials(
+    editedMaterial as unknown as MaterialMatrix, pristineMaterial as unknown as MaterialMatrix,
+    freshMaterial as unknown as MaterialMatrix, {
+      sourceSolid, targetSolid, baseChannelIdx: pyIntNumber(or(baseChannelIdx, 0)), layerOrder,
+      targetLayers: freshMaterial.shape[2]!,
+    },
+  );
+  log.debug("Preview edit deltas projected onto fresh analysis", {
+    event: "preview_edit_projection_applied", source_shape: [sh, sw], target_shape: [th, tw],
+    rgb_changed_pixels: countOf(rgbChanged.data), material_changed_pixels: countOf(materialChanged.data),
+  });
+  return [
+    { data: replayedRgb.data as Uint8Array, height: th, width: tw, channels: 3 },
+    replayedMaterial as unknown as Matrix,
+    { data: freshRgb.data.slice(), height: th, width: tw, channels: 3 },
+    grid,
+  ];
+}
 
 const shapeText = (shape: readonly number[]): string =>
   `(${shape.join(", ")}${shape.length === 1 ? "," : ""})`;
@@ -781,7 +888,7 @@ function asInt32(matrix: Matrix): Matrix {
 /** The recipe overrides by region_id (the LUT path and material archives with fixed or dynamic layer counts). */
 async function applyRecipeOverrides(
   ctx: Record<string, any>, recipeOverrides: unknown, masksPath: unknown, matchedRgb: ImageArray,
-  materialMatrix: Matrix, solid: Uint8Array, maskSolid: ImageArray,
+  materialMatrix: Matrix, solid: Uint8Array, maskSolid: ImageArray, editProjectionGrid: EditProjectionGrid | null,
 ): Promise<Matrix> {
   let regionMasks: Map<string, NpyArray>;
   try {
@@ -793,6 +900,21 @@ async function applyRecipeOverrides(
       error instanceof BadZipFile)) throw error;
     log.warning(`Failed to load recipe override masks: ${error.message}`);
     regionMasks = new Map();
+  }
+  if (editProjectionGrid !== null) {
+    // Masks of the preview grid, projected onto the current grid.
+    const targetSolid = boolMask(solid, [maskSolid.height, maskSolid.width]);
+    const projected = new Map<string, NpyArray>();
+    try {
+      for (const [regionId, regionMask] of regionMasks) {
+        const mask = boolMask(maskPixels(regionMask), regionMask.shape.slice());
+        projected.set(regionId, editProjectionGrid.projectMask(mask, targetSolid) as unknown as NpyArray);
+      }
+    } catch (error) {
+      if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
+      throw new CachedPreviewAnalysisError("Required recipe edit mask could not be projected");
+    }
+    regionMasks = projected;
   }
   const lutMetadata: LUTMetadata | null = pyGet(ctx, "lut_metadata") ?? null;
   const targetOrder = lutMetadata !== null ? (lutMetadata.layer_order ?? "Top2Bottom") : "Top2Bottom";
@@ -943,13 +1065,24 @@ export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
   const recipeOverrides = or(pyGet(ctx, "recipe_overrides"), []);
   const recipeOverrideMasksPath = pyGet(ctx, "recipe_override_masks_path");
 
-  if (pyGet(ctx, "edit_projection") !== null) {
-    throw new NotPortedError("S03 with edit_projection is not ported yet: it needs core/edit_projection (converterapi)");
-  }
   let heightIdentityRgb: ImageArray | null = null;
+  let editProjectionGrid: EditProjectionGrid | null = null;
+  const editProjection = pyGet(ctx, "edit_projection");
+  if (editProjection !== null && editProjection !== undefined) {
+    const [grid, mode] = resolveEditProjectionGrid(ctx, [maskSolid.height, maskSolid.width]);
+    editProjectionGrid = grid;
+    if (mode === "delta") {
+      [matchedRgb, materialMatrix, heightIdentityRgb, editProjectionGrid] = await replayProjectedPreviewEdits(
+        ctx, matchedRgb, materialMatrix, maskSolid,
+      );
+    } else {
+      // Recipe masks are self-describing edit deltas; they need only the source grid.
+      heightIdentityRgb = { ...matchedRgb, data: matchedRgb.data.slice() };
+    }
+  }
 
   // ---- Override matched_rgb with a pre-computed array ----
-  if (matchedRgbPath !== null) {
+  if (matchedRgbPath !== null && editProjectionGrid === null) {
     try {
       const loaded = await loadArray(matchedRgbPath);
       const shape = loaded.shape;
@@ -1001,7 +1134,7 @@ export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
   }
 
   // ---- Height identity: the given one, or a snapshot of the final matched RGB ----
-  if (heightIdentityRgbPath !== null) {
+  if (heightIdentityRgbPath !== null && editProjectionGrid === null) {
     try {
       const loaded = await loadArray(heightIdentityRgbPath);
       const shape = [matchedRgb.height, matchedRgb.width, matchedRgb.channels];
@@ -1020,7 +1153,7 @@ export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
   if (heightIdentityRgb === null) heightIdentityRgb = { ...matchedRgb, data: matchedRgb.data.slice() };
 
   // ---- Override the material matrix ----
-  if (materialMatrixPath !== null) {
+  if (materialMatrixPath !== null && editProjectionGrid === null) {
     try {
       const loaded = await loadArray(materialMatrixPath);
       if (authoritative) {
@@ -1115,7 +1248,7 @@ export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
   // ---- Recipe overrides by region_id ----
   if (pyBool(recipeOverrides) && pyBool(recipeOverrideMasksPath)) {
     materialMatrix = await applyRecipeOverrides(
-      ctx, recipeOverrides, recipeOverrideMasksPath, matchedRgb, materialMatrix, solid, maskSolid,
+      ctx, recipeOverrides, recipeOverrideMasksPath, matchedRgb, materialMatrix, solid, maskSolid, editProjectionGrid,
     );
   }
 

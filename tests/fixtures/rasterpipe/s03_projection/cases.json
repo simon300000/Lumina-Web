@@ -1,0 +1,3492 @@
+{
+ "runs": [
+  {
+   "name": "delta_upscale",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "material_base_channel_idx": 1,
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "result": {
+    "matched_rgb": {
+     "array": "f037fc2f7036e893",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "78a5771e0665d0ab",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "delta_downscale_int64_six_layers",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      9,
+      11
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "74c68fa778eb8ca4",
+     "dtype": "uint8",
+     "shape": [
+      9,
+      11,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "bca9ecab09386f18",
+     "dtype": "uint8",
+     "shape": [
+      9,
+      11,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "7b693fcb601f434c",
+     "dtype": "bool",
+     "shape": [
+      9,
+      11
+     ]
+    },
+    "material_matrix": {
+     "array": "dbb416fde9ad8689",
+     "dtype": "int64",
+     "shape": [
+      9,
+      11,
+      6
+     ]
+    },
+    "original_material_matrix": {
+     "array": "b40a27e88fa9ed51",
+     "dtype": "int64",
+     "shape": [
+      9,
+      11,
+      6
+     ]
+    }
+   },
+   "masks": null,
+   "result": {
+    "matched_rgb": {
+     "array": "bd8c9ce004892814",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "dbf32b7bc0839059",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "delta_same_size_lut_metadata",
+   "lut": "rybw4.npy",
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "3cec65f653ae05a0",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "3050d6da30a6d682",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "e18b792836e31fa0",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    },
+    "material_matrix": {
+     "array": "c9646a442facdaa5",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "2954adc8291e9c29",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "result": {
+    "matched_rgb": {
+     "array": "463c7a6991c4c062",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "636dde4d623c5d2a",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "delta_ignores_height_identity",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "954fea20d18ffb43",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   },
+   "masks": null,
+   "result": {
+    "matched_rgb": {
+     "array": "f037fc2f7036e893",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "78a5771e0665d0ab",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "delta_str_and_float_shape",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      "4",
+      5.9
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "result": {
+    "matched_rgb": {
+     "array": "f037fc2f7036e893",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "78a5771e0665d0ab",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "delta_tuple_shape",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "result": {
+    "matched_rgb": {
+     "array": "f037fc2f7036e893",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "78a5771e0665d0ab",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "delta_with_overrides",
+   "lut": "rybw4.npy",
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    },
+    "recipe_overrides": [
+     {
+      "region_id": "a",
+      "recipe": [
+       3,
+       2,
+       1,
+       0,
+       1
+      ]
+     },
+     {
+      "region_id": "b",
+      "recipe": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": [
+    [
+     "a",
+     {
+      "array": "cd1f78767f01bfe7",
+      "dtype": "bool",
+      "shape": [
+       4,
+       5
+      ]
+     }
+    ],
+    [
+     "b",
+     {
+      "array": "fa8772a5fc9934ca",
+      "dtype": "bool",
+      "shape": [
+       4,
+       5
+      ]
+     }
+    ]
+   ],
+   "result": {
+    "matched_rgb": {
+     "array": "f037fc2f7036e893",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "75c39eb90ed66391",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "recipe_masks",
+   "lut": "rybw4.npy",
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "recipe_masks",
+     "source_shape": [
+      4,
+      5
+     ]
+    },
+    "recipe_overrides": [
+     {
+      "region_id": "a",
+      "recipe": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     {
+      "region_id": "c",
+      "recipe": [
+       1
+      ]
+     }
+    ]
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    }
+   },
+   "masks": [
+    [
+     "a",
+     {
+      "array": "b0200c85a91785f2",
+      "dtype": "bool",
+      "shape": [
+       4,
+       5
+      ]
+     }
+    ],
+    [
+     "c",
+     {
+      "array": "45131f9083223edd",
+      "dtype": "uint8",
+      "shape": [
+       4,
+       5
+      ]
+     }
+    ]
+   ],
+   "result": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "0d11a63c6057a99e",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "recipe_masks_without_overrides",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "recipe_masks",
+     "source_shape": [
+      9,
+      11
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {},
+   "masks": null,
+   "result": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "recipe_masks_mask_wrong_shape",
+   "lut": "rybw4.npy",
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "recipe_masks",
+     "source_shape": [
+      4,
+      5
+     ]
+    },
+    "recipe_overrides": [
+     {
+      "region_id": "a",
+      "recipe": [
+       2
+      ]
+     }
+    ]
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {},
+   "masks": [
+    [
+     "a",
+     {
+      "array": "de7885c36caeb564",
+      "dtype": "bool",
+      "shape": [
+       5,
+       5
+      ]
+     }
+    ]
+   ],
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required recipe edit mask could not be projected"
+   }
+  },
+  {
+   "name": "recipe_masks_no_metadata_base_channel",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "material_base_channel_idx": 2,
+    "edit_projection": {
+     "mode": "recipe_masks",
+     "source_shape": [
+      4,
+      5
+     ]
+    },
+    "recipe_overrides": [
+     {
+      "region_id": "a",
+      "recipe": [
+       3,
+       1
+      ]
+     }
+    ]
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {},
+   "masks": [
+    [
+     "a",
+     {
+      "array": "45131f9083223edd",
+      "dtype": "bool",
+      "shape": [
+       4,
+       5
+      ]
+     }
+    ]
+   ],
+   "result": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "ad409525c78e1c0e",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "height_identity_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "projection_not_dict",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": "delta"
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required edit projection metadata is invalid"
+   }
+  },
+  {
+   "name": "projection_empty_dict",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {}
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required edit projection source grid is invalid"
+   }
+  },
+  {
+   "name": "source_shape_three",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5,
+      1
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required edit projection source grid is invalid"
+   }
+  },
+  {
+   "name": "source_shape_str",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": "45"
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required edit projection source grid is invalid"
+   }
+  },
+  {
+   "name": "mode_unknown",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "pixels",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required edit projection source grid is invalid"
+   }
+  },
+  {
+   "name": "mode_none",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": null,
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required edit projection source grid is invalid"
+   }
+  },
+  {
+   "name": "source_shape_zero",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      0,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required edit projection grid is invalid"
+   }
+  },
+  {
+   "name": "source_shape_not_number",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      "x",
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required edit projection grid is invalid"
+   }
+  },
+  {
+   "name": "source_shape_none",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      null,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required edit projection grid is invalid"
+   }
+  },
+  {
+   "name": "delta_missing_original_rgb_path",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required preview edit artifact is missing: original_matched_rgb"
+   }
+  },
+  {
+   "name": "delta_missing_file",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": "missing"
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required preview edit artifact is unreadable: original_material_matrix"
+   }
+  },
+  {
+   "name": "delta_garbage_file",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": "garbage",
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required preview edit artifact is unreadable: mask_solid"
+   }
+  },
+  {
+   "name": "delta_solid_uint8",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required preview edit artifacts are structurally incompatible"
+   }
+  },
+  {
+   "name": "delta_rgb_int16",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "834a3c4d34856bf4",
+     "dtype": "int16",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required preview edit artifacts are structurally incompatible"
+   }
+  },
+  {
+   "name": "delta_material_float",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "6d4290fcef0d3981",
+     "dtype": "float32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required preview edit artifacts are structurally incompatible"
+   }
+  },
+  {
+   "name": "delta_wrong_source_shape",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      5,
+      4
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "df1af5b07d5846d6",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8,
+      5
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required preview edit artifacts are structurally incompatible"
+   }
+  },
+  {
+   "name": "delta_fresh_matrix_2d",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "edit_projection": {
+     "mode": "delta",
+     "source_shape": [
+      4,
+      5
+     ]
+    }
+   },
+   "arrays": {
+    "matched_rgb": {
+     "array": "03b07f5745f297a2",
+     "dtype": "uint8",
+     "shape": [
+      6,
+      8,
+      3
+     ]
+    },
+    "material_matrix": {
+     "array": "3b352186e7e8532a",
+     "dtype": "int32",
+     "shape": [
+      6,
+      8
+     ]
+    },
+    "mask_solid": {
+     "array": "c946ac9e375b25ea",
+     "dtype": "bool",
+     "shape": [
+      6,
+      8
+     ]
+    }
+   },
+   "paths": {
+    "matched_rgb": {
+     "array": "0c5fda05147a96da",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "original_matched_rgb": {
+     "array": "5c2e147b6a4ffd29",
+     "dtype": "uint8",
+     "shape": [
+      4,
+      5,
+      3
+     ]
+    },
+    "mask_solid": {
+     "array": "d90583d7bf934ba3",
+     "dtype": "bool",
+     "shape": [
+      4,
+      5
+     ]
+    },
+    "material_matrix": {
+     "array": "4ce30b58b7418d85",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    },
+    "original_material_matrix": {
+     "array": "4867e644b737e6b5",
+     "dtype": "int32",
+     "shape": [
+      4,
+      5,
+      5
+     ]
+    }
+   },
+   "masks": null,
+   "error": {
+    "type": "CachedPreviewAnalysisError",
+    "message": "Required preview edit artifacts are structurally incompatible"
+   }
+  }
+ ],
+ "scopes": [
+  {
+   "name": "same_shape",
+   "records": [
+    {
+     "source": "#00c864",
+     "replacement": "#ff0000",
+     "source_scope": {
+      "shape": [
+       6,
+       8
+      ],
+      "bits": "eJw7wMDCwMAAAASWAMU="
+     }
+    }
+   ],
+   "matched": {
+    "array": "bb91ab529193737c",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "quantized": {
+    "array": "2215a69c21b60740",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "solid": {
+    "array": "c946ac9e375b25ea",
+    "dtype": "bool",
+    "shape": [
+     6,
+     8
+    ]
+   },
+   "result": [
+    [
+     "#ff0000",
+     {
+      "array": "702ca380c0a32bed",
+      "dtype": "bool",
+      "shape": [
+       6,
+       8
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "scope_without_solid_and_legacy",
+   "records": [
+    {
+     "source": "#640000",
+     "replacement": "#00ff00",
+     "source_scope": {
+      "shape": [
+       6,
+       8
+      ],
+      "bits": "eJxj8GBkYGAAAAFyAEo="
+     }
+    },
+    {
+     "source": "#00c864",
+     "replacement": "#0000ff"
+    }
+   ],
+   "matched": {
+    "array": "bb91ab529193737c",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "quantized": {
+    "array": "2215a69c21b60740",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "solid": {
+    "array": "c946ac9e375b25ea",
+    "dtype": "bool",
+    "shape": [
+     6,
+     8
+    ]
+   },
+   "result": [
+    [
+     "#00ff00",
+     {
+      "array": "4a68e0bc2d96897a",
+      "dtype": "bool",
+      "shape": [
+       6,
+       8
+      ]
+     }
+    ],
+    [
+     "#0000ff",
+     {
+      "array": "702ca380c0a32bed",
+      "dtype": "bool",
+      "shape": [
+       6,
+       8
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "projected",
+   "records": [
+    {
+     "source": "#010203",
+     "replacement": "#123456",
+     "source_scope": {
+      "shape": [
+       4,
+       5
+      ],
+      "bits": "eJxrYGAAAAGDAIE="
+     }
+    }
+   ],
+   "matched": {
+    "array": "bb91ab529193737c",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "quantized": {
+    "array": "2215a69c21b60740",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "solid": {
+    "array": "c946ac9e375b25ea",
+    "dtype": "bool",
+    "shape": [
+     6,
+     8
+    ]
+   },
+   "result": [
+    [
+     "#123456",
+     {
+      "array": "72765009db0d9d0e",
+      "dtype": "bool",
+      "shape": [
+       6,
+       8
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "solid_none",
+   "records": [
+    {
+     "source": "#00c864",
+     "replacement": "#ff0000",
+     "source_scope": {
+      "shape": [
+       6,
+       8
+      ],
+      "bits": "eJw7wMDCwMAAAASWAMU="
+     }
+    }
+   ],
+   "matched": {
+    "array": "bb91ab529193737c",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "quantized": {
+    "array": "2215a69c21b60740",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "solid": null,
+   "result": [
+    [
+     "#ff0000",
+     {
+      "array": "702ca380c0a32bed",
+      "dtype": "bool",
+      "shape": [
+       6,
+       8
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "empty_scope",
+   "records": [
+    {
+     "source": "#00c864",
+     "replacement": "#ff0000",
+     "source_scope": {
+      "shape": [
+       6,
+       8
+      ],
+      "bits": "eJxjYAABAAAGAAE="
+     }
+    }
+   ],
+   "matched": {
+    "array": "bb91ab529193737c",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "quantized": {
+    "array": "2215a69c21b60740",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "solid": {
+    "array": "c946ac9e375b25ea",
+    "dtype": "bool",
+    "shape": [
+     6,
+     8
+    ]
+   },
+   "result": []
+  },
+  {
+   "name": "bad_source_skips_scope",
+   "records": [
+    {
+     "source": "zz",
+     "replacement": "#ff0000",
+     "source_scope": "junk"
+    }
+   ],
+   "matched": {
+    "array": "bb91ab529193737c",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "quantized": {
+    "array": "2215a69c21b60740",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "solid": {
+    "array": "c946ac9e375b25ea",
+    "dtype": "bool",
+    "shape": [
+     6,
+     8
+    ]
+   },
+   "result": []
+  },
+  {
+   "name": "damaged_bits",
+   "records": [
+    {
+     "source": "#000000",
+     "replacement": "#ff0000",
+     "source_scope": {
+      "shape": [
+       6,
+       8
+      ],
+      "bits": "AAAA"
+     }
+    }
+   ],
+   "matched": {
+    "array": "bb91ab529193737c",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "quantized": {
+    "array": "2215a69c21b60740",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "solid": {
+    "array": "c946ac9e375b25ea",
+    "dtype": "bool",
+    "shape": [
+     6,
+     8
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Color edit scope is damaged"
+   }
+  },
+  {
+   "name": "not_base64",
+   "records": [
+    {
+     "source": "#000000",
+     "replacement": "#ff0000",
+     "source_scope": {
+      "shape": [
+       6,
+       8
+      ],
+      "bits": "!!"
+     }
+    }
+   ],
+   "matched": {
+    "array": "bb91ab529193737c",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "quantized": {
+    "array": "2215a69c21b60740",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "solid": {
+    "array": "c946ac9e375b25ea",
+    "dtype": "bool",
+    "shape": [
+     6,
+     8
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Color edit scope is damaged"
+   }
+  },
+  {
+   "name": "bad_shape",
+   "records": [
+    {
+     "source": "#000000",
+     "replacement": "#ff0000",
+     "source_scope": {
+      "shape": [
+       6
+      ],
+      "bits": "eJw7wMDCwMAAAASWAMU="
+     }
+    }
+   ],
+   "matched": {
+    "array": "bb91ab529193737c",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "quantized": {
+    "array": "2215a69c21b60740",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "solid": {
+    "array": "c946ac9e375b25ea",
+    "dtype": "bool",
+    "shape": [
+     6,
+     8
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Color edit scope has invalid dimensions"
+   }
+  },
+  {
+   "name": "wrong_size",
+   "records": [
+    {
+     "source": "#000000",
+     "replacement": "#ff0000",
+     "source_scope": {
+      "shape": [
+       6,
+       9
+      ],
+      "bits": "eJw7wMDCwMAAAASWAMU="
+     }
+    }
+   ],
+   "matched": {
+    "array": "bb91ab529193737c",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "quantized": {
+    "array": "2215a69c21b60740",
+    "dtype": "uint8",
+    "shape": [
+     6,
+     8,
+     3
+    ]
+   },
+   "solid": {
+    "array": "c946ac9e375b25ea",
+    "dtype": "bool",
+    "shape": [
+     6,
+     8
+    ]
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "Color edit scope size does not match its dimensions"
+   }
+  }
+ ],
+ "numpy": "2.5.5"
+}

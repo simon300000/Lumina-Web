@@ -9,13 +9,12 @@
 //   replacements, the three path overrides and an authoritative material matrix. The processor is
 //   LuminaImageProcessor.create with common/luts/rybw4.npy, stored as luts/rybw4.npy. The .npy files of the
 //   paths are written to storage; "missing" is a path that does not exist.
-// Not covered (NotPortedError): edit_projection and replacement records with a source_scope. Material-archive
+// edit_projection and replacement records with a source_scope are in s03_projection.test.ts. Material-archive
 // replacements are in archive_branch.test.ts (fixed layer counts) and archive_dynamic.test.ts (dynamic ones).
 // Reference data must not be changed to make a test pass.
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { LuminaImageProcessor } from "../../src/core/image_processing.ts";
-import { NotPortedError } from "../../src/core/pipeline/not_ported.ts";
 import { run as runS03, resolveReplayedColorReplacementJobs } from "../../src/core/pipeline/s03_color_replacement.ts";
 import { openFileWriter, writeFile } from "../../src/engine/storage.ts";
 import { loadNpz, saveNpy } from "../../src/lib/npy.ts";
@@ -116,25 +115,11 @@ describe("S03 with edits", async () => {
     expect(materialIn).toEqual(array(result.input_material_after));
   });
 
-  const first = image(array(reference.matched)).data;
-  const hex = "#" + Array.from(first.subarray(0, 3), (v: number) => v.toString(16).padStart(2, "0")).join("");
-
   test("the mask items of replacement_regions are not replayed as colours", () => {
     const records = edits(reference.cases.find((c: any) => c.name === "replacement_regions").edits.replacement_regions);
     const jobs = resolveReplayedColorReplacementJobs(
       records, image(array(reference.matched)), image(array(reference.quantized)), array(reference.solid),
     );
     expect(jobs.map(([target]) => target)).toEqual(["#ff00ff", "#00ffff"]);
-  });
-
-  test.each([
-    ["edit_projection", { edit_projection: { mode: "delta", source_shape: [12, 16] } }],
-    ["a source_scope", { replacement_regions: [{ matched: hex, replacement: "#ffffff", source_scope: {} }] }],
-  ])("%s is not ported", async (_, extra) => {
-    const ctx = {
-      matched_rgb: image(array(reference.matched)), material_matrix: array(reference.cases[0].material),
-      mask_solid: array(reference.solid), processor, ...extra,
-    };
-    await expect(runS03(ctx)).rejects.toThrow(NotPortedError);
   });
 });

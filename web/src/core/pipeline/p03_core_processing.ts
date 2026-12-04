@@ -8,8 +8,6 @@
 // The material archive (material_source == "material_archive"), with a fixed or a dynamic layer count
 // (material_dynamic_layer_count_enabled, also the reuse of a dynamic preview analysis), is
 // runMaterialArchiveBranch; its MaterialParams are ctx._material_params, as upstream.
-// Not ported yet (they throw NotPortedError): replacement records with a source_scope (color_replay_scope, see
-// s03_color_replacement).
 // Predictive matching (model packages) fails inside LuminaImageProcessor until it is ported there.
 
 import { normalizeSvgPixelsPerMm } from "../../api/schemas/converter";
