@@ -80,6 +80,7 @@ const tasks = {
   },
   "e2e.raster": async () => (await import("./e2e_raster")).runRaster,
   "e2e.vectorMaterial": async () => (await import("./e2e_vector_material")).runVectorMaterial,
+  "e2e.materialBench": async () => (await import("./e2e_material_bench")).runMaterialBench,
   /** Reads a cached file and then keeps its Worker busy, so that the next task needs another Worker. */
   "e2e.fetch": async () => async (payload: { id: string; ms: number }) => {
     const response = await fetch(`${siteFileUrl("data/machine_registry/registry.json")}?id=${payload.id}`);
