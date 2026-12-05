@@ -39,5 +39,7 @@ pnpm test:frontend    # tests of the upstream interface
 Serve `dist/` over HTTPS (or from `localhost`) at the root of its own origin. The host does not need to set special
 headers: the service worker enables cross-origin isolation, so the first visit reloads the page once. The host must
 not change the files, because the service worker checks their hashes.
+`.github/workflows/pages.yml` builds the site and deploys it to GitHub Pages on every push to `main`; the Pages site
+uses a custom domain so that the site is at the root of its origin.
 
 See [LICENSING.md](LICENSING.md) for licenses.

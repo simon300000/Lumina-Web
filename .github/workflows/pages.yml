@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Builds the WebAssembly modules and the static site, and deploys dist/ to GitHub Pages.
+# The site must be served at the root of its origin, so the Pages site uses a custom domain.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LUMINA_BUILD_JOBS: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Restore toolchain
+        uses: actions/cache@v4
+        with:
+          path: .toolchain
+          key: toolchain-${{ runner.os }}-${{ hashFiles('tools/setup-toolchain.sh', 'tools/setup-rust.sh', 'tools/env.sh', 'tools/toolchain/requirements.txt', '.gitmodules') }}
+
+      - name: Install toolchain
+        run: tools/setup-toolchain.sh
+
+      - name: Record submodule revisions
+        run: mkdir -p .cache && git submodule status > .cache/submodules.txt
+
+      - name: Restore WebAssembly build
+        uses: actions/cache@v4
+        with:
+          path: build/wasm
+          key: wasm-${{ runner.os }}-${{ hashFiles('native/**', 'tools/setup-toolchain.sh', 'tools/setup-rust.sh') }}-${{ hashFiles('.cache/submodules.txt') }}
+          restore-keys: wasm-${{ runner.os }}-
+
+      - name: Build WebAssembly modules
+        run: . tools/env.sh && pnpm install --frozen-lockfile && pnpm build:wasm
+
+      - name: Build site
+        run: . tools/env.sh && pnpm build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
