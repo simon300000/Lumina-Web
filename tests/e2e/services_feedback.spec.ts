@@ -85,42 +85,18 @@ async function closeStartupDialogs(page: Page): Promise<void> {
   await expect(startup).toHaveCount(0);
 }
 
-/** Open the report form from the menu. */
-async function openReportForm(page: Page) {
-  await page.getByTestId("header-menu-button").click();
-  await page.getByRole("button", { name: "反馈问题" }).click();
-  const dialog = page.getByRole("dialog", { name: "反馈问题" });
-  await expect(dialog).toBeVisible();
-  return dialog;
-}
-
-test("the report form sends a complete ticket", async ({ page, site, server, consoleText, browserName }) => {
+// The site has no report form (see services_system_about.spec.ts). Reports are sent through the API here.
+test("a report sends a complete ticket", async ({ page, site, server, consoleText, browserName }) => {
   await open(page, site, server.url);
-  await closeStartupDialogs(page);
-  const dialog = await openReportForm(page);
-  await dialog.locator("#bug-report-description").fill("颜色不对 <b>");
-  await dialog.locator("#bug-report-contact").fill("private-contact@example.com");
-  await dialog.locator("#bug-report-screenshot").setInputFiles({
-    name: "shot.png", mimeType: "image/png", buffer: Buffer.from("png data"),
-  });
-  await dialog.getByRole("button", { name: "移除截图" }).waitFor();
-  await dialog.locator('button[type="submit"]').click();
-
-  await expect(dialog.getByTestId("bug-report-upload-status")).toHaveAttribute("data-status", "submitted", {
-    timeout: 30_000,
-  });
-  const ticketId = (await dialog.getByTestId("bug-report-ticket-id").textContent())!;
+  const ticketId = await submit(page);
+  expect((await waitForUpload(page, ticketId)).submission_status).toBe("submitted");
   expect(ticketId).toMatch(/^LUM-[0-9]{6}-[0-9a-f]{8}$/);
   expect(server.bundles.map((bundle) => bundle.ticketId)).toEqual([ticketId]);
   const { report, attachments } = server.bundles[0];
   expect(report.ticket).toMatchObject({
-    description: "颜色不对 <b>", user_contact: "private-contact@example.com", needs_reply: true,
-    context: { language: "zh", active_tab: "converter" },
+    description: "e2e report", needs_reply: false, context: { language: "zh", active_tab: "converter" },
   });
-  expect(attachments.get("screenshot.png")!.toString()).toBe("png data");
-  expect([...attachments.keys()]).toEqual(
-    expect.arrayContaining(["session-data.zip", "web-engine-logs.zip"]),
-  );
+  expect([...attachments.keys()]).toEqual(expect.arrayContaining(["session-data.zip", "web-engine-logs.zip"]));
   expect(attachments.has("backend-logs.zip")).toBe(false);
 
   // The browser asked once whether it may send exactly the headers that upstream sends, and only for the bundle.
@@ -140,48 +116,8 @@ test("the report form sends a complete ticket", async ({ page, site, server, con
     expect(request.headers.origin).toBe(site.url);
   }
   const proof = String(server.requests[1].headers["x-lumina-proof"]);
-  expect(consoleText.join("\n")).not.toContain("private-contact");
   expect(consoleText.join("\n")).not.toContain(server.challenge.challenge);
   expect(proof).toMatch(/^[0-9]+$/);
-});
-
-test("a failed upload can be copied, sent by mail, and tried again", async ({ page, site, server }) => {
-  server.inject({ kind: "status", status: 429 }, () => true, 1);
-  await open(page, site, server.url);
-  await closeStartupDialogs(page);
-  const dialog = await openReportForm(page);
-  await dialog.locator("#bug-report-description").fill("上传失败");
-  await dialog.getByText("需要人工回复 / 修复后通知我").click();
-  await dialog.locator('button[type="submit"]').click();
-  const status = dialog.getByTestId("bug-report-upload-status");
-  await expect(status).toHaveAttribute("data-status", "failed", { timeout: 30_000 });
-  const ticketId = (await dialog.getByTestId("bug-report-ticket-id").textContent())!;
-
-  // The copied text and the mail contain the whole report.
-  const text = (await dialog.getByTestId("bug-report-submitted-fallback-text").textContent())!;
-  expect(JSON.parse(text)).toMatchObject({ description: "上传失败", needs_reply: false });
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: {
-        writeText: (value: string) => {
-          (window as unknown as { copied: string }).copied = value;
-          return Promise.resolve();
-        },
-      },
-    });
-  });
-  await dialog.getByTestId("bug-report-copy-submitted-report").click();
-  expect(await page.evaluate(() => (window as unknown as { copied: string }).copied)).toBe(text);
-  const mail = new URL((await dialog.locator('a[href^="mailto:"]').getAttribute("href"))!);
-  expect(mail.searchParams.get("subject")).toBe(`Lumina Studio bug report ${ticketId}`);
-  expect(mail.searchParams.get("body")).toBe(text);
-  const qqMail = dialog.locator('a[href="https://mail.qq.com/"]');
-  await expect(qqMail).toHaveAttribute("rel", "noreferrer");
-
-  await dialog.getByTestId("bug-report-upload-retry").click();
-  await expect(status).toHaveAttribute("data-status", "submitted", { timeout: 30_000 });
-  expect(server.bundles.map((bundle) => bundle.ticketId)).toEqual([ticketId]);
 });
 
 test("tickets and their attachments stay after a reload", async ({ page, site, server }) => {
@@ -484,7 +420,7 @@ function sentReports(server: FeedbackServer): StoredItem[] {
   ];
 }
 
-tokenTest("the community token is not in the browser's storage, in reports or in copied text", async ({
+tokenTest("the community token is not in the browser's storage or in reports", async ({
   page, site, server, community, consoleText, secret,
 }) => {
   test.setTimeout(240_000);
@@ -544,41 +480,27 @@ tokenTest("the community token is not in the browser's storage, in reports or in
   });
   expect(sent).toMatchObject({ status: 200, body: { status: "pending", note: expect.arrayContaining(["***"]) as unknown } });
 
-  // Report a problem in the dialog. The upload fails first, so the report can also be copied.
+  // Report a problem with the recent logs of the page, as upstream's form does. The upload fails first and is sent
+  // again.
   await page.keyboard.press("Escape");
   await expect(account).toBeHidden();
   server.inject({ kind: "status", status: 429 });
-  const dialog = await openReportForm(page);
-  await dialog.locator("#bug-report-description").fill("登录后的问题");
-  await dialog.getByText("需要人工回复 / 修复后通知我").click();
-  await dialog.locator('button[type="submit"]').click();
-  const status = dialog.getByTestId("bug-report-upload-status");
-  await expect(status).toHaveAttribute("data-status", "failed", { timeout: 30_000 });
-  // The system clipboard is not used.
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: {
-        writeText: (value: string) => {
-          (window as unknown as { copied: string }).copied = value;
-          return Promise.resolve();
-        },
-      },
-    });
+  await page.waitForTimeout(1500); // The page saves its logs with a delay.
+  const logs = await page.evaluate(() => JSON.parse(sessionStorage.getItem("lumina-client-logs-v1") ?? "[]") as unknown);
+  const { ticket_id: ticketId } = await apiJson<Status>(page, "POST", "/api/feedback/bug-report", {
+    ...REPORT, context: { ...REPORT.context, recent_client_logs: logs },
   });
-  await dialog.getByTestId("bug-report-copy-submitted-report").click();
-  const copied = await page.evaluate(() => (window as unknown as { copied: string }).copied);
-  const mail = (await dialog.locator('a[href^="mailto:"]').getAttribute("href"))!;
+  expect((await waitForUpload(page, ticketId)).submission_status).toBe("failed");
   const shown = await page.evaluate(() => document.documentElement.outerHTML);
-  await dialog.getByTestId("bug-report-upload-retry").click();
-  await expect(status).toHaveAttribute("data-status", "submitted", { timeout: 30_000 });
-  const ticketId = (await dialog.getByTestId("bug-report-ticket-id").textContent())!;
+  expect(await apiJson<Status>(page, "POST", `/api/feedback/bug-report/${ticketId}/resubmit`))
+    .toMatchObject({ ticket_id: ticketId });
+  expect((await waitForUpload(page, ticketId)).submission_status).toBe("submitted");
 
   const check = async (): Promise<Map<string, string>> => {
     await page.waitForTimeout(1500); // Both logs are saved with a delay.
     const items: StoredItem[] = [
       ...await readBrowserStorage(page), ...sentReports(server),
-      ["console", consoleText.join("\n")], ["copied text", copied], ["mail", mail], ["page", shown],
+      ["console", consoleText.join("\n")], ["page", shown],
     ];
     expect(findTokens(items, secret)).toEqual([]);
     const contents = new Map<string, string>();
@@ -590,11 +512,8 @@ tokenTest("the community token is not in the browser's storage, in reports or in
   for (const name of [
     "sessionStorage/lumina-client-logs-v1", "lumina-web/logs",
     "lumina-web/feedback_tickets", "sent document", "sent web-engine-logs.zip/logs/0000_lumina-web-engine.log",
-    "copied text", "page",
   ]) expect(found.get(name), name).toContain("Slow down, ***");
   expect(found.get("lumina-web/contributions")).toContain('"note": ["***"'); // the receipt
-  expect(decodeURIComponent(found.get("mail")!)).toContain("Slow down, ***");
-  expect(JSON.parse(copied)).toMatchObject({ description: "登录后的问题" });
   const names = [...found.keys()];
   const hasName = (pattern: RegExp) => expect(names.some((name) => pattern.test(name)), String(pattern)).toBe(true);
   hasName(/^lumina-web\/contributions\/snapshot\.json$/);

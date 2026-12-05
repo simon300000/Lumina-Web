@@ -114,7 +114,7 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
 
 - **libexpat 2.9.0** (`third_party/expat`, tag `R_2_9_0`, commit `a76b1174c1ea52abb639a4c69d52b630a8a106a2`,
   https://github.com/libexpat/libexpat) — MIT, see `third_party/expat/COPYING` (copied unchanged to
-  `native/wasm/expat/licenses/expat-COPYING.txt` for the license page). Built without changes into `expat.wasm` by
+  `native/wasm/expat/licenses/expat-COPYING.txt`). Built without changes into `expat.wasm` by
   `native/wasm/expat/build.sh`.
 - **CPython 3.12.16** (https://github.com/python/cpython, tag `v3.12.16`) — PSF-2.0, Copyright (c) 2001 Python
   Software Foundation; All Rights Reserved. `_elementtree.c`: Copyright (c) 1999-2009 by Secret Labs AB and
@@ -126,11 +126,9 @@ For Potrace, Little CMS and libjpeg-turbo 3.1.4.1, the full hashes and URLs are 
   only for the functions that upstream uses. `native/wasm/expat/python_codecs.h` is a table generated from
   Python's codecs.
 
-## License page
+## Other license texts
 
-The site publishes `/licenses/index.html` with the license texts (see `web/licenses-plugin.ts` and
-`web/licenses-list.ts`). It lists the npm packages whose code is in the published files, and the build fails if
-a text is missing. Texts from submodules, Emscripten and downloads are copied by `tools/licenses/extract.mjs`;
+Texts from submodules, Emscripten and downloads are copied into `web/licenses/` by `tools/licenses/extract.mjs`;
 their sources and SHA-256 are in [web/licenses/SOURCES.json](web/licenses/SOURCES.json).
 
 - **@react-three/fiber 9.6.1** (npm, MIT): the package has no license file. The text is taken from tag `v9.6.1`

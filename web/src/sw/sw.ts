@@ -214,7 +214,7 @@ async function askEngine(event: FetchEvent, url: URL): Promise<Response> {
   const { request } = event;
   const client = event.clientId ? await scope.clients.get(event.clientId) : undefined;
   const page = client?.type === "window" ? client : (await scope.clients.matchAll({ type: "window" }))[0];
-  if (!page) return errorResponse(503, "Lumina Studio is not open in any tab.");
+  if (!page) return errorResponse(503, "Lumina Web is not open in any tab.");
   const hasBody = !["GET", "HEAD"].includes(request.method);
   const message: ServiceWorkerOutput = {
     type: "api-request",

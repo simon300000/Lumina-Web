@@ -92,7 +92,7 @@ export function createNextVersion(): string {
   cpSync(E2E_DIST, next, { recursive: true });
   const integrity = (text: string) => `sha256-${createHash("sha256").update(text).digest("base64")}`;
   const html = readFileSync(join(next, "index.html"), "utf8");
-  const nextHtml = html.replace("<title>Lumina Studio</title>", "<title>Lumina Studio 2</title>");
+  const nextHtml = html.replace("<title>Lumina Web</title>", "<title>Lumina Web 2</title>");
   const worker = readFileSync(join(next, "sw.js"), "utf8");
   expect(worker).toContain(integrity(html));
   writeFileSync(join(next, "index.html"), nextHtml);

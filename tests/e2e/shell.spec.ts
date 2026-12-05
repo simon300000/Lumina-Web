@@ -109,7 +109,7 @@ test("a new version waits for old tabs and does not reload them", async ({ conte
   });
   expect(navigations).toBe(0);
   await page.reload();
-  await expect(page).toHaveTitle("Lumina Studio");
+  await expect(page).toHaveTitle("Lumina Web");
 
   await page.close();
   const reopened = await context.newPage();
@@ -117,7 +117,7 @@ test("a new version waits for old tabs and does not reload them", async ({ conte
     await reopened.goto("about:blank");
     await reopened.waitForTimeout(500);
     await reopened.goto(site.url);
-    await expect(reopened).toHaveTitle("Lumina Studio 2", { timeout: 1000 });
+    await expect(reopened).toHaveTitle("Lumina Web 2", { timeout: 1000 });
   }).toPass({ timeout: 20_000 });
   await expect(reopened.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
 });

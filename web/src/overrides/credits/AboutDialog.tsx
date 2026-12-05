@@ -2,9 +2,9 @@
 // Modified from Lumina-Layers (Lumina Studio) frontend/src/credits/AboutDialog.tsx @ ec3df716
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// Changes: the About page also shows the original project credit, the source address of this build
-// (VITE_LUMINA_SOURCE_URL), the license and a note about the modifications, and the GitHub link points to
-// the Lumina-Layers repository. Everything else is the upstream component. Imports of upstream modules
+// Changes: the About page also shows the original project credit, the source address of this version
+// (VITE_LUMINA_SOURCE_URL, or the Lumina Web repository) and a note about the modifications, and the GitHub link
+// points to the Lumina-Layers repository. Everything else is the upstream component. Imports of upstream modules
 // go through the "@upstream-src" alias; web/vite-overrides.ts swaps this file in for the original.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { version as webVersion } from "@upstream-package";
@@ -21,24 +21,18 @@ export type AboutPage = "about" | "credits";
 
 const ORIGINAL_NAME = "Lumina-Layers (Lumina Studio)";
 const ORIGINAL_URL = "https://github.com/lumina-layer-studio/Lumina-Layers";
-const SOURCE_URL = parseSourceUrl(import.meta.env.VITE_LUMINA_SOURCE_URL);
+const SOURCE_URL = parseSourceUrl(import.meta.env.VITE_LUMINA_SOURCE_URL) ?? "https://github.com/simon300000/lumina-web";
 
 const TEXT = {
   zh: {
     original: "原项目",
     source: "当前版本源码",
-    sourceMissing: "尚未提供",
-    license: "许可证",
-    licensePage: "许可证与来源页面",
     modified: "修改说明",
     modifiedText: "本版本是 Lumina-Layers 的修改版：把原来需要 Python 后端的功能移植为在浏览器中本地运行的代码，界面和功能来自原项目。具体修改记录见源码。",
   },
   en: {
     original: "Original project",
     source: "Source of this version",
-    sourceMissing: "Not yet provided",
-    license: "License",
-    licensePage: "Licenses and sources page",
     modified: "Modifications",
     modifiedText: "This version is a modified version of Lumina-Layers: the features that needed a Python backend were ported to code that runs locally in the browser. The interface and features come from the original project. See the source for the detailed changes.",
   },
@@ -141,11 +135,8 @@ export default function AboutDialog({ page, onNavigate, onClose }: {
                 {extra.original}: <a className="underline" href={ORIGINAL_URL} target="_blank" rel="noreferrer">{ORIGINAL_NAME}</a>
               </p>
               <p className="[overflow-wrap:anywhere]">
-                {extra.source}: {SOURCE_URL
-                  ? <a className="underline" href={SOURCE_URL} target="_blank" rel="noreferrer">{SOURCE_URL}</a>
-                  : <span data-testid="about-source-missing">{extra.sourceMissing}</span>}
+                {extra.source}: <a className="underline" href={SOURCE_URL} target="_blank" rel="noreferrer">{SOURCE_URL}</a>
               </p>
-              <p>{extra.license}: AGPL-3.0-only (<a className="underline" href="licenses/index.html" target="_blank" rel="noreferrer">{extra.licensePage}</a>)</p>
               <p>{extra.modified}: {extra.modifiedText}</p>
             </div>
           </div>

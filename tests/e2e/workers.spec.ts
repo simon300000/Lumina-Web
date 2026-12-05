@@ -116,7 +116,7 @@ test("the service worker controls new Workers before and after an update", async
     await reopened.goto("about:blank");
     await reopened.waitForTimeout(500);
     await reopened.goto(site.url);
-    await expect(reopened).toHaveTitle("Lumina Studio 2", { timeout: 1000 });
+    await expect(reopened).toHaveTitle("Lumina Web 2", { timeout: 1000 });
   }).toPass({ timeout: 20_000 });
   await expect(reopened.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
   site.requests.length = 0;

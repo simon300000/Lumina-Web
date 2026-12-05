@@ -15,7 +15,7 @@ function showStartupError(error: unknown): void {
   section.style.cssText = "max-width:40rem;margin:4rem auto;padding:1.5rem;font:16px/1.6 sans-serif";
   const title = document.createElement("h1");
   title.style.cssText = "font-size:1.25rem;margin:0 0 .75rem";
-  title.textContent = "Lumina Studio 无法启动 / cannot start";
+  title.textContent = "Lumina Web 无法启动 / cannot start";
   const message = document.createElement("p");
   message.textContent = error instanceof Error ? error.message : String(error);
   section.append(title, message);
