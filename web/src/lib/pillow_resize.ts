@@ -22,8 +22,9 @@ interface Coefficients {
   weights: Int32Array;
 }
 
-function precomputeCoefficients(inSize: number, outSize: number): Coefficients {
-  const scale = inSize / outSize;
+/** For the part `from` to `to` of the input. */
+function precomputeCoefficients(inSize: number, outSize: number, from: number, to: number): Coefficients {
+  const scale = Math.fround(to - from) / outSize;
   const filterScale = Math.max(1, scale);
   const support = 3 * filterScale;
   const ksize = Math.ceil(support) * 2 + 1;
@@ -33,7 +34,7 @@ function precomputeCoefficients(inSize: number, outSize: number): Coefficients {
   const k = new Float64Array(ksize);
   const inverse = 1 / filterScale;
   for (let i = 0; i < outSize; i++) {
-    const center = (i + 0.5) * scale;
+    const center = from + (i + 0.5) * scale;
     const min = Math.max(0, Math.trunc(center - support + 0.5));
     const count = Math.min(inSize, Math.trunc(center + support + 0.5)) - min;
     let sum = 0;
@@ -128,28 +129,37 @@ function verticalPass(src: Raster, height: number, coeff: Coefficients): Raster 
   return out;
 }
 
-/** ImagingResample() with LANCZOS and no box, for 8-bit bands. */
-export function resizeLanczos(src: Raster, width: number, height: number): Raster {
+/** The part of an image to resize, in pixels. */
+export type ResizeBox = readonly [left: number, upper: number, right: number, lower: number];
+
+/** ImagingResample() with LANCZOS, for 8-bit bands. */
+export function resizeLanczos(src: Raster, width: number, height: number, box?: ResizeBox): Raster {
   if (src.mode === 'P' || src.mode === '1') throw new ValueError('image has wrong mode');
   if (!(src.data instanceof Uint8Array)) {
     throw new ValueError(`LANCZOS is not supported for mode ${src.mode}`);
   }
-  const horizontal = width !== src.width;
-  const vertical = height !== src.height;
+  // Pillow keeps the box as 32-bit floats.
+  const [x0, y0, x1, y1] = (box ?? [0, 0, src.width, src.height]).map(Math.fround) as [number, number, number, number];
+  if (x0 < 0 || y0 < 0) throw new ValueError("box offset can't be negative");
+  if (x1 > src.width || y1 > src.height) throw new ValueError("box can't exceed original image size");
+  if (x1 - x0 < 0 || y1 - y0 < 0) throw new ValueError("box can't be empty");
+  const horizontal = width !== src.width || x0 !== 0 || x1 !== width;
+  const vertical = height !== src.height || y0 !== 0 || y1 !== height;
   const horizontalFirst = !(src.height - height > 0 && src.height - height > (src.width - width) * 2);
   let out = src;
   if (horizontalFirst) {
-    const v = horizontal || vertical ? precomputeCoefficients(src.height, height) : undefined;
+    const v = horizontal || vertical ? precomputeCoefficients(src.height, height, y0, y1) : undefined;
     if (horizontal && v) {
       const firstRow = v.bounds[0];
       const lastRow = v.bounds[height * 2 - 2] + v.bounds[height * 2 - 1];
       for (let i = 0; i < height; i++) v.bounds[i * 2] -= firstRow;
-      out = horizontalPass(out, width, lastRow - firstRow, firstRow, precomputeCoefficients(src.width, width));
+      out = horizontalPass(
+        out, width, lastRow - firstRow, firstRow, precomputeCoefficients(src.width, width, x0, x1));
     }
     if (vertical && v) out = verticalPass(out, height, v);
   } else {
-    out = verticalPass(out, height, precomputeCoefficients(src.height, height));
-    if (horizontal) out = horizontalPass(out, width, height, 0, precomputeCoefficients(src.width, width));
+    out = verticalPass(out, height, precomputeCoefficients(src.height, height, y0, y1));
+    if (horizontal) out = horizontalPass(out, width, height, 0, precomputeCoefficients(src.width, width, x0, x1));
   }
   return out === src ? { ...src, data: src.data.slice() } : out;
 }
