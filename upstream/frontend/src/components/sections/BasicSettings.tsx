@@ -1,5 +1,9 @@
+import { nativeFileInput } from "../../integrations/electron";
+import { boundProjectResources } from "../../stores/converter/project";
 import { useRef, useEffect, useMemo, useState, useCallback } from "react";
 import { ScissorsIcon } from "@heroicons/react/24/outline";
+import { clampedBackingThicknessMm, maxBackingThicknessMm, minBackingThicknessMm } from "../../utils/printLayers";
+import { effectiveConverterLayerHeight, effectiveViewingFace, viewingFaceLock } from "../../stores/converter/sources";
 import { useShallow } from "zustand/react/shallow";
 import {
   useConverterStore,
@@ -25,6 +29,7 @@ import { reconcileDirectoryNames } from "../../utils/materialDirectoryMigration"
 import UnifiedUploader from "../ui/UnifiedUploader";
 import Button from "../ui/Button";
 import ConversionPresets from "./ConversionPresets";
+import { ConverterWorkshopFormSection } from "../../workshop/v3/ConverterWorkshopFormSection";
 import Checkbox from "../ui/Checkbox";
 import Dropdown from "../ui/Dropdown";
 import Slider from "../ui/Slider";
@@ -41,6 +46,7 @@ import LegacyLutSelector from "./LegacyLutSelector";
 import { TUTORIAL_STEPS } from "../../data/tutorialSteps";
 import { useTutorialStore } from "../../stores/tutorialStore";
 import { useI18n } from "../../i18n/context";
+import { formatCoatingAlignmentWarning } from "../../constants/coating";
 import { useFilamentMarket } from "../../hooks/useFilamentMarket";
 import { localLutIdentity, lutGroupBrand, savedMaterialIdentity } from "../../utils/libraryFilamentIdentity";
 import { useImageThumbnail } from "../../hooks/useImageThumbnail";
@@ -81,6 +87,12 @@ import {
 } from "../../stores/converter/legacyLutSelection";
 import WorkshopSourceBanner from "../../workshop/WorkshopSourceBanner";
 import { useSettingsStore } from "../../stores/settingsStore";
+import { usePrintResolutionPreviewStore } from "../../stores/printResolutionPreviewStore";
+import { useVectorizerStore } from "../../stores/vectorizerStore";
+import { useWidgetStore } from "../../stores/widgetStore";
+import CloseButton from "../ui/CloseButton";
+import { estimatePrintResolution, normalizeNozzleSizeMm } from "../../utils/printResolutionPreview";
+import { usePrintPreviewProcess } from "../../hooks/usePrintPreviewProcess";
 import { getPrinterBedDimensions } from "../../stores/converter/dimensions";
 import {
   buildWorkshopColorLibrary,
@@ -105,9 +117,6 @@ const COLOR_MODE_DOTS: Record<string, string[]> = {
 const DOT_CLS = "inline-block size-2 rounded-full shrink-0 ring-1 ring-black/10 dark:ring-white/20";
 // Material swatches: slightly larger, with a visible edge so white/black read clearly.
 const MATERIAL_DOT_CLS = "inline-block size-2.5 rounded-full shrink-0 bg-slate-200 ring-1 ring-black/15 dark:bg-slate-700 dark:ring-white/25";
-const THICKNESS_LAYER_STEP_MM = 0.08;
-const THICKNESS_SLIDER_MIN_MM = 0.24;
-const THICKNESS_SLIDER_MAX_MM = 10;
 const BACKING_INFILL_DENSITY_MIN_PERCENT = 5;
 const BACKING_INFILL_DENSITY_MAX_PERCENT = 100;
 const BACKING_INFILL_DENSITY_STEP_PERCENT = 5;
@@ -158,23 +167,10 @@ function localizeLargeFormatWarning(
   if (warning === WIPE_TOWER_MANUAL_WARNING_CODE) {
     return t("wipe_tower_manual_adjustment_warning");
   }
+  if (warning === "anycubic_save_copy_fine_layer_notice") return t(warning);
+  const coatingAlignmentWarning = formatCoatingAlignmentWarning(warning, t);
+  if (coatingAlignmentWarning) return coatingAlignmentWarning;
   return warning;
-}
-
-function snapThicknessToLayerGrid(value: number): number {
-  const clamped = Math.min(
-    THICKNESS_SLIDER_MAX_MM,
-    Math.max(THICKNESS_SLIDER_MIN_MM, value),
-  );
-  const scaledLayerCount = clamped / THICKNESS_LAYER_STEP_MM;
-  const lowerLayerCount = Math.floor(scaledLayerCount);
-  // Match Python round() in the generation pipeline: exact half layers tie to even.
-  // 与生成管线的 Python round() 保持一致：正好半层时取最近的偶数层。
-  const isHalfLayer = scaledLayerCount - lowerLayerCount === 0.5;
-  const layerCount = isHalfLayer
-    ? lowerLayerCount + (lowerLayerCount % 2)
-    : Math.round(scaledLayerCount);
-  return Number((layerCount * THICKNESS_LAYER_STEP_MM).toFixed(2));
 }
 
 function hasApiErrorResponse(error: unknown): boolean {
@@ -336,6 +332,7 @@ export default function BasicSettings() {
     enable_relief,
     enableCrop,
     cropModalOpen,
+    cropModalOrigin,
     isCropping,
     batchMode,
     batchFiles,
@@ -404,6 +401,7 @@ export default function BasicSettings() {
     enable_relief: s.enable_relief,
     enableCrop: s.enableCrop,
     cropModalOpen: s.cropModalOpen,
+    cropModalOrigin: s.cropModalOrigin,
     isCropping: s.isCropping,
     batchMode: s.batchMode,
     batchFiles: s.batchFiles,
@@ -549,6 +547,83 @@ export default function BasicSettings() {
   const rotateImageForExport = useConverterStore((s) => s.rotateImageForExport);
   const isVectorModelingAvailable = useConverterStore(hasOnlySvgInputs);
   const disabledModelingModes = isVectorModelingAvailable ? [] : [ModelingMode.VECTOR];
+  const sessionId = useConverterStore((s) => s.sessionId);
+  const aspectRatio = useConverterStore((s) => s.aspectRatio);
+  const projectNozzleSize = useConverterStore((s) => s.projectSettings?.nozzleSize ?? null);
+  const settingsNozzleSize = useSettingsStore((s) => s.nozzleSize);
+  const printPreviewProcess = usePrintPreviewProcess();
+  const dismissedRecommendationKey = usePrintResolutionPreviewStore(
+    (s) => s.dismissedRecommendationKey,
+  );
+  const dismissRecommendation = usePrintResolutionPreviewStore(
+    (s) => s.dismissRecommendation,
+  );
+  const setPrintPreviewViewMode = usePrintResolutionPreviewStore(
+    (s) => s.setViewMode,
+  );
+
+  const basicDeviceNozzleMm = useMemo(
+    () => normalizeNozzleSizeMm(projectNozzleSize ?? settingsNozzleSize),
+    [projectNozzleSize, settingsNozzleSize],
+  );
+  const basicEffectiveHeightMm = useMemo(() => {
+    if (target_height_mm && Number.isFinite(target_height_mm) && target_height_mm > 0) {
+      return target_height_mm;
+    }
+    if (previewPixelWidth && previewPixelHeight && previewPixelWidth > 0 && previewPixelHeight > 0) {
+      return (target_width_mm * previewPixelHeight) / previewPixelWidth;
+    }
+    if (aspectRatio && Number.isFinite(aspectRatio) && aspectRatio > 0) {
+      return target_width_mm / aspectRatio;
+    }
+    return target_width_mm;
+  }, [aspectRatio, previewPixelHeight, previewPixelWidth, target_height_mm, target_width_mm]);
+
+  const basicSmallFormatEstimate = useMemo(
+    () =>
+      estimatePrintResolution({
+        nozzleSizeMm: basicDeviceNozzleMm,
+        targetWidthMm: target_width_mm,
+        targetHeightMm: basicEffectiveHeightMm,
+        modelingMode: modeling_mode,
+        arachneEnabled: printPreviewProcess.arachneEnabled,
+        firstLayerLineWidthMm: printPreviewProcess.firstLayerLineWidthMm,
+        minFeatureSizePct: printPreviewProcess.minFeatureSizePct,
+        minBeadWidthPct: printPreviewProcess.minBeadWidthPct,
+      }),
+    [
+      basicDeviceNozzleMm,
+      basicEffectiveHeightMm,
+      modeling_mode,
+      printPreviewProcess.arachneEnabled,
+      printPreviewProcess.firstLayerLineWidthMm,
+      printPreviewProcess.minBeadWidthPct,
+      printPreviewProcess.minFeatureSizePct,
+      target_width_mm,
+    ],
+  );
+  const basicRecommendationDismissKey = `${sessionId ?? "no-session"}:${modeling_mode}`;
+  const showBasicSmallFormatBanner =
+    printPreviewProcess.enabled &&
+    Boolean(imageFile) &&
+    !batchMode &&
+    batchFiles.length === 0 &&
+    !largeFormatEnabled &&
+    basicSmallFormatEstimate.recommendation.should_recommend_vector &&
+    dismissedRecommendationKey !== basicRecommendationDismissKey;
+
+  const basicNozzleLabel =
+    Math.abs(basicDeviceNozzleMm * 10 - Math.round(basicDeviceNozzleMm * 10)) < 1e-6
+      ? basicDeviceNozzleMm.toFixed(1)
+      : basicDeviceNozzleMm.toFixed(2).replace(/0$/, "");
+  const basicSmallFormatCopy = t(
+    isVectorModelingAvailable
+      ? "small_format_recommend_vector_svg"
+      : "small_format_recommend_vector_bitmap",
+  )
+    .replace("{width}", String(Math.max(1, Math.round(basicSmallFormatEstimate.target_width_mm))))
+    .replace("{height}", String(Math.max(1, Math.round(basicSmallFormatEstimate.target_height_mm))))
+    .replace("{nozzle}", basicNozzleLabel);
 
   const handleFileReplace = useCallback(
     (file: File) => {
@@ -854,7 +929,7 @@ export default function BasicSettings() {
   }, [materialLibraryLoadAttempt, source_version, materialLibraryNeeded]);
 
   useEffect(() => {
-    if (source_version !== "material" || !materialLibraryLoaded) return;
+    if (source_version !== "material" || !materialLibraryLoaded || boundProjectResources(useConverterStore.getState()).materials) return;
     const { names: reconciled, changed } = reconcileDirectoryNames(
       selectedMaterialDirNames,
       materialLibrary,
@@ -1024,19 +1099,18 @@ export default function BasicSettings() {
     () => new Map(materialLibrary.map((mat) => [mat.directory_name, savedMaterialIdentity(mat, lang, filamentMarket).name])),
     [materialLibrary, lang, filamentMarket],
   );
+  const packedNames = useConverterStore(s => boundProjectResources(s).materials && Array.isArray(s.projectSourceKey)
+    ? s.projectSourceKey : null);
   const materialBackingOptions = useMemo(
     () =>
-      selectedMaterialDirNames.map((dirName, index) => ({
+      [...new Set([...selectedMaterialDirNames, ...(packedNames ?? []), ...(materialBackingMaterialDirName ? [materialBackingMaterialDirName] : [])])].map((dirName, index) => ({
         label: `${index + 1}. ${materialNameLookup.get(dirName) ?? dirName}`,
         value: dirName,
       })),
-    [selectedMaterialDirNames, materialNameLookup],
+    [selectedMaterialDirNames, materialNameLookup, packedNames, materialBackingMaterialDirName],
   );
   const resolvedMaterialBackingDirName =
-    materialBackingMaterialDirName &&
-    selectedMaterialDirNames.includes(materialBackingMaterialDirName)
-      ? materialBackingMaterialDirName
-      : (inferDefaultMaterialBackingDirName(selectedMaterialDirNames) ?? "");
+    materialBackingMaterialDirName || inferDefaultMaterialBackingDirName(selectedMaterialDirNames) || "";
   const workshopColorLibrary =
     workshopSource === null
       ? null
@@ -1076,7 +1150,7 @@ export default function BasicSettings() {
   const lutFileRef = useRef<HTMLInputElement>(null);
 
   // 5-Color Extended and model-surface workflows only support one viewing side.
-  const isFiveColorExt = color_mode === ColorMode.FIVE_COLOR_EXT;
+  const isFiveColorExt = source_version !== "material" && color_mode === ColorMode.FIVE_COLOR_EXT;
   const supportsDynamicLayers = !!selectedLutInfo?.supports_dynamic_layer_count;
   const supportedModes = useMemo(
     () => selectedLutInfo?.supported_modes ?? [],
@@ -1099,6 +1173,12 @@ export default function BasicSettings() {
       value: String(value),
     }));
   }, [layer_height_mm, selectedLutInfo?.layer_height_mm, supportedModes]);
+  const pitch = effectiveConverterLayerHeight({
+    source_version, materialLayerHeightMm, layer_height_mm: layer_height_mm ?? selectedLutInfo?.layer_height_mm ?? null,
+  });
+  const minThickness = minBackingThicknessMm(pitch);
+  const maxThickness = maxBackingThicknessMm(pitch);
+  const snapThickness = (value: number) => clampedBackingThicknessMm(value, pitch);
   useEffect(() => {
     if (
       (isFiveColorExt || modelSurfaceEnabled) &&
@@ -1140,12 +1220,16 @@ export default function BasicSettings() {
   }, [isRefreshingLut]);
 
   const handleCropConfirm = (data: CropData) => {
+    if (data.unchanged) {
+      setCropModalOpen(false);
+      return;
+    }
     if (isSvgImageFile(imageFile)) {
       if (data.rotation) void rotateImageForExport(data.rotation);
       else setCropModalOpen(false);
       return;
     }
-    void submitCrop(data.x, data.y, data.width, data.height, data.rotation);
+    void submitCrop(data.x, data.y, data.width, data.height, data.rotation, data.sourceSize);
   };
 
   const printerModel = useSettingsStore((s) => s.printerModel);
@@ -1212,6 +1296,10 @@ export default function BasicSettings() {
     : enable_relief
       ? t("basic_backing_infill_disabled_relief")
       : null;
+  const viewingFace = useConverterStore(effectiveViewingFace);
+  const faceLock = useConverterStore(viewingFaceLock);
+  const setFaceOrientation = useConverterStore((s) => s.setFaceOrientation);
+  const faceReason = faceLock ? t(`face_${faceLock}`) : null;
   const structureModeDisabledReason = modelSurfaceEnabled
     ? t("basic_structure_mode_disabled_model_surface")
     : enable_relief
@@ -1292,6 +1380,7 @@ export default function BasicSettings() {
 
         <CropModal
           open={cropModalOpen}
+          origin={cropModalOrigin}
           imageSrc={imagePreviewUrl ?? ""}
           allowCrop={!isSvgImageFile(imageFile)}
           onConfirm={handleCropConfirm}
@@ -1330,7 +1419,7 @@ export default function BasicSettings() {
           onImport={() => materialImportRef.current?.click()}
           operationError={materialImportError}
         />
-        <input ref={materialImportRef} type="file" accept=".zip" className="hidden" onChange={(event) => void handleMaterialImport(event)} />
+        <input ref={materialImportRef} type="file" onClick={nativeFileInput("calibration_material")} accept=".zip" className="hidden" onChange={(event) => void handleMaterialImport(event)} />
         <div data-tutorial="color-source-mode" className="min-w-0">
           <RadioGroup
             label={t("basic_source_version_label")}
@@ -1437,6 +1526,7 @@ export default function BasicSettings() {
                       value={materialMinLayerCount}
                       min={MATERIAL_DYNAMIC_LAYER_COUNT_MIN}
                       max={MATERIAL_DYNAMIC_LAYER_COUNT_MAX}
+                      scale="logarithmic"
                       step={1}
                       onChange={(v) => setMaterialMinLayerCount(Math.round(v))}
                     />
@@ -1447,6 +1537,7 @@ export default function BasicSettings() {
                       value={materialMaxLayerCount}
                       min={MATERIAL_DYNAMIC_LAYER_COUNT_MIN}
                       max={MATERIAL_DYNAMIC_LAYER_COUNT_MAX}
+                      scale="logarithmic"
                       step={1}
                       onChange={(v) => setMaterialMaxLayerCount(Math.round(v))}
                     />
@@ -1459,6 +1550,7 @@ export default function BasicSettings() {
                     value={materialLayerCount}
                     min={5}
                     max={materialLayerMax}
+                    scale="logarithmic"
                     step={1}
                     onChange={(v) => setMaterialLayerCount(Math.round(v))}
                   />
@@ -1553,6 +1645,7 @@ export default function BasicSettings() {
             <input
               ref={lutFileRef}
               type="file"
+              onClick={nativeFileInput("calibration_material")}
               accept=".npy,.json,.npz,.msgpack"
               className="hidden"
               onChange={(e) => void handleLutUpload(e)}
@@ -1634,13 +1727,13 @@ export default function BasicSettings() {
               label={t("basic_thickness")}
               tooltip={t("basic_thickness_hint")}
               wikiPath={WIKI_DOCS.backingThickness}
-              value={spacer_thick}
-              min={THICKNESS_SLIDER_MIN_MM}
-              max={THICKNESS_SLIDER_MAX_MM}
-              step={THICKNESS_LAYER_STEP_MM}
+              value={snapThickness(spacer_thick)}
+              min={minThickness}
+              max={maxThickness}
+              step={pitch}
               unit="mm"
               onChange={setSpacerThick}
-              normalizeTextValue={snapThicknessToLayerGrid}
+              normalizeTextValue={snapThickness}
             />
 
             <Slider
@@ -1775,6 +1868,19 @@ export default function BasicSettings() {
 
       <Block>
         <RadioGroup
+          label={t("viewing_face")}
+          tooltip={t("viewing_face_hint")}
+          value={viewingFace}
+          options={[{ value: "down", label: t("face_down") }, { value: "up", label: t("face_up") }]}
+          columns={2}
+          disabled={faceReason !== null}
+          onChange={(value) => setFaceOrientation(value === "up" ? "up" : "down")}
+        />
+        {faceReason && <p className="-mt-2 text-xs leading-5 text-[var(--text-secondary)]">{faceReason}</p>}
+      </Block>
+
+      <Block>
+        <RadioGroup
           label={t("basic_modeling_mode")}
           tooltip={t("basic_modeling_mode_hint")}
           wikiPath={WIKI_DOCS.modelingMode}
@@ -1784,7 +1890,62 @@ export default function BasicSettings() {
           onChange={(v) => setModelingMode(v as ModelingMode)}
           disabledValues={disabledModelingModes}
         />
+        {showBasicSmallFormatBanner && (
+          <StatusBanner
+            tone="info"
+            role="status"
+            data-testid="basic-small-format-vector-banner"
+            className="items-start py-2"
+            action={
+              <CloseButton
+                label={t("small_format_action_dismiss")}
+                onClick={() => dismissRecommendation(basicRecommendationDismissKey)}
+                data-testid="basic-small-format-vector-dismiss"
+              />
+            }
+          >
+            <div className="flex flex-col gap-2">
+              <span className="text-xs leading-5">{basicSmallFormatCopy}</span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  data-testid="basic-small-format-vector-action"
+                  onClick={() => {
+                    if (isVectorModelingAvailable) {
+                      setModelingMode(ModelingMode.VECTOR);
+                    } else if (imageFile) {
+                      useVectorizerStore.getState().setImageFile(imageFile);
+                      useWidgetStore.getState().setActiveTab("vectorizer");
+                    }
+                  }}
+                  className="action-control rounded-md px-2.5 py-1 text-xs font-medium"
+                >
+                  {t(
+                    isVectorModelingAvailable
+                      ? "small_format_action_switch_vector"
+                      : "small_format_action_vectorize",
+                  )}
+                </button>
+                {previewImageUrl && (
+                  <button
+                    type="button"
+                    data-testid="basic-small-format-open-print-preview"
+                    onClick={() => {
+                      setPrintPreviewViewMode("print");
+                      useWidgetStore.getState().openColor2DOverlay();
+                    }}
+                    className="action-control rounded-md px-2.5 py-1 text-xs font-medium"
+                  >
+                    {t("small_format_action_open_print_preview")}
+                  </button>
+                )}
+              </div>
+            </div>
+          </StatusBanner>
+        )}
       </Block>
+
+      <ConverterWorkshopFormSection />
 
       <ImportConfirmDialog
         open={importDialogOpen}

@@ -324,10 +324,6 @@ def test_writer_materializes_float32_without_a_full_python_mesh_audit() -> None:
 
 
 def test_neroued_040_keeps_final_indexed_topology_during_export(tmp_path) -> None:
-    n3mf = writer_module._get_n3mf()
-    if not hasattr(n3mf, "TriangleWriteMode"):
-        pytest.skip("neroued-3mf 0.4 is required")
-
     body = trimesh.creation.box(extents=(2.0, 2.0, 0.2))
     epsilon = 9.5367431640625e-7
     vertices = np.vstack(
@@ -680,14 +676,83 @@ def _assert_bambu_default_flush_volumes(
         np.testing.assert_array_equal(matrix, expected)
 
 
-def _add_rybw_meshes(writer: BambuStudio3MFWriter) -> None:
+def test_anycubic_coating_fifth_tool_has_a_complete_native_purge_table(tmp_path):
+    output = tmp_path / "kobra-x.3mf"
+    writer = BambuStudio3MFWriter(
+        str(output), slicer="AnycubicSlicerNext", printer_id="anycubic-kobra-x", face_orientation="up",
+        coating_regions=writer_module._CoatingRegions(.04, False, ((.08, .12),)),
+    )
+    _add_rybw_meshes(writer)
+    film = trimesh.creation.box(extents=[7, 1, .04])
+    film.apply_translation([3, 0, .06])
+    writer.add_mesh(film, "Coating", (230, 230, 230))
+    writer.export()
+    with zipfile.ZipFile(output) as archive:
+        project = json.loads(archive.read("Metadata/project_settings.config"))
+    _assert_bambu_default_flush_volumes(project, material_count=5, toolhead_count=1)
+    assert "anycubic_save_copy_fine_layer_notice" in writer_module.read_export_warnings(output)
+    assert project["min_layer_height"] == ["0.04"]
+    scopes = project["different_settings_to_system"]
+    assert len(scopes) == 7
+    assert "layer_height" in scopes[0].split(";")
+    assert all("min_layer_height" not in scope.split(";") for scope in scopes[:-1])
+    assert "min_layer_height" in scopes[6].split(";")
+
+
+@pytest.mark.parametrize(("slicer", "printer", "main", "film", "warn"), [
+    ("AnycubicSlicerNext", "anycubic-kobra-x", .08, .04, True),
+    ("AnycubicSlicerNext", "anycubic-kobra-x", .06, None, True),
+    ("AnycubicSlicerNext", "anycubic-kobra-x", .08, None, False),
+    ("AnycubicSlicerNext", "anycubic-kobra-x", .12, .08, False),
+    ("BambuStudio", "bambu-p1s", .08, .04, False),
+    ("OrcaSlicer", "bambu-p1s", .08, .04, False),
+])
+def test_export_notice_follows_native_machine_minimum(tmp_path, slicer, printer, main, film, warn):
+    output = tmp_path / "fine.3mf"
+    writer = BambuStudio3MFWriter(
+        str(output), slicer=slicer, printer_id=printer, face_orientation="up",
+        settings={"layer_height": str(main)},
+        coating_regions=writer_module._CoatingRegions(film, False, ((1., 1. + film),)) if film else None,
+    )
+    _add_rybw_meshes(writer)
+    writer.export()
+    assert ("anycubic_save_copy_fine_layer_notice" in writer_module.read_export_warnings(output)) == warn
+
+
+@pytest.mark.parametrize(("printer", "nozzle", "expect_disabled"), [
+    ("bambu-p3c", "0.4", True),
+    ("bambu-h3c", "0.4", True),
+    ("bambu-p3c", "0.2", False),
+    ("bambu-h2d", "0.4", False),
+])
+def test_bambu_3series_exports_disable_mixed_color_sublayer(
+    tmp_path: Path, printer: str, nozzle: str, expect_disabled: bool,
+) -> None:
+    output = tmp_path / f"{printer}-{nozzle}.3mf"
+    writer = BambuStudio3MFWriter(
+        str(output), slicer="BambuStudio", printer_id=printer, nozzle_size=nozzle,
+    )
+    _add_rybw_meshes(writer)
+    writer.export()
+    with zipfile.ZipFile(output) as archive:
+        project = json.loads(archive.read("Metadata/project_settings.config"))
+    process_overrides = set(project["different_settings_to_system"][0].split(";"))
+    if expect_disabled:
+        assert project["enable_mixed_color_sublayer"] == "0"
+        assert "enable_mixed_color_sublayer" in process_overrides
+    else:
+        assert "enable_mixed_color_sublayer" not in project
+        assert "enable_mixed_color_sublayer" not in process_overrides
+
+
+def _add_rybw_meshes(writer: BambuStudio3MFWriter, *, count: int = 4) -> None:
     for offset, (name, rgb) in enumerate(
         [
             ("White", (255, 255, 255)),
             ("Red", (193, 46, 31)),
             ("Yellow", (244, 238, 42)),
             ("Blue", (10, 41, 137)),
-        ]
+        ][:count]
     ):
         mesh = trimesh.creation.box(extents=[1, 1, 0.08])
         mesh.apply_translation([offset * 2, 0, 0])
@@ -1167,7 +1232,7 @@ def _count_object_model_geometry(archive: zipfile.ZipFile) -> tuple[int, int]:
             "Anycubic Kobra X",
             "Anycubic",
             "Anycubic",
-            {"X-ACNext-Client-Version": "2.0.0.6 20261030184430"},
+            {"X-ACNext-Client-Version": "2.0.0.7 20261126120133"},
         ),
         (
             "elegoo-cc2",
@@ -1243,7 +1308,7 @@ def test_registry_ac_and_elegoo_exports_keep_native_identity_and_geometry(
         assert project_settings["printer_model"] == display_name
         assert project_settings["printer_settings_id"] == f"{display_name} 0.4 nozzle"
         expected_application = {
-            "AnycubicSlicerNext": "BambuStudio-2.0.0.6",
+            "AnycubicSlicerNext": "BambuStudio-2.0.0.7",
             "ElegooSlicer": "ElegooSlicer-1.5.3.5",
             "FlashStudio": "BambuStudio-02.06.00.51",
         }[slicer]
@@ -1319,8 +1384,8 @@ def test_load_export_project_settings_uses_exact_fatcat_native_project(
     assert template["layer_height"] == "0.2"
     assert template["from"] == "project"
     assert template["name"] == "project_settings"
-    assert template["version"] == "02.09.01.70"
-    assert "curr_bed_type" not in template
+    assert template["version"] == "02.09.02.62"
+    assert template["curr_bed_type"] == "Textured PEI Plate"
     assert template["filament_settings_id"] == ["Bambu PLA Basic @BBL H2D"]
     _assert_bambu_default_flush_volumes(template, material_count=1, toolhead_count=2)
     assert "type" not in template
@@ -1499,13 +1564,13 @@ def test_writer_uses_fatcat_application_metadata_for_slice_info(tmp_path, monkey
     )
 
     _add_rybw_meshes(writer)
-    assert writer._get_base_config_template()["version"] == "02.09.01.70"
+    assert writer._get_base_config_template()["version"] == "02.09.02.62"
     metadata = _compose_model(writer)
     application = next(
         item["value"] for item in metadata["root_model"]["metadata"]
         if item["name"] == "Application"
     )
-    assert application == "BambuStudio-02.09.01.70"
+    assert application == "BambuStudio-02.09.02.62"
     config = ET.fromstring(_compose_model(writer)["slice_info_xml"])
     header = config.find("header")
     assert header is not None
@@ -1513,7 +1578,7 @@ def test_writer_uses_fatcat_application_metadata_for_slice_info(tmp_path, monkey
         item.attrib["key"]: item.attrib["value"]
         for item in header.findall("header_item")
     }
-    assert values["X-BBL-Client-Version"] == "02.09.01.70"
+    assert values["X-BBL-Client-Version"] == "02.09.02.62"
 
 
 def test_flash_studio_without_device_profile_uses_exact_native_metadata(tmp_path) -> None:
@@ -1827,10 +1892,10 @@ def _guider_writer(output_path: Path, *, build_plate_id: str | None = None) -> B
     )
 
 
-def test_guider_exports_four_pla_slots_on_its_fixed_high_temp_plate(tmp_path: Path) -> None:
+def test_guider_exports_two_pla_slots_on_its_fixed_high_temp_plate(tmp_path: Path) -> None:
     output = tmp_path / "guider.3mf"
     writer = _guider_writer(output)
-    _add_rybw_meshes(writer)
+    _add_rybw_meshes(writer, count=2)
     writer.export()
 
     with zipfile.ZipFile(output) as archive:
@@ -1845,10 +1910,23 @@ def test_guider_exports_four_pla_slots_on_its_fixed_high_temp_plate(tmp_path: Pa
     assert project["curr_bed_type"] == "High Temp Plate"
     assert plate is not None
     assert _metadata_values(plate)["bed_type"] == "High Temp Plate"
-    assert project["filament_settings_id"] == ["Flashforge Generic PLA @G3U"] * 4
-    assert project["filament_type"] == ["PLA"] * 4
-    assert project["hot_plate_temp_initial_layer"] == ["55"] * 4
-    assert project["hot_plate_temp"] == ["50"] * 4
+    assert project["filament_settings_id"] == ["Flashforge Generic PLA @G3U"] * 2
+    assert project["filament_type"] == ["PLA"] * 2
+    assert project["hot_plate_temp_initial_layer"] == ["55"] * 2
+    assert project["hot_plate_temp"] == ["50"] * 2
+
+
+def test_guider_rejects_four_slots_for_two_physical_tools(tmp_path: Path) -> None:
+    output = tmp_path / "guider.3mf"
+    writer = _guider_writer(output)
+    _add_rybw_meshes(writer)
+
+    with pytest.raises(NativeMaterialSelectionError, match="Selected 4 material slots for 2 physical tools") as exc:
+        writer.export()
+
+    issue, = exc.value.material_selection["issues"]
+    assert issue["code"] == "tool_capacity_exceeded"
+    assert not output.exists()
 
 
 def test_guider_rejects_an_explicit_unsupported_plate(tmp_path: Path) -> None:
@@ -1949,7 +2027,7 @@ def test_anycubic_registry_keeps_full_client_version_stamp(tmp_path, monkeypatch
         item.attrib["key"]: item.attrib["value"]
         for item in header.findall("header_item")
     }
-    assert values["X-ACNext-Client-Version"] == "2.0.0.6 20261030184430"
+    assert values["X-ACNext-Client-Version"] == "2.0.0.7 20261126120133"
 
 
 def test_anycubic_registry_separates_profile_and_client_versions(tmp_path, monkeypatch) -> None:
@@ -1985,11 +2063,11 @@ def test_anycubic_registry_separates_profile_and_client_versions(tmp_path, monke
         item["value"] for item in metadata["root_model"]["metadata"]
         if item["name"] == "Application"
     )
-    assert application == "BambuStudio-2.0.0.6"
+    assert application == "BambuStudio-2.0.0.7"
     assert writer._registry_device_profile.source_version == "1.3.2605.22"
     # Fat Cat pins this profile source independently of the locally installed
     # Anycubic package. The saved project keeps the pinned source version.
-    assert writer._get_base_config_template()["version"] == "2.0.0.6"
+    assert writer._get_base_config_template()["version"] == "2.0.0.7"
     config = ET.fromstring(_compose_model(writer)["slice_info_xml"])
     header = config.find("header")
     assert header is not None
@@ -1997,7 +2075,7 @@ def test_anycubic_registry_separates_profile_and_client_versions(tmp_path, monke
         item.attrib["key"]: item.attrib["value"]
         for item in header.findall("header_item")
     }
-    assert values["X-ACNext-Client-Version"] == "2.0.0.6 20261030184430"
+    assert values["X-ACNext-Client-Version"] == "2.0.0.7 20261126120133"
 
 
 def test_load_export_project_settings_rejects_registry_only_printer_id(tmp_path, monkeypatch) -> None:
@@ -2052,7 +2130,7 @@ def test_bambu_registry_x2d_uses_exact_native_project(tmp_path, monkeypatch) -> 
 
     assert template["from"] == "project"
     assert template["name"] == "project_settings"
-    assert template["version"] == "02.09.01.70"
+    assert template["version"] == "02.09.02.62"
     assert template["printer_model"] == "Bambu Lab X2D"
     assert template["printer_settings_id"] == "Bambu Lab X2D 0.4 nozzle"
     assert template["nozzle_diameter"] == ["0.4", "0.4"]
@@ -2103,7 +2181,7 @@ def test_bambu_a2_registry_uses_exact_native_project(tmp_path, monkeypatch) -> N
 
     assert template["from"] == "project"
     assert template["name"] == "project_settings"
-    assert template["version"] == "02.09.01.70"
+    assert template["version"] == "02.09.02.62"
     assert template["printer_model"] == "Bambu Lab A2L"
     assert template["printer_settings_id"] == "Bambu Lab A2L 0.4 nozzle"
     assert template["default_filament_profile"] == ["Bambu PLA Basic @BBL A2L 0.4 nozzle"]
@@ -2114,7 +2192,7 @@ def test_bambu_a2_registry_uses_exact_native_project(tmp_path, monkeypatch) -> N
     assert template["default_wipe_tower_pos"] == "0.0x1.0"
     assert template["prime_tower_width"] == "35"
     assert template["prime_tower_brim_width"] == "-1"
-    assert "curr_bed_type" not in template
+    assert template["curr_bed_type"] == "Textured PEI Plate"
     assert template["filament_settings_id"] == [
         "Bambu PLA Basic @BBL A2L 0.4 nozzle"
     ]
@@ -2200,7 +2278,7 @@ def test_bambu_registry_project_settings_can_trim_native_template_filament_slots
             assert key not in settings
     _assert_bambu_default_flush_volumes(settings, material_count=4, toolhead_count=2)
     assert len(settings["different_settings_to_system"]) == 6
-    assert settings["version"] == "02.09.01.70"
+    assert settings["version"] == "02.09.02.62"
     assert settings["prime_tower_width"] == "35"
 
 
@@ -2225,7 +2303,7 @@ def test_bambu_h2c_extends_beyond_native_slots_without_group_vector_bloat() -> N
 
     assert len(settings["filament_colour"]) == 10
     assert len(settings["filament_type"]) == 10
-    # Bambu 02.09.01.70 exposes two nozzle variants and eight drying-time values.
+    # Bambu 02.09.02.62 exposes two nozzle variants and eight drying-time values.
     assert len(settings["filament_extruder_variant"]) == 20
     assert len(settings["filament_dev_ams_drying_time"]) == 80
     _assert_bambu_default_flush_volumes(settings, material_count=10, toolhead_count=2)
@@ -2669,7 +2747,7 @@ class TestAnycubicWriterMetadata:
         header_items = {item.attrib["key"]: item.attrib["value"] for item in header.findall("header_item")}
         assert header_items == {
             "X-ACNext-Client-Type": "slicer",
-            "X-ACNext-Client-Version": "2.0.0.6 20261030184430",
+            "X-ACNext-Client-Version": "2.0.0.7 20261126120133",
         }
         assert "Metadata/custom_gcode_per_layer.xml" in part_paths
         assert "Metadata/filament_sequence.json" not in part_paths
@@ -2700,7 +2778,7 @@ class TestAnycubicWriterMetadata:
             model_metadata = {
                 node.attrib["name"]: (node.text or "") for node in model_root.findall("m:metadata", core_ns)
             }
-            assert model_metadata["Application"] == "BambuStudio-2.0.0.6"
+            assert model_metadata["Application"] == "BambuStudio-2.0.0.7"
             assert model_metadata["BambuStudio:3mfVersion"] == "1"
 
             slice_root = ET.fromstring(package.read("Metadata/slice_info.config"))
@@ -2708,9 +2786,9 @@ class TestAnycubicWriterMetadata:
             assert header is not None
             header_items = {item.attrib["key"]: item.attrib["value"] for item in header.findall("header_item")}
             assert header_items["X-ACNext-Client-Type"] == "slicer"
-            assert header_items["X-ACNext-Client-Version"] == "2.0.0.6 20261030184430"
+            assert header_items["X-ACNext-Client-Version"] == "2.0.0.7 20261126120133"
 
-    def test_orca_registry_u1_uses_orca_native_filament_metadata(self, tmp_path) -> None:
+    def test_orca_registry_u1_uses_orca_native_filament_metadata(self, tmp_path: Path) -> None:
         writer = writer_module.BambuStudio3MFWriter(
             output_path=str(tmp_path / "snapmaker-u1-orca-registry.3mf"),
             settings={},
@@ -2745,12 +2823,12 @@ class TestAnycubicWriterMetadata:
             root_rels = package.read("_rels/.rels")
 
         serialized = json.dumps(project_settings, ensure_ascii=False)
-        assert model_metadata["Application"] == "BambuStudio-02.06.00.51"
+        assert model_metadata["Application"] == "BambuStudio-02.08.01.55"
         assert model_metadata["BambuStudio:3mfVersion"] == "1"
-        assert model_metadata["OrcaSlicer"] == "2.4.2"
+        assert model_metadata["OrcaSlicer"] == "2.5.3"
         assert slice_header_items["X-BBL-Client-Type"] == "slicer"
-        assert slice_header_items["X-BBL-Client-Version"] == "02.06.00.51"
-        assert slice_header_items["OrcaSlicer-Version"] == "2.4.2"
+        assert slice_header_items["X-BBL-Client-Version"] == "02.08.01.55"
+        assert slice_header_items["OrcaSlicer-Version"] == "2.5.3"
         assert root_rels.startswith(b"<?xml version=")
         assert b"<Relationships xmlns=" in root_rels
         assert b"ns0:" not in root_rels
@@ -2761,22 +2839,25 @@ class TestAnycubicWriterMetadata:
         assert "Snapmaker PLA Basic @U1" in serialized
         assert project_settings["printer_settings_id"] == "Snapmaker U1 (0.4 nozzle)"
         assert project_settings["filament_settings_id"] == ["Snapmaker PLA Basic @U1"] * 4
-        assert project_settings["default_print_profile"] == "0.08 Extra Fine @Snapmaker U1 (0.4 nozzle)"
+        assert project_settings["default_print_profile"] == "0.20 Standard @Snapmaker U1 (0.4 nozzle)"
         assert project_settings["default_filament_profile"] == ["Snapmaker PLA Basic @U1"] * 4
         assert project_settings["print_settings_id"] == "Lumina"
-        assert project_settings["inherits_group"] == [""] * 6
-        assert project_settings["version"] == "2.2.4"
+        assert "inherits_group" not in project_settings
+        assert project_settings["version"] == "02.08.01.55"
         assert project_settings["textured_plate_temp"] == ["65"] * 4
-        assert project_settings["nozzle_temperature"] == ["220"] * 4
+        assert project_settings["nozzle_temperature"] == ["220"] * 8
+        assert len(project_settings["different_settings_to_system"]) == 6
+        assert "prime_tower_width" in project_settings["different_settings_to_system"][0]
         assert project_settings["different_settings_to_system"][0].startswith(
             "bottom_shell_layers;"
         )
 
-    def test_orca_registry_u1_preserves_native_metadata_for_8c_exports(
-        self, tmp_path
+    def test_orca_registry_u1_rejects_eight_slots_for_four_physical_tools(
+        self, tmp_path: Path
     ) -> None:
+        output = tmp_path / "snapmaker-u1-orca-registry-8c.3mf"
         writer = writer_module.BambuStudio3MFWriter(
-            output_path=str(tmp_path / "snapmaker-u1-orca-registry-8c.3mf"),
+            output_path=str(output),
             settings={},
             color_mode="8-Color",
             printer_id="snapmaker-u1",
@@ -2786,41 +2867,14 @@ class TestAnycubicWriterMetadata:
         )
         _add_8c_meshes(writer)
 
-        out_path = writer.export()
+        with pytest.raises(
+            NativeMaterialSelectionError, match="Selected 8 material slots for 4 physical tools",
+        ) as exc:
+            writer.export()
 
-        with zipfile.ZipFile(out_path) as package:
-            model_root = ET.fromstring(package.read("3D/3dmodel.model"))
-            core_ns = {"m": "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"}
-            model_metadata = {
-                node.attrib["name"]: (node.text or "")
-                for node in model_root.findall("m:metadata", core_ns)
-            }
-            build_item = model_root.find("m:build/m:item", core_ns)
-            project_settings = json.loads(
-                package.read("Metadata/project_settings.config").decode("utf-8")
-            )
-            slice_root = ET.fromstring(package.read("Metadata/slice_info.config"))
-            slice_header = slice_root.find("./header")
-            assert slice_header is not None
-            slice_header_items = {
-                item.attrib["key"]: item.attrib["value"]
-                for item in slice_header.findall("header_item")
-            }
-
-        assert model_metadata["OrcaSlicer"] == "2.4.2"
-        assert slice_header_items["OrcaSlicer-Version"] == "2.4.2"
-        assert build_item is not None
-        assert build_item.attrib["printable"] == "1"
-        assert build_item.attrib["auto_drop"] == "1"
-        assert project_settings["filament_settings_id"] == ["Snapmaker PLA Basic @U1"] * 8
-        assert project_settings["print_settings_id"] == "Lumina"
-        assert project_settings["inherits_group"] == [""] * 10
-        assert project_settings["default_filament_profile"] == ["Snapmaker PLA Basic @U1"] * 8
-        assert project_settings["version"] == "2.2.4"
-        assert project_settings["textured_plate_temp"] == ["65"] * 8
-        assert project_settings["nozzle_temperature"] == ["220"] * 8
-        assert len(project_settings["different_settings_to_system"]) == 10
-        assert "prime_tower_width" in project_settings["different_settings_to_system"][0]
+        issue, = exc.value.material_selection["issues"]
+        assert issue["code"] == "tool_capacity_exceeded"
+        assert not output.exists()
 
     def test_snapmaker_orca_registry_u1_uses_snapmaker_orca_filament_metadata(
         self, tmp_path
@@ -2856,15 +2910,15 @@ class TestAnycubicWriterMetadata:
                 for item in slice_header.findall("header_item")
             }
 
-        assert model_metadata["Application"] == "Snapmaker_Orca-2.4.1"
-        assert slice_header_items["X-BBL-Client-Type"] == "slicer"
-        assert slice_header_items["X-BBL-Client-Version"] == ""
+        assert model_metadata["Application"] == "Snapmaker_Orca-2.4.2"
+        assert slice_header_items["X-SM-Client-Type"] == "slicer"
+        assert slice_header_items["X-SM-Client-Version"] == ""
         assert project_settings["printer_settings_id"] == "Snapmaker U1 (0.4 nozzle)"
-        assert project_settings["filament_settings_id"] == ["Snapmaker PLA Basic @U1"] * 4
+        assert project_settings["filament_settings_id"] == ["Generic PLA @U1 0.4 nozzle"] * 4
         assert project_settings["default_print_profile"] == (
             "0.20mm Standard @Snapmaker U1 (0.4 nozzle)"
         )
-        assert project_settings["default_filament_profile"] == ["Snapmaker PLA Basic @U1"] * 4
+        assert project_settings["default_filament_profile"] == ["Generic PLA @U1 0.4 nozzle"] * 4
         assert project_settings["textured_plate_temp"] == ["65"] * 4
         assert project_settings["nozzle_temperature"] == ["220"] * 4
         assert "inherits_group" not in project_settings
@@ -2905,11 +2959,11 @@ class TestAnycubicWriterMetadata:
                 for item in slice_header.findall("header_item")
             }
 
-        assert model_metadata["Application"] == "Snapmaker_Orca-2.4.1"
-        assert slice_header_items["X-BBL-Client-Type"] == "slicer"
-        assert slice_header_items["X-BBL-Client-Version"] == ""
+        assert model_metadata["Application"] == "Snapmaker_Orca-2.4.2"
+        assert slice_header_items["X-SM-Client-Type"] == "slicer"
+        assert slice_header_items["X-SM-Client-Version"] == ""
         assert project_settings["printer_settings_id"] == "Snapmaker U1 (0.4 nozzle)"
-        assert project_settings["filament_settings_id"] == ["Snapmaker PLA Basic @U1"] * 4
+        assert project_settings["filament_settings_id"] == ["Generic PLA @U1 0.4 nozzle"] * 4
         assert project_settings["textured_plate_temp"] == ["65"] * 4
         assert project_settings["nozzle_temperature"] == ["220"] * 4
 
@@ -2944,30 +2998,14 @@ class TestAnycubicWriterMetadata:
         nozzle_size: str,
         device_profile_id: str,
     ) -> None:
-        if slicer == "OrcaSlicer":
-            # This exact nozzle source has compatible materials, but no PLA.
-            with pytest.raises(
-                NativeMaterialSelectionError,
-                match="no available native filament profile",
-            ) as error:
-                load_export_project_settings("snapmaker-u1", slicer=slicer,
-                    nozzle_size=nozzle_size, device_profile_id=device_profile_id)
-            selection = error.value.material_selection
-            assert selection["ready"] is False
-            assert selection["machine_uid"] == "snapmaker:u1"
-            assert selection["nozzle_uid"] == "nozzle:0.6mm"
-            assert selection["issues"][0]["code"] == "native_material_unavailable"
-            assert selection["materials"][0]["material_type"] == "PLA"
-            assert selection["materials"][0]["profiles"] == []
-            return
         project = load_export_project_settings("snapmaker-u1", slicer=slicer,
             nozzle_size=nozzle_size, device_profile_id=device_profile_id)
-        assert project["version"] == "2.4.1"
+        assert project["version"] == ("02.08.01.55" if slicer == "OrcaSlicer" else "2.4.2")
         assert project["printer_settings_id"] == f"Snapmaker U1 ({nozzle_size} nozzle)"
         assert project["nozzle_diameter"] == [nozzle_size] * 4
         assert project["filament_settings_id"] == [f"Generic PLA @U1 {nozzle_size} nozzle"]
         assert project["filament_type"] == ["PLA"]
-        assert project["textured_plate_temp"] == ["65"]
+        assert project["textured_plate_temp"] == (["55"] if slicer == "OrcaSlicer" else ["65"])
         assert project["nozzle_temperature"] == ["220"]
 
     def test_bambu_export_centers_and_drops_build_item_on_selected_bed(self, tmp_path) -> None:
@@ -3062,13 +3100,13 @@ class TestAnycubicWriterMetadata:
             item["value"] for item in metadata["root_model"]["metadata"]
             if item["name"] == "Application"
         )
-        assert application == "BambuStudio-02.09.01.70"
+        assert application == "BambuStudio-02.09.02.62"
 
         slice_info = ET.fromstring(_compose_model(writer)["slice_info_xml"])
         header = slice_info.find("./header")
         assert header is not None
         header_items = {item.attrib["key"]: item.attrib["value"] for item in header.findall("header_item")}
-        assert header_items["X-BBL-Client-Version"] == "02.09.01.70"
+        assert header_items["X-BBL-Client-Version"] == "02.09.02.62"
 
     def test_non_h2_0_2_bambu_version_uses_same_fatcat_target_stamp(self, tmp_path) -> None:
         writer = writer_module.BambuStudio3MFWriter(
@@ -3086,10 +3124,10 @@ class TestAnycubicWriterMetadata:
             item["value"] for item in metadata["root_model"]["metadata"]
             if item["name"] == "Application"
         )
-        assert application == "BambuStudio-02.09.01.70"
+        assert application == "BambuStudio-02.09.02.62"
 
         slice_info = ET.fromstring(_compose_model(writer)["slice_info_xml"])
         header = slice_info.find("./header")
         assert header is not None
         header_items = {item.attrib["key"]: item.attrib["value"] for item in header.findall("header_item")}
-        assert header_items["X-BBL-Client-Version"] == "02.09.01.70"
+        assert header_items["X-BBL-Client-Version"] == "02.09.02.62"

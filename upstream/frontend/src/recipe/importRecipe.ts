@@ -3,6 +3,9 @@
  * 配方导入适配器：解析配方文件并映射回 converter store 状态。
  */
 
+import { normalizeCoatingHeightMm } from "../constants/coating";
+import { normalizePublicColorMode } from "../stores/converter/sources";
+import { normalizeReliefHeightMap } from "../utils/colorUtils";
 import type {
   AssetEntry,
   ConverterRecipeSource,
@@ -258,6 +261,7 @@ function validateRecipeAssets(recipe: LuminaRecipe): void {
   if (relief?.enable_relief && relief.auto_height_mode === "use-heightmap" && !assetEntries.heightmap) {
     throw new Error(RECIPE_ASSET_CORRUPT_ERROR);
   }
+  if (assetEntries?.cloisonne_wire_map !== undefined) validateAsset(assetEntries.cloisonne_wire_map);
   if (assetEntries?.heightmap !== undefined) {
     validateAsset(assetEntries.heightmap);
   }
@@ -319,7 +323,7 @@ export function matchLut(
   lutRef: LutReference,
   localLuts: LutInfo[],
 ): LutMatchResult {
-  const compatible = localLuts.filter((lut) => lut.color_mode === lutRef.color_mode);
+  const compatible = localLuts.filter((lut) => normalizePublicColorMode(lut.color_mode) === normalizePublicColorMode(lutRef.color_mode));
   const byRecord = lutRef.path_hint
     ? compatible.filter((lut) => lut.path === lutRef.path_hint)
     : [];
@@ -385,6 +389,7 @@ export interface RestoreResult {
   assetFile: File;
   /** Restored heightmap as a File object (if present). */
   heightmapFile: File | null;
+  wireMapFile?: File | null;
   /** Warnings to display to the user. */
   warnings: string[];
   /** The full parsed recipe (for display in confirm dialog). */
@@ -435,6 +440,7 @@ export function restoreConverterRecipe(
   );
 
   // --- Restore heightmap asset ---
+  const wireAsset = recipe.asset.cloisonne_wire_map;
   let heightmapFile: File | null = null;
   if (recipe.asset.heightmap) {
     const hm = recipe.asset.heightmap;
@@ -544,10 +550,7 @@ export function restoreConverterRecipe(
     };
   });
 
-  const colorHeightMap: Record<string, number> = {};
-  for (const [hex, height] of Object.entries(conv.relief.color_height_map)) {
-    colorHeightMap[stripHash(hex)] = height;
-  }
+  const colorHeightMap = normalizeReliefHeightMap(conv.relief.color_height_map);
 
   const puzzle = conv.puzzle ?? DEFAULT_CONVERTER_RECIPE_PUZZLE;
 
@@ -634,7 +637,7 @@ export function restoreConverterRecipe(
     source_version: sourceVersion as ConverterState["source_version"],
     lut_name: lutName,
     lut_names: legacyLutNames,
-    color_mode: conv.base.color_mode as ConverterState["color_mode"],
+    color_mode: normalizePublicColorMode(conv.base.color_mode),
     modeling_mode: conv.base.modeling_mode as ConverterState["modeling_mode"],
     target_width_mm: conv.base.target_width_mm,
     target_height_mm: conv.base.target_height_mm,
@@ -686,6 +689,7 @@ export function restoreConverterRecipe(
         : normalizeBackingInfillDensityPercent(
             conv.geometry.backing_infill_density_percent,
           ),
+    face_orientation: conv.geometry.face_orientation === "up" ? "up" : "down",
     structure_mode: (
       fridgeMagnetEnabled
         ? "Single-sided"
@@ -706,20 +710,34 @@ export function restoreConverterRecipe(
     enable_relief: conv.relief.enable_relief,
     autoHeightMode: conv.relief.auto_height_mode as ConverterState["autoHeightMode"],
     color_height_map: colorHeightMap,
+    manualColorHeights: normalizeReliefHeightMap(conv.relief.manual_color_heights ?? colorHeightMap),
     heightmap_max_height: conv.relief.heightmap_max_height,
 
     // Outline
     enable_outline: conv.outline.enable_outline,
     outline_width: conv.outline.outline_width,
+    outline_through_backing: conv.outline.outline_through_backing === true,
+    // Recipes written before separate controls expanded both sides together.
+    enable_inner_outline: conv.outline.enable_inner_outline ?? conv.outline.enable_outline,
+    inner_outline_width: conv.outline.inner_outline_width ?? conv.outline.outline_width,
 
     // Cloisonne
     enable_cloisonne: conv.cloisonne.enable_cloisonne,
+    ...(conv.cloisonne.cloisonne_wire_auto_match !== undefined
+      ? { cloisonne_wire_auto_match: conv.cloisonne.cloisonne_wire_auto_match } : {}),
+    cloisonne_wire_map_invert: conv.cloisonne.cloisonne_wire_map_invert ?? false,
+    cloisonne_wire_source:
+      conv.cloisonne.cloisonne_wire_source ??
+      (conv.cloisonne.enable_cloisonne ? "palette" : "structural"),
+    cloisonne_fill_mode: conv.cloisonne.cloisonne_fill_mode ?? "printed",
+    cloisonne_enamel_mode: conv.cloisonne.cloisonne_enamel_mode ?? "auto",
+    cloisonne_wire_profile: conv.cloisonne.cloisonne_wire_profile ?? "bevel",
     wire_width_mm: conv.cloisonne.wire_width_mm,
     wire_height_mm: conv.cloisonne.wire_height_mm,
 
     // Coating
     enable_coating: conv.coating.enable_coating,
-    coating_height_mm: conv.coating.coating_height_mm,
+    coating_height_mm: normalizeCoatingHeightMm(conv.coating.coating_height_mm),
 
     // Color ops
     replacement_regions: replacementRegions,
@@ -766,6 +784,7 @@ export function restoreConverterRecipe(
     layerImages: [],
     layerImagesOpen: false,
     layerImagesSourceKey: null,
+    layerImagesExpiredSourceKey: null,
     regionData: null,
     selectedRegions: [],
     pendingReplacement: null,
@@ -784,6 +803,7 @@ export function restoreConverterRecipe(
     state,
     assetFile,
     heightmapFile,
+    wireMapFile: wireAsset ? base64ToFile(wireAsset.payload_b64, wireAsset.filename, wireAsset.mime_type) : null,
     warnings,
     recipe,
   };

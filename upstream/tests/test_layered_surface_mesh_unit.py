@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import subprocess
@@ -14,6 +15,7 @@ import pytest
 import trimesh
 
 import core.layered_meshing as layered_meshing
+import kernel_python_reference as reference
 from core.layered_meshing import build_labeled_surface_mesh
 from core.mesh_export_parts import (
     get_mesh_export_part_ranges,
@@ -59,7 +61,7 @@ def test_rectangle_merging_uses_the_compiled_exact_kernel(monkeypatch) -> None:
         dtype=bool,
     )
     expected = np.asarray(
-        layered_meshing._greedy_rectangles_python(mask),
+        reference._greedy_rectangles_python(mask),
         dtype=np.int32,
     ).reshape((-1, 4))
     calls: list[np.ndarray] = []
@@ -68,12 +70,10 @@ def test_rectangle_merging_uses_the_compiled_exact_kernel(monkeypatch) -> None:
         calls.append(candidate)
         return expected.copy()
 
-    monkeypatch.setattr(layered_meshing, "_NUMBA_AVAILABLE", True, raising=False)
     monkeypatch.setattr(
-        layered_meshing,
-        "_greedy_rectangles_numba",
+        layered_meshing.kernels,
+        "merge_boolean_rectangles",
         compiled_kernel,
-        raising=False,
     )
 
     actual = layered_meshing.merge_boolean_rectangles(mask)
@@ -85,7 +85,7 @@ def test_rectangle_merging_uses_the_compiled_exact_kernel(monkeypatch) -> None:
 
 
 def test_compiled_rectangle_kernel_matches_reference_greedy_partition() -> None:
-    kernel = getattr(layered_meshing, "_greedy_rectangles_numba")
+    kernel = layered_meshing.merge_boolean_rectangles
     rng = np.random.default_rng(585)
 
     for _ in range(512):
@@ -97,7 +97,7 @@ def test_compiled_rectangle_kernel_matches_reference_greedy_partition() -> None:
             dtype=bool,
         )
         expected = np.asarray(
-            layered_meshing._greedy_rectangles_python(mask),
+            reference._greedy_rectangles_python(mask),
             dtype=np.int32,
         ).reshape((-1, 4))
 
@@ -112,19 +112,20 @@ def test_component_patch_extraction_skips_empty_coordinate_planes(
     component = np.ones((1, 64, 64), dtype=bool)
     component[0, 32, 32] = False
     observed_nonempty: list[bool] = []
-    real_append = layered_meshing._append_plane_patch_arrays
+    monkeypatch.setattr(reference, "_NUMBA_AVAILABLE", False)
+    real_append = reference._append_plane_patch_arrays
 
     def recording_append(*args, **kwargs) -> None:
         observed_nonempty.append(bool(np.any(kwargs["mask"])))
         real_append(*args, **kwargs)
 
     monkeypatch.setattr(
-        layered_meshing,
+        reference,
         "_append_plane_patch_arrays",
         recording_append,
     )
 
-    patches, _exposed_count = layered_meshing._component_patches(
+    patches, _exposed_count = reference._component_patches(
         component,
         shell_id=1,
     )
@@ -144,18 +145,17 @@ def test_patch_edge_splitting_uses_the_compiled_exact_kernel(monkeypatch) -> Non
     )
     calls: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
 
-    def compiled_kernel(first, second, axis):
+    def compiled_kernel(first, second, axis, dense_budget):
         calls.append((first, second, axis))
         return expected
 
     monkeypatch.setattr(
-        layered_meshing,
+        reference,
         "_split_patch_edges_numba",
         compiled_kernel,
-        raising=False,
     )
 
-    actual = layered_meshing._split_patch_edges(
+    actual = reference._split_patch_edges(
         edge_first,
         edge_second,
         edge_axis,
@@ -180,13 +180,13 @@ def test_patch_edge_splitting_rejects_zero_length_edges_before_native_kernel(
         raise AssertionError("native kernel must not receive a zero-length edge")
 
     monkeypatch.setattr(
-        layered_meshing,
+        reference,
         "_split_patch_edges_numba",
         unexpected_kernel,
     )
 
     with pytest.raises(ValueError, match="zero-length edge"):
-        layered_meshing._split_patch_edges(
+        reference._split_patch_edges(
             np.asarray([[4, 2, 1]], dtype=np.int32),
             np.asarray([[4, 2, 1]], dtype=np.int32),
             np.asarray([0], dtype=np.int32),
@@ -194,7 +194,7 @@ def test_patch_edge_splitting_rejects_zero_length_edges_before_native_kernel(
 
 
 def test_compiled_and_python_patch_edge_kernels_reject_zero_length_edges() -> None:
-    compiled_kernel = layered_meshing._split_patch_edges_numba
+    compiled_kernel = reference._split_patch_edges_numba
     kernels = [compiled_kernel]
     python_kernel = getattr(compiled_kernel, "py_func", None)
     if python_kernel is not None:
@@ -207,8 +207,9 @@ def test_compiled_and_python_patch_edge_kernels_reject_zero_length_edges() -> No
             kernel(edge, edge.copy(), axis)
 
 
-def test_compiled_patch_edge_kernel_preserves_endpoint_order() -> None:
-    kernel = getattr(layered_meshing, "_split_patch_edges_numba")
+@pytest.mark.parametrize("dense_budget", [5, 4])  # Five bytes fit exactly, four force sparse.
+def test_compiled_patch_edge_kernel_preserves_endpoint_order(dense_budget: int) -> None:
+    kernel = getattr(reference, "_split_patch_edges_numba")
     edge_first = np.asarray(
         [
             [0, 0, 0],
@@ -229,7 +230,7 @@ def test_compiled_patch_edge_kernel_preserves_endpoint_order() -> None:
     )
     edge_axis = np.zeros(4, dtype=np.int32)
 
-    starts, ends, counts = kernel(edge_first, edge_second, edge_axis)
+    starts, ends, counts = kernel(edge_first, edge_second, edge_axis, dense_budget)
 
     np.testing.assert_array_equal(counts, [2, 1, 1, 2])
     np.testing.assert_array_equal(
@@ -280,7 +281,7 @@ def test_split_rectangle_triangulation_is_minimal_and_preserves_its_boundary(
         dtype=np.float64,
     )
 
-    faces = layered_meshing._rectangle_ring_triangle_offsets(
+    faces = reference._rectangle_ring_triangle_offsets(
         np.asarray(edge_lengths, dtype=np.int32)
     )
 
@@ -441,7 +442,8 @@ def test_face_connected_shape_does_not_weld_a_local_diagonal_edge_contact() -> N
     )
 
 
-def test_diagonal_contact_is_normalized_only_when_validation_requires_it() -> None:
+@pytest.mark.parametrize("validate", [False, True])
+def test_diagonal_contact_is_normalized_only_when_validation_requires_it(validate: bool) -> None:
     labels = np.array(
         [
             [[6, -1, 6], [6, 6, 6]],
@@ -450,7 +452,10 @@ def test_diagonal_contact_is_normalized_only_when_validation_requires_it() -> No
         dtype=np.int16,
     )
 
-    mesh = build_labeled_surface_mesh(labels, material_id=6, height_px=2)
+    mesh = build_labeled_surface_mesh(
+        labels, material_id=6, height_px=2,
+        policy=layered_meshing.LayeredMeshPolicy(validate_output=validate),
+    )
 
     assert mesh is not None
     _assert_exact_closed_mesh(mesh, volume=8.0, shell_count=1)
@@ -653,19 +658,14 @@ def test_checkerboard_cuboids_materialize_as_one_bounded_batch(
     size = 128
     y, x = np.indices((size, size))
     labels = np.where((x + y) % 2 == 0, 11, -1).astype(np.int16)[None, :, :]
-    patch_counts: list[int] = []
-    original = layered_meshing._mesh_arrays_from_patches
+    def unexpected_patch_mesh(*args, **kwargs) -> None:
+        pytest.fail("cuboids must bypass the patch mesher")
 
-    def _record_chunk(patches, **kwargs):
-        patch_counts.append(len(patches))
-        return original(patches, **kwargs)
-
-    monkeypatch.setattr(layered_meshing, "_mesh_arrays_from_patches", _record_chunk)
+    monkeypatch.setattr(layered_meshing, "_mesh_component_group", unexpected_patch_mesh)
 
     mesh = build_labeled_surface_mesh(labels, material_id=11, height_px=size)
 
     assert mesh is not None
-    assert patch_counts == []
     stats = mesh.metadata["layered_mesh_stats"]
     assert stats["component_count"] == size * size // 2
     assert stats["component_chunk_count"] == 1
@@ -685,14 +685,14 @@ def test_repeated_small_non_cuboid_components_share_one_topology_template(
             labels[0, row + 1, column : column + 2] = 12
 
     topology_calls = 0
-    original = layered_meshing._mesh_arrays_from_patches
+    original = layered_meshing._mesh_component_group
 
-    def _record_template(patches, **kwargs):
+    def _record_template(mask, *args, **kwargs):
         nonlocal topology_calls
         topology_calls += 1
-        return original(patches, **kwargs)
+        return original(mask, *args, **kwargs)
 
-    monkeypatch.setattr(layered_meshing, "_mesh_arrays_from_patches", _record_template)
+    monkeypatch.setattr(layered_meshing, "_mesh_component_group", _record_template)
 
     mesh = build_labeled_surface_mesh(labels, material_id=12, height_px=size)
 
@@ -723,14 +723,14 @@ def test_repeated_component_templates_have_no_bbox_size_cliff(
             labels[0, row + island_size - 1, column : column + island_size] = 13
 
     topology_calls = 0
-    original = layered_meshing._mesh_arrays_from_patches
+    original = layered_meshing._mesh_component_group
 
-    def _record_template(patches, **kwargs):
+    def _record_template(mask, *args, **kwargs):
         nonlocal topology_calls
         topology_calls += 1
-        return original(patches, **kwargs)
+        return original(mask, *args, **kwargs)
 
-    monkeypatch.setattr(layered_meshing, "_mesh_arrays_from_patches", _record_template)
+    monkeypatch.setattr(layered_meshing, "_mesh_component_group", _record_template)
 
     mesh = build_labeled_surface_mesh(labels, material_id=13, height_px=size)
 
@@ -936,3 +936,228 @@ def test_large_volume_validation_accepts_only_roundoff_scale_drift() -> None:
         "peak_rss_increase": measured["peak_rss_increase"],
     }
     assert measured["peak_rss_increase"] < 1_100 * 1024 * 1024
+
+
+@pytest.mark.parametrize("seed", [2, 9, 17])
+def test_compiled_plane_batches_match_ordered_reference_corners(seed, monkeypatch):
+    component = np.random.default_rng(seed).random((4, 7, 9)) < 0.55
+    actual, exposed = reference._component_patches(component, shell_id=3, origin=(8, 3, 1))
+    monkeypatch.setattr(reference, "_NUMBA_AVAILABLE", False)
+    expected, expected_exposed = reference._component_patches(component, shell_id=3, origin=(8, 3, 1))
+    assert exposed == expected_exposed
+    for field in ("shell_ids", "normals", "corners"):
+        np.testing.assert_array_equal(getattr(actual, field), getattr(expected, field))
+
+
+def _topological_singularity(name: str) -> np.ndarray:
+    """Hand-built voxel components that random Bernoulli volumes rarely hit."""
+    if name == "checkerboard-3x3x3":
+        # 14 voxels touching only along edges: 6-disconnected, 18-connected.
+        z, y, x = np.indices((3, 3, 3))
+        return (x + y + z) % 2 == 0
+    if name == "pinched-columns":
+        # Two 4-voxel columns sharing one vertical non-manifold edge.
+        occupied = np.zeros((4, 2, 2), dtype=bool)
+        occupied[:, 0, 0] = True
+        occupied[:, 1, 1] = True
+        return occupied
+    if name == "l-shaped-cavity":
+        # A fully enclosed air pocket bending across two layers.
+        occupied = np.ones((4, 5, 5), dtype=bool)
+        occupied[1:3, 2, 1:4] = False
+        occupied[2, 1, 1] = False
+        return occupied
+    if name == "full-span-ridge-with-notch":
+        # An 8-voxel collinear ridge broken by a single-voxel notch.
+        occupied = np.zeros((2, 3, 8), dtype=bool)
+        occupied[0] = True
+        occupied[1, 1, :] = True
+        occupied[1, 1, 4] = False
+        return occupied
+    raise AssertionError(name)
+
+
+@pytest.mark.parametrize(
+    "name, volume, shell_count, edge_pairs, point_pairs",
+    [
+        ("checkerboard-3x3x3", 14.0, 14, 36, 0),
+        ("pinched-columns", 8.0, 2, 4, 6),
+        ("l-shaped-cavity", 93.0, 2, 0, 0),
+        ("full-span-ridge-with-notch", 31.0, 1, 0, 0),
+    ],
+)
+def test_topological_singularities_mesh_closed_and_match_reference_paths(
+    name, volume, shell_count, edge_pairs, point_pairs, monkeypatch,
+):
+    component = _topological_singularity(name)
+    labels = np.where(component, 1, -1).astype(np.int16)
+
+    mesh = build_labeled_surface_mesh(labels, material_id=1, height_px=labels.shape[1])
+
+    assert mesh is not None
+    _assert_exact_closed_mesh(mesh, volume=volume, shell_count=shell_count)
+    assert mesh.is_winding_consistent
+    stats = mesh.metadata["layered_mesh_stats"]
+    assert stats["source_contact_edge_pair_count"] == edge_pairs
+    assert stats["source_contact_point_pair_count"] == point_pairs
+
+    monkeypatch.setattr(layered_meshing, "kernels", reference)
+    monkeypatch.setattr(reference, "DENSE_SPLIT_TABLE_MAX_BYTES", 0)
+    sparse = build_labeled_surface_mesh(labels, material_id=1, height_px=labels.shape[1])
+    assert sparse.vertices.tobytes() == mesh.vertices.tobytes()
+    assert sparse.faces.tobytes() == mesh.faces.tobytes()
+
+    actual, exposed = reference._component_patches(component, shell_id=3, origin=(8, 3, 1))
+    monkeypatch.setattr(reference, "_NUMBA_AVAILABLE", False)
+    expected, expected_exposed = reference._component_patches(
+        component, shell_id=3, origin=(8, 3, 1),
+    )
+    assert exposed == expected_exposed
+    for field in ("shell_ids", "normals", "corners"):
+        np.testing.assert_array_equal(getattr(actual, field), getattr(expected, field))
+
+
+@pytest.mark.parametrize("depth", [50, 80])
+def test_edge_split_ticket_span_has_bounded_peak_memory(depth: int) -> None:
+    axis = np.array([0, 0], dtype=np.int32)
+    first = np.array([[0, 0, 0], [669, 1190, depth - 1]], dtype=np.int32)
+    second = first.copy()
+    second[:, 0] += [1, -1]
+    reference._split_patch_edges(first, second, axis)  # Warm the JIT.
+    tracemalloc.start()
+    try:
+        starts, ends, counts = reference._split_patch_edges(first, second, axis)
+        peak = tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+    np.testing.assert_array_equal(starts, first)
+    np.testing.assert_array_equal(ends, second)
+    np.testing.assert_array_equal(counts, [1, 1])
+    assert peak < 1024 ** 2, peak
+
+
+@pytest.mark.parametrize("offset", [0, -100, 2_147_483_620])
+def test_sparse_edge_splits_equal_dense_in_input_order(offset: int) -> None:
+    rng = np.random.default_rng(958)
+    # Overlaps, reversed duplicates, a T junction, and parallel lines on two levels.
+    first = [[0, 0, 0], [8, 0, 0], [3, 0, 0], [4, 0, 0], [2, 0, 1]]
+    second = [[8, 0, 0], [0, 0, 0], [6, 0, 0], [4, 5, 0], [9, 0, 1]]
+    axes = [0, 0, 0, 1, 0]
+    for _ in range(300):
+        axis = int(rng.integers(3))
+        start = rng.integers(0, 7, size=3)
+        end = start.copy()
+        end[axis] += rng.choice([-3, -1, 1, 5])
+        first.append(start)
+        second.append(end)
+        axes.append(axis)
+    args = (np.asarray(first, dtype=np.int32) + offset,
+            np.asarray(second, dtype=np.int32) + offset, np.asarray(axes, dtype=np.int32))
+    dense = reference._split_patch_edges_numba(*args, 8 * 1024 ** 2)
+    sparse = reference._split_patch_edges_numba(*args, 0)
+    for expected, actual in zip(dense, sparse, strict=True):
+        np.testing.assert_array_equal(expected, actual, strict=True)
+
+
+@pytest.mark.parametrize("seed", [958, 2310, 29])
+def test_sparse_triangles_match_dense_for_twelve_optical_layers(seed: int, monkeypatch) -> None:
+    rng = np.random.default_rng(seed)
+    volume = np.zeros((50, 12, 16), dtype=np.int16)  # 38 backing layers at 0.08 mm
+    volume[38:] = rng.integers(0, 2, size=(12, 12, 16))
+    monkeypatch.setattr(layered_meshing, "kernels", reference)
+    for material in (0, 1):
+        monkeypatch.setattr(reference, "DENSE_SPLIT_TABLE_MAX_BYTES", 8 * 1024 ** 2)
+        dense = build_labeled_surface_mesh(volume, material_id=material, height_px=12)
+        monkeypatch.setattr(reference, "DENSE_SPLIT_TABLE_MAX_BYTES", 0)
+        sparse = build_labeled_surface_mesh(volume, material_id=material, height_px=12)
+        assert sparse.is_watertight and sparse.is_winding_consistent
+        assert dense.vertices.tobytes() == sparse.vertices.tobytes()
+        assert dense.faces.tobytes() == sparse.faces.tobytes()
+
+
+def test_sparse_edge_split_handles_bounding_volume_larger_than_int64() -> None:
+    low, high = np.iinfo(np.int32).min, np.iinfo(np.int32).max
+    first = np.array([[low, low, low], [high, high, high]], dtype=np.int32)
+    second = np.array([[high, low, low], [high, high, low]], dtype=np.int32)
+    starts, ends, counts = reference._split_patch_edges(
+        first, second, np.array([0, 2], dtype=np.int32),
+    )
+    np.testing.assert_array_equal(starts, first)
+    np.testing.assert_array_equal(ends, second)
+    np.testing.assert_array_equal(counts, [1, 1])
+
+
+@pytest.mark.skipif(
+    importlib.util.find_spec("numba") is None,
+    reason="measures compiled Numba edge buffers",
+)
+def test_sparse_edge_split_peak_stays_below_dense_on_detailed_artwork() -> None:
+    # A large edge count can make boxed per-endpoint records cost more than
+    # the dense table. Exercise that tradeoff at the ticket's optical depth.
+    edge_count = 600_000
+    rng = np.random.default_rng(1234)
+    first = rng.integers([0, 0, 0], [669, 1190, 12], size=(edge_count, 3), dtype=np.int32)
+    axes = np.arange(edge_count, dtype=np.int32) % 3
+    second = first.copy()
+    second[np.arange(edge_count), axes] += 1
+    kernel = reference._split_patch_edges_numba
+    kernel(first[:1], second[:1], axes[:1], 0)  # Exclude compilation from both measurements.
+
+    def peak_bytes(budget: int) -> int:
+        tracemalloc.start()
+        try:
+            starts, ends, counts = kernel(first, second, axes, budget)
+            peak = tracemalloc.get_traced_memory()[1]
+        finally:
+            tracemalloc.stop()
+        np.testing.assert_array_equal(starts, first)
+        np.testing.assert_array_equal(ends, second)
+        assert np.all(counts == 1)
+        return peak
+
+    dense_peak = peak_bytes(32 * 1024 ** 2)
+    assert peak_bytes(reference.DENSE_SPLIT_TABLE_MAX_BYTES) < dense_peak
+
+
+@pytest.mark.parametrize("seed", [4, 71, 371])
+def test_native_surface_matches_reference_by_index_and_part(
+    seed: int, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    native = pytest.importorskip("lumina_kernels")
+    assert layered_meshing.kernels is native
+    rng = np.random.default_rng(seed)
+    labels = rng.integers(0, 3, (4, 11, 17), dtype=np.int16)
+    labels[:, 3:7, 4:8] = -1
+    labels[:, :2, :2] = _topological_singularity("pinched-columns").astype(np.int16)
+    edges = np.array([0, 2, 5, 6, 17], dtype=np.int64)
+    for material in (0, 1, 2, 3):
+        kwargs = dict(material_id=material, height_px=19, z_edges=edges,
+                      policy=layered_meshing.LayeredMeshPolicy(validate_output=True))
+        actual = build_labeled_surface_mesh(labels, **kwargs)
+        with monkeypatch.context() as patch:
+            patch.setattr(layered_meshing, "kernels", reference)
+            expected = build_labeled_surface_mesh(labels, **kwargs)
+        if material == 3:
+            assert actual is expected is None
+            continue
+        np.testing.assert_array_equal(actual.vertices, expected.vertices, strict=True)
+        np.testing.assert_array_equal(actual.faces, expected.faces, strict=True)
+        assert get_mesh_export_part_ranges(actual) == get_mesh_export_part_ranges(expected)
+        assert actual.metadata == expected.metadata
+        assert actual.is_watertight and actual.is_winding_consistent
+        assert actual.volume == expected.volume == np.sum((labels == material) * np.diff(edges)[:, None, None])
+
+
+def test_native_component_array_contract_and_ownership() -> None:
+    native = pytest.importorskip("lumina_kernels")
+    mask = _topological_singularity("full-span-ridge-with-notch")
+    origins = np.array([[0, 0, 0], [10, 2, 3]], dtype=np.int64)
+    arrays = native.mesh_components(mask, origins, 20, False)
+    assert arrays[0].dtype == np.float32 and arrays[1].dtype == np.uint32
+    for output, expected in zip(arrays, reference.mesh_components(mask, origins, 20, False), strict=True):
+        assert output.flags.c_contiguous
+        np.testing.assert_array_equal(output, expected, strict=True)
+    with pytest.raises(TypeError):
+        native.mesh_components(mask[:, :, ::-1], origins, 20, False)
+    with pytest.raises(ValueError):
+        native.mesh_components(mask, origins[:, :2].copy(), 20, False)

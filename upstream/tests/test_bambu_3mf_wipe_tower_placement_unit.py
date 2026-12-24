@@ -25,6 +25,7 @@ from utils.fatcat_metadata import (
     compose_builtin_project_settings,
     compose_project_settings,
     read_project_layout,
+    resolve_project_materials,
 )
 
 
@@ -36,11 +37,25 @@ def _add_material_boxes(
     height: float = 2.0,
     count: int = 4,
 ) -> None:
-    for index in range(count):
+    palette = [
+        (f"Material {index + 1}", ((index * 50) % 255, (index * 80) % 255, (index * 110) % 255))
+        for index in range(count)
+    ]
+    request = writer._build_fatcat_project_request(palette, writer._select_metadata_target())
+    for slot_count in range(count, 1, -1):
+        selection = resolve_project_materials({
+            **request, "source_materials": request["source_materials"][:slot_count],
+        })
+        if all(issue["code"] != "tool_capacity_exceeded" for issue in selection["issues"]):
+            break
+    else:
+        pytest.fail("Wipe tower placement needs at least two material slots")
+
+    for name, color in palette[:slot_count]:
         writer.add_mesh(
             trimesh.creation.box(extents=[width, depth, height]),
-            f"Material {index + 1}",
-            ((index * 50) % 255, (index * 80) % 255, (index * 110) % 255),
+            name,
+            color,
         )
 
 
@@ -132,7 +147,7 @@ def _auto_placement_profile_slicer_cases() -> tuple[
         ("bambu-a1-mini", "BambuStudio", 45.0),
         ("bambu-a1-mini", "OrcaSlicer", 45.0),
         ("bambu-p1s", "OrcaSlicer", 45.0),
-        ("snapmaker-u1", "OrcaSlicer", 18.0),
+        ("snapmaker-u1", "OrcaSlicer", 45.0),
         ("flashforge-creator-5", "FlashStudio", 30.0),
         ("anycubic-kobra-3-v2", "AnycubicSlicerNext", 20.0),
     ),
@@ -162,7 +177,7 @@ def test_snapmaker_u1_mixed_materials_reserve_ramming_and_separate_tower_bands()
         material_types={"Material 4": "PETG"},
         native_filament_profiles={
             "Material 1": glow,
-            "Material 2": "Snapmaker PLA Basic @U1",
+            "Material 2": "Snapmaker PLA Basic @U1 0.4 nozzle",
             "Material 3": glow,
             "Material 4": "Snapmaker PETG Translucent @U1 0.4 nozzle",
         },
@@ -278,6 +293,9 @@ def test_enabled_auto_placement_replans_typical_model_across_all_profiles(
     settings = _project_settings(writer)
     placement = writer._get_wipe_tower_placement()
 
+    assert request.material_count >= 2
+    if printer_id == "flashforge-guider-3-ultra":
+        assert request.material_count == 2
     assert placement is not None
     assert placement.adapted is True
     assert placement.requires_manual_adjustment is False
@@ -432,6 +450,21 @@ def test_qidi_auto_layout_respects_real_template_bed_exclusions(
     assert _layout_is_safe(placement, request)
 
 
+def test_q2_rib_tower_reserves_native_sliced_footprint() -> None:
+    writer = BambuStudio3MFWriter("qidi.3mf", printer_id="qidi-q2", slicer="QIDIStudio")
+    _add_material_boxes(writer, width=32.0, depth=14.7)
+    request = _placement_request(writer)
+    assert request.tower_square_rib_body
+    assert request.tower_rib_width == 8
+    assert request.tower_infill_spacing_ratio == 1.5
+    assert request.purge_volume >= 45
+    placement = writer._get_wipe_tower_placement()
+    assert placement and not placement.requires_manual_adjustment
+    # Q2 0.4 mm, four materials: the native CLI deposits up to 59.5 mm
+    # from the tower origin on the 270 mm plate.
+    assert placement.tower_x + 59.5 < 270
+
+
 def test_p1s_auto_layout_uses_compact_right_side_tower() -> None:
     writer = BambuStudio3MFWriter(
         "p1s-auto-layout.3mf",
@@ -572,6 +605,29 @@ def test_a1_mini_uses_vertical_strip_for_tall_model(
     assert settings[wall_key] == rectangular_wall
 
 
+@pytest.mark.parametrize("printer", ["a1", "a1-mini", "p2s", "p3c", "h3c"])
+def test_bambu_four_colour_export_keeps_system_process_and_overrides(printer: str) -> None:
+    nozzle = "0.2" if printer == "a1-mini" else "0.4"
+    writer = BambuStudio3MFWriter(
+        "system-process.3mf", printer_id=f"bambu-{printer}", slicer="BambuStudio", nozzle_size=nozzle,
+    )
+    width, depth = (207, 230) if printer == "p2s" else (60, 80)
+    _add_material_boxes(writer, width=width, depth=depth, height=0.72)
+    project = _project_settings(writer)
+
+    assert project["print_settings_id"] == project["default_print_profile"]
+    scopes = project["different_settings_to_system"]
+    assert len(scopes) == 6
+    keys = scopes[0].split(";")
+    assert len(keys) == len(set(keys))
+    assert ("initial_layer_infill_line_width" in keys) == (nozzle == "0.4")
+    assert "prime_tower_brim_width" not in keys
+    if printer == "p2s":
+        assert project["prime_tower_width"] == "21"
+        assert project["wipe_tower_x"] == ["230"]
+        assert {"prime_tower_width", "enable_prime_tower", "wipe_tower_x", "wipe_tower_y"} <= set(keys)
+
+
 def test_a1_mini_adapted_strip_keeps_visible_physical_edge_clearance() -> None:
     writer = BambuStudio3MFWriter(
         "a1-mini-real-wide.3mf",
@@ -686,8 +742,8 @@ def test_orca_multicolor_project_collapses_dual_variant_filament_arrays(
         "filament_self_index",
     ):
         assert len(settings[key]) == material_count
-    assert "flush_volumes_vector" not in source
-    assert "flush_volumes_vector" not in settings
+    assert source["flush_volumes_vector"] == ["140", "140"] * material_count
+    assert settings["flush_volumes_vector"] == source["flush_volumes_vector"]
 
 
 def test_profile_model_brim_is_reserved_unless_explicitly_disabled() -> None:

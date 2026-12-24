@@ -10,24 +10,32 @@ including preview, generate, batch, color replacement, and color merging.
 from __future__ import annotations
 
 from enum import Enum
-from math import ceil
+from math import ceil, isfinite
 from typing import Dict, List, Literal, Optional, Set, Tuple
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
 
 from api.dynamic_material_settings import normalize_dynamic_material_settings
 from api.schemas.dynamic_material import DynamicMaterialResultResponse
 from api.schemas.lut import LutSourceSelection
+from core.color_modes import is_five_color_extended_mode
+from core.print_layers import (
+    FRIDGE_MAGNET_SHELL_THICKNESS_MM,
+    MAX_COATING_HEIGHT_MM,
+    MIN_COATING_HEIGHT_MM,
+    minimum_magnet_backing_mm,
+    resolve_layer_height_mm,
+)
 from config import (
     PrinterConfig,
     SVG_PIXELS_PER_MM_DEFAULT,
     SVG_PIXELS_PER_MM_MAX,
     SVG_PIXELS_PER_MM_MIN,
+    cloisonne_wire_width_limits,
     normalize_svg_pixels_per_mm,
 )
 
 MAX_BACKING_THICKNESS_MM = PrinterConfig.MAX_BACKING_THICKNESS_MM
-FRIDGE_MAGNET_SHELL_THICKNESS_MM = 0.4
 MAX_FRIDGE_MAGNET_THICKNESS_MM = (
     MAX_BACKING_THICKNESS_MM - FRIDGE_MAGNET_SHELL_THICKNESS_MM
 )
@@ -98,6 +106,8 @@ class ColorMode(str, Enum):
 
 
 def _normalize_color_mode_alias(value: object) -> object:
+    if isinstance(value, str) and is_five_color_extended_mode(value):
+        return ColorMode.FIVE_COLOR_EXT.value
     if isinstance(value, str) and value.strip() == "8-Color":
         return ColorMode.EIGHT_COLOR.value
     return value
@@ -353,7 +363,10 @@ class ConvertPreviewRequest(LutSourceSelection, SvgHoleCompensationOptions):
     quantize_colors: int = Field(48, ge=8, le=8192, description="K-Means 色彩细节（仅高保真模式生效）")
     enable_cleanup: bool = Field(True, description="孤立像素清理")
     enable_outline: bool = Field(False, description="启用描边")
+    outline_through_backing: bool = False
     outline_width: float = Field(2.0, ge=0.5, le=10.0, description="描边宽度 (mm)")
+    enable_inner_outline: bool | None = Field(None, description="内轮廓开关，省略时沿用外轮廓设置")
+    inner_outline_width: float = Field(2.0, ge=0.5, le=10.0, allow_inf_nan=False, description="内轮廓宽度 (mm)")
     svg_pixels_per_mm: float = Field(
         SVG_PIXELS_PER_MM_DEFAULT,
         ge=SVG_PIXELS_PER_MM_MIN,
@@ -362,10 +375,11 @@ class ConvertPreviewRequest(LutSourceSelection, SvgHoleCompensationOptions):
     )
     hue_weight: float = Field(0.0, ge=0.0, le=1.0, description="色相保护权重 (0=纯色差, 0.5=推荐, 1.0=最强)")
     chroma_gate: float = Field(15.0, ge=0.0, le=50.0, description="暗色彩度门槛 (0=禁用, 15=默认)")
+    material_backing_material_dir_name: str | None = None
     material_backing_material_index: int | None = Field(
         None,
         ge=0,
-        description="耗材档案模式底板耗材索引（基于 selected_materials 的 0-based 索引）",
+        description="底板输出槽从 0 开始。独立底板须传目录名，槽号为 selected_materials 的长度。",
     )
     material_dynamic_layer_count_enabled: bool = Field(
         False,
@@ -449,8 +463,51 @@ class CoatingMaterialReference(BaseModel):
     key: str = Field(min_length=1)
 
 
-class ConvertGenerateRequest(LutSourceSelection, SvgHoleCompensationOptions):
+class CloisonneOptions(SvgHoleCompensationOptions):
+    enable_cloisonne: bool = Field(False, description="启用掐丝珐琅")
+    cloisonne_fill_mode: Literal["printed", "empty"] = Field(
+        "printed", description="彩料直打，或保留带底空槽供手工点填",
+    )
+    cloisonne_wire_source: Literal["palette", "structural", "lineart", "svg", "custom"] = Field(
+        "palette", description="金丝来自传统色区、彩图主结构、暗色线稿中心线或原生 SVG 路径",
+    )
+    cloisonne_wire_map_invert: bool = False
+    cloisonne_enamel_mode: Literal["auto", "optical", "flat"] = Field(
+        "auto", description="自动沿用传统色区填釉或在新线源保留逐像素配方，也可指定光学叠色或单室平涂",
+    )
+    cloisonne_wire_profile: Literal["bevel", "flat"] = Field(
+        "bevel", description="金丝的倒角或平顶截面",
+    )
+    wire_width_mm: float = Field(0.4, ge=0.2, le=1.2, description=(
+        "金丝设计宽度 (mm)。名义壁宽至少为喷嘴的 1.125 倍。全域最大局部厚度上限为"
+        "请求丝宽的 2.2 倍。若名义壁宽已超过上限，请调大丝宽或减小喷嘴。"
+    ))
+    wire_height_mm: float = Field(0.4, ge=0.04, le=1.0, description="釉面以上的凸丝高度 (mm)，取最近的整层，至少一层")
+    nozzle_size: str = Field("0.4", validate_default=True, description="Printer nozzle size")
+
+    @field_validator("nozzle_size")
+    @classmethod
+    def validate_cloisonne_nozzle(cls, value: str, info: ValidationInfo) -> str:
+        if not info.data.get("enable_cloisonne"):
+            return value
+        message = "Cloisonné nozzle_size must be a finite positive diameter in mm"
+        try:
+            diameter = float(value.strip().lower().removesuffix("mm"))
+        except ValueError as exc:
+            raise ValueError(message) from exc
+        if not isfinite(diameter) or diameter <= 0:
+            raise ValueError(message)
+        if "wire_width_mm" in info.data:
+            cloisonne_wire_width_limits(info.data["wire_width_mm"], diameter)
+        return str(diameter)
+
+
+class ConvertGenerateRequest(LutSourceSelection, CloisonneOptions):
     project_revision_file_id: str | None = Field(None, max_length=128, description="Explicit frozen project revision to embed in the final output")
+    workshop_form_plan: dict[str, object] | None = Field(
+        None,
+        description="Optional frozen Workshop v3 creative-form pure-data generation plan",
+    )
     """Request model for generating a final 3MF model.
     生成最终 3MF 模型的请求模型。
 
@@ -553,11 +610,15 @@ class ConvertGenerateRequest(LutSourceSelection, SvgHoleCompensationOptions):
         le=PrinterConfig.BACKING_INFILL_DENSITY_MAX_PERCENT,
         description="深层底板填充率 (%)",
     )
+    face_orientation: Literal["down", "up"] | None = None
     structure_mode: StructureMode = Field(StructureMode.DOUBLE_SIDED, description="打印结构模式")
     color_mode: ColorMode = Field(ColorMode.FOUR_COLOR_RYBW, description="颜色模式")
     modeling_mode: ModelingMode = Field(ModelingMode.HIGH_FIDELITY, description="建模模式")
     color_layers: Optional[int] = Field(None, ge=1, le=30, description="叠色层数")
-    layer_height_mm: Optional[float] = Field(None, gt=0.0, le=1.0, description="叠色层高 (mm)")
+    layer_height_mm: Optional[float] = Field(
+        None, gt=0.0, le=1.0, validation_alias=AliasChoices("layer_height_mm", "material_layer_height_mm"),
+        description="叠色层高 (mm)",
+    )
     model_enable: bool = Field(False, description="启用模型辅助匹配")
     model_only: bool = Field(False, description="仅使用模型匹配，跳过 DB 匹配")
     model_threshold: float | None = Field(None, description="模型回退阈值；空值或负数表示使用运行时默认值")
@@ -572,10 +633,11 @@ class ConvertGenerateRequest(LutSourceSelection, SvgHoleCompensationOptions):
     )
     hue_weight: float = Field(0.0, ge=0.0, le=1.0, description="色相保护权重 (0=纯色差, 0.5=推荐, 1.0=最强)")
     chroma_gate: float = Field(15.0, ge=0.0, le=50.0, description="暗色彩度门槛 (0=禁用, 15=默认)")
+    material_backing_material_dir_name: str | None = None
     material_backing_material_index: int | None = Field(
         None,
         ge=0,
-        description="耗材档案模式底板耗材索引（基于 selected_materials 的 0-based 索引）",
+        description="底板输出槽从 0 开始。独立底板须传目录名，槽号为 selected_materials 的长度。",
     )
     material_dynamic_layer_count_enabled: bool = Field(
         False,
@@ -626,12 +688,17 @@ class ConvertGenerateRequest(LutSourceSelection, SvgHoleCompensationOptions):
         description="最大浮雕模型总高度 (mm)",
     )
     enable_outline: bool = Field(False, description="启用描边")
+    outline_through_backing: bool = False
     outline_width: float = Field(2.0, ge=0.5, le=10.0, description="描边宽度 (mm)")
-    enable_cloisonne: bool = Field(False, description="启用掐丝珐琅")
-    wire_width_mm: float = Field(0.4, ge=0.2, le=1.2, description="金属丝宽度 (mm)")
-    wire_height_mm: float = Field(0.4, ge=0.04, le=1.0, description="金属丝高度 (mm)")
+    enable_inner_outline: bool | None = Field(None, description="内轮廓开关，省略时沿用外轮廓设置")
+    inner_outline_width: float = Field(2.0, ge=0.5, le=10.0, allow_inf_nan=False, description="内轮廓宽度 (mm)")
     enable_coating: bool = Field(False, description="启用涂层")
-    coating_height_mm: float = Field(0.08, ge=0.04, le=0.12, description="涂层高度 (mm)")
+    coating_height_mm: float = Field(
+        0.08,
+        ge=MIN_COATING_HEIGHT_MM,
+        le=MAX_COATING_HEIGHT_MM,
+        description="涂层高度 (mm)",
+    )
     coating_material: CoatingMaterialReference | None = Field(
         default=None, deprecated=True,
         description="Legacy selection, ignored; coating follows source types and mixed types default to PLA.",
@@ -647,7 +714,6 @@ class ConvertGenerateRequest(LutSourceSelection, SvgHoleCompensationOptions):
         default_factory=dict,
         description="Exact native filament preset selections keyed by exported material name",
     )
-    nozzle_size: str = Field("0.4", description="Printer nozzle size")
     device_profile_id: Optional[str] = Field(
         None,
         description="Generated machine registry device profile ID",
@@ -689,14 +755,23 @@ class ConvertGenerateRequest(LutSourceSelection, SvgHoleCompensationOptions):
     def validate_svg_pixels_per_mm(cls, value: float) -> float:
         return normalize_svg_pixels_per_mm(value)
 
+    material_source: Literal["lut", "material_archive"] = "lut"
+
     @model_validator(mode="after")
     def validate_sparse_backing_contract(self) -> "ConvertGenerateRequest":
         """Reject geometry whose variable surface cannot use one safe Z range.
         拒绝无法用统一 Z 区间保护观赏面的可变高度几何。
         """
+        if self.enable_fridge_magnet:
+            self.structure_mode = StructureMode.SINGLE_SIDED
+        if self.backing_output == "separate_project" and self.outline_through_backing:
+            raise ValueError("外轮廓贯穿底板需要同一工程。请切换到同一工程或关闭贯穿。 "
+                             "Use the same project or disable Extend Outline Through Backing.")
         if self.backing_output == "separate_project" and (
             not self.separate_backing or self.structure_mode != StructureMode.SINGLE_SIDED
-            or self.enable_relief or self.color_mode == ColorMode.FIVE_COLOR_EXT
+            or self.enable_relief or is_five_color_extended_mode(
+                self.color_mode, "material_archive" if self.lut_name == "__material_archive__" else self.material_source,
+            )
         ):
             raise ValueError("Independent backing projects require a single-sided model with separated backing and no relief or 5-color extended structure")
         if self.enable_relief and self.backing_infill_density_percent < 100:
@@ -705,20 +780,9 @@ class ConvertGenerateRequest(LutSourceSelection, SvgHoleCompensationOptions):
                 "use 100% backing infill."
             )
         if self.enable_fridge_magnet and self.fridge_magnets:
-            deepest_cavity_mm = max(
-                magnet.thickness_mm for magnet in self.fridge_magnets
-            )
-            required_backing_mm = round(
-                ceil(
-                    (
-                        deepest_cavity_mm
-                        + FRIDGE_MAGNET_SHELL_THICKNESS_MM
-                    )
-                    / PrinterConfig.LAYER_HEIGHT
-                    - 1e-9
-                )
-                * PrinterConfig.LAYER_HEIGHT,
-                10,
+            layer_height_mm = resolve_layer_height_mm({"layer_height_mm": self.layer_height_mm})
+            required_backing_mm = minimum_magnet_backing_mm(
+                [magnet.model_dump() for magnet in self.fridge_magnets], layer_height_mm=layer_height_mm,
             )
             self.spacer_thick = max(self.spacer_thick, required_backing_mm)
         return self
@@ -1704,6 +1768,7 @@ class KeychainAnchorRequest(BaseModel):
     """Resolve a preview attachment against the active session's print geometry."""
 
     session_id: str = Field(min_length=1)
+    outline_width: float = Field(0., ge=0, le=10)
     width: float = Field(ge=2, le=10)
     length: float = Field(ge=4, le=15)
     hole: float = Field(ge=1, le=5)
@@ -1865,3 +1930,20 @@ class GradientGroupsResponse(BaseModel):
 # 避免 Pydantic v2 首次校验时才报错、掩盖真实 import 顺序问题。
 RegionReplaceResponse.model_rebuild()
 EditorCommitResult.model_rebuild()
+
+
+class OutlineFrameRequest(BaseModel):
+    editor_content_revision: int = Field(ge=0)
+    width: float = Field(ge=.5, le=10)
+    enable_outline: bool = True
+    enable_inner_outline: bool | None = None
+    inner_outline_width: float = Field(2.0, ge=.5, le=10, allow_inf_nan=False)
+    pitch: float = Field(gt=0, le=1)
+    backing: float = Field(ge=0, le=500)
+    optical: float = Field(gt=0, le=500)
+    face: Literal["down", "up", "double"]
+    scale_x: float = Field(gt=0, le=1000)
+    scale_y: float = Field(gt=0, le=1000)
+    heights: dict[str, float] | None = None
+    heightmap_max: float | None = Field(None, gt=0, le=500)
+    wire: float | None = Field(None, gt=0, le=500)

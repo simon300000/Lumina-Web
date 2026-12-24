@@ -26,6 +26,7 @@ from core.pipeline.material_dynamic_layers import (
     _record_dynamic_material_error,
     _solve_dynamic_material_targets,
 )
+from core.pipeline.processing_ops.color_histogram import pack_rgb24
 from core.pipeline.pipeline_utils import _hex_to_rgb_tuple
 
 _log = get_logger(__name__)
@@ -312,108 +313,10 @@ def _prepare_authoritative_material_override(
     )
 
 
-def _extend_ctx_palette_with_virtuals(
-    ctx: dict,
-    lut_palette_length: int,
-    virtual_registry: list[dict[str, str]],
-) -> None:
-    """Append user-declared virtual materials to the pipeline palette.
-
-    把用户声明的虚拟耗材追加进 pipeline 的 ``slot_names`` /
-    ``preview_colors`` / ``color_conf``，让下游 s07 / s08 / s09 按新索引渲染。
-
-    The registry is a list of ``{"name", "hex"}`` dicts; the ``k``-th entry
-    lands at channel index ``lut_palette_length + k`` so the material_matrix
-    writes in s03 stay consistent with the palette the meshers read later.
-
-    Args:
-        ctx: Pipeline context; mutated in place.
-        lut_palette_length: Native LUT palette length; virtuals start after.
-        virtual_registry: Deduped ordered list of virtual materials.
-    """
-    if not virtual_registry:
-        return
-    # CRITICAL: in the raster pipeline ``ctx["color_conf"]`` /
-    # ``ctx["preview_colors"]`` / ``ctx["slot_names"]`` may be direct
-    # references into ``ColorSystem.get(color_mode)`` (see
-    # ``p01_preview_validation`` and ``s01_input_validation``). Appending in
-    # place would permanently pollute the process-wide ColorSystem dict for
-    # every subsequent request handled by this worker — manifesting as
-    # transparent channels collapsing into opaque blocks, s07 over-counting
-    # materials, and non-override regions losing their recipes. Copy-on-write
-    # the containers before we extend them.
-    # 栅格管线里这三个 ctx 键常常直接指向进程级共享的 ColorSystem dict，
-    # 就地 ``append`` 会永久污染后续请求（表现为透明失效、模型变方块、
-    # 非 override 区域丢配方）。先 copy-on-write 再追加。
-    slot_names_src = ctx.get("slot_names")
-    slot_names = (
-        list(slot_names_src)
-        if isinstance(slot_names_src, (list, tuple))
-        else []
-    )
-    ctx["slot_names"] = slot_names
-    preview_colors_src = ctx.get("preview_colors")
-    preview_colors = (
-        dict(preview_colors_src) if isinstance(preview_colors_src, dict) else {}
-    )
-    ctx["preview_colors"] = preview_colors
-    color_conf_src = ctx.get("color_conf")
-    color_conf = (
-        dict(color_conf_src) if isinstance(color_conf_src, dict) else {}
-    )
-    ctx["color_conf"] = color_conf
-    conf_preview_src = color_conf.get("preview")
-    conf_preview = (
-        dict(conf_preview_src) if isinstance(conf_preview_src, dict) else {}
-    )
-    color_conf["preview"] = conf_preview
-    conf_slots_src = color_conf.get("slots")
-    conf_slots = (
-        list(conf_slots_src)
-        if isinstance(conf_slots_src, (list, tuple))
-        else []
-    )
-    color_conf["slots"] = conf_slots
-
-    for offset, material in enumerate(virtual_registry):
-        cache_index = lut_palette_length + offset
-        try:
-            r, g, b = _hex_to_rgb_tuple(material["hex"])
-        except (ValueError, TypeError, KeyError):
-            continue
-        rgba = [int(r), int(g), int(b), 255]
-        preview_colors[cache_index] = rgba
-        conf_preview[cache_index] = rgba
-        name = str(material.get("name") or f"Virtual_{offset}")
-        while len(slot_names) < cache_index:
-            slot_names.append(f"Slot_{len(slot_names)}")
-        if len(slot_names) == cache_index:
-            slot_names.append(name)
-        else:
-            slot_names[cache_index] = name
-        while len(conf_slots) < cache_index:
-            conf_slots.append(f"Slot_{len(conf_slots)}")
-        if len(conf_slots) == cache_index:
-            conf_slots.append(name)
-        else:
-            conf_slots[cache_index] = name
-
-
-def _resolve_recipe_native_palette_length(
-    ctx: dict,
-    lut_metadata: object | None,
-) -> int:
-    """Return the number of real source channels before virtual materials.
-
-    In normal LUT sessions this is ``len(lut_metadata.palette)``. In
-    material-archive sessions there is no LUT metadata in the generation
-    worker, so the selected material count is the native palette length and
-    user-declared virtual materials must start after it.
-
-    普通 LUT 会话用 ``lut_metadata.palette`` 的长度；耗材档案生成 worker
-    没有 LUT metadata，此时已选耗材数量就是原生通道数，虚拟耗材必须从
-    这个数量之后开始编号。
-    """
+def _resolve_recipe_native_palette_length(ctx: dict, lut_metadata: object | None) -> int:
+    """Count editable recipe channels, excluding a backing-only output."""
+    if ctx.get("material_source") == "material_archive" and ctx.get("selected_materials"):
+        return len(ctx["selected_materials"])
     palette = getattr(lut_metadata, "palette", None) if lut_metadata is not None else None
     if palette:
         return len(palette)
@@ -1206,13 +1109,14 @@ def run(ctx: dict) -> dict:
                     diff_mask = np.any(matched_rgb != override_rgb, axis=-1) & mask_solid
                     if np.any(diff_mask) and processor is not None:
                         diff_pixels = override_rgb[diff_mask]  # (N, 3)
-                        unique_colors = np.unique(diff_pixels, axis=0)
-                        for color in unique_colors:
-                            color_mask = np.all(override_rgb == color, axis=-1) & diff_mask
-                            repl_lab = processor._rgb_to_lab(color.reshape(1, 3))
-                            _, lut_idx = processor.kdtree.query(repl_lab)
-                            new_stacks = processor.ref_stacks[lut_idx[0]]
-                            material_matrix[color_mask] = new_stacks
+                        # Gather changed pixels once instead of scanning the entire
+                        # image again for each replacement colour.
+                        _, first, inverse = np.unique(
+                            pack_rgb24(diff_pixels), return_index=True, return_inverse=True,
+                        )
+                        unique_colors = diff_pixels[first]
+                        _, lut_idx = processor.kdtree.query(processor._rgb_to_lab(unique_colors))
+                        material_matrix[diff_mask] = processor.ref_stacks[lut_idx][inverse]
                         _log.debug(
                             f"matched_rgb override applied: "
                             f"{np.sum(diff_mask)} pixels updated across {len(unique_colors)} colors"
@@ -1322,19 +1226,21 @@ def run(ctx: dict) -> dict:
             ctx.get("quantized_image"),
             mask_solid,
         )
-        if api_format_replacements:
-            effective_color_replacements.extend(api_format_replacements)
-            # Remove API-format items (no mask) from replacement_regions to avoid
-            # _apply_regions_to_raster_outputs skipping them silently
-            replacement_regions = [r for r in replacement_regions if r.get("mask") is not None]
+        effective_color_replacements.extend(api_format_replacements)
+        # Portable records have now been resolved, including empty/no-op selections.
+        replacement_regions = [r for r in replacement_regions if r.get("mask") is not None]
+        if ctx.get("material_source") == "material_archive":
+            for region in replacement_regions:
+                if region.get("replacement"):
+                    effective_color_replacements.append(
+                        (region["replacement"], np.asarray(region["mask"], dtype=bool) & mask_solid)
+                    )
+            replacement_regions = []
 
-    is_material_archive = (
-        ctx.get("material_source") == "material_archive"
-        and ctx.get("_material_params")
-    )
+    is_material_archive = ctx.get("material_source") == "material_archive"
     if effective_color_replacements and processor is None and not is_material_archive:
         _log.warning(
-            "%d color replacements skipped (no LUT processor in material-archive mode)",
+            "%d color replacements skipped because the color source is unavailable",
             len(effective_color_replacements),
         )
         effective_color_replacements = []
@@ -1344,7 +1250,13 @@ def run(ctx: dict) -> dict:
         # both matched_rgb and material_matrix stay internally consistent.
         # 材料档案模式：优先走持久化缓存，缓存未命中时 MITM 求解，保持 RGB
         # 与 material_matrix 同步。
-        mats = ctx.get("_material_params") or []
+        mats = ctx.get("_material_params")
+        if not mats:
+            from core.material_lut_provider import load_materials
+
+            params = {"materials_dir": ctx["materials_dir"]} if ctx.get("materials_dir") else {}
+            mats = load_materials(ctx["selected_materials"], **params)
+            ctx["_material_params"] = mats
         layer_count_mat = int(ctx.get("color_layers") or material_matrix.shape[2])
         layer_height_mat = float(ctx.get("layer_height_mm") or 0.08)
         substrate_mat = str(ctx.get("material_substrate") or "white")
@@ -1511,19 +1423,16 @@ def run(ctx: dict) -> dict:
             # ``lut_palette_length`` 开始给每条虚拟耗材分配稳定的全局通道索引；
             # 各 region 的本地虚拟索引再统一重映射到该全局表，保证
             # material_matrix 里的通道 id 跨 region 一致。
-            lut_palette_length = _resolve_recipe_native_palette_length(ctx, lut_metadata)
-            from core.recipe_virtual_materials import build_virtual_material_registry
-
-            virtual_registry, per_region_virtual_maps = build_virtual_material_registry(
-                recipe_overrides, lut_palette_length,
+            from core.recipe_virtual_materials import (
+                build_virtual_material_registry, extend_virtual_palette, physical_palette_length,
             )
 
-            if virtual_registry:
-                _extend_ctx_palette_with_virtuals(
-                    ctx,
-                    lut_palette_length,
-                    virtual_registry,
-                )
+            recipe_channels = _resolve_recipe_native_palette_length(ctx, lut_metadata)
+            lut_palette_length = physical_palette_length(ctx, recipe_channels)
+            virtual_registry, per_region_virtual_maps = build_virtual_material_registry(
+                recipe_overrides, lut_palette_length, recipe_channels=recipe_channels,
+            )
+            extend_virtual_palette(ctx, lut_palette_length, virtual_registry)
 
             for item in recipe_overrides:
                 if not isinstance(item, dict):
@@ -1587,10 +1496,8 @@ def run(ctx: dict) -> dict:
                         int(local_map.get(int(v), int(v))) for v in recipe_raw
                     ]
                     if dynamic_print_recipe is not None:
-                        dynamic_print_recipe = [
-                            int(local_map.get(int(v), int(v)))
-                            for v in dynamic_print_recipe
-                        ]
+                        # Padding already contains physical backing indices.
+                        dynamic_print_recipe[:len(recipe_raw)] = recipe_raw
                 recipe_order = str(item.get("layer_order", target_order))
                 if dynamic_print_recipe is not None:
                     normalized_recipe = dynamic_print_recipe
@@ -1618,6 +1525,10 @@ def run(ctx: dict) -> dict:
                 ):
                     material_matrix = material_matrix.astype(np.int32)
                 material_matrix[effective_mask] = np.asarray(normalized_recipe, dtype=material_matrix.dtype)
+                if ctx.get("enable_cloisonne"):
+                    if "cloisonne_recipe_mask" not in ctx:
+                        ctx["cloisonne_recipe_mask"] = np.zeros_like(mask_solid)
+                    ctx["cloisonne_recipe_mask"] |= effective_mask
 
                 # The forward model only understands real LUT channels. Skip
                 # prediction when the recipe carries virtual indices and let
@@ -1701,6 +1612,9 @@ def run(ctx: dict) -> dict:
         # the preview cache used by the route helper.
         # 完整缓存分析拥有整张矩阵；recipe-only 大画幅只在配方区域
         # union 内拥有最终权威。其他像素保留本轮全局/区域替色的实体矩阵。
+        if ctx.get("enable_cloisonne"):
+            protected = mask_solid if authoritative_material_mask is None else authoritative_material_mask
+            ctx["cloisonne_recipe_mask"] = protected | ctx.get("cloisonne_recipe_mask", False)
         if authoritative_material_mask is None:
             material_matrix = authoritative_material_matrix
         else:

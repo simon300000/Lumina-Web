@@ -8,9 +8,9 @@ const {
   isAllowedWorkshopPermission,
   isAllowedWorkshopPopup,
   isAllowedWorkshopRequest,
-  isAllowedWikiIpcSender,
   isAllowedWikiUrl,
   isWorkshopFrameProcessIsolated,
+  resolveCommunityPageUrl,
   resolveWorkshopRuntimeRequest,
   shouldBlockWorkshopNavigation,
   shouldBlockWorkshopRedirect,
@@ -311,6 +311,33 @@ describe("Workshop desktop runtime security", () => {
     );
   });
 
+  it("opens only the configured contribution pages and still denies anonymous popups to them", () => {
+    const root = "https://registry.example/community/";
+    const server = root + "api/material-registry/v1";
+    for (const route of ["#/submissions", "#/luts"]) {
+      const targetUrl = root + route;
+      assert.equal(resolveCommunityPageUrl(targetUrl, server), targetUrl);
+      assert.equal(isAllowedWorkshopPopup({ openerUrl: null, targetUrl }), false);
+    }
+    for (const target of [
+      root + "#/submissions?x=1", root + "#/luts/extra", root + "#/evil",
+      root + "?x=1#/submissions", "https://registry.example/#/luts",
+      "https://example.com/community/#/submissions", "https://user@registry.example/community/#/luts",
+      "http://registry.example/community/#/submissions",
+    ]) {
+      assert.equal(resolveCommunityPageUrl(target, server), null, target);
+    }
+  });
+
+  it("rejects community pages when the contribution registry is the read-only mirror", () => {
+    for (const host of ["materials.luminastudio.com.cn", "MATERIALS.LUMINASTUDIO.COM.CN.:8443"]) {
+      const root = `https://${host}/`;
+      for (const route of ["#/submissions", "#/luts"]) {
+        assert.equal(resolveCommunityPageUrl(root + route, root + "api/material-registry/v1"), null);
+      }
+    }
+  });
+
   it("denies module popups, permissions, and downloads", () => {
     assert.equal(
       isAllowedWorkshopPopup({
@@ -390,24 +417,14 @@ describe("Workshop desktop runtime security", () => {
   });
 
   it("requires the real main window and main frame for Wiki IPC", () => {
-    const trusted = {
-      isMainFrame: true,
-      senderWebContentsId: 17,
-      trustedWebContentsId: 17,
-      senderFrameUrl: HOST_URL,
-      trustedMainFrameUrl: HOST_URL,
-    };
-    assert.equal(isAllowedWikiIpcSender(trusted), true);
-    for (const invalid of [
-      { ...trusted, isMainFrame: false },
-      { ...trusted, senderWebContentsId: 18 },
-      { ...trusted, trustedMainFrameUrl: "http://127.0.0.1:8000/" },
-      { ...trusted, senderFrameUrl: MODULE_URL },
-      { ...trusted, senderFrameUrl: null },
-      { ...trusted, senderWebContentsId: null },
-    ]) {
-      assert.equal(isAllowedWikiIpcSender(invalid), false);
-    }
+    const { isTrustedMainFrameSender } = require("../generated-file-directory.cjs");
+    const mainFrame = { url: HOST_URL };
+    const webContents = { mainFrame };
+    const window = { webContents };
+    assert.equal(isTrustedMainFrameSender({ sender: webContents, senderFrame: mainFrame }, window, HOST_URL), true);
+    assert.equal(isTrustedMainFrameSender({ sender: webContents, senderFrame: { url: HOST_URL } }, window, HOST_URL), false);
+    assert.equal(isTrustedMainFrameSender({ sender: { mainFrame }, senderFrame: mainFrame }, window, HOST_URL), false);
+    assert.equal(isTrustedMainFrameSender({ sender: webContents, senderFrame: mainFrame }, window, "http://127.0.0.1:8000/"), false);
   });
 
   it("requires a distinct renderer process for the module frame", () => {

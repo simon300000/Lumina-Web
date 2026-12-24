@@ -41,12 +41,14 @@ def test_s09_passes_full_slot_names_to_exporter(
         color_height_mm: float = 0.0,
         face_orientation: str = "down",
         backing_infill_density_percent: int = 100,
+        backing_planes_mm: tuple[float, ...] = (),
         cover_source: object | None = None,
         coating_height_mm: float = 0.0,
         device_profile_id: str | None = None,
         build_plate_id: str | None = None,
         preserve_template_filament_slots: bool | None = None,
         material_types: dict[str, str | None] | None = None,
+        selected_materials=None,
         custom_3mf_template_id: str | None = None,
         backing_output: str = "same_project",
         native_filament_profiles: dict[str, str] | None = None,
@@ -79,6 +81,7 @@ def test_s09_passes_full_slot_names_to_exporter(
         captured["build_plate_id"] = build_plate_id
         captured["preserve_template_filament_slots"] = preserve_template_filament_slots
         captured["material_types"] = material_types
+        captured["selected_materials"] = selected_materials
         captured["custom_3mf_template_id"] = custom_3mf_template_id
         captured["backing_output"] = backing_output
         captured["native_filament_profiles"] = native_filament_profiles
@@ -116,6 +119,7 @@ def test_s09_passes_full_slot_names_to_exporter(
     expected_suffix = ".zip" if backing_output == "separate_project" else ".3mf"
     assert result["out_path"] == str(tmp_path / f"native-export{expected_suffix}")
     assert captured["slot_names"] == ["yellow"]
+    assert captured["selected_materials"] is None
     assert captured["project_slot_names"] == [
         "bambugreen",
         "black",
@@ -154,6 +158,20 @@ def _make_minimal_s09_ctx(tmp_path, **extra_ctx) -> dict:
     }
     ctx.update(extra_ctx)
     return ctx
+
+
+@pytest.mark.parametrize(("centered", "face"), [(True, "up"), (False, "up"), (True, "down")])
+def test_custom_enamel_maps_bed_vertices_back_to_the_artwork(tmp_path, monkeypatch, centered, face):
+    ctx = _make_minimal_s09_ctx(tmp_path, enable_cloisonne=True, cloisonne_parts_built=True,
+                                cloisonne_wire_source="custom", center_on_bed=centered, bambu_face_orientation=face)
+    mesh = ctx["scene"].geometry["Slot 1"]
+    mesh.apply_translation([3, 7, 0])
+    original = mesh.vertices.copy()
+    monkeypatch.setattr(s09_export_3mf, "MODELS_DIR", str(tmp_path))
+    monkeypatch.setattr(s09_export_3mf, "export_scene_with_bambu_metadata", lambda **kwargs: kwargs["output_path"])
+    s09_export_3mf.run(ctx)
+    restored = trimesh.transform_points(mesh.vertices, ctx["cloisonne_bed_to_artwork"])
+    assert restored == pytest.approx(original)
 
 
 def test_s09_records_actual_x_mirror_transform_metadata(tmp_path) -> None:
@@ -259,19 +277,6 @@ def test_s09_falls_back_to_safe_defaults_when_ctx_missing_keys(tmp_path) -> None
     assert kwargs["backing_infill_density_percent"] == 100
 
 
-def test_s09_passes_face_up_for_five_color(tmp_path) -> None:
-    with patch.object(s09_export_3mf, "MODELS_DIR", str(tmp_path)), patch.object(
-        s09_export_3mf,
-        "generate_model_filename",
-        lambda *_args: "face-up.3mf",
-    ), patch.object(s09_export_3mf, "export_scene_with_bambu_metadata", autospec=True) as mock_export:
-        mock_export.return_value = str(tmp_path / "face-up.3mf")
-
-        s09_export_3mf.run(_make_minimal_s09_ctx(tmp_path, bambu_face_orientation="up"))
-
-    assert mock_export.call_args.kwargs["face_orientation"] == "up"
-
-
 def test_s09_does_not_x_mirror_face_up_single_sided_exports(tmp_path) -> None:
     captured: dict[str, object] = {}
     export_transform_metadata: dict[str, object] = {}
@@ -311,35 +316,31 @@ def test_s09_does_not_x_mirror_face_up_single_sided_exports(tmp_path) -> None:
     assert export_transform_metadata["mirror_span_mm"] == pytest.approx(16.0)
 
 
-def test_s09_passes_face_double_for_doublesided(tmp_path) -> None:
+@pytest.mark.parametrize(
+    ("ctx_overrides", "kwarg", "expected"),
+    [
+        ({"bambu_face_orientation": "up"}, "face_orientation", "up"),
+        ({"bambu_face_orientation": "double"}, "face_orientation", "double"),
+        (
+            {"device_profile_id": "BambuStudio:bbl:bambu-lab-h2d:0.4"},
+            "device_profile_id",
+            "BambuStudio:bbl:bambu-lab-h2d:0.4",
+        ),
+    ],
+)
+def test_s09_forwards_face_orientation_and_device_profile_to_exporter(
+    tmp_path, ctx_overrides: dict, kwarg: str, expected: str,
+) -> None:
     with patch.object(s09_export_3mf, "MODELS_DIR", str(tmp_path)), patch.object(
         s09_export_3mf,
         "generate_model_filename",
-        lambda *_args: "face-double.3mf",
+        lambda *_args: "forwarded.3mf",
     ), patch.object(s09_export_3mf, "export_scene_with_bambu_metadata", autospec=True) as mock_export:
-        mock_export.return_value = str(tmp_path / "face-double.3mf")
+        mock_export.return_value = str(tmp_path / "forwarded.3mf")
 
-        s09_export_3mf.run(_make_minimal_s09_ctx(tmp_path, bambu_face_orientation="double"))
+        s09_export_3mf.run(_make_minimal_s09_ctx(tmp_path, **ctx_overrides))
 
-    assert mock_export.call_args.kwargs["face_orientation"] == "double"
-
-
-def test_s09_passes_device_profile_id_to_exporter(tmp_path) -> None:
-    with patch.object(s09_export_3mf, "MODELS_DIR", str(tmp_path)), patch.object(
-        s09_export_3mf,
-        "generate_model_filename",
-        lambda *_args: "registry-device.3mf",
-    ), patch.object(s09_export_3mf, "export_scene_with_bambu_metadata", autospec=True) as mock_export:
-        mock_export.return_value = str(tmp_path / "registry-device.3mf")
-
-        s09_export_3mf.run(
-            _make_minimal_s09_ctx(
-                tmp_path,
-                device_profile_id="BambuStudio:bbl:bambu-lab-h2d:0.4",
-            )
-        )
-
-    assert mock_export.call_args.kwargs["device_profile_id"] == "BambuStudio:bbl:bambu-lab-h2d:0.4"
+    assert mock_export.call_args.kwargs[kwarg] == expected
 
 
 def test_s09_trims_template_filament_slots_for_material_archive(tmp_path) -> None:

@@ -29,8 +29,9 @@ def _client_with_registry() -> tuple[TestClient, FileRegistry]:
     return TestClient(app), registry
 
 
-def _capture_slicer_logger(caplog: pytest.LogCaptureFixture) -> logging.Logger:
+def _capture_slicer_logger(caplog: pytest.LogCaptureFixture, monkeypatch: pytest.MonkeyPatch) -> logging.Logger:
     target_logger = logging.getLogger("lumina.api.routers.slicer")
+    monkeypatch.setattr(target_logger, "propagate", False)
     target_logger.addHandler(caplog.handler)
     caplog.set_level(logging.INFO, logger=target_logger.name)
     return target_logger
@@ -67,8 +68,11 @@ class TestSlicerLaunchCanary:
         self,
         tmp_path: Path,
     ) -> None:
+        import zipfile
+
         source_path = tmp_path / "model.3mf"
-        source_path.write_bytes(b"placeholder-3mf")
+        with zipfile.ZipFile(source_path, "w") as zf:
+            zf.writestr("3D/3dmodel.model", "<model/>")
         registry = _RegisterPathFailingRegistry()
 
         try:
@@ -88,6 +92,7 @@ class TestSlicerLaunchCanary:
         monkeypatch: pytest.MonkeyPatch,
         caplog: pytest.LogCaptureFixture,
     ) -> None:
+        import zipfile
         import api.routers.slicer as slicer_router
 
         output_root = tmp_path / "output"
@@ -96,14 +101,15 @@ class TestSlicerLaunchCanary:
         monkeypatch.setattr(slicer_router, "OUTPUT_DIR", str(output_root))
         monkeypatch.setattr(slicer_router, "TEMP_DIR", str(temp_root))
         source_path = output_root / "model.3mf"
-        source_path.write_bytes(b"placeholder-3mf")
+        with zipfile.ZipFile(source_path, "w") as zf:
+            zf.writestr("3D/3dmodel.model", "<model/>")
         fake_slicer = DetectedSlicer(
             id="bambu-studio",
             display_name="Bambu Studio",
             exe_path="C:/fake/BambuStudio.exe",
         )
         client, registry = _client_with_registry()
-        target_logger = _capture_slicer_logger(caplog)
+        target_logger = _capture_slicer_logger(caplog, monkeypatch)
         try:
             with patch(
                 "api.routers.slicer.detect_installed_slicers",
@@ -150,6 +156,7 @@ class TestSlicerLaunchCanary:
         monkeypatch: pytest.MonkeyPatch,
         caplog: pytest.LogCaptureFixture,
     ) -> None:
+        import zipfile
         import api.routers.slicer as slicer_router
 
         output_root = tmp_path / "output"
@@ -158,14 +165,15 @@ class TestSlicerLaunchCanary:
         monkeypatch.setattr(slicer_router, "OUTPUT_DIR", str(output_root))
         monkeypatch.setattr(slicer_router, "TEMP_DIR", str(temp_root))
         source_path = output_root / "model.3mf"
-        source_path.write_bytes(b"placeholder-3mf")
+        with zipfile.ZipFile(source_path, "w") as zf:
+            zf.writestr("3D/3dmodel.model", "<model/>")
         fake_slicer = DetectedSlicer(
             id="bambu-studio",
             display_name="Bambu Studio",
             exe_path="C:/fake/BambuStudio.exe",
         )
         client, registry = _client_with_registry()
-        target_logger = _capture_slicer_logger(caplog)
+        target_logger = _capture_slicer_logger(caplog, monkeypatch)
         try:
             with patch(
                 "api.routers.slicer.detect_installed_slicers",
@@ -209,6 +217,7 @@ class TestSlicerLaunchCanary:
         monkeypatch: pytest.MonkeyPatch,
         caplog: pytest.LogCaptureFixture,
     ) -> None:
+        import zipfile
         import api.routers.slicer as slicer_router
 
         output_root = tmp_path / "output"
@@ -217,16 +226,17 @@ class TestSlicerLaunchCanary:
         monkeypatch.setattr(slicer_router, "OUTPUT_DIR", str(output_root))
         monkeypatch.setattr(slicer_router, "TEMP_DIR", str(temp_root))
         source_path = output_root / "model.3mf"
-        source_path.write_bytes(b"placeholder-3mf")
+        with zipfile.ZipFile(source_path, "w") as zf:
+            zf.writestr("3D/3dmodel.model", "<model/>")
         launch_copy = temp_root / "model_launch.3mf"
-        launch_copy.write_bytes(b"placeholder-3mf")
+        launch_copy.write_bytes(source_path.read_bytes())
         fake_slicer = DetectedSlicer(
             id="bambu-studio",
             display_name="Bambu Studio",
             exe_path="C:/fake/BambuStudio.exe",
         )
         client, registry = _client_with_registry()
-        target_logger = _capture_slicer_logger(caplog)
+        target_logger = _capture_slicer_logger(caplog, monkeypatch)
         try:
             with patch(
                 "api.routers.slicer.detect_installed_slicers",
@@ -273,6 +283,7 @@ class TestSlicerLaunchCanary:
         monkeypatch: pytest.MonkeyPatch,
         caplog: pytest.LogCaptureFixture,
     ) -> None:
+        import zipfile
         import api.routers.slicer as slicer_router
 
         output_root = tmp_path / "output"
@@ -281,16 +292,17 @@ class TestSlicerLaunchCanary:
         monkeypatch.setattr(slicer_router, "OUTPUT_DIR", str(output_root))
         monkeypatch.setattr(slicer_router, "TEMP_DIR", str(temp_root))
         source_path = output_root / "model.3mf"
-        source_path.write_bytes(b"placeholder-3mf")
+        with zipfile.ZipFile(source_path, "w") as zf:
+            zf.writestr("3D/3dmodel.model", "<model/>")
         launch_copy = temp_root / "model_launch.3mf"
-        launch_copy.write_bytes(b"placeholder-3mf")
+        launch_copy.write_bytes(source_path.read_bytes())
         fake_slicer = DetectedSlicer(
             id="bambu-studio",
             display_name="Bambu Studio",
             exe_path="C:/fake/BambuStudio.exe",
         )
         client, registry = _client_with_registry()
-        target_logger = _capture_slicer_logger(caplog)
+        target_logger = _capture_slicer_logger(caplog, monkeypatch)
         try:
             with patch(
                 "api.routers.slicer.detect_installed_slicers",

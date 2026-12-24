@@ -12,21 +12,25 @@ S08 — 附加网格生成（底板、掐丝、自由颜色、挂件环、涂层
 - _generate_outline_mesh / _parse_outline_slot 辅助函数
 """
 
+from core.errors import LoopMaterialError
 from api.structured_logging import get_logger
 import os
 import time
 
+from typing import Any
+
 import cv2
 import numpy as np
 import trimesh
-from shapely.affinity import translate
-from shapely.geometry.base import BaseGeometry
 
 from config import PrinterConfig
 from core.print_layers import resolve_coating_height_mm, resolve_layer_height_mm
 from core.geometry_utils import create_keychain_loop
 from core.layered_meshing import build_labeled_surface_mesh
-from core.mesh_generators import rasterize_boundary_geometry
+from core.outline_geometry import dilate_raster_outline as _dilate_mask_with_outline_padding
+from core.outline_geometry import outline_pixels, outline_widths
+from core.raster_frame import RasterFrame, prepare_raster_frame
+from core.outline_backing_policy import plan_frame_layers
 from core.mesh_export_parts import (
     copy_mesh_export_part_ranges,
     set_concatenated_mesh_export_part_ranges,
@@ -70,33 +74,6 @@ def _parse_outline_slot(slot_str: str, num_materials: int) -> int:
         return 0
 
 
-def _dilate_mask_with_outline_padding(
-    mask_solid: np.ndarray,
-    outline_width_px: int,
-) -> tuple[np.ndarray, int]:
-    """Dilate a mask without clipping expansion at image boundaries.
-    对掩码加边后膨胀，避免图像边界裁掉外扩区域。
-    """
-    pad = outline_width_px + 1
-    mask_uint8 = mask_solid.astype(np.uint8) * 255
-    padded_mask = cv2.copyMakeBorder(
-        mask_uint8,
-        pad,
-        pad,
-        pad,
-        pad,
-        cv2.BORDER_CONSTANT,
-        value=0,
-    )
-    kernel = np.ones((3, 3), np.uint8)
-    dilated_mask = cv2.dilate(
-        padded_mask,
-        kernel,
-        iterations=outline_width_px,
-    )
-    return dilated_mask > 0, pad
-
-
 def _generate_outline_mesh(
     mask_solid: np.ndarray,
     pixel_scale: float,
@@ -105,121 +82,16 @@ def _generate_outline_mesh(
     target_h: int,
     *,
     layer_height_mm: float = PrinterConfig.LAYER_HEIGHT,
+    inner_width_mm: float | None = None,
 ) -> trimesh.Trimesh | None:
-    """Generate a ring-shaped outline mesh around the outer contour of the model.
-    生成模型外轮廓的环形描边网格。
-
-    Algorithm:
-    1. Find outer contour of mask_solid using cv2.findContours
-    2. Dilate the mask outward by outline_width_mm
-    3. Create ring = dilated - original
-    4. Extrude the ring to outline_thickness_mm height
-
-    Args:
-        mask_solid (np.ndarray): (H, W) boolean mask of solid pixels.
-        pixel_scale (float): mm per pixel.
-        outline_width_mm (float): Width of the outline in mm.
-        outline_thickness_mm (float): Thickness (height) of the outline in mm.
-        target_h (int): Image height in pixels.
-
-    Returns:
-        trimesh.Trimesh or None: Generated outline mesh, or None if empty.
-    """
-    # Convert outline width from mm to pixels
-    outline_width_px = max(1, int(round(outline_width_mm / pixel_scale)))
-
-    # Convert thickness from mm to layers
-    outline_layers = max(1, int(round(outline_thickness_mm / layer_height_mm)))
-
-    _log.debug(
-        f"Width: {outline_width_mm}mm = {outline_width_px}px, "
-        f"Thickness: {outline_thickness_mm}mm = {outline_layers} layers"
-    )
-
-    # Pad before dilation so edge-touching geometry can expand outward.
-    dilated_mask, pad = _dilate_mask_with_outline_padding(
-        mask_solid,
-        outline_width_px,
-    )
-
-    # Also pad the original mask for subtraction
-    mask_uint8 = mask_solid.astype(np.uint8) * 255
-    padded_original = cv2.copyMakeBorder(mask_uint8, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
-
-    # Ring = dilated minus original (in padded space)
-    ring_mask = dilated_mask & ~(padded_original > 0)
-
-    # Use padded dimensions for mesh generation.
-    h, w = ring_mask.shape
-
-    if not np.any(ring_mask):
-        _log.debug(f"Ring mask is empty, skipping")
-        return None
-
-    ring_pixel_count = np.sum(ring_mask)
-    _log.debug(f"Ring mask: {ring_pixel_count} pixels")
-
-    layer_volume = np.broadcast_to(
-        ring_mask,
-        (outline_layers, h, w),
-    )
-    mesh = build_labeled_surface_mesh(
-        layer_volume,
-        material_id=True,
-        height_px=h,
-    )
-    if mesh is None:
-        return None
-
-    # The canonical builder emits padded pixel-lattice coordinates with a
-    # Y-up origin. Scale once into physical millimetres, then remove the same
-    # padding offset on both axes to retain the historical model alignment.
-    transform = np.eye(4)
-    transform[0, 0] = float(pixel_scale)
-    transform[1, 1] = float(pixel_scale)
-    transform[2, 2] = layer_height_mm
-    transform[0, 3] = -float(pad) * float(pixel_scale)
-    transform[1, 3] = -float(pad) * float(pixel_scale)
-    mesh.apply_transform(transform)
-
-    _log.debug(f"Generated outline mesh: {len(mesh.vertices):,} verts, {len(mesh.faces):,} faces")
-    return mesh
-
-
-def _generate_boundary_fill_mesh(
-    mesher,
-    boundary_geometry,
-    target_h: int,
-    target_w: int,
-    num_layers: int,
-    pad_pixels: int = 0,
-) -> trimesh.Trimesh | None:
-    """Generate an exact fill mesh from polygonal boundary geometry.
-    从 polygon 边界几何生成精确填充网格。
-    """
-    if boundary_geometry is None or num_layers <= 0:
-        return None
-
-    pad_pixels = max(0, int(pad_pixels))
-    padded_h = target_h + pad_pixels * 2
-    padded_w = target_w + pad_pixels * 2
-    shifted_geometry = (
-        translate(boundary_geometry, xoff=float(pad_pixels), yoff=float(pad_pixels))
-        if pad_pixels > 0
-        else boundary_geometry
-    )
-
-    fill_matrix = np.zeros((num_layers, padded_h, padded_w), dtype=int)
-    mesh = mesher.generate_mesh(
-        fill_matrix,
-        0,
-        padded_h,
-        boundary_geometry=shifted_geometry,
-        disable_material_dilation=True,
-    )
-    if mesh is not None and pad_pixels > 0:
-        mesh.apply_translation([-float(pad_pixels), -float(pad_pixels), 0.0])
-    return mesh
+    """Build a standalone full-height frame for legacy converter callers."""
+    outer = outline_pixels(outline_width_mm, pixel_scale)
+    inner = outline_pixels(inner_width_mm, pixel_scale) if inner_width_mm is not None else outer
+    envelope, pad = _dilate_mask_with_outline_padding(mask_solid, outer, inner)
+    count = max(1, round(outline_thickness_mm / layer_height_mm))
+    ring = envelope & ~np.pad(mask_solid, pad)
+    frame = RasterFrame(mask_solid, ring, pad, plan_frame_layers(count, [], through=True))
+    return frame.mesh("outline", np.diag([pixel_scale, pixel_scale, layer_height_mm, 1.]))
 
 
 def _generate_face_up_coating_mesh(
@@ -231,9 +103,7 @@ def _generate_face_up_coating_mesh(
     *,
     layer_height_mm: float,
     coating_height_mm: float,
-    outline_width_px: int,
-    boundary_geometry: BaseGeometry | None,
-    boundary_outline_geometry: BaseGeometry | None,
+    frame: RasterFrame | None,
 ) -> trimesh.Trimesh | None:
     """Cover the highest occupied layer of each column with one coating thickness."""
     roof = np.zeros(mask_solid.shape, dtype=np.int32)
@@ -242,29 +112,12 @@ def _generate_face_up_coating_mesh(
         np.copyto(roof, top, where=plane != -1)
 
     pad = 0
-    if boundary_geometry is not None:
-        body_mask = rasterize_boundary_geometry(
-            boundary_geometry, height_px=roof.shape[0], width_px=roof.shape[1],
-        )
-        roof[~body_mask] = 0
-        if boundary_outline_geometry is not None:
-            pad = outline_width_px + 1
-            roof = np.pad(roof, pad)
-            outline_mask = rasterize_boundary_geometry(
-                translate(boundary_outline_geometry, xoff=pad, yoff=pad),
-                height_px=roof.shape[0],
-                width_px=roof.shape[1],
-            )
-            roof[outline_mask] = total_layers
-    else:
-        roof[~mask_solid] = 0
-        if outline_width_px > 0:
-            dilated_mask, pad = _dilate_mask_with_outline_padding(mask_solid, outline_width_px)
-            roof = np.pad(roof, pad)
-            roof[dilated_mask & ~np.pad(mask_solid, pad)] = total_layers
+    roof[~mask_solid] = 0
+    if frame is not None:
+        pad = frame.pad
+        roof = np.pad(roof, pad)
+        roof[frame.ring] = frame.bands[-1].stop if frame.bands else 0
 
-    # Keep the main stack on its own lattice. Coincident transitions must
-    # collapse even when float multiplication and addition differ by a ULP.
     roof_mm = np.round(roof * layer_height_mm, 12)
     coat_end_mm = np.round(roof_mm + coating_height_mm, 12)
     coat_end_mm[roof == 0] = 0
@@ -379,9 +232,7 @@ def _resolve_loop_material_style(
                 material_source=ctx.get("material_source", "lut"),
             ),
         )
-        raise ValueError(
-            "Loop material identity or preview color is unavailable"
-        )
+        raise LoopMaterialError.unresolved(resolution.material_id, resolution.source)
 
     loop_info["material_name"] = resolution.material_name
     loop_info["color_rgba"] = list(resolution.rgba)
@@ -452,27 +303,28 @@ def run(ctx: dict) -> dict:
     enable_cloisonne = ctx.get("enable_cloisonne", False)
     backing_metadata = ctx["backing_metadata"]
     enable_coating = ctx.get("enable_coating", False)
-    enable_outline = ctx.get("enable_outline", False)
-    outline_width = ctx.get("outline_width", 2.0)
+    enable_outline = any(outline_widths(ctx))
     structure_mode_text = str(ctx.get("structure_mode", "") or "")
     is_double_sided = "双面" in structure_mode_text or "Double" in structure_mode_text
     free_color_set = ctx.get("free_color_set")
     add_loop = ctx.get("add_loop", False)
     loop_info = ctx.get("loop_info")
-    boundary_geometry = ctx.get("boundary_geometry")
-    boundary_coating_geometry = boundary_geometry
-    boundary_outline_geometry = None
-    boundary_outline_width_px = 0
-    boundary_pad_pixels = 0
-    if boundary_geometry is not None and enable_outline:
-        boundary_outline_width_px = max(1, int(round(outline_width / max(pixel_scale, 1e-9))))
-        boundary_coating_geometry = boundary_geometry.buffer(
-            float(boundary_outline_width_px)
-        )
-        boundary_outline_geometry = boundary_coating_geometry.difference(
-            boundary_geometry
-        )
-        boundary_pad_pixels = boundary_outline_width_px + 1
+    frame = ctx.get("raster_frame")
+    if enable_outline and frame is None and "cloisonne_outline_mesh" not in ctx:
+        frame = prepare_raster_frame(ctx, getattr(mesher, "boundary_mask", None))
+    if frame is not None:
+        footprint = frame.body
+    else:
+        footprint = mask_solid
+        if ctx.get("backing_mask") is not None:
+            footprint = footprint | ctx["backing_mask"]
+        boundary_mask = getattr(mesher, "boundary_mask", None)
+        if boundary_mask is None and ctx.get("boundary_geometry") is not None:
+            from core.mesh_generators import rasterize_boundary_geometry
+
+            boundary_mask = rasterize_boundary_geometry(ctx["boundary_geometry"], height_px=target_h, width_px=target_w)
+        if boundary_mask is not None:
+            footprint = footprint & boundary_mask
 
     loop_added = False
     outline_added = False
@@ -497,50 +349,43 @@ def run(ctx: dict) -> dict:
         if 0 <= separate_backing_color_idx < len(slot_names):
             base_aux_material_name = str(slot_names[separate_backing_color_idx])
 
-    # ========== Separate Backing Mesh ==========
-    if separate_backing:
-        _s08_t_backing = time.perf_counter()
-        _log.debug(f"Attempting to generate separate backing mesh (mat_id=-2)...")
-        try:
-            backing_mesh = mesher.generate_mesh(full_matrix, mat_id=-2, height_px=target_h, **volume_kwargs)
+    # Finish both structural parts before mutating the scene or material table.
+    backing_mesh = ctx.get("cloisonne_vector_backing_mesh")
+    if separate_backing and backing_mesh is None:
+        backing_mesh = mesher.generate_backing_mesh(full_matrix, target_h, frame=frame, **volume_kwargs)
+        if backing_mesh is not None:
+            backing_mesh.apply_transform(transform)
+        elif any(np.any((plane == -2) & footprint) for plane in full_matrix):
+            raise ValueError("Separated backing is empty after meshing")
+    outline_mesh = ctx.get("cloisonne_outline_mesh")
+    if frame is not None:
+        outline_mesh = frame.mesh("outline", transform)
+    for name, mesh in (("Backing", backing_mesh), ("Outline", outline_mesh)):
+        if mesh is None:
+            continue
+        if not len(mesh.faces):
+            raise ValueError(f"{name} has no printable faces")
+        mesh.visual.face_colors = base_aux_color
+        mesh.metadata["name"] = name
+        if name == "Backing":
+            mesh.metadata["lumina_print_role"] = "backing"
+        if base_aux_material_name:
+            mesh.metadata["bambu_material_name"] = base_aux_material_name
+        preview_colors[name] = base_aux_color
+        scene.add_geometry(mesh, node_name=name, geom_name=name)
+        valid_slot_names.append(name)
+    outline_added = outline_mesh is not None
+    if ctx.get("batch_preview") and outline_added:
+        for part, mesh in (("outline", outline_mesh), ("backing", backing_mesh)):
+            if mesh is None:
+                continue
+            preview = mesh.copy()
+            if ctx.get("bambu_face_orientation", "down") == "down":
+                preview.vertices[:, 2] = total_layers * layer_height_mm - preview.vertices[:, 2]
+                preview.invert()
+            ctx[f"preview_{part}_mesh"] = preview
 
-            _log.debug(f"Backing mesh result: {backing_mesh}")
-            if backing_mesh is not None:
-                _log.debug(f"Backing mesh vertices: {len(backing_mesh.vertices)}")
-
-            if backing_mesh is None or len(backing_mesh.vertices) == 0:
-                _log.warning("Backing mesh is empty, skipping separate backing object")
-                _log.debug(f"Continuing with other material meshes...")
-            else:
-                backing_mesh.apply_transform(transform)
-
-                backing_name = "Backing"
-                backing_mesh.visual.face_colors = base_aux_color
-                backing_mesh.metadata["name"] = backing_name
-                backing_mesh.metadata["lumina_print_role"] = "backing"
-                if base_aux_material_name:
-                    backing_mesh.metadata["bambu_material_name"] = base_aux_material_name
-                preview_colors[backing_name] = base_aux_color
-                scene.add_geometry(backing_mesh, node_name=backing_name, geom_name=backing_name)
-                valid_slot_names.append(backing_name)
-                _log.debug(
-                    "Added backing mesh as separate object",
-                    extra={
-                        "event": "s08_separate_backing_mesh_added",
-                        "separate_backing_color_id": separate_backing_color_id,
-                    },
-                )
-                _log.debug(f"Scene now has {len(scene.geometry)} geometries")
-        except S08_HANDLED_ERRORS as e:
-            _log.exception(f"Error generating backing mesh: {e}")
-            _log.debug(f"Continuing with other material meshes...")
-    else:
-        _log.debug(f"Backing merged with first layer (original behavior)")
-    if separate_backing:
-        _log.debug(f"backing: {time.perf_counter() - _s08_t_backing:.3f}s")
-
-    # ========== Cloisonné Wire Mesh ==========
-    if enable_cloisonne and backing_metadata.get("is_cloisonne"):
+    if enable_cloisonne and backing_metadata.get("is_cloisonne") and not ctx.get("cloisonne_parts_built"):
         _s08_t_wire = time.perf_counter()
         _log.debug(f"Generating cloisonné wire mesh (mat_id=-3)...")
         try:
@@ -560,7 +405,7 @@ def run(ctx: dict) -> dict:
         _log.debug(f"wire: {time.perf_counter() - _s08_t_wire:.3f}s")
 
     # ========== Free Color Mesh Extraction ==========
-    if free_color_set:
+    if free_color_set and not ctx.get("cloisonne_parts_built") and not ctx.get("free_colors_in_optical_stack"):
         _s08_t_free = time.perf_counter()
         _free_set = {c.lower() for c in free_color_set if c}
         if _free_set:
@@ -602,57 +447,6 @@ def run(ctx: dict) -> dict:
                     _log.exception(f"Error extracting free color {hex_c}: {e}")
         _log.debug(f"free_color: {time.perf_counter() - _s08_t_free:.3f}s")
 
-    # ========== Keychain Loop ==========
-    if add_loop and loop_info is not None:
-        _s08_t_loop = time.perf_counter()
-        loop_color_rgba, loop_material_name = _resolve_loop_material_style(
-            ctx,
-            loop_info,
-        )
-        loop_preview_color_added = False
-        try:
-            loop_thickness = total_layers * layer_height_mm
-            loop_mesh = create_keychain_loop(
-                width_mm=loop_info["width_mm"],
-                length_mm=loop_info["length_mm"],
-                hole_dia_mm=loop_info["hole_dia_mm"],
-                thickness_mm=loop_thickness,
-                attach_x_mm=loop_info["attach_x_mm"],
-                attach_y_mm=loop_info["attach_y_mm"],
-                angle_deg=loop_info.get("angle_deg", 0.0),
-            )
-
-            if loop_mesh is None or len(loop_mesh.vertices) == 0:
-                raise RuntimeError("Keychain loop geometry is empty")
-
-            loop_mesh.visual.face_colors = loop_color_rgba
-            loop_mesh.metadata["name"] = "Keychain_Loop"
-            loop_mesh.metadata["bambu_material_name"] = loop_material_name
-            if "Keychain_Loop" not in preview_colors:
-                preview_colors["Keychain_Loop"] = list(loop_color_rgba)
-                loop_preview_color_added = True
-            scene.add_geometry(
-                loop_mesh,
-                node_name="Keychain_Loop",
-                geom_name="Keychain_Loop",
-            )
-            valid_slot_names.append("Keychain_Loop")
-            loop_added = True
-            _log.debug("Loop added successfully")
-        except S08_HANDLED_ERRORS as exc:
-            if loop_preview_color_added:
-                preview_colors.pop("Keychain_Loop", None)
-            _log.warning(
-                "Loop creation failed; continuing without loop",
-                extra={
-                    "event": "s08_keychain_loop_creation_failed",
-                    "error_type": type(exc).__name__,
-                    "error_message": str(exc),
-                    "material_id": int(loop_info.get("color_id", -1)),
-                },
-            )
-        _log.debug(f"loop: {time.perf_counter() - _s08_t_loop:.3f}s")
-
     # ========== Coating Mesh ==========
     if enable_coating:
         _s08_t_coating = time.perf_counter()
@@ -661,51 +455,22 @@ def run(ctx: dict) -> dict:
             face_orientation = ctx.get("bambu_face_orientation") or ("double" if is_double_sided else "down")
             coat_face_up = face_orientation == "up"
             coating_pad_px = 0
-            if coat_face_up:
-                outline_width_px = boundary_outline_width_px
-                if boundary_geometry is None and enable_outline:
-                    outline_width_px = max(1, int(round(outline_width / pixel_scale)))
+            if ctx.get("cloisonne_parts_built"):
+                coating_mesh = ctx["cloisonne_coating_mesh"]
+            elif coat_face_up:
                 coating_mesh = _generate_face_up_coating_mesh(
-                    full_matrix,
-                    ctx.get("voxel_z_edges"),
-                    mask_solid,
-                    total_layers,
-                    pixel_scale,
-                    layer_height_mm=layer_height_mm,
-                    coating_height_mm=coating_height_mm,
-                    outline_width_px=outline_width_px,
-                    boundary_geometry=boundary_geometry,
-                    boundary_outline_geometry=boundary_outline_geometry,
-                )
-            elif boundary_geometry is not None:
-                coating_mesh = _generate_boundary_fill_mesh(
-                    mesher=mesher,
-                    boundary_geometry=boundary_coating_geometry,
-                    target_h=target_h,
-                    target_w=target_w,
-                    num_layers=1,
-                    pad_pixels=boundary_pad_pixels,
+                    full_matrix, ctx.get("voxel_z_edges"), footprint, total_layers, pixel_scale,
+                    layer_height_mm=layer_height_mm, coating_height_mm=coating_height_mm, frame=frame,
                 )
             else:
-                # Determine coating coverage area
-                coating_mask = mask_solid.copy()
-
-                # If outline is enabled, extend coating to cover outline area as well
-                if enable_outline:
-                    _log.debug(f"Extending coating to cover outline area (width={outline_width}mm)")
-                    outline_width_px = max(1, int(round(outline_width / pixel_scale)))
-                    coating_mask, coating_pad_px = _dilate_mask_with_outline_padding(
-                        mask_solid,
-                        outline_width_px,
-                    )
-
-                # One logical slab with its own physical thickness.
-                coating_matrix = np.where(coating_mask[np.newaxis], 0, -1)
-                coating_mesh = mesher.generate_mesh(
-                    coating_matrix,
-                    0,
-                    coating_mask.shape[0],
+                coating_mask = footprint
+                if frame is not None:
+                    coating_pad_px = frame.pad
+                    coating_mask = np.pad(footprint, frame.pad) | frame.ring
+                coating_mesh = build_labeled_surface_mesh(
+                    coating_mask[None], material_id=True, height_px=coating_mask.shape[0],
                 )
+
             if coating_mesh and len(coating_mesh.vertices) > 0:
                 if not coat_face_up:
                     coat_transform = np.diag([pixel_scale, pixel_scale, coating_height_mm, 1.0])
@@ -742,68 +507,67 @@ def run(ctx: dict) -> dict:
                 valid_slot_names.append(coating_name)
                 _log.debug("Coating added as standalone %s (%.3f mm)", coating_name, coating_height_mm)
             else:
-                _log.warning("Coating mesh empty, skipping")
+                raise ValueError("Coating mesh is empty")
         except S08_HANDLED_ERRORS as e:
-            _log.exception(f"Coating generation failed: {e}")
+            raise ValueError(f"Coating generation failed: {e}") from e
         _log.debug(f"coating: {time.perf_counter() - _s08_t_coating:.3f}s")
 
-    # ========== Outline Mesh ==========
-    if enable_outline:
-        _s08_t_outline = time.perf_counter()
+    # ========== Keychain Loop ==========
+    if add_loop and loop_info is not None:
+        _s08_t_loop = time.perf_counter()
+        loop_color_rgba, loop_material_name = _resolve_loop_material_style(
+            ctx,
+            loop_info,
+        )
+        loop_preview_color_added = False
         try:
-            outline_thickness_mm = total_layers * layer_height_mm
-            # The outline owns the body's Z span, between any exterior coats.
+            z_min, z_max = 0., total_layers * layer_height_mm
+            if ctx.get("backing_output") == "separate_project":
+                from core.keychain_attachment import model_plate_z_range
 
-            _log.debug(
-                f"Generating outline: width={outline_width}mm, "
-                f"thickness={outline_thickness_mm}mm"
+                z_min, z_max = model_plate_z_range(scene)
+            elif enable_coating and not coat_face_up and (outline_added or ctx.get("cloisonne_parts_built")):
+                z_min = -coating_height_mm
+            loop_mesh = create_keychain_loop(
+                width_mm=loop_info["width_mm"],
+                length_mm=loop_info["length_mm"],
+                hole_dia_mm=loop_info["hole_dia_mm"],
+                thickness_mm=z_max - z_min,
+                attach_x_mm=loop_info["attach_x_mm"],
+                attach_y_mm=loop_info["attach_y_mm"],
+                angle_deg=loop_info.get("angle_deg", 0.0),
             )
-            if boundary_geometry is not None:
-                outline_mesh = _generate_boundary_fill_mesh(
-                    mesher=mesher,
-                    boundary_geometry=boundary_outline_geometry,
-                    target_h=target_h,
-                    target_w=target_w,
-                    num_layers=total_layers,
-                    pad_pixels=boundary_pad_pixels,
-                )
-            else:
-                outline_mesh = _generate_outline_mesh(
-                    mask_solid=mask_solid,
-                    pixel_scale=pixel_scale,
-                    outline_width_mm=outline_width,
-                    outline_thickness_mm=outline_thickness_mm,
-                    target_h=target_h,
-                    layer_height_mm=layer_height_mm,
-                )
 
-            if outline_mesh is not None:
-                if boundary_geometry is not None:
-                    outline_transform = np.eye(4)
-                    outline_transform[0, 0] = pixel_scale
-                    outline_transform[1, 1] = pixel_scale
-                    outline_transform[2, 2] = layer_height_mm
-                    outline_mesh.apply_transform(outline_transform)
-                outline_name = "Outline"
-                outline_mesh.visual.face_colors = base_aux_color
-                outline_mesh.metadata["name"] = outline_name
-                if base_aux_material_name:
-                    outline_mesh.metadata["bambu_material_name"] = base_aux_material_name
-                preview_colors[outline_name] = base_aux_color
-                scene.add_geometry(outline_mesh, node_name=outline_name, geom_name=outline_name)
-                if ctx.get("batch_preview", False):
-                    # Capture image-space geometry before S09 mirrors and
-                    # centres the print scene. Quick previews keep using the
-                    # interactive frontend outline instead.
-                    ctx["preview_outline_mesh"] = outline_mesh.copy()
-                valid_slot_names.append(outline_name)
-                _log.debug(f"Outline added as standalone '{outline_name}' object")
-                outline_added = True
-            else:
-                _log.warning("Outline mesh is empty, skipping")
-        except S08_HANDLED_ERRORS as e:
-            _log.exception(f"Outline generation failed: {e}")
-        _log.debug(f"outline: {time.perf_counter() - _s08_t_outline:.3f}s")
+            if loop_mesh is None or len(loop_mesh.vertices) == 0:
+                raise RuntimeError("Keychain loop geometry is empty")
+
+            if z_min:
+                loop_mesh.apply_translation((0., 0., z_min))
+            loop_mesh.visual.face_colors = loop_color_rgba
+            loop_mesh.metadata["name"] = "Keychain_Loop"
+            loop_mesh.metadata["bambu_material_name"] = loop_material_name
+            if "Keychain_Loop" not in preview_colors:
+                preview_colors["Keychain_Loop"] = list(loop_color_rgba)
+                loop_preview_color_added = True
+            scene.add_geometry(
+                loop_mesh,
+                node_name="Keychain_Loop",
+                geom_name="Keychain_Loop",
+            )
+            valid_slot_names.append("Keychain_Loop")
+            loop_added = True
+            _log.debug("Loop added successfully")
+        except S08_HANDLED_ERRORS as exc:
+            if loop_preview_color_added:
+                preview_colors.pop("Keychain_Loop", None)
+            raise ValueError(f"Could not create Keychain_Loop: {exc}") from exc
+        _log.debug(f"loop: {time.perf_counter() - _s08_t_loop:.3f}s")
+
+    # Seat the loop against the completed shell, including any bed-side coating.
+    if loop_added and (outline_added or ctx.get("cloisonne_parts_built")):
+        from core.cloisonne_mesh import fit_keychain_loop
+
+        scene.geometry["Keychain_Loop"] = fit_keychain_loop(scene)
 
     ctx["scene"] = scene
     ctx["valid_slot_names"] = valid_slot_names

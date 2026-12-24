@@ -7,6 +7,22 @@ import {
 import { useConverterStore } from "../stores/converter";
 import type { PaletteEntry } from "../api/types";
 
+it("rebuilds automatic heights after hitting the floor and retains manual identity overrides", () => {
+  const palette = ["000000", "808080", "FFFFFF"].map((hex) => ({
+    matched_hex: hex, quantized_hex: hex, pixel_count: 10, percentage: 33,
+  }));
+  resetReliefState(palette);
+  const actions = useConverterStore.getState();
+  actions.setEnableRelief(true);
+  actions.updateColorHeight("#808080", 1.7);
+  actions.setHeightmapMaxHeight(0.08);
+  actions.setHeightmapMaxHeight(4);
+  const heights = useConverterStore.getState().color_height_map;
+  expect(heights["000000"]).toBeCloseTo(4);
+  expect(heights.ffffff).toBeCloseTo(0.08);
+  expect(heights["808080"]).toBeCloseTo(1.7);
+});
+
 // ========== Generators ==========
 
 /** Generate a valid 6-character hex string (lowercase) */
@@ -49,17 +65,10 @@ function resetReliefState(palette: PaletteEntry[] = []): void {
     enable_relief: false,
     palette,
     color_height_map: {},
+    manualColorHeights: null,
     heightmap_max_height: 5.0,
     enable_cloisonne: false,
   });
-}
-
-/**
- * Pure computation for mesh Z-scale ratio.
- * Mirrors InteractiveModelViewer logic: mesh.scale.z = heightMm / baseHeight.
- */
-function computeMeshScaleZ(heightMm: number, baseHeight: number): number {
-  return heightMm / baseHeight;
 }
 
 // ========== Tests ==========
@@ -195,6 +204,7 @@ describe("Relief Height Logic — Property-Based Tests", () => {
             enable_relief: false,
             palette,
             color_height_map: existingMap,
+            manualColorHeights: null,
             heightmap_max_height: 5.0,
             enable_cloisonne: false,
           });
@@ -203,53 +213,13 @@ describe("Relief Height Logic — Property-Based Tests", () => {
 
           const state = useConverterStore.getState();
 
-          // Existing map should be preserved (not overwritten)
+          // Preserve the authored value; bound the exported height to the current slider.
           for (const entry of palette) {
-            expect(state.color_height_map[entry.matched_hex]).toBe(99.9);
+            expect(state.manualColorHeights?.[entry.matched_hex]).toBe(99.9);
+            expect(state.color_height_map[entry.matched_hex]).toBe(5);
           }
         }),
         { numRuns: 50 },
-      );
-    });
-  });
-
-  /**
-   * P11: Mesh Z-scale ratio
-   * Validates: Requirements 6.3
-   *
-   * When enableRelief is true, meshScaleZ === heightMm / baseHeight
-   * (for baseHeight > 0).
-   */
-  describe("P11: meshScaleZ equals heightMm / baseHeight", () => {
-    it("scaleZ is the exact ratio of heightMm to baseHeight", () => {
-      fc.assert(
-        fc.property(
-          fc.float({ min: Math.fround(0.01), max: Math.fround(100), noNaN: true }),
-          fc.float({ min: Math.fround(0.01), max: Math.fround(100), noNaN: true }),
-          (heightMm, baseHeight) => {
-            fc.pre(baseHeight > 0);
-            fc.pre(Number.isFinite(heightMm / baseHeight));
-
-            const scaleZ = computeMeshScaleZ(heightMm, baseHeight);
-            const expected = heightMm / baseHeight;
-
-            expect(scaleZ).toBeCloseTo(expected, 10);
-          },
-        ),
-        { numRuns: 200 },
-      );
-    });
-
-    it("scaleZ is 1.0 when heightMm equals baseHeight", () => {
-      fc.assert(
-        fc.property(
-          fc.float({ min: Math.fround(0.01), max: Math.fround(100), noNaN: true }),
-          (height) => {
-            const scaleZ = computeMeshScaleZ(height, height);
-            expect(scaleZ).toBeCloseTo(1.0, 10);
-          },
-        ),
-        { numRuns: 100 },
       );
     });
   });

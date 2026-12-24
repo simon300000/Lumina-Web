@@ -168,6 +168,17 @@ afterEach(() => {
 });
 
 describe("MaterialCloudSyncPanel", () => {
+  it("lists folders that need inherited permissions", async () => {
+    vi.mocked(fetchMaterialSyncStatus).mockResolvedValue({
+      ...statusWith([]), restricted_directories: ["Brand/Red", "Brand/Blue"],
+    });
+    vi.mocked(fetchMaterialRegistryCatalog).mockImplementation(serveCatalog([]));
+    render(<MaterialCloudSyncPanel />);
+    const notice = await screen.findByText(/2 个耗材目录无法读取/);
+    expect(notice).toHaveTextContent("Brand/Red, Brand/Blue");
+    expect(notice).toHaveTextContent("恢复这些目录的父级权限继承");
+  });
+
   it("reuses the complete scoped index for repeated queries without additional catalog requests", async () => {
     const entry = makeEntry("bambu", "PLA Basic 黑色", {
       display: { brand: "Bambu Lab", material_name: "PLA Basic 黑色", material_type: "PLA" },
@@ -408,6 +419,19 @@ describe("MaterialCloudSyncPanel", () => {
     render(<MaterialCloudSyncPanel />);
     expect(await screen.findByText("Silk PETG")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /下载到本地|download/i }));
+    expect(await screen.findByTestId("material-cloud-sync-error")).toHaveTextContent(message);
+  });
+
+  it.each([
+    ["material_registry_proxy", "无法通过系统代理连接云端耗材库。请检查代理设置；如果从源码运行并使用 SOCKS 代理，请安装 httpx[socks] 后重试。"],
+    ["material_registry_network", "耗材下载连接失败，请检查网络后重试。"],
+  ])("shows the localized %s message when the catalog refresh fails", async (code, message) => {
+    render(<MaterialCloudSyncPanel />);
+    expect(await screen.findByText("Silk PETG")).toBeInTheDocument();
+    vi.mocked(fetchMaterialRegistryCatalog).mockRejectedValue({
+      response: { status: 502, data: { detail: { code, message: "server detail" } } },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /刷新云端目录/ }));
     expect(await screen.findByTestId("material-cloud-sync-error")).toHaveTextContent(message);
   });
 
@@ -1098,5 +1122,38 @@ describe("MaterialCloudSyncPanel", () => {
       expect(fetchMaterialSyncStatus).toHaveBeenCalledTimes(2);
     });
     expect(await screen.findByTestId("material-cloud-sync-success")).toHaveTextContent(/耗材版本已回滚|Material revision rolled back/i);
+  });
+
+  it("shows real contributor names on cloud material cards and omits placeholder or missing authors", async () => {
+    vi.mocked(fetchMaterialRegistryCatalog).mockImplementation(serveCatalog([
+      makeEntry("mat_named", "PLA Named", {
+        display: { brand: "Bambu Lab", material_name: "PLA Named", material_type: "PLA", contributor_name: "Cat-By-Cat" },
+      }),
+      makeEntry("mat_fallback", "PLA Provenance", {
+        display: { brand: "Bambu Lab", material_name: "PLA Provenance", material_type: "PLA" },
+        calibration_provenance: { calibrator_display_name: "大胖肥猫实测校准实验室" },
+      }),
+      makeEntry("mat_placeholder", "PLA Placeholder", {
+        display: { brand: "Bambu Lab", material_name: "PLA Placeholder", material_type: "PLA", contributor_name: "Lumina 用户" },
+      }),
+      makeEntry("mat_missing", "PLA Unattributed", {
+        display: { brand: "Bambu Lab", material_name: "PLA Unattributed", material_type: "PLA" },
+      }),
+    ]));
+
+    render(<MaterialCloudSyncPanel />);
+
+    const namedCard = (await screen.findByText("PLA Named")).closest("article")!;
+    expect(within(namedCard).getByTestId("library-card-contributor")).toHaveTextContent("Cat-By-Cat");
+    expect(within(namedCard).getByTestId("library-card-contributor")).toHaveAttribute("aria-label", expect.stringContaining("Cat-By-Cat"));
+
+    const provenanceCard = screen.getByText("PLA Provenance").closest("article")!;
+    expect(within(provenanceCard).getByTestId("library-card-contributor")).toHaveTextContent("大胖肥猫实测校准实验室");
+
+    const placeholderCard = screen.getByText("PLA Placeholder").closest("article")!;
+    expect(within(placeholderCard).queryByTestId("library-card-contributor")).not.toBeInTheDocument();
+
+    const missingCard = screen.getByText("PLA Unattributed").closest("article")!;
+    expect(within(missingCard).queryByTestId("library-card-contributor")).not.toBeInTheDocument();
   });
 });

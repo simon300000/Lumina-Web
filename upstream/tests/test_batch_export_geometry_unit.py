@@ -16,7 +16,20 @@ from PIL import Image
 from api.workers.converter_workers import worker_batch_convert_item
 from core.batch_layout import XYBBox, layout_shelf_by_row
 from utils.bambu_3mf_writer import export_scene_with_bambu_metadata
-from utils.merged_bambu_3mf_writer import MaterialSlot, MergedBambu3MFWriter, MergedItem
+from utils.merged_bambu_3mf_writer import MaterialSlot, MergedBambu3MFWriter, MergedItem, MergedWriteError
+
+
+TRACKED_RYBW_LUT = Path(__file__).parent / "fixtures/frozen_assets/luts/4c/Aliz&PLA&4色RYBW&20260211.npy"
+
+
+def _use_tracked_rybw_lut(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Resolve the catalog RYBW name to the repository's 4-colour LUT fixture."""
+    from utils.lut_manager import LUTManager
+
+    original = LUTManager.get_lut_path
+    monkeypatch.setattr(LUTManager, "get_lut_path", classmethod(
+        lambda cls, name: str(TRACKED_RYBW_LUT) if name == "bambulab - bambulab_pla_basic_rybw" else original(name)
+    ))
 
 
 def _source_artifacts(tmp_path: Path) -> tuple[Path, Path, Path]:
@@ -115,7 +128,7 @@ def test_batch_uses_complete_exported_geometry_for_placement(
     "invalid", "bad 0 0 0 1 0 0 0 1 0 0 0", "nan 0 0 0 1 0 0 0 1 0 0 0",
     "1 0 0 0 inf 0 0 0 1 0 0 0", "0 0 0 0 0 0 0 0 0 0 0 0",
 ])
-def test_unreadable_export_fails_only_its_batch_item_and_cleans_artifacts(
+def test_unreadable_export_raises_and_cleans_only_its_own_artifacts(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, transform: str,
 ) -> None:
     monkeypatch.setattr("config.TEMP_DIR", str(tmp_path))
@@ -124,13 +137,10 @@ def test_unreadable_export_fails_only_its_batch_item_and_cleans_artifacts(
     other_download = tmp_path / "existing-final.3mf"
     other_download.write_bytes(b"previous successful download")
 
-    result = _run_worker(image_path, source, glb)
+    # The worker propagates the reader's typed failure after cleaning both artifacts.
+    with pytest.raises(MergedWriteError, match="transform|footprint"):
+        _run_worker(image_path, source, glb)
 
-    assert result["threemf_path"] is None
-    assert result["preview_glb_path"] is None
-    assert result["metadata_sidecar_path"] is None
-    assert result["xy_bbox_mm"] == (0.0, 0.0)
-    assert "footprint" in result["status_msg"].lower()
     assert not source.exists()
     assert not glb.exists()
     assert not list(tmp_path.glob("batch-geometry-*"))
@@ -218,8 +228,9 @@ def test_real_batch_footprint_matches_export_across_sources(
     assert result["xy_bbox_mm"] == pytest.approx(actual, abs=1e-5)
     if image_kind == "transparent-png":
         assert actual == pytest.approx([10, 8], abs=1e-5)
-    elif mode == "vector" and not extended:
-        # Native meshing can add a narrow outline; it retains canvas scale.
+    elif mode == "vector":
+        # Native meshing, including solid translucent paint, keeps canvas
+        # scale; it can add a narrow outline.
         assert actual == pytest.approx([10, 8], abs=0.1)
     else:
         assert actual[0] > 19
@@ -242,6 +253,7 @@ def test_api_footprint_failure_keeps_successful_download_after_session_close(
     monkeypatch.setattr(s09_export_3mf, "MODELS_DIR", str(tmp_path))
     monkeypatch.setattr(s11_glb_preview, "OUTPUT_DIR", str(tmp_path))
     monkeypatch.setenv("LUMINA_RUNTIME_CACHE_DIR", str(tmp_path / "cache"))
+    _use_tracked_rybw_lut(monkeypatch)
 
     class InlinePool:
         """Run the real worker in process so only inspection can be faulted."""
@@ -264,7 +276,9 @@ def test_api_footprint_failure_keeps_successful_download_after_session_close(
         if failure_count:
             failure_count -= 1
             failed_paths.append(Path(path))
-            raise RuntimeError("injected unreadable batch footprint")
+            # Invalid item input is recoverable. Unknown runtime failures have
+            # separate HTTP 500 coverage in test_converter_batch_unit.
+            raise ValueError("injected invalid item footprint")
         return inspection(path, **kwargs)
 
     monkeypatch.setattr(merged_bambu_3mf_writer, "read_merge_source_info", failing_inspection)
@@ -338,6 +352,7 @@ def test_failed_merge_preserves_completed_models_after_session_close(
     monkeypatch.setattr(s09_export_3mf, "MODELS_DIR", str(tmp_path))
     monkeypatch.setattr(s11_glb_preview, "OUTPUT_DIR", str(tmp_path))
     monkeypatch.setenv("LUMINA_RUNTIME_CACHE_DIR", str(tmp_path / "cache"))
+    _use_tracked_rybw_lut(monkeypatch)
 
     class InlinePool:
         max_workers = 1

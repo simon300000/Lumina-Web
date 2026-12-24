@@ -1,10 +1,38 @@
+from __future__ import annotations
+
+from contextlib import contextmanager
+from hashlib import blake2s
+from pathlib import Path
+
+import errno
 import os
-import shutil
 import threading
 import time
 import uuid
-from collections.abc import Mapping
-from typing import Any, Dict, Optional
+from collections.abc import Iterator, Mapping
+from typing import TYPE_CHECKING, Any, Dict, Optional
+
+if TYPE_CHECKING:
+    from api.file_registry import FileRegistry
+
+
+@contextmanager
+def session_asset_lock(session_id: str) -> Iterator[None]:
+    """Serialize short publication, lease and cleanup transactions across API processes."""
+    from config import TEMP_DIR
+
+    directory = Path(TEMP_DIR) / ".session-asset-locks"
+    directory.mkdir(parents=True, exist_ok=True)
+    stripe = blake2s(session_id.encode(), digest_size=1).hexdigest()
+    with (directory / stripe).open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        yield
 
 
 def _snapshot_containers(value: Any, memo: dict[int, Any]) -> Any:
@@ -41,6 +69,7 @@ class SessionStore:
     支持 TTL 自动过期和临时文件清理。
     """
 
+    file_registry: FileRegistry | None = None  # Bound by the application dependency factory.
     DEFAULT_TTL: int = 1800  # 30 分钟
 
     def __init__(self, ttl: int = DEFAULT_TTL) -> None:
@@ -195,6 +224,30 @@ class SessionStore:
             if session_id in self._temp_files:
                 self._temp_files[session_id].append(path)
 
+    def update_active_with_temp_file(self, session_id: str, values: Mapping[str, Any], path: str) -> bool:
+        return self.update_active_fields(session_id, values, temp_path=path)
+
+    def update_active_fields(self, session_id: str, values: Mapping[str, Any], *,
+                             temp_path: str | None = None, retire_path: str | None = None, remove: tuple[str, ...] = ()) -> bool:
+        """Publish or clear fields atomically and optionally register a session-owned file."""
+        with self._lock:
+            self._prune_retired_locked()
+            if (
+                session_id not in self._store
+                or session_id in self._closing_sessions
+                or session_id in self._retired_sessions
+            ):
+                return False
+            for key in remove:
+                self._store[session_id].pop(key, None)
+            self._store[session_id].update(values)
+            if retire_path in self._temp_files[session_id]:
+                self._temp_files[session_id].remove(retire_path)
+            if temp_path is not None:
+                self._temp_files[session_id].append(temp_path)
+            self._renew_lease_locked(session_id)
+            return True
+
     def touch(self, session_id: str) -> float | None:
         """Renew the session lease and return the new expiry timestamp.
         续期指定 session 的租约，并返回新的过期时间戳。
@@ -209,27 +262,27 @@ class SessionStore:
                 return None
             return self._renew_lease_locked(session_id)
 
-    def close(self, session_id: str) -> int:
+    def close(self, session_id: str, *, registry: FileRegistry | None = None) -> int:
         """Close a session immediately and clean its tracked temp files.
         立即关闭指定 session，并清理其追踪的临时文件。
         """
-        return self.close_except(session_id, keep_paths=None)
+        return self.close_except(session_id, keep_paths=None, registry=registry)
 
-    def cleanup_temp_files_except(self, session_id: str, keep_paths: set[str] | None = None) -> int:
+    def cleanup_temp_files_except(self, session_id: str, keep_paths: set[str] | None = None, *, registry: FileRegistry | None = None) -> int:
         """Clean tracked temp files while preserving the session itself.
         清理追踪的临时文件，但保留 session 数据本身。
         """
-        cleaned, _ = self._cleanup_session(session_id, keep_paths=keep_paths, remove_session=False)
+        cleaned, _ = self._cleanup_session(session_id, keep_paths=keep_paths, remove_session=False, registry=registry)
         return cleaned
 
-    def close_except(self, session_id: str, keep_paths: set[str] | None = None) -> int:
+    def close_except(self, session_id: str, keep_paths: set[str] | None = None, *, registry: FileRegistry | None = None) -> int:
         """Close a session while preserving selected temp-file paths.
         关闭指定 session，并保留 keep_paths 中的临时文件路径。
         """
-        cleaned, _ = self._cleanup_session(session_id, keep_paths=keep_paths, remove_session=True)
+        cleaned, _ = self._cleanup_session(session_id, keep_paths=keep_paths, remove_session=True, registry=registry)
         return cleaned
 
-    def cleanup_expired(self) -> list[str]:
+    def cleanup_expired(self, *, registry: FileRegistry | None = None) -> list[str]:
         """Clean up expired sessions and return their IDs.
         清理过期 session，返回已清理的 session ID 列表。
         """
@@ -241,19 +294,19 @@ class SessionStore:
             ]
         cleaned_sessions: list[str] = []
         for sid in expired_candidates:
-            _, closed = self._cleanup_session(sid, keep_paths=None, remove_session=True)
+            _, closed = self._cleanup_session(sid, keep_paths=None, remove_session=True, registry=registry)
             if closed:
                 cleaned_sessions.append(sid)
         return cleaned_sessions
 
-    def clear_all(self) -> int:
+    def clear_all(self, *, registry: FileRegistry | None = None) -> int:
         """清除所有会话及其临时文件，返回清理的会话数量。"""
         with self._lock:
             self._prune_retired_locked()
             session_ids = list(self._store.keys())
         cleaned_sessions = 0
         for sid in session_ids:
-            _, closed = self._cleanup_session(sid, keep_paths=None, remove_session=True)
+            _, closed = self._cleanup_session(sid, keep_paths=None, remove_session=True, registry=registry)
             if closed:
                 cleaned_sessions += 1
         return cleaned_sessions
@@ -315,6 +368,7 @@ class SessionStore:
         session_id: str,
         keep_paths: set[str] | None = None,
         remove_session: bool = True,
+        registry: FileRegistry | None = None,
     ) -> tuple[int, bool]:
         """Run session temp-file cleanup with filesystem work outside the store lock.
         执行 session 临时文件清理，并将文件系统操作移到锁外。
@@ -329,7 +383,7 @@ class SessionStore:
             snapshot_paths = list(self._temp_files.get(session_id, []))
 
         attempted_paths = [path for path in snapshot_paths if path not in keep_paths]
-        cleaned, failed_paths = self._delete_paths(attempted_paths)
+        cleaned, failed_paths = self._delete_paths(attempted_paths, keep_paths, registry or self.file_registry)
         attempted_path_set = set(attempted_paths)
         failed_path_set = set(failed_paths)
 
@@ -367,30 +421,39 @@ class SessionStore:
 
             return cleaned, False
 
-    def _delete_paths(self, paths: list[str]) -> tuple[int, list[str]]:
-        """Delete paths outside the store lock and report failures that still exist.
-        在锁外删除路径，并报告删除失败后仍存在的路径。
-        """
-        cleaned = 0
-        failed_paths: list[str] = []
+    def _delete_paths(
+        self, paths: list[str], keep_paths: set[str], registry: FileRegistry | None,
+    ) -> tuple[int, list[str]]:
+        """Release unregistered leaves, including those inside a session directory."""
+        keep = {os.path.normcase(os.path.abspath(path)) for path in keep_paths}
 
+        def release(path: str) -> None:
+            if os.path.normcase(os.path.abspath(path)) in keep:
+                return
+            if os.path.isdir(path) and not os.path.islink(path):
+                for name in os.listdir(path):
+                    try:
+                        release(os.path.join(path, name))
+                    except FileNotFoundError:
+                        continue
+                try:
+                    os.rmdir(path)
+                except OSError as exc:
+                    if exc.errno not in (errno.ENOTEMPTY, errno.EEXIST):
+                        raise
+            elif registry is not None:
+                if not registry.unlink_if_unreferenced(path):
+                    raise OSError(f"Could not release session file {path}")
+            elif os.path.lexists(path):
+                os.remove(path)
+
+        failed = []
         for path in paths:
-            if not os.path.exists(path):
-                cleaned += 1
-                continue
-
             try:
-                if os.path.isdir(path) and not os.path.islink(path):
-                    shutil.rmtree(path)
-                else:
-                    os.remove(path)
-                cleaned += 1
+                release(path)
             except FileNotFoundError:
-                cleaned += 1
-            except (PermissionError, OSError):
-                if os.path.exists(path):
-                    failed_paths.append(path)
-                else:
-                    cleaned += 1
-
-        return cleaned, failed_paths
+                continue
+            except OSError:
+                if os.path.lexists(path):
+                    failed.append(path)
+        return len(paths) - len(failed), failed

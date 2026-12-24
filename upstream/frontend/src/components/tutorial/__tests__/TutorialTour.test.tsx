@@ -6,9 +6,11 @@ vi.mock("../../../analytics/umami", () => ({ trackLuminaEvent: vi.fn() }));
 import { trackLuminaEvent } from "../../../analytics/umami";
 import { TUTORIAL_STEPS } from "../../../data/tutorialSteps";
 import { TUTORIAL_ANCHOR_TIMEOUT_MS } from "../../../hooks/useTutorialAnchor";
+import * as i18nContext from "../../../i18n/context";
 import { translations } from "../../../i18n/translations";
 import { useTutorialStore } from "../../../stores/tutorialStore";
-import { readTutorialProgress } from "../../../utils/tutorialProgress";
+import { readTutorialProgress, writeTutorialProgress } from "../../../utils/tutorialProgress";
+import { TUTORIAL_STEP_MIN_READ_MS } from "../stepReadGate";
 import TutorialTour from "../TutorialTour";
 
 // setupTests.ts renders the Chinese copy for every t() call.
@@ -23,8 +25,8 @@ function mountAnchor(anchor: string): HTMLElement {
   return element;
 }
 
-function startTourAt(stepIndex: number) {
-  useTutorialStore.getState().startTour("manual");
+function startTourAt(stepIndex: number, trigger: "auto" | "manual" = "manual") {
+  useTutorialStore.getState().startTour(trigger);
   useTutorialStore.setState({ stepIndex });
 }
 
@@ -41,6 +43,7 @@ describe("TutorialTour", () => {
 
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
     document.querySelectorAll("[data-tutorial]").forEach((node) => node.remove());
     document.querySelectorAll('[role="dialog"]').forEach((node) => node.remove());
     vi.unstubAllGlobals();
@@ -314,5 +317,323 @@ describe("TutorialTour", () => {
     fireEvent.click(shield);
 
     expect(useTutorialStore.getState().phase).toBe("touring");
+  });
+
+  it("hides skip button in mandatory first-run mode and requires 5 independent Escape presses to skip", () => {
+    vi.useFakeTimers();
+    startTourAt(0, "auto");
+    render(<TutorialTour />);
+
+    expect(screen.queryByTestId("tutorial-skip-button")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("tutorial-escape-skip-tip")).not.toBeInTheDocument();
+
+    const advance = (ms: number) => {
+      act(() => {
+        vi.advanceTimersByTime(ms);
+      });
+    };
+
+    // 1-4 Escape presses do not close or leak hints.
+    for (let i = 0; i < 4; i += 1) {
+      act(() => {
+        fireEvent.keyDown(window, { key: "Escape" });
+      });
+      advance(150);
+    }
+    expect(useTutorialStore.getState().phase).toBe("touring");
+    expect(screen.queryByTestId("tutorial-escape-skip-tip")).not.toBeInTheDocument();
+
+    // Held Escape (repeat: true) does not count.
+    for (let i = 0; i < 6; i += 1) {
+      act(() => {
+        fireEvent.keyDown(window, { key: "Escape", repeat: true });
+      });
+      advance(40);
+    }
+    expect(useTutorialStore.getState().phase).toBe("touring");
+
+    // Non-modifier key resets count.
+    act(() => {
+      fireEvent.keyDown(window, { key: "Enter" });
+    });
+    advance(100);
+    act(() => {
+      fireEvent.keyDown(window, { key: "Escape" });
+    });
+    expect(useTutorialStore.getState().phase).toBe("touring");
+
+    // Timeout resets count.
+    advance(1300);
+    for (let i = 0; i < 4; i += 1) {
+      act(() => {
+        fireEvent.keyDown(window, { key: "Escape" });
+      });
+      advance(200);
+    }
+    expect(useTutorialStore.getState().phase).toBe("touring");
+
+    // 5th consecutive Escape within window closes and persists completion.
+    act(() => {
+      fireEvent.keyDown(window, { key: "Escape" });
+    });
+    expect(useTutorialStore.getState().phase).toBe("idle");
+    expect(readTutorialProgress()?.outcome).toBe("completed");
+    expect(trackLuminaEvent).toHaveBeenCalledWith(
+      "lumina_tutorial_skipped",
+      expect.objectContaining({ trigger: "auto", via: "escape_sequence" }),
+    );
+  });
+
+  it("shows the 5-Escape tip only on the final step in both Chinese and English", async () => {
+    mountAnchor("device-settings");
+    startTourAt(0, "auto");
+    const firstRender = render(<TutorialTour />);
+    await screen.findByTestId("tutorial-spotlight");
+    expect(screen.queryByTestId("tutorial-escape-skip-tip")).not.toBeInTheDocument();
+    firstRender.unmount();
+
+    mountAnchor("tutorial-launcher");
+    startTourAt(TUTORIAL_STEPS.length - 1, "auto");
+    const zhRender = render(<TutorialTour />);
+    const zhTip = await screen.findByTestId("tutorial-escape-skip-tip");
+    expect(zhTip).toHaveTextContent(translations.tutorial_final_esc_tip.zh);
+    zhRender.unmount();
+
+    const enSpy = vi.spyOn(i18nContext, "useI18n").mockReturnValue({
+      lang: "en",
+      t: (key: string) => translations[key]?.en ?? key,
+    });
+    try {
+      const enRender = render(<TutorialTour />);
+      const enTip = await screen.findByTestId("tutorial-escape-skip-tip");
+      expect(enTip).toHaveTextContent(translations.tutorial_final_esc_tip.en);
+      enRender.unmount();
+    } finally {
+      enSpy.mockRestore();
+    }
+  });
+
+  it("keeps normal skip and single-Escape close when manually reopened after completion", () => {
+    writeTutorialProgress("completed");
+    startTourAt(0, "manual");
+    render(<TutorialTour />);
+
+    expect(screen.getByTestId("tutorial-skip-button")).toBeInTheDocument();
+
+    act(() => {
+      fireEvent.keyDown(window, { key: "Escape" });
+    });
+
+    expect(useTutorialStore.getState().phase).toBe("idle");
+    expect(readTutorialProgress()?.outcome).toBe("completed");
+  });
+
+  it("locks Next for 5 seconds on each mandatory first-run step and blocks click and ArrowRight until unlocked", () => {
+    vi.useFakeTimers();
+    mountAnchor("device-settings");
+    mountAnchor("color-source");
+    startTourAt(0, "auto");
+    render(<TutorialTour />);
+
+    // First animation frame resolves the anchor so the card is visible.
+    act(() => {
+      vi.advanceTimersByTime(16);
+    });
+
+    const nextBtn = screen.getByTestId("tutorial-next-button");
+    expect(nextBtn).toBeDisabled();
+    expect(nextBtn).toHaveTextContent("下一步 (5s)");
+
+    // Clicking or pressing ArrowRight while locked must not advance.
+    fireEvent.click(nextBtn);
+    act(() => {
+      fireEvent.keyDown(document, { key: "ArrowRight" });
+    });
+    expect(useTutorialStore.getState().stepIndex).toBe(0);
+
+    // Tick down second-by-second.
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent("下一步 (4s)");
+    expect(screen.getByTestId("tutorial-next-button")).toBeDisabled();
+
+    act(() => {
+      vi.advanceTimersByTime(3900);
+    });
+    expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent("下一步 (1s)");
+    expect(screen.getByTestId("tutorial-next-button")).toBeDisabled();
+
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    expect(screen.getByTestId("tutorial-next-button")).toBeEnabled();
+    expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent(zh("tutorial_next"));
+
+    // Advancing to step 1 locks step 1 for a fresh 5 seconds.
+    fireEvent.click(screen.getByTestId("tutorial-next-button"));
+    expect(useTutorialStore.getState().stepIndex).toBe(1);
+    expect(screen.getByTestId("tutorial-next-button")).toBeDisabled();
+    expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent("下一步 (5s)");
+
+    // Back / ArrowLeft is never blocked, and returning to already-read step 0 stays unlocked.
+    act(() => {
+      fireEvent.keyDown(document, { key: "ArrowLeft" });
+    });
+    expect(useTutorialStore.getState().stepIndex).toBe(0);
+    expect(screen.getByTestId("tutorial-next-button")).toBeEnabled();
+
+    // Moving forward via ArrowRight works on unlocked step 0, and step 1 remains locked.
+    act(() => {
+      fireEvent.keyDown(document, { key: "ArrowRight" });
+    });
+    expect(useTutorialStore.getState().stepIndex).toBe(1);
+    expect(screen.getByTestId("tutorial-next-button")).toBeDisabled();
+  });
+
+  it("locks Done for 5 seconds on the final mandatory step in Chinese and English and keeps 5-Escape active across unlock", () => {
+    vi.useFakeTimers();
+    mountAnchor("tutorial-launcher");
+    startTourAt(TUTORIAL_STEPS.length - 1, "auto");
+    const zhRender = render(<TutorialTour />);
+    act(() => {
+      vi.advanceTimersByTime(16);
+    });
+
+    expect(screen.getByTestId("tutorial-next-button")).toBeDisabled();
+    expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent("完成 (5s)");
+
+    // Press Escape 4 times before the 5s boundary, let countdown unlock, then press the 5th Escape:
+    // unlocking Next/Done must not reset the Escape sequence tracker.
+    act(() => {
+      vi.advanceTimersByTime(4400);
+    });
+    for (let i = 0; i < 4; i += 1) {
+      act(() => {
+        fireEvent.keyDown(window, { key: "Escape" });
+      });
+      act(() => {
+        vi.advanceTimersByTime(150);
+      });
+    }
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(screen.getByTestId("tutorial-next-button")).toBeEnabled();
+    expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent(zh("tutorial_done"));
+
+    act(() => {
+      fireEvent.keyDown(window, { key: "Escape" });
+    });
+    expect(useTutorialStore.getState().phase).toBe("idle");
+    expect(readTutorialProgress()?.outcome).toBe("completed");
+    zhRender.unmount();
+
+    // English countdown formatting on the final step.
+    const enSpy = vi.spyOn(i18nContext, "useI18n").mockReturnValue({
+      lang: "en",
+      t: (key: string) => translations[key]?.en ?? key,
+    });
+    try {
+      startTourAt(TUTORIAL_STEPS.length - 1, "auto");
+      render(<TutorialTour />);
+      act(() => {
+        vi.advanceTimersByTime(16);
+      });
+      expect(screen.getByTestId("tutorial-next-button")).toBeDisabled();
+      expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent("Done (5s)");
+
+      act(() => {
+        vi.advanceTimersByTime(TUTORIAL_STEP_MIN_READ_MS);
+      });
+      expect(screen.getByTestId("tutorial-next-button")).toBeEnabled();
+      expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent(
+        translations.tutorial_done.en,
+      );
+    } finally {
+      enSpy.mockRestore();
+    }
+  });
+
+  it("pauses countdown while anchor is searching or a foreign modal suspends the tour", () => {
+    vi.useFakeTimers();
+    startTourAt(0, "auto");
+    render(<TutorialTour />);
+
+    // Anchor not mounted: card stays hidden while searching for TUTORIAL_ANCHOR_TIMEOUT_MS.
+    act(() => {
+      vi.advanceTimersByTime(TUTORIAL_ANCHOR_TIMEOUT_MS - 100);
+    });
+    expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent("下一步 (5s)");
+
+    // Anchor times out to missing -> card becomes visible -> countdown starts from full 5s.
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(screen.getByTestId("tutorial-card")).toBeVisible();
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent("下一步 (3s)");
+
+    // Foreign modal suspends the tour and pauses countdown.
+    const dialog = document.createElement("div");
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.getClientRects = () => [{} as DOMRect] as unknown as DOMRectList;
+    document.body.appendChild(dialog);
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(screen.queryByTestId("tutorial-tour")).not.toBeInTheDocument();
+
+    // Even after 10 seconds inside the modal, countdown must stay paused.
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    dialog.remove();
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(screen.getByTestId("tutorial-next-button")).toBeDisabled();
+    expect(screen.getByTestId("tutorial-next-button")).toHaveTextContent("下一步 (3s)");
+
+    // Remaining ~3 seconds complete cleanly after modal closes.
+    act(() => {
+      vi.advanceTimersByTime(3200);
+    });
+    expect(screen.getByTestId("tutorial-next-button")).toBeEnabled();
+  });
+
+  it("keeps manual replay immediately unlocked without any 5-second countdown", () => {
+    vi.useFakeTimers();
+    mountAnchor("device-settings");
+    startTourAt(0, "manual");
+    render(<TutorialTour />);
+
+    const nextBtn = screen.getByTestId("tutorial-next-button");
+    expect(nextBtn).toBeEnabled();
+    expect(nextBtn).toHaveTextContent(zh("tutorial_next"));
+
+    fireEvent.click(nextBtn);
+    expect(useTutorialStore.getState().stepIndex).toBe(1);
+  });
+
+  it("still allows interactive material-picker auto-advance during mandatory countdown", () => {
+    vi.useFakeTimers();
+    const materialsOpenIndex = TUTORIAL_STEPS.findIndex((step) => step.id === "materials-open");
+    mountAnchor("material-picker");
+    startTourAt(materialsOpenIndex, "auto");
+    render(<TutorialTour />);
+    act(() => {
+      vi.advanceTimersByTime(16);
+    });
+
+    expect(screen.getByTestId("tutorial-next-button")).toBeDisabled();
+    act(() => {
+      useTutorialStore.getState().notifyMaterialPicker(true);
+    });
+    expect(useTutorialStore.getState().stepIndex).toBe(materialsOpenIndex + 1);
   });
 });

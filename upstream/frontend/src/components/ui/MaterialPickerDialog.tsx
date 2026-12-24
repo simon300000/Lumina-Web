@@ -11,6 +11,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { StarIcon } from "@heroicons/react/24/solid";
 import {
+  useCallback,
   useEffect,
   useId,
   useImperativeHandle,
@@ -24,6 +25,7 @@ import { createPortal } from "react-dom";
 import type { SavedMaterialLibraryItem } from "../../api/types";
 import { useI18n } from "../../i18n/context";
 import { useFilamentMarket } from "../../hooks/useFilamentMarket";
+import { cleanContributorName } from "../../utils/filamentIdentity";
 import { savedMaterialIdentity } from "../../utils/libraryFilamentIdentity";
 import { LibraryBrandLogo, LibraryCardIdentity } from "./LibraryDetails";
 import CalibrationThumbnail from "./CalibrationThumbnail";
@@ -33,9 +35,13 @@ import {
   saveMaterialProfileFavorites,
 } from "../../utils/materialPickerPreferences";
 import Button from "./Button";
+import MaterialSelectionPresets from "./MaterialSelectionPresets";
 import Dropdown from "./Dropdown";
 import type { ResourceSource } from "../../api/resources";
-import ResourceCatalogPanel from "../ResourceCatalogPanel";
+import { LazyDomainBoundary } from "../LazyDomainBoundary";
+import { LazyResourceCatalogPanel, prefetchTab } from "../lazyDomains";
+import { useCloudSearchFocusHandoff } from "../../hooks/useCloudSearchFocusHandoff";
+import { useTopModalEscape } from "../../hooks/useTopModalEscape";
 import ResourceLibraryEmpty from "./ResourceLibraryEmpty";
 import TransientBanner from "./TransientBanner";
 import { useWidgetStore } from "../../stores/widgetStore";
@@ -225,6 +231,7 @@ export default function MaterialPickerDialog({
     () => new Map(materials.map((item) => [item.directory_name, item])),
     [materials],
   );
+  const [presetsOpen, setPresetsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<MaterialTypeFilter | "local">("all");
   const [brandKey, setBrandKey] = useState("all");
@@ -262,6 +269,7 @@ export default function MaterialPickerDialog({
     setStaged(initialSelectedRef.current);
     onOpenRef.current?.();
     setCatalogSource(null);
+    setPresetsOpen(false);
     setSelectionError(null);
     setResourceSuccess(null);
     setQuery(initialQueryRef.current);
@@ -284,11 +292,26 @@ export default function MaterialPickerDialog({
     };
   }, [open]);
 
+  const returnFromPresets = () => {
+    setPresetsOpen(false);
+    window.setTimeout(() => searchInputRef.current?.focus(), 0);
+  };
+
   useEffect(() => {
-    if (!cloudOpen) return;
-    const timer = window.setTimeout(() => dialogRef.current?.querySelector<HTMLInputElement>('input[type="search"]')?.focus(), 0);
-    return () => window.clearTimeout(timer);
-  }, [cloudOpen]);
+    if (open) prefetchTab("material-cloud-sync");
+  }, [open]);
+
+  const {
+    beginHandoff: beginCloudFocusHandoff,
+    onSearchInputReady: handleCloudSearchInputReady,
+  } = useCloudSearchFocusHandoff(open && cloudOpen, dialogRef);
+  const openCloudCatalog = useCallback(
+    (source: ResourceSource) => {
+      beginCloudFocusHandoff(document.activeElement);
+      setCatalogSource(source);
+    },
+    [beginCloudFocusHandoff],
+  );
 
   useEffect(() => {
     if (!showMixedConfirmation) return undefined;
@@ -298,24 +321,26 @@ export default function MaterialPickerDialog({
     return () => window.clearTimeout(focusTimer);
   }, [showMixedConfirmation]);
 
+  useTopModalEscape(open, () => {
+    if (document.querySelector("[data-resource-dialog]")) return false;
+    if (showMixedConfirmation) {
+      afterConfirmRef.current = undefined;
+      setShowMixedConfirmation(false);
+    } else if (cloudOpen) {
+      setCatalogSource(null);
+      window.setTimeout(() => searchInputRef.current?.focus(), 0);
+    } else if (presetsOpen) {
+      returnFromPresets();
+    } else {
+      onCancel();
+    }
+  });
+
   useEffect(() => {
     if (!open) return undefined;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (document.querySelector("[data-resource-dialog]")) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        if (showMixedConfirmation) {
-          afterConfirmRef.current = undefined;
-          setShowMixedConfirmation(false);
-        } else if (cloudOpen) {
-          setCatalogSource(null);
-          window.setTimeout(() => searchInputRef.current?.focus(), 0);
-        } else {
-          onCancel();
-        }
-        return;
-      }
       if (event.key !== "Tab") return;
 
       const activeContainer = showMixedConfirmation
@@ -347,7 +372,7 @@ export default function MaterialPickerDialog({
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [onCancel, open, showMixedConfirmation, cloudOpen]);
+  }, [open, showMixedConfirmation]);
 
   const stagedSet = useMemo(() => new Set(staged), [staged]);
   const groups = useMemo(
@@ -471,6 +496,11 @@ export default function MaterialPickerDialog({
   handleDoneRef.current = handleDone;
   useImperativeHandle(ref, () => ({ done: (onConfirmed) => handleDoneRef.current(onConfirmed) }), []);
 
+  const contributorOf = (profile: SavedMaterialLibraryItem) =>
+    cleanContributorName(profile.contributor_name) ??
+    cleanContributorName(identities.get(profile.directory_name)?.contributor) ??
+    "";
+
   const renderFavoriteButton = (
     profile: SavedMaterialLibraryItem,
     materialName: string,
@@ -479,7 +509,7 @@ export default function MaterialPickerDialog({
     const isFavorite = localPins.has(key);
     const reference = references[profile.directory_name];
     if (reference && typeFilter !== "local") return <ResourceActivityActions kind="materials" resource={reference} favoriteOnly />;
-    const label = `${t(isFavorite ? "community_local_unpin" : "community_local_pin")} · ${materialName}（${profile.contributor_name?.trim() || t("basic_material_picker_unknown_author")}）`;
+    const label = `${t(isFavorite ? "community_local_unpin" : "community_local_pin")} · ${materialName}（${contributorOf(profile) || t("basic_material_picker_unknown_author")}）`;
     const FavoriteIcon = isFavorite ? StarIcon : StarOutlineIcon;
     return (
       <button
@@ -551,7 +581,7 @@ export default function MaterialPickerDialog({
               <CalibrationThumbnail kind="materials" rgb={profile.estimated_rgb} display={profile.display} size="sm" />
               <span className="min-w-0 flex-1">
                 <LibraryCardIdentity {...identity} subtitle={[identity.brand, materialType, formatLayerHeightMm(profile.layer_height_mm)].filter(Boolean).join(" · ")}
-                  thumbnail={{ kind: "materials", rgb: profile.estimated_rgb, display: profile.display }} />
+                  thumbnail={{ kind: "materials", rgb: profile.estimated_rgb, display: profile.display }} showContributor={false} />
               </span>
             </span>
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
@@ -565,8 +595,10 @@ export default function MaterialPickerDialog({
                 )}
               {(profile.sync_official || profile.sync_channel === "official") ? (
                 <span>{t("mat_gradient_library_card_official")}</span>
-              ) : profile.contributor_name?.trim() ? (
-                <span className="truncate">{profile.contributor_name.trim()}</span>
+              ) : contributorOf(profile) ? (
+                <span className="truncate">
+                  {contributorOf(profile)}
+                </span>
               ) : null}
               {Number(profile.usage_total ?? 0) > 0 && (
                 <span className="tabular-nums">
@@ -632,7 +664,7 @@ export default function MaterialPickerDialog({
           <CalibrationThumbnail kind="materials" rgb={summaryProfile.estimated_rgb} display={summaryProfile.display} size="sm" />
           <div className="min-w-0 flex-1">
             <LibraryCardIdentity {...identity} subtitle={[identity.brand, materialType, formatLayerHeightSummary(displayProfiles)].filter(Boolean).join(" · ")}
-              thumbnail={{ kind: "materials", rgb: summaryProfile.estimated_rgb, display: summaryProfile.display }} />
+              thumbnail={{ kind: "materials", rgb: summaryProfile.estimated_rgb, display: summaryProfile.display }} showContributor={false} />
           </div>
           <button
             type="button"
@@ -653,7 +685,7 @@ export default function MaterialPickerDialog({
             {displayProfiles.map((profile) => {
               const selected = stagedSet.has(profile.directory_name);
               const author =
-                profile.contributor_name?.trim() ||
+                contributorOf(profile) ||
                 t("basic_material_picker_unknown_author");
               const radioLabel = formatMessage(
                 t("basic_material_picker_select_profile"),
@@ -770,7 +802,9 @@ export default function MaterialPickerDialog({
           style={{
             borderColor: "var(--surface-card-outline)",
             background: "var(--surface-panel-strong)",
-            gridTemplateRows: cloudOpen ? "auto minmax(0,1fr)" : "auto auto auto minmax(0,1fr) auto",
+            gridTemplateRows: cloudOpen
+              ? "auto minmax(0,1fr)"
+              : presetsOpen ? "auto auto minmax(0,1fr) auto" : "auto auto auto minmax(0,1fr) auto",
           }}
           onMouseDown={(event) => event.stopPropagation()}
           data-testid="material-picker-dialog"
@@ -793,18 +827,18 @@ export default function MaterialPickerDialog({
             <div className="col-span-2 row-start-2 flex min-w-0 flex-wrap items-center gap-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">
               {!cloudOpen && materials.length > 0 && <Button label={t("resources_calibrate")} onClick={calibrate} />}
               {cloudOpen ? <Button label={t("resources_back_to_picker")} onClick={returnToLocal} />
-                : materials.length > 0 && <Button label={t("resources_browse_public")} onClick={() => setCatalogSource("cloud")} />}
+                : materials.length > 0 && <Button label={t("resources_browse_public")} onClick={() => openCloudCatalog("cloud")} />}
             </div>
             <div className="col-start-2 row-start-1 sm:col-start-3">
               <CloseButton label={t("basic_material_picker_close")} onClick={onCancel} />
             </div>
           </header>
 
-          {cloudOpen ? <div className="min-h-0"><ResourceCatalogPanel kind="materials" initialSource={catalogSource ?? "cloud"} initialPersonalFilter={typeFilter === "favorites" ? "saved" : "all"} initialQuery={query} onQueryChange={setQuery} onInstalled={() => {
+          {cloudOpen ? <div className="min-h-0"><LazyDomainBoundary domain="cloudCatalog" resetKey="material-picker-cloud" variant="panel"><LazyResourceCatalogPanel kind="materials" initialSource={catalogSource ?? "cloud"} initialPersonalFilter={typeFilter === "favorites" ? "saved" : "all"} initialQuery={query} onQueryChange={setQuery} onSearchInputReady={handleCloudSearchInputReady} onInstalled={() => {
             onRetry?.();
             setResourceSuccess(t("resources_installed_pick"));
-          }} /></div> : <>
-          <div className="border-b border-slate-200/80 px-4 py-3 dark:border-slate-700/80 sm:px-6">
+          }} /></LazyDomainBoundary></div> : <>
+          {!presetsOpen && <div className="border-b border-slate-200/80 px-4 py-3 dark:border-slate-700/80 sm:px-6">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div
                 role="tablist"
@@ -886,7 +920,7 @@ export default function MaterialPickerDialog({
                 </div>
               </div>
             </div>
-          </div>
+          </div>}
 
           {/* Selected materials pinned above the list, in selection order, so
               the current palette stays visible while browsing. An empty row
@@ -941,7 +975,18 @@ export default function MaterialPickerDialog({
             )}
           </div>
 
-          <div className="grid min-h-0 md:grid-cols-[13rem_minmax(0,1fr)]">
+          {presetsOpen ? (
+            <MaterialSelectionPresets
+              catalog={materialByDirectory}
+              staged={staged}
+              catalogReady={!loading && !loadError}
+              onApply={(selection) => {
+                setStaged(selection);
+                setSelectionError(null);
+                returnFromPresets();
+              }}
+            />
+          ) : <div className="grid min-h-0 md:grid-cols-[13rem_minmax(0,1fr)]">
             <aside
               className="hidden min-h-0 flex-col border-r border-slate-200/80 dark:border-slate-700/80 md:flex"
               data-testid="material-picker-brand-sidebar"
@@ -1027,12 +1072,12 @@ export default function MaterialPickerDialog({
                     )}
                   </div>
                 ) : showEmpty ? (
-                  <ResourceLibraryEmpty kind="materials" onBrowse={setCatalogSource} onImport={importResources}
+                  <ResourceLibraryEmpty kind="materials" onBrowse={openCloudCatalog} onImport={importResources}
                     onCalibrate={calibrate} />
                 ) : showEmptyFavorites ? (
                   <div className="flex min-h-48 flex-col items-center justify-center gap-3 text-center text-sm text-slate-500 dark:text-slate-400">
                     {t("basic_material_picker_empty_favorites")}
-                    <Button label={t("community_saved_browse")} onClick={() => setCatalogSource("cloud")} />
+                    <Button label={t("community_saved_browse")} onClick={() => openCloudCatalog("cloud")} />
                   </div>
                 ) : showNoMatch ? (
                   <div
@@ -1041,7 +1086,7 @@ export default function MaterialPickerDialog({
                   >
                     <p>{t("basic_material_picker_no_match")}</p>
                     <div className="flex flex-wrap justify-center gap-2">
-                      <Button label={t("resources_browse_materials")} onClick={() => setCatalogSource("cloud")} />
+                      <Button label={t("resources_browse_materials")} onClick={() => openCloudCatalog("cloud")} />
                       <Button label={t("material_guide_create_missing")} onClick={calibrate} />
                     </div>
                   </div>
@@ -1060,7 +1105,7 @@ export default function MaterialPickerDialog({
                 )}
               </div>
             </main>
-          </div>
+          </div>}
 
           <footer
             className="border-t border-slate-200/80 px-4 py-3 dark:border-slate-700/80 sm:px-6"
@@ -1082,7 +1127,12 @@ export default function MaterialPickerDialog({
               <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
                 {t("basic_material_selected_count")}：{staged.length}
               </p>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {!trial && <Button
+                  label={t(presetsOpen ? "material_selection_presets_back" : "material_selection_presets_title")}
+                  onClick={() => presetsOpen ? returnFromPresets() : setPresetsOpen(true)}
+                  size="sm"
+                />}
                 <Button
                   label={t("basic_material_picker_deselect_all")}
                   onClick={() => setStaged([])}

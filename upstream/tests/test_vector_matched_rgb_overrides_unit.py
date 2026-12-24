@@ -30,6 +30,7 @@ import weakref
 import numpy as np
 import pytest
 from scipy.spatial import cKDTree
+from shapely import affinity
 from shapely.geometry import (
     GeometryCollection,
     LineString,
@@ -64,9 +65,7 @@ else:
     _spec.loader.exec_module(_ve)
 
 VectorAnalysis = _ve.VectorAnalysis
-apply_matched_rgb_overrides_to_analysis = getattr(
-    _ve, "apply_matched_rgb_overrides_to_analysis", None
-)
+apply_matched_rgb_overrides_to_analysis = _ve.apply_matched_rgb_overrides_to_analysis
 
 
 def test_runtime_candidate_does_not_share_a_full_canvas_oracle() -> None:
@@ -84,7 +83,11 @@ def test_runtime_candidate_does_not_share_a_full_canvas_oracle() -> None:
 def _attach_caplog(caplog: pytest.LogCaptureFixture, logger_name: str, level: int) -> logging.Logger:
     """Attach pytest's capture handler to a non-propagating Lumina logger."""
     logger = logging.getLogger(logger_name)
-    logger.addHandler(caplog.handler)
+    ancestor: logging.Logger | None = logger
+    while ancestor is not None and caplog.handler not in ancestor.handlers:
+        ancestor = ancestor.parent if ancestor.propagate else None
+    if ancestor is None:
+        logger.addHandler(caplog.handler)
     caplog.set_level(level, logger=logger_name)
     return logger
 
@@ -196,6 +199,28 @@ def _make_two_shape_analysis() -> "VectorAnalysis":
             3: [0, 0, 255, 255],
         },
     )
+
+
+def test_component_projects_one_observed_combination_of_identity_color_and_recipe():
+    analysis = _make_two_shape_analysis()
+    analysis.matched_shapes = [{**analysis.matched_shapes[0], "geometry": box(0, 0, 10, 10)}]
+    red, green, blue = (255, 0, 0), (0, 255, 0), (0, 0, 255)
+    identity = np.full((100, 100, 3), red, dtype=np.uint8)
+    identity[:, 40:75] = green
+    identity[:, 75:] = blue
+    display = identity.copy()
+    display[:, 40:] = green
+    material = np.ones((100, 100, 5), dtype=np.int32)
+    material[:, 40:] = 2
+    apply_matched_rgb_overrides_to_analysis(
+        analysis, matched_rgb=display, height_identity_rgb=identity, material_matrix=material,
+        mask_solid=np.ones((100, 100), dtype=bool), img_processor=_build_fake_img_processor(),
+        prefer_cached_material_state=True, strict=True,
+    )
+    shape = analysis.matched_shapes[0]
+    assert tuple(shape["height_identity_rgb"]) == red
+    assert tuple(shape["matched_rgb"]) == red
+    assert shape["recipe"] == [1] * 5
 
 
 def _build_grid_arrays(
@@ -524,18 +549,29 @@ def test_roi_rasterizer_matches_full_canvas_mask_exactly(geometry) -> None:
         None,
     )
     assert callable(roi_rasterizer)
+    _assert_roi_reconstructs_full_canvas(
+        geometry,
+        canvas_shape=(80, 120),
+        coord_scale=10.0,
+    )
 
+
+def _assert_roi_reconstructs_full_canvas(
+    geometry,
+    *,
+    canvas_shape: tuple[int, int],
+    coord_scale: float,
+) -> None:
     full_mask = _legacy_full_canvas_mask(
         geometry,
-        canvas_shape=(80, 120),
-        coord_scale=10.0,
+        canvas_shape=canvas_shape,
+        coord_scale=coord_scale,
     )
-    roi_result = roi_rasterizer(
+    roi_result = _ve._rasterize_geometry_roi_mask(
         geometry,
-        canvas_shape=(80, 120),
-        coord_scale=10.0,
+        canvas_shape=canvas_shape,
+        coord_scale=coord_scale,
     )
-
     if full_mask is None:
         assert roi_result is None
         return
@@ -546,38 +582,90 @@ def test_roi_rasterizer_matches_full_canvas_mask_exactly(geometry) -> None:
     np.testing.assert_array_equal(reconstructed, full_mask)
 
 
-def test_roi_rasterizer_matches_seeded_polygon_corpus_exactly() -> None:
-    roi_rasterizer = _ve._rasterize_geometry_roi_mask
-    rng = np.random.default_rng(20260730)
+_ROI_PIXEL_CANVAS = (40, 60)
 
-    for canvas_shape, coord_scale in (
-        ((7, 11), 0.75),
-        ((80, 120), 10.0),
-        ((211, 317), 25.3),
-    ):
-        for _index in range(64):
-            points = rng.uniform(
-                low=(-5.0, -4.0),
-                high=(17.0, 12.0),
-                size=(12, 2),
-            )
-            geometry = Polygon(points).convex_hull
-            full_mask = _legacy_full_canvas_mask(
-                geometry,
-                canvas_shape=canvas_shape,
+
+def _roi_degenerate_pixel_corpus() -> dict[str, object]:
+    """Rasterisation edge cases, in pixel units of a 40x60 canvas."""
+    return {
+        "donut-integer-hole": Polygon(
+            [(5, 5), (35, 5), (35, 30), (5, 30)],
+            holes=[[(12, 11), (28, 11), (28, 24), (12, 24)]],
+        ),
+        "donut-half-integer-hole": Polygon(
+            [(4.5, 4.5), (40.5, 4.5), (40.5, 33.5), (4.5, 33.5)],
+            holes=[[(12.5, 11.5), (27.5, 11.5), (27.5, 23.5), (12.5, 23.5)]],
+        ),
+        "concave-wedge": Polygon([(2, 2), (50, 20), (2, 38), (20, 20)]),
+        "sub-half-pixel-sliver": Polygon(
+            [(3, 30.1), (55, 30.2), (55, 30.5), (3, 30.4)]
+        ),
+        "needle-spike": Polygon([(10, 10), (58, 12.2), (10, 12.4), (20, 11.2)]),
+        "half-integer-box": box(10.5, 5.5, 20.5, 15.5),
+        "half-integer-triangle": Polygon([(30.5, 2.5), (45.5, 2.5), (30.5, 17.5)]),
+        "vertex-kissing-squares": MultiPolygon(
+            [box(20, 10, 30, 20), box(30, 20, 40, 30)]
+        ),
+        "vertex-kissing-triangles": MultiPolygon(
+            [
+                Polygon([(5, 5), (15, 5), (10, 10)]),
+                Polygon([(10, 10), (15, 15), (5, 15)]),
+            ]
+        ),
+        "strip-across-top-edge": Polygon(
+            [(-10, -0.4), (70, -0.4), (70, 0.6), (-10, 0.6)]
+        ),
+        "strip-across-left-edge": Polygon(
+            [(-0.6, -5), (0.3, -5), (0.3, 50), (-0.6, 50)]
+        ),
+        "partly-negative-multipolygon": MultiPolygon(
+            [box(-12, -12, -2, -2), box(-3.5, 20.5, 4.5, 24.5), box(55.5, 35.5, 70, 50)]
+        ),
+    }
+
+
+@pytest.mark.parametrize("coord_scale", [0.75, 4.0, 10.0, 25.3])
+@pytest.mark.parametrize("case", sorted(_roi_degenerate_pixel_corpus()))
+def test_roi_rasterizer_matches_degenerate_corpus_exactly(case, coord_scale) -> None:
+    """Holes, slivers, half-integer edges, kissing vertices and clipped strips.
+
+    The corpus is authored in canvas pixels and mapped back to document units.
+    Dyadic scales (4.0) map every integer and half-integer vertex back exactly.
+    Non-dyadic scales (0.75, 25.3) can land a vertex 1 ULP below an integer, which
+    truncates to the previous pixel; both rasterizers multiply ``coords *
+    coord_scale`` the same way, so they still agree and the case stays exact.
+    """
+    geometry = affinity.scale(
+        _roi_degenerate_pixel_corpus()[case],
+        xfact=1.0 / coord_scale,
+        yfact=1.0 / coord_scale,
+        origin=(0.0, 0.0),
+    )
+    _assert_roi_reconstructs_full_canvas(
+        geometry,
+        canvas_shape=_ROI_PIXEL_CANVAS,
+        coord_scale=coord_scale,
+    )
+
+
+def test_roi_rasterizer_matches_seeded_star_polygons_exactly() -> None:
+    """A compact seeded differential over non-convex star polygons."""
+    rng = np.random.default_rng(20260730)
+    angles = np.linspace(0.0, 2.0 * np.pi, 14, endpoint=False)
+    for _index in range(8):
+        centre = rng.uniform(low=(-4.0, -4.0), high=(64.0, 44.0))
+        radii = np.where(np.arange(14) % 2 == 0, 1.0, 0.35) * rng.uniform(3.0, 20.0, size=14)
+        points = np.column_stack(
+            [centre[0] + radii * np.cos(angles), centre[1] + radii * np.sin(angles)]
+        )
+        star = Polygon(points)
+        assert star.is_valid and not star.equals(star.convex_hull)
+        for coord_scale in (0.75, 10.0):
+            _assert_roi_reconstructs_full_canvas(
+                affinity.scale(star, 1.0 / coord_scale, 1.0 / coord_scale, origin=(0.0, 0.0)),
+                canvas_shape=_ROI_PIXEL_CANVAS,
                 coord_scale=coord_scale,
             )
-            roi_result = roi_rasterizer(
-                geometry,
-                canvas_shape=canvas_shape,
-                coord_scale=coord_scale,
-            )
-            assert full_mask is not None
-            assert roi_result is not None
-            y_slice, x_slice, roi_mask = roi_result
-            reconstructed = np.zeros_like(full_mask, dtype=bool)
-            reconstructed[y_slice, x_slice] = roi_mask
-            np.testing.assert_array_equal(reconstructed, full_mask)
 
 
 def test_roi_rasterizer_explicit_fully_outside_and_one_pixel_cases() -> None:
@@ -621,7 +709,8 @@ def test_roi_rasterizer_explicit_fully_outside_and_one_pixel_cases() -> None:
                     "f16c4675c94f499284775b2ad6b58d50fef14815b413bfd5b055776572c57e12",
                     "0681b0aa801f7641a8520a4e2dcccaff9cd0a70f2681b25c4195288fc8538c0f",
                     "72e8a0f88bf8a7c8c0b8c8aa922ab57f50d3a246290dd3956afd83cfd72c9b52",
-                    "3450b13c1917927aa279b2ed488a02fd6b6a6f972b6d2e23ab5011046afea13b",
+                    # This polygon spans mixed identities; its winner is an observed joint state.
+                    "d9184c8ac6089d952f2d00fae91112a46579291bc1de84ec62cd4bdda99fab93",
                     "37a81835872dfe1958661546a5cea103ae25e557e3928f87db1f564ec66f8d5b",
                     "7d7bb8171b7e959890ad1af340338dd7acb3ee2ecefc9ab53ff0d8e10957d6e1",
                     "8edbc7805e3114c1d1a12e8ec717f61b1a77d11bbfc5cd87963f1bee7cb04b69",
@@ -636,7 +725,7 @@ def test_roi_projection_matches_independent_base_shape_record_golden(
     expected_changed: int,
     expected_sha256: str,
 ) -> None:
-    """ROI records must match golden output captured from base SHA 8d26399b."""
+    """Preserve the base ROI records except for the mixed polygon corrected by joint voting."""
 
     candidate_analysis = _make_projection_reference_analysis(geometry)
     (
@@ -1032,14 +1121,8 @@ def test_packed_material_stack_vote_uses_one_numpy_code_buffer(
 
     # A former implementation split the rows into tiny chunks and accumulated
     # Python ``dict[int, int]`` entries. Across thousands of components those
-    # short-lived objects made the interpreter retain hundreds of MiB. Keep
-    # this stale knob present during the regression test to prove it is ignored.
-    monkeypatch.setattr(
-        _ve,
-        "_MATERIAL_STACK_PACK_CHUNK_ROWS",
-        2,
-        raising=False,
-    )
+    # short-lived objects made the interpreter retain hundreds of MiB; the
+    # recorded pack calls prove all rows are packed in one buffer.
     monkeypatch.setattr(
         _ve,
         "_pack_material_stacks_uint64",
@@ -1061,9 +1144,7 @@ def test_packed_material_stack_vote_uses_one_numpy_code_buffer(
     np.testing.assert_array_equal(actual_counts, expected_counts)
 
 
-def test_packed_material_stack_vote_stays_numpy_on_high_cardinality(
-    monkeypatch,
-) -> None:
+def test_packed_material_stack_vote_stays_numpy_on_high_cardinality() -> None:
     stacks = np.asarray(
         [
             [0, 0],
@@ -1072,12 +1153,6 @@ def test_packed_material_stack_vote_stays_numpy_on_high_cardinality(
             [1, 1],
         ],
         dtype=np.int8,
-    )
-    monkeypatch.setattr(
-        _ve,
-        "_MATERIAL_STACK_PACK_MAX_UNIQUE",
-        2,
-        raising=False,
     )
 
     expected_rows, expected_counts = np.unique(
@@ -1135,10 +1210,6 @@ def test_material_stack_vote_falls_back_exactly_when_uint64_would_overflow() -> 
     np.testing.assert_array_equal(actual_counts, expected_counts)
 
 
-@pytest.mark.skipif(
-    apply_matched_rgb_overrides_to_analysis is None,
-    reason="apply_matched_rgb_overrides_to_analysis not yet implemented",
-)
 class TestApplyMatchedRgbOverrides:
     """Verify ``apply_matched_rgb_overrides_to_analysis`` propagates a
     ``cache.matched_rgb`` mutation back into ``analysis.matched_shapes``.
@@ -1704,7 +1775,7 @@ class TestRunVectorBranchWiring:
 
     校验 ``_run_vector_branch`` 把 ``matched_rgb_path`` / ``mask_solid_path``
     透传给 ``apply_matched_rgb_overrides_to_analysis``，确保生产环境真的
-    会调用我们的修复函数。
+    会调用该修复函数。
     """
 
     def _patch_dependencies(
@@ -1887,6 +1958,7 @@ class TestRunVectorBranchWiring:
         assert "height_identity_rgb" in kwargs
         assert "mask_solid" in kwargs
         assert "material_matrix" in kwargs
+        assert kwargs["mask_supersample"] == _ve._MASK_SUPERSAMPLE
         # These arrays come from the preview cache, which is currently built
         # at 10 px/mm even when the generate request uses another SVG density.
         assert kwargs["pixels_per_mm"] == 10.0
@@ -2310,3 +2382,128 @@ class TestRunVectorBranchWiring:
             if record.levelno >= logging.INFO
         )
         assert all(not record.getMessage().lstrip().startswith("[") for record in caplog.records)
+
+
+def test_supersampled_override_projection_preserves_thin_compound_strokes_next_to_fills() -> None:
+    """Thin compound sub-polygons next to adjacent fills must use the preview
+    cache's supersampled pixel alignment rather than truncating vertices.
+    """
+    bg = box(0.0, 0.0, 10.0, 10.0)
+    # y_px in [30.8, 31.2]: falls strictly between row 30 (30.5) and row 31 (31.5)
+    # center sub-cells; int32 truncation would land it onto row 30/31 green fill.
+    stroke_a = box(1.0, 3.08, 9.0, 3.12)
+    # y_px in [50.8, 52.8]: hits only rows 51..52 in preview cache, while int32
+    # truncation would also include row 50 green fill.
+    stroke_b = box(1.0, 5.08, 9.0, 5.28)
+    compound_stroke = MultiPolygon([stroke_a, stroke_b])
+
+    img_processor = _build_fake_img_processor()
+    analysis = VectorAnalysis(
+        shape_data=[],
+        clipped_shapes=[
+            {"geometry": bg, "color": (0, 255, 0)},
+            {"geometry": compound_stroke, "color": (255, 0, 0)},
+        ],
+        matched_shapes=[
+            {
+                "geometry": bg,
+                "color": (0, 255, 0),
+                "matched_rgb": (0, 255, 0),
+                "lut_idx": 2,
+                "recipe": [2, 2, 2, 2, 2],
+            },
+            {
+                "geometry": compound_stroke,
+                "color": (255, 0, 0),
+                "matched_rgb": (255, 0, 0),
+                "lut_idx": 1,
+                "recipe": [1, 1, 1, 1, 1],
+            },
+        ],
+        silhouette=None,
+        scale_factor=1.0,
+        bbox=(0.0, 0.0, 10.0, 10.0),
+        color_conf={"slots": ["W", "R", "G", "B"], "preview": {}},
+        slot_names=["W", "R", "G", "B"],
+        num_channels=4,
+        num_layers=5,
+        preview_colors={
+            0: [255, 255, 255, 255],
+            1: [255, 0, 0, 255],
+            2: [0, 255, 0, 255],
+            3: [0, 0, 255, 255],
+        },
+    )
+
+    vp = _ve.VectorProcessor.__new__(_ve.VectorProcessor)
+    vp.img_processor = img_processor
+    vp.color_mode = "5-Color Extended"
+    cache = vp.build_preview_cache(analysis, pixels_per_mm=10.0)
+
+    # Confirm default mask_supersample=1 still reproduces legacy neighbor steal.
+    legacy_analysis = copy.deepcopy(analysis)
+    legacy_changed = apply_matched_rgb_overrides_to_analysis(
+        legacy_analysis,
+        matched_rgb=cache["matched_rgb"],
+        height_identity_rgb=cache["height_identity_rgb"],
+        material_matrix=cache["material_matrix"],
+        mask_solid=cache["mask_solid"],
+        img_processor=img_processor,
+        pixels_per_mm=10.0,
+        strict=True,
+    )
+    assert legacy_changed >= 1
+    assert any(
+        tuple(s["matched_rgb"]) == (0, 255, 0)
+        and s["geometry"].centroid.y < 4.0
+        for s in legacy_analysis.matched_shapes
+    )
+
+    # With _MASK_SUPERSAMPLE alignment, unedited strokes remain intact.
+    aligned_analysis = copy.deepcopy(analysis)
+    aligned_changed = apply_matched_rgb_overrides_to_analysis(
+        aligned_analysis,
+        matched_rgb=cache["matched_rgb"],
+        height_identity_rgb=cache["height_identity_rgb"],
+        material_matrix=cache["material_matrix"],
+        mask_solid=cache["mask_solid"],
+        img_processor=img_processor,
+        pixels_per_mm=10.0,
+        strict=True,
+        mask_supersample=_ve._MASK_SUPERSAMPLE,
+    )
+    assert aligned_changed == 0
+
+    # Editing only rows 51..52 in matched_rgb cleanly recolors stroke_b without
+    # picking up surrounding row 50/53 green pixels or altering stroke_a.
+    edited_rgb = cache["matched_rgb"].copy()
+    edited_material = cache["material_matrix"].copy()
+    edited_rgb[51:53, 10:91] = [0, 0, 255]
+    edited_material[51:53, 10:91] = [3, 3, 3, 3, 3]
+    edited_analysis = copy.deepcopy(analysis)
+    edited_changed = apply_matched_rgb_overrides_to_analysis(
+        edited_analysis,
+        matched_rgb=edited_rgb,
+        height_identity_rgb=cache["height_identity_rgb"],
+        material_matrix=edited_material,
+        mask_solid=cache["mask_solid"],
+        img_processor=img_processor,
+        pixels_per_mm=10.0,
+        strict=True,
+        prefer_cached_material_state=True,
+        mask_supersample=_ve._MASK_SUPERSAMPLE,
+    )
+    assert edited_changed == 1
+    blue_shapes = [
+        s for s in edited_analysis.matched_shapes
+        if tuple(s["matched_rgb"]) == (0, 0, 255)
+    ]
+    red_shapes = [
+        s for s in edited_analysis.matched_shapes
+        if tuple(s["matched_rgb"]) == (255, 0, 0)
+    ]
+    assert len(blue_shapes) == 1
+    assert blue_shapes[0]["geometry"].centroid.y > 4.5
+    assert len(red_shapes) == 1
+    assert red_shapes[0]["geometry"].centroid.y < 4.0
+

@@ -11,21 +11,31 @@ S11 — GLB 3D 预览导出。
 - generate_empty_bed_glb: 空热床 GLB
 """
 
+from __future__ import annotations
+
 from core.task_cancellation import check_task_cancelled
 from api.structured_logging import get_logger
+from collections.abc import Callable
 from functools import lru_cache
 import os
 import time
-from typing import Optional
+from types import ModuleType
+from typing import TYPE_CHECKING, Optional
 
 import cv2
 import numpy as np
-import trimesh
-from trimesh.visual.material import PBRMaterial
 
 from config import PrinterConfig, OUTPUT_DIR, BedManager
+from core.manifold_compat import (
+    compose_cross_sections,
+    compose_manifolds,
+    cross_section_even_odd,
+)
 from core.print_layers import resolve_layer_height_mm
 from core.naming import generate_preview_filename
+
+if TYPE_CHECKING:
+    import trimesh
 
 _log = get_logger(__name__)
 
@@ -35,23 +45,23 @@ _log = get_logger(__name__)
 # ---------------------------------------------------------------------------
 #
 # ``LUMINA_GLB_KERNEL`` selects the per-color extrusion backend used by the
-# S11 segmented-GLB preview. Default is the faster rasterio + manifold3d
+# S11 segmented-GLB preview. Default is the faster lumina-kernels + manifold3d
 # backend, which is the measured preview-performance baseline. Missing native
 # deps or runtime v2 failures fall back to the long-standing Shapely v1 path
 # (RLE -> shapely_box -> unary_union -> trimesh.creation.extrude_polygon).
 # Operators can still force ``v1`` to pin the proven path.
 # 该开关用于选择 GLB 分色预览的 mesh kernel。默认走已经作为性能基准的
-# rasterio + manifold3d v2；缺依赖或运行失败时回退旧 Shapely v1。需要锁定
+# lumina-kernels + manifold3d v2；缺依赖或运行失败时回退旧 Shapely v1。需要锁定
 # 旧路径时可显式设置 ``v1``。
 #
 # Allowed values (case-insensitive, leading/trailing whitespace stripped):
 #     - ``""`` / unset                         -> attempt v2, fallback to v1 (default)
 #     - ``v1`` / ``shapely``                   -> ``shapely_v1``
-#     - ``v2`` / ``rasterio_manifold3d``       -> attempt v2, fallback to v1
+#     - ``v2`` / ``native_v2``                 -> attempt v2, fallback to v1
 #     - ``auto``                               -> attempt v2 if importable,
 #                                                 silently fallback otherwise
 #
-# Setting this env var is the *only* supported way to toggle the kernel; we
+# Setting this env var is the *only* supported way to toggle the kernel; I
 # keep no Python-level mutable global so process-pool workers inherit the
 # choice via env automatically (see api/routers/converter/async_glb.py).
 _KERNEL_ENV_VAR = "LUMINA_GLB_KERNEL"
@@ -165,7 +175,7 @@ def extract_color_contours(
 
 
 def _resolve_kernel_choice() -> str:
-    """Return the requested kernel id: 'shapely_v1', 'rasterio_manifold3d', or 'auto'.
+    """Return the requested kernel id: 'shapely_v1', 'native_v2', or 'auto'.
 
     Reads the env var fresh on every call so tests can monkeypatch
     ``os.environ`` without restarting the process. The result is intentionally
@@ -179,8 +189,8 @@ def _resolve_kernel_choice() -> str:
         return "auto"
     if raw in {"v1", "shapely", "shapely_v1"}:
         return "shapely_v1"
-    if raw in {"", "v2", "rasterio_manifold3d", "rasterio+manifold3d"}:
-        return "rasterio_manifold3d"
+    if raw in {"", "v2", "native_v2", "rasterio_manifold3d", "rasterio+manifold3d"}:
+        return "native_v2"
     _log.warning(
         "Unknown LUMINA_GLB_KERNEL value, falling back to shapely_v1",
         extra={
@@ -194,7 +204,7 @@ def _resolve_kernel_choice() -> str:
 
 
 # Cache of "did v2 import succeed" — a single failed import per process is
-# enough; we don't keep retrying on every call. ``None`` means not yet
+# enough; I don't keep retrying on every call. ``None`` means not yet
 # probed; ``True`` / ``False`` is the cached outcome.
 _V2_IMPORT_OK: Optional[bool] = None
 _V2_IMPORT_ERROR: Optional[str] = None
@@ -214,16 +224,16 @@ _V2_REQUESTED_UNAVAILABLE_LOGGED: bool = False
 
 
 @lru_cache(maxsize=1)
-def _get_v2_mesh_kernel_modules():
-    """Return cached optional modules used by the v2 mesh builder."""
-    from rasterio.features import shapes as rio_shapes
+def _get_v2_mesh_kernel_modules() -> tuple[Callable[..., tuple[np.ndarray, np.ndarray, np.ndarray]], ModuleType]:
+    """Return cached native modules used by the v2 mesh builder."""
+    from lumina_kernels import trace_mask
     import manifold3d as m3d
 
-    return rio_shapes, m3d
+    return trace_mask, m3d
 
 
 def _v2_available(log_warning: bool = True) -> bool:
-    """Return True if the v2 stack (``rasterio.features`` + ``manifold3d``) imports.
+    """Return True if the v2 stack (``lumina_kernels.trace_mask`` + ``manifold3d``) imports.
 
     Probed once per process and cached. By default, failures are logged at
     WARNING with the import error so operators can see why an environment
@@ -237,8 +247,7 @@ def _v2_available(log_warning: bool = True) -> bool:
     if _V2_IMPORT_OK is not None:
         return _V2_IMPORT_OK
     try:
-        import rasterio.features  # noqa: F401
-        import manifold3d  # noqa: F401
+        _get_v2_mesh_kernel_modules()
     except Exception as exc:  # noqa: BLE001 — import probe, broad on purpose
         _V2_IMPORT_OK = False
         _V2_IMPORT_ERROR = f"{type(exc).__name__}: {exc}"
@@ -314,6 +323,8 @@ def _create_preview_mesh(
     Returns:
         trimesh.Trimesh: Simplified preview mesh, downsampled for large models.
     """
+    import trimesh
+
     height, width = matched_rgb.shape[:2]
     total_pixels = width * height
 
@@ -512,11 +523,11 @@ def _build_color_extruded_mesh_shapely_v1(
     完全等效（相同占地与高度），但挤出通常使用 20–100 倍更少的顶点和面。
 
     Implementation note / 实现说明:
-        We build the mask's pixel-corner polygon by run-length-encoding each
+        I build the mask's pixel-corner polygon by run-length-encoding each
         row into unit-tall rectangles and unioning them with Shapely's
         ``unary_union``. RLE keeps the object count to O(N_runs) which for
         typical color-layer masks is 10–100× smaller than N_pixels, so the
-        union stays fast even for ~300k-pixel previews. We deliberately do
+        union stays fast even for ~300k-pixel previews. I deliberately do
         NOT use ``cv2.findContours`` here: it traces pixel CENTERS, which
         collapse 1-pixel-thin strips into degenerate zero-area lines.
         通过逐行 RLE + Shapely ``unary_union`` 构造像素角点级精度的多边形。
@@ -534,6 +545,8 @@ def _build_color_extruded_mesh_shapely_v1(
     Returns:
         trimesh.Trimesh or None: Generated mesh, or None if mask has no True pixels.
     """
+    import trimesh
+
     from shapely.geometry import box as shapely_box
     from shapely.ops import unary_union
 
@@ -612,42 +625,11 @@ def _build_color_extruded_mesh_v2(
     assign_face_colors: bool = True,
     component_compose_chunk_size: int | None = None,
 ) -> Optional[trimesh.Trimesh]:
-    """Build an extruded Trimesh using rasterio polygonize + manifold3d extrude.
-    使用 rasterio polygonize + manifold3d 挤出构建 Trimesh（v2 路径）。
+    """Trace four-connected pixel corners and extrude each color with manifold3d.
 
-    Geometric semantics are identical to ``_build_color_extruded_mesh_shapely_v1``:
-    pixel-corner polygons (NOT pixel-center, unlike ``cv2.findContours``),
-    interior holes preserved, 1-px strips and isolated pixels kept. The
-    measured speedup vs v1 on representative reference-image masks is in
-    ``progress/glb-preview-mesh-library-spike.md``. The dispatcher now uses
-    this v2 path by default and falls back to v1 on import/runtime failure;
-    set ``LUMINA_GLB_KERNEL=v1`` only when the older path must be pinned.
-
-    On any failure (import error, geometry error, manifold construction
-    error) this helper returns ``None``; the dispatcher in
-    ``_build_color_extruded_mesh`` then transparently falls back to v1.
-    几何语义与 v1 完全一致；任何失败都返回 None，由调度器回退到 v1。
-
-    Precondition:
-        ``mask`` MUST be a strict 0/1 boolean grid (``dtype=bool``). With
-        this precondition, ``rasterio.features.shapes(connectivity=4)``
-        cannot produce sub-pixel degenerate rings — the smallest possible
-        output is a 1×1-pixel square at pixel-corner coordinates — so this
-        helper does NOT need the ``min_area=1e-4`` filter that
-        ``_build_color_extruded_mesh_shapely_v1`` runs via
-        ``_iter_valid_polygons``. If a future caller relaxes this and
-        passes a non-bool raster (uint8 grayscale, nodata-valued float,
-        etc.), manifold3d may receive a degenerate ring and raise a
-        ``RuntimeError`` at ``CrossSection.extrude``; that path is already
-        guarded by the per-component atomicity contract (the whole color
-        aborts to None, dispatcher falls back to v1), so behaviour stays
-        safe — only correctness of the v2 fast path would silently
-        degrade.
-        前提：``mask`` 必须是严格 0/1 bool 数组。该前提下 rasterio 的
-        connectivity=4 polygonize 不会输出退化环，因此本函数不需要
-        v1 的 ``min_area`` 过滤。若未来允许非 bool 输入，由 per-component
-        atomicity 兜底（整色 abort + dispatcher fallback v1），不会爆炸，
-        但 v2 快路径的覆盖率会下降。
+    The native tracer groups closed shell and hole rings per polygon. Flipping
+    Y during tracing maps image-up to world-up. A failed component invalidates
+    the entire color so the dispatcher can retry it with Shapely V1.
 
     Args:
         mask (np.ndarray): (H, W) bool array of pixels belonging to this color.
@@ -661,15 +643,17 @@ def _build_color_extruded_mesh_v2(
     Returns:
         trimesh.Trimesh or None: Generated mesh, or None on empty mask / failure.
     """
+    import trimesh
+
     if not np.any(mask):
         return None
 
-    mask_arr = np.asarray(mask, dtype=bool)
+    mask_arr = np.ascontiguousarray(mask, dtype=bool)
     if mask_arr.ndim != 2:
         return None
 
     try:
-        rio_shapes, m3d = _get_v2_mesh_kernel_modules()
+        trace_mask, m3d = _get_v2_mesh_kernel_modules()
     except Exception as exc:  # noqa: BLE001 — import-level fallback signal
         _log.warning(
             "v2 kernel import failed",
@@ -681,36 +665,18 @@ def _build_color_extruded_mesh_v2(
         )
         return None
 
-    h = mask_arr.shape[0]
-    # rasterio.features.shapes returns each connected component's outer ring
-    # plus its interior hole rings, already grouped per component. We don't
-    # need an O(N²) hole-pairing loop because the grouping comes for free.
-    # rasterio 已按 component 聚合外环 + 孔洞环，无需手写 O(N²) 配对。
     components: list[list[np.ndarray]] = []
     try:
-        for geom, val in rio_shapes(
-            mask_arr.astype(np.uint8), mask=mask_arr, connectivity=4
-        ):
-            if val != 1:
-                continue
-            rings = geom.get("coordinates") or []
-            if not rings:
-                continue
-            contours: list[np.ndarray] = []
-            for ring in rings:
-                arr = np.asarray(ring, dtype=np.float64)
-                if len(arr) >= 2 and np.allclose(arr[0], arr[-1]):
-                    arr = arr[:-1]
-                if len(arr) < 3:
-                    continue
-                # Flip Y so world-up == image-up, matching v1's convention.
-                arr[:, 1] = float(h) - arr[:, 1]
-                contours.append(arr)
-            if contours:
-                components.append(contours)
-    except Exception as exc:  # noqa: BLE001 — rasterio runtime failure
+        xy, ring_offsets, polygon_offsets = trace_mask(mask_arr, flip_y=True)
+        for start, stop in zip(polygon_offsets[:-1], polygon_offsets[1:]):
+            # CrossSection closes each ring itself. Drop the repeated endpoint.
+            components.append([
+                xy[ring_offsets[i]:ring_offsets[i + 1] - 1]
+                for i in range(start, stop)
+            ])
+    except Exception as exc:  # noqa: BLE001 — trace_mask runtime failure
         _log.warning(
-            "rasterio.features.shapes failed",
+            "lumina_kernels.trace_mask failed",
             extra={
                 "event": "glb_kernel_v2_polygonize_failed",
                 "error_type": type(exc).__name__,
@@ -727,32 +693,28 @@ def _build_color_extruded_mesh_v2(
     try:
         chunk_size = int(component_compose_chunk_size or 0)
         if len(components) == 1:
-            combined_cs = m3d.CrossSection(components[0], m3d.FillRule.EvenOdd)
+            combined_cs = cross_section_even_odd(m3d, components[0])
             combined = combined_cs.extrude(extrude_h)
         elif chunk_size > 1 and chunk_size < len(components):
             manifolds = []
             for start in range(0, len(components), chunk_size):
                 group = components[start : start + chunk_size]
                 if len(group) == 1:
-                    cs = m3d.CrossSection(group[0], m3d.FillRule.EvenOdd)
+                    cs = cross_section_even_odd(m3d, group[0])
                 else:
-                    cs = m3d.CrossSection.compose(
-                        [
-                            m3d.CrossSection(contours, m3d.FillRule.EvenOdd)
-                            for contours in group
-                        ]
+                    cs = compose_cross_sections(
+                        m3d,
+                        [cross_section_even_odd(m3d, contours) for contours in group],
                     )
                 man = cs.extrude(extrude_h)
                 if man.is_empty():
                     raise RuntimeError("CrossSection chunk extrude returned empty")
                 manifolds.append(man)
-            combined = m3d.Manifold.compose(manifolds)
+            combined = compose_manifolds(m3d, manifolds)
         else:
-            combined_cs = m3d.CrossSection.compose(
-                [
-                    m3d.CrossSection(contours, m3d.FillRule.EvenOdd)
-                    for contours in components
-                ]
+            combined_cs = compose_cross_sections(
+                m3d,
+                [cross_section_even_odd(m3d, contours) for contours in components],
             )
             combined = combined_cs.extrude(extrude_h)
         if not combined.is_empty():
@@ -764,7 +726,7 @@ def _build_color_extruded_mesh_v2(
         manifolds = []
         for component_idx, contours in enumerate(components):
             try:
-                cs = m3d.CrossSection(contours, m3d.FillRule.EvenOdd)
+                cs = cross_section_even_odd(m3d, contours)
                 man = cs.extrude(extrude_h)
             except Exception as exc:  # noqa: BLE001 — per-component boundary guard
                 # Atomicity contract: a single bad component is enough to
@@ -815,7 +777,7 @@ def _build_color_extruded_mesh_v2(
             return None
 
         try:
-            combined = m3d.Manifold.compose(manifolds)
+            combined = compose_manifolds(m3d, manifolds)
             mesh_data = combined.to_mesh()
         except Exception as exc:  # noqa: BLE001
             _log.warning(
@@ -843,6 +805,8 @@ def _build_color_extruded_mesh_v2(
 
 
 def _sort_mesh_vertices_spatially_for_gzip(mesh: trimesh.Trimesh) -> trimesh.Trimesh:
+    import trimesh
+
     vertices = np.asarray(mesh.vertices, dtype=np.float64)
     faces = np.asarray(mesh.faces, dtype=np.int64)
     if len(vertices) == 0 or len(faces) == 0:
@@ -958,7 +922,7 @@ def _build_color_extruded_mesh(
     """
     requested = _resolve_kernel_choice()
     use_v2 = False
-    if requested == "rasterio_manifold3d":
+    if requested == "native_v2":
         # Explicit v2 request: surface a WARNING when v2 is unavailable so
         # operators see why the env value got ignored. Latch it to once-per-
         # process so a single multi-colour preview does not produce one
@@ -994,7 +958,7 @@ def _build_color_extruded_mesh(
         )
         if mesh is not None:
             return mesh
-        # v2 explicitly returned None on a non-empty mask: fall back so we
+        # v2 explicitly returned None on a non-empty mask: fall back so I
         # never lose a per-color mesh on a transient v2 failure.
         # v2 在非空 mask 上返回 None 视为运行时失败，回退到 v1，避免预览丢色。
         if np.any(mask):
@@ -1033,6 +997,9 @@ def _assign_mesh_material_rgba(
     *,
     material_name: str,
 ) -> None:
+    import trimesh
+    from trimesh.visual.material import PBRMaterial
+
     mesh.visual = trimesh.visual.TextureVisuals(
         material=PBRMaterial(
             name=material_name,
@@ -1068,6 +1035,8 @@ def _concatenate_layered_mesh_parts(
     metadata: dict,
 ) -> trimesh.Trimesh | None:
     """Concatenate independently coloured parts without merging vertex ranges."""
+
+    import trimesh
 
     if not parts:
         return None
@@ -1333,6 +1302,8 @@ def _build_preview_canvas_bounds_mesh(
     """Build an invisible full-canvas bounds anchor for frontend overlay placement.
     构建不可见的完整画布 bounds 锚点，用于前端叠线对齐。
     """
+    import trimesh
+
     if width <= 0 or height <= 0 or pixel_scale <= 0:
         return None
 
@@ -1372,6 +1343,8 @@ def generate_empty_bed_glb(
     Returns:
         str: Path to GLB file, or None on failure.
     """
+    import trimesh
+
     try:
         # Lazy import: _create_bed_mesh lives in converter.py until P06 is wired
         from core.converter import _create_bed_mesh
@@ -1397,6 +1370,7 @@ def generate_segmented_glb(
     max_meshes: int = 128,
     *,
     outline_mesh: trimesh.Trimesh | None = None,
+    backing_part: trimesh.Trimesh | None = None,
     total_layers: int = 25,
 ) -> Optional[str]:
     """Generate a color-segmented GLB with a bounded scene-node contract.
@@ -1438,12 +1412,12 @@ def generate_segmented_glb(
             ``OUTPUT_DIR``). Sharing one process-global path across concurrent
             sessions overwrites peer GLBs on disk and surfaces as a 3D preview
             cross-session contamination bug; see
-            ``progress/glb-internals-audit-2026-04-30.md``.
+            ``tests/test_naming_unit.py``.
             必填。调用方必须传入会话隔离、不会冲突的路径（通常由
             ``core.naming.generate_segmented_glb_filename`` 拼 接
             ``OUTPUT_DIR`` 得到）。共用同一进程级路径会跨会话覆写彼此的 GLB，
             表现为“3D 预览串联”；详见
-            ``progress/glb-internals-audit-2026-04-30.md``。
+            ``tests/test_naming_unit.py``。
         max_meshes (int): Default retained-colour limit before low-frequency
             colours are merged when no cache override is present (default 128).
 
@@ -1468,6 +1442,8 @@ def generate_segmented_glb(
         ``cache`` 本身属于单个会话，因此该写入不会跨会话，但调用方
         不能把入参当作只读。
     """
+    import trimesh
+
     check_task_cancelled()
     if cache is None:
         return None
@@ -1499,7 +1475,7 @@ def generate_segmented_glb(
         backing_mask = None
 
     # Honour per-session override before the merge step. Anything below
-    # the function default is ignored — we never want to merge MORE than
+    # the function default is ignored — I never want to merge MORE than
     # the caller-provided default (which is sized to a known-good upper
     # bound for three.js perf). Anything above bumps the cap so newly
     # added colours from edit endpoints survive into the segmented GLB.
@@ -1668,7 +1644,7 @@ def generate_segmented_glb(
             material_scale_transform[2, 2] = material_layer_height_mm
         _t_mask_build = 0.0
         requested_kernel = _resolve_kernel_choice()
-        use_material_color = requested_kernel in {"rasterio_manifold3d", "auto"}
+        use_material_color = requested_kernel in {"native_v2", "auto"}
         for code_idx, code in enumerate(unique_codes):
             check_task_cancelled()
             r = int((code >> 16) & 0xFF)
@@ -1802,7 +1778,7 @@ def generate_segmented_glb(
         check_task_cancelled()
         _t = time.perf_counter()
         backing_source_mask = backing_mask if backing_mask is not None else mask_solid
-        backing_mesh = _build_backing_plate_mesh(
+        backing_mesh = backing_part if backing_part is not None else _build_backing_plate_mesh(
             mask_solid=backing_source_mask,
             height=height,
             pixel_scale=pixel_scale,
@@ -1840,7 +1816,7 @@ def generate_segmented_glb(
         _t = time.perf_counter()
         glb_path = output_path
         export_kwargs = {}
-        if _resolve_kernel_choice() in {"rasterio_manifold3d", "auto"}:
+        if _resolve_kernel_choice() in {"native_v2", "auto"}:
             export_kwargs["buffer_postprocessor"] = _sort_triangle_index_buffers_for_gzip
         check_task_cancelled()
         scene.export(glb_path, file_type="glb", **export_kwargs)
@@ -1953,6 +1929,99 @@ def generate_realtime_glb(cache: dict, output_path: str) -> Optional[str]:
         return None
 
 
+def _apply_enamel_preview(ctx: dict, geometry: dict) -> None:
+    """Show matched enamel on the printed faces and filament on their edges."""
+    import trimesh
+    from trimesh.visual.material import PBRMaterial
+
+    design = ctx.get("cloisonne_design")
+    rgb = ctx.get("matched_rgb")
+    pitch = ctx.get("pixel_scale")
+    if design is None or pitch is None or not np.isfinite(pitch) or pitch <= 0:
+        return
+    if not isinstance(rgb, np.ndarray) or rgb.ndim != 3 or rgb.shape[2] != 3 or not rgb.size:
+        return
+    enamel = [(name, mesh) for name, mesh in ctx["scene"].geometry.items()
+              if mesh.metadata.get("lumina_print_role") == "optical_enamel"]
+    if not enamel:
+        return
+
+    from PIL import Image
+    from trimesh.visual.texture import TextureVisuals, unmerge_faces
+
+    height, width = rgb.shape[:2]
+    if not design.pixel_recipes:
+        from core.cloisonne_geometry import _paint_poly
+
+        labels = np.zeros((height, width), dtype=np.int32)
+        for index, cell in enumerate(design.fills, start=1):
+            _paint_poly(cell.footprint, labels, index, (0, height * pitch), pitch)
+        painted = labels > 0
+        rgb = rgb.copy()
+        if painted.any():
+            rgb[painted] = np.asarray([cell.rgb for cell in design.fills])[labels[painted] - 1]
+
+    # One shared texture. The last white texel multiplies the original
+    # filament color on sidewalls and undersides. Pad the artwork at the seam.
+    atlas = np.concatenate((rgb, rgb[-1:], np.full((2, width, 3), 255, dtype=np.uint8)))
+    material = PBRMaterial(name="Enamel", baseColorTexture=Image.fromarray(atlas), metallicFactor=0.0, roughnessFactor=0.65)
+    bed_to_artwork = ctx.get("cloisonne_bed_to_artwork", np.eye(4))
+    for name, mesh in enamel:
+        top = mesh.face_normals[:, 2] > 0.9999
+        if not top.any():
+            continue
+        # Split vertex UVs at the top/side seam without moving a triangle.
+        faces, vertex_ids, mapped = unmerge_faces(mesh.faces, np.broadcast_to(top[:, None], mesh.faces.shape))
+        mapped = mapped.astype(bool)
+        vertices = mesh.vertices[vertex_ids]
+        artwork = trimesh.transform_points(vertices[mapped], bed_to_artwork)
+        uv = np.tile([0.5, 1.0 / len(atlas)], (len(vertices), 1))
+        uv[mapped, 0] = artwork[:, 0] / (pitch * width)
+        uv[mapped, 1] = (artwork[:, 1] / pitch + len(atlas) - height) / len(atlas)
+        visual = TextureVisuals(uv=uv, material=material)
+        colors = mesh.visual.vertex_colors[vertex_ids].copy()
+        colors[mapped] = 255
+        visual.vertex_attributes["color"] = colors
+        geometry[name] = trimesh.Trimesh(vertices, faces, visual=visual, metadata=mesh.metadata, process=False)
+
+
+def _cloisonne_preview_scene(ctx: dict) -> trimesh.Scene:
+    import trimesh
+    from trimesh.visual.material import PBRMaterial
+
+    scene = ctx["scene"]
+    if not ctx.get("cloisonne_parts_built"):
+        return scene
+    from trimesh.visual.texture import TextureVisuals
+
+    replacements = {}
+    if ctx.get("cloisonne_fill_mode", "printed") == "printed":
+        _apply_enamel_preview(ctx, replacements)
+    for name, mesh in scene.geometry.items():
+        role = mesh.metadata.get("lumina_print_role")
+        if role == "flat_enamel" and len(mesh.faces):
+            material = PBRMaterial(name="FlatEnamel", baseColorFactor=mesh.visual.face_colors[0],
+                                   metallicFactor=0.0, roughnessFactor=0.65)
+            flat = mesh.copy()
+            flat.visual = TextureVisuals(material=material)
+            replacements[name] = flat
+            continue
+        if role not in {"wire", "empty_lineart_wire", "custom_empty_wire", "custom_flat_wire"}:
+            continue
+        # Independent face corners keep the crown, shoulder and sidewall normals distinct.
+        vertices = mesh.triangles.reshape(-1, 3)
+        material = PBRMaterial(name="CloisonneWireGold", baseColorFactor=[0.91, 0.74, 0.35, 1.0],
+                               metallicFactor=0.88, roughnessFactor=0.25)
+        replacements[name] = trimesh.Trimesh(
+            vertices=vertices, faces=np.arange(len(vertices)).reshape(-1, 3),
+            vertex_normals=np.repeat(mesh.face_normals, 3, axis=0),
+            visual=TextureVisuals(material=material), metadata=mesh.metadata.copy(), process=False,
+        )
+    if not replacements:
+        return scene
+    return trimesh.Scene({**scene.geometry, **replacements}, graph=scene.graph.copy(), metadata=scene.metadata.copy())
+
+
 def run(ctx: dict) -> dict:
     """Generate GLB 3D preview for the converted model.
     为转换后的模型生成 GLB 3D 预览。
@@ -1977,6 +2046,38 @@ def run(ctx: dict) -> dict:
         - glb_path (str | None): GLB 预览文件路径
     """
     _t0 = time.perf_counter()
+
+    if ctx.get("cloisonne_parts_built"):
+        from uuid import uuid4
+        path = os.path.join(OUTPUT_DIR, f"cloisonne_{uuid4().hex}.glb")
+        try:
+            _cloisonne_preview_scene(ctx).export(path, file_type="glb")
+        except (OSError, ValueError, RuntimeError, TypeError):
+            if os.path.isfile(path):
+                os.unlink(path)
+            raise
+        ctx["glb_path"] = path
+        ctx.setdefault("_hifi_timings", {})["glb_preview_s"] = time.perf_counter() - _t0
+        return ctx
+
+    if ctx.get("workshop_form_plan") is not None and ctx.get("scene") is not None:
+        from uuid import uuid4
+        from core.pipeline.workshop_form_assembly import export_workshop_form_preview_glb
+        path = os.path.join(OUTPUT_DIR, f"workshop_form_{uuid4().hex}.glb")
+        try:
+            export_workshop_form_preview_glb(
+                ctx["scene"],
+                path,
+                preview_colors=ctx.get("preview_colors"),
+                valid_slot_names=ctx.get("slot_names") or ctx.get("valid_slot_names"),
+            )
+        except (OSError, ValueError, RuntimeError, TypeError):
+            if os.path.isfile(path):
+                os.unlink(path)
+            raise
+        ctx["glb_path"] = path
+        ctx.setdefault("_hifi_timings", {})["glb_preview_s"] = time.perf_counter() - _t0
+        return ctx
 
     reusable_glb_path = ctx.get("preview_glb_path")
     if (
@@ -2023,7 +2124,8 @@ def run(ctx: dict) -> dict:
         if glb_mesh_budget > 128:
             cache["glb_max_meshes"] = glb_mesh_budget
     batch_preview_options = (
-        {"outline_mesh": ctx.get("preview_outline_mesh"), "total_layers": ctx["total_layers"]}
+        {"outline_mesh": ctx.get("preview_outline_mesh"), "total_layers": ctx["total_layers"],
+         **({"backing_part": ctx["preview_backing_mesh"]} if "preview_backing_mesh" in ctx else {})}
         if ctx.get("batch_preview", False) else {}
     )
     glb_path = generate_segmented_glb(cache, output_path=out_path, **batch_preview_options)

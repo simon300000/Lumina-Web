@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import json
 import hashlib
 import logging
@@ -20,7 +21,6 @@ from api.routers.material_sync import (
     MATERIAL_SYNC_INSTALL_UNAVAILABLE_DETAIL,
     MATERIAL_SYNC_REFRESH_UNAVAILABLE_DETAIL,
     MATERIAL_SYNC_ROLLBACK_UNAVAILABLE_DETAIL,
-    MATERIAL_SYNC_STATUS_UNAVAILABLE_DETAIL,
 )
 from core.single_stage import (
     material_files,
@@ -89,7 +89,7 @@ def _assert_http_error_log_safe(
     *,
     path: str,
     status_code: int,
-    detail: str,
+    detail: str | dict,
     forbidden_fragments: tuple[str, ...],
 ) -> None:
     records = [
@@ -100,7 +100,7 @@ def _assert_http_error_log_safe(
     ]
     assert records
     error_message = str(getattr(records[-1], "error_message", ""))
-    assert error_message == detail
+    assert (json.loads(error_message) if isinstance(detail, dict) else error_message) == detail
     for fragment in forbidden_fragments:
         assert fragment not in error_message
 
@@ -445,10 +445,10 @@ def test_material_sync_status_unavailable_returns_safe_detail(
     monkeypatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    private_path = "/Users/min/private/materials/_sync/index.json"
+    private_path = "/example/private/materials/_sync/index.json"
 
     def _fake_get_material_sync_status() -> dict[str, object]:
-        raise OSError(f"[Errno 13] Permission denied: '{private_path}'")
+        raise PermissionError(errno.EACCES, "Permission denied", private_path)
 
     monkeypatch.setattr(
         "api.routers.material_sync.get_material_sync_status",
@@ -461,24 +461,61 @@ def test_material_sync_status_unavailable_returns_safe_detail(
     finally:
         _release_caplog_handler(loggers, caplog)
 
-    assert response.status_code == 500
-    assert response.json()["detail"] == MATERIAL_SYNC_STATUS_UNAVAILABLE_DETAIL
+    assert response.status_code == 403
+    detail = response.json()["detail"]
+    assert detail["code"] == "file_permission_denied" and detail["recoverable"] is True
     assert private_path not in response.text
     assert "Permission denied" not in response.text
     _assert_http_error_log_safe(
         caplog,
         path="/api/material-sync/status",
-        status_code=500,
-        detail=MATERIAL_SYNC_STATUS_UNAVAILABLE_DETAIL,
+        status_code=403,
+        detail=detail,
         forbidden_fragments=(private_path, "Permission denied"),
     )
     _assert_route_failure_log_preserves_diagnostics(
         caplog,
         event="material_sync_status_failed",
-        error_type="OSError",
+        error_type="PermissionError",
         raw_fragment=private_path,
-        status_code=500,
+        status_code=403,
     )
+
+
+@pytest.mark.parametrize(("failure", "status", "code"), [
+    (OSError(errno.ENOSPC, "disk full"), 507, "insufficient_storage"),
+    (OSError(getattr(errno, "EDQUOT", errno.ENOSPC), "quota"), 507, "insufficient_storage"),
+    (OSError(errno.EBUSY, "file in use"), 409, "file_in_use"),
+    (OSError(errno.EPERM, "denied"), 403, "file_permission_denied"),
+])
+def test_material_sync_classifies_local_io(monkeypatch, failure, status, code):
+    def read_index():
+        raise failure
+
+    monkeypatch.setattr("api.routers.material_sync.get_material_sync_status", read_index)
+    response = _client().get("/api/material-sync/status")
+    assert response.status_code == status
+    detail = response.json()["detail"]
+    assert (detail["code"], detail["recoverable"], detail["stage"]) == (code, True, "material_sync")
+
+
+@pytest.mark.parametrize(("failure", "status", "code"), [
+    (httpx.ConnectError("private upstream"), 502, "material_registry_network"),
+    (httpx.ReadTimeout("private upstream"), 504, "material_registry_timeout"),
+    (httpx.HTTPStatusError("private upstream", request=httpx.Request("GET", "https://registry.invalid"),
+                           response=httpx.Response(504)), 504, "material_registry_timeout"),
+])
+def test_registry_transport_errors_reach_catalog_client(monkeypatch, failure, status, code):
+    def read_catalog(**kwargs):
+        raise failure
+
+    monkeypatch.setattr("api.routers.material_sync.list_material_registry_catalog", read_catalog)
+    response = _client().get("/api/material-sync/catalog")
+    assert response.status_code == status
+    detail = response.json()["detail"]
+    assert detail["code"] == code and detail["recoverable"] is True
+    assert "private upstream" not in response.text
+    assert response.headers["X-Request-ID"]
 
 
 def test_material_sync_install_imports_v2_package_and_updates_status(
@@ -565,13 +602,13 @@ def test_material_sync_install_import_os_error_returns_safe_detail(
 ) -> None:
     package_path = tmp_path / "material_package.zip"
     _write_v2_material_package(package_path)
-    private_path = "/Users/min/private/materials/BrandA/pla-basic/material.json"
+    private_path = "/example/private/materials/BrandA/pla-basic/material.json"
 
     def _fake_import_saved_stage_a_material_archives(
         *,
         archive_path: str,
     ) -> object:
-        raise OSError(f"[Errno 13] Permission denied: '{private_path}'")
+        raise PermissionError(errno.EACCES, "Permission denied", private_path)
 
     monkeypatch.setattr(
         "api.routers.material_sync.import_saved_stage_a_material_archives",
@@ -593,23 +630,24 @@ def test_material_sync_install_import_os_error_returns_safe_detail(
     finally:
         _release_caplog_handler(loggers, caplog)
 
-    assert response.status_code == 422
-    assert response.json()["detail"] == MATERIAL_SYNC_INSTALL_UNAVAILABLE_DETAIL
+    assert response.status_code == 403
+    detail = response.json()["detail"]
+    assert detail["code"] == "file_permission_denied" and detail["recoverable"] is True
     assert private_path not in response.text
     assert "Permission denied" not in response.text
     _assert_http_error_log_safe(
         caplog,
         path="/api/material-sync/install",
-        status_code=422,
-        detail=MATERIAL_SYNC_INSTALL_UNAVAILABLE_DETAIL,
+        status_code=403,
+        detail=detail,
         forbidden_fragments=(private_path, "Permission denied"),
     )
     _assert_route_failure_log_preserves_diagnostics(
         caplog,
         event="material_sync_install_failed",
-        error_type="OSError",
+        error_type="PermissionError",
         raw_fragment=private_path,
-        status_code=422,
+        status_code=403,
     )
 
 
@@ -620,7 +658,7 @@ def test_material_sync_install_import_missing_file_returns_safe_404(
 ) -> None:
     package_path = tmp_path / "material_package.zip"
     _write_v2_material_package(package_path)
-    private_path = "/Users/min/private/materials/BrandA/pla-basic/material.json"
+    private_path = "/example/private/materials/BrandA/pla-basic/material.json"
 
     def _fake_import_saved_stage_a_material_archives(
         *,
@@ -674,22 +712,22 @@ def test_material_sync_install_import_missing_file_returns_safe_404(
         (
             ValueError(
                 "Material bundle file hash mismatch: "
-                "/Users/min/private/materials/BrandA/pla-basic/material.json"
+                "/example/private/materials/BrandA/pla-basic/material.json"
             ),
             "ValueError",
             (
-                "/Users/min/private/materials/BrandA/pla-basic/material.json",
+                "/example/private/materials/BrandA/pla-basic/material.json",
                 "hash mismatch",
             ),
         ),
         (
             TypeError(
                 "Material bundle manifest parser failed for "
-                "/Users/min/private/materials/BrandA/pla-basic/material.json"
+                "/example/private/materials/BrandA/pla-basic/material.json"
             ),
             "TypeError",
             (
-                "/Users/min/private/materials/BrandA/pla-basic/material.json",
+                "/example/private/materials/BrandA/pla-basic/material.json",
                 "parser failed",
             ),
         ),
@@ -817,7 +855,9 @@ def test_material_sync_refresh_registry_unavailable_returns_502(monkeypatch) -> 
     response = _client().post("/api/material-sync/refresh")
 
     assert response.status_code == 502
-    assert response.json()["detail"] == MATERIAL_SYNC_REFRESH_UNAVAILABLE_DETAIL
+    assert response.json()["detail"] == {
+        "code": "material_registry_unavailable", "message": MATERIAL_SYNC_REFRESH_UNAVAILABLE_DETAIL, "recoverable": True,
+    }
     assert private_url not in response.text
     assert "status 500" not in response.text
 
@@ -840,7 +880,9 @@ def test_material_sync_catalog_registry_unavailable_returns_safe_detail(
     response = _client().get("/api/material-sync/catalog")
 
     assert response.status_code == 502
-    assert response.json()["detail"] == MATERIAL_SYNC_CATALOG_UNAVAILABLE_DETAIL
+    assert response.json()["detail"] == {
+        "code": "material_registry_unavailable", "message": MATERIAL_SYNC_CATALOG_UNAVAILABLE_DETAIL, "recoverable": True,
+    }
     assert private_url not in response.text
     assert "status 502" not in response.text
 
@@ -849,7 +891,7 @@ def test_material_sync_catalog_invalid_channel_returns_safe_detail(
     monkeypatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    private_channel = "/Users/min/private/team"
+    private_channel = "/example/private/team"
     loggers = _capture_material_sync_logs(caplog)
     monkeypatch.setenv("LUMINA_MATERIAL_REGISTRY_URL", "https://registry.test/v1")
     monkeypatch.setenv("LUMINA_MATERIAL_REGISTRY_CHANNELS", private_channel)
@@ -883,7 +925,7 @@ def test_material_sync_install_from_registry_invalid_channel_returns_safe_detail
     monkeypatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    private_channel = "/Users/min/private/team"
+    private_channel = "/example/private/team"
     loggers = _capture_material_sync_logs(caplog)
     monkeypatch.setenv("LUMINA_MATERIAL_REGISTRY_URL", "https://registry.test/v1")
     monkeypatch.setenv("LUMINA_MATERIAL_REGISTRY_CHANNELS", private_channel)
@@ -944,7 +986,7 @@ def test_material_sync_refresh_invalid_channel_returns_safe_detail(
     monkeypatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    private_channel = "/Users/min/private/team"
+    private_channel = "/example/private/team"
     loggers = _capture_material_sync_logs(caplog)
     monkeypatch.setenv("LUMINA_MATERIAL_REGISTRY_URL", "https://registry.test/v1")
     monkeypatch.setenv("LUMINA_MATERIAL_REGISTRY_CHANNELS", private_channel)
@@ -1789,7 +1831,9 @@ def test_material_sync_install_from_registry_maps_invalid_package_to_502(
     )
 
     assert response.status_code == 502
-    assert response.json()["detail"] == MATERIAL_SYNC_INSTALL_UNAVAILABLE_DETAIL
+    assert response.json()["detail"] == {
+        "code": "material_registry_package_invalid", "message": MATERIAL_SYNC_INSTALL_UNAVAILABLE_DETAIL, "recoverable": True,
+    }
     assert "Saved material archive" not in response.text
 
 
@@ -1807,44 +1851,41 @@ def test_material_sync_install_from_registry_maps_invalid_package_to_502(
         (
             FileNotFoundError(
                 "Saved material archive not found in "
-                "/Users/min/private/materials/BrandA/pla-basic/material.json"
+                "/example/private/materials/BrandA/pla-basic/material.json"
             ),
             502,
             (
-                "/Users/min/private/materials/BrandA/pla-basic/material.json",
+                "/example/private/materials/BrandA/pla-basic/material.json",
                 "Saved material archive",
             ),
         ),
         (
-            OSError(
-                "[Errno 13] Permission denied: "
-                "'/Users/min/private/materials/BrandA/pla-basic/material.json'"
-            ),
-            500,
+            PermissionError(errno.EACCES, "Permission denied", "/example/private/materials/BrandA/pla-basic/material.json"),
+            403,
             (
-                "/Users/min/private/materials/BrandA/pla-basic/material.json",
+                "/example/private/materials/BrandA/pla-basic/material.json",
                 "Permission denied",
             ),
         ),
         (
             ValueError(
                 "Material bundle file hash mismatch: "
-                "/Users/min/private/materials/BrandA/pla-basic/material.json"
+                "/example/private/materials/BrandA/pla-basic/material.json"
             ),
             502,
             (
-                "/Users/min/private/materials/BrandA/pla-basic/material.json",
+                "/example/private/materials/BrandA/pla-basic/material.json",
                 "hash mismatch",
             ),
         ),
         (
             TypeError(
                 "Material bundle manifest parser failed for "
-                "/Users/min/private/materials/BrandA/pla-basic/material.json"
+                "/example/private/materials/BrandA/pla-basic/material.json"
             ),
             502,
             (
-                "/Users/min/private/materials/BrandA/pla-basic/material.json",
+                "/example/private/materials/BrandA/pla-basic/material.json",
                 "parser failed",
             ),
         ),
@@ -1887,14 +1928,17 @@ def test_material_sync_install_from_registry_failures_return_safe_detail(
         _release_caplog_handler(loggers, caplog)
 
     assert response.status_code == status_code
-    assert response.json()["detail"] == MATERIAL_SYNC_INSTALL_UNAVAILABLE_DETAIL
+    detail = response.json()["detail"]
+    expected = ("file_permission_denied" if isinstance(exc, PermissionError) else
+                "material_registry_unavailable" if isinstance(exc, RuntimeError) else "material_registry_package_invalid")
+    assert detail["code"] == expected and detail["recoverable"] is True
     for fragment in forbidden_fragments:
         assert fragment not in response.text
     _assert_http_error_log_safe(
         caplog,
         path="/api/material-sync/install-from-registry",
         status_code=status_code,
-        detail=MATERIAL_SYNC_INSTALL_UNAVAILABLE_DETAIL,
+        detail=detail,
         forbidden_fragments=forbidden_fragments,
     )
     _assert_route_failure_log_preserves_diagnostics(
@@ -3548,14 +3592,14 @@ def test_material_sync_rollback_os_error_returns_safe_detail(
     monkeypatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    private_path = "/Users/min/private/materials/_sync/index.json"
+    private_path = "/example/private/materials/_sync/index.json"
 
     def _fake_rollback_material_sync_revision(
         *,
         material_id: str,
         revision_id: str,
     ) -> dict[str, object]:
-        raise OSError(f"[Errno 13] Permission denied: '{private_path}'")
+        raise PermissionError(errno.EACCES, "Permission denied", private_path)
 
     monkeypatch.setattr(
         "api.routers.material_sync.rollback_material_sync_revision",
@@ -3571,23 +3615,24 @@ def test_material_sync_rollback_os_error_returns_safe_detail(
     finally:
         _release_caplog_handler(loggers, caplog)
 
-    assert response.status_code == 500
-    assert response.json()["detail"] == MATERIAL_SYNC_ROLLBACK_UNAVAILABLE_DETAIL
+    assert response.status_code == 403
+    detail = response.json()["detail"]
+    assert detail["code"] == "file_permission_denied" and detail["recoverable"] is True
     assert private_path not in response.text
     assert "Permission denied" not in response.text
     _assert_http_error_log_safe(
         caplog,
         path="/api/material-sync/rollback",
-        status_code=500,
-        detail=MATERIAL_SYNC_ROLLBACK_UNAVAILABLE_DETAIL,
+        status_code=403,
+        detail=detail,
         forbidden_fragments=(private_path, "Permission denied"),
     )
     _assert_route_failure_log_preserves_diagnostics(
         caplog,
         event="material_sync_rollback_failed",
-        error_type="OSError",
+        error_type="PermissionError",
         raw_fragment=private_path,
-        status_code=500,
+        status_code=403,
     )
     route_record = _records_for_event(caplog, "material_sync_rollback_failed")[-1]
     assert getattr(route_record, "material_id", None) == "mat_test"
@@ -3648,7 +3693,7 @@ def test_material_sync_rollback_value_error_returns_safe_detail(
     monkeypatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    private_path = "/Users/min/private/materials/_sync/index.json"
+    private_path = "/example/private/materials/_sync/index.json"
     raw_detail = f"Material sync index is invalid: {private_path}"
 
     def _fake_rollback_material_sync_revision(

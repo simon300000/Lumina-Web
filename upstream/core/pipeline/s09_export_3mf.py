@@ -14,8 +14,10 @@ import time
 import numpy as np
 
 from config import MODELS_DIR, get_printer_profile
-from core.naming import generate_model_filename
-from core.print_layers import resolve_coating_height_mm, resolve_layer_height_mm
+from core.errors import CoreError, is_allocation_error
+from core.naming import generate_model_filename, model_storage_filename
+from core.print_layers import resolve_export_plan
+from core.pipeline.workshop_form_assembly import assemble_workshop_form_scene
 from utils.slicer_3mf_writer import (
     export_scene_with_slicer_metadata as export_scene_with_bambu_metadata,
 )
@@ -24,22 +26,22 @@ from core.keychain_attachment import validate_keychain_export
 _log = get_logger(__name__)
 
 
-def _center_scene_on_printer_bed(scene, printer_id: str) -> None:
-    """Translate the export scene to the selected printer's bed center."""
+def _center_scene_on_printer_bed(scene, printer_id: str) -> tuple[float, float]:
+    """Center the scene and return the XY translation applied to its meshes."""
     bounds = np.asarray(scene.bounds, dtype=np.float64)
     if bounds.shape != (2, 3) or not np.all(np.isfinite(bounds)):
-        return
+        return 0.0, 0.0
 
     min_bounds, max_bounds = bounds
     if np.any(max_bounds[:2] <= min_bounds[:2]):
-        return
+        return 0.0, 0.0
 
     profile = get_printer_profile(printer_id)
     current_center = (min_bounds[:2] + max_bounds[:2]) / 2.0
     bed_center = np.array([profile.bed_width / 2.0, profile.bed_depth / 2.0], dtype=np.float64)
     delta_xy = bed_center - current_center
     if np.allclose(delta_xy, 0.0):
-        return
+        return 0.0, 0.0
 
     transform = np.eye(4)
     transform[0, 3] = float(delta_xy[0])
@@ -58,15 +60,7 @@ def _center_scene_on_printer_bed(scene, printer_id: str) -> None:
             "delta_y_mm": round(float(delta_xy[1]), 6),
         },
     )
-
-
-def _should_mirror_single_sided_export(ctx: dict, structure_mode: str) -> bool:
-    """Return whether a single-sided scene still needs export X mirroring."""
-    is_single_sided = "单面" in structure_mode or "Single" in structure_mode
-    if not is_single_sided:
-        return False
-    face_orientation = str(ctx.get("bambu_face_orientation", "down") or "down").lower()
-    return face_orientation != "up"
+    return float(delta_xy[0]), float(delta_xy[1])
 
 
 def run(ctx: dict) -> dict:
@@ -97,17 +91,28 @@ def run(ctx: dict) -> dict:
         - out_path (str): 导出的 3MF 文件路径
     """
     scene = ctx["scene"]
-    if ctx.get("add_loop"):
-        validate_keychain_export(scene, separate_backing=ctx.get("backing_output") == "separate_project")
-    valid_slot_names = ctx["valid_slot_names"]
-    slot_names = ctx.get("slot_names", valid_slot_names)
+    plan = resolve_export_plan(ctx)
+    valid_slot_names = list(ctx["valid_slot_names"])
+    slot_names = list(ctx.get("slot_names", valid_slot_names))
     preview_colors = ctx["preview_colors"]
+    if ctx.get("workshop_form_plan") is not None:
+        _printer_profile = get_printer_profile(ctx.get("printer_id", "bambu-h2d"))
+        assemble_workshop_form_scene(
+            scene,
+            ctx,
+            valid_slot_names=slot_names,
+            export_slot_names=valid_slot_names,
+            preview_colors=preview_colors,
+            bed_bounds_mm=(float(_printer_profile.bed_width), float(_printer_profile.bed_depth)),
+        )
+        ctx["valid_slot_names"] = valid_slot_names
+    if ctx.get("add_loop"):
+        validate_keychain_export(scene, separate_backing=plan.split_backing)
     color_mode = ctx["color_mode"]
     image_path = ctx["image_path"]
     modeling_mode = ctx["modeling_mode"]
     target_w = ctx["target_w"]
     pixel_scale = ctx["pixel_scale"]
-    structure_mode = ctx.get("structure_mode", "单面")
 
     _bench_enabled = ctx.get("_bench_enabled", True)
     _hifi_timings = ctx.get("_hifi_timings", {})
@@ -115,7 +120,7 @@ def run(ctx: dict) -> dict:
     # Face-down single-sided exports need an X mirror correction. Face-up
     # modes already print with the visible surface on top, so mirroring them
     # would make slicers display the model backwards.
-    x_mirrored = _should_mirror_single_sided_export(ctx, structure_mode)
+    x_mirrored = plan.mirror_single_sided
     mirror_span_mm = float(target_w * pixel_scale)
     export_transform_metadata = ctx.get("export_transform_metadata")
     if isinstance(export_transform_metadata, dict):
@@ -137,8 +142,13 @@ def run(ctx: dict) -> dict:
         for geom_name in list(scene.geometry.keys()):
             scene.geometry[geom_name].apply_transform(mirror_transform)
 
+    bed_offset = (0.0, 0.0)
     if bool(ctx.get("center_on_bed", True)):
-        _center_scene_on_printer_bed(scene, ctx.get("printer_id", "bambu-h2d"))
+        bed_offset = _center_scene_on_printer_bed(scene, ctx.get("printer_id", "bambu-h2d"))
+    if ctx.get("cloisonne_parts_built") and ctx.get("cloisonne_fill_mode", "printed") == "printed":
+        artwork_to_bed = mirror_transform.copy() if x_mirrored else np.eye(4)
+        artwork_to_bed[:2, 3] += bed_offset
+        ctx["cloisonne_bed_to_artwork"] = np.linalg.inv(artwork_to_bed)
 
     _prog = ctx.get("progress")
     if _prog is not None:
@@ -151,7 +161,8 @@ def run(ctx: dict) -> dict:
     out_path = piece_path
     if not out_path:
         base_name = os.path.splitext(os.path.basename(image_path))[0]
-        out_path = os.path.join(MODELS_DIR, generate_model_filename(base_name, modeling_mode, color_mode))
+        filename = generate_model_filename(base_name, modeling_mode, color_mode)
+        out_path = os.path.join(MODELS_DIR, model_storage_filename(filename, ctx.get("managed_download")))
 
     # Check if scene has any geometry before exporting
     if len(scene.geometry) == 0:
@@ -171,8 +182,7 @@ def run(ctx: dict) -> dict:
         return ctx
 
     # Geometry-driven values; shared product defaults belong to the writer.
-    layer_height = f"{resolve_layer_height_mm(ctx):g}"
-    print_settings = {"layer_height": layer_height, "initial_layer_height": layer_height}
+    print_settings = plan.layer_settings()
 
     try:
         _log.debug(f"Exporting with BambuStudio metadata...")
@@ -184,15 +194,18 @@ def run(ctx: dict) -> dict:
             str(ctx.get("bambu_face_orientation", "down")),
         )
 
-        # Cover-thumbnail diagnostics: log which image is forwarded as
-        # cover_source for this export, plus structure_mode / face_orientation
-        # to help correlate single-sided vs double-sided behaviour.
-        # 封面缩略图诊断日志：记录本次导出实际使用的 cover_source 路径，
-        # 以及 structure_mode / face_orientation，帮助定位单面/双面差异。
-        _cover_path = None if piece_path else (ctx.get("cover_source_path") or ctx.get("image_path"))
-        _cover_exists = bool(_cover_path) and os.path.exists(str(_cover_path))
+        # Cover-thumbnail resolution: prefer Lumina's already-generated 2D
+        # color-matched preview (matched_rgb + mask_solid) so 3MF covers and
+        # Launcher library thumbnails show the real print preview instead of
+        # the unconverted raw artwork.
+        from utils.bambu_3mf_cover import resolve_export_cover_source
+
+        _cover_source = resolve_export_cover_source(ctx, piece_path=piece_path)
+        _cover_is_path = isinstance(_cover_source, (str, os.PathLike))
+        _cover_path_str = os.fspath(_cover_source) if _cover_is_path else ""
+        _cover_exists = bool(_cover_path_str) and os.path.exists(_cover_path_str)
         try:
-            _cover_size = os.path.getsize(str(_cover_path)) if _cover_exists else 0
+            _cover_size = os.path.getsize(_cover_path_str) if _cover_exists else 0
         except OSError:
             _cover_size = -1
         _log.debug(
@@ -202,14 +215,17 @@ def run(ctx: dict) -> dict:
                 "structure_mode": str(ctx.get("structure_mode", "")),
                 "face_orientation": str(ctx.get("bambu_face_orientation", "down")),
                 "color_mode": str(color_mode),
+                "cover_source_kind": "preview_image" if not _cover_is_path and _cover_source is not None else ("path" if _cover_is_path else "none"),
                 "cover_source_path_param": str(ctx.get("cover_source_path") or ""),
                 "image_path": str(ctx.get("image_path") or ""),
-                "resolved_cover_path": str(_cover_path or ""),
+                "resolved_cover_path": _cover_path_str,
                 "resolved_cover_exists": bool(_cover_exists),
                 "resolved_cover_size_bytes": int(_cover_size),
                 "out_path": str(out_path),
             },
         )
+
+        from core.pipeline._input_validation_common import planar_materials
 
         exported_path = export_scene_with_bambu_metadata(
             scene=scene,
@@ -218,33 +234,27 @@ def run(ctx: dict) -> dict:
             preview_colors=preview_colors,
             project_slot_names=slot_names,
             material_types=ctx.get("material_types"),
-            backing_output=ctx.get("backing_output", "same_project"),
+            backing_output="separate_project" if plan.split_backing else "same_project",
             external_spool_material=ctx.get("external_spool_material"),
             native_filament_profiles=ctx.get("native_filament_profiles"),
+            selected_materials=planar_materials(ctx, plan, piece_path),
             settings=print_settings,
             color_mode=color_mode,
             printer_id=ctx.get("printer_id", "bambu-h2d"),
             slicer=ctx.get("slicer", "BambuStudio"),
             nozzle_size=ctx.get("nozzle_size", "0.4"),
-            enable_base_layer_height_modifier=(
-                bool(ctx.get("enable_base_layer_height_modifier", True))
-                and not bool(ctx.get("enable_relief", False))
-            ),
+            enable_base_layer_height_modifier=plan.backing.layer_modifier,
             enable_wipe_tower_auto_placement=bool(
                 ctx.get("enable_wipe_tower_auto_placement", True)
             ),
-            enable_relief=bool(ctx.get("enable_relief", False)),
-            base_height_mm=float(ctx.get("bambu_base_height_mm", 0.0)),
-            color_height_mm=float(ctx.get("bambu_color_height_mm", 0.0)),
-            face_orientation=str(ctx.get("bambu_face_orientation", "down")),
-            backing_infill_density_percent=int(
-                ctx.get("backing_infill_density_percent", 100)
-            ),
-            cover_source=_cover_path,
-            coating_height_mm=(
-                resolve_coating_height_mm(ctx.get("coating_height_mm"))
-                if ctx.get("enable_coating") else 0.0
-            ),
+            enable_relief=plan.relief,
+            base_height_mm=plan.base_height_mm,
+            color_height_mm=plan.color_height_mm,
+            face_orientation=plan.structure.face,
+            backing_planes_mm=plan.backing_planes_mm,
+            backing_infill_density_percent=plan.backing.requested_density,
+            cover_source=_cover_source,
+            coating_height_mm=plan.coating_height_mm,
             device_profile_id=ctx.get("device_profile_id") or None,
             custom_3mf_template_id=ctx.get("custom_3mf_template_id") or None,
             build_plate_id=ctx.get("build_plate_id") or None,
@@ -260,7 +270,11 @@ def run(ctx: dict) -> dict:
             ctx["_hifi_timings"] = _hifi_timings
             _log.debug(f"export_3mf done: {_export_elapsed:.3f}s")
         _log.debug(f"3MF exported with embedded settings: {out_path}")
+    except CoreError:
+        raise
     except (ValueError, TypeError, RuntimeError, OSError) as e:
+        if is_allocation_error(e):
+            raise MemoryError("Allocation failed during export.") from e
         _log.exception(
             "3MF export failed",
             extra={
@@ -279,7 +293,7 @@ def run(ctx: dict) -> dict:
         return ctx
 
     ctx["out_path"] = (
-        exported_path if ctx.get("backing_output") == "separate_project" else out_path
+        exported_path if plan.split_backing else out_path
     )
 
     return ctx

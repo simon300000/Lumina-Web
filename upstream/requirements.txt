@@ -1,4 +1,4 @@
---only-binary=fatcat-metadata,neroued-3mf,lumina-svg-core,neroued-vectorizer
+--only-binary=fatcat-metadata,neroued-3mf,lumina-svg-core,neroued-vectorizer,lumina-kernels
 
 pillow-heif>=0.18.0
 rawpy>=0.21.0
@@ -17,27 +17,29 @@ svgelements>=1.9.0
 shapely>=2.1.0
 mapbox-earcut
 # Required native SVG parse/clip runtime from the pinned standalone release.
-lumina-svg-core==0.3.5
+lumina-svg-core==0.3.6
 # Exact indexed triangulation for slicer-safe vector solids.
 manifold3d>=3.4.0
 # FastAPI backend dependencies
 packaging>=25.0
 fastapi
 uvicorn
-httpx
+httpx[socks]
 cryptography>=44.0.0,<46.0.0
-numba
+# Public kernels: https://github.com/MOVIBALE/lumina-kernels
+# Required kernels source: 5e468ff9632abb9c3572e7bc9a2600d03dc682d9.
+lumina-kernels==0.1.1
 msgpack
 # Runtime resource-aware task parallelism
 psutil>=5.9.8
 # Creative Workshop module backends: private, hash-verified environments.
 uv==0.13.7
 # Vectorizer (C++ image-to-SVG)
-neroued-vectorizer>=0.1.1
+neroued-vectorizer>=0.3.0
 # 3MF writer (C++ streaming 3MF with Production Extension).
 # Official PyPI release includes Production layout and Windows native paths.
 neroued-3mf==0.4.2
 # Public SDK: https://github.com/MOVIBALE/fatcat-metadata
-# Required SDK source: 08cf5302a73326df0748c15ae265127a4d295798.
+# Required SDK source: e00faee5d5813b5a50d5f905d5f27a11f56d66e8.
 # Compatible native process/material selection and multi-tool heating defaults.
-fatcat-metadata==0.1.11
+fatcat-metadata==0.1.13

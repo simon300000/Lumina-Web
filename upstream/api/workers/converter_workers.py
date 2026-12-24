@@ -15,13 +15,16 @@ Design rules:
 """
 
 import logging
+from typing import Any, Literal
 
 from config import SVG_PIXELS_PER_MM_DEFAULT
 
 _HIGH_FIDELITY_PIXELS_PER_MM = 10.0
 
+from core.print_layers import resolve_export_plan, resolve_surface_display_layer_height_mm as _resolve_model_surface_display_layer_height_mm
+
 # Tile cover thumbnail rasterization caps. The cover thumbnail only needs
-# enough resolution to identify the tile visually; we cap the longest edge
+# enough resolution to identify the tile visually; cap the longest edge
 # to 512 px so downstream PIL letterbox stays cheap, and ensure at least
 # 256 px so visual identification still holds (R5.1).
 # 切片封面缩略图栅格化上下界：长边落在 [256, 512] 像素之间，既能保证
@@ -48,13 +51,15 @@ class LargeFormatCachedAnalysisError(RuntimeError):
 def worker_prepare_material_catalog(
     names: list[str], backing_index: int, layer_height_mm: float,
     min_layers: int, max_layers: int, materials_dir: str | None,
+    independent: str | None = None,
 ) -> bool:
     from core.material_dynamic_solver import (
         DynamicMaterialSolveConfig, prepare_dynamic_material_catalog,
     )
-    from core.material_lut_synthesis import load_multiple_materials
+    from core.material_lut_synthesis import load_multiple_materials, material_output_names, with_independent_backing
 
-    materials = load_multiple_materials(names, materials_dir=materials_dir)
+    materials = load_multiple_materials(material_output_names(names, independent), materials_dir=materials_dir)
+    materials = with_independent_backing(materials, independent)
     catalog = prepare_dynamic_material_catalog(
         materials, backing_index, layer_height_mm, "white",
         DynamicMaterialSolveConfig(min_layers, max_layers, 0.0),
@@ -283,7 +288,7 @@ def _get_or_rasterize_full_canvas(
 
 
 def _rasterize_tile_for_cover(
-    tile,
+    tile: Any,
     svg_path: str,
     total_width_mm: float,
     total_height_mm: float,
@@ -297,7 +302,7 @@ def _rasterize_tile_for_cover(
     ``crop_to_content=False`` so ``(0, 0)`` strictly maps to the SVG
     viewBox origin. The result lives in ``_TILE_COVER_CANVAS_CACHE``;
     every other tile in the same worker invocation reuses it without
-    spawning another subprocess. We then proportionally crop the tile's
+    spawning another subprocess. Then proportionally crop the tile's
     ``(x_mm, y_mm)`` region from the canvas, convert to RGBA PIL Image,
     and clamp the longest edge into ``[256, 512] px``.
 
@@ -431,7 +436,7 @@ def _normalize_puzzle_piece_target_width(image_path: str, params: dict) -> dict:
     if (
         not piece_boundary_geometry_path
         or target_width_mm is None
-        or modeling_mode_value != "high-fidelity"
+        or modeling_mode_value not in {"high-fidelity", "pixel"}
     ):
         return params
 
@@ -443,14 +448,25 @@ def _normalize_puzzle_piece_target_width(image_path: str, params: dict) -> dict:
     except (OSError, ValueError):
         return params
 
+    from core.puzzle import HIGH_FIDELITY_PIXELS_PER_MM, puzzle_piece_pixel_scale
+
+    pixel_scale = puzzle_piece_pixel_scale(
+        modeling_mode_value,
+        material_source=params.get("material_source"),
+    )
     target_width_mm_value = float(target_width_mm)
-    truncated_width_px = max(1, int(target_width_mm_value * _HIGH_FIDELITY_PIXELS_PER_MM))
-    rounded_width_px = max(1, int(round(target_width_mm_value * _HIGH_FIDELITY_PIXELS_PER_MM)))
+    if modeling_mode_value == "high-fidelity" or params.get("material_source") == "material_archive":
+        truncated_width_px = max(1, int(target_width_mm_value * HIGH_FIDELITY_PIXELS_PER_MM))
+        normalized_width_mm = (source_width_px + 1e-6) / HIGH_FIDELITY_PIXELS_PER_MM
+    else:
+        truncated_width_px = max(1, int(target_width_mm_value / pixel_scale))
+        normalized_width_mm = (source_width_px + 1e-6) * pixel_scale
+    rounded_width_px = max(1, int(round(target_width_mm_value / pixel_scale)))
     if truncated_width_px == rounded_width_px or source_width_px != rounded_width_px:
         return params
 
     normalized_params = dict(params)
-    normalized_params["target_width_mm"] = (source_width_px + 1e-6) / _HIGH_FIDELITY_PIXELS_PER_MM
+    normalized_params["target_width_mm"] = normalized_width_mm
     return normalized_params
 
 
@@ -492,6 +508,9 @@ def worker_generate_preview(
     svg_hole_max_area_mm2: float = 0.5,
     svg_hole_max_width_mm: float = 0.1,
     materials_dir: str | None = None,
+    material_backing_material_dir_name: str | None = None,
+    enable_inner_outline: bool | None = None,
+    inner_outline_width: float = 2.0,
 ) -> dict:
     """Execute preview generation in a worker process.
     在工作进程中执行预览生成。
@@ -546,6 +565,7 @@ def worker_generate_preview(
         preview_cache_write,
     )
     from api.structured_logging import get_logger
+    from api.worker_diagnostics import report_worker_stage
     from config import ModelingMode
     from core.converter import generate_preview_cached
     from core.preview_sizing import preview_dimensions
@@ -573,6 +593,8 @@ def worker_generate_preview(
             "enable_cleanup": enable_cleanup,
             "enable_outline": enable_outline,
             "outline_width": outline_width,
+            "enable_inner_outline": enable_inner_outline,
+            "inner_outline_width": inner_outline_width,
             "svg_pixels_per_mm": svg_pixels_per_mm,
             "material_source": material_source,
             "selected_material_count": len(selected_materials or []),
@@ -600,6 +622,8 @@ def worker_generate_preview(
             enable_cleanup=enable_cleanup,
             enable_outline=enable_outline,
             outline_width=outline_width,
+            enable_inner_outline=enable_inner_outline,
+            inner_outline_width=inner_outline_width,
             svg_pixels_per_mm=svg_pixels_per_mm,
             svg_hole_compensation_enabled=svg_hole_compensation_enabled,
             svg_hole_max_area_mm2=svg_hole_max_area_mm2,
@@ -612,6 +636,7 @@ def worker_generate_preview(
             high_precision_3d_preview=high_precision_3d_preview,
             material_source=material_source,
             materials_dir=materials_dir,
+            material_backing_material_dir_name=material_backing_material_dir_name,
             selected_materials=selected_materials,
             material_layer_count=material_layer_count,
             material_layer_height_mm=material_layer_height_mm,
@@ -684,6 +709,7 @@ def worker_generate_preview(
         "response_palette": None,
         "gradient_groups": None,
         "gradient_region_id_map_path": None,
+        "selected_material_revisions": None,
     }
 
     if preview_img is None:
@@ -704,6 +730,7 @@ def worker_generate_preview(
         # includes the actual pipeline error instead of an opaque fallback.
         raise RuntimeError(status_msg or "Preview generation failed")
 
+    report_worker_stage("preview_cache_write")
     _t_serial_start = _time.perf_counter()
 
     # Write preview image to a temp PNG file
@@ -740,6 +767,9 @@ def worker_generate_preview(
         if cache_data is not None:
             vector_parse_clip_cache_blob = None
             if isinstance(cache_data, dict):
+                result["selected_material_revisions"] = cache_data.get(
+                    "selected_material_revisions"
+                )
                 vector_parse_clip_cache_blob = cache_data.pop(
                     "vector_parse_clip_cache_blob",
                     None,
@@ -961,6 +991,12 @@ def worker_batch_convert_item(
     outline_width: float = 2.0,
     external_spool_material: str | None = None,
     materials_dir: str | None = None,
+    cloisonne_options: dict | None = None,
+    face_orientation: Literal["down", "up"] | None = None,
+    material_backing_material_dir_name: str | None = None,
+    outline_through_backing: bool = False,
+    enable_inner_outline: bool | None = None,
+    inner_outline_width: float = 2.0,
 ) -> dict:
     """Execute a single batch conversion item in a worker process.
     在工作进程中执行单个批量转换项。
@@ -1064,6 +1100,7 @@ def worker_batch_convert_item(
         spacer_thick=spacer_thick,
         backing_infill_density_percent=backing_infill_density_percent,
         structure_mode=structure_mode,
+        face_orientation=face_orientation,
         color_mode=color_mode,
         color_layers=color_layers,
         layer_height_mm=layer_height_mm,
@@ -1098,6 +1135,7 @@ def worker_batch_convert_item(
         enable_wipe_tower_auto_placement=enable_wipe_tower_auto_placement,
         material_source=material_source,
         materials_dir=materials_dir,
+        material_backing_material_dir_name=material_backing_material_dir_name,
         native_filament_profiles=native_filament_profiles,
         selected_materials=selected_materials,
         material_layer_count=material_layer_count,
@@ -1105,6 +1143,7 @@ def worker_batch_convert_item(
         material_grid_resolution=material_grid_resolution,
         material_backing_material_index=material_backing_material_index,
         separate_backing=separate_backing,
+        outline_through_backing=outline_through_backing,
         use_lut_constrained=use_lut_constrained,
         auto_dynamic_range=auto_dynamic_range,
         high_precision_3d_preview=high_precision_3d_preview,
@@ -1117,7 +1156,12 @@ def worker_batch_convert_item(
         coating_material=coating_material,
         enable_outline=enable_outline,
         outline_width=outline_width,
+        enable_inner_outline=enable_inner_outline,
+        inner_outline_width=inner_outline_width,
+        **(cloisonne_options or {}),
         batch_preview=True,
+        embed_lumina_materials_metadata=False,
+        managed_download={},
     )
 
     # Conversion failure surfaces as no 3MF; keep the legacy contract
@@ -1185,23 +1229,14 @@ def worker_batch_convert_item(
                         "error_message": str(cleanup_error),
                     },
                 )
-        return {
-            "threemf_path": None,
-            "preview_glb_path": None,
-            "metadata_sidecar_path": None,
-            "xy_bbox_mm": (0.0, 0.0),
-            "status_msg": "Cannot read the exported batch model footprint. Retry conversion.",
-        }
+        raise
 
     source_filename = os.path.basename(image_path) or "input.png"
     base_stem, _ = os.path.splitext(source_filename)
     if not base_stem:
         base_stem = "item"
 
-    # Disambiguate via the produced 3MF basename (which already encodes
-    # the timestamp) so sibling worker calls within the same batch do
-    # not clobber each other's intermediates.
-    # 用产出 3MF 的文件名（已带时间戳）做后缀，避免同批多 worker 撞名。
+    # Preserve the unique storage stem when two items in a batch share an upload name.
     threemf_stem, _ = os.path.splitext(os.path.basename(threemf_path))
 
     target_3mf_name = f"{artifact_prefix}{threemf_stem}.3mf"
@@ -1224,7 +1259,7 @@ def worker_batch_convert_item(
     shutil.move(threemf_path, target_3mf_path)
 
     # Preview GLB is optional in some pipeline configurations (rare).
-    # When absent we still build a sidecar with the 3MF + xy_bbox so the
+    # When absent, still build a sidecar with the 3MF + xy_bbox so the
     # parent process can produce the merged 3MF; it then skips this item
     # in the batch preview list. The acceptance for this task only mandates the
     # presence of the GLB when the underlying pipeline emits one, which
@@ -1315,6 +1350,9 @@ def worker_generate_model(
             "fridge_magnet_count": len(normalized_params.get("fridge_magnets") or []),
             "enable_relief": normalized_params.get("enable_relief"),
             "enable_outline": normalized_params.get("enable_outline"),
+            "outline_width": normalized_params.get("outline_width"),
+            "enable_inner_outline": normalized_params.get("enable_inner_outline"),
+            "inner_outline_width": normalized_params.get("inner_outline_width"),
             "enable_cloisonne": normalized_params.get("enable_cloisonne"),
         },
     )
@@ -1334,28 +1372,38 @@ def worker_generate_model(
     )
     if (
         _modeling_mode_value == "vector"
-        and bool(normalized_params.get("enable_outline"))
+        and (
+            normalized_params.get("enable_outline")
+            or normalized_params.get("enable_inner_outline")
+        )
     ):
-        _outline_width_raw = normalized_params.get("outline_width")
+        from core.outline_geometry import outline_widths
+
         try:
-            _outline_width_value: float | None = float(_outline_width_raw)
+            outer_width, inner_width = outline_widths(normalized_params)
         except (TypeError, ValueError):
-            _outline_width_value = None
+            # Diagnostics must not fail a request before the converter can
+            # validate its parameters.
+            outer_width = inner_width = 0.0
         log.debug(
             "Vector outline normalized",
             extra={
                 "event": "vector_outline_normalized",
                 "modeling_mode": "vector",
-                "enable_outline": True,
-                "outline_width": _outline_width_value,
+                "enable_outline": bool(outer_width),
+                "outline_width": outer_width or None,
+                "enable_inner_outline": bool(inner_width),
+                "inner_outline_width": inner_width or None,
             },
         )
     export_transform_metadata: dict[str, object] = {}
+    managed_download: dict[str, str] = {}
     try:
         result_tuple = generate_final_model(
             image_path=image_path,
             lut_path=lut_path,
             export_transform_metadata=export_transform_metadata,
+            managed_download=managed_download,
             **normalized_params,
         )
     except (
@@ -1398,6 +1446,11 @@ def worker_generate_model(
         "glb_path": glb_path,
         "status_msg": status_msg,
     }
+    if preview := managed_download.get("library_preview_path"):
+        result["library_preview_path"] = preview
+    if threemf_path and "filename" in managed_download:
+        stem = os.path.splitext(managed_download["filename"])[0]
+        result["download_filename"] = stem + os.path.splitext(threemf_path)[1]
     x_mirrored = export_transform_metadata.get("x_mirrored")
     mirror_span_mm = export_transform_metadata.get("mirror_span_mm")
     if isinstance(x_mirrored, bool) and isinstance(mirror_span_mm, (int, float)):
@@ -1446,11 +1499,12 @@ def worker_generate_model_surface_overlay(
     """
 
     import os
-    import tempfile
     import time as _time
+    from uuid import uuid4
 
     from api.structured_logging import get_logger
     from config import TEMP_DIR
+    from core.errors import CoreError
     from core.model_surface.assembly import (
         MODEL_SURFACE_DISPLAY_LAYER_HEIGHTS_KEY,
     )
@@ -1470,10 +1524,10 @@ def worker_generate_model_surface_overlay(
     # Keep the worker entry point safe when called outside the HTTP router.
     # A model surface has one display side; a second colour stack would be
     # embedded behind the uploaded body and reappear in upper slicer layers.
+    converter_params["face_orientation"] = "down"
     converter_params["structure_mode"] = "Single-sided"
     converter_params["enable_relief"] = False
     converter_params["enable_cloisonne"] = False
-    converter_params["enable_coating"] = False
     if int(converter_params.get("backing_infill_density_percent", 100)) < 100:
         raise ValueError(
             "Sparse backing infill is not supported for model surface generation."
@@ -1504,7 +1558,9 @@ def worker_generate_model_surface_overlay(
         },
     )
     try:
+        preview_output = {}
         overlay = build_surface_overlay_scene(
+            preview_output=preview_output,
             model_path=model_path,
             artwork_image_path=image_path,
             lut_path=lut_path,
@@ -1513,14 +1569,13 @@ def worker_generate_model_surface_overlay(
             pocket_depth_mm=pocket_depth_mm,
             model_transform=model_transform,
         )
-        display_layer_height_mm = _resolve_model_surface_display_layer_height_mm(
-            converter_params,
-            actual_layer_heights_mm=overlay.scene.metadata.get(
-                MODEL_SURFACE_DISPLAY_LAYER_HEIGHTS_KEY
-            ),
-        )
-        fd, out_path = tempfile.mkstemp(suffix=".3mf", dir=TEMP_DIR)
-        os.close(fd)
+        plan = resolve_export_plan({
+            **converter_params, "surface_overlay_enabled": True,
+            "display_layer_heights_mm": overlay.scene.metadata.get(MODEL_SURFACE_DISPLAY_LAYER_HEIGHTS_KEY,
+                                                                    converter_params.get("display_layer_heights_mm")),
+        })
+        # The native writer owns temporary creation, storage errors, and atomic publication.
+        out_path = os.path.join(TEMP_DIR, f"surface-{uuid4().hex}.3mf")
         cover_source = _resolve_model_surface_cover_source(
             image_path,
             target_width_mm=float(
@@ -1540,7 +1595,7 @@ def worker_generate_model_surface_overlay(
             preserve_template_filament_slots=(
                 False if converter_params.get("material_source") == "material_archive" else None
             ),
-            settings={"layer_height": f"{display_layer_height_mm:g}"},
+            settings=plan.layer_settings(),
             color_mode=str(converter_params.get("color_mode", "4-Color")),
             printer_id=str(normalized_params.get("printer_id", "bambu-h2d")),
             custom_3mf_template_id=normalized_params.get("custom_3mf_template_id"),
@@ -1549,13 +1604,17 @@ def worker_generate_model_surface_overlay(
             cover_source=cover_source,
             device_profile_id=normalized_params.get("device_profile_id") or None,
             build_plate_id=normalized_params.get("build_plate_id") or None,
-            enable_base_layer_height_modifier=False,
+            enable_base_layer_height_modifier=plan.backing.layer_modifier,
             enable_wipe_tower_auto_placement=bool(
                 converter_params.get("enable_wipe_tower_auto_placement", True)
             ),
+            coating_height_mm=plan.coating_height_mm,
+            face_orientation="down",
+            base_height_mm=plan.base_height_mm,
+            color_height_mm=plan.color_height_mm,
         )
         export_ready = True
-    except (ValueError, TypeError, KeyError, OSError, RuntimeError) as exc:
+    except (CoreError, MemoryError, ValueError, TypeError, KeyError, OSError, RuntimeError) as exc:
         if out_path and not export_ready:
             _cleanup_worker_temp_paths(out_path)
         log.exception(
@@ -1578,11 +1637,15 @@ def worker_generate_model_surface_overlay(
             "slot_count": len(overlay.slot_names),
         },
     )
-    return {
+    from core.pipeline.library_preview import save_preview
+
+    result = {
         "threemf_path": out_path,
         "glb_path": None,
         "status_msg": "Surface overlay model generated",
     }
+    save_preview(result, preview_output.get("glb"))
+    return result
 
 
 def _resolve_model_surface_cover_source(
@@ -1600,25 +1663,10 @@ def _resolve_model_surface_cover_source(
 
     from io import BytesIO
 
-    import numpy as np
-    from PIL import Image
-
-    from core.pipeline.processing_ops.svg_rasterizer import rasterize_svg
+    from utils.bambu_3mf_cover import render_svg_cover
 
     try:
-        cover_rgba = rasterize_svg(
-            image_path,
-            float(target_width_mm),
-            pixels_per_mm=2.0,
-            crop_to_content=False,
-            _min_quality_px=1,
-            _max_longest_px=512,
-            _cache_result=False,
-        )
-        cover_image = Image.fromarray(
-            np.asarray(cover_rgba, dtype=np.uint8),
-            mode="RGBA",
-        )
+        cover_image = render_svg_cover(image_path, target_width_mm)
         cover_buffer = BytesIO()
         cover_image.save(cover_buffer, format="PNG", optimize=False)
         return cover_buffer.getvalue()
@@ -1633,58 +1681,6 @@ def _resolve_model_surface_cover_source(
             },
         )
         return None
-
-
-def _resolve_model_surface_display_layer_height_mm(
-    converter_params: dict,
-    *,
-    actual_layer_heights_mm: object = None,
-) -> float:
-    """Resolve the uniform slicer layer height for a surface display stack.
-
-    解析模型覆面展示层栈当前使用的统一切片层高。
-    """
-
-    import math
-
-    from config import PrinterConfig
-
-    raw_schedule = actual_layer_heights_mm
-    if raw_schedule is None:
-        raw_schedule = converter_params.get("display_layer_heights_mm")
-    if raw_schedule is not None:
-        try:
-            schedule = tuple(float(value) for value in raw_schedule)
-        except (TypeError, ValueError) as exc:
-            raise ValueError("Model-surface display layer heights are invalid.") from exc
-        if not schedule or any(
-            not math.isfinite(value) or value <= 0.0 for value in schedule
-        ):
-            raise ValueError(
-                "Model-surface display layer heights must be positive and finite."
-            )
-        if any(abs(value - schedule[0]) > 1e-9 for value in schedule[1:]):
-            raise ValueError(
-                "Model-surface non-uniform display layer heights require "
-                "slicer range metadata support."
-            )
-        return schedule[0]
-
-    material_source = str(converter_params.get("material_source") or "lut")
-    raw_height = converter_params.get("layer_height_mm")
-    if material_source == "material_archive":
-        archive_height = converter_params.get("material_layer_height_mm")
-        if archive_height is not None:
-            raw_height = archive_height
-    if raw_height is None:
-        raw_height = PrinterConfig.LAYER_HEIGHT
-    try:
-        height_mm = float(raw_height)
-    except (TypeError, ValueError) as exc:
-        raise ValueError("Model-surface display layer height must be a number.") from exc
-    if not math.isfinite(height_mm) or height_mm <= 0.0:
-        raise ValueError("Model-surface display layer height must be positive and finite.")
-    return height_mm
 
 
 def worker_generate_large_format_svg_native(
@@ -1728,14 +1724,16 @@ def worker_generate_large_format_svg_native(
     from core.pipeline.preview_color_utils import build_lut_material_types
     from core.pipeline.vector_branch import (
         _build_vector_processor,
-        _generate_vector_outline_mesh,
-        _resolve_vector_outline_base_aux_style,
+        style_vector_outline,
         _resolve_vector_layer_height_mm,
         _update_bambu_base_layer_ctx_for_vector,
     )
     from core.print_layers import resolve_coating_height_mm
+    from core.outline_geometry import outline_widths
     from core.vector_structure import resolve_structure_plan
     from core.vector_engine import (
+        VectorProcessor, flat_print_layers, relief_frame_bands,
+        _MASK_SUPERSAMPLE,
         _concatenate_meshes_fast,
         apply_matched_rgb_overrides_to_analysis,
         apply_recipe_overrides_to_analysis,
@@ -1747,7 +1745,7 @@ def worker_generate_large_format_svg_native(
     )
     from utils.bambu_3mf_writer import (
         export_scene_with_bambu_metadata,
-        read_wipe_tower_placement_warnings,
+        read_export_warnings,
     )
 
     log = get_logger(__name__)
@@ -1864,6 +1862,7 @@ def worker_generate_large_format_svg_native(
                     worker_ctx.get("material_dynamic_layer_count_enabled", False)
                     and material_source == "material_archive"
                 ),
+                mask_supersample=_MASK_SUPERSAMPLE,
             )
         except (
             OSError,
@@ -1982,6 +1981,8 @@ def worker_generate_large_format_svg_native(
         raise ValueError(
             "Native SVG analysis num_layers must not be negative"
         )
+    if not params.get("enable_relief"):
+        analysis_num_layers = flat_print_layers(analysis)
     _update_bambu_base_layer_ctx_for_vector(
         worker_ctx,
         color_mode=vector_processor.color_mode,
@@ -1991,12 +1992,30 @@ def worker_generate_large_format_svg_native(
         layer_height_mm=layer_height_mm,
     )
 
-    vector_processor.enable_outline = bool(params.get("enable_outline", False))
-    vector_processor.outline_width_mm = float(params.get("outline_width", 2.0))
+    vector_processor.face_orientation = worker_ctx["bambu_face_orientation"]
+    outer_width, inner_width = outline_widths(params)
+    vector_processor.enable_outline = bool(outer_width or inner_width)
+    vector_processor.outline_width_mm = outer_width
+    vector_processor.inner_outline_width_mm = inner_width
     vector_processor.enable_coating = bool(params.get("enable_coating", False))
     analysis.structure_plan = resolve_structure_plan(
-        analysis, vector_processor.outline_width_mm if vector_processor.enable_outline else 0.0,
+        analysis, outer_width, inner_width,
     )
+    separate_backing = bool(params.get("separate_backing"))
+    through = bool(params.get("outline_through_backing"))
+    frame_bands = None
+    if params.get("enable_relief"):
+        analysis.matched_shapes = VectorProcessor.prepare_relief_runs(
+            analysis.matched_shapes, num_layers=analysis_num_layers, layer_h=layer_height_mm,
+            num_channels=analysis.num_channels, scale_factor=analysis.scale_factor,
+            default_height_mm=float(params["spacer_thick"]), height_mode=params.get("height_mode"),
+            color_height_map=params.get("color_height_map"), heightmap_path=params.get("heightmap_path"),
+            heightmap_max_height=params.get("heightmap_max_height"), bbox=analysis.bbox,
+        )
+        frame_bands = relief_frame_bands(
+            analysis.matched_shapes, len(analysis.slot_names),
+            through=not separate_backing or through,
+        )
     tile_analyses = slice_vector_analysis_into_tiles(
         analysis=analysis,
         total_width_mm=total_width_mm,
@@ -2025,56 +2044,27 @@ def worker_generate_large_format_svg_native(
     except (TypeError, ValueError):
         requested_backing_color_id = 0
 
-    layer_height_setting = f"{layer_height_mm:g}"
+    tile_plan = resolve_export_plan(worker_ctx)
+    tile_layer_settings = tile_plan.layer_settings()
 
     successful_paths: list[tuple[str, str]] = []
     tile_warnings: list[str] = []
     tile_cleanup_paths: set[str] = set()
     zip_path: str | None = None
     zip_ready = False
-    full_heightmap = None
-    if bool(params.get("enable_relief", False)) and str(
-        params.get("height_mode") or "color"
-    ).lower() == "heightmap":
-        heightmap_path = params.get("heightmap_path")
-        if not heightmap_path:
-            raise ValueError(
-                "Native SVG large-format heightmap relief requires heightmap_path"
-            )
-        with Image.open(str(heightmap_path)) as heightmap_image:
-            full_heightmap = heightmap_image.convert("L").copy()
     try:
         for tile in tile_analyses:
             sliced_tile_count += 1
             tile_processor = vector_processor
-            tile_heightmap_path = None
-            heightmap_tile = None
             scene = None
             board_geom = None
             target_geom = None
             merged = None
             geom = None
             tile_cover = None
-            if full_heightmap is not None:
-                hm_width, hm_height = full_heightmap.size
-                px_x0 = int(round(tile.spec.x0_mm / total_width_mm * hm_width))
-                px_y0 = int(round(tile.spec.y0_mm / total_height_mm * hm_height))
-                px_x1 = int(round(tile.spec.x1_mm / total_width_mm * hm_width))
-                px_y1 = int(round(tile.spec.y1_mm / total_height_mm * hm_height))
-                px_x0 = min(max(px_x0, 0), max(hm_width - 1, 0))
-                px_y0 = min(max(px_y0, 0), max(hm_height - 1, 0))
-                px_x1 = min(max(px_x1, px_x0 + 1), hm_width)
-                px_y1 = min(max(px_y1, px_y0 + 1), hm_height)
-                heightmap_tile = full_heightmap.crop((px_x0, px_y0, px_x1, px_y1))
-                fd_heightmap, tile_heightmap_path = tempfile.mkstemp(
-                    suffix=".png",
-                    dir=TEMP_DIR,
-                )
-                os.close(fd_heightmap)
-                tile_cleanup_paths.add(tile_heightmap_path)
-                heightmap_tile.save(tile_heightmap_path)
-            separate_backing = bool(params.get("separate_backing", False))
             tile_processor._merge_backing_into_material = not separate_backing
+            if not params.get("enable_relief"):
+                tile.analysis.flat_tile_layers = analysis_num_layers
             scene = tile_processor.build_mesh(
                 analysis=tile.analysis,
                 thickness_mm=float(params["spacer_thick"]),
@@ -2083,7 +2073,7 @@ def worker_generate_large_format_svg_native(
                 enable_relief=bool(params.get("enable_relief", False)),
                 height_mode=str(params.get("height_mode") or "color"),
                 color_height_map=params.get("color_height_map"),
-                heightmap_path=tile_heightmap_path,
+                frame_bands=frame_bands, separate_backing=separate_backing, outline_through_backing=through,
                 heightmap_max_height=params.get("heightmap_max_height"),
             )
             if len(scene.geometry) == 0:
@@ -2092,7 +2082,6 @@ def worker_generate_large_format_svg_native(
                 # 下游构建后几何为空：与切片阶段的空 tile 同义，静默跳过。
                 tile_skipped_empty += 1
                 scene = None
-                heightmap_tile = None
                 tile = None
                 continue
 
@@ -2100,18 +2089,7 @@ def worker_generate_large_format_svg_native(
             if coating_material := worker_ctx.get("resolved_coating_material"):
                 preview_colors[coating_material.name] = [*coating_material.rgb, 255]
             slot_names = list(tile.analysis.slot_names)
-            if vector_processor.enable_outline:
-                outline_color, outline_material = _resolve_vector_outline_base_aux_style(
-                    worker_ctx, preview_colors, slot_names,
-                )
-                outline = _generate_vector_outline_mesh(
-                    tile.analysis, vector_processor.outline_width_mm,
-                    outline_color, outline_material, worker_ctx,
-                    export_color_mode=vector_processor.color_mode,
-                )
-                if outline is not None:
-                    scene.add_geometry(outline, geom_name="Outline", node_name="Outline")
-                    preview_colors["Outline"] = outline_color
+            style_vector_outline(scene, worker_ctx, preview_colors, slot_names)
             for material_id, rgba in list(preview_colors.items()):
                 if isinstance(material_id, int) and material_id < len(slot_names):
                     preview_colors[slot_names[material_id]] = rgba
@@ -2153,6 +2131,7 @@ def worker_generate_large_format_svg_native(
                     scene.geometry[target_slot] = board_geom
                     del scene.geometry["Board"]
             elif board_geom is not None and separate_backing:
+                board_geom.metadata["lumina_print_role"] = "backing"
                 preview_colors["Board"] = preview_colors.get(
                     tile_backing_slot_index,
                     preview_colors.get(0, [255, 255, 255, 255]),
@@ -2174,7 +2153,6 @@ def worker_generate_large_format_svg_native(
                 target_geom = None
                 merged = None
                 geom = None
-                heightmap_tile = None
                 tile = None
                 continue
 
@@ -2194,7 +2172,7 @@ def worker_generate_large_format_svg_native(
             #   entirely.
             #
             # On RuntimeError (subprocess crashed or could not be spawned)
-            # we bump ``tile_failed_cover``, log a single
+            # increment ``tile_failed_cover``, log a single
             # structured WARNING, and fall through with
             # ``tile_cover = None`` so the writer emits the silent
             # placeholder cover and the printable tile still reaches the
@@ -2234,10 +2212,8 @@ def worker_generate_large_format_svg_native(
                 output_path=tile_3mf_path,
                 slot_names=slot_export_names,
                 preview_colors=preview_colors,
-                settings={
-                    "layer_height": layer_height_setting,
-                    "initial_layer_height": layer_height_setting,
-                },
+                settings=tile_layer_settings,
+                backing_planes_mm=tile_plan.backing_planes_mm,
                 color_mode=tile_processor.color_mode,
                 printer_id=params.get("printer_id", "bambu-h2d"),
                 slicer=params.get("slicer", "BambuStudio"),
@@ -2274,7 +2250,7 @@ def worker_generate_large_format_svg_native(
                     False if material_source == "material_archive" else None
                 ),
             )
-            for warning_code in read_wipe_tower_placement_warnings(tile_3mf_path):
+            for warning_code in read_export_warnings(tile_3mf_path):
                 if warning_code not in tile_warnings:
                     tile_warnings.append(warning_code)
             successful_paths.append(
@@ -2292,7 +2268,6 @@ def worker_generate_large_format_svg_native(
             target_geom = None
             merged = None
             geom = None
-            heightmap_tile = None
             tile = None
 
         tile_skipped_empty += max(

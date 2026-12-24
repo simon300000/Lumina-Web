@@ -1,12 +1,17 @@
 import type { PresetNameError, SavePresetResult, PresetOptions } from "../conversionPreferences";
 import type { PreviewGlbRender } from "../../utils/vectorPreviewRenderer";
-import type { ApiRequestOptions } from "../../api/client";
+import type { ApiRequestOptions, ConverterErrorMeta } from "../../api/client";
+export type { ConverterErrorMeta } from "../../api/client";
 import type {
   AutoHeightMode,
   BatchPreviewItem,
   BatchResponse,
   BackingOutput,
   BedSizeItem,
+  CloisonneEnamelMode,
+  CloisonneFillMode,
+  CloisonneWireProfile,
+  CloisonneWireSource,
   ColorMode,
   ColorReplacementItem,
   DynamicMaterialRecipe,
@@ -42,6 +47,7 @@ import type {
 } from "../../api/types";
 import { type ImageRotationDegrees } from "../../utils/imageRotation";
 import type { WorkshopRecipeSource } from "../../workshop/types";
+import type { WorkshopFormSelection } from "../../workshop/v3/workflowTypes";
 
 // ========== Selection Mode Types ==========
 
@@ -143,6 +149,8 @@ export interface NativeFilamentProfileScope {
 }
 
 export type NativeMaterialSelectionAction = "edit" | "generate" | "batch";
+export type GeneratedArtifactFormat = "3mf" | "zip";
+export type GeneratedArtifactHandler = (source: string, format: GeneratedArtifactFormat) => void;
 
 // ========== State Interface ==========
 
@@ -155,6 +163,7 @@ export interface ConverterDocumentState {
   nativeFilamentProfileScope: NativeFilamentProfileScope | null;
   imageFile: File | null;
   workshopSource: WorkshopRecipeSource | null;
+  workshopForm: WorkshopFormSelection | null;
   modelSurfaceEnabled: boolean;
   modelSurfaceFile: File | null;
   modelSurfaceSelection: Record<string, unknown> | null;
@@ -169,6 +178,7 @@ export interface ConverterDocumentState {
   target_height_mm: number;
   spacer_thick: number;
   backing_infill_density_percent: number;
+  face_orientation: "down" | "up";
   structure_mode: StructureMode;
   color_mode: ColorMode;
   modeling_mode: ModelingMode;
@@ -213,10 +223,19 @@ export interface ConverterDocumentState {
   base_spacer_thick: number;
   enable_relief: boolean;
   color_height_map: Record<string, number>;
+  manualColorHeights: Record<string, number> | null;
   heightmap_max_height: number;
   enable_outline: boolean;
   outline_width: number;
+  outline_through_backing: boolean;
+  enable_inner_outline: boolean;
+  inner_outline_width: number;
   enable_cloisonne: boolean;
+  cloisonne_wire_source: CloisonneWireSource;
+  cloisonne_fill_mode: CloisonneFillMode;
+  cloisonne_enamel_mode: CloisonneEnamelMode;
+  cloisonne_wire_profile: CloisonneWireProfile;
+  cloisonne_wire_auto_match: boolean;
   wire_width_mm: number;
   wire_height_mm: number;
   enable_coating: boolean;
@@ -238,6 +257,8 @@ export interface ConverterDocumentState {
   irregularityStrength: number;
   minNeckWidthMm: number;
   autoHeightMode: AutoHeightMode;
+  cloisonne_wire_map_invert: boolean;
+  cloisonneWireMapFile: File | null;
   heightmapFile: File | null;
   batchMode: boolean;
   batchFiles: File[];
@@ -247,7 +268,7 @@ export interface ConverterDocumentState {
 export interface ConverterSourceRuntimeState {
   modelSurfacePreviewUrl: string | null;
   imagePreviewUrl: string | null;
-  projectSourceKey: string | null;
+  projectSourceKey: string | string[] | null;
   projectResourceSessionIds: string[];
   aspectRatio: number | null;
   conversionParameterContext: "defaults" | "restoring" | "project";
@@ -256,6 +277,8 @@ export interface ConverterSourceRuntimeState {
   modelSurfaceSelectionId: string | null;
   modelSurfaceFootprint: Record<string, unknown> | null;
   modelSurfaceCandidates: ModelSurfaceCandidate[];
+  modelSurfaceAngleToleranceDeg: number;
+  modelSurfacePlaneToleranceMm: number;
   selectedLutInfo: LutInfoResponse | null;
   heightmapThumbnailUrl: string | null;
   heightmapUploadSessionId: string | null;
@@ -268,6 +291,7 @@ export interface ConverterViewState {
   largeFormatTileOverlayVisible: boolean;
   enableCrop: boolean;
   cropModalOpen: boolean;
+  cropModalOrigin: "upload" | "manual";
   layerImagesOpen: boolean;
   selectionMode: SelectionMode;
   selectionTool: SelectionTool;
@@ -277,6 +301,12 @@ export interface ConverterViewState {
 }
 
 export interface ConverterRuntimeState {
+  cloisonneWireMapThumbnailUrl: string | null;
+  cloisonneWireMapWarning: string | null;
+  cloisonneWireMapUploading: boolean;
+  cloisonneWireMapSessionId: string | null;
+  syncedWireMap: { sessionId: string; file: File | null; thumbnailUrl: string | null; warning: string | null } | null;
+
   nativeMaterialSelection: ExportMaterialSelection | null;
   nativeMaterialSelectionAction: NativeMaterialSelectionAction | null;
   nativeMaterialSelectionLoading: boolean;
@@ -286,6 +316,7 @@ export interface ConverterRuntimeState {
   // 模型覆面
   modelSurfaceLoading: boolean;
   modelSurfaceSelecting: boolean;
+  modelSurfaceRecomputingCandidates: boolean;
   modelSurfaceError: string | null;
   modelSurfaceWarnings: string[];
 
@@ -393,6 +424,7 @@ export interface ConverterRuntimeState {
   isLoading: boolean;
   isGenerating: boolean;
   error: string | null;
+  errorMeta: ConverterErrorMeta | null;
   previewImageUrl: string | null;
   modelUrl: string | null;
 
@@ -470,14 +502,27 @@ export interface ConverterRuntimeState {
   originalPreviewUrl: string | null;
   previewBaseImageUrl: string | null;
 
-  // 切片集成：3MF 路径
+  // 切片集成：3MF 路径与产物冻结来源
   threemfDiskPath: string | null;
   downloadUrl: string | null;
+  downloadFormat: GeneratedArtifactFormat | null;
+  generatedArtifactSource: {
+    artifactSource: string;
+    title?: string;
+    mode?: string;
+    workId?: string;
+    taskId?: string;
+    projectId?: string;
+    revisionId?: string;
+    baseRevisionId?: string;
+    dirtyDraft?: boolean;
+  } | null;
 
   // 分层预览
   layerImages: { layer_index: number; name: string; url: string }[];
   layerImagesLoading: boolean;
   layerImagesSourceKey: string | null;
+  layerImagesExpiredSourceKey: string | null;
 
   // 选择工具与统一选区。Legacy fields remain during migration so existing
   // gradient/custom-recipe consumers can be moved without a flag day.
@@ -542,6 +587,10 @@ export interface ConverterActions {
   uploadModelSurfaceFile: (file: File) => Promise<void>;
   clearModelSurface: () => void;
   selectModelSurfaceFace: (faceIndex: number, candidateId?: string) => Promise<void>;
+  setModelSurfaceTolerances: (updates: {
+    angleToleranceDeg?: number;
+    planeToleranceMm?: number;
+  }) => Promise<void>;
   updateModelSurfacePlacement: (updates: Partial<ModelSurfacePlacement>) => void;
   updateModelSurfaceModelRotation: (updates: Partial<ModelSurfaceModelRotation>) => void;
   fitModelSurfaceArtwork: () => void;
@@ -553,6 +602,7 @@ export interface ConverterActions {
   setTargetHeightMm: (height: number) => void;
   setSpacerThick: (thick: number) => void;
   setBackingInfillDensityPercent: (density: number) => void;
+  setFaceOrientation: (face: "down" | "up") => void;
   setStructureMode: (mode: StructureMode) => void;
   setColorMode: (mode: ColorMode) => void;
   setModelingMode: (mode: ModelingMode) => void;
@@ -604,8 +654,16 @@ export interface ConverterActions {
   setColorHeightMap: (map: Record<string, number>) => void;
   setHeightmapMaxHeight: (height: number) => void;
   setEnableOutline: (enabled: boolean) => void;
+  setOutlineThroughBacking: (enabled: boolean) => void;
   setOutlineWidth: (width: number) => void;
+  setEnableInnerOutline: (enabled: boolean) => void;
+  setInnerOutlineWidth: (width: number) => void;
   setEnableCloisonne: (enabled: boolean) => void;
+  setCloisonneWireSource: (source: CloisonneWireSource) => void;
+  setCloisonneFillMode: (mode: CloisonneFillMode) => void;
+  setCloisonneEnamelMode: (mode: CloisonneEnamelMode) => void;
+  setCloisonneWireProfile: (profile: CloisonneWireProfile) => void;
+  resetCloisonneWireToProcessMatch: () => void;
   setWireWidthMm: (width: number) => void;
   setWireHeightMm: (height: number) => void;
   setEnableCoating: (enabled: boolean) => void;
@@ -710,6 +768,11 @@ export interface ConverterActions {
   setAutoHeightMode: (mode: AutoHeightMode) => void;
 
   // 高度图
+  setCloisonneWireMapInvert: (invert: boolean) => void;
+  setCloisonneWireMapFile: (file: File | null) => void;
+  syncCloisonneWireMap: () => Promise<boolean>;
+  uploadCloisonneWireMap: () => Promise<void>;
+  clearCloisonneWireMap: () => Promise<void>;
   setHeightmapFile: (file: File | null) => void;
   uploadHeightmap: () => Promise<void>;
 
@@ -901,7 +964,7 @@ export interface ConverterActions {
   setNativeDbNames: (dbNames: string[]) => void;
   invalidatePreviewForAutoRefresh: () => void;
   submitPreview: () => Promise<void>;
-  submitGenerate: () => Promise<string | null>;
+  submitGenerate: (onGenerated?: GeneratedArtifactHandler) => Promise<string | null>;
   openNativeMaterialSelection: () => Promise<void>;
   refreshNativeMaterialSelection: (
     profiles: Record<string, string>,
@@ -924,6 +987,7 @@ export interface ConverterActions {
     width: number,
     height: number,
     rotation?: 0 | ImageRotationDegrees,
+    sourceSize?: { width: number; height: number },
   ) => Promise<void>;
 
   // 自动检测颜色
@@ -933,7 +997,7 @@ export interface ConverterActions {
   addBatchFiles: (files: File[]) => void;
   removeBatchFile: (index: number) => void;
   clearBatchFiles: () => void;
-  submitBatch: () => Promise<void>;
+  submitBatch: (onGenerated?: GeneratedArtifactHandler) => Promise<void>;
 
   // 统一文件选择（auto-batch-multiselect）
   handleFilesSelect: (files: File[]) => void;
@@ -944,7 +1008,7 @@ export interface ConverterActions {
   cleanupAfterDownload: () => void;
 
   // 完整流水线（preview → generate）
-  submitFullPipeline: () => Promise<string | null>;
+  submitFullPipeline: (onGenerated?: GeneratedArtifactHandler) => Promise<string | null>;
 
   // 自由色
   toggleFreeColor: (hex: string) => void;
@@ -966,5 +1030,6 @@ export interface ConverterActions {
     partial: Partial<ConverterState>,
     imageFile: File,
     heightmapFile?: File | null,
+    wireMapFile?: File | null,
   ) => void;
 }

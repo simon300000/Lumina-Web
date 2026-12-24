@@ -15,10 +15,12 @@
   retired `VITE_ALLOW_ALL_HOSTS` variable no longer bypasses the host allowlist.
 - PostgreSQL backends and migrations remain opt-in. Provision a database
   independently and follow the [server backend guide](server-mode-scaffold.md).
-- Native SVG uses the independent AGPL-3.0-only `lumina-svg-core` 0.3.5 PyPI release.
+- Layered meshing, exact dynamic material search, GLB previews and 3MF plate projection use the independent AGPL-3.0-only `lumina-kernels` 0.1.1 PyPI release.
+- Native SVG uses the independent AGPL-3.0-only `lumina-svg-core` 0.3.6 PyPI release.
   Studio CI installs and verifies the published wheels on Windows, both Mac
   architectures and Linux. Linux x86-64 wheels use manylinux_2_28 / glibc 2.28+;
   Python 3.12/3.13 Mac wheels require macOS 12+, and Python 3.14 requires 14+.
+  On Mac, the full application's vectorizer requires Apple Silicon and macOS 15 or later.
   Studio's ordinary installation requires compatible wheels and stops on
   unsupported targets. SDK maintainers can separately build the SVG release
   source archive with a C++17 toolchain; that does not establish Studio support.
@@ -53,9 +55,11 @@ previously installed services, scheduled tasks or user data.
 Linux 资源限额检测、可选 PostgreSQL 后端及本地 GEOS 构建均继续保留。
 桌面窗口启动本机 Python 和 Vite。原生 3MF 元数据来自 FatCat，
 依赖准备方式见桌面源码指南。
-SVG 使用独立项目发布到 PyPI 的 AGPLv3 运行时 `lumina-svg-core` 0.3.5，CI 安装并核验
+分层网格、动态层数精确求色、GLB 预览和 3MF 盘面投影使用独立项目发布到 PyPI 的 AGPL-3.0-only 运行时
+`lumina-kernels` 0.1.1。SVG 使用独立项目发布到 PyPI 的 AGPLv3 运行时 `lumina-svg-core` 0.3.6，CI 安装并核验
 发布包。Linux x86-64 要求 glibc 2.28+；Mac 的 Python 3.12/3.13 包要求 macOS 12+，
-3.14 要求 macOS 14+。Studio 普通安装要求兼容 wheel，不支持的平台会停止安装。
+3.14 要求 macOS 14+。在 Mac 上，完整应用的位图矢量化依赖要求 Apple Silicon 和 macOS 15+。
+Studio 普通安装要求兼容 wheel，不支持的平台会停止安装。
 SDK 维护者可以另用 C++17 工具链构建 SVG 发行源码包；这不代表 Studio 支持该平台。
 
 2026-10-06 起移除 Docker 构建、部署、定时自动更新、数据库容器配置、

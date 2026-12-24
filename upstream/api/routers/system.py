@@ -10,23 +10,31 @@ endpoint (endpoint registered in a later task).
 import json
 import os
 import re
+import tempfile
 import uuid
+import warnings
 import cv2
 from collections.abc import Mapping
 from contextlib import suppress
+from functools import lru_cache
+from io import BytesIO
 from ipaddress import ip_address
 from pathlib import Path
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from PIL import Image
 from starlette.concurrency import run_in_threadpool
 
 import config
 from api.dependencies import get_file_registry, get_session_store
 from api.errors import to_http_exception
-from api.file_bridge import ensure_png_tempfile, upload_to_tempfile
+from api.file_bridge import (
+    UploadedImageTooLargeError,
+    ensure_png_tempfile,
+    upload_to_tempfile,
+)
 from api.file_registry import FileRegistry
 from api.local_origin_guard import require_local_app_origin
 from api.preview_resources import (
@@ -56,6 +64,7 @@ from core.machine_registry import (
 )
 from core.heightmap_loader import HeightmapLoader
 from core.errors import CoreValidationError
+from core.zip_budget import ZipBudgetError
 
 router = APIRouter(prefix="/api/system", tags=["System"])
 log = get_logger(__name__)
@@ -93,22 +102,20 @@ def list_custom_3mf_templates() -> dict:
 
 
 @router.post("/3mf-templates", dependencies=[Depends(require_local_app_origin)])
-async def import_custom_3mf_template(
+def import_custom_3mf_template(
     file: UploadFile = File(...), name: str = Form(""), slicer: str | None = Form(None)
 ) -> dict:
     """Import printer settings from a 3MF. 从 3MF 导入打印机设置。"""
-    from core.custom_3mf_templates import import_template
+    from core.custom_3mf_templates import import_template_stream
 
     try:
-        metadata = await run_in_threadpool(
-            import_template,
-            await file.read(), name.strip() or Path(file.filename or "Template").stem,
-            **({"slicer_hint": slicer} if slicer else {}),
+        metadata = import_template_stream(
+            file.file, name.strip() or Path(file.filename or "Template").stem, slicer_hint=slicer,
         )
-    except CoreValidationError as exc:
+    except (CoreValidationError, ZipBudgetError) as exc:
         raise to_http_exception(exc, "Template import") from exc
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     log.info(
         "Custom 3MF template imported",
         extra={"event": "system_3mf_template_import_done", "template_id": metadata["id"]},
@@ -441,18 +448,30 @@ def _first_existing_registry_thumbnail(*candidates: object) -> str:
     return ""
 
 
-def _purge_subdir(subdir: str) -> tuple[int, int]:
-    """Delete all files in *subdir*, return ``(count, bytes)``."""
+def _is_slicer_working_copy_path(path: str) -> bool:
+    """Return True if *path* sits inside the dedicated slicer working-copy directory."""
+    parts = Path(os.path.abspath(path)).parts
+    return "slicer_working_copies" in parts
+
+
+def _purge_subdir(subdir: str, file_registry: FileRegistry | None = None) -> tuple[int, int]:
+    """Delete unreferenced, unprotected files in *subdir*, return ``(count, bytes)``."""
     count = 0
     freed = 0
-    if not os.path.isdir(subdir):
+    if not os.path.isdir(subdir) or _is_slicer_working_copy_path(subdir):
         return count, freed
     for entry in os.scandir(subdir):
         if not entry.is_file():
             continue
+        if is_protected_library_path(entry.path) or _is_slicer_working_copy_path(entry.path):
+            continue
         try:
             size = entry.stat().st_size
-            os.remove(entry.path)
+            if file_registry is not None:
+                if not file_registry.try_delete_unreferenced(entry.path):
+                    continue
+            else:
+                os.remove(entry.path)
             count += 1
             freed += size
         except OSError:
@@ -483,26 +502,19 @@ def _raise_image_preview_preparation_error(
             "original_filename": original_filename,
         },
     )
-    raise HTTPException(
-        status_code=500,
-        detail=IMAGE_PREVIEW_PREPARATION_FAILED_DETAIL,
-    ) from exc
+    raise to_http_exception(exc, "preview") from exc
 
 
-def cleanup_output_dir(output_dir: str) -> tuple[int, int]:
+from core.library.paths import is_protected_library_path
+
+
+def cleanup_output_dir(
+    output_dir: str,
+    *,
+    file_registry: FileRegistry | None = None,
+) -> tuple[int, int]:
     """Scan *output_dir* and its ``temp/`` / ``models/`` subdirectories,
-    deleting transient files.
-
-    扫描 *output_dir* 及其 ``temp/``、``models/`` 子目录，删除临时文件。
-
-    - ``temp/`` and ``models/`` sub-directories: **all** files are deleted.
-    - Main *output_dir*: only files whose extension is in
-      :data:`CLEANABLE_EXTENSIONS` are deleted, **except** files listed in
-      :data:`PROTECTED_FILES`.
-
-    Returns:
-        ``(deleted_count, freed_bytes)``。
-        If *output_dir* does not exist, returns ``(0, 0)`` without raising.
+    deleting unreferenced transient files while honoring read leases and library boundaries.
     """
     if not os.path.isdir(output_dir):
         return 0, 0
@@ -511,21 +523,25 @@ def cleanup_output_dir(output_dir: str) -> tuple[int, int]:
     freed_bytes = 0
 
     for sub in ("temp", "models"):
-        c, b = _purge_subdir(os.path.join(output_dir, sub))
+        c, b = _purge_subdir(os.path.join(output_dir, sub), file_registry=file_registry)
         deleted_count += c
         freed_bytes += b
 
     for entry in os.scandir(output_dir):
         if not entry.is_file():
             continue
-        if entry.name in PROTECTED_FILES:
+        if entry.name in PROTECTED_FILES or is_protected_library_path(entry.path):
             continue
         _, ext = os.path.splitext(entry.name)
         if ext.lower() not in CLEANABLE_EXTENSIONS:
             continue
         try:
             size = entry.stat().st_size
-            os.remove(entry.path)
+            if file_registry is not None:
+                if not file_registry.try_delete_unreferenced(entry.path):
+                    continue
+            else:
+                os.remove(entry.path)
             deleted_count += 1
             freed_bytes += size
         except OSError:
@@ -539,19 +555,13 @@ def perform_cache_cleanup(
     session_store: SessionStore,
     output_dir: str,
 ) -> ClearCacheResult:
-    """Coordinate a full cache cleanup across all subsystems.
-
-    执行缓存清理，依次清理 FileRegistry、SessionStore 和 OUTPUT_DIR，
-    返回汇总统计结果。
-
-    Steps:
-        1. ``FileRegistry.clear_all()`` — clear registry & delete files
-        2. ``SessionStore.clear_all()`` — clear sessions & temp files
-        3. ``cleanup_output_dir()`` — delete matching files in OUTPUT_DIR
-    """
+    """Coordinate a full cache cleanup across all subsystems."""
     registry_cleaned: int = file_registry.clear_all()
-    sessions_cleaned: int = session_store.clear_all()
-    output_files_cleaned, freed_bytes = cleanup_output_dir(output_dir)
+    sessions_cleaned: int = session_store.clear_all(registry=file_registry)
+    output_files_cleaned, freed_bytes = cleanup_output_dir(
+        output_dir,
+        file_registry=file_registry,
+    )
 
     return ClearCacheResult(
         registry_cleaned=registry_cleaned,
@@ -601,18 +611,27 @@ def _prepare_browser_preview(path: str) -> tuple[int, int]:
     """Decode the actual file format and provide browser-readable PNG bytes."""
     from PIL import ImageOps
 
-    with Image.open(path) as source:
-        needs_conversion = source.format != "PNG" or source.getexif().get(274, 1) != 1
-        if not needs_conversion:
-            return source.size
-        image = ImageOps.exif_transpose(source)
-        if image.mode not in {"RGB", "RGBA", "L", "LA", "P", "1", "I", "I;16"}:
-            image = image.convert("RGB")
     try:
-        image.save(path, format="PNG")
-        return image.size
-    finally:
-        image.close()
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            with Image.open(path) as source:
+                needs_conversion = source.format != "PNG" or source.getexif().get(274, 1) != 1
+                if not needs_conversion:
+                    return source.size
+                image = ImageOps.exif_transpose(source)
+                try:
+                    if image.mode not in {"RGB", "RGBA", "L", "LA", "P", "1", "I", "I;16"}:
+                        rgb_image = image.convert("RGB")
+                        if image is not source:
+                            image.close()
+                        image = rgb_image
+                    image.save(path, format="PNG")
+                    return image.size
+                finally:
+                    if image is not source:
+                        image.close()
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
+        raise UploadedImageTooLargeError() from exc
 
 
 @router.post("/image-preview")
@@ -634,6 +653,11 @@ async def image_preview(
     png_path = await ensure_png_tempfile(file)
     try:
         width, height = await run_in_threadpool(_prepare_browser_preview, png_path)
+    except UploadedImageTooLargeError as exc:
+        with suppress(OSError):
+            if os.path.exists(png_path):
+                os.unlink(png_path)
+        raise HTTPException(status_code=413, detail=exc.http_detail) from exc
     except (OSError, ValueError) as exc:
         with suppress(OSError):
             if os.path.exists(png_path):
@@ -874,8 +898,21 @@ def get_printers() -> PrinterListResponse:
     return PrinterListResponse(status="success", printers=printers)
 
 
+@lru_cache(maxsize=96)
+def _trimmed_registry_png(path: Path, _mtime_ns: int) -> bytes | None:
+    """Discard only fully transparent margins. Keep the original file for a full canvas."""
+    with Image.open(path) as source:
+        artwork = source.convert("RGBA")
+    bounds = artwork.getchannel("A").getbbox()
+    if bounds is None or bounds == (0, 0, *artwork.size):
+        return None
+    output = BytesIO()
+    artwork.crop(bounds).save(output, format="PNG")
+    return output.getvalue()
+
+
 @router.get("/machine-registry/assets/{asset_path:path}")
-def get_machine_registry_asset(asset_path: str) -> FileResponse:
+def get_machine_registry_asset(asset_path: str, trim: bool = False) -> Response:
     """Serve a generated machine-registry image asset.
     返回生成机器注册表中的图片资产。
     """
@@ -893,6 +930,10 @@ def get_machine_registry_asset(asset_path: str) -> FileResponse:
         raise HTTPException(status_code=404, detail="Machine registry asset not found")
     if not requested.exists() or not requested.is_file():
         raise HTTPException(status_code=404, detail="Machine registry asset not found")
+    if trim and media_type in {"image/png", "image/webp"}:
+        trimmed = _trimmed_registry_png(requested, requested.stat().st_mtime_ns)
+        if trimmed is not None:
+            return Response(content=trimmed, media_type="image/png")
     return FileResponse(path=requested, media_type=media_type)
 
 
@@ -967,9 +1008,6 @@ def resolve_settings_file(env: Mapping[str, str]) -> Path:
 
 
 SETTINGS_FILE: Path = resolve_settings_file(os.environ)
-SETTINGS_SAVE_FAILED_DETAIL = (
-    "Settings could not be saved. Check disk permissions or free space and try again."
-)
 
 
 @router.get(
@@ -1037,14 +1075,23 @@ def save_settings(settings: UserSettings) -> SaveSettingsResponse:
                 existing = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
                 if isinstance(existing, dict):
                     stored_payload.update(existing)
-        except (OSError, TypeError, UnicodeError, json.JSONDecodeError):
+        except (FileNotFoundError, TypeError, UnicodeError, json.JSONDecodeError):
             # A broken legacy file must not prevent the validated current
             # settings from repairing it.
             stored_payload = {}
         stored_payload.update(settings_payload)
         serialized = json.dumps(stored_payload, indent=2, ensure_ascii=False)
         SETTINGS_FILE.parent.mkdir(parents=True, exist_ok=True)
-        SETTINGS_FILE.write_text(serialized, encoding="utf-8")
+        temporary: Path | None = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=SETTINGS_FILE.parent,
+                                             prefix=".settings-", delete=False) as stream:
+                temporary = Path(stream.name)
+                stream.write(serialized)
+            os.replace(temporary, SETTINGS_FILE)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
         log.info(
             "User settings saved",
             extra={
@@ -1065,7 +1112,7 @@ def save_settings(settings: UserSettings) -> SaveSettingsResponse:
                 "settings_path": str(SETTINGS_FILE),
             },
         )
-        raise HTTPException(status_code=500, detail=SETTINGS_SAVE_FAILED_DETAIL) from exc
+        raise to_http_exception(exc, "settings") from exc
 
 
 @router.get("/stats")

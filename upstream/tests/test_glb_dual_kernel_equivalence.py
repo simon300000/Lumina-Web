@@ -1,8 +1,7 @@
 """Dual-kernel equivalence: ``LUMINA_GLB_KERNEL=shapely_v1`` vs ``=v2`` produce
 equivalent GLB scenes on the same input.
 
-Skipped if optional v2 deps are absent (rasterio + manifold3d). The test
-runs the real production ``generate_segmented_glb`` once per kernel against
+The test runs the real production ``generate_segmented_glb`` once per kernel against
 a small synthetic cache (the same shape used by
 ``TestContourExtrusionSizeRegression``) and compares:
 
@@ -17,25 +16,11 @@ Feature: glb-preview-mesh-kernel-optimization (v2)
 from __future__ import annotations
 
 import copy
-import importlib.util
 from pathlib import Path
 
 import numpy as np
 import pytest
 import trimesh
-
-
-def _v2_deps_present() -> bool:
-    return bool(
-        importlib.util.find_spec("rasterio.features")
-        and importlib.util.find_spec("manifold3d")
-    )
-
-
-_skip_no_v2 = pytest.mark.skipif(
-    not _v2_deps_present(),
-    reason="optional v2 deps (rasterio + manifold3d) not installed in this venv",
-)
 
 
 def _build_synthetic_cache(seed: int = 7) -> dict:
@@ -76,7 +61,6 @@ def _build_synthetic_cache(seed: int = 7) -> dict:
     }
 
 
-@_skip_no_v2
 def test_dual_kernel_equivalence(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     from core.pipeline.s11_glb_preview import generate_segmented_glb
     from core.pipeline import s11_glb_preview as s11
@@ -98,6 +82,10 @@ def test_dual_kernel_equivalence(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
         return Path(path), local_cache
 
     glb_v1, cache_v1 = _run("shapely_v1")
+    monkeypatch.setattr(
+        s11, "_build_color_extruded_mesh_shapely_v1",
+        lambda *args, **kwargs: pytest.fail("V2 unexpectedly fell back to V1"),
+    )
     glb_v2, cache_v2 = _run("v2")
 
     scene_v1 = trimesh.load(glb_v1, force="scene")
@@ -109,19 +97,10 @@ def test_dual_kernel_equivalence(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     # node_name -> Trimesh map from graph edges to make them comparable.
     def _named_meshes(scene: trimesh.Scene) -> dict[str, trimesh.Trimesh]:
         out: dict[str, trimesh.Trimesh] = {}
-        for node in scene.graph.nodes:
-            if node == "world":
-                continue
-            try:
-                _transform, geom_name = scene.graph[node]
-            except Exception:  # noqa: BLE001 — leaf nodes without geom
-                continue
-            if geom_name is None:
-                continue
-            geom = scene.geometry.get(geom_name)
-            if geom is None:
-                continue
-            out[node] = geom
+        # ``nodes_geometry`` excludes the root and transform-only nodes.
+        for node in scene.graph.nodes_geometry:
+            _transform, geom_name = scene.graph[node]
+            out[node] = scene.geometry[geom_name]
         return out
 
     meshes_v1 = _named_meshes(scene_v1)

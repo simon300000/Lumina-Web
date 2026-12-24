@@ -16,6 +16,7 @@ the memo automatically.
 
 from __future__ import annotations
 
+import json
 import threading
 from dataclasses import replace
 from pathlib import Path
@@ -74,38 +75,28 @@ _materials_lock = threading.Lock()
 _materials_memo: dict[tuple, list[MaterialParams]] = {}
 
 
-def _material_archive_state(
-    directory_names: list[str],
-    materials_dir: str | None,
-) -> tuple:
-    """Read the small archive inputs so same-path replacements invalidate reuse.
-    读取小型档案输入，确保同路径覆盖也会使复用失效。
-    """
+def _materials_key(directory_names: list[str], materials_dir: str | None) -> tuple:
+    """Include custom Stage A paths and the sync index marker without caching the index."""
+    from core.single_stage import material_files, material_package, material_sync
+
     root = Path(materials_dir or MATERIALS_DIR)
     states = []
-    for directory_name in directory_names:
-        material_dir = root / directory_name
-        for filename in ("material.json", "stage_A_parameters.json"):
-            try:
-                path = material_dir / filename
-                states.append((path.stat().st_mtime_ns, path.read_bytes()))
-            except OSError:
-                states.append(None)
-    return tuple(states)
-
-
-def _materials_key(
-    directory_names: list[str],
-    materials_dir: str | None,
-) -> tuple:
-    """Build the memo key for a material-load request.
-    为一次耗材加载请求构建 memo 键，直接比较档案内容。
-    """
-    return (
-        str(materials_dir or ""),
-        tuple(directory_names),
-        _material_archive_state(directory_names, materials_dir),
-    )
+    for name in directory_names:
+        try:
+            directory = material_files.resolve_saved_material_dir(root, name)
+            path = directory / "material.json"
+            raw = path.read_bytes()
+            archive = json.loads(raw)
+            params = _material_lut_synthesis._resolve_stage_a_params_path(
+                directory, archive, material_label=name,
+            )
+            digest = material_package._local_material_content_hash(
+                directory, archive, archive_bytes=raw, stage_a_bytes=params.read_bytes(), stage_a_path=params,
+            )
+            states.append((path.stat().st_mtime_ns, params.stat().st_mtime_ns, digest))
+        except (OSError, ValueError, AttributeError, RecursionError):
+            states.append((None, None, None))
+    return str(root), tuple(directory_names), material_sync._material_sync_index_marker(root), tuple(states)
 
 
 def load_materials(
@@ -133,8 +124,13 @@ def load_materials(
     Returns:
         list[MaterialParams]: Loaded material parameters in order. (按序的耗材参数)
     """
-    key = _materials_key(directory_names, materials_dir)
-    if use_cache:
+    # Session slots are immutable and short-lived. Never probe logical names
+    # on disk or retain a global memo entry per opened project.
+    from core.single_stage.material_files import PROJECT_MATERIALS_INDEX
+
+    isolated = materials_dir and (Path(materials_dir) / PROJECT_MATERIALS_INDEX).is_file()
+    key = None if isolated else _materials_key(directory_names, materials_dir)
+    if use_cache and key is not None:
         with _materials_lock:
             cached = _materials_memo.get(key)
         if cached is not None:
@@ -151,6 +147,11 @@ def load_materials(
     except ValueError as exc:
         raise MaterialArchiveUnavailableError(str(exc)) from exc
 
+    if key is None or any(
+        isinstance(item, MaterialParams) and item.content_hash != state[2]
+        for item, state in zip(loaded, key[3])
+    ):
+        return loaded
     with _materials_lock:
         _materials_memo[key] = loaded
     return loaded

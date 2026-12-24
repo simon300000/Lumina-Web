@@ -315,6 +315,18 @@ describe("SettingsPanel information architecture", () => {
     expect(
       screen.getByLabelText("关于平滑 SVG 轻量预览"),
     ).toBeInTheDocument();
+
+    expect(screen.getAllByText("模拟真实打印效果")).toHaveLength(1);
+    const printPreviewSwitch = screen.getByRole("switch", {
+      name: "模拟真实打印效果",
+    });
+    expect(printPreviewSwitch).toBeChecked();
+    expect(screen.getByTestId("settings-print-resolution-process-source").textContent).toContain(
+      "当前按默认工艺参数模拟",
+    );
+    fireEvent.click(printPreviewSwitch);
+    expect(printPreviewSwitch).not.toBeChecked();
+    expect(useSettingsStore.getState().enablePrintResolutionPreview).toBe(false);
   });
 
   it("offers uploaded filename help without toggling the default-off setting", async () => {
@@ -493,7 +505,7 @@ describe("SettingsPanel information architecture", () => {
       "rounded-none",
       "bg-transparent",
     );
-    expect(summaryImage).toHaveClass("p-0");
+    expect(summaryImage).toHaveClass("object-contain", "object-center", "p-1");
 
     const changeDeviceButton = screen.getByRole("button", { name: "更改设备" });
     await waitFor(() => {
@@ -508,11 +520,11 @@ describe("SettingsPanel information architecture", () => {
     });
 
     expect(chooserImage.parentElement).toHaveClass(
-      "aspect-square",
+      "size-[5.5rem]",
       "rounded-none",
       "bg-transparent",
     );
-    expect(chooserImage).toHaveClass("p-0");
+    expect(chooserImage).toHaveClass("object-contain", "object-center", "p-1");
   });
 
   it("keeps manual slicer setup collapsed until requested", async () => {

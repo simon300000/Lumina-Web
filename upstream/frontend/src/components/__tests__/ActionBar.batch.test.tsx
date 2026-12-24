@@ -2,9 +2,12 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useConverterStore } from "../../stores/converter";
 import { buildLayerImagesSourceKey } from "../../stores/converter/store";
+import * as converterApi from "../../api/converter";
 import ActionBar from "../sections/ActionBar";
 import { translations } from "../../i18n/translations";
 import { useSettingsStore } from "../../stores/settingsStore";
+
+import * as i18n from "../../i18n/context";
 
 let capturedSlicerSelectorProps: Record<string, unknown> | null = null;
 
@@ -58,6 +61,7 @@ describe("ActionBar — auto batch mode", () => {
       layerImages: [],
       layerImagesLoading: false,
       layerImagesSourceKey: null,
+      layerImagesExpiredSourceKey: null,
       fetchLayerImages: vi.fn(),
       modelUrl: null,
       threemfDiskPath: null,
@@ -122,6 +126,228 @@ describe("ActionBar — auto batch mode", () => {
       screen.getByText(/模型尺寸、原生工艺和擦料塔均已保留/),
     ).toBeInTheDocument();
   });
+
+  it.each(["zh", "en"] as const)("shows the fine-layer notice alongside the layout warning in %s", (language) => {
+    vi.spyOn(i18n, "useI18n").mockReturnValue({
+      lang: language,
+      t: (key) => translations[key]?.[language] ?? key,
+    });
+    useConverterStore.setState({
+      downloadUrl: "/api/files/fine.3mf",
+      generateWarnings: ["anycubic_save_copy_fine_layer_notice", "wipe_tower_manual_adjustment_required"],
+    });
+    render(<ActionBar />);
+    expect(screen.getByText(translations.anycubic_save_copy_fine_layer_notice[language])).toBeInTheDocument();
+    expect(screen.getByText(translations.wipe_tower_manual_adjustment_warning[language])).toBeInTheDocument();
+  });
+
+  it.each(["zh", "en"] as const)("renders localized stepped-roof coating alignment warning with deviation and recommendations in %s", (language) => {
+    vi.spyOn(i18n, "useI18n").mockReturnValue({
+      lang: language,
+      t: (key) => translations[key]?.[language] ?? key,
+    });
+    useConverterStore.setState({
+      downloadUrl: "/api/files/stepped.3mf",
+      generateWarnings: [
+        "coating_stepped_roof_alignment_conflict:target=0.14;deviation=+0.02;recommended=0.12,0.16",
+      ],
+    });
+    render(<ActionBar />);
+    expect(
+      screen.getByText(translations.coating_stepped_roof_alignment_warning_title[language]),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/0\.14 mm/)).toBeInTheDocument();
+    expect(screen.getByText(/\+0\.02 mm/)).toBeInTheDocument();
+    expect(screen.getByText(/0\.12 mm \/ 0\.16 mm/)).toBeInTheDocument();
+  });
+
+  it.each(["zh", "en"] as const)(
+    "hides single-mode generateWarnings banners while batchMode is active in %s",
+    (language) => {
+      vi.spyOn(i18n, "useI18n").mockReturnValue({
+        lang: language,
+        t: (key) => translations[key]?.[language] ?? key,
+      });
+      useConverterStore.setState({
+        batchMode: true,
+        batchFiles: [makeFile("a.png"), makeFile("b.png")],
+        lut_name: "test_lut",
+        downloadUrl: "/api/files/batch.3mf",
+        generateWarnings: [
+          "coating_stepped_roof_alignment_conflict:target=0.14;deviation=+0.02;recommended=0.12,0.16",
+          "wipe_tower_manual_adjustment_required",
+          "anycubic_save_copy_fine_layer_notice",
+        ],
+        batchResult: {
+          status: "ok",
+          message: "done",
+          download_url: "/api/files/batch.3mf",
+          preview_3d_url: null,
+          preview_items: [],
+          results: [
+            { filename: "a.png", status: "success" },
+            { filename: "b.png", status: "success" },
+          ],
+          warnings: [],
+        },
+      });
+
+      render(<ActionBar />);
+
+      expect(
+        screen.queryByText(translations.coating_stepped_roof_alignment_warning_title[language]),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByText(translations.wipe_tower_manual_adjustment_title[language]),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByText(translations.anycubic_save_copy_fine_layer_notice[language]),
+      ).not.toBeInTheDocument();
+      expect(screen.queryByText(/\+0\.02 mm/)).not.toBeInTheDocument();
+    },
+  );
+
+  it.each(["zh", "en"] as const)(
+    "clears stale single-mode coating warnings across single 0.14 mm -> batch 0.16 mm -> batch 0.18 mm in %s",
+    async (language) => {
+      vi.spyOn(i18n, "useI18n").mockReturnValue({
+        lang: language,
+        t: (key) => translations[key]?.[language] ?? key,
+      });
+      const initial = useConverterStore.getInitialState();
+      vi.spyOn(converterApi, "fetchExportMaterialSelection").mockResolvedValue({
+        ready: true,
+        machine_profile_id: "bambu_p1s",
+        build_plate_id: "textured_pei",
+        plates: [],
+        materials: [],
+        external_spool_materials: [],
+      } as never);
+      const convertGenerateSpy = vi.spyOn(converterApi, "convertGenerate").mockResolvedValueOnce({
+        status: "ok",
+        message: "generated",
+        download_url: "/api/files/single-014.3mf",
+        warnings: [
+          "coating_stepped_roof_alignment_conflict:target=0.14;deviation=+0.02;recommended=0.12,0.16",
+        ],
+      });
+      const convertBatchSpy = vi
+        .spyOn(converterApi, "convertBatch")
+        .mockResolvedValueOnce({
+          status: "ok",
+          message: "batch 0.16 ok",
+          download_url: "/api/files/batch-016.3mf",
+          preview_3d_url: null,
+          preview_items: [],
+          results: [
+            { filename: "step-1.png", status: "success" },
+            { filename: "step-2.png", status: "success" },
+          ],
+          warnings: [],
+        })
+        .mockResolvedValueOnce({
+          status: "ok",
+          message: "batch 0.18 ok",
+          download_url: "/api/files/batch-018.3mf",
+          preview_3d_url: null,
+          preview_items: [],
+          results: [
+            { filename: "step-1.png", status: "success" },
+            { filename: "step-2.png", status: "success" },
+          ],
+          warnings: [
+            {
+              code: "coating_stepped_roof_alignment_conflict:target=0.18;deviation=-0.02;recommended=0.16,0.20",
+              message: "stepped roof coating alignment conflict",
+            },
+          ],
+        });
+
+      useSettingsStore.setState({
+        enableCompletionNotifications: false,
+      });
+      useConverterStore.setState({
+        batchMode: false,
+        batchFiles: [],
+        batchResult: null,
+        imageFile: makeFile("step-1.png"),
+        imagePreviewUrl: null,
+        sessionId: "session-stepped-014",
+        source_version: "legacy",
+        lut_name: "test_lut",
+        enable_coating: true,
+        coating_height_mm: 0.14,
+        enable_relief: false,
+        enable_cloisonne: false,
+        puzzleEnabled: false,
+        largeFormatEnabled: false,
+        downloadUrl: null,
+        generateWarnings: [],
+        submitGenerate: initial.submitGenerate,
+        submitBatch: initial.submitBatch,
+        handleFilesSelect: initial.handleFilesSelect,
+        setCoatingHeightMm: initial.setCoatingHeightMm,
+      });
+
+      const { container } = render(<ActionBar />);
+
+      // Step 1: Single generation at 0.14 mm produces +0.02 mm warning
+      await act(async () => {
+        await useConverterStore.getState().submitGenerate();
+      });
+
+      expect(convertGenerateSpy).toHaveBeenCalledOnce();
+      expect(
+        screen.getAllByText(translations.coating_stepped_roof_alignment_warning_title[language]),
+      ).toHaveLength(1);
+      expect(container.textContent).toContain("0.14 mm");
+      expect(container.textContent).toContain("+0.02 mm");
+      expect(container.textContent).toContain("0.12 mm / 0.16 mm");
+
+      // Step 2: Add second image -> enters batchMode, change coating to 0.16 mm, run batch generation -> 0 warnings
+      act(() => {
+        useConverterStore.getState().handleFilesSelect([makeFile("step-2.png")]);
+        useConverterStore.getState().setCoatingHeightMm(0.16);
+      });
+      expect(useConverterStore.getState().batchMode).toBe(true);
+      expect(useConverterStore.getState().generateWarnings).toEqual([]);
+
+      await act(async () => {
+        await useConverterStore.getState().submitBatch();
+      });
+
+      expect(convertBatchSpy).toHaveBeenCalledTimes(1);
+      expect(convertBatchSpy.mock.calls[0]?.[1]).toMatchObject({ coating_height_mm: 0.16 });
+      expect(useConverterStore.getState().generateWarnings).toEqual([]);
+      expect(
+        screen.queryByText(translations.coating_stepped_roof_alignment_warning_title[language]),
+      ).not.toBeInTheDocument();
+      expect(container.textContent).not.toContain("+0.02 mm");
+      expect(container.textContent).not.toContain("0.14 mm");
+      expect(container.textContent).not.toContain("0.12 mm / 0.16 mm");
+
+      // Step 3: Change coating to 0.18 mm, run batch generation -> only current -0.02 mm warning, never old +0.02 mm
+      act(() => {
+        useConverterStore.getState().setCoatingHeightMm(0.18);
+      });
+
+      await act(async () => {
+        await useConverterStore.getState().submitBatch();
+      });
+
+      expect(convertBatchSpy).toHaveBeenCalledTimes(2);
+      expect(convertBatchSpy.mock.calls[1]?.[1]).toMatchObject({ coating_height_mm: 0.18 });
+      expect(useConverterStore.getState().generateWarnings).toEqual([]);
+      expect(
+        screen.getAllByText(translations.coating_stepped_roof_alignment_warning_title[language]),
+      ).toHaveLength(1);
+      expect(container.textContent).toContain("0.18 mm");
+      expect(container.textContent).toContain("-0.02 mm");
+      expect(container.textContent).toContain("0.16 mm / 0.20 mm");
+      expect(container.textContent).not.toContain("+0.02 mm");
+      expect(container.textContent).not.toContain("0.14 mm");
+    },
+  );
 
   // --- BatchMode (batchFiles has items → batchMode true) ---
 
@@ -384,6 +610,20 @@ describe("ActionBar — auto batch mode", () => {
     expect(submitFullPipeline).not.toHaveBeenCalled();
   });
 
+  it("offers a retained ZIP for download after leaving large-format mode", () => {
+    useConverterStore.setState({
+      imageFile: makeFile("art.png"),
+      lut_name: "test_lut",
+      largeFormatEnabled: false,
+      downloadUrl: "/api/files/retained-zip",
+      downloadFormat: "zip",
+    });
+
+    render(<ActionBar />);
+
+    expect(capturedSlicerSelectorProps?.largeFormat).toBe(true);
+  });
+
   it("enables preview and automatic output before a native bundle session exists even when lut_name is empty", () => {
     useConverterStore.setState({
       batchMode: false,
@@ -515,6 +755,55 @@ describe("ActionBar — auto batch mode", () => {
     });
   });
 
+  it("replaces broken images with a rerun-preview hint after a 404, and recovers with a new preview", async () => {
+    const request = vi.spyOn(converterApi, "fetchLayerImages")
+      .mockRejectedValueOnce({ isAxiosError: true, response: { status: 404 } })
+      .mockResolvedValueOnce({ session_id: "fresh-session", layers: [{ layer_index: 0, name: "New layer", url: "/api/files/new" }] });
+    useConverterStore.setState({
+      imageFile: makeFile("preview.png"), lut_name: "colors", sessionId: "old-session",
+      previewImageUrl: "/api/files/base", previewBaseImageUrl: "/api/files/base",
+      layerImagesOpen: true, fetchLayerImages: useConverterStore.getInitialState().fetchLayerImages,
+      layerImages: [{ layer_index: 0, name: "Layer 1", url: "/api/files/stale" }],
+    });
+    useConverterStore.setState({ layerImagesSourceKey: buildLayerImagesSourceKey(useConverterStore.getState()) });
+    render(<ActionBar />);
+    const thumbnail = screen.getByRole("img");
+    fireEvent.error(thumbnail);
+    fireEvent.error(thumbnail);
+    expect(await screen.findByText(translations.action_layer_session_expired.zh)).toBeVisible();
+    expect(screen.queryByRole("img")).toBeNull();
+    expect(request).toHaveBeenCalledExactlyOnceWith("old-session");
+    act(() => useConverterStore.setState({ sessionId: "fresh-session" }));
+    await waitFor(() => expect(screen.getByRole("img")).toHaveAttribute("src", "/api/files/new"));
+    expect(screen.queryByText(translations.action_layer_session_expired.zh)).toBeNull();
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
+  it("recovers concurrent missing thumbnails once and can recover again after a successful refresh", async () => {
+    const fetchLayerImages = vi.fn();
+    useConverterStore.setState({
+      batchMode: false, imageFile: makeFile("preview.png"), lut_name: "test_lut",
+      sessionId: "session-file-expired", previewBaseImageUrl: "/api/files/base",
+      previewImageUrl: "/api/files/base", layerImagesOpen: true,
+      layerImages: [{ layer_index: 0, name: "Optical layer 1", url: "/api/files/expired" }],
+      fetchLayerImages,
+    });
+    const key = buildLayerImagesSourceKey(useConverterStore.getState());
+    useConverterStore.setState({ layerImagesSourceKey: key });
+    render(<ActionBar />);
+    const thumbnail = screen.getByRole("img");
+    fireEvent.error(thumbnail);
+    fireEvent.error(thumbnail);
+    expect(fetchLayerImages).toHaveBeenCalledExactlyOnceWith(key);
+    act(() => useConverterStore.setState({
+      layerImages: [{ layer_index: 0, name: "Optical layer 1", url: "/api/files/replacement" }],
+    }));
+    const replacement = screen.getByRole("img");
+    fireEvent.load(replacement);
+    fireEvent.error(replacement);
+    expect(fetchLayerImages).toHaveBeenCalledTimes(2);
+  });
+
   it("does not refetch layer images for highlight-only preview churn when the base preview is unchanged", async () => {
     const fetchLayerImages = vi.fn();
 
@@ -547,5 +836,102 @@ describe("ActionBar — auto batch mode", () => {
     });
 
     expect(fetchLayerImages).not.toHaveBeenCalled();
+  });
+
+  it("renders a warning StatusBanner with one-click rerun preview when errorMeta requests rerun_preview, and clears on dismiss", () => {
+    const submitPreview = vi.fn();
+    useConverterStore.setState({
+      batchMode: false,
+      imageFile: makeFile("art.png"),
+      lut_name: "test_lut",
+      submitPreview,
+      error: translations.api_error_preview_expired.zh,
+      errorMeta: {
+        code: "preview_session_expired",
+        statusCode: 409,
+        recoverable: true,
+        action: "rerun_preview",
+        stage: "preview",
+        requestId: "req-rerun-1",
+      },
+    });
+
+    render(<ActionBar />);
+
+    const banner = screen.getByTestId("converter-diagnostic-banner");
+    expect(banner).toHaveAttribute("data-tone", "warning");
+    expect(banner).toHaveAttribute("role", "status");
+    expect(screen.getByText(translations.api_error_preview_expired.zh)).toBeInTheDocument();
+
+    const rerunBtn = screen.getByTestId("converter-diagnostic-rerun");
+    fireEvent.click(rerunBtn);
+    expect(submitPreview).toHaveBeenCalledOnce();
+
+    fireEvent.click(screen.getByTestId("converter-diagnostic-dismiss"));
+    expect(useConverterStore.getState().error).toBeNull();
+    expect(useConverterStore.getState().errorMeta).toBeNull();
+  });
+
+  it("renders an error alert StatusBanner without rerun button for non-preview errors", () => {
+    useConverterStore.setState({
+      batchMode: false,
+      imageFile: makeFile("art.png"),
+      lut_name: "test_lut",
+      error: translations.api_error_out_of_memory.zh,
+      errorMeta: {
+        code: "processing_out_of_memory",
+        statusCode: 507,
+        recoverable: true,
+        action: null,
+        stage: "export",
+        requestId: "req-oom-1",
+      },
+    });
+
+    render(<ActionBar />);
+
+    const banner = screen.getByTestId("converter-diagnostic-banner");
+    expect(banner).toHaveAttribute("data-tone", "error");
+    expect(banner).toHaveAttribute("role", "alert");
+    expect(screen.queryByTestId("converter-diagnostic-rerun")).toBeNull();
+  });
+
+  it("preserves a 507 error banner when a previous preview session already exists", async () => {
+    const fetchLayerImagesSpy = vi
+      .spyOn(converterApi, "fetchLayerImages")
+      .mockResolvedValue({
+        session_id: "existing-session",
+        layers: [{ layer_index: 0, name: "Layer 1", url: "/api/files/layer-1" }],
+      });
+
+    useConverterStore.setState({
+      batchMode: false,
+      imageFile: makeFile("art.png"),
+      lut_name: "test_lut",
+      sessionId: "existing-session",
+      previewImageUrl: "/api/files/existing-preview.png",
+      previewBaseImageUrl: "/api/files/existing-preview.png",
+      layerImages: [],
+      isLoading: false,
+      error: translations.api_error_out_of_memory.zh,
+      errorMeta: {
+        code: "processing_out_of_memory",
+        statusCode: 507,
+        recoverable: true,
+        action: null,
+        stage: "preview",
+        requestId: "req-oom-existing",
+      },
+      fetchLayerImages: useConverterStore.getInitialState().fetchLayerImages,
+    });
+
+    render(<ActionBar />);
+
+    await waitFor(() => {
+      expect(fetchLayerImagesSpy).toHaveBeenCalledOnce();
+      expect(screen.getByRole("img")).toHaveAttribute("src", "/api/files/layer-1");
+    });
+    expect(useConverterStore.getState().error).toBe(translations.api_error_out_of_memory.zh);
+    expect(screen.getByTestId("converter-diagnostic-banner")).toBeVisible();
   });
 });

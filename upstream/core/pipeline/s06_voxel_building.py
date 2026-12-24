@@ -14,9 +14,11 @@ S06 — 体素矩阵构建（5 种模式）。
 from api.structured_logging import get_logger
 import time
 import numpy as np
+from core.errors import CloisonneChamberError
 
 from config import PrinterConfig, get_source_kind
-from core.print_layers import resolve_coating_height_mm, resolve_layer_height_mm
+from core.color_similarity import parse_hex_color
+from core.print_layers import backing_layers, magnet_layer_counts, relief_layer_counts, resolve_export_plan
 
 _log = get_logger(__name__)
 
@@ -45,33 +47,12 @@ def _update_bambu_base_layer_ctx_from_voxels(
         thickness_mm (float): Requested or quantized backing thickness in millimetres.
             （请求值或量化后的底板厚度，单位毫米）
     """
-    layer_h = resolve_layer_height_mm(ctx)
-    backing_layer_count = max(1, int(round(float(thickness_mm) / layer_h)))
-    base_height_mm = backing_layer_count * layer_h
-    color_height_mm = max(0, int(num_layers)) * layer_h
-    if ctx.get("enable_coating"):
-        color_height_mm += resolve_coating_height_mm(ctx.get("coating_height_mm"))
-
-    structure_mode_text = str(structure_mode or "")
-    color_mode_text = str(color_mode or "")
-    is_double = "双面" in structure_mode_text or "Double" in structure_mode_text
-    is_5color = "5-Color Extended" in color_mode_text
-
-    if face_orientation_override in {"up", "down", "double"}:
-        face_orientation = face_orientation_override
-    elif is_double:
-        face_orientation = "double"
-    elif is_5color:
-        face_orientation = "up"
-    else:
-        face_orientation = "down"
-
-    ctx["bambu_base_height_mm"] = float(base_height_mm)
-    ctx["bambu_color_height_mm"] = float(color_height_mm)
-    ctx["bambu_face_orientation"] = face_orientation
-    ctx["enable_base_layer_height_modifier"] = bool(
-        ctx.get("enable_base_layer_height_modifier", True)
-    ) and not bool(ctx.get("enable_relief", False))
+    plan = resolve_export_plan({
+        **ctx, "structure_mode": structure_mode, "color_mode": color_mode,
+        "color_layers": num_layers, "spacer_thick": thickness_mm,
+        "bambu_face_orientation": face_orientation_override,
+    })
+    ctx.update(plan.mesh_metadata())
 
 
 def _normalize_color_height_map(color_height_map: dict[str, float]) -> dict[str, float]:
@@ -208,27 +189,6 @@ def _resolve_fridge_cavity_z_range(
     return (cavity_z_start, cavity_z_end)
 
 
-def _resolve_min_fridge_spacer_thick(
-    fridge_magnets: list[dict] | None,
-    *,
-    layer_height_mm: float = PrinterConfig.LAYER_HEIGHT,
-) -> float:
-    """Return the minimum backing thickness required after layer quantization."""
-    if not fridge_magnets:
-        return 0.0
-
-    shell_layers = max(1, int(round(0.4 / layer_height_mm)))
-    required_layers = shell_layers
-    for magnet in fridge_magnets:
-        thickness_mm = float(magnet.get("thickness_mm") or 0.0)
-        if thickness_mm <= 0:
-            continue
-        cavity_layers = max(1, int(round(thickness_mm / layer_height_mm)))
-        required_layers = max(required_layers, shell_layers + cavity_layers)
-
-    return required_layers * layer_height_mm
-
-
 def _build_uniform_backing_z_maps(
     mask_solid: np.ndarray,
     backing_z_start: int,
@@ -258,7 +218,6 @@ def _carve_fridge_magnet_cavities(
     if not fridge_magnets:
         return full_matrix
 
-    shell_layers = max(1, int(round(0.4 / layer_height_mm)))
     backing_z_min_map = backing_metadata.get("backing_z_min_map")
     backing_z_max_map = backing_metadata.get("backing_z_max_map")
     if backing_z_min_map is None or backing_z_max_map is None:
@@ -271,7 +230,7 @@ def _carve_fridge_magnet_cavities(
     cuts: list[tuple[int, int, dict]] = []
     for magnet in fridge_magnets:
         thickness_mm = float(magnet.get("thickness_mm") or 0.0)
-        cavity_layers = max(1, int(round(thickness_mm / layer_height_mm)))
+        shell_layers, cavity_layers = magnet_layer_counts(thickness_mm, layer_height_mm)
         cavity_z_range = _resolve_fridge_cavity_z_range(
             backing_metadata["backing_z_range"],
             shell_layers,
@@ -376,16 +335,16 @@ def _resolve_backing_mask(
 
 
 def _build_voxel_matrix(
-    material_matrix,
-    mask_solid,
-    spacer_thick,
-    structure_mode,
-    backing_color_id=0,
-    backing_mask=None,
+    material_matrix: np.ndarray,
+    mask_solid: np.ndarray,
+    spacer_thick: float,
+    structure_mode: str,
+    backing_color_id: int = 0,
+    backing_mask: np.ndarray | None = None,
     *,
     compact_backing: bool = False,
     layer_height_mm: float = PrinterConfig.LAYER_HEIGHT,
-):
+) -> tuple[np.ndarray, dict]:
     """Build complete voxel matrix with backing layer marked using special material_id.
     构建带底板标记的完整体素矩阵。
 
@@ -415,7 +374,7 @@ def _build_voxel_matrix(
 
     bottom_voxels = np.transpose(material_matrix, (2, 0, 1))
 
-    spacer_layers = max(1, int(round(spacer_thick / layer_height_mm)))
+    spacer_layers = backing_layers(spacer_thick, layer_height_mm)
     stored_spacer_layers = 1 if compact_backing else spacer_layers
     label_dtype = _compact_label_dtype(material_matrix, backing_color_id) if compact_backing else int
 
@@ -515,8 +474,7 @@ def _build_voxel_matrix_faceup(
     compact_backing: bool = False,
     layer_height_mm: float = PrinterConfig.LAYER_HEIGHT,
 ) -> tuple[np.ndarray, dict]:
-    """Face-up voxel matrix for 5-Color Extended mode.
-    面朝上体素矩阵（5-Color Extended 模式）。
+    """Build a flat face-up stack on the backing.
 
     Orientation: backing at the bottom (print-bed side), viewing surface at the
     top.  The model is printed right-side-up -- no post-print flipping required.
@@ -549,7 +507,7 @@ def _build_voxel_matrix_faceup(
     """
     target_h, target_w, optical_layers = material_matrix.shape
     footprint = _resolve_backing_mask(backing_mask, mask_solid)
-    spacer_layers = max(1, int(round(spacer_thick / layer_height_mm)))
+    spacer_layers = backing_layers(spacer_thick, layer_height_mm)
     stored_spacer_layers = 1 if compact_backing else spacer_layers
     label_dtype = _compact_label_dtype(material_matrix, backing_color_id) if compact_backing else int
     full_matrix = np.full((stored_spacer_layers + optical_layers, target_h, target_w), -1, dtype=label_dtype)
@@ -583,57 +541,14 @@ def _build_voxel_matrix_faceup(
     return full_matrix, backing_metadata
 
 
-def _build_relief_voxel_matrix(
-    matched_rgb,
-    material_matrix,
-    mask_solid,
-    color_height_map,
-    default_height,
-    structure_mode,
-    backing_color_id,
-    pixel_scale,
-    height_matrix=None,
-    global_max_height=None,
-    height_identity_rgb=None,
-    *,
+def relief_columns(
+    matched_rgb: np.ndarray, material_matrix: np.ndarray, mask_solid: np.ndarray,
+    color_height_map: dict[str, float], default_height: float, layer_height_mm: float, *,
+    height_identity_rgb: np.ndarray | None = None, height_matrix: np.ndarray | None = None,
+    minimum_backing_layers: int = 0, global_max_height: float | None = None,
     backing_mask: np.ndarray | None = None,
-    layer_height_mm: float = PrinterConfig.LAYER_HEIGHT,
-):
-    """Build 2.5D relief voxel matrix with per-color or per-pixel variable heights.
-    构建 2.5D 浮雕体素矩阵，支持按颜色或按像素的可变高度。
-
-    Supports two modes:
-    1. Color height map mode (default): heights assigned by color
-    2. Heightmap mode: heights from external grayscale heightmap (per-pixel)
-
-    Physical Model:
-    - Each color region has its own target height (Target_Z)
-    - Optical thickness is material_matrix.shape[2] * layer height
-    - Bottom layers (base): Z=0 to Z=(Target_Z - optical thickness) - filled with backing_color_id
-    - Top layers (optical): Z=(Target_Z - optical thickness) to Z=Target_Z - filled with material layers
-
-    Args:
-        matched_rgb (np.ndarray): (H, W, 3) display RGB after replacements.
-        height_identity_rgb (np.ndarray | None): Stable (H, W, 3) source RGB
-            used only for color-height lookup. Replacements must never mutate
-            this identity plane. When omitted, ``matched_rgb`` preserves the
-            legacy behaviour.
-        material_matrix (np.ndarray): (H, W, N) material matrix for optical layers
-        mask_solid (np.ndarray): (H, W) boolean mask of the optical artwork
-        backing_mask (np.ndarray | None): Physical backing footprint. Where there
-            is no artwork, only backing fills the configured thickness or heightmap.
-        color_height_map (dict): dict mapping hex colors to heights in mm
-        default_height (float): default height in mm for colors not in map
-        structure_mode (str): "Double-sided" or "Single-sided"
-        backing_color_id (int): backing material ID (0-7)
-        pixel_scale (float): mm per pixel
-        height_matrix (np.ndarray | None): optional (H, W) float32 per-pixel height matrix
-        global_max_height (float | None): if provided, forces max Z height across all tiles
-            for consistent relief height in large-format mode (大画幅全局最大高度)
-
-    Returns:
-        tuple: (full_matrix, backing_metadata)
-    """
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, int, float]:
+    """Quantize the column heights once without allocating a three-dimensional volume."""
     color_height_map = _normalize_color_height_map(color_height_map)
 
     target_h, target_w = material_matrix.shape[:2]
@@ -685,22 +600,85 @@ def _build_relief_voxel_matrix(
     else:
         occupied = mask_solid | footprint if backing_mask is not None else mask_solid
         max_height_mm = np.max(pixel_heights[occupied]) if np.any(occupied) else default_height
-    max_z_layers = max(OPTICAL_LAYERS + 1, int(np.ceil(round(max_height_mm / layer_height, 12))))
+    max_z_layers = max(OPTICAL_LAYERS + 1, int(relief_layer_counts(max_height_mm, layer_height)))
 
     # Painted columns reserve space for the optical recipe above their backing.
     # A backing-only column has no recipe to subtract from its physical height.
-    requested_layers = np.ceil(np.round(np.maximum(layer_height, pixel_heights) / layer_height, 12)).astype(int)
-    optical_start_z = np.clip(requested_layers, OPTICAL_LAYERS, max_z_layers) - OPTICAL_LAYERS
+    requested_layers = relief_layer_counts(np.maximum(layer_height, pixel_heights), layer_height)
+    optical_start_z = np.clip(requested_layers, OPTICAL_LAYERS + minimum_backing_layers, max_z_layers) - OPTICAL_LAYERS
     backing_z_max_map = np.where(footprint, optical_start_z - 1, -1)
     if backing_mask is not None:
         bare = footprint & ~mask_solid
         if height_matrix is None:
-            backing_z_max_map[bare] = max(1, round(default_height / layer_height)) - 1
+            backing_z_max_map[bare] = backing_layers(default_height, layer_height) - 1
         else:
             backing_z_max_map[bare] = np.minimum(requested_layers[bare], max_z_layers) - 1
     backing_z_min_map = np.where(backing_z_max_map >= 0, 0, -1)
     last_backing_z = int(backing_z_max_map.max(initial=-1))
     max_z_layers = max(max_z_layers, last_backing_z + 1)
+    return optical_start_z, backing_z_min_map, backing_z_max_map, max_z_layers, max_height_mm
+
+
+def _build_relief_voxel_matrix(
+    matched_rgb: np.ndarray,
+    material_matrix: np.ndarray,
+    mask_solid: np.ndarray,
+    color_height_map: dict[str, float],
+    default_height: float,
+    structure_mode: str,
+    backing_color_id: int,
+    pixel_scale: float,
+    height_matrix: np.ndarray | None = None,
+    global_max_height: float | None = None,
+    height_identity_rgb: np.ndarray | None = None,
+    *,
+    minimum_backing_layers: int = 0,
+    backing_mask: np.ndarray | None = None,
+    layer_height_mm: float = PrinterConfig.LAYER_HEIGHT,
+) -> tuple[np.ndarray, dict]:
+    """Build 2.5D relief voxel matrix with per-color or per-pixel variable heights.
+    构建 2.5D 浮雕体素矩阵，支持按颜色或按像素的可变高度。
+
+    Supports two modes:
+    1. Color height map mode (default): heights assigned by color
+    2. Heightmap mode: heights from external grayscale heightmap (per-pixel)
+
+    Physical Model:
+    - Each color region has its own target height (Target_Z)
+    - Optical thickness is material_matrix.shape[2] * layer height
+    - Bottom layers (base): Z=0 to Z=(Target_Z - optical thickness) - filled with backing_color_id
+    - Top layers (optical): Z=(Target_Z - optical thickness) to Z=Target_Z - filled with material layers
+
+    Args:
+        matched_rgb (np.ndarray): (H, W, 3) display RGB after replacements.
+        height_identity_rgb (np.ndarray | None): Stable (H, W, 3) source RGB
+            used only for color-height lookup. Replacements must never mutate
+            this identity plane. When omitted, ``matched_rgb`` preserves the
+            legacy behaviour.
+        material_matrix (np.ndarray): (H, W, N) material matrix for optical layers
+        mask_solid (np.ndarray): (H, W) boolean mask of the optical artwork
+        backing_mask (np.ndarray | None): Physical backing footprint. Where there
+            is no artwork, only backing fills the configured thickness or heightmap.
+        color_height_map (dict): dict mapping hex colors to heights in mm
+        default_height (float): default height in mm for colors not in map
+        structure_mode (str): "Double-sided" or "Single-sided"
+        backing_color_id (int): backing material ID (0-7)
+        pixel_scale (float): mm per pixel
+        height_matrix (np.ndarray | None): optional (H, W) float32 per-pixel height matrix
+        global_max_height (float | None): if provided, forces max Z height across all tiles
+            for consistent relief height in large-format mode (大画幅全局最大高度)
+
+    Returns:
+        tuple: (full_matrix, backing_metadata)
+    """
+    target_h, target_w, OPTICAL_LAYERS = material_matrix.shape
+    layer_height = layer_height_mm
+    optical_start_z, backing_z_min_map, backing_z_max_map, max_z_layers, max_height_mm = relief_columns(
+        matched_rgb, material_matrix, mask_solid, color_height_map, default_height, layer_height_mm,
+        height_identity_rgb=height_identity_rgb, height_matrix=height_matrix,
+        minimum_backing_layers=minimum_backing_layers, global_max_height=global_max_height, backing_mask=backing_mask,
+    )
+    last_backing_z = int(backing_z_max_map.max(initial=-1))
     full_matrix = np.full((max_z_layers, target_h, target_w), -1, dtype=int)
 
     for z in range(last_backing_z + 1):
@@ -776,7 +754,7 @@ def _build_cloisonne_voxel_matrix(
     footprint = _resolve_backing_mask(backing_mask, mask_solid)
     optical_layers = int(material_matrix.shape[2])
 
-    spacer_layers = max(1, int(round(spacer_thick / layer_height_mm)))
+    spacer_layers = backing_layers(spacer_thick, layer_height_mm)
     wire_layers = max(1, int(round(wire_height_mm / layer_height_mm)))
 
     stored_spacer = 1 if compact_backing else spacer_layers
@@ -863,14 +841,15 @@ def run(ctx: dict) -> dict:
 
     material_matrix = ctx["material_matrix"]
     mask_solid = ctx["mask_solid"]
-    spacer_thick = ctx["spacer_thick"]
-    layer_height_mm = resolve_layer_height_mm(ctx)
+    plan = resolve_export_plan(ctx)
+    spacer_thick = plan.spacer_thickness_mm
+    layer_height_mm = plan.layer_height_mm
     ctx["layer_height_mm"] = layer_height_mm
-    structure_mode = ctx.get("structure_mode", "单面")
+    structure_mode = plan.structure.mode
     backing_color_id = ctx.get("backing_color_id", 0)
     color_mode = ctx.get("color_mode", "4-Color")
     enable_cloisonne = ctx.get("enable_cloisonne", False)
-    enable_relief = ctx.get("enable_relief", False)
+    enable_relief = plan.relief
     color_height_map = ctx.get("color_height_map")
     height_mode = ctx.get("height_mode", "color")
     heightmap_path = ctx.get("heightmap_path")
@@ -883,35 +862,26 @@ def run(ctx: dict) -> dict:
     fridge_magnets = ctx.get("fridge_magnets") or []
     lut_metadata = ctx.get("lut_metadata")
     effective_backing_color_id = _resolve_generation_backing_color_id(backing_color_id, lut_metadata)
-    if enable_fridge_magnet and fridge_magnets:
-        min_fridge_spacer_thick = _resolve_min_fridge_spacer_thick(
-            fridge_magnets, layer_height_mm=layer_height_mm,
-        )
-        if spacer_thick + 1e-9 < min_fridge_spacer_thick:
-            _log.debug(
-                "Raising spacer_thick from %.3fmm to %.3fmm so fridge cavity fits after layer quantization",
-                spacer_thick,
-                min_fridge_spacer_thick,
-            )
-            spacer_thick = min_fridge_spacer_thick
-
     heightmap_stats = None
-
     try:
-        # ========== 5-Color Extended: force single-sided face-up ==========
-        if "5-Color Extended" in color_mode:
-            _log.debug(f"5-Color Extended: forcing single-sided face-up")
-            structure_mode = "单面"
-            if enable_relief:
-                _log.debug(f"5-Color Extended: 2.5D relief mode disabled (incompatible)")
-                enable_relief = False
-            full_matrix, backing_metadata = _build_voxel_matrix_faceup(
-                material_matrix, mask_solid, spacer_thick, effective_backing_color_id,
-                backing_mask=ctx.get("backing_mask"),
-                compact_backing=True,
-                layer_height_mm=layer_height_mm,
-            )
+        backing_only = False
+        if enable_cloisonne:
+            from core.cloisonne import printable_silhouette
 
+            nozzle = float(ctx.get("nozzle_size") or 0.4)
+            mask_solid = printable_silhouette(mask_solid, pixel_scale, nozzle)
+            ctx["mask_solid"] = mask_solid
+            if ctx.get("backing_mask") is not None:
+                ctx["backing_mask"] = printable_silhouette(ctx["backing_mask"], pixel_scale, nozzle)
+                backing_only = not mask_solid.any() and ctx["backing_mask"].any()
+
+        # A cropped piece can contain just the explicitly selected backing.
+        if backing_only:
+            structure_mode = "单面"
+            full_matrix, backing_metadata = _build_voxel_matrix_faceup(
+                material_matrix[:, :, :0], mask_solid, spacer_thick, effective_backing_color_id,
+                backing_mask=ctx["backing_mask"], compact_backing=True, layer_height_mm=layer_height_mm,
+            )
         # ========== Cloisonne Mode ==========
         elif enable_cloisonne:
             _log.debug(f"Cloisonne Mode ENABLED")
@@ -922,30 +892,67 @@ def run(ctx: dict) -> dict:
             # Force single-sided (face-up)
             structure_mode = "单面"
 
-            # Extract wireframe mask from matched colours
-            processor = ctx.get("processor")
-            if processor is not None and hasattr(processor, "_extract_wireframe_mask"):
-                target_w = ctx.get("target_w", matched_rgb.shape[1])
-                mask_wireframe = processor._extract_wireframe_mask(
-                    matched_rgb,
-                    target_w,
-                    pixel_scale,
-                    wire_width_mm,
-                )
-            else:
-                from core.pipeline.processing_ops.wireframe_extractor import extract_wireframe_mask
+            from shapely import affinity
+            from core.cloisonne import build_design, source_guide
+            from core.pipeline.pipeline_utils import load_piece_boundary
 
-                mask_wireframe = extract_wireframe_mask(matched_rgb, pixel_scale, wire_width_mm)
+            boundary = load_piece_boundary(ctx.get("piece_boundary_geometry_path"))
+            ctx["boundary_geometry"] = boundary
+            clip = (affinity.affine_transform(boundary, [pixel_scale, 0, 0, -pixel_scale,
+                                                        0, mask_solid.shape[0] * pixel_scale])
+                    if boundary is not None else None)
+            recipe_mask = ctx.get("cloisonne_recipe_mask")
+            if ctx.get("free_color_set"):
+                from core.pipeline.pipeline_utils import _hex_to_rgb_tuple
 
+                free_mask = np.zeros_like(mask_solid)
+                for color in ctx["free_color_set"]:
+                    free_mask |= np.all(matched_rgb == _hex_to_rgb_tuple(color), axis=2)
+                recipe_mask = free_mask if recipe_mask is None else recipe_mask | free_mask
+            design = build_design(matched_rgb, mask_solid, material_matrix, pixel_scale,
+                                  wire_width_mm, nozzle,
+                                  ctx.get("quantize_colors", 24), clip, recipe_mask,
+                                  source_rgb=source_guide(ctx, mask_solid.shape),
+                                  wire_source=ctx.get("cloisonne_wire_source", "palette"),
+                                  enamel_mode=ctx.get("cloisonne_enamel_mode", "auto"),
+                                  svg_path=ctx.get("image_path"),
+                                  sampled_backing=ctx.get("backing_mask") is not None or bool(fridge_magnets and enable_fridge_magnet),
+                                  printed_fill=ctx.get("cloisonne_fill_mode", "printed") == "printed")
+            ctx["cloisonne_design"] = design
+            mask_wireframe = design.wire_mask(mask_solid.shape, pixel_scale)
+            optical = (material_matrix[:, :, :0] if ctx.get("cloisonne_fill_mode") == "empty"
+                       else material_matrix)
             full_matrix, backing_metadata = _build_cloisonne_voxel_matrix(
-                material_matrix,
+                optical,
                 mask_solid,
                 mask_wireframe,
                 spacer_thick,
                 wire_height_mm,
                 effective_backing_color_id,
                 backing_mask=ctx.get("backing_mask"),
-                compact_backing=enable_fridge_magnet,
+                compact_backing=True,
+                layer_height_mm=layer_height_mm,
+            )
+
+        elif plan.five_color or plan.flat_face_up or (enable_relief and height_mode == "color" and not color_height_map):
+            if plan.flat_face_up and ctx.get("free_color_set"):
+                # Assign the optical voxels to their own slot before adding the backing.
+                material_matrix = material_matrix.astype(np.int32, copy=True)
+                slots = list(ctx["slot_names"])
+                colors = dict(ctx["preview_colors"])
+                for rgb in sorted({parse_hex_color(value) for value in ctx["free_color_set"]}):
+                    mask = mask_solid & np.all(matched_rgb == rgb, axis=-1)
+                    if np.any(mask):
+                        slot = len(slots)
+                        slots.append("Free_%02x%02x%02x" % rgb)
+                        colors[slot] = [*rgb, 255]
+                        material_matrix[mask] = np.where(material_matrix[mask] >= 0, slot, -1)
+                ctx.update(slot_names=slots, preview_colors=colors, free_colors_in_optical_stack=True)
+
+            full_matrix, backing_metadata = _build_voxel_matrix_faceup(
+                material_matrix, mask_solid, spacer_thick, effective_backing_color_id,
+                backing_mask=ctx.get("backing_mask"),
+                compact_backing=True,
                 layer_height_mm=layer_height_mm,
             )
 
@@ -996,6 +1003,7 @@ def run(ctx: dict) -> dict:
                     height_matrix=heightmap_height_matrix,
                     global_max_height=relief_global_max_height,
                     height_identity_rgb=height_identity_rgb,
+                    minimum_backing_layers=int(ctx.get("material_source") == "material_archive"),
                     layer_height_mm=layer_height_mm,
                 )
             else:
@@ -1031,6 +1039,8 @@ def run(ctx: dict) -> dict:
             f"color_id={backing_metadata['backing_color_id']}"
         )
 
+    except CloisonneChamberError:
+        raise
     except (ValueError, TypeError, KeyError, RuntimeError, OSError) as e:
         # A flat retry would discard the requested relief, wire or cavities.
         # 平面重试会丢掉请求中的浮雕、掐丝或磁铁孔槽，不能作为成功结果。
@@ -1056,14 +1066,15 @@ def run(ctx: dict) -> dict:
     ctx["spacer_thick"] = spacer_thick
     face_orientation_override = (
         "up"
-        if backing_metadata.get("is_relief") or backing_metadata.get("is_cloisonne")
+        if backing_metadata.get("is_relief") or enable_cloisonne
         else None
     )
     _update_bambu_base_layer_ctx_from_voxels(
         ctx,
         color_mode=color_mode,
         structure_mode=structure_mode,
-        num_layers=material_matrix.shape[2],
+        num_layers=(0 if backing_only or (enable_cloisonne and ctx.get("cloisonne_fill_mode") == "empty")
+                    else material_matrix.shape[2]),
         thickness_mm=spacer_thick,
         face_orientation_override=face_orientation_override,
     )

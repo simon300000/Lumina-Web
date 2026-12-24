@@ -850,8 +850,7 @@ class TestS01InputValidation:
         assert result["modeling_mode"] == ModelingMode.VECTOR
         assert "svg_vector_relief_fallback" not in result
 
-    def test_five_color_translucent_svg_vector_falls_back_to_high_fidelity(self, tmp_path):
-        """5-Color Extended native vector cannot preserve SVG opacity stacking."""
+    def test_five_color_translucent_svg_stays_vector(self, tmp_path):
         from core.pipeline.s01_input_validation import run
 
         svg_path = tmp_path / "translucent-line.svg"
@@ -872,9 +871,8 @@ class TestS01InputValidation:
         ctx["color_mode"] = "5-Color Extended"
         result = run(ctx)
 
-        assert result["is_svg_vector"] is False
-        assert result["modeling_mode"] == ModelingMode.HIGH_FIDELITY
-        assert result["svg_vector_opacity_fallback"] is True
+        assert result["is_svg_vector"] is True
+        assert result["modeling_mode"] == ModelingMode.VECTOR
 
     def test_five_color_opaque_svg_vector_stays_native(self, tmp_path):
         """Opaque 5-Color Extended SVGs should keep the native vector path."""
@@ -898,7 +896,6 @@ class TestS01InputValidation:
 
         assert result["is_svg_vector"] is True
         assert result["modeling_mode"] == ModelingMode.VECTOR
-        assert "svg_vector_opacity_fallback" not in result
 
     def test_five_color_unused_stylesheet_opacity_stays_native(self, tmp_path):
         """Unused stylesheet opacity must not downgrade an opaque SVG."""
@@ -923,10 +920,8 @@ class TestS01InputValidation:
 
         assert result["is_svg_vector"] is True
         assert result["modeling_mode"] == ModelingMode.VECTOR
-        assert "svg_vector_opacity_fallback" not in result
 
-    def test_five_color_matching_stylesheet_opacity_falls_back(self, tmp_path):
-        """Stylesheet opacity should still downgrade when it matches an element."""
+    def test_five_color_matching_stylesheet_opacity_stays_vector(self, tmp_path):
         from core.pipeline.s01_input_validation import run
 
         svg_path = tmp_path / "matching-style-opacity.svg"
@@ -948,9 +943,8 @@ class TestS01InputValidation:
         ctx["color_mode"] = "5-Color Extended"
         result = run(ctx)
 
-        assert result["is_svg_vector"] is False
-        assert result["modeling_mode"] == ModelingMode.HIGH_FIDELITY
-        assert result["svg_vector_opacity_fallback"] is True
+        assert result["is_svg_vector"] is True
+        assert result["modeling_mode"] == ModelingMode.VECTOR
 
     @staticmethod
     def _material(name: str, rgb: tuple[int, int, int]) -> MaterialParams:
@@ -1132,6 +1126,25 @@ class TestS03ColorReplacement:
         np.testing.assert_array_equal(
             result["height_identity_rgb"], height_identity
         )
+
+    def test_override_scatters_repeated_colors_only_to_changed_solid_pixels(self, tmp_path):
+        from core.pipeline.s03_color_replacement import run
+
+        ctx = self._make_valid_ctx()
+        processor = ctx["processor"]
+        processor._rgb_to_lab.side_effect = lambda colors: colors
+        processor.kdtree.query.side_effect = lambda colors: (None, colors[:, 0])
+        processor.ref_stacks[:] = np.arange(10)[:, None]
+        override = ctx["matched_rgb"].copy()
+        override[0, :, 0] = [3, 1, 3, 2]
+        ctx["mask_solid"][0, 3] = False
+        ctx["matched_rgb_path"] = str(tmp_path / "colors.npy")
+        np.save(ctx["matched_rgb_path"], override)
+
+        result = run(ctx)
+        np.testing.assert_array_equal(result["material_matrix"][0, :, 0], [3, 1, 3, 0])
+        assert not result["material_matrix"][1:].any()
+        processor.kdtree.query.assert_called_once()
 
     def test_legacy_matched_path_becomes_default_height_identity(self, tmp_path):
         """Old callers without the new keyword inherit the final cached RGB."""
@@ -1860,13 +1873,8 @@ class TestS06VoxelBuilding:
 class TestS08AuxiliaryMeshes:
     """S08 auxiliary mesh regression tests."""
 
-    class _FakeMesher:
-        def generate_mesh(self, _matrix, mat_id, height_px=None):
-            if mat_id != -2:
-                return None
-            return trimesh.creation.box(extents=(1.0, 1.0, 1.0))
-
     def test_separate_backing_mesh_uses_selected_backing_color_id(self):
+        from core.mesh_generators import VoxelMesher
         from core.pipeline.s08_auxiliary_meshes import run
 
         scene = trimesh.Scene()
@@ -1885,7 +1893,7 @@ class TestS08AuxiliaryMeshes:
                 1: [0, 255, 255, 255],
             },
             "transform": np.eye(4),
-            "mesher": self._FakeMesher(),
+            "mesher": VoxelMesher(),
             "separate_backing": True,
             "backing_color_id": -2,
             "separate_backing_color_id": 1,
@@ -1931,7 +1939,7 @@ class TestS08AuxiliaryMeshes:
             "preview_colors": {0: [255, 255, 255, 255]},
             "slot_names": ["White"],
             "material_types": {"White": "PETG"},
-            "transform": np.eye(4),
+            "transform": np.diag([1., 1., layer_height, 1.]),
             "mesher": HighFidelityMesher(disable_material_dilation=True),
             "structure_mode": "Double-sided",
             "separate_backing": False,
@@ -2379,8 +2387,7 @@ class TestP01PreviewValidation:
 
         assert result["actual_lut_path"] == "/tmp/uploaded_lut.npy"
 
-    def test_five_color_translucent_svg_vector_preview_falls_back_to_high_fidelity(self, tmp_path):
-        """Preview must choose the same opacity-safe path as final generation."""
+    def test_five_color_translucent_svg_preview_stays_vector(self, tmp_path):
         from core.pipeline.p01_preview_validation import run
 
         svg_path = tmp_path / "translucent-line.svg"
@@ -2401,8 +2408,7 @@ class TestP01PreviewValidation:
         ctx["color_mode"] = "5-Color Extended"
         result = run(ctx)
 
-        assert result["modeling_mode"] == ModelingMode.HIGH_FIDELITY
-        assert result["svg_vector_opacity_fallback"] is True
+        assert result["modeling_mode"] == ModelingMode.VECTOR
 
     def test_empty_dict_raises_key_error(self):
         """空 dict 应抛出 KeyError。"""

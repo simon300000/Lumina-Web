@@ -12,6 +12,7 @@ import type { Ref } from 'react';
 import { useI18n } from '../../i18n/context';
 import type { TabId } from '../../types/widget';
 import { motion } from 'framer-motion';
+import { prefetchTab } from '../lazyDomains';
 import NavTabStrip from './NavTabStrip';
 import {
   NAV_TAB_INDICATOR_CLASS,
@@ -21,7 +22,8 @@ import {
 
 type PrimaryTabId = 'converter' | 'lut-management' | 'material-management' | 'vectorizer' | 'workshop' | 'settings';
 type LutSubTabId = 'lut-library' | 'calibration' | 'extractor' | 'lut-manager' | 'lut-cloud-sync' | 'lut-details' | 'lut-compare' | 'five-color';
-type MaterialSubTabId =
+export type MaterialSubTabId =
+  | 'material-measurements'
   | 'gradient-card-generate'
   | 'gradient-card-extract'
   | 'material-library'
@@ -31,7 +33,7 @@ type MaterialSubTabId =
   | 'material-cache';
 
 const LUT_SUB_TAB_IDS: LutSubTabId[] = ['lut-library', 'calibration', 'extractor', 'lut-manager', 'lut-cloud-sync', 'lut-details', 'lut-compare', 'five-color'];
-const MATERIAL_SUB_TAB_IDS: MaterialSubTabId[] = ['material-library', 'material-cloud-sync', 'gradient-card-generate', 'gradient-card-extract', 'material-recipe', 'material-gamut', 'material-cache'];
+const MATERIAL_SUB_TAB_IDS: MaterialSubTabId[] = ['material-library', 'material-measurements', 'material-cloud-sync', 'gradient-card-generate', 'gradient-card-extract', 'material-recipe', 'material-gamut', 'material-cache'];
 
 const PRIMARY_TAB_ICONS: Record<PrimaryTabId, React.ReactNode> = {
   'converter': (
@@ -86,8 +88,8 @@ export function isLutSubTab(tab: TabId): tab is LutSubTabId {
   return LUT_SUB_TAB_IDS.includes(tab as LutSubTabId);
 }
 
-export function isMaterialSubTab(tab: TabId): tab is MaterialSubTabId {
-  return MATERIAL_SUB_TAB_IDS.includes(tab as MaterialSubTabId);
+export function isMaterialSubTab(tab: TabId): tab is MaterialSubTabId | `material-plugin:${string}` {
+  return tab.startsWith("material-plugin:") || MATERIAL_SUB_TAB_IDS.includes(tab as MaterialSubTabId);
 }
 
 export function resolvePrimaryTab(activeTab: TabId): PrimaryTabId {
@@ -119,23 +121,22 @@ export default function TabNavBar({ activeTab, onTabChange, onIndicatorAnimation
     <NavTabStrip navRef={navRef} tutorialAnchor="primary-tabs" className="desktop-titlebar-controls">
       {PRIMARY_TAB_LIST.map(({ id, titleKey }) => {
         const isActive = id === activePrimaryTab;
+        const targetTab: TabId =
+          id === 'lut-management'
+            ? (isLutSubTab(activeTab) ? activeTab : 'lut-library')
+            : id === 'material-management'
+              ? (isMaterialSubTab(activeTab) ? activeTab : 'material-library')
+              : id;
+        const warmTarget = () => prefetchTab(targetTab);
         return (
           <button
             key={id}
             aria-label={t(titleKey)}
             data-testid={`tab-${id}`}
             data-tutorial={`nav-${id}`}
-            onClick={() => {
-              if (id === 'lut-management') {
-                onTabChange(isLutSubTab(activeTab) ? activeTab : 'lut-library');
-                return;
-              }
-              if (id === 'material-management') {
-                onTabChange(isMaterialSubTab(activeTab) ? activeTab : 'material-library');
-                return;
-              }
-              onTabChange(id);
-            }}
+            onMouseEnter={warmTarget}
+            onFocus={warmTarget}
+            onClick={() => onTabChange(targetTab)}
             className={primaryNavTabClass(isActive, compact)}
             style={{ WebkitTapHighlightColor: 'transparent' }}
           >

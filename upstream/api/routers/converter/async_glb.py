@@ -36,8 +36,12 @@ import threading
 import time
 import uuid
 from concurrent.futures import Future, ThreadPoolExecutor
-from typing import Literal, NamedTuple, NoReturn, TypedDict
+from pathlib import Path
+from typing import Any, Literal, NamedTuple, NoReturn, TypedDict
 
+from fastapi import HTTPException
+
+from api.errors import internal_processing_error, preview_session_expired, resource_error, to_http_exception
 from api.file_registry import FileRegistry
 from api.preview_mesh_cache import RecentPreviewMesh, mesh_input_digest
 from api.preview_cache_artifacts import (
@@ -46,15 +50,14 @@ from api.preview_cache_artifacts import (
     is_preview_cache_artifact_ref,
     merge_preview_cache_metadata,
 )
-from api.session_store import SessionStore
+from api.session_store import SessionStore, session_asset_lock
 from api.schemas.converter import PreviewGlbRenderer
 from api.structured_logging import get_logger
 from config import OUTPUT_DIR, PrinterConfig
-from core.converter import generate_segmented_glb
 from core.errors import CoreError
 from core.task_cancellation import TaskCancelled, check_task_cancelled, task_cancellation_scope
 from core.naming import generate_segmented_glb_filename
-from core.pipeline.s11_glb_preview import extract_color_contours, _resolve_kernel_choice
+from core.pipeline.s11_glb_preview import extract_color_contours, _resolve_kernel_choice, generate_segmented_glb
 from core.pipeline.vector_glb_preview import (
     build_vector_quick_preview_parts,
     coerce_preview_rgba,
@@ -67,7 +70,7 @@ from .common import NON_FATAL_GLB_ERRORS
 log = get_logger(__name__)
 _RECENT_MESH = RecentPreviewMesh()
 atexit.register(_RECENT_MESH.clear)
-_GLB_BUILD_ERRORS = NON_FATAL_GLB_ERRORS + (CoreError,)
+_GLB_BUILD_ERRORS = NON_FATAL_GLB_ERRORS + (CoreError, MemoryError)
 _GLB_CACHE_UNAVAILABLE_MESSAGE = (
     "3D preview cache is unavailable. Re-run preview before updating the 3D preview."
 )
@@ -145,15 +148,32 @@ def _hydrate_cache_for_glb_worker(cache: dict) -> dict:
     try:
         return hydrate_preview_cache_for_worker(cache)
     except (OSError, ValueError, TypeError, KeyError, EOFError) as exc:
+        if resource_error(exc, "preview_3d") is not None:
+            raise
         raise _GlbPreviewCacheUnavailableError(
             _GLB_CACHE_UNAVAILABLE_MESSAGE
         ) from exc
 
 
-def _glb_status_error_text(exc: Exception) -> str:
-    if isinstance(exc, _GlbPreviewCacheUnavailableError):
-        return str(exc)
-    return _GLB_BUILD_FAILED_MESSAGE
+def _glb_failure(exc: Exception, request_id: str | None = None) -> dict:
+    mapped = (preview_session_expired(_GLB_CACHE_UNAVAILABLE_MESSAGE)
+              if isinstance(exc, _GlbPreviewCacheUnavailableError) else to_http_exception(exc, "preview_3d"))
+    legacy_message = _GLB_BUILD_FAILED_MESSAGE if mapped.status_code == 500 else mapped.detail["message"]
+    return {"glb_error": legacy_message, "glb_failure": {
+        "status": mapped.status_code, "detail": {**mapped.detail, "request_id": request_id or uuid.uuid4().hex},
+    }}
+
+
+def glb_status_exception(cache: dict, job_token: str | None) -> HTTPException:
+    state = _cache_state(cache)
+    failure = state.get("glb_failure")
+    if isinstance(failure, dict):
+        return HTTPException(failure["status"], detail={**failure["detail"], "job_token": job_token})
+    # A URL in an error snapshot failed registry validation. Older sessions
+    # can also carry the cache-unavailable message without a structured error.
+    unavailable = state.get("glb_url") or state.get("glb_error") == _GLB_CACHE_UNAVAILABLE_MESSAGE
+    mapped = preview_session_expired() if unavailable else internal_processing_error("preview_3d")
+    return HTTPException(mapped.status_code, detail={**mapped.detail, "job_token": job_token})
 
 
 def _cleanup_unregistered_glb(
@@ -273,6 +293,7 @@ def _try_build_analytic_vector_glb(
         getattr(source.svg_coordinate_domain, "source_units_per_unit", 1.0),
         render_inputs, cache.get("target_width_mm"),
         PrinterConfig.NOZZLE_WIDTH, PrinterConfig.LAYER_HEIGHT,
+        cache.get("workshop_form_plan"),
     )
 
     def build() -> str | None:
@@ -283,7 +304,34 @@ def _try_build_analytic_vector_glb(
         if not parts:
             return None
         check_task_cancelled()
-        path = export_vector_quick_preview_glb(parts, output_path=output_path)
+        workshop_plan = cache.get("workshop_form_plan")
+
+        def _assemble_before_quantize(scene: Any) -> None:
+            from core.pipeline.workshop_form_assembly import assemble_workshop_form_scene
+
+            slot_names = list(
+                cache.get("slot_names")
+                or cache.get("valid_slot_names")
+                or ["White", "Red", "Yellow", "Blue"]
+            )
+            assemble_workshop_form_scene(
+                scene,
+                {"workshop_form_plan": workshop_plan},
+                valid_slot_names=slot_names,
+                preview_colors=cache.get("preview_colors"),
+            )
+
+        if workshop_plan is not None:
+            path = export_vector_quick_preview_glb(
+                parts,
+                output_path=output_path,
+                post_process_scene=_assemble_before_quantize,
+            )
+        else:
+            path = export_vector_quick_preview_glb(
+                parts,
+                output_path=output_path,
+            )
         if path:
             cache["color_contours"] = extract_color_contours(
                 render_inputs["matched_rgb"], render_inputs["mask_solid"],
@@ -317,6 +365,8 @@ def _build_preview_glb(
             if analytic_path:
                 return _GlbBuildResult(analytic_path, "vector_analytic")
             fallback_reason = "empty_geometry"
+        except MemoryError:
+            raise
         except _AnalyticPreviewUnavailable as exc:
             fallback_reason = str(exc)
         except _GLB_BUILD_ERRORS as exc:
@@ -350,11 +400,187 @@ def _build_preview_glb(
         cache.get("backing_mask"), cache.get("target_width_mm"), cache.get("glb_max_meshes"),
         material_inputs, PrinterConfig.NOZZLE_WIDTH, PrinterConfig.LAYER_HEIGHT,
         _resolve_kernel_choice(),
+        cache.get("workshop_form_plan"),
     )
+    def _build_segmented() -> str:
+        built = generate_segmented_glb(cache, output_path=output_path)
+        if built and cache.get("workshop_form_plan") is not None:
+            _attach_workshop_form_to_glb(built, cache)
+        return built
+
     path = _RECENT_MESH.render(
-        key, cache, output_path, lambda: generate_segmented_glb(cache, output_path=output_path),
+        key, cache, output_path, _build_segmented,
     )
     return _GlbBuildResult(path, "segmented", fallback_reason)
+
+
+def _load_glb_scene_mm(glb_path: str) -> Any:
+    """Load a GLB into a trimesh.Scene in true millimeter space, decoding normalized integer POSITION accessors."""
+    import json
+    import struct
+    import numpy as np
+    import trimesh
+
+    raw = Path(glb_path).read_bytes()
+    if len(raw) < 20 or raw[:4] != b"glTF":
+        loaded = trimesh.load(glb_path, file_type="glb")
+        return loaded if isinstance(loaded, trimesh.Scene) else trimesh.Scene(loaded)
+
+    json_len, json_type = struct.unpack_from("<II", raw, 12)
+    if json_type != 0x4E4F534A:
+        loaded = trimesh.load(glb_path, file_type="glb")
+        return loaded if isinstance(loaded, trimesh.Scene) else trimesh.Scene(loaded)
+
+    gltf = json.loads(raw[20 : 20 + json_len].decode("utf-8"))
+    accessors = gltf.get("accessors") or []
+    has_normalized_position = any(
+        isinstance(acc, dict)
+        and acc.get("normalized") is True
+        and acc.get("type") == "VEC3"
+        and acc.get("componentType") in (5120, 5121, 5122, 5123)
+        for acc in accessors
+    )
+    if not has_normalized_position:
+        loaded = trimesh.load(glb_path, file_type="glb")
+        return loaded if isinstance(loaded, trimesh.Scene) else trimesh.Scene(loaded)
+
+    bin_offset = 20 + json_len
+    bin_len, bin_type = struct.unpack_from("<II", raw, bin_offset)
+    bin_data = raw[bin_offset + 8 : bin_offset + 8 + bin_len] if bin_type == 0x004E4942 else b""
+    buffer_views = gltf.get("bufferViews") or []
+
+    comp_dtypes = {
+        5120: (np.int8, 127.0),
+        5121: (np.uint8, 255.0),
+        5122: (np.int16, 32767.0),
+        5123: (np.uint16, 65535.0),
+        5125: (np.uint32, 1.0),
+        5126: (np.float32, 1.0),
+    }
+    type_counts = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+    def _read_accessor(idx: int) -> np.ndarray:
+        acc = accessors[idx]
+        bv = buffer_views[acc["bufferView"]]
+        dtype, norm_div = comp_dtypes[acc["componentType"]]
+        n_comp = type_counts[acc["type"]]
+        count = int(acc["count"])
+        offset = int(bv.get("byteOffset", 0)) + int(acc.get("byteOffset", 0))
+        stride = int(bv.get("byteStride") or (np.dtype(dtype).itemsize * n_comp))
+        if stride == np.dtype(dtype).itemsize * n_comp:
+            arr = np.frombuffer(bin_data, dtype=dtype, count=count * n_comp, offset=offset)
+            arr = arr.reshape((count, n_comp)) if n_comp > 1 else arr.copy()
+        else:
+            out = np.empty((count, n_comp), dtype=dtype)
+            item_bytes = np.dtype(dtype).itemsize * n_comp
+            for i in range(count):
+                row_off = offset + i * stride
+                out[i] = np.frombuffer(bin_data[row_off : row_off + item_bytes], dtype=dtype, count=n_comp)
+            arr = out if n_comp > 1 else out[:, 0]
+        if acc.get("normalized") is True and norm_div != 1.0:
+            arr = np.clip(arr.astype(np.float64) / norm_div, -1.0, 1.0)
+        return arr
+
+    def _node_matrix(node: dict) -> np.ndarray:
+        if "matrix" in node:
+            return np.asarray(node["matrix"], dtype=np.float64).reshape((4, 4)).T
+        mat = np.eye(4, dtype=np.float64)
+        if "scale" in node:
+            sx, sy, sz = (float(v) for v in node["scale"])
+            s = np.diag([sx, sy, sz, 1.0])
+            mat = s @ mat
+        if "rotation" in node:
+            x, y, z, w = (float(v) for v in node["rotation"])
+            rot = trimesh.transformations.quaternion_matrix([w, x, y, z])
+            mat = rot @ mat
+        if "translation" in node:
+            tx, ty, tz = (float(v) for v in node["translation"])
+            t = np.eye(4, dtype=np.float64)
+            t[:3, 3] = [tx, ty, tz]
+            mat = t @ mat
+        return mat
+
+    nodes = gltf.get("nodes") or []
+    meshes = gltf.get("meshes") or []
+    materials = gltf.get("materials") or []
+    scene = trimesh.Scene()
+
+    def _visit(node_idx: int, parent_mat: np.ndarray) -> None:
+        node = nodes[node_idx]
+        world_mat = parent_mat @ _node_matrix(node)
+        mesh_idx = node.get("mesh")
+        if mesh_idx is not None:
+            mesh_def = meshes[mesh_idx]
+            base_name = str(node.get("name") or mesh_def.get("name") or f"mesh_{mesh_idx}")
+            for prim_idx, prim in enumerate(mesh_def.get("primitives") or []):
+                attrs = prim.get("attributes") or {}
+                if "POSITION" not in attrs:
+                    continue
+                verts = _read_accessor(attrs["POSITION"]).astype(np.float64)
+                if "indices" in prim:
+                    indices = _read_accessor(prim["indices"]).astype(np.int64).reshape((-1, 3))
+                else:
+                    indices = np.arange(len(verts), dtype=np.int64).reshape((-1, 3))
+                m = trimesh.Trimesh(vertices=verts, faces=indices, process=False)
+                if not np.allclose(world_mat, np.eye(4)):
+                    m.apply_transform(world_mat)
+                if "COLOR_0" in attrs:
+                    vcols = _read_accessor(attrs["COLOR_0"])
+                    if vcols.ndim == 2 and len(vcols) == len(verts):
+                        if np.issubdtype(vcols.dtype, np.floating):
+                            vcols_u8 = np.clip(np.round(vcols * 255.0), 0, 255).astype(np.uint8)
+                        else:
+                            vcols_u8 = np.clip(vcols, 0, 255).astype(np.uint8)
+                        if vcols_u8.shape[1] == 3:
+                            alpha = np.full((len(vcols_u8), 1), 255, dtype=np.uint8)
+                            vcols_u8 = np.hstack([vcols_u8, alpha])
+                        m.visual = trimesh.visual.ColorVisuals(mesh=m, vertex_colors=vcols_u8)
+                else:
+                    mat_idx = prim.get("material")
+                    if mat_idx is not None and mat_idx < len(materials):
+                        pbr = materials[mat_idx].get("pbrMetallicRoughness") or {}
+                        bcf = pbr.get("baseColorFactor")
+                        if isinstance(bcf, list) and len(bcf) == 4:
+                            rgba = np.clip(np.round(np.asarray(bcf, dtype=np.float64) * 255.0), 0, 255).astype(np.uint8)
+                            m.visual = trimesh.visual.ColorVisuals(
+                                mesh=m,
+                                face_colors=np.tile(rgba, (len(m.faces), 1)),
+                            )
+                gname = base_name if prim_idx == 0 else f"{base_name}_{prim_idx}"
+                scene.add_geometry(m, node_name=gname, geom_name=gname)
+        for child_idx in node.get("children") or []:
+            _visit(child_idx, world_mat)
+
+    scene_idx = int(gltf.get("scene", 0))
+    scenes = gltf.get("scenes") or []
+    root_nodes = (scenes[scene_idx].get("nodes") if scene_idx < len(scenes) else None) or list(range(len(nodes)))
+    for root_idx in root_nodes:
+        _visit(root_idx, np.eye(4, dtype=np.float64))
+    return scene
+
+
+def _attach_workshop_form_to_glb(glb_path: str, cache: dict) -> None:
+    """Apply a frozen Workshop v3 creative form plan onto a preview GLB so preview matches 3MF."""
+    from core.pipeline.workshop_form_assembly import (
+        assemble_workshop_form_scene,
+        export_workshop_form_preview_glb,
+    )
+
+    scene = _load_glb_scene_mm(glb_path)
+    slot_names = list(cache.get("slot_names") or cache.get("valid_slot_names") or ["White", "Red", "Yellow", "Blue"])
+    temp_ctx = {"workshop_form_plan": cache.get("workshop_form_plan")}
+    assemble_workshop_form_scene(
+        scene,
+        temp_ctx,
+        valid_slot_names=slot_names,
+        preview_colors=cache.get("preview_colors"),
+    )
+    export_workshop_form_preview_glb(
+        scene,
+        glb_path,
+        preview_colors=cache.get("preview_colors"),
+        valid_slot_names=slot_names,
+    )
 
 
 # Module-level executor shared by every session. ``max_workers=2`` keeps the
@@ -460,11 +686,18 @@ def schedule_glb_build(
             {
                 **claimed_metadata,
                 "glb_job_token": candidate_token,
+                # The viewer keeps displaying the last publication during a rebuild.
+                # Only cleanup may use it, never status or generation.
+                "previous_glb_url": (
+                    _cache_value(candidate_cache, "glb_url")
+                    or _cache_value(candidate_cache, "previous_glb_url")
+                ),
                 # Clear any previous outcome so the status endpoint reports
                 # "pending" until this new job completes.
                 # 清空旧结果让状态查询立即返回 pending。
                 "glb_url": None,
                 "glb_error": None,
+                "glb_failure": None,
                 "glb_renderer": None,
                 "glb_fallback_reason": None,
                 "glb_started_at": time.time(),
@@ -535,7 +768,7 @@ def schedule_glb_build(
                 latest_cache,
                 {
                     "glb_url": None,
-                    "glb_error": _glb_status_error_text(exc),
+                    **_glb_failure(exc),
                     "glb_completed_at": time.time(),
                 },
             )
@@ -672,90 +905,94 @@ def _run_glb_build_job(
             )
             return
 
-        cache_updates: dict[str, object] = {}
-        if glb_path and os.path.exists(glb_path):
-            registered_glb_id = registry.register_path(session_id, glb_path)
-            registered_session = store.get(session_id)
-            registered_cache = (
-                registered_session.get("preview_cache")
-                if registered_session is not None
-                else None
-            )
-            current_token = (
-                _cache_value(registered_cache, "glb_job_token")
-                if isinstance(registered_cache, dict)
-                else None
-            )
-            if (
-                registered_cache is None
-                or current_token != job_token
-                or _cache_publication_guard(registered_cache)
-                != (publication_revision_path, expected_publication_revision)
-            ):
-                log.debug(
-                    "GLB registration discarded after ownership changed",
+        # Cleanup must see either no registration or the published cache URL.
+        with session_asset_lock(session_id):
+            cache_updates: dict[str, object] = {}
+            if glb_path and os.path.exists(glb_path):
+                registered_glb_id = registry.register_path(session_id, glb_path)
+                registered_session = store.get(session_id)
+                registered_cache = (
+                    registered_session.get("preview_cache")
+                    if registered_session is not None
+                    else None
+                )
+                current_token = (
+                    _cache_value(registered_cache, "glb_job_token")
+                    if isinstance(registered_cache, dict)
+                    else None
+                )
+                if (
+                    registered_cache is None
+                    or current_token != job_token
+                    or _cache_publication_guard(registered_cache)
+                    != (publication_revision_path, expected_publication_revision)
+                ):
+                    log.debug(
+                        "GLB registration discarded after ownership changed",
+                        extra={
+                            "event": "converter_glb_discarded_after_registration",
+                            "session_id": session_id,
+                            "job_token": job_token,
+                            "current_job_token": current_token,
+                            "reason": (
+                                "session_missing"
+                                if registered_cache is None
+                                else "superseded"
+                            ),
+                        },
+                    )
+                    return
+                latest_cache = registered_cache
+                cache_updates["glb_url"] = f"/api/files/{registered_glb_id}"
+                cache_updates["previous_glb_url"] = None
+                cache_updates["glb_error"] = None
+                cache_updates["glb_failure"] = None
+                cache_updates["glb_renderer"] = result.renderer
+                cache_updates["glb_fallback_reason"] = result.fallback_reason
+                # color_contours is populated as a side effect of
+                # generate_segmented_glb; re-expose it here so follow-up calls
+                # can pick up contour highlights without another round-trip.
+                # generate_segmented_glb 会在 cache["color_contours"] 写入轮廓；
+                # 这里无需额外动作即可被后续流程读取。
+                if "color_contours" in build_cache:
+                    cache_updates["color_contours"] = build_cache["color_contours"]
+            else:
+                cache_updates["glb_url"] = None
+                cache_updates.update(_glb_failure(RuntimeError(_GLB_BUILD_FAILED_MESSAGE)))
+                log.warning(
+                    "GLB build produced no output path",
                     extra={
-                        "event": "converter_glb_discarded_after_registration",
+                        "event": "converter_glb_no_output",
                         "session_id": session_id,
                         "job_token": job_token,
-                        "current_job_token": current_token,
-                        "reason": (
-                            "session_missing"
-                            if registered_cache is None
-                            else "superseded"
-                        ),
+                        "error_type": "missing_output",
+                        "error_message": "generate_segmented_glb returned no path",
+                    },
+                )
+
+            cache_updates["glb_completed_at"] = time.time()
+            completed_cache = _with_cache_metadata(latest_cache, cache_updates)
+            if publication_revision_path is None:
+                return
+            published = store.compare_and_set(
+                session_id,
+                "preview_cache",
+                completed_cache,
+                revision_path=publication_revision_path,
+                expected_revision=expected_publication_revision,
+            )
+            if not published:
+                log.debug(
+                    "GLB result discarded during atomic publication",
+                    extra={
+                        "event": "converter_glb_discarded_during_publish",
+                        "session_id": session_id,
+                        "job_token": job_token,
+                        "reason": "session_or_revision_changed",
                     },
                 )
                 return
-            latest_cache = registered_cache
-            cache_updates["glb_url"] = f"/api/files/{registered_glb_id}"
-            cache_updates["glb_error"] = None
-            cache_updates["glb_renderer"] = result.renderer
-            cache_updates["glb_fallback_reason"] = result.fallback_reason
-            # color_contours is populated as a side effect of
-            # generate_segmented_glb; re-expose it here so follow-up calls
-            # can pick up contour highlights without another round-trip.
-            # generate_segmented_glb 会在 cache["color_contours"] 写入轮廓；
-            # 这里无需额外动作即可被后续流程读取。
-            if "color_contours" in build_cache:
-                cache_updates["color_contours"] = build_cache["color_contours"]
-        else:
-            cache_updates["glb_url"] = None
-            cache_updates["glb_error"] = _GLB_BUILD_FAILED_MESSAGE
-            log.warning(
-                "GLB build produced no output path",
-                extra={
-                    "event": "converter_glb_no_output",
-                    "session_id": session_id,
-                    "job_token": job_token,
-                    "error_type": "missing_output",
-                    "error_message": "generate_segmented_glb returned no path",
-                },
-            )
-
-        cache_updates["glb_completed_at"] = time.time()
-        completed_cache = _with_cache_metadata(latest_cache, cache_updates)
-        if publication_revision_path is None:
-            return
-        published = store.compare_and_set(
-            session_id,
-            "preview_cache",
-            completed_cache,
-            revision_path=publication_revision_path,
-            expected_revision=expected_publication_revision,
-        )
-        if not published:
-            log.debug(
-                "GLB result discarded during atomic publication",
-                extra={
-                    "event": "converter_glb_discarded_during_publish",
-                    "session_id": session_id,
-                    "job_token": job_token,
-                    "reason": "session_or_revision_changed",
-                },
-            )
-            return
-        registered_glb_adopted = True
+            registered_glb_adopted = True
         completed_at = time.perf_counter()
         execution_ms = max(0.0, (completed_at - t_start) * 1000.0)
         segmented_glb_timings = {}
@@ -798,18 +1035,20 @@ def _run_glb_build_job(
         log.debug("Superseded GLB build stopped", extra={
             "event": "converter_glb_cancelled", "session_id": session_id, "job_token": job_token,
         })
-    except _GLB_BUILD_ERRORS as exc:
+    except Exception as exc:
         # Record the error so the status endpoint can surface it and the
         # frontend can stop polling. Do NOT re-raise — this is a detached
         # worker thread; propagation would only log at the ThreadPoolExecutor.
         # 记录到 cache 让前端 polling 得到 error 态并停止轮询；不重抛以免
         # 线程池打印无法关联的 Traceback。
+        failure = _glb_failure(exc)
         log.warning(
             "GLB build failed",
             extra={
                 "event": "converter_glb_build_failed",
                 "session_id": session_id,
                 "job_token": job_token,
+                "request_id": failure["glb_failure"]["detail"]["request_id"],
                 "error_type": type(exc).__name__,
                 "error_message": str(exc),
             },
@@ -829,7 +1068,7 @@ def _run_glb_build_job(
             latest_cache,
             {
                 "glb_url": None,
-                "glb_error": _glb_status_error_text(exc),
+                **failure,
                 "glb_completed_at": time.time(),
             },
         )
@@ -852,12 +1091,50 @@ def _run_glb_build_job(
             )
 
 
-def get_glb_status(cache: dict) -> GlbStatus:
+class _RegisteredGlb(NamedTuple):
+    file_id: str
+    url: str
+    path: str
+
+
+def resolve_registered_preview_glb(
+    *,
+    cache: dict,
+    sid: str,
+    registry: FileRegistry,
+    include_previous: bool = False,
+) -> _RegisteredGlb | None:
+    """Return the current session-owned preview GLB URL and disk path."""
+
+    glb_url = _cache_value(cache, "glb_url")
+    if include_previous and not glb_url:
+        glb_url = _cache_value(cache, "previous_glb_url")
+    if not isinstance(glb_url, str) or not glb_url.strip():
+        return None
+    url_path = glb_url.split("?", 1)[0].rstrip("/")
+    file_id = url_path.rsplit("/", 1)[-1] if "/api/files/" in url_path else ""
+    if not file_id:
+        return None
+
+    entry = registry.get_entry(file_id)
+    if entry is None or entry.get("session_id") != sid or entry.get("is_public") is False:
+        return None
+
+    resolved = registry.resolve(file_id)
+    if resolved is None:
+        return None
+    preview_glb_path, _filename = resolved
+    if not os.path.isfile(preview_glb_path):
+        return None
+    return _RegisteredGlb(file_id, glb_url, preview_glb_path)
+
+
+def get_glb_status(cache: dict, sid: str, registry: FileRegistry) -> GlbStatus:
     """Translate a session's cache into the public GLB build status.
 
     Precedence / 状态优先级:
-        - ``ready``   : ``cache['glb_url']`` is a non-empty string.
-        - ``error``   : ``cache['glb_error']`` is set (and URL is not set).
+        - ``ready``   : ``cache['glb_url']`` resolves to a session-owned file.
+        - ``error``   : ``cache['glb_error']`` is set or the publication is unavailable.
         - ``pending`` : a ``glb_job_token`` exists but no URL/error yet.
         - ``idle``    : no job has ever been scheduled for this cache.
     """
@@ -867,7 +1144,11 @@ def get_glb_status(cache: dict) -> GlbStatus:
     url = state.get("glb_url")
     err = state.get("glb_error")
     if isinstance(url, str) and url:
-        status = "ready"
+        if resolve_registered_preview_glb(cache=cache, sid=sid, registry=registry):
+            status = "ready"
+        else:
+            status = "error"
+            err = _GLB_CACHE_UNAVAILABLE_MESSAGE
     elif isinstance(err, str) and err:
         status = "error"
     elif isinstance(token, str) and token:

@@ -9,6 +9,8 @@ import sys
 from decimal import Decimal, InvalidOperation
 from enum import Enum
 
+from core.resource_paths import resource_path
+
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 OUTPUT_DIR = os.path.join(_BASE_DIR, "output")
@@ -16,6 +18,9 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 TEMP_DIR = os.path.join(OUTPUT_DIR, "temp")
 os.makedirs(TEMP_DIR, exist_ok=True)
+
+SLICER_WORKING_COPY_DIR = os.path.join(OUTPUT_DIR, "slicer_working_copies")
+os.makedirs(SLICER_WORKING_COPY_DIR, exist_ok=True)
 
 # Bounded image previews used by workflows that must not return full-size
 # source images to the browser.
@@ -97,18 +102,11 @@ def get_asset_path(relative_path: str) -> str:
     Raises:
         FileNotFoundError: If the asset file cannot be found. (找不到资源文件时抛出)
     """
-    asset_rel = os.path.join("assets", relative_path)
-    candidates = [
-        os.path.join(_BASE_DIR, asset_rel),
-        os.path.join(os.getcwd(), asset_rel),
-        os.path.join("..", asset_rel),
-    ]
-
-    for path in candidates:
-        if os.path.exists(path):
-            return path
-
-    raise FileNotFoundError(f"Asset not found: {relative_path}\n" f"Searched: {candidates}")
+    asset = resource_path("assets")
+    path = (asset / relative_path).resolve()
+    if os.path.isabs(relative_path) or not path.is_relative_to(asset) or not path.exists():
+        raise FileNotFoundError(f"Asset not found: {relative_path}")
+    return str(path)
 
 
 class PrinterConfig:
@@ -124,6 +122,18 @@ class PrinterConfig:
     BACKING_INFILL_DENSITY_MAX_PERCENT: int = 100
     VIEWING_SURFACE_SOLID_DEPTH_MM: float = 3.0
     SHRINK_OFFSET: float = 0.02
+
+
+def cloisonne_wire_width_limits(requested_width: float, nozzle: float) -> tuple[float, float]:
+    """Return the printable nominal wall width and the maximum local diameter, in mm."""
+    width = max(requested_width, 1.125 * nozzle)
+    limit = 2.2 * requested_width
+    if width > limit:
+        raise ValueError(
+            f"Cloisonné wire_width_mm={requested_width:g} allows at most {limit:g} mm, "
+            f"but this nozzle needs a {width:g} mm wall. Increase wire_width_mm or use a smaller nozzle."
+        )
+    return width, limit
 
 
 SVG_PIXELS_PER_MM_DEFAULT: float = 10.0
@@ -804,7 +814,7 @@ SUPPORTED_SLICERS: list[dict[str, str]] = [
     {"id": "AnycubicSlicerNext", "display_name": "Anycubic Slicer Next"},
     {"id": "FlashStudio", "display_name": "Flash Studio Desktop"},
     {"id": "QIDIStudio", "display_name": "QIDI Studio"},
-    {"id": "PrusaSlicer", "display_name": "PrusaSlicer 3.0.0-alpha13"},
+    {"id": "PrusaSlicer", "display_name": "PrusaSlicer 3.0.0-alpha15"},
 ]
 
 DEFAULT_SLICER_ID: str = "BambuStudio"
@@ -940,6 +950,17 @@ PRINTER_PROFILES: dict[str, PrinterProfile] = {
         bed_height=325,
         nozzle_count=2,
         is_dual_head=True,
+    ),
+    "bambu-p3c": PrinterProfile(
+        id="bambu-p3c",
+        display_name="Bambu Lab P3C",
+        brand="Bambu Lab",
+        bed_width=256,
+        bed_depth=256,
+        bed_height=260,
+        nozzle_count=7,
+        is_dual_head=False,
+        supported_nozzle_sizes=("0.2", "0.4", "0.6", "0.8"),
     ),
     "bambu-h3c": PrinterProfile(
         id="bambu-h3c",
@@ -1130,6 +1151,17 @@ PRINTER_PROFILES: dict[str, PrinterProfile] = {
         nozzle_count=1,
         is_dual_head=False,
         supported_nozzle_sizes=("0.4",),
+    ),
+    "qidi-x-smart-5": PrinterProfile(
+        id="qidi-x-smart-5",
+        display_name="X-Smart 5",
+        brand="QIDI",
+        bed_width=180,
+        bed_depth=180,
+        bed_height=180,
+        nozzle_count=1,
+        is_dual_head=False,
+        supported_nozzle_sizes=("0.2", "0.4", "0.6", "0.8"),
     ),
 }
 

@@ -11,7 +11,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Literal
 
-from .errors import WorkshopInstallError, WorkshopPackageError
+from .errors import WorkshopInstallError
 from .install_store import InstalledModuleState, InstallStateStore
 from .models import (
     MODULE_ID_PATTERN,
@@ -338,7 +338,7 @@ class WorkshopInstaller:
                 )
                 self._store.upsert(candidate_state)
                 state_committed = True
-            except (WorkshopInstallError, WorkshopPackageError):
+            except WorkshopInstallError:
                 raise
             except Exception as exc:
                 raise WorkshopInstallError(

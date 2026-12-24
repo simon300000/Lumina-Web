@@ -7,16 +7,15 @@ Validates:
 - Empty successful results returns null download/preview paths (Requirement 9.3)
 - asyncio.TimeoutError from pool.submit returns timeout error in results (Requirement 2.3)
 - General Exception from pool.submit returns HTTP 500 error in results (Requirement 1.4)
-- Batch merge flow: all-success-fits, all-success-overflows, partial-failure,
-  all-failure, writer-fail-5xx (Requirements 1.1, 1.4, 4.1-4.3, 4.6-4.7,
-  6.1-6.4, 9.4, 10.4; Properties P11, P12)
 """
 
 from __future__ import annotations
 
 import asyncio
+import errno
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
-import io
 import inspect
 import json
 import os
@@ -25,134 +24,28 @@ from zipfile import ZipFile
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
-import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
 from api.app import app
-from api.dependencies import get_file_registry, get_session_store, get_worker_pool
-from api.file_registry import FileRegistry
+from api.dependencies import get_file_registry, get_worker_pool
 from api.project_resources import ProjectResources
-from api.session_store import SessionStore
-from api.worker_pool import WorkerPoolManager
-from utils.merged_bambu_3mf_writer import MergedWriteError
 
-_test_store: SessionStore = SessionStore(ttl=1800)
-_test_registry: FileRegistry = FileRegistry()
-
-
-@pytest.fixture(autouse=True)
-def native_selection_for_worker_orchestration(monkeypatch):
-    """These worker tests use fake LUT/archive paths, not native profile fixtures."""
-    monkeypatch.setattr(
-        "api.routers.converter.generate.require_material_selection",
-        lambda *args, **kwargs: {"ready": True, "materials": []},
-    )
-
-
-class _PreviewRegistrationFailingRegistry(FileRegistry):
-    """FileRegistry that accepts the merged 3MF and rejects preview GLBs."""
-
-    def __init__(self) -> None:
-        super().__init__()
-        self.download_id: str | None = None
-        self.download_path: str | None = None
-        self.preview_path: str | None = None
-
-    def register_path(
-        self,
-        session_id: str,
-        path: str,
-        filename: str | None = None,
-        ttl_seconds: int | None = None,
-        is_public: bool = True,
-        purpose: str | None = None,
-    ) -> str:
-        if filename == "batch.3mf":
-            file_id = super().register_path(
-                session_id=session_id,
-                path=path,
-                filename=filename,
-                ttl_seconds=ttl_seconds,
-                is_public=is_public,
-                purpose=purpose,
-            )
-            self.download_id = file_id
-            self.download_path = path
-            return file_id
-        if filename and filename.endswith(".glb"):
-            self.preview_path = path
-            raise RuntimeError("preview registry unavailable")
-        return super().register_path(
-            session_id=session_id,
-            path=path,
-            filename=filename,
-            ttl_seconds=ttl_seconds,
-            is_public=is_public,
-            purpose=purpose,
-        )
-
-
-class _MockWorkerPool:
-    """Mock WorkerPoolManager that delegates submit to a configurable side_effect.
-    模拟 WorkerPoolManager，将 submit 委托给可配置的 side_effect。
-    """
-
-    def __init__(self) -> None:
-        self.submit = AsyncMock()
-
-    @property
-    def is_alive(self) -> bool:
-        return True
-
-    @property
-    def max_workers(self) -> int:
-        return 2
-
-
-_mock_pool = _MockWorkerPool()
-
-
-def setup_module(module):
-    """Re-apply dependency overrides before this module's tests run.
-    在本模块测试运行前重新设置依赖覆盖，确保跨文件测试隔离。
-    """
-    app.dependency_overrides[get_session_store] = lambda: _test_store
-    app.dependency_overrides[get_file_registry] = lambda: _test_registry
-    app.dependency_overrides[get_worker_pool] = lambda: _mock_pool
-
-
-def teardown_module(module):
-    """Remove this module's dependency overrides after all tests complete.
-    本模块所有测试完成后移除依赖覆盖。
-    """
-    app.dependency_overrides.pop(get_session_store, None)
-    app.dependency_overrides.pop(get_file_registry, None)
-    app.dependency_overrides.pop(get_worker_pool, None)
-
-
-# Apply overrides immediately for module-level client creation
-setup_module(None)
-
-client: TestClient = TestClient(app)
-
-
-def _make_test_image_buf(name: str = "test.png") -> tuple[str, io.BytesIO, str]:
-    """Create a minimal PNG image upload tuple (filename, buf, content_type)."""
-    img = Image.fromarray(np.zeros((10, 10, 3), dtype=np.uint8))
-    buf = io.BytesIO()
-    img.save(buf, format="PNG")
-    buf.seek(0)
-    return (name, buf, "image/png")
-
-
-def _make_fake_3mf(suffix: str = ".3mf") -> str:
-    """Create a temporary fake 3MF file and return its path."""
-    fd, path = tempfile.mkstemp(suffix=suffix)
-    os.write(fd, b"fake-3mf-content")
-    os.close(fd)
-    return path
+from helpers_converter_batch import (
+    _make_fake_3mf,
+    _make_test_image_buf,
+    _make_worker_result,
+    _mock_pool,
+    _noop_3mf_write,
+    _test_registry,
+    _test_store,
+    client,
+)
+from helpers_converter_batch import (  # noqa: F401 - register autouse fixtures in this module
+    _app_dependency_overrides,
+    native_selection_for_worker_orchestration,
+)
 
 
 # =========================================================================
@@ -273,7 +166,7 @@ class TestBatchPartialFailure:
             nonlocal call_count
             call_count += 1
             if call_count == 1:
-                raise RuntimeError(raw_error_message)
+                raise ValueError(raw_error_message)
             return _make_worker_result("ok.png", 30.0, 20.0)
 
         def _capturing_safe_log(level: str, event: str, **fields: object) -> None:
@@ -331,7 +224,7 @@ class TestBatchPartialFailure:
         assert level == "warning"
         assert fields["filename"] == "fail.png"
         assert fields["failure_kind"] == "worker_exception"
-        assert fields["error_type"] == "RuntimeError"
+        assert fields["error_type"] == "ValueError"
         assert private_path in str(fields["error_message"])
         assert "Permission denied" in str(fields["error_message"])
 
@@ -398,7 +291,7 @@ def test_batch_parallelism_preserves_upload_order_and_partial_success(
             assert Path(image_path).exists()
             completed.append(filename)
             if index == 1:
-                raise RuntimeError("one image cannot be converted")
+                raise ValueError("one image cannot be converted")
             return _make_worker_result(filename)
         finally:
             active -= 1
@@ -651,7 +544,7 @@ class TestBatchAllFailed:
     def test_batch_all_fail(self) -> None:
         private_path = "/Users/min/private/batch-input/bad.png"
         _mock_pool.submit = AsyncMock(
-            side_effect=RuntimeError(f"cannot read {private_path}: Permission denied"),
+            side_effect=ValueError(f"cannot read {private_path}: invalid image"),
         )
 
         with (
@@ -782,6 +675,195 @@ class TestBatchTimeout:
     """Verify asyncio.TimeoutError from pool.submit is handled per-item."""
 
 
+def _injected_batch_worker(kind, footprint, fn, args):
+    """Inject a fault inside a spawned process, including artifact inspection."""
+    failures = {
+        "disk": OSError(errno.ENOSPC, "private disk path"),
+        "permission": PermissionError(errno.EACCES, "private input path"),
+        "eperm": OSError(errno.EPERM, "private input path"),
+        "memory": MemoryError("private allocation"),
+        "enomem": OSError(errno.ENOMEM, "private allocation"),
+        "timeout": TimeoutError("private timeout"),
+        "unknown": RuntimeError("private runtime failure"),
+        "input": ValueError("private invalid image"),
+    }
+    if kind == "success":
+        return _make_worker_result("ok.png", 30.0, 20.0)
+    if not footprint:
+        with patch("core.converter.convert_image_to_3d", side_effect=failures[kind]):
+            return fn(*args)
+    path = _make_fake_3mf()
+    with (
+        patch("core.converter.convert_image_to_3d", return_value=(path, None, None, "ok", None)),
+        patch("utils.merged_bambu_3mf_writer.read_merge_source_info", side_effect=failures[kind]),
+    ):
+        return fn(*args)
+
+
+@pytest.fixture(scope="module")
+def batch_process_executor():
+    with ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context("spawn")) as executor:
+        yield executor
+
+
+@pytest.mark.parametrize("footprint", [False, True])
+@pytest.mark.parametrize(("kind", "status", "code"), [
+    ("disk", 507, "insufficient_storage"),
+    ("permission", 403, "file_permission_denied"),
+    ("eperm", 403, "file_permission_denied"),
+    ("memory", 507, "processing_out_of_memory"),
+    ("enomem", 507, "processing_out_of_memory"),
+    ("timeout", 504, "processing_timeout"),
+    ("unknown", 500, "internal_processing_error"),
+])
+def test_batch_spawned_system_failure_is_terminal(batch_process_executor, kind, status, code, footprint):
+    async def submit(fn, *args, **kwargs):
+        return await asyncio.wrap_future(batch_process_executor.submit(_injected_batch_worker, kind, footprint, fn, args))
+
+    _mock_pool.submit = AsyncMock(side_effect=submit)
+    with patch("api.routers.converter.generate.LUTManager.get_lut_path", return_value="/tmp/fake.npy"):
+        response = client.post("/api/convert/batch", files=[("images", _make_test_image_buf())], data={"lut_name": "test"})
+    assert response.status_code == status, response.text
+    assert response.headers["X-Request-ID"]
+    assert response.json()["detail"]["code"] == code
+    assert "private" not in response.text
+
+
+def _real_3mf_reader_failure(kind, fn, args):
+    """Exercise the actual footprint reader after exporting a valid 3MF."""
+    import trimesh
+    from utils.bambu_3mf_writer import export_scene_with_bambu_metadata
+    from utils.merged_bambu_3mf_writer import read_merge_source_info
+
+    with tempfile.TemporaryDirectory(prefix="batch-reader-") as directory:
+        path = Path(directory) / "source.3mf"
+        box = trimesh.creation.box(extents=[10.0, 8.0, 2.0])
+        box.metadata["bambu_material_name"] = "Bambu PLA Black"
+        scene = trimesh.Scene()
+        scene.add_geometry(box, geom_name="Bambu PLA Black")
+        export_scene_with_bambu_metadata(
+            scene=scene, output_path=str(path), slot_names=["Bambu PLA Black"],
+            preview_colors={"Bambu PLA Black": (16, 16, 16, 255)},
+            settings={}, color_mode="4-Color",
+        )
+        footprint, slots = read_merge_source_info(path)
+        assert footprint == pytest.approx((10.0, 8.0))
+        assert slots
+        failures = {
+            "enomem": OSError(errno.ENOMEM, "private ZIP allocation"),
+            "enospc": OSError(errno.ENOSPC, "private ZIP storage"),
+            "memory": MemoryError("private ZIP allocation"),
+            "timeout": TimeoutError("private ZIP timeout"),
+            "unknown": RuntimeError("private ZIP failure"),
+        }
+        original_mode = path.stat().st_mode
+        try:
+            with patch("core.converter.convert_image_to_3d", return_value=(str(path), None, None, "ok", None)):
+                if kind == "permission":
+                    path.chmod(0)
+                    return fn(*args)
+                with patch.object(ZipFile, "open", side_effect=failures[kind]):
+                    return fn(*args)
+        finally:
+            if path.exists():
+                path.chmod(original_mode)
+
+
+@pytest.mark.parametrize(("kind", "status", "code"), [
+    ("permission", 403, "file_permission_denied"),
+    ("enomem", 507, "processing_out_of_memory"),
+    ("enospc", 507, "insufficient_storage"),
+    ("memory", 507, "processing_out_of_memory"),
+    ("timeout", 504, "processing_timeout"),
+    ("unknown", 500, "internal_processing_error"),
+])
+def test_batch_real_3mf_read_failure_preserves_status(batch_process_executor, kind, status, code):
+    if kind == "permission" and (os.name == "nt" or os.geteuid() == 0):
+        pytest.skip("chmod denial requires an unprivileged POSIX account")
+
+    async def submit(fn, *args, **kwargs):
+        return await asyncio.wrap_future(batch_process_executor.submit(_real_3mf_reader_failure, kind, fn, args))
+
+    _mock_pool.submit = AsyncMock(side_effect=submit)
+    with patch("api.routers.converter.generate.LUTManager.get_lut_path", return_value="/tmp/fake.npy"):
+        response = client.post("/api/convert/batch", files=[("images", _make_test_image_buf())], data={"lut_name": "test"})
+    assert response.status_code == status, response.text
+    assert response.json()["detail"]["code"] == code
+    assert response.headers["X-Request-ID"]
+    assert "private" not in response.text
+
+
+def test_batch_spawned_invalid_image_preserves_partial_success(batch_process_executor):
+    kinds = iter(["input", "success"])
+
+    async def submit(fn, *args, **kwargs):
+        return await asyncio.wrap_future(batch_process_executor.submit(_injected_batch_worker, next(kinds), False, fn, args))
+
+    _mock_pool.submit = AsyncMock(side_effect=submit)
+    with (
+        patch("api.routers.converter.generate.LUTManager.get_lut_path", return_value="/tmp/fake.npy"),
+        patch("utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write", _noop_3mf_write),
+    ):
+        response = client.post("/api/convert/batch", files=[
+            ("images", _make_test_image_buf("bad.png")), ("images", _make_test_image_buf("ok.png")),
+        ], data={"lut_name": "test"})
+    assert response.status_code == 200, response.text
+    assert [item["status"] for item in response.json()["results"]] == ["failed", "success"]
+    assert "private" not in response.text
+
+
+def test_batch_unreadable_image_remains_a_file_failure(batch_process_executor):
+    async def submit(fn, *args, **kwargs):
+        return await asyncio.wrap_future(batch_process_executor.submit(_decode_batch_image, fn, args))
+
+    _mock_pool.submit = AsyncMock(side_effect=submit)
+    with (
+        patch("api.routers.converter.generate.LUTManager.get_lut_path", return_value="/tmp/fake.npy"),
+        patch("utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write", _noop_3mf_write),
+    ):
+        response = client.post("/api/convert/batch", files=[
+            ("images", ("bad.png", b"invalid image bytes", "image/png")),
+            ("images", _make_test_image_buf("ok.png")),
+        ], data={"lut_name": "test"})
+    assert response.status_code == 200, response.text
+    assert [item["status"] for item in response.json()["results"]] == ["failed", "success"]
+
+
+def _decode_batch_image(fn, args):
+    with Image.open(args[0]) as image:
+        image.load()
+    return _make_worker_result("ok.png", 30.0, 20.0)
+
+
+def test_batch_wrapped_storage_failure_is_terminal():
+    from fastapi import HTTPException
+    async def fail(upload):
+        try:
+            raise OSError(errno.ENOSPC, "private image destination")
+        except OSError as exc:
+            raise HTTPException(422, "Image unreadable") from exc
+    with (
+        patch("api.routers.converter.generate.LUTManager.get_lut_path", return_value="/tmp/fake.npy"),
+        patch("api.routers.converter.generate.ensure_png_tempfile", fail),
+    ):
+        response = client.post("/api/convert/batch", files=[("images", _make_test_image_buf())], data={"lut_name": "test"})
+    assert response.status_code == 507
+    assert response.json()["detail"]["code"] == "insufficient_storage"
+
+
+@pytest.mark.parametrize("height_field", ["material_layer_height_mm", "layer_height_mm"])
+def test_batch_relief_normalizes_height_alias_before_preflight(height_field):
+    _mock_pool.submit = AsyncMock(return_value={"threemf_path": None, "status_msg": "fixture"})
+    response = client.post("/api/convert/batch", files=[("images", _make_test_image_buf())], data={
+        "material_source": "material_archive", "selected_materials": '["white"]',
+        "material_layer_count": "4", height_field: "0.04", "enable_relief": "true",
+        "height_mode": "color", "color_height_map": '{"#ffffff":0.20}', "heightmap_max_height": "0.20",
+        "structure_mode": "Single-sided",
+    })
+    assert response.status_code == 200, response.text
+    _mock_pool.submit.assert_awaited_once()
+
+
 
 # =========================================================================
 # 6. Worker pool receives correct function and args - Requirement 1.2, 2.1
@@ -802,7 +884,7 @@ class TestBatchWorkerPoolSubmit:
         assert response.status_code == 422
         _mock_pool.submit.assert_not_called()
 
-    @pytest.mark.parametrize("height", ["0.03", "0.13", "nan", "inf"])
+    @pytest.mark.parametrize("height", ["0.03", "0.21", "nan", "inf"])
     def test_batch_rejects_invalid_coating_height(self, height):
         _mock_pool.submit = AsyncMock()
         response = client.post(
@@ -812,6 +894,39 @@ class TestBatchWorkerPoolSubmit:
         )
         assert response.status_code == 422
         _mock_pool.submit.assert_not_called()
+
+    @pytest.mark.parametrize("height", ["0.14", "0.18", "0.20"])
+    def test_batch_accepts_extended_coating_heights(self, height: str) -> None:
+        _mock_pool.submit = AsyncMock(
+            return_value=_make_worker_result("art.png", 30.0, 20.0),
+        )
+        with (
+            patch(
+                "api.routers.converter.generate.LUTManager.get_lut_path",
+                return_value="/tmp/fake.npy",
+            ),
+            patch(
+                "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
+                _noop_3mf_write,
+            ),
+        ):
+            response = client.post(
+                "/api/convert/batch",
+                files=[("images", _make_test_image_buf())],
+                data={
+                    "lut_name": "test_lut",
+                    "enable_coating": "true",
+                    "coating_height_mm": height,
+                },
+            )
+        assert response.status_code == 200
+        from api.workers.converter_workers import worker_batch_convert_item
+
+        worker_args = inspect.signature(worker_batch_convert_item).bind(
+            *_mock_pool.submit.call_args.args[1:]
+        ).arguments
+        assert worker_args["enable_coating"] is True
+        assert worker_args["coating_height_mm"] == pytest.approx(float(height))
 
     @pytest.mark.parametrize("coating_enabled", [True, False])
     @pytest.mark.parametrize("compensation_enabled", [True, False])
@@ -933,8 +1048,32 @@ class TestBatchWorkerPoolSubmit:
         }
         assert {key: worker_args.get(key) for key in expected_options} == expected_options
 
+    @pytest.mark.parametrize("wire_enabled,preference", [(False, "up"), (True, "down")])
+    def test_batch_preserves_wire_options_and_single_sided_preference(
+        self, wire_enabled: bool, preference: str,
+    ) -> None:
+        _mock_pool.submit = AsyncMock(return_value=_make_worker_result("art.png", 30.0, 20.0))
+        with (
+            patch("api.routers.converter.generate.LUTManager.get_lut_path", return_value="/tmp/fake.npy"),
+            patch("utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write", _noop_3mf_write),
+        ):
+            response = client.post("/api/convert/batch", files=[("images", _make_test_image_buf())], data={
+                "lut_name": "test_lut", "structure_mode": "Single-sided", "face_orientation": preference,
+                "enable_cloisonne": str(wire_enabled).lower(), "cloisonne_wire_source": "lineart",
+            })
+        assert response.status_code == 200
+        worker, *args = _mock_pool.submit.call_args.args
+        params = inspect.signature(worker).bind(*args).arguments
+        assert params["face_orientation"] == preference
+        if wire_enabled:
+            assert params["cloisonne_options"]["enable_cloisonne"] is True
+            assert params["cloisonne_options"]["cloisonne_wire_source"] == "lineart"
+        else:
+            assert params["cloisonne_options"] is None
+
     @pytest.mark.parametrize("portable", [False, True])
-    def test_batch_submits_material_archive_source_to_worker(self, portable: bool, tmp_path: Path) -> None:
+    @pytest.mark.parametrize("independent", [False, True])
+    def test_batch_submits_material_archive_source_to_worker(self, portable: bool, independent: bool, tmp_path: Path) -> None:
         """Batch endpoint forwards material-archive source params to worker."""
         _mock_pool.submit = AsyncMock(
             return_value=_make_worker_result("material.png", 30.0, 20.0),
@@ -945,6 +1084,7 @@ class TestBatchWorkerPoolSubmit:
             files.append(("project_materials", ("materials.zip", b"staged test archive", "application/zip")))
 
         with (
+            patch("api.routers.converter.generate.record_material_usage") as usage,
             patch("api.routers.converter.generate.stage_project_resources", new_callable=AsyncMock, return_value=resources),
             patch(
                 "api.routers.converter.generate.ensure_png_tempfile",
@@ -968,7 +1108,8 @@ class TestBatchWorkerPoolSubmit:
                     "material_layer_count": "7",
                     "material_layer_height_mm": "0.06",
                     "material_grid_resolution": "33",
-                    "material_backing_material_index": "1",
+                    "material_backing_material_index": "2" if independent else "1",
+                    **({"material_backing_material_dir_name": "Backing/White"} if independent else {}),
                     "material_dynamic_layer_count_enabled": "true",
                     "material_min_layer_count": "6",
                     "material_max_layer_count": "9",
@@ -978,6 +1119,7 @@ class TestBatchWorkerPoolSubmit:
             )
 
         assert response.status_code == 200
+        assert usage.call_count == (0 if portable else 1)
         call_args = _mock_pool.submit.call_args
         from api.workers.converter_workers import worker_batch_convert_item
 
@@ -988,13 +1130,14 @@ class TestBatchWorkerPoolSubmit:
         assert worker_args["materials_dir"] == (resources.materials_dir if resources else None)
         assert worker_args["external_spool_material"] == ("Red" if portable else None)
         assert worker_args["color_layers"] is None
-        assert worker_args["layer_height_mm"] is None
+        assert worker_args["layer_height_mm"] == 0.06
         assert worker_args["material_source"] == "material_archive"
         assert worker_args["selected_materials"] == ["brand/red", "brand/white"]
         assert worker_args["material_layer_count"] == 7
         assert worker_args["material_layer_height_mm"] == 0.06
         assert worker_args["material_grid_resolution"] == 33
-        assert worker_args["material_backing_material_index"] == 1
+        assert worker_args["material_backing_material_index"] == (2 if independent else 1)
+        assert worker_args["material_backing_material_dir_name"] == ("Backing/White" if independent else None)
         assert worker_args["separate_backing"] is True
         assert worker_args["material_dynamic_layer_count_enabled"] is True
         assert worker_args["material_min_layer_count"] == 6
@@ -1254,7 +1397,7 @@ class TestBatchCleanup:
             call_count += 1
             if call_count == 1:
                 return _make_worker_result("ok.png", 30.0, 20.0)
-            raise RuntimeError("boom")
+            raise ValueError("invalid image")
 
         _mock_pool.submit = AsyncMock(side_effect=_mock_submit)
 
@@ -1384,902 +1527,3 @@ class TestBatchCleanup:
 
         assert response.status_code == 409
         assert remaining == []
-
-
-# =========================================================================
-# 7. Batch Merge Flow — 5 example tests (R10 §4, P11, P12)
-# =========================================================================
-
-
-def _make_sidecar_json(
-    source_filename: str,
-    width_mm: float = 30.0,
-    depth_mm: float = 20.0,
-    num_slots: int = 2,
-) -> str:
-    """Create a temporary sidecar JSON file and return its path."""
-    slots = [
-        {
-            "slot_id": i,
-            "slot_name": f"Slot {i}",
-            "preview_color": f"#{i:02x}{i:02x}{i:02x}",
-            "material_id": f"MAT{i:02d}",
-        }
-        for i in range(num_slots)
-    ]
-    sidecar = {
-        "schema_version": 1,
-        "source_filename": source_filename,
-        "xy_bbox_mm": {"width_mm": width_mm, "depth_mm": depth_mm},
-        "slots": slots,
-    }
-    fd, path = tempfile.mkstemp(suffix=".json", prefix="sidecar-")
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(sidecar, f)
-    return path
-
-
-def _make_worker_result(
-    filename: str,
-    width_mm: float = 30.0,
-    depth_mm: float = 20.0,
-    *, bed_size: tuple[int, int] = (350, 320),
-) -> dict:
-    """Create a full 5-key worker result with real temp files."""
-    threemf_path = _make_fake_3mf(".3mf")
-    width, depth = bed_size
-    with ZipFile(threemf_path, "w") as package:
-        package.writestr("Metadata/project_settings.config", json.dumps({
-            "printable_area": ["0x0", f"{width}x0", f"{width}x{depth}", f"0x{depth}"],
-        }))
-        package.writestr("Metadata/model_settings.config", "<config/>")
-    glb_fd, glb_path = tempfile.mkstemp(suffix=".glb")
-    os.write(glb_fd, b"fake-glb-content")
-    os.close(glb_fd)
-    sidecar_path = _make_sidecar_json(filename, width_mm, depth_mm)
-    return {
-        "threemf_path": threemf_path,
-        "preview_glb_path": glb_path,
-        "metadata_sidecar_path": sidecar_path,
-        "xy_bbox_mm": (width_mm, depth_mm),
-        "status_msg": "OK",
-    }
-
-
-def _noop_3mf_write(
-    self,
-    items,
-    output_path,
-    *,
-    plate_width_mm,
-    plate_depth_mm,
-    enable_wipe_tower_auto_placement=True,
-    **kwargs,
-):
-    """No-op replacement for MergedBambu3MFWriter.write that creates an empty file."""
-    Path(output_path).write_bytes(b"fake-merged-3mf")
-
-
-class TestBatchMergeFlow:
-    """Batch merge flow integration tests (R10 §4).
-
-    Validates: Requirements 1.1, 1.4, 4.1, 4.2, 4.3, 4.6, 4.7, 6.1, 6.2, 6.3, 6.4, 9.4, 10.4
-    Properties: P11, P12
-    """
-
-    def test_template_capacity_during_merge_returns_422_without_partial_downloads(self) -> None:
-        from core.errors import TemplateSlotCapacityError
-
-        worker_result = _make_worker_result("img.png", 30.0, 20.0)
-        intermediate_paths = [worker_result[key] for key in (
-            "threemf_path", "preview_glb_path", "metadata_sidecar_path",
-        )]
-        _mock_pool.submit = AsyncMock(return_value=worker_result)
-
-        with (
-            patch("api.routers.converter.generate.LUTManager.get_lut_path", return_value="/tmp/fake.npy"),
-            patch("api.routers.converter.generate.ensure_png_tempfile", new=AsyncMock(return_value="/tmp/uploaded.png")),
-            patch(
-                "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
-                side_effect=TemplateSlotCapacityError(5, 4),
-            ),
-        ):
-            response = client.post(
-                "/api/convert/batch",
-                files=[("images", _make_test_image_buf("img.png"))],
-                data={"lut_name": "test_lut"},
-            )
-
-        try:
-            assert response.status_code == 422, response.text
-            detail = response.json()["detail"]
-            assert detail["code"] == "template_slot_capacity"
-            assert detail["required_slots"] == 5
-            assert detail["available_slots"] == 4
-            assert all(not Path(path).exists() for path in intermediate_paths)
-            assert "download_url" not in response.json()
-        finally:
-            for path in intermediate_paths:
-                Path(path).unlink(missing_ok=True)
-
-    # ------------------------------------------------------------------
-    # 1. all-success-fits: 3 images succeed, layout fits within plate
-    # ------------------------------------------------------------------
-    def test_selected_printer_bed_drives_batch_layout(self) -> None:
-        """Batch layout uses the selected printer bed dimensions."""
-        _mock_pool.submit = AsyncMock(
-            return_value=_make_worker_result("img.png", 30.0, 20.0, bed_size=(270, 270)),
-        )
-        writer_plate_dims: list[tuple[float, float]] = []
-
-        def _tracking_3mf_write(
-            self,
-            items,
-            output_path,
-            *,
-            plate_width_mm,
-            plate_depth_mm,
-            enable_wipe_tower_auto_placement=True,
-            **kwargs,
-        ):
-            writer_plate_dims.append((plate_width_mm, plate_depth_mm))
-            Path(output_path).write_bytes(b"fake-merged-3mf")
-
-        with (
-            patch(
-                "api.routers.converter.generate.LUTManager.get_lut_path",
-                return_value="/tmp/fake.npy",
-            ),
-            patch(
-                "api.routers.converter.generate.ensure_png_tempfile",
-                new=AsyncMock(return_value="/tmp/uploaded.png"),
-            ),
-            patch(
-                "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
-                _tracking_3mf_write,
-            ),
-        ):
-            response = client.post(
-                "/api/convert/batch",
-                files=[("images", _make_test_image_buf("img.png"))],
-                data={
-                    "lut_name": "test_lut",
-                    "printer_id": "snapmaker-u1",
-                    "slicer": "SnapmakerOrca",
-                },
-            )
-
-        assert response.status_code == 200
-        body = response.json()
-        assert writer_plate_dims == [(270.0, 270.0)]
-        assert body["preview_items"][0]["tx_mm"] == 120.0
-        assert body["preview_items"][0]["ty_mm"] == 125.0
-
-    def test_all_success_fits(self) -> None:
-        """3 images all succeed + layout fits within plate.
-
-        Asserts: download_url non-null, preview_3d_url non-null,
-        warnings has no plate-overflow, all results are success.
-        """
-        results_iter = iter(
-            [
-                _make_worker_result("img1.png", 30.0, 20.0),
-                _make_worker_result("img2.png", 30.0, 20.0),
-                _make_worker_result("img3.png", 30.0, 20.0),
-            ]
-        )
-
-        async def _mock_submit(fn, *args, **kwargs):
-            return next(results_iter)
-
-        _mock_pool.submit = AsyncMock(side_effect=_mock_submit)
-
-        with (
-            patch(
-                "api.routers.converter.generate.LUTManager.get_lut_path",
-                return_value="/tmp/fake.npy",
-            ),
-            patch(
-                "api.routers.converter.generate.ensure_png_tempfile",
-                new=AsyncMock(return_value="/tmp/uploaded.png"),
-            ),
-            patch(
-                "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
-                _noop_3mf_write,
-            ),
-        ):
-            response = client.post(
-                "/api/convert/batch",
-                files=[
-                    ("images", _make_test_image_buf("img1.png")),
-                    ("images", _make_test_image_buf("img2.png")),
-                    ("images", _make_test_image_buf("img3.png")),
-                ],
-                data={"lut_name": "test_lut"},
-            )
-
-        assert response.status_code == 200
-        body = response.json()
-        assert body["status"] == "ok"
-        assert body["download_url"] is not None
-        assert body["download_url"].startswith("/api/files/")
-        assert body["threemf_disk_path"] is None
-        assert body["preview_3d_url"] is not None
-        assert body["preview_3d_url"].startswith("/api/files/")
-        assert body["preview_items"] == [
-            {
-                "url": body["preview_3d_url"],
-                "filename": "img1.png",
-                "tx_mm": 128.0,
-                "ty_mm": 150.0,
-                "width_mm": 30.0,
-                "depth_mm": 20.0,
-            },
-            {
-                "url": body["preview_items"][1]["url"],
-                "filename": "img2.png",
-                "tx_mm": 160.0,
-                "ty_mm": 150.0,
-                "width_mm": 30.0,
-                "depth_mm": 20.0,
-            },
-            {
-                "url": body["preview_items"][2]["url"],
-                "filename": "img3.png",
-                "tx_mm": 192.0,
-                "ty_mm": 150.0,
-                "width_mm": 30.0,
-                "depth_mm": 20.0,
-            },
-        ]
-        # No plate-overflow warning
-        overflow_warnings = [
-            w for w in body["warnings"] if w["code"] == "plate-overflow"
-        ]
-        assert len(overflow_warnings) == 0
-        # All results are success
-        assert len(body["results"]) == 3
-        assert all(r["status"] == "success" for r in body["results"])
-
-    def test_merged_wipe_tower_warning_is_returned_with_download(self) -> None:
-        _mock_pool.submit = AsyncMock(
-            return_value=_make_worker_result("img.png", 30.0, 20.0),
-        )
-
-        with (
-            patch(
-                "api.routers.converter.generate.LUTManager.get_lut_path",
-                return_value="/tmp/fake.npy",
-            ),
-            patch(
-                "api.routers.converter.generate.ensure_png_tempfile",
-                new=AsyncMock(return_value="/tmp/uploaded.png"),
-            ),
-            patch(
-                "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
-                _noop_3mf_write,
-            ),
-            patch(
-                "api.routers.converter.generate.read_wipe_tower_placement_warnings",
-                return_value=["wipe_tower_manual_adjustment_required"],
-            ),
-        ):
-            response = client.post(
-                "/api/convert/batch",
-                files=[("images", _make_test_image_buf("img.png"))],
-                data={"lut_name": "test_lut"},
-            )
-
-        assert response.status_code == 200
-        body = response.json()
-        assert body["download_url"] is not None
-        assert body["warnings"] == [
-            {
-                "code": "wipe_tower_manual_adjustment_required",
-                "message": (
-                    "文件已继续生成，但当前模型和擦料塔无法在所选热床上同时安全摆放。"
-                    "请务必在切片软件中手动移动模型，或调整擦料塔的宽度和位置后再打印。"
-                ),
-            }
-        ]
-
-    def test_preview_registration_failure_preserves_final_download(self) -> None:
-        """Preview registration failure should not discard the merged 3MF."""
-        _mock_pool.submit = AsyncMock(
-            return_value=_make_worker_result("img.png", 30.0, 20.0),
-        )
-        registry = _PreviewRegistrationFailingRegistry()
-        log_calls: list[tuple[str, str, dict[str, object]]] = []
-
-        def _capturing_safe_log(level: str, event: str, **fields: object) -> None:
-            log_calls.append((level, event, fields))
-
-        original_registry_override = app.dependency_overrides[get_file_registry]
-        app.dependency_overrides[get_file_registry] = lambda: registry
-        try:
-            with (
-                patch(
-                    "api.routers.converter.generate.LUTManager.get_lut_path",
-                    return_value="/tmp/fake.npy",
-                ),
-                patch(
-                    "api.routers.converter.generate.ensure_png_tempfile",
-                    new=AsyncMock(return_value="/tmp/uploaded.png"),
-                ),
-                patch(
-                    "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
-                    _noop_3mf_write,
-                ),
-                patch(
-                    "api.routers.converter.generate._safe_log",
-                    side_effect=_capturing_safe_log,
-                ),
-            ):
-                response = client.post(
-                    "/api/convert/batch",
-                    files=[("images", _make_test_image_buf("img.png"))],
-                    data={"lut_name": "test_lut"},
-                )
-
-            assert response.status_code == 200
-            body = response.json()
-            assert body["status"] == "ok"
-            assert body["download_url"].startswith("/api/files/")
-            assert body["preview_3d_url"] is None
-            assert body["preview_items"] == []
-            assert [
-                warning["code"]
-                for warning in body["warnings"]
-                if warning["code"] == "preview-unavailable"
-            ] == ["preview-unavailable"]
-
-            download_response = client.get(body["download_url"])
-        finally:
-            app.dependency_overrides[get_file_registry] = original_registry_override
-
-        assert download_response.status_code == 200
-        assert download_response.content == b"fake-merged-3mf"
-        assert registry.download_path is not None
-        assert Path(registry.download_path).exists()
-        assert registry.preview_path is not None
-        assert not Path(registry.preview_path).exists()
-
-        assert not any(
-            event == "batch_merge_3mf_failed" for _level, event, _fields in log_calls
-        )
-        warning_logs = [
-            (level, fields)
-            for level, event, fields in log_calls
-            if event == "batch_merge_preview_unavailable"
-        ]
-        assert len(warning_logs) == 1
-        level, fields = warning_logs[0]
-        assert level == "warning"
-        assert fields["error_type"] == "RuntimeError"
-        assert fields["stage"] == "preview_file_registry"
-
-    def test_later_preview_path_failure_keeps_earlier_preview(self) -> None:
-        """One bad preview path should not hide previews already registered."""
-        worker_results = [
-            _make_worker_result("ok-preview.png", 30.0, 20.0),
-            _make_worker_result("bad-preview.png", 30.0, 20.0),
-        ]
-        bad_preview_path = worker_results[1]["preview_glb_path"]
-        results_iter = iter(worker_results)
-
-        async def _mock_submit(fn, *args, **kwargs):
-            return next(results_iter)
-
-        _mock_pool.submit = AsyncMock(side_effect=_mock_submit)
-        registry = FileRegistry()
-        log_calls: list[tuple[str, str, dict[str, object]]] = []
-        original_path_exists = Path.exists
-
-        def _exists_with_late_preview_failure(path: Path) -> bool:
-            if str(path) == bad_preview_path:
-                raise ValueError("preview source path could not be inspected")
-            return original_path_exists(path)
-
-        def _capturing_safe_log(level: str, event: str, **fields: object) -> None:
-            log_calls.append((level, event, fields))
-
-        original_registry_override = app.dependency_overrides[get_file_registry]
-        app.dependency_overrides[get_file_registry] = lambda: registry
-        try:
-            with (
-                patch(
-                    "api.routers.converter.generate.LUTManager.get_lut_path",
-                    return_value="/tmp/fake.npy",
-                ),
-                patch(
-                    "api.routers.converter.generate.ensure_png_tempfile",
-                    new=AsyncMock(return_value="/tmp/uploaded.png"),
-                ),
-                patch(
-                    "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
-                    _noop_3mf_write,
-                ),
-                patch(
-                    "api.routers.converter.generate._safe_log",
-                    side_effect=_capturing_safe_log,
-                ),
-                patch.object(Path, "exists", _exists_with_late_preview_failure),
-            ):
-                response = client.post(
-                    "/api/convert/batch",
-                    files=[
-                        ("images", _make_test_image_buf("ok-preview.png")),
-                        ("images", _make_test_image_buf("bad-preview.png")),
-                    ],
-                    data={"lut_name": "test_lut"},
-                )
-        finally:
-            app.dependency_overrides[get_file_registry] = original_registry_override
-
-        assert response.status_code == 200
-        body = response.json()
-        assert body["download_url"].startswith("/api/files/")
-        assert body["preview_3d_url"] == body["preview_items"][0]["url"]
-        assert [item["filename"] for item in body["preview_items"]] == [
-            "ok-preview.png"
-        ]
-        assert [
-            warning["code"]
-            for warning in body["warnings"]
-            if warning["code"] == "preview-unavailable"
-        ] == ["preview-unavailable"]
-        assert not any(
-            event == "batch_merge_3mf_failed" for _level, event, _fields in log_calls
-        )
-        warning_logs = [
-            (level, fields)
-            for level, event, fields in log_calls
-            if event == "batch_merge_preview_unavailable"
-        ]
-        assert len(warning_logs) == 1
-        level, fields = warning_logs[0]
-        assert level == "warning"
-        assert fields["error_type"] == "ValueError"
-        assert fields["stage"] == "preview_source"
-
-    # ------------------------------------------------------------------
-    # 2. all-success-overflows: layout exceeds plate → plate-overflow warning
-    # ------------------------------------------------------------------
-    def test_all_success_overflows(self) -> None:
-        """All images succeed but layout exceeds plate.
-
-        Asserts: download_url non-null, preview_3d_url non-null,
-        warnings contains exactly 1 plate-overflow entry (P11).
-        """
-        results_iter = iter(
-            [
-                _make_worker_result("big1.png", 200.0, 200.0),
-                _make_worker_result("big2.png", 200.0, 200.0),
-                _make_worker_result("big3.png", 200.0, 200.0),
-            ]
-        )
-
-        async def _mock_submit(fn, *args, **kwargs):
-            return next(results_iter)
-
-        _mock_pool.submit = AsyncMock(side_effect=_mock_submit)
-
-        # Mock layout_shelf_by_row to return exceeds_plate=True
-        from core.batch_layout.layout_helper import LayoutResult, Placement
-
-        fake_layout = LayoutResult(
-            placements=(
-                Placement(tx_mm=0.0, ty_mm=0.0),
-                Placement(tx_mm=203.0, ty_mm=0.0),
-                Placement(tx_mm=0.0, ty_mm=203.0),
-            ),
-            exceeds_plate=True,
-        )
-
-        from api.routers.converter.generate import (
-            BATCH_PLATE_OVERFLOW_FALLBACK_MESSAGE,
-        )
-        from scripts.log_quality_check import _has_actionable_warning_error_field
-
-        log_calls: list[tuple[str, str, dict[str, object]]] = []
-
-        def _capturing_safe_log(level: str, event: str, **fields: object) -> None:
-            log_calls.append((level, event, fields))
-
-        with (
-            patch(
-                "api.routers.converter.generate.LUTManager.get_lut_path",
-                return_value="/tmp/fake.npy",
-            ),
-            patch(
-                "api.routers.converter.generate.ensure_png_tempfile",
-                new=AsyncMock(return_value="/tmp/uploaded.png"),
-            ),
-            patch(
-                "api.routers.converter.generate.layout_shelf_by_row",
-                return_value=fake_layout,
-            ),
-            patch(
-                "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
-                _noop_3mf_write,
-            ),
-            patch(
-                "api.routers.converter.generate._safe_log",
-                side_effect=_capturing_safe_log,
-            ),
-        ):
-            response = client.post(
-                "/api/convert/batch",
-                files=[
-                    ("images", _make_test_image_buf("big1.png")),
-                    ("images", _make_test_image_buf("big2.png")),
-                    ("images", _make_test_image_buf("big3.png")),
-                ],
-                data={"lut_name": "test_lut"},
-            )
-
-        assert response.status_code == 200
-        body = response.json()
-        assert body["status"] == "ok"
-        assert body["download_url"] is not None
-        assert body["download_url"].startswith("/api/files/")
-        assert body["threemf_disk_path"] is None
-        assert body["preview_3d_url"] is not None
-        assert body["preview_3d_url"].startswith("/api/files/")
-        assert len(body["preview_items"]) == 1
-        assert [item["filename"] for item in body["preview_items"]] == [
-            "big1.png",
-        ]
-        # Exactly 1 plate-overflow warning (P11)
-        overflow_warnings = [
-            w for w in body["warnings"] if w["code"] == "plate-overflow"
-        ]
-        assert len(overflow_warnings) == 1
-        assert overflow_warnings[0]["code"] == "plate-overflow"
-        assert isinstance(overflow_warnings[0]["message"], str)
-        overflow_log = next(
-            (
-                (level, event, fields)
-                for level, event, fields in log_calls
-                if event == "batch_merge_plate_overflow_warning"
-            ),
-            None,
-        )
-        assert overflow_log is not None
-        log_level, log_event, log_fields = overflow_log
-        assert log_level == "warning"
-        assert log_event == "batch_merge_plate_overflow_warning"
-        assert (
-            log_fields["error_message"]
-            == BATCH_PLATE_OVERFLOW_FALLBACK_MESSAGE
-        )
-        assert (
-            log_fields["fallback_action"]
-            == "merged_3mf_returned_with_plate_overflow_warning"
-        )
-        assert _has_actionable_warning_error_field(log_fields)
-
-    # ------------------------------------------------------------------
-    # 2b. large-success-preview-limited: full 3MF keeps all, preview fits current bed
-    # ------------------------------------------------------------------
-    def test_large_success_preview_limited(self) -> None:
-        """Large batches keep all results but preview only the prefix that fits."""
-        item_count = 44
-        results_iter = iter(
-            [
-                _make_worker_result(f"img{i}.png", 30.0, 80.0)
-                for i in range(item_count)
-            ]
-        )
-
-        async def _mock_submit(fn, *args, **kwargs):
-            return next(results_iter)
-
-        _mock_pool.submit = AsyncMock(side_effect=_mock_submit)
-
-        written_item_counts: list[int] = []
-
-        def _tracking_3mf_write(
-            self,
-            items,
-            output_path,
-            *,
-            plate_width_mm,
-            plate_depth_mm,
-            enable_wipe_tower_auto_placement=True,
-            **kwargs,
-        ):
-            written_item_counts.append(len(items))
-            Path(output_path).write_bytes(b"fake-merged-3mf")
-
-        with (
-            patch(
-                "api.routers.converter.generate.LUTManager.get_lut_path",
-                return_value="/tmp/fake.npy",
-            ),
-            patch(
-                "api.routers.converter.generate.ensure_png_tempfile",
-                new=AsyncMock(return_value="/tmp/uploaded.png"),
-            ),
-            patch(
-                "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
-                _tracking_3mf_write,
-            ),
-        ):
-            response = client.post(
-                "/api/convert/batch",
-                files=[
-                    ("images", _make_test_image_buf(f"img{i}.png"))
-                    for i in range(item_count)
-                ],
-                data={"lut_name": "test_lut"},
-            )
-
-        assert response.status_code == 200
-        body = response.json()
-        assert body["status"] == "ok"
-        assert len(body["results"]) == item_count
-        assert all(r["status"] == "success" for r in body["results"])
-        assert written_item_counts == [item_count]
-        assert len(body["preview_items"]) == 33
-        assert body["preview_items"][0]["tx_mm"] == 0.0
-        assert body["preview_items"][0]["ty_mm"] == 38.0
-        assert body["preview_items"][10]["tx_mm"] == 320.0
-        assert body["preview_items"][10]["ty_mm"] == 38.0
-        assert body["preview_items"][11]["tx_mm"] == 0.0
-        assert body["preview_items"][11]["ty_mm"] == 120.0
-        assert body["preview_items"][32]["tx_mm"] == 320.0
-        assert body["preview_items"][32]["ty_mm"] == 202.0
-        assert all(
-            0 <= item["tx_mm"]
-            and 0 <= item["ty_mm"]
-            and item["tx_mm"] + item["width_mm"] <= 350
-            and item["ty_mm"] + item["depth_mm"] <= 320
-            for item in body["preview_items"]
-        )
-        preview_limit_warnings = [
-            w for w in body["warnings"] if w["code"] == "preview-limited"
-        ]
-        assert len(preview_limit_warnings) == 1
-
-    # ------------------------------------------------------------------
-    # 3. partial-failure: 3 succeed + 1 fails
-    # ------------------------------------------------------------------
-    def test_partial_failure(self) -> None:
-        """3 images succeed, 1 fails.
-
-        Asserts: failed item in results, merged 3MF/GLB only contain 3 items.
-        """
-        call_count = 0
-
-        async def _mock_submit(fn, *args, **kwargs):
-            nonlocal call_count
-            call_count += 1
-            if call_count == 2:
-                raise RuntimeError("Simulated conversion failure")
-            filenames = ["ok1.png", "fail.png", "ok2.png", "ok3.png"]
-            return _make_worker_result(filenames[call_count - 1], 30.0, 20.0)
-
-        _mock_pool.submit = AsyncMock(side_effect=_mock_submit)
-
-        write_call_items_count = []
-
-        def _tracking_3mf_write(
-            self,
-            items,
-            output_path,
-            *,
-            plate_width_mm,
-            plate_depth_mm,
-            enable_wipe_tower_auto_placement=True,
-            **kwargs,
-        ):
-            write_call_items_count.append(len(items))
-            Path(output_path).write_bytes(b"fake-merged-3mf")
-
-        with (
-            patch(
-                "api.routers.converter.generate.LUTManager.get_lut_path",
-                return_value="/tmp/fake.npy",
-            ),
-            patch(
-                "api.routers.converter.generate.ensure_png_tempfile",
-                new=AsyncMock(return_value="/tmp/uploaded.png"),
-            ),
-            patch(
-                "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
-                _tracking_3mf_write,
-            ),
-        ):
-            response = client.post(
-                "/api/convert/batch",
-                files=[
-                    ("images", _make_test_image_buf("ok1.png")),
-                    ("images", _make_test_image_buf("fail.png")),
-                    ("images", _make_test_image_buf("ok2.png")),
-                    ("images", _make_test_image_buf("ok3.png")),
-                ],
-                data={"lut_name": "test_lut"},
-            )
-
-        assert response.status_code == 200
-        body = response.json()
-        assert body["status"] == "ok"
-        assert len(body["results"]) == 4
-
-        # Failed item is in results
-        failed_items = [r for r in body["results"] if r["status"] == "failed"]
-        assert len(failed_items) == 1
-        assert failed_items[0]["filename"] == "fail.png"
-        assert failed_items[0]["error"] is not None
-
-        # Successful items
-        success_items = [r for r in body["results"] if r["status"] == "success"]
-        assert len(success_items) == 3
-
-        # MergedBambu3MFWriter.write was called with N=3 items
-        assert len(write_call_items_count) == 1
-        assert write_call_items_count[0] == 3
-
-        # download_url and preview_3d_url are present
-        assert body["download_url"] is not None
-        assert body["threemf_disk_path"] is None
-        assert body["preview_3d_url"] is not None
-        assert len(body["preview_items"]) == 3
-        assert [item["filename"] for item in body["preview_items"]] == [
-            "ok1.png",
-            "ok2.png",
-            "ok3.png",
-        ]
-
-    # ------------------------------------------------------------------
-    # 4. all-failure: all images fail
-    # ------------------------------------------------------------------
-    def test_all_failure(self) -> None:
-        """All images fail.
-
-        Asserts: download_url == None, preview_3d_url == None,
-        warnings == [], all results are failed.
-        """
-        _mock_pool.submit = AsyncMock(
-            side_effect=RuntimeError("All items fail"),
-        )
-
-        with (
-            patch(
-                "api.routers.converter.generate.LUTManager.get_lut_path",
-                return_value="/tmp/fake.npy",
-            ),
-            patch(
-                "api.routers.converter.generate.ensure_png_tempfile",
-                new=AsyncMock(return_value="/tmp/uploaded.png"),
-            ),
-        ):
-            response = client.post(
-                "/api/convert/batch",
-                files=[
-                    ("images", _make_test_image_buf("bad1.png")),
-                    ("images", _make_test_image_buf("bad2.png")),
-                    ("images", _make_test_image_buf("bad3.png")),
-                ],
-                data={"lut_name": "test_lut"},
-            )
-
-        assert response.status_code == 200
-        body = response.json()
-        assert body["status"] == "failed"
-        assert body["download_url"] is None
-        assert body["threemf_disk_path"] is None
-        assert body["preview_3d_url"] is None
-        assert body["preview_items"] == []
-        assert body["warnings"] == []
-        assert len(body["results"]) == 3
-        assert all(r["status"] == "failed" for r in body["results"])
-
-    # ------------------------------------------------------------------
-    # 5. A failed merge retains independently downloadable completed exports.
-    # ------------------------------------------------------------------
-    def test_writer_failure_keeps_completed_items(self) -> None:
-        """MergedBambu3MFWriter.write raises MergedWriteError.
-
-        The response preserves completed items and logs the private failure.
-        """
-        worker_results = [
-            _make_worker_result("img1.png", 30.0, 20.0),
-            _make_worker_result("img2.png", 30.0, 20.0),
-        ]
-        results_iter = iter(worker_results)
-
-        async def _mock_submit(fn, *args, **kwargs):
-            return next(results_iter)
-
-        _mock_pool.submit = AsyncMock(side_effect=_mock_submit)
-
-        # Collect all intermediate file paths for residual check
-        intermediate_paths = []
-        for wr in worker_results:
-            intermediate_paths.append(wr["threemf_path"])
-            intermediate_paths.append(wr["preview_glb_path"])
-            intermediate_paths.append(wr["metadata_sidecar_path"])
-
-        private_path = "/Users/min/private/batch-output/merged.3mf"
-        raw_error_message = f"cannot write {private_path}: Permission denied"
-
-        def _failing_3mf_write(
-            self,
-            items,
-            output_path,
-            *,
-            plate_width_mm,
-            plate_depth_mm,
-            enable_wipe_tower_auto_placement=True,
-            **kwargs,
-        ):
-            raise MergedWriteError(raw_error_message)
-
-        # Capture _safe_log calls to verify structured log emission
-        log_calls: list[tuple] = []
-        original_safe_log = None
-
-        def _capturing_safe_log(level, event, **fields):
-            log_calls.append((level, event, fields))
-
-        with (
-            patch(
-                "api.routers.converter.generate.LUTManager.get_lut_path",
-                return_value="/tmp/fake.npy",
-            ),
-            patch(
-                "api.routers.converter.generate.ensure_png_tempfile",
-                new=AsyncMock(return_value="/tmp/uploaded.png"),
-            ),
-            patch(
-                "utils.merged_bambu_3mf_writer.MergedBambu3MFWriter.write",
-                _failing_3mf_write,
-            ),
-            patch(
-                "api.routers.converter.generate._safe_log",
-                side_effect=_capturing_safe_log,
-            ),
-        ):
-            response = client.post(
-                "/api/convert/batch",
-                files=[
-                    ("images", _make_test_image_buf("img1.png")),
-                    ("images", _make_test_image_buf("img2.png")),
-                ],
-                data={"lut_name": "test_lut"},
-            )
-
-        assert response.status_code == 200
-        body = response.json()
-        assert body["status"] == "partial"
-        assert body["download_url"] is None
-        assert body["warnings"][0]["code"] == "merge-unavailable"
-        assert all(item["download_url"] for item in body["results"])
-        assert private_path not in response.text
-        assert "Permission denied" not in response.text
-        assert "Batch merge failed at stage=" not in response.text
-        assert "merge_3mf" not in response.text
-
-        # Verify structured log: batch_merge_3mf_failed with stage=="merge_3mf"
-        error_logs = [
-            (level, event, fields)
-            for level, event, fields in log_calls
-            if event == "batch_merge_3mf_failed"
-        ]
-        assert len(error_logs) == 1, (
-            f"Expected exactly 1 batch_merge_3mf_failed log, got {len(error_logs)}. "
-            f"All log calls: {log_calls}"
-        )
-        level, event, fields = error_logs[0]
-        assert level == "error"
-        assert fields["stage"] == "merge_3mf"
-        assert fields["error_type"] == "MergedWriteError"
-        assert private_path in fields["error_message"]
-        assert "Permission denied" in fields["error_message"]
-
-        # Only the completed single-model downloads survive.
-        retained = {wr["threemf_path"] for wr in worker_results}
-        for p in intermediate_paths:
-            assert os.path.exists(p) == (p in retained)

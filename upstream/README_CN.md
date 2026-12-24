@@ -178,7 +178,7 @@ LUT 可以是 `.npy`、带键 `.json`、`.npz` 或 `.msgpack`。挑预设时也�
 | --- | --- |
 | Windows | x64 |
 | Linux | x86-64，glibc 2.28 或更高 |
-| macOS | Apple Silicon（arm64），macOS 14 或更高 |
+| macOS | Apple Silicon（arm64），macOS 15 或更高 |
 
 Intel Mac、Linux ARM、Alpine/musl、Windows ARM、32 位和 free-threaded Python 目前还没有适配整套应用的预编译包，暂时不能按这套步骤直接安装。上表说明的是安装支持范围，各平台和机型的实机打印仍要分别验证。
 
@@ -217,9 +217,22 @@ python start_all.py
 
 源码运行默认不连接在线耗材库，本地耗材档案可离线使用。连接自建或已获授权的云库时，需要另外配置服务地址，见 [Registry 连接说明](docs/material-registry-connection.md)。
 
-安装 `requirements.txt` 时会从 PyPI 下载 `fatcat-metadata==0.1.11`、`neroued-3mf==0.4.2` 和 `lumina-svg-core==0.3.5` 的预编译包。支持的平台见[原生依赖指南](docs/desktop-electron.md)。
+安装 `requirements.txt` 时会从 PyPI 下载 `fatcat-metadata==0.1.13`、`neroued-3mf==0.4.2` 和 `lumina-svg-core==0.3.6` 的预编译包。支持的平台见[原生依赖指南](docs/desktop-electron.md)。
+同时下载 `lumina-kernels==0.1.1` 的预编译包。
 
 启动时会先检查当前 Python 环境与前端依赖；缺包、版本不匹配或原生模块无法加载时，会显示问题和对应解释器的安装命令。只想检查环境，可以运行 `python start_all.py --check-dependencies`；仅运行后端时用 `python api_server.py --check-dependencies`。更新源码后，在同一个虚拟环境中重新执行上面的 Python 和 pnpm 安装命令。
+
+### 可选：使用 uv 安装和启动
+
+安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 和 pnpm 后，在仓库根目录执行以下命令，可替代上面的第 2、3 步：
+
+```bash
+uv sync --python 3.12
+pnpm --dir frontend install --frozen-lockfile
+uv run python start_all.py
+```
+
+uv 会解析 Python 依赖并创建 `.venv`，无需手动激活环境。生成的本地 `uv.lock` 不纳入 Git 管理。更新源码后，重新执行同步依赖和 pnpm 安装命令。只启动后端可用 `uv run python api_server.py`；运行测试可用 `uv run --group dev python -m pytest`。使用可选的 PostgreSQL 后端时，在对应的 uv 命令中加 `--group postgres`。Electron 启动器也会查找 uv 在仓库根目录创建的 `.venv`。
 
 ### 可选：桌面窗口
 
@@ -237,16 +250,18 @@ pnpm --dir electron start
 - 确认耗材和层高与档案、预设一致。透明涂层会跟随模型的材料类型；混合材质或类型不明时默认使用 PLA。打印前在切片软件中核对实际透明耗材、温度和兼容性提示。
 - 模型覆面目前不能与大画幅分块一起导出；需要先选择其中一种方式。
 - 大模型的擦料塔或 brim 如果放不下，软件会保留警告，允许你先下载工程。拿到文件后还要在切片软件里调好位置，不能直接当作已经切片成功。
-- Prusa 导出目前对应 **PrusaSlicer 3.0.0-alpha13** 的预览格式，其他版本请先确认兼容性。细节见 [3MF 导出说明](docs/3mf-metadata-export.md)。
+- Prusa 导出目前对应 **PrusaSlicer 3.0.0-alpha15** 的预览格式，其他版本请先确认兼容性。细节见 [3MF 导出说明](docs/3mf-metadata-export.md)。
 - 保存 JSON 工程或 PNG 分享卡后可以继续编辑，重要工程也记得留好原图、预设和材料档案。
 
 ## 文档、社区与支持
 
 使用教程和更新记录见 [项目 Wiki](https://wiki.luminastudio.com.cn/)；打印参数可参考 [多品牌切片设置教程](https://wiki.luminastudio.com.cn/zh/docs/tutorials/slicer-guide)。
 
-有作品想晒、有问题想聊，欢迎来上面的 QQ 或 Discord。遇到软件问题，尽量用内置反馈功能，把怎么操作的、用的版本和相关素材一起带上，这样我们更容易复现。报告会先存到本地 `feedback/`，再提交官方反馈服务；如果只想留在本机，在 `.env.local` 中设置 `LUMINA_FEEDBACK_SERVER_URL=off` 即可。配置模板见 [.env.example](.env.example)，报告内容见 [问题反馈说明](docs/bug-report-reproducibility.md)。
+有作品想晒、有问题想聊，欢迎来上面的 QQ 或 Discord。遇到软件问题，请到 [GitHub Issues](https://github.com/lumina-layer-studio/Lumina-Layers/issues) 写明复现步骤、预期结果和实际情况。源码版默认关闭上传。可以在「反馈问题」中预览和下载脱敏诊断包，检查后再自行附到公开 Issue。
 
-Lumina Studio 是非营利性开源社区项目。如果这个工具帮到了你，也愿意支持我们继续做下去，可以通过爱发电或 Patreon 赞助。支持会用在开发、测试、文档、打包和社区维护上。支持名单和品牌适配情况见 [赞助与支持页面](https://www.luminastudio.com.cn/sponsors)。
+将 `LUMINA_FEEDBACK_SERVER_URL` 设为可信服务地址后，可提交包含源文件的完整工单。留空或设为 `off` 可关闭上传。配置模板见 [.env.example](.env.example)，报告内容见 [问题反馈说明](docs/bug-report-reproducibility.md)。
+
+Lumina Studio 是非营利性开源社区项目。如果这个工具帮到了你，也愿意支持我继续做下去，可以通过爱发电或 Patreon 赞助。支持会用在开发、测试、文档、打包和社区维护上。支持名单和品牌适配情况见 [赞助与支持页面](https://www.luminastudio.com.cn/sponsors)。
 
 ## 许可与商业使用
 

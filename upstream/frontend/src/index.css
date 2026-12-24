@@ -72,6 +72,11 @@
 }
 
 :root {
+  --resource-row-hover: rgb(255 255 255 / 0.55);
+  --viewer-loading-surface: rgb(255 255 255 / 0.90);
+  --shadow-view-cube: 0 10px 24px rgba(15, 23, 42, 0.10);
+  --selection-brush-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
+  --drop-indicator-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
   --surface-panel: var(--color-slate-50);
   --surface-panel-strong: var(--color-slate-50);
   --surface-section: transparent;
@@ -119,6 +124,7 @@
   --warning-border: rgba(245, 158, 11, 0.28);
   --error-soft: rgba(239, 68, 68, 0.12);
   --error-border: rgba(239, 68, 68, 0.28);
+  --error-fg: rgb(185, 28, 28);
   /* Image comparison overlay. The wipe divider and its handle sit on top of
    * artwork rather than a page surface, so they keep contrast from the image
    * itself instead of following the card palette.
@@ -172,6 +178,9 @@
 }
 
 .dark {
+  --resource-row-hover: color-mix(in oklab, var(--color-slate-900) 55%, transparent);
+  --viewer-loading-surface: color-mix(in oklab, var(--color-slate-900) 90%, transparent);
+  --shadow-view-cube: 0 12px 28px rgba(0, 0, 0, 0.24);
   --surface-panel: transparent;
   --surface-panel-strong: rgba(2, 6, 23, 0.98);
   --surface-section: transparent;
@@ -216,6 +225,7 @@
   --warning-border: rgba(251, 191, 36, 0.32);
   --error-soft: rgba(239, 68, 68, 0.14);
   --error-border: rgba(248, 113, 113, 0.32);
+  --error-fg: rgb(252, 165, 165);
   --image-compare-line: rgba(255, 255, 255, 0.92);
   --image-compare-line-outline: rgba(2, 6, 23, 0.62);
   --image-compare-handle-surface: rgba(2, 6, 23, 0.86);
@@ -572,14 +582,14 @@ body.lumina-canvas-orbiting [data-widget-id] {
   color: var(--color-slate-400);
 }
 
-.material-library-workspace .material-library-card:is([aria-expanded="true"], [aria-pressed="true"]),
-.lut-library-workspace .material-library-card[aria-expanded="true"] {
+.material-library-workspace .material-library-card:is([aria-expanded="true"], [aria-pressed="true"], [data-active="true"]),
+.lut-library-workspace .material-library-card:is([aria-expanded="true"], [data-active="true"]) {
   background: var(--color-slate-200);
   border-color: var(--color-slate-300);
 }
 
-.dark .material-library-workspace .material-library-card:is([aria-expanded="true"], [aria-pressed="true"]),
-.dark .lut-library-workspace .material-library-card[aria-expanded="true"] {
+.dark .material-library-workspace .material-library-card:is([aria-expanded="true"], [aria-pressed="true"], [data-active="true"]),
+.dark .lut-library-workspace .material-library-card:is([aria-expanded="true"], [data-active="true"]) {
   background: var(--color-slate-700);
   border-color: var(--color-slate-500);
 }

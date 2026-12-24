@@ -3,6 +3,8 @@
  * 配方导出适配器：从 converter store 状态中提取稳定参数。
  */
 
+import { normalizeCoatingHeightMm } from "../constants/coating";
+import { normalizeReliefHeightMap } from "../utils/colorUtils";
 import type {
   ConverterRecipe,
   LuminaRecipe,
@@ -141,10 +143,7 @@ export function exportConverterRecipe(
   const normalizedFreeColors = Array.from(state.free_color_set).map(ensureHash);
 
   // Normalize color_height_map keys to '#' prefix
-  const normalizedHeightMap: Record<string, number> = {};
-  for (const [hex, height] of Object.entries(state.color_height_map)) {
-    normalizedHeightMap[ensureHash(hex)] = height;
-  }
+  const normalizedHeightMap = normalizeReliefHeightMap(state.color_height_map, true);
   const selectedLegacyLutNames = normalizeLegacyLutNames(state);
   const isMaterialSource = state.source_version === "material";
   const nativeFilamentProfiles = scopedNativeFilamentProfiles(state, settings);
@@ -228,6 +227,7 @@ export function exportConverterRecipe(
       backing_infill_density_percent:
         state.backing_infill_density_percent,
       structure_mode: state.structure_mode,
+      face_orientation: state.face_orientation,
       separate_backing: state.separate_backing,
       backing_output: state.backingOutput,
       add_loop: state.add_loop,
@@ -243,20 +243,33 @@ export function exportConverterRecipe(
       enable_relief: state.enable_relief,
       auto_height_mode: state.autoHeightMode,
       color_height_map: normalizedHeightMap,
+      manual_color_heights: normalizeReliefHeightMap(state.manualColorHeights ?? state.color_height_map, true),
       heightmap_max_height: state.heightmap_max_height,
     },
     outline: {
       enable_outline: state.enable_outline,
       outline_width: state.outline_width,
+      outline_through_backing: state.outline_through_backing,
+      enable_inner_outline: state.enable_inner_outline,
+      inner_outline_width: state.inner_outline_width,
     },
     cloisonne: {
       enable_cloisonne: state.enable_cloisonne,
+      ...(state.enable_cloisonne || state.cloisonne_wire_auto_match === false
+        ? { cloisonne_wire_auto_match: state.cloisonne_wire_auto_match } : {}),
+      ...(state.cloisonne_wire_source === "custom" || state.cloisonne_wire_map_invert
+        ? { cloisonne_wire_map_invert: state.cloisonne_wire_map_invert }
+        : {}),
+      cloisonne_wire_source: state.cloisonne_wire_source,
+      cloisonne_fill_mode: state.cloisonne_fill_mode,
+      cloisonne_enamel_mode: state.cloisonne_enamel_mode,
+      cloisonne_wire_profile: state.cloisonne_wire_profile,
       wire_width_mm: state.wire_width_mm,
       wire_height_mm: state.wire_height_mm,
     },
     coating: {
       enable_coating: state.enable_coating,
-      coating_height_mm: state.coating_height_mm,
+      coating_height_mm: normalizeCoatingHeightMm(state.coating_height_mm),
     },
     color_ops: {
       replacement_regions: normalizedReplacements,
@@ -377,9 +390,11 @@ export async function buildRecipeAssets(
   primaryFile: File,
   heightmapFile?: File | null,
   editorFile?: File | null,
+  wireMapFile?: File | null,
 ): Promise<RecipeAssets> {
   const primary = await buildAssetEntry(primaryFile);
   const assets: RecipeAssets = { primary };
+  if (wireMapFile) assets.cloisonne_wire_map = await buildAssetEntry(wireMapFile);
   if (heightmapFile) {
     assets.heightmap = await buildAssetEntry(heightmapFile);
   }

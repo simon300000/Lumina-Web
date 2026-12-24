@@ -13,6 +13,7 @@ import os
 import sys
 
 import numpy as np
+import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 from fastapi.testclient import TestClient
@@ -28,7 +29,19 @@ from api.file_registry import FileRegistry
 
 # Isolated registry to avoid cross-test pollution
 _test_registry: FileRegistry = FileRegistry()
-app.dependency_overrides[get_file_registry] = lambda: _test_registry
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _app_dependency_overrides():
+    """Install this module's dependencies and restore the shared app afterwards."""
+    original = dict(app.dependency_overrides)
+    app.dependency_overrides[get_file_registry] = lambda: _test_registry
+    try:
+        yield
+    finally:
+        app.dependency_overrides.clear()
+        app.dependency_overrides.update(original)
+
 
 client: TestClient = TestClient(app)
 
@@ -100,8 +113,12 @@ def test_clamp_boundary_invariant(
 # ============================================================================
 
 def _make_test_png(width: int = 100, height: int = 80) -> io.BytesIO:
-    """Create a small RGB PNG image in memory."""
-    arr = np.random.randint(0, 256, (height, width, 3), dtype=np.uint8)
+    """Create a small RGB PNG whose red/green channels encode column/row."""
+    yy, xx = np.indices((height, width))
+    arr = np.stack(
+        [xx * 255 // (width - 1), yy * 255 // (height - 1), np.full_like(xx, 128)],
+        axis=-1,
+    ).astype(np.uint8)
     img = Image.fromarray(arr, mode="RGB")
     buf = io.BytesIO()
     img.save(buf, format="PNG")

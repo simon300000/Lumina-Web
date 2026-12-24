@@ -21,10 +21,23 @@ import config
 from api.app import app, create_app
 from api.dependencies import get_file_registry
 from api.file_registry import FileRegistry
+from tests.structured_error_assertions import assert_internal_error
 
 # Isolated registry per test module to avoid cross-test pollution
 _test_registry: FileRegistry = FileRegistry()
-app.dependency_overrides[get_file_registry] = lambda: _test_registry
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _app_dependency_overrides():
+    """Install this module's dependencies and restore the shared app afterwards."""
+    original = dict(app.dependency_overrides)
+    app.dependency_overrides[get_file_registry] = lambda: _test_registry
+    try:
+        yield
+    finally:
+        app.dependency_overrides.clear()
+        app.dependency_overrides.update(original)
+
 
 client: TestClient = TestClient(app)
 
@@ -196,9 +209,7 @@ class TestCropTempFileLifecycle:
         )
 
         assert response.status_code == 500
-        assert response.json() == {
-            "detail": "Image crop failed. Please retry or choose a different image.",
-        }
+        assert_internal_error(response.json()["detail"], "crop")
         assert "registry unavailable" not in response.text
         assert sorted(tmp_path.iterdir()) == []
 

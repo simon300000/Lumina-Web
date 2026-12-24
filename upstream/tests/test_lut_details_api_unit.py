@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from api.app import app
 from core.lut_details.parser import LutParser
 from core.lut_details.service import get_lut_details_service
+from tests.structured_error_assertions import assert_internal_error
 
 
 client = TestClient(app)
@@ -288,9 +289,7 @@ def test_lut_details_catalog_endpoint_returns_500_when_all_catalog_entries_fail_
     try:
         response = client.get("/api/lut/details/catalog")
         assert response.status_code == 500
-        assert response.json()["detail"] == (
-            "Unable to load the LUT catalog. Check that LUT presets are available and try again."
-        )
+        assert_internal_error(response.json()["detail"], "lut")
         assert "All discovered LUT detail files failed to parse" not in response.text
     finally:
         lut_router_module._lut_details_service = original_service
@@ -316,9 +315,7 @@ def test_lut_details_detail_endpoint_returns_500_when_named_file_exists_but_cann
     try:
         response = client.get("/api/lut/Bambulab - PLA - broken_detail/details")
         assert response.status_code == 500
-        assert response.json()["detail"] == (
-            "Unable to load LUT details. Check that the selected LUT is valid and try again."
-        )
+        assert_internal_error(response.json()["detail"], "lut")
         assert "failed to parse" not in response.text
     finally:
         lut_router_module._lut_details_service = original_service
@@ -408,7 +405,11 @@ def test_lut_details_detail_endpoint_sanitizes_bytes_in_raw_metadata(tmp_path: P
     lut_router_module._lut_details_service = None
     try:
         response = client.get("/api/lut/Bambulab - PLA - bytes_meta/details")
-        assert response.status_code == 200
+        assert response.status_code == 200, response.text
+        raw_metadata = response.json()["raw_metadata"]
+        # Bytes become a size summary; ordinary metadata passes through.
+        assert raw_metadata["custom_blob"] == "<3 bytes>"
+        assert raw_metadata["palette"] == {"White": {"material": "PLA Basic"}}
     finally:
         lut_router_module._lut_details_service = original_service
         lut_router_module.get_lut_details_service = original_factory
@@ -462,7 +463,15 @@ def test_lut_details_detail_endpoint_sanitizes_model_package_binary_metadata(tmp
     lut_router_module._lut_details_service = None
     try:
         response = client.get("/api/lut/Bambulab - PLA - package/details")
-        assert response.status_code == 200
+        assert response.status_code == 200, response.text
+        body = response.json()
+        # Binary mode tensors stay out of raw metadata but still define the modes.
+        assert body["raw_metadata"] == {
+            "scope": {"vendor": "Bambulab", "material_type": "PLA Basic"},
+            "channel_keys": [build_channel_key("White", "PLA Basic")],
+        }
+        assert [mode["mode_key"] for mode in body["supported_modes"]] == ["0.08x8"]
+        assert body["color_count"] == 1
     finally:
         lut_router_module._lut_details_service = original_service
         lut_router_module.get_lut_details_service = original_factory

@@ -18,6 +18,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+from core.resource_paths import resource_path
+
 import msgpack
 import numpy as np
 
@@ -56,7 +58,7 @@ _lut_preset_cache_value: dict[str, str] | None = None
 _INT32_MIN = -(2**31)
 _INT32_MAX = 2**31 - 1
 _RECONSTRUCTABLE_LUT_COUNTS = frozenset({32, 1024, 1296, 2468, 2738})
-_LEGACY_LUT_MIGRATION_PATH = Path(__file__).resolve().parent.parent / "assets/legacy-lut-migration.json"
+_LEGACY_LUT_MIGRATION_PATH = resource_path("assets/legacy-lut-migration.json")
 
 
 def _looks_like_missing_keyed_stacks(stacks: object, color_count: int) -> bool:
@@ -182,7 +184,7 @@ class _NativeBrandIndexItem:
 class LUTManager:
     """LUT preset manager"""
     
-    _BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    _BASE_DIR = str(resource_path("."))
     LUT_PRESET_DIR = os.path.join(_BASE_DIR, "lut-preset")
 
     @classmethod
@@ -624,7 +626,15 @@ class LUTManager:
             return LUTManager._infer_color_mode_from_json(file_path)
 
         # .npy — 无元数据，按文件名关键词匹配
-        return LUTManager._infer_color_mode_by_name(display_name, file_path)
+        mode = LUTManager._infer_color_mode_by_name(display_name, file_path)
+        if ext == ".npy" and mode.startswith("4-Color") and os.path.isfile(file_path):
+            try:
+                samples = np.load(file_path, mmap_mode="r", allow_pickle=False)
+            except (OSError, ValueError, EOFError):
+                return mode
+            if samples.size == 1296 * 3:
+                return "6-Color (RYBWGK 1296)" if "RYBW" in mode else "6-Color (CMYWGK 1296)"
+        return mode
 
     @staticmethod
     def _infer_color_mode_from_json(file_path: str) -> str:

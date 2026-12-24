@@ -6,6 +6,7 @@ import { captureConversionParameters, selectPresetParameters, presetMatchesCurre
 import { useConverterStore } from "../../stores/converter";
 import { StructureMode } from "../../api/types";
 import { useI18n } from "../../i18n/context";
+import { useTopModalEscape } from "../../hooks/useTopModalEscape";
 import Dropdown from "../ui/Dropdown";
 import Button from "../ui/Button";
 import CloseButton from "../ui/CloseButton";
@@ -38,6 +39,7 @@ export default function ConversionPresets() {
   const summary = (p: ConversionParameters) => [
     t(p.source_version === "material" ? "conversion_preset_material" : "conversion_preset_lut"),
     t(p.structure_mode === StructureMode.SINGLE_SIDED ? "conversion_preset_single" : "conversion_preset_double"),
+    ...(p.structure_mode === StructureMode.SINGLE_SIDED ? [t(p.face_orientation === "up" ? "face_up" : "face_down")] : []),
     `${t("conversion_preset_long_edge")} ${p.size_mm} mm`,
     ...(p.source_version === "material" ? [`${t(p.materialDynamicLayerCountEnabled ? "conversion_preset_dynamic" : "conversion_preset_fixed")} ${p.materialDynamicLayerCountEnabled ? `${p.materialMinLayerCount}–${p.materialMaxLayerCount}` : p.materialLayerCount} ${t("conversion_preset_layers")}`] : []),
     ...(p.source_version === "material" ? [`${t("conversion_preset_layer_height")} ${p.materialLayerHeightMm} mm`] : []),
@@ -46,12 +48,13 @@ export default function ConversionPresets() {
 
   const closeDialog = useCallback(() => { setDialogMode(null); saveRef.current?.focus(); }, []);
 
+  useTopModalEscape(open, closeDialog);
+
   useEffect(() => {
     if (!open) return;
     const dialog = dialogRef.current;
     dialog?.querySelector<HTMLElement>("input,button")?.focus();
     const keydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { closeDialog(); }
       if (event.key !== "Tab" || !dialog) return;
       const elements = Array.from(dialog.querySelectorAll<HTMLElement>("input,button:not(:disabled)"));
       if (event.shiftKey && document.activeElement === elements[0]) {

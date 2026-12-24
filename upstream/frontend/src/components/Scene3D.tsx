@@ -1,3 +1,4 @@
+/* eslint react-refresh/only-export-components: ["warn", { "allowExportNames": ["computeScaledPreviewBounds", "computePreviewCameraOrbitConfig"] }] */
 import PreviewOrbitControls from "./ui/PreviewOrbitControls";
 import { saveGeneratedFile } from "../utils/saveGeneratedFile";
 import {
@@ -33,14 +34,24 @@ import FridgeMagnet3D from "./FridgeMagnet3D";
 import LargeFormatTileOverlay3D from "./LargeFormatTileOverlay3D";
 import { computePuzzleOverlayPlacement } from "./puzzleOverlay3DUtils";
 import { resolveLargeFormatTotalHeightMm } from "../utils/largeFormatTileLayout";
-import ModelSurfaceSelector3D from "./ModelSurfaceSelector3D";
+import { LazyModelSurfaceSelector3D } from "./lazyDomains";
+import {
+  getDomainSnapshot,
+  isLikelyStaleChunkError,
+  resetFailedDomain,
+  retryDomain,
+  subscribeDomain,
+} from "../domains/loaderRegistry";
 import { resolveModelSurfaceArtworkAsset } from "./modelSurface/artworkAsset";
 import { useConverterStore } from "../stores/converter";
+import { effectiveCoatingEnabled, effectiveConverterLayerHeight, materialBackingSlot, extendOutlineThroughBacking, resolveMaterialPrintLayerCount, resolveRecipeAwareLayerCount } from "../stores/converter/sources";
+import { sidewallRevision } from "../stores/converter/useReliefWallLayers";
 import { currentPreviewGlbRender } from "../utils/vectorPreviewRenderer";
 import { useSettingsStore } from "../stores/settingsStore";
 import { resolveConverterSettings } from "../stores/converter/project";
+import { clampedBackingThicknessMm } from "../utils/printLayers";
 import { computeScaleFactor } from "../utils/scaleUtils";
-import { createPreviewSpace, type PreviewSpaceBounds } from "../utils/previewSpace";
+import { computePreviewCameraOrbitConfig, createPreviewSpace, type PreviewSpaceBounds } from "../utils/previewSpace";
 import { useKeychainAnchor } from "../hooks/useKeychainAnchor";
 import { resolveCameraClippingPlanes } from "../utils/cameraDepthPrecision";
 import { useI18n } from "../i18n/context";
@@ -82,65 +93,6 @@ interface Scene3DProps {
   deferInitialization?: boolean;
   /** Pause rendering behind modal pages without discarding the scene state. */
   suspended?: boolean;
-}
-
-export interface PreviewModelBounds {
-  minX: number;
-  maxX: number;
-  minY: number;
-  maxY: number;
-  maxZ: number;
-}
-
-export interface ScaledPreviewBounds {
-  width: number;
-  height: number;
-  depth: number;
-  radius: number;
-}
-
-export interface PreviewCameraOrbitConfig {
-  near: number;
-  far: number;
-  minDistance: number;
-  maxDistance: number;
-}
-
-export function computeScaledPreviewBounds(
-  modelBounds: PreviewModelBounds,
-  scaleX: number,
-  scaleY: number,
-): ScaledPreviewBounds {
-  const displayBounds = createPreviewSpace(
-    modelBounds,
-    scaleX,
-    scaleY,
-  ).displayBounds;
-  const width = Math.max(0, displayBounds.maxX - displayBounds.minX);
-  const height = Math.max(0, displayBounds.maxY - displayBounds.minY);
-  const depth = Math.max(0, modelBounds.maxZ);
-  return {
-    width,
-    height,
-    depth,
-    radius: Math.sqrt(width * width + height * height + depth * depth) / 2,
-  };
-}
-
-export function computePreviewCameraOrbitConfig(
-  modelBounds: PreviewModelBounds,
-  scaleX: number,
-  scaleY: number,
-): PreviewCameraOrbitConfig {
-  const bounds = computeScaledPreviewBounds(modelBounds, scaleX, scaleY);
-  const radius = Math.max(bounds.radius, 1);
-  const maxDistance = Math.max(2000, radius * 10);
-  return {
-    near: Math.max(0.1, Math.min(5, radius / 2000)),
-    far: Math.max(2000, maxDistance + radius * 4),
-    minDistance: Math.max(2, Math.min(10, radius / 50)),
-    maxDistance,
-  };
 }
 
 interface ActiveOrbitPanPointer {
@@ -373,7 +325,7 @@ function PreviewCameraRangeBridge({
   scaleY,
 }: {
   active: boolean;
-  modelBounds: PreviewModelBounds | null;
+  modelBounds: PreviewSpaceBounds | null;
   scaleX: number;
   scaleY: number;
 }) {
@@ -667,6 +619,7 @@ interface BatchPreviewModelsProps {
   structureMode: string;
   enableOutline: boolean;
   outlineWidth: number;
+  innerOutlineWidth: number;
   enableCloisonne: boolean;
   wireWidthMm: number;
   wireHeightMm: number;
@@ -685,6 +638,7 @@ function BatchPreviewModels({
   structureMode,
   enableOutline,
   outlineWidth,
+  innerOutlineWidth,
   enableCloisonne,
   wireWidthMm,
   wireHeightMm,
@@ -776,6 +730,7 @@ function BatchPreviewModels({
             structureMode={structureMode}
             enableOutline={enableOutline}
             outlineWidth={outlineWidth}
+            innerOutlineWidth={innerOutlineWidth}
             enableCloisonne={enableCloisonne}
             wireWidthMm={wireWidthMm}
             wireHeightMm={wireHeightMm}
@@ -999,8 +954,12 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
   const batchPreviewItems = useConverterStore((s) => s.batchPreviewItems);
   const previewGlbUrl = useConverterStore((s) => s.previewGlbUrl);
   const previewRender = useConverterStore(currentPreviewGlbRender);
-  const effectiveModelUrl =
-    modelUrl ?? (previewGlbUrl ? null : storeModelUrl);
+  const enableCloisonne = useConverterStore((s) => s.enable_cloisonne);
+  const customWireMap = useConverterStore((s) => s.cloisonne_wire_source === "custom");
+  const wireMapUrl = useConverterStore((s) => s.cloisonneWireMapThumbnailUrl);
+  const invertWireMap = useConverterStore((s) => s.cloisonne_wire_map_invert);
+  const hollowCloisonne = useConverterStore((s) => s.enable_cloisonne && s.cloisonne_fill_mode === "empty");
+  const effectiveModelUrl = modelUrl ?? (enableCloisonne || !previewGlbUrl ? storeModelUrl : null);
   const retryScene = () => {
     const urls = batchPreviewItems.length > 0
       ? batchPreviewItems.map((item) => item.url)
@@ -1012,6 +971,31 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
     }
     setSceneAttempt((attempt) => attempt + 1);
   };
+  const [surfaceSelectorAttempt, setSurfaceSelectorAttempt] = useState(0);
+  const [surfaceSelectorDismissed, setSurfaceSelectorDismissed] = useState(false);
+  const [surfaceSelectorError, setSurfaceSelectorError] = useState<{
+    kind: "load" | "render";
+    stale: boolean;
+    generation: number;
+  } | null>(null);
+  const handleSurfaceSelectorError = useCallback((error: Error) => {
+    const snap = getDomainSnapshot("modelSurface3d");
+    const isLoad = snap.status === "error" || isLikelyStaleChunkError(error);
+    setSurfaceSelectorError({
+      kind: isLoad ? "load" : "render",
+      stale: isLikelyStaleChunkError(error) || snap.staleAssetLikely,
+      generation: snap.generation,
+    });
+  }, []);
+  const retrySurfaceSelector = useCallback(() => {
+    retryDomain("modelSurface3d");
+    setSurfaceSelectorDismissed(false);
+    setSurfaceSelectorError(null);
+    setSurfaceSelectorAttempt((attempt) => attempt + 1);
+  }, []);
+  const reloadApp = useCallback(() => {
+    window.location.reload();
+  }, []);
   const modelSurfaceEnabled = useConverterStore((s) => s.modelSurfaceEnabled);
   const modelSurfaceFile = useConverterStore((s) => s.modelSurfaceFile);
   const modelSurfacePreviewUrl = useConverterStore((s) => s.modelSurfacePreviewUrl);
@@ -1019,10 +1003,13 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
   const modelSurfaceModelFileId = useConverterStore((s) => s.modelSurfaceModelFileId);
   const modelSurfaceFootprint = useConverterStore((s) => s.modelSurfaceFootprint);
   const modelSurfaceCandidates = useConverterStore((s) => s.modelSurfaceCandidates);
+  const modelSurfaceSummary = useConverterStore((s) => s.modelSurfaceSummary);
   const modelSurfacePlacement = useConverterStore((s) => s.modelSurfacePlacement);
   const modelSurfaceModelRotation = useConverterStore((s) => s.modelSurfaceModelRotation);
   const modelSurfaceLoading = useConverterStore((s) => s.modelSurfaceLoading);
   const modelSurfaceSelecting = useConverterStore((s) => s.modelSurfaceSelecting);
+  const modelSurfaceRecomputingCandidates = useConverterStore((s) => s.modelSurfaceRecomputingCandidates);
+  const modelSurfacePlaneToleranceMm = useConverterStore((s) => s.modelSurfacePlaneToleranceMm);
   const imagePreviewUrl = useConverterStore((s) => s.imagePreviewUrl);
   const aspectRatio = useConverterStore((s) => s.aspectRatio);
   const previewBaseImageUrl = useConverterStore((s) => s.previewBaseImageUrl);
@@ -1035,24 +1022,33 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
   const generatePerformanceTiming = useConverterStore((s) => s.generatePerformanceTiming);
   const colorRemapMap = useConverterStore((s) => s.colorRemapMap);
   const colorHeightMap = useConverterStore((s) => s.color_height_map);
-  const baseHeight = useConverterStore((s) => s.spacer_thick);
+  const layerHeightMm = useConverterStore(effectiveConverterLayerHeight);
+  const rawSpacerThick = useConverterStore((s) => s.spacer_thick);
+  const spacerThick = clampedBackingThicknessMm(rawSpacerThick, layerHeightMm);
+  const baseHeight = spacerThick;
   const enableRelief = useConverterStore((s) => s.enable_relief);
   const autoHeightMode = useConverterStore((s) => s.autoHeightMode);
   const heightmapThumbnailUrl = useConverterStore((s) => s.heightmapThumbnailUrl);
   const heightmapUploadSessionId = useConverterStore((s) => s.heightmapUploadSessionId);
   const heightmapMaxHeight = useConverterStore((s) => s.heightmap_max_height);
   const sessionId = useConverterStore((s) => s.sessionId);
-  const spacerThick = useConverterStore((s) => s.spacer_thick);
+  const wallRevision = useConverterStore(sidewallRevision);
+  const wallSessionId = useConverterStore((s) =>
+    s.contentCommitStatus === "pending" || s.contentCommitStatus === "unknown" ? null : s.sessionId);
+  const wallBackingSlot = useConverterStore((s) => s.source_version === "material" ? materialBackingSlot(s) : undefined);
   const structureMode = useConverterStore((s) => s.structure_mode);
-  const enableOutline = useConverterStore((s) => s.enable_outline);
-  const outlineWidth = useConverterStore((s) => s.outline_width);
-  const enableCloisonne = useConverterStore((s) => s.enable_cloisonne);
+  const outlineWidth = useConverterStore((s) => s.enable_outline ? s.outline_width : 0);
+  const innerOutlineWidth = useConverterStore((s) => s.enable_inner_outline ? s.inner_outline_width : 0);
+  const enableOutline = outlineWidth > 0 || innerOutlineWidth > 0;
+  const outlineThroughBacking = useConverterStore(extendOutlineThroughBacking);
+  const separateBacking = useConverterStore((s) => s.separate_backing);
   const wireWidthMm = useConverterStore((s) => s.wire_width_mm);
   const wireHeightMm = useConverterStore((s) => s.wire_height_mm);
-  const enableCoating = useConverterStore((s) => s.enable_coating);
+  const enableCoating = useConverterStore(effectiveCoatingEnabled);
   const coatingHeightMm = useConverterStore((s) => s.coating_height_mm);
-  const colorLayers = useConverterStore((s) => s.color_layers);
-  const layerHeightMm = useConverterStore((s) => s.layer_height_mm);
+  const colorLayers = useConverterStore((s) => resolveRecipeAwareLayerCount(
+    s, s.source_version === "material" ? resolveMaterialPrintLayerCount(s) : s.color_layers ?? undefined,
+  ));
   const puzzleEnabled = useConverterStore((s) => s.puzzleEnabled);
   const puzzleOverlayUrl = useConverterStore((s) => s.puzzleOverlayUrl);
   const largeFormatEnabled = useConverterStore((s) => s.largeFormatEnabled);
@@ -1109,11 +1105,35 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
   const selectedFridgeMagnetId = useConverterStore((s) => s.selectedFridgeMagnetId);
   const selectFridgeMagnet = useConverterStore((s) => s.selectFridgeMagnet);
   const updateFridgeMagnetCenter = useConverterStore((s) => s.updateFridgeMagnetCenter);
+  useEffect(() => {
+    setSurfaceSelectorDismissed(false);
+  }, [modelSurfaceEnabled, modelSurfacePreviewUrl, modelSurfaceFile, modelSurfaceModelFileId]);
   const showModelSurfaceSelector =
     modelSurfaceEnabled &&
+    !surfaceSelectorDismissed &&
     Boolean(modelSurfacePreviewUrl) &&
     Boolean(modelSurfaceFile) &&
     batchPreviewItems.length === 0;
+
+  // Sync cross-boundary recovery for modelSurface3d and reset failed state when leaving the mode.
+  useEffect(() => {
+    if (!showModelSurfaceSelector) {
+      setSurfaceSelectorError(null);
+      resetFailedDomain("modelSurface3d");
+      return;
+    }
+    return subscribeDomain("modelSurface3d", () => {
+      const snap = getDomainSnapshot("modelSurface3d");
+      setSurfaceSelectorError((prev) => {
+        if (!prev || prev.kind !== "load") return prev;
+        if (snap.status === "loaded" || snap.generation > prev.generation) {
+          setSurfaceSelectorAttempt((attempt) => attempt + 1);
+          return null;
+        }
+        return prev;
+      });
+    });
+  }, [showModelSurfaceSelector]);
   const modelSurfaceArtworkAsset = useMemo(
     () =>
       resolveModelSurfaceArtworkAsset({
@@ -1140,7 +1160,7 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
     ],
   );
   const modelSurfaceBusy =
-    showModelSurfaceSelector && (modelSurfaceLoading || modelSurfaceSelecting);
+    showModelSurfaceSelector && (modelSurfaceLoading || modelSurfaceSelecting || modelSurfaceRecomputingCandidates);
   const modelBounds = useConverterStore((s) => s.modelBounds);
   const modelPreviewSpace = useMemo(
     () => (modelBounds ? createPreviewSpace(modelBounds, scaleX, scaleY) : null),
@@ -1152,6 +1172,7 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
   const showKeychainOverlay = keychainPreviewMatchesSize && Boolean(previewGlbUrl);
   const keychainAnchor = useKeychainAnchor(
     showKeychainOverlay ? sessionId : null, previewGlbUrl, loopWidth, loopLength, loopHole, loopAngle, loopPositionPreset,
+    enableOutline ? outlineWidth : 0,
   );
   const keychainDisplayAnchor = keychainAnchor && modelPreviewSpace ? {
     x: modelPreviewSpace.center.x + keychainAnchor.x,
@@ -1177,7 +1198,7 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
     if (!largeFormatEnabled || !largeFormatTileOverlayVisible || !modelPreviewSpace) {
       return null;
     }
-    let displayCanvasBounds: PreviewModelBounds | null = null;
+    let displayCanvasBounds: PreviewSpaceBounds | null = null;
     if (activePreviewCanvasBounds) {
       const min = modelPreviewSpace.toDisplayPoint({
         x: activePreviewCanvasBounds.minX,
@@ -1678,7 +1699,7 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
         <ThemeUpdater />
         <CanvasInteractionBridge />
         <SceneErrorBoundary
-          key={environmentAttempt}
+          key={`environment-${environmentAttempt}`}
           onError={handleEnvironmentError}
           fallback={<><ambientLight intensity={1} /><SceneAssetReady onReadyChange={setEnvironmentReady} /></>}
         ><Suspense fallback={<ambientLight intensity={1} />}>
@@ -1708,26 +1729,45 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
           onReadyChange={setBedReady}
         />
         {showModelSurfaceSelector && modelSurfacePreviewUrl && modelSurfaceFile ? (
-          <ModelSurfaceSelector3D
-            file={modelSurfaceFile}
-            artworkAsset={modelSurfaceArtworkAsset}
-            footprint={modelSurfaceFootprint}
-            surfaceCandidates={modelSurfaceCandidates}
-            placement={modelSurfacePlacement}
-            modelRotation={modelSurfaceModelRotation}
-            selectionId={modelSurfaceSelectionId}
-            bedGridVisible={modelSurfaceBedGridVisible}
-            selectionReady={Boolean(modelSurfaceSelectionId)}
-            selecting={modelSurfaceLoading || modelSurfaceSelecting}
-            onSelectFace={(faceIndex, candidateId) => {
-              void selectModelSurfaceFace(faceIndex, candidateId);
-            }}
-            onUpdatePlacement={updateModelSurfacePlacement}
-            onUpdateModelRotation={updateModelSurfaceModelRotation}
-            onFitArtwork={fitModelSurfaceArtwork}
-            onBedGridVisibleChange={setModelSurfaceBedGridVisible}
-            onReadyChange={handleModelReadyChange}
-          />
+          <SceneErrorBoundary
+            key={`surface-selector-${surfaceSelectorAttempt}`}
+            onError={handleSurfaceSelectorError}
+            fallback={null}
+          >
+            <Suspense fallback={null}>
+              <LazyModelSurfaceSelector3D
+                file={modelSurfaceFile}
+                artworkAsset={modelSurfaceArtworkAsset}
+                footprint={modelSurfaceFootprint}
+                surfaceCandidates={modelSurfaceCandidates}
+                placement={modelSurfacePlacement}
+                modelRotation={modelSurfaceModelRotation}
+                selectionId={modelSurfaceSelectionId}
+                bedGridVisible={modelSurfaceBedGridVisible}
+                selectionReady={Boolean(modelSurfaceSelectionId)}
+                selecting={
+                  modelSurfaceLoading ||
+                  modelSurfaceSelecting ||
+                  modelSurfaceRecomputingCandidates
+                }
+                planeToleranceMm={modelSurfacePlaneToleranceMm}
+                expectedFaceCount={
+                  modelSurfaceSummary
+                    ? modelSurfaceSummary.face_count +
+                      (modelSurfaceSummary.cleanup?.removed_degenerate_faces ?? 0)
+                    : null
+                }
+                onSelectFace={(faceIndex, candidateId) => {
+                  void selectModelSurfaceFace(faceIndex, candidateId);
+                }}
+                onUpdatePlacement={updateModelSurfacePlacement}
+                onUpdateModelRotation={updateModelSurfaceModelRotation}
+                onFitArtwork={fitModelSurfaceArtwork}
+                onBedGridVisibleChange={setModelSurfaceBedGridVisible}
+                onReadyChange={handleModelReadyChange}
+              />
+            </Suspense>
+          </SceneErrorBoundary>
         ) : batchPreviewItems.length > 0 ? (
           <Suspense fallback={null}>
             <BatchPreviewModels
@@ -1736,10 +1776,11 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
               colorHeightMap={colorHeightMap}
               baseHeight={baseHeight}
               enableRelief={enableRelief}
-              spacerThick={spacerThick}
+              spacerThick={rawSpacerThick}
               structureMode={structureMode}
               enableOutline={enableOutline}
               outlineWidth={outlineWidth}
+              innerOutlineWidth={innerOutlineWidth}
               enableCloisonne={enableCloisonne}
               wireWidthMm={wireWidthMm}
               wireHeightMm={wireHeightMm}
@@ -1760,16 +1801,17 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
               enableRelief={enableRelief}
               scaleX={scaleX}
               scaleY={scaleY}
-              spacerThick={spacerThick}
+              spacerThick={rawSpacerThick}
               structureMode={structureMode}
               enableOutline={enableOutline}
               outlineWidth={outlineWidth}
+              innerOutlineWidth={innerOutlineWidth}
               enableCloisonne={enableCloisonne}
               wireWidthMm={wireWidthMm}
               wireHeightMm={wireHeightMm}
               enableFridgeMagnet={enableFridgeMagnet}
               rasterCellSize={rasterCellSize}
-              puzzleOverlayEnabled={puzzleEnabled && Boolean(puzzleOverlayUrl)}
+              puzzleOverlayEnabled={!enableCloisonne && puzzleEnabled && Boolean(puzzleOverlayUrl)}
               puzzleOverlayUrl={puzzleOverlayUrl}
               colorLayerHeightMm={colorLayerHeightMm}
               onPreviewCanvasBoundsChange={handlePreviewCanvasBoundsChange}
@@ -1787,11 +1829,17 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
               enableRelief={enableRelief}
               scaleX={scaleX}
               scaleY={scaleY}
-              spacerThick={spacerThick}
+              spacerThick={rawSpacerThick}
               structureMode={structureMode}
               enableOutline={enableOutline}
               outlineWidth={outlineWidth}
-              enableCloisonne={enableCloisonne}
+              separateBacking={separateBacking}
+              outlineThroughBacking={outlineThroughBacking}
+              innerOutlineWidth={innerOutlineWidth}
+              enableCloisonne={enableCloisonne && (!customWireMap || Boolean(wireMapUrl))}
+              wireMapUrl={customWireMap ? wireMapUrl : null}
+              invertWireMap={invertWireMap}
+              hollowCloisonne={hollowCloisonne}
               wireWidthMm={wireWidthMm}
               wireHeightMm={wireHeightMm}
               enableFridgeMagnet={enableFridgeMagnet}
@@ -1801,11 +1849,14 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
               colorLayerHeightMm={colorLayerHeightMm}
               onPreviewCanvasBoundsChange={handlePreviewCanvasBoundsChange}
               heightmapReliefUrl={heightmapReliefUrl}
+              sidewallSessionId={wallSessionId}
+              sidewallRevision={wallRevision}
+              sidewallBackingSlot={wallBackingSlot}
               heightmapArtworkUrl={heightmapArtworkUrl}
               heightmapReliefMaxHeightMm={heightmapMaxHeight}
               enableCoating={enableCoating}
               coatingHeightMm={coatingHeightMm}
-              printingLayerHeightMm={layerHeightMm ?? 0.08}
+              printingLayerHeightMm={layerHeightMm}
             />
             <SceneAssetReady onReadyChange={handleModelReadyChange} />
           </Suspense>
@@ -1891,6 +1942,52 @@ function Scene3D({ modelUrl, deferInitialization = false, suspended = false }: S
         >
           <span>{t("viewer_lighting_fallback")}</span>
           <Button label={t("viewer_retry_lighting")} size="sm" onClick={retryEnvironment} />
+        </div>
+      )}
+      {showModelSurfaceSelector && surfaceSelectorError && (
+        <div
+          role="alert"
+          data-testid="model-surface-selector-error"
+          className="absolute inset-x-0 top-14 z-[60] mx-auto flex w-fit max-w-md flex-wrap items-center justify-center gap-2 rounded-xl border border-slate-200/80 px-4 py-2.5 text-xs shadow-lg dark:border-slate-700/80"
+          style={{
+            background: "var(--surface-panel-strong)",
+            color: "var(--surface-text-muted)",
+          }}
+        >
+          <span>
+            {t(
+              surfaceSelectorError.kind === "load"
+                ? "lazy_domain_surface_load_failed"
+                : "app_3d_scene_error",
+            )}
+          </span>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            label={t("resources_retry")}
+            onClick={retrySurfaceSelector}
+          />
+          {surfaceSelectorError.stale && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              label={t("lazy_domain_reload_app")}
+              onClick={reloadApp}
+            />
+          )}
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            label={t("common_close")}
+            onClick={() => {
+              setSurfaceSelectorError(null);
+              setSurfaceSelectorDismissed(true);
+              resetFailedDomain("modelSurface3d");
+            }}
+          />
         </div>
       )}
       {visibleSnapshot && (

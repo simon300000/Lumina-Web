@@ -43,6 +43,7 @@ from core.puzzle import (
     export_piece_boundary_geometry,
     rasterize_piece_mask,
 )
+from tests.structured_error_assertions import assert_internal_error, expired_preview_message
 
 _test_store: SessionStore = SessionStore(ttl=1800)
 _test_registry: FileRegistry = FileRegistry()
@@ -324,7 +325,11 @@ def test_puzzle_layout_preview_artifact_cache_avoids_common_full_hydrate(
             },
         )
 
+    # The patched hydrate raises, so a 200 proves the artifact-only path ran.
     assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["overlay_url"].startswith("/api/files/")
+    assert (body["piece_count"], body["grid_rows"], body["grid_cols"]) == (6, 2, 3)
 
 
 def test_puzzle_layout_preview_reuses_cached_layout_and_overlay() -> None:
@@ -390,7 +395,7 @@ def test_generate_puzzle_worker_missing_output_uses_public_error_detail(tmp_path
         _test_store.close(session_id)
 
     assert response.status_code == 500
-    assert response.json()["detail"] == puzzle_router._PUZZLE_PIECE_GENERATION_FAILED_DETAIL
+    assert_internal_error(response.json()["detail"], "puzzle")
     assert private_path not in response.text
     assert "permission denied" not in response.text
     assert "cannot write" not in response.text
@@ -426,7 +431,7 @@ def test_generate_puzzle_rejects_piece_missing_export_transform_metadata(
         _test_store.close(session_id)
 
     assert response.status_code == 500
-    assert response.json()["detail"] == puzzle_router._PUZZLE_PIECE_GENERATION_FAILED_DETAIL
+    assert_internal_error(response.json()["detail"], "puzzle")
     logged_error = log_error.call_args.kwargs["extra"]["error_message"]
     assert "export transform metadata unavailable" in logged_error
 
@@ -504,7 +509,7 @@ def test_puzzle_requires_fresh_preview_after_compensation_changes(tmp_path) -> N
     _mock_pool.submit = AsyncMock()
     response = client.post("/api/convert/generate-puzzle", json=body)
     assert response.status_code == 409
-    assert "compensation" in response.json()["detail"]
+    assert "compensation" in expired_preview_message(response.json()["detail"])
     _mock_pool.submit.assert_not_called()
 
 
@@ -1002,15 +1007,12 @@ def test_generate_puzzle_deletes_combined_output_when_assembly_fails(tmp_path: P
             )
 
         assert response.status_code == 500
-        assert response.json()["detail"] == (
-            "Puzzle 3MF assembly failed. The generated pieces could not be "
-            "combined into a downloadable file. Try generating the puzzle again."
-        )
+        assert_internal_error(response.json()['detail'], "puzzle")
         assert private_path not in response.text
         log_error.assert_called_once()
         log_extra = log_error.call_args.kwargs["extra"]
         assert log_extra["error_type"] == "RuntimeError"
-        assert log_extra["error_message"] == response.json()["detail"]
+        assert "Puzzle 3MF assembly failed" in log_extra["error_message"]
         assert private_path not in log_extra["error_message"]
         assert combined_paths
         assert os.path.exists(combined_paths[0]) is False
@@ -1093,7 +1095,7 @@ def test_generate_puzzle_artifact_cache_rejects_relief_height_below_manifest_dep
     response = client.post("/api/convert/generate-puzzle", json=body)
 
     assert response.status_code == 422, response.text
-    assert "0.80 mm" in response.json()["detail"]
+    assert "0.88 mm" in response.json()["detail"]
     _mock_pool.submit.assert_not_called()
 
 
@@ -1360,8 +1362,10 @@ def test_generate_puzzle_reuses_cached_layout_after_preview() -> None:
     _mock_pool.submit = AsyncMock(side_effect=_submit_stub)
 
     preview_response = client.post("/api/convert/puzzle-layout-preview", json=preview_body)
-    assert preview_response.status_code == 200
+    assert preview_response.status_code == 200, preview_response.text
+    assert preview_response.json()["piece_count"] == 6
 
+    # build_puzzle_layout raises if called, so success means the preview layout was reused.
     with patch("api.routers.converter.puzzle.build_puzzle_layout", side_effect=AssertionError("layout cache missed")), patch(
         "api.routers.converter.puzzle.assemble_puzzle_3mf",
         side_effect=_assemble_stub,
@@ -1371,7 +1375,10 @@ def test_generate_puzzle_reuses_cached_layout_after_preview() -> None:
             json=_build_generate_body(session_id),
         )
 
-    assert generate_response.status_code == 200
+    assert generate_response.status_code == 200, generate_response.text
+    body = generate_response.json()
+    assert body["piece_count"] == 6
+    assert body["download_url"].startswith("/api/files/")
 
 
 def test_generate_puzzle_rejects_unimplemented_back_label_engraving() -> None:

@@ -15,6 +15,7 @@ import { discardResourceCalibration, useMaterialTrialStore } from "../stores/con
 import { useMaterialGuideStore } from "../stores/materialGuideStore";
 import TutorialTour from "../components/tutorial/TutorialTour";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import CoatingSettings from "../components/sections/CoatingSettings";
 import BasicSettings from "../components/sections/BasicSettings";
 import BedSizeSelector from "../components/sections/BedSizeSelector";
 import { useConverterStore } from "../stores/converter";
@@ -260,6 +261,8 @@ beforeEach(() => {
     bedSizes: [],
     largeFormatEnabled: false,
     spacer_thick: 0.64,
+    face_orientation: "down",
+    enable_cloisonne: false,
     structure_mode: StructureModeEnum.SINGLE_SIDED,
     modeling_mode: ModelingModeEnum.HIGH_FIDELITY,
     enable_relief: false,
@@ -436,7 +439,8 @@ describe("BasicSettings", () => {
     expect(normalTab.defaultPrevented).toBe(false);
     expect(revision).toHaveFocus();
     fireEvent.keyDown(revision, { key: "Escape" });
-    await waitFor(() => expect(screen.queryByRole("dialog", { name: "本地历史版本" })).not.toBeInTheDocument());
+    // A closing dialog becomes inert before its Escape handler unmounts.
+    await waitFor(() => expect(history).not.toBeInTheDocument());
     expect(historyTrigger).toHaveFocus();
     expect(screen.getByRole("button", { name: "返回本地选择" })).toBeInTheDocument();
     fireEvent.keyDown(historyTrigger, { key: "Escape" });
@@ -910,6 +914,40 @@ describe("BasicSettings", () => {
     expect(screen.queryByText("批量模式")).not.toBeInTheDocument();
   });
 
+  it("closes an untouched upload synchronously without submitting a crop or resetting the image", () => {
+    const file = new File(["img"], "photo.png", { type: "image/png" });
+    useConverterStore.setState({ enableCrop: true });
+    useConverterStore.getState().setImageFile(file);
+    const before = useConverterStore.getState();
+    const submit = vi.spyOn(before, "submitCrop");
+    render(<BasicSettings />);
+    const clone = screen.getByRole("dialog").querySelector("img.cropper-hide")!;
+    Object.defineProperties(clone, { naturalWidth: { value: 243 }, naturalHeight: { value: 157 } });
+    fireEvent.load(clone);
+    fireEvent.click(screen.getByRole("button", { name: "应用更改" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(submit).not.toHaveBeenCalled();
+    const after = useConverterStore.getState();
+    expect(after.imageFile).toBe(file);
+    expect(after.imagePreviewUrl).toBe(before.imagePreviewUrl);
+    expect(after.previewRequestRevision).toBe(before.previewRequestRevision);
+  });
+
+  it("offers the original on upload and cancel on manual reopen with auto crop enabled", () => {
+    const file = new File(["img"], "photo.png", { type: "image/png" });
+    useConverterStore.setState({ enableCrop: true });
+    useConverterStore.getState().setImageFile(file);
+    const url = useConverterStore.getState().imagePreviewUrl;
+    render(<BasicSettings />);
+    fireEvent.click(screen.getByRole("button", { name: "使用原图" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "裁切与旋转" }));
+    fireEvent.click(screen.getByRole("button", { name: "取消" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(useConverterStore.getState().imageFile).toBe(file);
+    expect(useConverterStore.getState().imagePreviewUrl).toBe(url);
+  });
+
   it("opens cropping repeatedly without enabling crop after upload", () => {
     const file = new File(["img"], "edited.png", { type: "image/png" });
     useConverterStore.setState({
@@ -922,7 +960,7 @@ describe("BasicSettings", () => {
     expect(screen.getByText("导入", { exact: true })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "裁切与旋转" }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(within(screen.getByRole("dialog")).getByRole("img")).toHaveAttribute(
+    expect(within(screen.getByRole("dialog")).getAllByRole("img")[0]).toHaveAttribute(
       "src", "blob:edited-image",
     );
     fireEvent.click(screen.getByRole("button", { name: "取消" }));
@@ -970,7 +1008,7 @@ describe("BasicSettings", () => {
       );
 
       fireEvent.click(screen.getByRole("button", { name: "裁切与旋转" }));
-      expect(within(screen.getByRole("dialog")).getByRole("img")).toHaveAttribute(
+      expect(within(screen.getByRole("dialog")).getAllByRole("img")[0]).toHaveAttribute(
         "src", "blob:large-source",
       );
     } finally {
@@ -1050,6 +1088,36 @@ describe("BasicSettings", () => {
     expect(useConverterStore.getState().enableCrop).toBe(true);
     expect(screen.queryByRole("button", { name: "裁切与旋转" })).not.toBeInTheDocument();
     expect(screen.queryByText("图像旋转")).not.toBeInTheDocument();
+  });
+
+  it("restores the single-sided preference and updates the coating hint", () => {
+    useConverterStore.setState({ enable_coating: true, enable_fridge_magnet: false });
+    render(<><BasicSettings /><CoatingSettings /></>);
+    const up = screen.getByRole("radio", { name: "朝上" });
+    fireEvent.click(up);
+    expect(up).toBeChecked();
+    expect(screen.getByText(/观看面朝上打印/)).toBeVisible();
+    fireEvent.click(screen.getByRole("radio", { name: "双面" }));
+    expect(up).toBeDisabled();
+    expect(screen.queryByText(/观看面朝上打印/)).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "单面" }));
+    expect(up).toBeEnabled();
+    expect(up).toBeChecked();
+  });
+
+  it.each([
+    { enable_relief: true },
+    { enable_cloisonne: true },
+    { color_mode: ColorModeEnum.FIVE_COLOR_EXT },
+  ])("shows a fixed top face without overwriting the preference (%o)", (mode) => {
+    useConverterStore.setState(mode);
+    render(<BasicSettings />);
+    const up = screen.getByRole("radio", { name: "朝上" });
+    expect(up).toBeDisabled();
+    expect(up).toBeChecked();
+    act(() => useConverterStore.setState({ enable_cloisonne: false, enable_relief: false, color_mode: ColorModeEnum.FOUR_COLOR_RYBW }));
+    expect(up).toBeEnabled();
+    expect(screen.getByRole("radio", { name: "朝下" })).toBeChecked();
   });
 
   it("keeps structure and backing-infill controls visible but disabled in model texture mode", () => {
@@ -1323,15 +1391,15 @@ describe("BasicSettings", () => {
       name: /动态调整有效叠层数/,
     });
     expect(dynamicToggle).not.toBeChecked();
-    expect(screen.getByRole("slider", { name: "叠色层数" })).toHaveValue("7");
+    expect(screen.getByRole("slider", { name: "叠色层数" })).toHaveAttribute("aria-valuenow", "7");
     // Locked to 10 layers until the advanced switch is turned on.
     expect(screen.getByRole("slider", { name: "叠色层数" })).toHaveAttribute(
-      "max",
+      "aria-valuemax",
       "10",
     );
     act(() => useConverterStore.getState().setMaterialLayersUnlocked(true));
     expect(screen.getByRole("slider", { name: "叠色层数" })).toHaveAttribute(
-      "max",
+      "aria-valuemax",
       "30",
     );
     act(() => useConverterStore.getState().setMaterialLayersUnlocked(false));
@@ -1355,9 +1423,9 @@ describe("BasicSettings", () => {
     ).toHaveAttribute("step", "1");
     expect(
       screen.getByRole("slider", { name: "最大有效叠层数" }),
-    ).toHaveAttribute("max", "30");
+    ).toHaveAttribute("aria-valuemax", "30");
     fireEvent.change(screen.getByRole("slider", { name: "最大有效叠层数" }), {
-      target: { value: "30" },
+      target: { value: "1000" },
     });
     expect(useConverterStore.getState()).toMatchObject({
       materialLayersUnlocked: false, materialMaxLayerCount: 30,
@@ -1382,7 +1450,7 @@ describe("BasicSettings", () => {
 
     fireEvent.change(
       screen.getByRole("slider", { name: "最小有效叠层数" }),
-      { target: { value: "9" } },
+      { target: { value: String(Math.round(1000 * Math.log(9 / 5) / Math.log(30 / 5))) } },
     );
     expect(useConverterStore.getState()).toMatchObject({
       materialMinLayerCount: 9,
@@ -1391,7 +1459,7 @@ describe("BasicSettings", () => {
 
     fireEvent.change(
       screen.getByRole("slider", { name: "最大有效叠层数" }),
-      { target: { value: "6" } },
+      { target: { value: String(Math.round(1000 * Math.log(6 / 5) / Math.log(30 / 5))) } },
     );
     expect(useConverterStore.getState()).toMatchObject({
       materialMinLayerCount: 6,
@@ -1913,6 +1981,166 @@ describe("BasicSettings", () => {
 
     await waitFor(() => expect(useConverterStore.getState().lut_name).toBe(""));
     expect(screen.queryByText("叠色层数")).not.toBeInTheDocument();
+  });
+
+  it("uses the active material pitch for imported and typed backing thickness", () => {
+    useConverterStore.setState({
+      source_version: "material", materialLayerHeightMm: 0.1, layer_height_mm: 0.08,
+      spacer_thick: 0.96, structure_mode: StructureModeEnum.DOUBLE_SIDED,
+    });
+    render(<BasicSettings />);
+    const slider = screen.getByRole("slider", { name: "底板厚度" }) as HTMLInputElement;
+    expect(Number(slider.step)).toBe(0.1);
+    expect(Number(slider.value)).toBe(1);
+    expect(Number(slider.min)).toBe(0.2);
+    const input = screen.getByRole("textbox", { name: "底板厚度 value" });
+    fireEvent.change(input, { target: { value: "1.06" } });
+    fireEvent.blur(input);
+    expect(useConverterStore.getState().spacer_thick).toBe(1.1);
+  });
+
+  it("keeps displayed thickness, generate payload, and relief absolute heights aligned when restoring off-grid backing without touching the slider", async () => {
+    const { buildGenerateParams } = await import("../stores/converter/requests");
+    const { buildConversionSourceParams } = await import("../stores/converter/sources");
+    const { backingThicknessMm, clampedBackingThicknessMm } = await import("../utils/printLayers");
+
+    useConverterStore.setState({
+      source_version: "material",
+      selectedMaterialDirNames: ["Karvax/Karvax PLA 瓷白", "Karvax/Karvax PLA 绯红"],
+      materialBackingMaterialDirName: "Karvax/Karvax PLA 瓷白",
+      materialLayerHeightMm: 0.1,
+      materialLayerCount: 5,
+      layer_height_mm: 0.08,
+      spacer_thick: 0.24,
+      base_spacer_thick: 0.24,
+      enable_relief: false,
+      structure_mode: StructureModeEnum.SINGLE_SIDED,
+    });
+    const view = render(<BasicSettings />);
+    const slider = screen.getByRole("slider", { name: "底板厚度" }) as HTMLInputElement;
+    const input = screen.getByRole("textbox", { name: "底板厚度 value" }) as HTMLInputElement;
+    expect(Number(slider.min)).toBe(0.2);
+    expect(Number(slider.value)).toBe(0.2);
+    expect(input.value).toBe("0.2");
+    expect(backingThicknessMm(0.24, 0.1)).toBe(0.2);
+
+    const materialSource = buildConversionSourceParams(
+      useConverterStore.getState(),
+      useSettingsStore.getState(),
+    )!;
+    expect(materialSource).not.toBeNull();
+    const paramsAt024 = buildGenerateParams(
+      useConverterStore.getState(),
+      useSettingsStore.getState(),
+      materialSource,
+      undefined,
+      undefined,
+    );
+    expect(paramsAt024.spacer_thick).toBe(0.2);
+
+    // P2-B: 0.10 mm pitch + 0.96 mm raw backing + 0.32 mm relative relief extra -> 1.00 + 0.32 = 1.32 mm
+    act(() => {
+      useConverterStore.setState({
+        spacer_thick: 0.96,
+        base_spacer_thick: 0.96,
+        enable_relief: true,
+        autoHeightMode: "darker-higher",
+        color_height_map: { e84c73: 0.32 },
+        heightmap_max_height: 0.32,
+      });
+    });
+    expect(Number(slider.value)).toBe(1);
+    expect(input.value).toBe("1.0");
+    const reliefParamsAt096 = buildGenerateParams(
+      useConverterStore.getState(),
+      useSettingsStore.getState(),
+      materialSource,
+      undefined,
+      undefined,
+    );
+    expect(reliefParamsAt096.spacer_thick).toBe(1);
+    expect(reliefParamsAt096.color_height_map).toEqual({ e84c73: 1.32 });
+    expect(reliefParamsAt096.heightmap_max_height).toBe(1.32);
+
+    // Reverse pitch switch (0.10 -> 0.08) in 5-layer material mode with relief enabled:
+    // both 0.20 mm and 0.24 mm display 0.24 mm and share the exact same relief base (0.24 + 0.32 = 0.56 mm)
+    act(() => {
+      useConverterStore.setState({
+        source_version: "material",
+        materialLayerHeightMm: 0.08,
+        spacer_thick: 0.2,
+        base_spacer_thick: 0.2,
+        enable_relief: true,
+        autoHeightMode: "darker-higher",
+        color_height_map: { e84c73: 0.32 },
+        heightmap_max_height: 0.32,
+      });
+    });
+    view.rerender(<BasicSettings />);
+    expect(Number(slider.min)).toBe(0.24);
+    expect(Number(slider.value)).toBe(0.24);
+    expect(input.value).toBe("0.24");
+    const reliefSource08 = buildConversionSourceParams(
+      useConverterStore.getState(),
+      useSettingsStore.getState(),
+    )!;
+    const reliefParamsAt020 = buildGenerateParams(
+      useConverterStore.getState(),
+      useSettingsStore.getState(),
+      reliefSource08,
+      undefined,
+      undefined,
+    );
+    act(() => {
+      useConverterStore.setState({
+        spacer_thick: 0.24,
+        base_spacer_thick: 0.24,
+      });
+    });
+    view.rerender(<BasicSettings />);
+    const reliefParamsAt024 = buildGenerateParams(
+      useConverterStore.getState(),
+      useSettingsStore.getState(),
+      reliefSource08,
+      undefined,
+      undefined,
+    );
+    expect(reliefParamsAt020.spacer_thick).toBe(0.24);
+    expect(reliefParamsAt020.color_height_map).toEqual({ e84c73: 0.56 });
+    expect(reliefParamsAt020.heightmap_max_height).toBeCloseTo(0.56, 8);
+    expect(reliefParamsAt024.spacer_thick).toBe(reliefParamsAt020.spacer_thick);
+    expect(reliefParamsAt024.color_height_map).toEqual(reliefParamsAt020.color_height_map);
+    expect(reliefParamsAt024.heightmap_max_height).toBeCloseTo(reliefParamsAt020.heightmap_max_height!, 8);
+
+    // Reverse pitch switch: 0.20 mm backing restored into 0.08 mm legacy LUT pitch lifts to 0.24 mm across UI and payload
+    act(() => {
+      useConverterStore.setState({
+        source_version: "legacy",
+        lut_name: "Brand A - A4",
+        lut_names: ["Brand A - A4"],
+        layer_height_mm: 0.08,
+        spacer_thick: 0.2,
+        base_spacer_thick: 0.2,
+        enable_relief: false,
+      });
+    });
+    view.rerender(<BasicSettings />);
+    expect(Number(slider.min)).toBe(0.24);
+    expect(Number(slider.value)).toBe(0.24);
+    expect(clampedBackingThicknessMm(0.2, 0.08)).toBe(0.24);
+    const legacySource = buildConversionSourceParams(
+      useConverterStore.getState(),
+      useSettingsStore.getState(),
+    )!;
+    expect(legacySource).not.toBeNull();
+    const legacyParamsAt020 = buildGenerateParams(
+      useConverterStore.getState(),
+      useSettingsStore.getState(),
+      legacySource,
+      undefined,
+      undefined,
+    );
+    expect(legacyParamsAt020.spacer_thick).toBe(0.24);
   });
 
   it("anchors the thickness slider to the 0.08mm layer grid", () => {

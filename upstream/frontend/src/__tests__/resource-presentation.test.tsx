@@ -93,6 +93,7 @@ describe("resource identity and details", () => {
     }]} />);
     expect(screen.queryByText("原始实测档案")).toBeNull();
     expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.getByTestId("library-card-contributor")).toHaveTextContent("旧资料署名");
     fireEvent.click(screen.getByRole("button", { name: /PLA Basic 黑色/ }));
     const detail = screen.getByRole("complementary");
     expect(within(detail).getByText("原始实测档案")).toBeInTheDocument();
@@ -117,8 +118,10 @@ describe("resource identity and details", () => {
     expect(historical.queryByRole("link")).toBeNull();
     expect(within(screen.getByRole("region", { name: "CC BY LUT" })).getByRole("link", { name: "CC-BY-4.0" }))
       .toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
-    expect(within(screen.getByRole("region", { name: "Lumina LUT" })).getByRole("link", { name: "Lumina 数据使用协议 1.0" }))
-      .toHaveAttribute("href", "/data-license.html");
+    const lumina = within(screen.getByRole("region", { name: "Lumina LUT" }));
+    expect(lumina.getByRole("button", { name: "Lumina 数据使用协议 1.0" }))
+      .toHaveAttribute("aria-haspopup", "dialog");
+    expect(lumina.queryByRole("link")).toBeNull();
   });
 
   it("adapts material color details and LUT slot details without changing slot order", () => {

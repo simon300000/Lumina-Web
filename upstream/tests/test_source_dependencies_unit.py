@@ -22,19 +22,27 @@ def runtime(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
 
     requirements = tmp_path / "requirements.txt"
     requirements.write_text(
-        "--only-binary=fatcat-metadata,neroued-3mf,lumina-svg-core,neroued-vectorizer\n"
+        "--only-binary=fatcat-metadata,neroued-3mf,lumina-svg-core,neroued-vectorizer,lumina-kernels\n"
         "fastapi\nuvicorn\nnumpy\nPillow\npillow-heif>=0.18.0\nrawpy>=0.21.0\n"
         f"fatcat-metadata=={FATCAT_VERSION}\nneroued-3mf=={FATCAT_WRITER_VERSION}\n"
-        "lumina-svg-core==0.3.5\nneroued-vectorizer>=0.1.1\n",
+        "lumina-svg-core==0.3.6\nneroued-vectorizer>=0.3.0\nlumina-kernels==0.1.1\n",
         encoding="utf-8",
     )
     monkeypatch.setattr(source_dependencies, "REQUIREMENTS", requirements)
-    monkeypatch.setattr(source_dependencies.sys, "platform", "linux")
+    # Keep cross-platform simulation local to the dependency checker. Other
+    # libraries cache the host platform, and pytest swaps stderr during tests.
+    class CheckerSys:
+        platform = "linux"
+
+        def __getattr__(self, name: str):
+            return getattr(sys, name)
+
+    monkeypatch.setattr(source_dependencies, "sys", CheckerSys())
     versions = {
         "fastapi": "0.115.0", "uvicorn": "0.35.0", "numpy": "2.2.0",
         "Pillow": "11.0.0", "fatcat-metadata": FATCAT_VERSION,
-        "neroued-3mf": FATCAT_WRITER_VERSION, "lumina-svg-core": "0.3.5",
-        "neroued-vectorizer": "0.1.1",
+        "neroued-3mf": FATCAT_WRITER_VERSION, "lumina-svg-core": "0.3.6",
+        "neroued-vectorizer": "0.3.0", "lumina-kernels": "0.1.1",
     }
 
     def version(name: str) -> str:
@@ -60,6 +68,9 @@ def runtime(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
         "neroued_3mf": SimpleNamespace(),
         "lumina_svg_core": SimpleNamespace(),
         "neroued_vectorizer": SimpleNamespace(),
+        "lumina_kernels": SimpleNamespace(
+            trace_mask=lambda: None, rasterize_touched=lambda: None, project_plate=lambda: None,
+        ),
     }
     original_import = importlib.import_module
 
@@ -73,6 +84,13 @@ def runtime(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
 
     monkeypatch.setattr(importlib, "import_module", import_module)
     return source_dependencies, versions, modules
+
+
+@pytest.mark.parametrize("name", ["trace_mask", "rasterize_touched", "project_plate"])
+def test_missing_preview_kernel_reports_the_entry_point(runtime, name) -> None:
+    checker, _, modules = runtime
+    delattr(modules["lumina_kernels"], name)
+    assert checker.check_backend_dependencies() == [f"lumina-kernels: missing entry point {name}"]
 
 
 def test_optional_image_decoders_do_not_block_source_startup(runtime) -> None:
@@ -121,7 +139,7 @@ def test_old_fatcat_reports_required_and_installed_versions(runtime) -> None:
 @pytest.mark.parametrize(
     "requirement, distribution, installed",
     [
-        ("neroued-vectorizer>=0.1.1", "neroued-vectorizer", "0.0.1"),
+        ("neroued-vectorizer>=0.3.0", "neroued-vectorizer", "0.2.0"),
         ("shapely>=2.1.0", "shapely", "1.8.5"),
         ("cryptography>=44.0.0,<46.0.0", "cryptography", "47.0.0"),
     ],
@@ -153,6 +171,7 @@ def test_windows_repair_commands_work_in_powershell(runtime, monkeypatch) -> Non
         ("lumina_svg_core", ImportError("incompatible architecture")),
         ("neroued_3mf", OSError("libstdc++.so.6: version GLIBCXX not found")),
         ("neroued_vectorizer", AttributeError("Native module was built for an incompatible NumPy ABI")),
+        ("lumina_kernels", ImportError("dlopen(_kernels.so): native extension failed to load")),
     ],
 )
 def test_installed_but_unloadable_native_modules_are_actionable(runtime, module, failure) -> None:
@@ -210,6 +229,57 @@ def test_repair_command_targets_the_actual_python_and_requirements(runtime, monk
     assert all(argument in error for argument in ("-m", "pip", "install"))
     assert "--force-reinstall" in error
     assert "Traceback" not in error
+
+
+@pytest.mark.parametrize("marked", [True, False])
+def test_broken_native_uv_environment_prints_a_project_repair(runtime, monkeypatch, capsys, marked):
+    checker, _, modules = runtime
+    project = checker.REQUIREMENTS.parent
+    (project / "pyproject.toml").touch()
+    venv = project / ".venv"
+    venv.mkdir()
+    (venv / "pyvenv.cfg").write_text("uv = 0.13.7\n" if marked else "home = python\n")
+    monkeypatch.setattr(checker.sys, "prefix", str(venv))
+    monkeypatch.delenv("VIRTUAL_ENV", raising=False)
+    if not marked:
+        monkeypatch.setattr(importlib.util, "find_spec", lambda name: None)
+    modules["fatcat_metadata_neroued"] = ImportError("incompatible architecture")
+    assert not checker.report_backend_dependencies()
+    expected = checker._repair_command(checker.check_backend_dependencies())
+    assert expected[:2] == [checker.sys.executable, "-c"]
+    assert expected[3:] == [
+        "uv", "sync", "--reinstall-package", "fatcat-metadata", "--inexact", "--project", str(project),
+    ]
+    assert checker._command(expected) in capsys.readouterr().err
+    with monkeypatch.context() as mp:
+        mp.setattr(checker, "os", SimpleNamespace(name="nt", environ={}))
+        assert not checker.report_backend_dependencies()
+        win_err = capsys.readouterr().err
+        assert checker._command(expected) in win_err
+        assert "& '" in win_err
+    modules["neroued_3mf"] = ImportError("missing binary")
+    command = checker._repair_command(checker.check_backend_dependencies())
+    assert command[:2] == [checker.sys.executable, "-c"]
+    assert command[3:] == [
+        "uv", "sync", "--reinstall", "--inexact", "--project", str(project),
+    ]
+
+
+def test_uv_repair_targets_the_launched_external_environment(runtime, monkeypatch, tmp_path) -> None:
+    checker, _, _ = runtime
+    project = checker.REQUIREMENTS.parent
+    (project / "pyproject.toml").touch()
+    external = tmp_path / "external"
+    external.mkdir()
+    (external / "pyvenv.cfg").write_text("uv = 0.13.7")
+    monkeypatch.setattr(checker.sys, "prefix", str(external))
+    monkeypatch.delenv("VIRTUAL_ENV", raising=False)
+    command = checker._repair_command(["fatcat_metadata: broken"])
+    assert command[:2] == [checker.sys.executable, "-c"]
+    assert "UV_PROJECT_ENVIRONMENT" in command[2]
+    assert command[3:] == ["uv", "sync", "--reinstall-package", "fatcat-metadata", "--inexact", "--project", str(project)]
+    monkeypatch.setenv("VIRTUAL_ENV", str(external))
+    assert checker._repair_command(["fatcat_metadata: broken"])[-1] == "--active"
 
 
 def test_unsupported_python_is_reported_before_native_import(runtime, monkeypatch) -> None:

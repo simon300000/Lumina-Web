@@ -13,7 +13,7 @@ import { TUTORIAL_STEPS } from "../data/tutorialSteps";
 import type { TutorialStep } from "../data/tutorialSteps";
 import type { ConverterSubTabId, TabId, WidgetId } from "../types/widget";
 import {
-  hasTutorialBeenOffered,
+  hasTutorialBeenCompleted,
   readTutorialWorkspaceSnapshot,
   writeTutorialProgress,
   writeTutorialWorkspaceSnapshot,
@@ -29,13 +29,21 @@ export type TutorialPhase = "idle" | "welcome" | "touring";
 /** How the tutorial was opened. 引导的打开方式。 */
 export type TutorialTrigger = "auto" | "manual";
 /** How the tutorial was skipped. 引导的跳过方式。 */
-export type TutorialSkipVia = "welcome" | "skip_button" | "escape";
+export type TutorialSkipVia = "welcome" | "skip_button" | "escape" | "escape_sequence";
 
 interface TutorialState {
   phase: TutorialPhase;
   stepIndex: number;
   trigger: TutorialTrigger;
   startedAtMs: number | null;
+  /**
+   * Session-only guard set when the user exits a failed tutorial chunk load.
+   * Stops App's `canAutoOffer` flip from immediately re-triggering first-run
+   * welcome in a loop, without persisting any fake completion record.
+   * 仅存内存的会话级防重弹标记：用户在引导分块加载失败后点击退出时置位，
+   * 阻止 canAutoOffer 翻回 true 导致死循环重弹，同时不写入任何持久化完成记录。
+   */
+  autoOfferAbortedOnLoadError: boolean;
   /** Open the welcome dialog once per device. 每台设备只自动弹出一次欢迎窗。 */
   offerFirstRun: () => void;
   startTour: (trigger: TutorialTrigger) => void;
@@ -55,6 +63,13 @@ interface TutorialState {
    * 恢复因刷新而中断的引导留下的工作区改动。
    */
   recoverInterruptedTour: () => void;
+  /**
+   * Abort tutorial cleanly when its lazy chunk fails to load: restores the
+   * user's workspace and returns to idle WITHOUT recording completion or skip.
+   */
+  abortOnLoadError: () => void;
+  /** Clear the session-only load-error abort guard (e.g. on explicit retry). */
+  clearAutoOfferAbortedOnLoadError: () => void;
 }
 
 const TOTAL_STEPS = TUTORIAL_STEPS.length;
@@ -250,26 +265,35 @@ export const useTutorialStore = create<TutorialState>()((set, get) => {
     stepIndex: 0,
     trigger: "auto",
     startedAtMs: null,
+    autoOfferAbortedOnLoadError: false,
     confirmMaterialPicker: null,
 
     offerFirstRun: () => {
-      if (get().phase !== "idle" || hasTutorialBeenOffered()) {
+      const { phase, autoOfferAbortedOnLoadError } = get();
+      if (phase !== "idle" || autoOfferAbortedOnLoadError || hasTutorialBeenCompleted()) {
         return;
       }
-      // Record the offer before any choice so closing the app mid-dialog
-      // still counts as "shown once".
-      // 在用户做选择前就记录，确保中途关闭软件也算「已弹出过一次」。
-      writeTutorialProgress("offered");
       set({ phase: "welcome", trigger: "auto", stepIndex: 0, startedAtMs: null });
       trackLuminaEvent("lumina_tutorial_offered");
     },
 
     startTour: (trigger) => {
-      if (get().phase === "touring") {
+      const current = get();
+      if (current.phase === "touring") {
+        return;
+      }
+      // Never allow a manual tour entry to overwrite an active mandatory first-run
+      // welcome, which would downgrade trigger to "manual" and permit single-Escape bypass.
+      if (current.phase === "welcome" && current.trigger === "auto" && trigger === "manual") {
         return;
       }
       captureWorkspace();
-      set({ phase: "touring", trigger, startedAtMs: Date.now() });
+      set({
+        phase: "touring",
+        trigger,
+        startedAtMs: Date.now(),
+        autoOfferAbortedOnLoadError: false,
+      });
       trackLuminaEvent("lumina_tutorial_started", { trigger });
       goToStep(0);
     },
@@ -294,24 +318,43 @@ export const useTutorialStore = create<TutorialState>()((set, get) => {
       goToStep(stepIndex - 1);
     },
 
-    skip: (via) => afterMaterialPicker(() => {
-      const { phase, stepIndex, trigger, startedAtMs } = get();
-      if (phase === "idle") {
+    skip: (via) => {
+      const current = get();
+      if (current.phase === "idle") {
         return;
       }
-      const onWelcome = phase === "welcome";
-      writeTutorialProgress("skipped");
-      trackLuminaEvent("lumina_tutorial_skipped", {
-        trigger,
-        via,
-        step_id: onWelcome ? "welcome" : (TUTORIAL_STEPS[stepIndex]?.id ?? null),
-        step_index: onWelcome ? 0 : stepIndex + 1,
-        total_steps: TOTAL_STEPS,
-        elapsed_s: elapsedSeconds(startedAtMs),
+      if (current.trigger === "auto" && via !== "escape_sequence") {
+        return;
+      }
+      afterMaterialPicker(() => {
+        const { phase, stepIndex, trigger, startedAtMs } = get();
+        if (phase === "idle") {
+          return;
+        }
+        if (trigger === "auto" && via !== "escape_sequence") {
+          return;
+        }
+        const onWelcome = phase === "welcome";
+        if (via === "escape_sequence") {
+          // Persisting completion keeps returning users from seeing the
+          // mandatory first-run guide again on the next launch.
+          // 按完成状态持久化，避免老用户下次启动再次弹出强制引导。
+          writeTutorialProgress("completed");
+        } else if (!hasTutorialBeenCompleted()) {
+          writeTutorialProgress("skipped");
+        }
+        trackLuminaEvent("lumina_tutorial_skipped", {
+          trigger,
+          via,
+          step_id: onWelcome ? "welcome" : (TUTORIAL_STEPS[stepIndex]?.id ?? null),
+          step_index: onWelcome ? 0 : stepIndex + 1,
+          total_steps: TOTAL_STEPS,
+          elapsed_s: elapsedSeconds(startedAtMs),
+        });
+        restoreWorkspace();
+        set({ phase: "idle", stepIndex: 0, startedAtMs: null });
       });
-      restoreWorkspace();
-      set({ phase: "idle", stepIndex: 0, startedAtMs: null });
-    }),
+    },
 
     finish: () => afterMaterialPicker(() => {
       const { phase, trigger, startedAtMs } = get();
@@ -352,6 +395,26 @@ export const useTutorialStore = create<TutorialState>()((set, get) => {
         return;
       }
       restoreWorkspace();
+    },
+
+    abortOnLoadError: () => {
+      if (get().phase === "idle") {
+        return;
+      }
+      restoreWorkspace();
+      set({
+        phase: "idle",
+        stepIndex: 0,
+        startedAtMs: null,
+        autoOfferAbortedOnLoadError: true,
+      });
+    },
+
+    clearAutoOfferAbortedOnLoadError: () => {
+      if (!get().autoOfferAbortedOnLoadError) {
+        return;
+      }
+      set({ autoOfferAbortedOnLoadError: false });
     },
   };
 });

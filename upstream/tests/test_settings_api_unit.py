@@ -4,13 +4,15 @@ Validates:
 - GET /api/system/settings returns defaults when file missing (Requirement 5.1, 5.2)
 - GET /api/system/settings returns correct data when file exists (Requirement 5.1)
 - POST /api/system/settings writes successfully (Requirement 5.3)
-- POST /api/system/settings returns 500 on I/O error (Requirement 5.5)
+- POST /api/system/settings classifies I/O errors and preserves existing preferences
 - GET /api/system/stats returns correct data (Requirement 6.1)
 - GET /api/system/stats returns zeros when stats file missing (Requirement 6.2)
 """
 
+import errno
 import json
 import logging
+from io import BytesIO
 from pathlib import Path
 import shutil
 import sys
@@ -18,9 +20,9 @@ from unittest.mock import patch, MagicMock
 
 import pytest
 from fastapi.testclient import TestClient
+from PIL import Image
 
 from api.app import app
-from api.routers.system import SETTINGS_SAVE_FAILED_DETAIL
 
 client: TestClient = TestClient(app)
 UNTRUSTED_ORIGIN_HEADERS = {"Origin": "https://attacker.example"}
@@ -252,7 +254,7 @@ class TestPostSettings:
         assert settings["filament_market"] == "CN"
         assert settings["language"] == "en"
 
-    def test_post_settings_success(self) -> None:
+    def test_post_settings_success(self, tmp_path: Path) -> None:
         """写入成功返回 200。"""
         payload = {
             "last_lut": "TestLUT",
@@ -265,16 +267,12 @@ class TestPostSettings:
             "nozzle_size": "0.2",
             "enable_wipe_tower_auto_placement": False,
         }
-        mock_file = MagicMock()
-        with patch("api.routers.system.SETTINGS_FILE", mock_file):
+        path = tmp_path / "user_settings.json"
+        with patch("api.routers.system.SETTINGS_FILE", path):
             response = client.post("/api/system/settings", json=payload)
-
         assert response.status_code == 200
-        data = response.json()
-        assert data["status"] == "success"
-        assert data["message"] == "Settings saved"
-        mock_file.write_text.assert_called_once()
-        written = json.loads(mock_file.write_text.call_args.args[0])
+        assert response.json() == {"status": "success", "message": "Settings saved"}
+        written = json.loads(path.read_text(encoding="utf-8"))
         assert written["device_profile_id"] == "OrcaSlicer:bbl:bambu-lab-p1s:0.2"
         assert written["enable_wipe_tower_auto_placement"] is False
 
@@ -372,30 +370,28 @@ class TestPostSettings:
         assert response.status_code == 403
         mock_file.write_text.assert_not_called()
 
-    def test_post_settings_io_error(self) -> None:
-        """I/O 错误返回 500，但不暴露本机路径或底层异常。"""
-        payload = {
-            "last_lut": "",
-            "last_modeling_mode": "high-fidelity",
-            "last_color_mode": "4-Color",
-            "last_slicer": "",
-            "palette_mode": "swatch",
-            "enable_crop_modal": True,
-            "nozzle_size": "0.4",
-        }
-        mock_file = MagicMock()
-        private_path = "/Users/min/private/user_settings.json"
-        mock_file.write_text.side_effect = OSError(
-            f"cannot write {private_path}: disk full"
-        )
-
-        with patch("api.routers.system.SETTINGS_FILE", mock_file):
-            response = client.post("/api/system/settings", json=payload)
-
-        assert response.status_code == 500
-        assert response.json()["detail"] == SETTINGS_SAVE_FAILED_DETAIL
-        assert private_path not in response.text
-        assert "disk full" not in response.text
+    @pytest.mark.parametrize(("number", "status", "code"), [
+        (errno.ENOSPC, 507, "insufficient_storage"),
+        (getattr(errno, "EDQUOT", errno.ENOSPC), 507, "insufficient_storage"),
+        (errno.EACCES, 403, "file_permission_denied"),
+        (errno.EPERM, 403, "file_permission_denied"),
+        (errno.EBUSY, 409, "file_in_use"),
+        (errno.EIO, 500, "internal_processing_error"),
+    ])
+    def test_post_settings_io_error(self, tmp_path: Path, number: int, status: int, code: str) -> None:
+        path = tmp_path / "user_settings.json"
+        original = '{"language":"en","newer_setting":true}'
+        path.write_text(original, encoding="utf-8")
+        with patch("api.routers.system.SETTINGS_FILE", path), patch(
+            "api.routers.system.os.replace", side_effect=OSError(number, "write failed", str(path)),
+        ):
+            response = client.post("/api/system/settings", json={"language": "zh"})
+        assert response.status_code == status
+        detail = response.json()["detail"]
+        assert (detail["code"], detail["stage"], detail["recoverable"]) == (code, "settings", status != 500)
+        assert str(path) not in response.text
+        assert path.read_text(encoding="utf-8") == original
+        assert list(tmp_path.iterdir()) == [path]
 
 
 # =========================================================================
@@ -683,6 +679,47 @@ class TestGetPrinters:
         assert response.status_code == 200
         assert response.content == b"fake-thumbnail"
         assert response.headers["content-type"].startswith("image/png")
+
+    def test_printer_artwork_fits_visible_pixels_without_resampling(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        original = Image.new("RGBA", (180, 180))
+        original.paste((8, 32, 64, 255), (51, 26, 124, 150))
+        original.putpixel((50, 27), (20, 30, 40, 1))
+        source = tmp_path / "printer.png"
+        original.save(source)
+        monkeypatch.setenv("LUMINA_MACHINE_REGISTRY_DIR", str(tmp_path))
+
+        url = "/api/system/machine-registry/assets/printer.png"
+        response = client.get(url, params={"trim": "true"})
+        assert response.status_code == 200
+        with Image.open(BytesIO(response.content)) as artwork:
+            assert artwork.size == (74, 124)
+            assert artwork.convert("RGBA").tobytes() == original.crop((50, 26, 124, 150)).tobytes()
+        assert client.get(url).content == source.read_bytes()
+
+    def test_bundled_picker_mappings_return_complete_visible_artwork(
+        self, monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        root = Path(__file__).resolve().parents[1] / "machine_registry"
+        monkeypatch.setenv("LUMINA_MACHINE_REGISTRY_DIR", str(root))
+        printers = client.get("/api/system/printers").json()["printers"]
+        paths = {printer["thumbnail"] for printer in printers}
+        assert paths and "" not in paths
+        for path in paths:
+            url = f"/api/system/machine-registry/assets/{path}"
+            response = client.get(url, params={"trim": "true"})
+            assert response.status_code == 200, path
+            if response.headers["content-type"].startswith("image/svg+xml"):
+                assert response.content == (root / path).read_bytes(), path
+                continue
+            with Image.open(root / path) as source, Image.open(BytesIO(response.content)) as preview:
+                original = source.convert("RGBA")
+                bounds = original.getchannel("A").getbbox()
+                assert bounds is not None, path
+                expected = original.crop(bounds)
+                assert preview.size == expected.size, path
+                assert preview.convert("RGBA").tobytes() == expected.tobytes(), path
 
     def test_machine_registry_serves_selected_device_native_bed_model(
         self,

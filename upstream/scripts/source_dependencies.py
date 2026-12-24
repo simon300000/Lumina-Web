@@ -7,6 +7,7 @@ uses packaging from requirements.txt once the environment has been installed.
 from __future__ import annotations
 
 import importlib
+import importlib.util
 import json
 import os
 import platform
@@ -25,7 +26,7 @@ REQUIREMENTS = Path(__file__).resolve().parents[1] / "requirements.txt"
 OPTIONAL_IMAGE_DECODERS = frozenset({"pillow-heif", "rawpy"})
 NATIVE_MODULES = (
     "fatcat_metadata", "fatcat_metadata_neroued", "neroued_3mf",
-    "lumina_svg_core", "neroued_vectorizer",
+    "lumina_svg_core", "neroued_vectorizer", "lumina_kernels",
 )
 
 
@@ -105,6 +106,10 @@ def check_backend_dependencies() -> list[str]:
     if issues:
         return issues
 
+    for name in ("trace_mask", "rasterize_touched", "project_plate"):
+        if not callable(getattr(modules["lumina_kernels"], name, None)):
+            issues.append(f"lumina-kernels: missing entry point {name}")
+
     adapter = modules["fatcat_metadata_neroued"]
     for name in ("apply_root_model_metadata", "apply_metadata_components"):
         if not callable(getattr(adapter, name, None)):
@@ -116,6 +121,46 @@ def check_backend_dependencies() -> list[str]:
     except (RuntimeError, FileNotFoundError) as exc:
         issues.append(f"fatcat-metadata: {exc}")
     return issues
+
+
+def _repair_command(issues: list[str]) -> list[str]:
+    project = REQUIREMENTS.parent
+    venv = Path(sys.prefix)
+    config = venv / "pyvenv.cfg"
+    try:
+        uv_created = re.search(r"(?m)^\s*uv\s*=", config.read_text(encoding="utf-8"))
+    except OSError:
+        uv_created = False
+    if (project / "pyproject.toml").is_file() and (
+        uv_created or (sys.prefix != sys.base_prefix and importlib.util.find_spec("pip") is None)
+    ):
+        package_names = {
+            issue.partition(":")[0].replace("_", "-") for issue in issues
+        }
+        # The adapter is shipped inside the fatcat-metadata wheel.
+        if "fatcat-metadata-neroued" in package_names:
+            package_names.discard("fatcat-metadata-neroued")
+            package_names.add("fatcat-metadata")
+        command = ["uv", "sync"]
+        if len(package_names) == 1:
+            command.extend(["--reinstall-package", package_names.pop()])
+        else:
+            command.append("--reinstall")
+        # Keep installed optional groups when repairing the runtime dependencies.
+        command.extend(["--inexact", "--project", str(project)])
+        if os.environ.get("VIRTUAL_ENV") and Path(os.environ["VIRTUAL_ENV"]).resolve() == venv.resolve():
+            command.append("--active")
+        else:
+            # A user can launch an external interpreter directly without activating it.
+            # Bind even project .venv interpreters when an inherited uv setting points elsewhere.
+            return [sys.executable, "-c",
+                    "import os, subprocess, sys; os.environ['UV_PROJECT_ENVIRONMENT'] = sys.prefix; "
+                    "sys.exit(subprocess.call(sys.argv[1:]))", *command]
+        return command
+    return [
+        sys.executable, "-m", "pip", "install", "--upgrade", "--force-reinstall",
+        "--no-cache-dir", "-r", str(REQUIREMENTS),
+    ]
 
 
 def report_backend_dependencies() -> bool:
@@ -131,10 +176,7 @@ def report_backend_dependencies() -> bool:
         print("Create and activate a supported Python virtual environment, then install requirements.txt.", file=sys.stderr)
         return False
     print("Install the requirements in this Python environment:", file=sys.stderr)
-    print("  " + _command([
-        sys.executable, "-m", "pip", "install", "--upgrade", "--force-reinstall",
-        "--no-cache-dir", "-r", str(REQUIREMENTS),
-    ]), file=sys.stderr)
+    print("  " + _command(_repair_command(issues)), file=sys.stderr)
     print("Supported Python/platforms and setup: README_CN.md / README.md", file=sys.stderr)
     return False
 

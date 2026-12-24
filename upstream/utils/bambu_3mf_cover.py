@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Optional, Tuple, Union
 
+import numpy as np
 from PIL import Image
 
 
@@ -33,7 +34,97 @@ __all__ = [
     "COVER_PLATE_SPECS",
     "clear_cover_thumbnail_cache",
     "build_plate_small_preview",
+    "build_empty_plate_preview",
+    "build_preview_cover_image",
+    "resolve_export_cover_source",
+    "PlatePreviewRenderer",
 ]
+
+
+class PlatePreviewRenderer:
+    """Render top and object-picking images with the native depth rasterizer.
+
+    The orthographic camera covers the printable bed, with +Y upward. Picking
+    stores model_instance.identify_id in little-endian RGB, with alpha 255;
+    all volumes of an instance share that ID. No antialiasing may blend IDs.
+    """
+
+    size = 512
+
+    def __init__(self, printable_area: list[list[float]]) -> None:
+        area = np.asarray(printable_area, dtype=np.float64)
+        if (area.ndim != 2 or area.shape[1] != 2 or len(area) < 3
+                or not np.isfinite(area).all()):
+            raise ValueError("Preview requires a finite XY printable area")
+        lower, upper = area.min(axis=0), area.max(axis=0)
+        extent = float(np.max(upper - lower))
+        if np.any(upper <= lower):
+            raise ValueError("Preview requires a non-empty printable area")
+        self._center = (lower + upper) / 2
+        self._scale = self.size / extent
+        self._depth = np.full(self.size * self.size, -np.inf)
+        self._top = np.zeros((self.size * self.size, 4), dtype=np.uint8)
+        self._pick = np.zeros_like(self._top)
+
+    def add_mesh(
+        self, vertices: np.ndarray, faces: np.ndarray, color: tuple[int, int, int],
+        identify_id: int, transform: list[float] | tuple[float, ...] | None = None,
+    ) -> None:
+        """Project actual triangles, preserving concavities, holes and occlusion."""
+        from lumina_kernels import project_plate
+
+        # Merged plates can pair float64 positions with uint32 indices. Widen
+        # indices for the double-precision overload to preserve pixel coverage.
+        raw_points = np.asarray(vertices)
+        raw_faces = np.asarray(faces)
+        if raw_points.dtype == np.float32 and raw_faces.dtype == np.uint32:
+            points = np.ascontiguousarray(raw_points)
+            face_indices = np.ascontiguousarray(raw_faces)
+        else:
+            points = np.ascontiguousarray(raw_points, dtype=np.float64)
+            face_indices = np.ascontiguousarray(raw_faces, dtype=np.int64)
+        for name, values in (("vertices", points), ("faces", face_indices)):
+            if values.size and (values.ndim != 2 or values.shape[1] != 3):
+                raise ValueError(f"Preview {name} must have shape (N, 3)")
+        if not points.size or not face_indices.size:
+            return
+        if not 0 <= identify_id <= 0xFFFFFF:
+            raise ValueError("Native picking identify_id must fit in 24 bits")
+        project_plate(
+            points,
+            face_indices,
+            color,
+            identify_id,
+            transform,
+            self._center,
+            self._scale,
+            self._depth,
+            self._top,
+            self._pick,
+        )
+
+    def images(self) -> tuple[Image.Image, Image.Image]:
+        """Return aligned RGBA images without introducing picking edge colors."""
+        return tuple(Image.fromarray(pixels.reshape(self.size, self.size, 4))
+                     for pixels in (self._top, self._pick))
+
+    def png_bytes(self) -> tuple[bytes, bytes]:
+        """Encode with fast lossless compression; no expensive optimization pass."""
+        payloads = []
+        for image in self.images():
+            buffer = io.BytesIO()
+            image.save(buffer, format="PNG", compress_level=1)
+            payloads.append(buffer.getvalue())
+        return tuple(payloads)
+
+
+@lru_cache(maxsize=1)
+def build_empty_plate_preview() -> bytes:
+    """Return an unpickable 512px PNG when bed coordinates are unavailable."""
+    image = Image.new("RGBA", (PlatePreviewRenderer.size, PlatePreviewRenderer.size))
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG", compress_level=1)
+    return buffer.getvalue()
 
 
 def build_plate_small_preview(plate_main: bytes) -> bytes:
@@ -206,6 +297,16 @@ def _composite_to_white(image: "Image.Image") -> "Image.Image":
     return image.convert("RGB")
 
 
+def render_svg_cover(source: str, target_width_mm: float = 256.0) -> Image.Image:
+    """Render the full transparent canvas within the largest plate preview size."""
+    from core.pipeline.processing_ops.svg_rasterizer import rasterize_svg
+
+    return Image.fromarray(rasterize_svg(
+        source, target_width_mm, pixels_per_mm=2.0, crop_to_content=False,
+        _min_quality_px=1, _max_longest_px=512, _cache_result=False,
+    ))
+
+
 def _decode_source(
     source: _CoverSource,
 ) -> Tuple[Optional["Image.Image"], Optional[dict]]:
@@ -243,6 +344,8 @@ def _decode_source(
                 return None, _make_warning(
                     "source_empty", f"zero-byte file: {source}"
                 )
+            if source.lower().endswith(".svg"):
+                return _composite_to_white(render_svg_cover(source)), None
             with Image.open(source) as opened:
                 opened.load()
                 if opened.width < 1 or opened.height < 1:
@@ -254,7 +357,7 @@ def _decode_source(
                 # in-memory copy first so we can release the file handle when
                 # the ``with`` block exits.
                 return _composite_to_white(opened), None
-        except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        except (OSError, ValueError, RuntimeError, ImportError, SyntaxError, Image.DecompressionBombError) as exc:
             return None, _make_warning("source_decode_error", str(exc))
         except MemoryError:
             raise
@@ -274,7 +377,7 @@ def _decode_source(
                         f"decoded size {opened.size} has zero dimension",
                     )
                 return _composite_to_white(opened), None
-        except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        except (OSError, ValueError, RuntimeError, ImportError, SyntaxError, Image.DecompressionBombError) as exc:
             return None, _make_warning("source_decode_error", str(exc))
         except MemoryError:
             raise
@@ -353,7 +456,7 @@ def _encode_png(image: "Image.Image") -> bytes:
     """
 
     buffer = io.BytesIO()
-    image.save(buffer, format="PNG", optimize=True)
+    image.save(buffer, format="PNG", compress_level=3)
     payload = buffer.getvalue()
 
     try:
@@ -462,52 +565,20 @@ def _build_cover_bundle_uncached(source: _CoverSource) -> CoverPngBundle:
         return _build_placeholder_bundle(decode_warning)
 
     try:
+        by_size: dict[tuple[int, int], bytes] = {}
+
+        def encoded(spec: CoverSpec) -> bytes:
+            size = (spec.width, spec.height)
+            if size not in by_size:
+                by_size[size] = _encode_png(_letterbox_fit(image, size))
+            return by_size[size]
+
         return CoverPngBundle(
-            thumbnail_3mf=_encode_png(
-                _letterbox_fit(
-                    image,
-                    (
-                        COVER_THUMBNAIL_SPECS[0].width,
-                        COVER_THUMBNAIL_SPECS[0].height,
-                    ),
-                )
-            ),
-            thumbnail_middle=_encode_png(
-                _letterbox_fit(
-                    image,
-                    (
-                        COVER_THUMBNAIL_SPECS[1].width,
-                        COVER_THUMBNAIL_SPECS[1].height,
-                    ),
-                )
-            ),
-            thumbnail_small=_encode_png(
-                _letterbox_fit(
-                    image,
-                    (
-                        COVER_THUMBNAIL_SPECS[2].width,
-                        COVER_THUMBNAIL_SPECS[2].height,
-                    ),
-                )
-            ),
-            plate_main=_encode_png(
-                _letterbox_fit(
-                    image,
-                    (
-                        COVER_PLATE_SPECS[0].width,
-                        COVER_PLATE_SPECS[0].height,
-                    ),
-                )
-            ),
-            plate_no_light=_encode_png(
-                _letterbox_fit(
-                    image,
-                    (
-                        COVER_PLATE_SPECS[1].width,
-                        COVER_PLATE_SPECS[1].height,
-                    ),
-                )
-            ),
+            thumbnail_3mf=encoded(COVER_THUMBNAIL_SPECS[0]),
+            thumbnail_middle=encoded(COVER_THUMBNAIL_SPECS[1]),
+            thumbnail_small=encoded(COVER_THUMBNAIL_SPECS[2]),
+            plate_main=encoded(COVER_PLATE_SPECS[0]),
+            plate_no_light=encoded(COVER_PLATE_SPECS[1]),
             is_placeholder=False,
             warning=None,
         )
@@ -525,6 +596,82 @@ def _build_cover_bundle_uncached(source: _CoverSource) -> CoverPngBundle:
 # ---------------------------------------------------------------------------
 # Public builder
 # ---------------------------------------------------------------------------
+
+
+def build_preview_cover_image(
+    matched_rgb: object,
+    mask_solid: object = None,
+    *,
+    max_edge: int = 1024,
+) -> Optional[Image.Image]:
+    """Build a bounded PIL cover image from Lumina's already-generated 2D preview arrays.
+
+    从 Lumina 已生成的 2D 配色预览数组（``matched_rgb`` 与可选透明掩膜 ``mask_solid``）
+    构造用于 3MF 封面的轻量化 PIL 图像，避免重复光栅化或落回未转换原图。
+    """
+
+    if matched_rgb is None:
+        return None
+    try:
+        arr = np.asarray(matched_rgb)
+    except Exception:
+        return None
+    if arr.ndim != 3 or arr.shape[0] < 1 or arr.shape[1] < 1 or arr.shape[2] not in (3, 4):
+        return None
+    if arr.dtype != np.uint8:
+        arr = np.clip(np.rint(arr), 0, 255).astype(np.uint8)
+
+    if arr.shape[2] == 4:
+        img = Image.fromarray(np.ascontiguousarray(arr), mode="RGBA")
+    else:
+        rgba = None
+        if mask_solid is not None:
+            try:
+                mask_arr = np.asarray(mask_solid)
+                if mask_arr.ndim == 2 and mask_arr.shape == arr.shape[:2]:
+                    alpha = np.where(mask_arr.astype(bool, copy=False), 255, 0).astype(np.uint8)
+                    rgba = np.empty((arr.shape[0], arr.shape[1], 4), dtype=np.uint8)
+                    rgba[:, :, :3] = arr
+                    rgba[:, :, 3] = alpha
+            except Exception:
+                rgba = None
+        if rgba is not None:
+            img = Image.fromarray(rgba, mode="RGBA")
+        else:
+            img = Image.fromarray(np.ascontiguousarray(arr), mode="RGB")
+
+    if max_edge > 0 and max(img.size) > max_edge:
+        img.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
+    return img
+
+
+def resolve_export_cover_source(
+    ctx: dict,
+    *,
+    piece_path: object = None,
+) -> Union[str, bytes, Image.Image, None]:
+    """Resolve the 3MF cover source, preferring Lumina's 2D color-matched preview.
+
+    解析 3MF 封面图源：
+    1. 拼图切片（``piece_path``）静默占位，返回 ``None``；
+    2. 调用方显式传入且不同于原图路径的自定义 ``cover_source_path`` 保持优先；
+    3. 优先直接复用管线中已生成的 2D 预览（``matched_rgb`` + ``mask_solid``）；
+    4. 缺失时平滑回退到 ``cover_source_path`` 或 ``image_path``。
+    """
+
+    if piece_path:
+        return None
+    explicit_cover = ctx.get("cover_source_path")
+    image_path = ctx.get("image_path")
+    if explicit_cover and explicit_cover != image_path:
+        return explicit_cover
+    preview_cover = build_preview_cover_image(
+        ctx.get("matched_rgb"),
+        ctx.get("mask_solid"),
+    )
+    if preview_cover is not None:
+        return preview_cover
+    return explicit_cover or image_path
 
 
 class CoverThumbnailBuilder:

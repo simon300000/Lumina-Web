@@ -10,7 +10,7 @@ from typing import NoReturn
 
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile
 
-from api.errors import to_http_exception
+from api.errors import internal_processing_error, resource_error, to_http_exception
 from core.errors import CoreError
 from api.file_bridge import UploadTooLargeError, upload_to_tempfile
 from api.schemas.single_stage import (
@@ -75,6 +75,16 @@ def _raise_material_sync_error(
     detail: object,
     **fields: object,
 ) -> NoReturn:
+    mapped = resource_error(exc, "material_sync")
+    if mapped is None and isinstance(exc, OSError) and not isinstance(exc, FileNotFoundError):
+        mapped = internal_processing_error("material_sync")
+    if mapped is not None:
+        status_code, detail = mapped.status_code, mapped.detail
+    elif status_code in (502, 504) and isinstance(detail, str):
+        code = "material_registry_catalog_missing" if isinstance(exc, RegistryCatalogNotFoundError) else "material_registry_unavailable"
+        if isinstance(exc, (ValueError, TypeError, FileNotFoundError)):
+            code = "material_registry_package_invalid"
+        detail = {"code": code, "message": detail, "recoverable": True}
     log.warning(
         "Material sync request failed",
         extra={
@@ -427,13 +437,19 @@ async def material_sync_install_from_registry(
         )
 
     try:
+        from core.single_stage import material_sync as material_sync_module
+
+        resolved_display = material_sync_module._resolve_sync_display(
+            catalog_entry.get("display"),
+            catalog_entry.get("calibration_provenance"),
+        )
         result = await asyncio.to_thread(
             install_material_registry_package,
             package_url=str(catalog_entry.get("package_url") or ""),
             package_sha256=str(catalog_entry.get("package_sha256") or ""),
             material_id=payload.material_id,
             revision_id=payload.revision_id,
-            display=catalog_entry.get("display"),
+            display=resolved_display,
             channel=catalog_entry.get("channel"),
         )
     except CoreError as exc:

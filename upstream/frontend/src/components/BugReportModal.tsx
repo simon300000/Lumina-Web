@@ -1,3 +1,5 @@
+import { nativeFileInput } from "../integrations/electron";
+import { IssueFeedback } from "./IssueFeedback";
 import CloseButton from "./ui/CloseButton";
 import DisclosureSummary from "./ui/DisclosureSummary";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -9,6 +11,7 @@ import type { BugReportRequestPayload, BugReportResponse } from "../api/feedback
 import { trackLuminaEvent } from "../analytics/umami";
 import { useBugReportUploadStatus } from "../hooks/useBugReportUploadStatus";
 import { useI18n } from "../i18n/context";
+import { useTopModalEscape } from "../hooks/useTopModalEscape";
 import {
   collectBugReportContext,
   collectBugReportOriginalImage,
@@ -331,23 +334,10 @@ export function BugReportModal({
     resetForm();
   }, [open, presetDescription, resetForm]);
 
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        resetForm();
-        onClose();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open, onClose, resetForm]);
+  useTopModalEscape(open, () => {
+    resetForm();
+    onClose();
+  });
 
   // Freeze sources and context together when opening the report. A later
   // workflow/session cleanup must not change the data being reported.
@@ -809,8 +799,8 @@ export function BugReportModal({
                 </StatusBanner>
               )}
 
-              {(upload.status === "failed" || upload.status === "disabled") &&
-                submittedReportText && (
+              {upload.status === "disabled" && <IssueFeedback />}
+              {upload.status === "failed" && submittedReportText && (
                 <div
                   className="space-y-3 rounded-[18px] border px-4 py-3"
                   style={{
@@ -998,6 +988,7 @@ export function BugReportModal({
                 <input
                   id="bug-report-screenshot"
                   type="file"
+                  onClick={nativeFileInput("import_image")}
                   accept="image/png,image/jpeg,image/webp,image/gif"
                   onChange={handleScreenshotChange}
                   className={workstationInputClass}

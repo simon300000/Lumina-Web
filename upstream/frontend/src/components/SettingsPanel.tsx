@@ -10,7 +10,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect, useCallback } from "react";
 import { useI18n } from "../i18n/context";
 import { apiErrorToVisibleMessage } from "../api/client";
-import { clearCache, getMachineRegistryAssetUrl, getPrinters, getSlicers } from "../api/system";
+import { clearCache, getPrinters, getSlicers } from "../api/system";
 import {
   MATERIAL_DELTA_E00_TOLERANCE_MAX,
   MATERIAL_DELTA_E00_TOLERANCE_MIN,
@@ -50,12 +50,17 @@ import Slider from "./ui/Slider";
 import Switch from "./ui/Switch";
 import SlicerLogo from "./slicer/SlicerLogo";
 import MachineSelectionDialog from "./settings/MachineSelectionDialog";
+import PrinterThumbnail from "./settings/PrinterThumbnail";
 import BuildPlateSelector from "./settings/BuildPlateSelector";
 import Custom3mfTemplateSettings from "./settings/Custom3mfTemplateSettings";
 import GeneratedFileDirectorySetting from "./settings/GeneratedFileDirectorySetting";
 import HeaderNavAlignmentSetting from "./settings/HeaderNavAlignmentSetting";
 import InterfaceScaleSetting from "./settings/InterfaceScaleSetting";
 import SvgHoleCompensationSettings from "./sections/SvgHoleCompensationSettings";
+import {
+  formatPrintProcessSourceLabel,
+  usePrintPreviewProcess,
+} from "../hooks/usePrintPreviewProcess";
 import SettingsCategoryNav, {
   type SettingsCategory,
   type SettingsCategoryId,
@@ -180,6 +185,13 @@ export default function SettingsPanel() {
   const setEnableSmoothVectorPreview = useSettingsStore(
     (s) => s.setEnableSmoothVectorPreview,
   );
+  const enablePrintResolutionPreview = useSettingsStore(
+    (s) => s.enablePrintResolutionPreview,
+  );
+  const setEnablePrintResolutionPreview = useSettingsStore(
+    (s) => s.setEnablePrintResolutionPreview,
+  );
+  const printPreviewProcess = usePrintPreviewProcess();
   const preserveUploadFilenameFor3mf = useSettingsStore(
     (s) => s.preserveUploadFilenameFor3mf,
   );
@@ -333,7 +345,7 @@ export default function SettingsPanel() {
     ) ?? null;
   const selectedSlicer =
     slicers.find((slicer) => slicer.id === resolvedSlicerSoftware) ?? null;
-  const selectedPrinterThumbnailUrl = getMachineRegistryAssetUrl(selectedPrinter?.thumbnail);
+  const selectedPrinterThumbnail = selectedPrinter?.thumbnail?.trim();
   const availableBuildPlates = selectedDeviceProfile?.build_plates ?? [];
   const buildPlateSelection = resolveBuildPlateSelection(
     selectedDeviceProfile?.machine_profile_id ?? "",
@@ -688,18 +700,16 @@ export default function SettingsPanel() {
               >
                 <div className="flex min-w-0 items-center gap-4">
                   <div
-                    className={`flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden ${
-                      selectedPrinterThumbnailUrl
+                    className={`flex size-24 shrink-0 items-center justify-center ${
+                      selectedPrinterThumbnail
                         ? "rounded-none bg-transparent"
                         : "rounded-[8px] bg-[var(--surface-card)]"
                     }`}
                   >
-                    {selectedPrinterThumbnailUrl ? (
-                      <img
-                        src={selectedPrinterThumbnailUrl}
+                    {selectedPrinterThumbnail ? (
+                      <PrinterThumbnail
+                        path={selectedPrinterThumbnail}
                         alt={selectedPrinter?.display_name ?? ""}
-                        className="h-full w-full object-contain p-0"
-                        loading="lazy"
                       />
                     ) : (
                       <span className="text-sm font-semibold text-slate-400 dark:text-slate-500">
@@ -1186,6 +1196,39 @@ export default function SettingsPanel() {
                   onChange={setEnableSmoothVectorPreview}
                   ariaLabel={t("settings.smooth_vector_preview_heading")}
                 />
+              </div>
+
+              <div
+                data-testid="settings-print-resolution-preview-section"
+                className="flex flex-col gap-2 border-t panel-divider pt-5"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <h3 className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                        {t("settings.print_resolution_preview_heading")}
+                      </h3>
+                      <HelpDot
+                        title={t("settings.print_resolution_preview_heading")}
+                        description={`${t("settings.print_resolution_preview_description")}\n\n${t("settings.print_resolution_preview_hint")}`}
+                        ariaLabel={t("settings.print_resolution_preview_help_aria")}
+                      />
+                    </div>
+                  </div>
+                  <Switch
+                    checked={enablePrintResolutionPreview}
+                    onChange={setEnablePrintResolutionPreview}
+                    ariaLabel={t("settings.print_resolution_preview_heading")}
+                  />
+                </div>
+                {enablePrintResolutionPreview && (
+                  <p
+                    data-testid="settings-print-resolution-process-source"
+                    className="text-xs leading-5 text-slate-500 dark:text-slate-400"
+                  >
+                    {formatPrintProcessSourceLabel(printPreviewProcess, t)}
+                  </p>
+                )}
               </div>
             </section>
           )}

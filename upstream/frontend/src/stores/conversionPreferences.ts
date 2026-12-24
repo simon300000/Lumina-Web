@@ -1,11 +1,16 @@
 import { StructureMode } from "../api/types";
+import {
+  MAX_COATING_HEIGHT_MM,
+  MIN_COATING_HEIGHT_MM,
+  normalizeCoatingHeightMm,
+} from "../constants/coating";
 import type { ConverterState, ConverterActions } from "./converter/types";
 
 export const PRESET_OPTION_KEYS = {
   advanced: ["enable_cleanup", "separate_backing", "backingOutput", "use_lut_constrained",
     "auto_dynamic_range", "high_precision_3d_preview", "hue_enable", "chroma_gate", "quantize_colors_unlocked",
     "materialLayersUnlocked"],
-  outline: ["enable_outline", "outline_width"],
+  outline: ["enable_outline", "outline_width", "outline_through_backing", "enable_inner_outline", "inner_outline_width"],
   coating: ["enable_coating", "coating_height_mm"],
 } as const;
 export type PresetOptions = Record<keyof typeof PRESET_OPTION_KEYS, boolean>;
@@ -13,7 +18,7 @@ export const DEFAULT_PRESET_OPTIONS: PresetOptions = { advanced: false, outline:
 type OptionalParameterKey = typeof PRESET_OPTION_KEYS[keyof typeof PRESET_OPTION_KEYS][number];
 
 export type ConversionParameters = Pick<ConverterState,
-  "source_version" | "structure_mode" | "base_spacer_thick" |
+  "source_version" | "face_orientation" | "structure_mode" | "base_spacer_thick" |
   "backing_infill_density_percent" | "selectedMaterialDirNames" |
   "materialBackingMaterialDirName" | "materialLayerCount" |
   "materialLayerHeightMm" | "materialDynamicLayerCountEnabled" |
@@ -70,6 +75,7 @@ export function captureConversionParameters(state: ConverterState): ConversionPa
   return {
     source_version: state.source_version,
     structure_mode: state.structure_mode,
+    face_orientation: state.face_orientation,
     size_axis: "long_edge",
     size_mm: Math.max(state.target_width_mm, state.target_height_mm),
     base_spacer_thick: state.base_spacer_thick,
@@ -93,8 +99,11 @@ export function captureConversionParameters(state: ConverterState): ConversionPa
     materialLayersUnlocked: state.materialLayersUnlocked,
     enable_outline: state.enable_outline,
     outline_width: state.outline_width,
+    outline_through_backing: state.outline_through_backing,
+    enable_inner_outline: state.enable_inner_outline,
+    inner_outline_width: state.inner_outline_width,
     enable_coating: state.enable_coating,
-    coating_height_mm: state.coating_height_mm,
+    coating_height_mm: normalizeCoatingHeightMm(state.coating_height_mm),
     lut_names: state.lut_names,
     selectedNativeBrandKey: state.selectedNativeBrandKey,
     selectedNativeDbNames: state.selectedNativeDbNames,
@@ -120,16 +129,17 @@ function normalizeParameters(value: unknown): ConversionParameters | null {
       ![p.materialLayerCount, p.materialMinLayerCount, p.materialMaxLayerCount].every(Number.isInteger) ||
       Number(p.materialMinLayerCount) > Number(p.materialMaxLayerCount) ||
       typeof p.largeFormatEnabled !== "boolean" || !number("tileWidthMm", 50) || !number("tileHeightMm", 50) ||
-      (p.coating_height_mm !== undefined && !number("coating_height_mm", 0.04, 0.12)) ||
+      (p.coating_height_mm !== undefined && !number("coating_height_mm", MIN_COATING_HEIGHT_MM, MAX_COATING_HEIGHT_MM)) ||
       typeof p.materialDynamicLayerCountEnabled !== "boolean" || (p.enable_coating !== undefined && typeof p.enable_coating !== "boolean") ||
       !strings("selectedMaterialDirNames") || !strings("lut_names") || !strings("selectedNativeDbNames") ||
       typeof p.selectedNativeBrandKey !== "string" ||
       !(p.materialBackingMaterialDirName === null || typeof p.materialBackingMaterialDirName === "string")) return null;
   const booleans = ["enable_cleanup", "separate_backing", "use_lut_constrained", "auto_dynamic_range",
-    "high_precision_3d_preview", "hue_enable", "quantize_colors_unlocked", "materialLayersUnlocked", "enable_outline"];
+    "high_precision_3d_preview", "hue_enable", "quantize_colors_unlocked", "materialLayersUnlocked", "enable_outline", "outline_through_backing", "enable_inner_outline"];
   if (booleans.some(key => p[key] !== undefined && typeof p[key] !== "boolean") ||
       (p.backingOutput !== undefined && p.backingOutput !== "same_project" && p.backingOutput !== "separate_project") ||
       (p.chroma_gate !== undefined && !number("chroma_gate", 0, 50)) ||
+      (p.inner_outline_width !== undefined && !number("inner_outline_width", 0.5, 10)) ||
       (p.outline_width !== undefined && !number("outline_width", 0.5, 10))) return null;
   // Build a whitelist; never restore sessions, resource URLs, images, or edits.
   const keys: Array<keyof ConversionParameters> = ["source_version", "structure_mode", "size_axis", "size_mm",
@@ -140,8 +150,12 @@ function normalizeParameters(value: unknown): ConversionParameters | null {
     "largeFormatEnabled", "tileWidthMm", "tileHeightMm",
     ...PRESET_OPTION_KEYS.advanced, ...PRESET_OPTION_KEYS.outline];
   // Older records contain only one dimension, so retain its value as the long edge.
-  return { ...Object.fromEntries(keys.filter(key => p[key] !== undefined).map(key => [key, Array.isArray(p[key]) ? [...p[key]] : p[key]])),
-    size_axis: "long_edge" } as ConversionParameters;
+  const normalized = { ...Object.fromEntries(keys.filter(key => p[key] !== undefined).map(key => [key, Array.isArray(p[key]) ? [...p[key]] : p[key]])),
+    face_orientation: p.face_orientation === "up" ? "up" : "down", size_axis: "long_edge" } as ConversionParameters;
+  if (normalized.coating_height_mm !== undefined) {
+    normalized.coating_height_mm = normalizeCoatingHeightMm(normalized.coating_height_mm);
+  }
+  return normalized;
 }
 
 export function normalizeConversionPreferences(value: unknown): ConversionPreferences {
@@ -184,6 +198,7 @@ export function applyConversionParameters(getState: () => ConverterState & Conve
   if (getState().materialDynamicLayerCountEnabled !== p.materialDynamicLayerCountEnabled) state.setMaterialDynamicLayerCountEnabled(p.materialDynamicLayerCountEnabled);
   if (getState().base_spacer_thick !== p.base_spacer_thick) state.setSpacerThick(p.base_spacer_thick);
   if (getState().backing_infill_density_percent !== p.backing_infill_density_percent) state.setBackingInfillDensityPercent(p.backing_infill_density_percent);
+  if (getState().face_orientation !== p.face_orientation) state.setFaceOrientation(p.face_orientation ?? "down");
   if (getState().structure_mode !== p.structure_mode) state.setStructureMode(p.structure_mode);
   if (p.enable_coating !== undefined && getState().enable_coating !== p.enable_coating) state.setEnableCoating(p.enable_coating);
   if (p.coating_height_mm !== undefined && getState().coating_height_mm !== p.coating_height_mm) state.setCoatingHeightMm(p.coating_height_mm);
@@ -200,7 +215,15 @@ export function applyConversionParameters(getState: () => ConverterState & Conve
   if (p.chroma_gate !== undefined && getState().chroma_gate !== p.chroma_gate) state.setChromaGate(p.chroma_gate);
   if (p.quantize_colors_unlocked !== undefined && getState().quantize_colors_unlocked !== p.quantize_colors_unlocked) state.setQuantizeColorsUnlocked(p.quantize_colors_unlocked);
   if (p.enable_outline !== undefined && getState().enable_outline !== p.enable_outline) state.setEnableOutline(p.enable_outline);
+  if ((p.outline_through_backing !== undefined || p.enable_outline !== undefined) &&
+      getState().outline_through_backing !== (p.outline_through_backing ?? false)) {
+    state.setOutlineThroughBacking(p.outline_through_backing ?? false);
+  }
   if (p.outline_width !== undefined && getState().outline_width !== p.outline_width) state.setOutlineWidth(p.outline_width);
+  const innerEnabled = p.enable_inner_outline ?? p.enable_outline;
+  const innerWidth = p.inner_outline_width ?? p.outline_width;
+  if (innerEnabled !== undefined && getState().enable_inner_outline !== innerEnabled) state.setEnableInnerOutline(innerEnabled);
+  if (innerWidth !== undefined && getState().inner_outline_width !== innerWidth) state.setInnerOutlineWidth(innerWidth);
   const ratio = getState().aspectRatio;
   if (ratio !== null && ratio < 1) state.setTargetHeightMm(p.size_mm);
   else state.setTargetWidthMm(p.size_mm);
