@@ -137,7 +137,7 @@ describe("native SVG adapter", () => {
     await expect(loadNativeModule(0)).rejects.toThrow(RangeError);
     const native = await loadNativeModule(2);
     expect(native).not.toBeNull();
-    expect(nativeRuntimeIdentity(native)).toEqual(["native", "0.3.5", 4]);
+    expect(nativeRuntimeIdentity(native)).toEqual(["native", "0.3.6", 4]);
     expect(nativeBuildIdentity(native)).toBe(svgCore.svgCoreBuildIdentity());
   });
 
