@@ -58,6 +58,19 @@ async function deleteOldAppFiles({ files }: AppManifest): Promise<void> {
   for (const request of await cache.keys()) if (!current.has(request.url)) await cache.delete(request);
 }
 
+/** Files that are being added to the cache. */
+const adding = new Map<string, Promise<void>>();
+
+/**
+ * Add a file to the cache, but only once at a time. WebKit checks for an existing entry before it waits for the
+ * disk, so two `put` calls for the same new file at the same time leave two entries.
+ */
+function addToCache(cache: Cache, key: string, response: Response): Promise<void> {
+  const added = adding.get(key) ?? cache.put(key, response).catch(() => undefined).finally(() => adding.delete(key));
+  adding.set(key, added);
+  return added;
+}
+
 async function appFile(path: string, integrity: string, event: FetchEvent): Promise<Response> {
   const cache = await caches.open(CACHE_NAME);
   const key = cacheKey(path, integrity);
@@ -82,7 +95,7 @@ async function appFile(path: string, integrity: string, event: FetchEvent): Prom
     return fetch(path);
   }
   if (response.ok) {
-    event.waitUntil(cache.put(key, response.clone()).catch(() => undefined));
+    event.waitUntil(addToCache(cache, key, response.clone()));
   }
   return response;
 }
