@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// C ABI for resvg_py.svg_to_bytes(svg_path=..., width=..., dpi=96). Follows src/rust/lib.rs of resvg-py
+// C ABI for resvg_py.svg_to_bytes(svg_path=..., width=..., dpi=96, shape_rendering=...). Follows src/rust/lib.rs of resvg-py
 // 0.5.0 (MIT, see licenses/resvg-py-MIT.txt) with its default values on macOS. It takes the file content
 // and returns the RGBA pixels that Pillow reads from the PNG.
 use resvg::tiny_skia::{Pixmap, Transform};
-use resvg::usvg::{self, Options, Size, Tree, fontdb};
+use resvg::usvg::{self, Options, ShapeRendering, Size, Tree, fontdb};
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -114,7 +114,8 @@ pub extern "C" fn rs_output_size(job: &Job) -> usize {
 }
 
 /// Renders the file. 0: pixels, 1: ValueError with the message in the output. `has_text` is set to 1 if
-/// resvg-py would have loaded the system fonts. `path` only appears in messages.
+/// resvg-py would have loaded the system fonts. `path` only appears in messages. `crisp_edges` is
+/// shape_rendering="crisp_edges"; without it shapes keep the default, geometric_precision.
 ///
 /// # Safety
 /// The pointers must be valid for their sizes.
@@ -127,11 +128,12 @@ pub unsafe extern "C" fn rs_render(
     path_size: usize,
     width: u32,
     has_text: &mut u32,
+    crisp_edges: bool,
 ) -> u32 {
     let svg = unsafe { std::slice::from_raw_parts(svg, svg_size) };
     let path = String::from_utf8_lossy(unsafe { std::slice::from_raw_parts(path, path_size) });
     *has_text = 0;
-    match render(job, svg, &path, width, has_text) {
+    match render(job, svg, &path, width, has_text, crisp_edges) {
         Ok(()) => 0,
         Err(message) => {
             job.output = message.into_bytes();
@@ -140,7 +142,14 @@ pub unsafe extern "C" fn rs_render(
     }
 }
 
-fn render(job: &mut Job, svg: &[u8], path: &str, width: u32, has_text: &mut u32) -> Result<(), String> {
+fn render(
+    job: &mut Job,
+    svg: &[u8],
+    path: &str,
+    width: u32,
+    has_text: &mut u32,
+    crisp_edges: bool,
+) -> Result<(), String> {
     let unpacked;
     let mut data = svg;
     if data.starts_with(&[0x1f, 0x8b]) {
@@ -162,6 +171,7 @@ fn render(job: &mut Job, svg: &[u8], path: &str, width: u32, has_text: &mut u32)
         font_size: 16.0,
         languages: vec![],
         style_sheet: Some(String::new()),
+        shape_rendering: if crisp_edges { ShapeRendering::CrispEdges } else { ShapeRendering::GeometricPrecision },
         default_size: Size::from_wh(width as f32, 100.0).ok_or("Failed to build a size from 'width'")?,
         ..Options::default()
     };

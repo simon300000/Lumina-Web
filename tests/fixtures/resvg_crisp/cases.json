@@ -1,0 +1,458 @@
+[
+ {
+  "file": "common/svg/basic_shapes.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a0"
+ },
+ {
+  "file": "common/svg/basic_shapes.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a1"
+ },
+ {
+  "file": "common/svg/basic_shapes.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a2"
+ },
+ {
+  "file": "common/svg/basic_shapes.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a3"
+ },
+ {
+  "file": "common/svg/clip_path.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a4"
+ },
+ {
+  "file": "common/svg/clip_path.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a5"
+ },
+ {
+  "file": "common/svg/clip_path.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a6"
+ },
+ {
+  "file": "common/svg/clip_path.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a7"
+ },
+ {
+  "file": "common/svg/css.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a8"
+ },
+ {
+  "file": "common/svg/css.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a9"
+ },
+ {
+  "file": "common/svg/css.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a10"
+ },
+ {
+  "file": "common/svg/css.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a11"
+ },
+ {
+  "file": "common/svg/empty.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a12"
+ },
+ {
+  "file": "common/svg/empty.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a13"
+ },
+ {
+  "file": "common/svg/empty.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a14"
+ },
+ {
+  "file": "common/svg/empty.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a15"
+ },
+ {
+  "file": "common/svg/gradient.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a16"
+ },
+ {
+  "file": "common/svg/gradient.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a17"
+ },
+ {
+  "file": "common/svg/gradient.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a18"
+ },
+ {
+  "file": "common/svg/gradient.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a19"
+ },
+ {
+  "file": "common/svg/holes.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a20"
+ },
+ {
+  "file": "common/svg/holes.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a21"
+ },
+ {
+  "file": "common/svg/holes.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a22"
+ },
+ {
+  "file": "common/svg/holes.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a23"
+ },
+ {
+  "file": "common/svg/mask_pattern.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a24"
+ },
+ {
+  "file": "common/svg/mask_pattern.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a25"
+ },
+ {
+  "file": "common/svg/mask_pattern.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a26"
+ },
+ {
+  "file": "common/svg/mask_pattern.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a27"
+ },
+ {
+  "file": "common/svg/nested_viewbox.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a28"
+ },
+ {
+  "file": "common/svg/nested_viewbox.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a29"
+ },
+ {
+  "file": "common/svg/nested_viewbox.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a30"
+ },
+ {
+  "file": "common/svg/nested_viewbox.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a31"
+ },
+ {
+  "file": "common/svg/no_fill.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a32"
+ },
+ {
+  "file": "common/svg/no_fill.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a33"
+ },
+ {
+  "file": "common/svg/no_fill.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a34"
+ },
+ {
+  "file": "common/svg/no_fill.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a35"
+ },
+ {
+  "file": "common/svg/occlusion.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a36"
+ },
+ {
+  "file": "common/svg/occlusion.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a37"
+ },
+ {
+  "file": "common/svg/occlusion.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a38"
+ },
+ {
+  "file": "common/svg/occlusion.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a39"
+ },
+ {
+  "file": "common/svg/paint_order.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a40"
+ },
+ {
+  "file": "common/svg/paint_order.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a41"
+ },
+ {
+  "file": "common/svg/paint_order.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a42"
+ },
+ {
+  "file": "common/svg/paint_order.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a43"
+ },
+ {
+  "file": "common/svg/short_arcs.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a44"
+ },
+ {
+  "file": "common/svg/short_arcs.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a45"
+ },
+ {
+  "file": "common/svg/short_arcs.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a46"
+ },
+ {
+  "file": "common/svg/short_arcs.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a47"
+ },
+ {
+  "file": "common/svg/strokes.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a48"
+ },
+ {
+  "file": "common/svg/strokes.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a49"
+ },
+ {
+  "file": "common/svg/strokes.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a50"
+ },
+ {
+  "file": "common/svg/strokes.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a51"
+ },
+ {
+  "file": "common/svg/touching.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a52"
+ },
+ {
+  "file": "common/svg/touching.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a53"
+ },
+ {
+  "file": "common/svg/touching.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a54"
+ },
+ {
+  "file": "common/svg/touching.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a55"
+ },
+ {
+  "file": "common/svg/use_transform.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a56"
+ },
+ {
+  "file": "common/svg/use_transform.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a57"
+ },
+ {
+  "file": "common/svg/use_transform.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a58"
+ },
+ {
+  "file": "common/svg/use_transform.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a59"
+ },
+ {
+  "file": "resvg_crisp/diagonal.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a60"
+ },
+ {
+  "file": "resvg_crisp/diagonal.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a61"
+ },
+ {
+  "file": "resvg_crisp/diagonal.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a62"
+ },
+ {
+  "file": "resvg_crisp/diagonal.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a63"
+ },
+ {
+  "file": "resvg_crisp/thin.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a64"
+ },
+ {
+  "file": "resvg_crisp/thin.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a65"
+ },
+ {
+  "file": "resvg_crisp/thin.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a66"
+ },
+ {
+  "file": "resvg_crisp/thin.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a67"
+ },
+ {
+  "file": "resvg_crisp/alpha.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a68"
+ },
+ {
+  "file": "resvg_crisp/alpha.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a69"
+ },
+ {
+  "file": "resvg_crisp/alpha.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a70"
+ },
+ {
+  "file": "resvg_crisp/alpha.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a71"
+ },
+ {
+  "file": "resvg_crisp/own_attribute.svg",
+  "width": 64,
+  "shape_rendering": "crisp_edges",
+  "array": "a72"
+ },
+ {
+  "file": "resvg_crisp/own_attribute.svg",
+  "width": 64,
+  "shape_rendering": null,
+  "array": "a73"
+ },
+ {
+  "file": "resvg_crisp/own_attribute.svg",
+  "width": 201,
+  "shape_rendering": "crisp_edges",
+  "array": "a74"
+ },
+ {
+  "file": "resvg_crisp/own_attribute.svg",
+  "width": 201,
+  "shape_rendering": null,
+  "array": "a75"
+ }
+]
