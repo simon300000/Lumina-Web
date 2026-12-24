@@ -183,8 +183,16 @@ export const test = siteTest.extend<{ externalRequests: string[] }, { localProxy
   },
 });
 
-/** Open the app and wait for the main interface. */
-export async function openApp(page: Page, site: Site): Promise<void> {
+/**
+ * Open the app and wait for the main interface. The beginner tutorial counts as completed: on a first visit it
+ * covers the page after the announcement and cannot be skipped. `tutorial.spec.ts` tests it with `firstVisit`.
+ */
+export async function openApp(page: Page, site: Site, { firstVisit = false } = {}): Promise<void> {
+  if (!firstVisit) {
+    await page.addInitScript(() => {
+      localStorage.setItem("lumina-beginner-tutorial", JSON.stringify({ outcome: "completed", updatedAt: "" }));
+    });
+  }
   await page.goto(site.url);
   await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
   await page.waitForFunction(() => window.crossOriginIsolated && navigator.serviceWorker.controller !== null);

@@ -40,7 +40,6 @@ test("a project is saved as .lum and opened again with its LUT", async ({ page, 
   await openApp(page, site);
   await page.getByRole("button", { name: "知道了" }).click();
   await dismissErrors(page);
-  await page.getByRole("button", { name: "跳过", exact: true }).click();
 
   await page.getByRole("button", { name: "LUT管理" }).click();
   await page.locator("input[type=file][accept*='.npy']")
@@ -76,10 +75,8 @@ test("a project is saved as .lum and opened again with its LUT", async ({ page, 
   await page.reload();
   await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
   await dismissErrors(page);
-  for (const name of ["知道了", "跳过"]) {
-    const button = page.getByRole("button", { name, exact: true });
-    if (await button.isVisible().catch(() => false)) await button.click();
-  }
+  const announcement = page.getByRole("button", { name: "知道了", exact: true });
+  if (await announcement.isVisible().catch(() => false)) await announcement.click();
   const chooser = page.waitForEvent("filechooser");
   await page.getByTestId("project-bar").getByRole("button", { name: "打开", exact: true }).click();
   await (await chooser).setFiles(path);
