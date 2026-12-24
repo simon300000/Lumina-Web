@@ -28,6 +28,7 @@ import {
   initGeos,
   unionAll,
 } from "../wasm/geos.ts";
+import { PrinterConfig } from "../config/printer_config.ts";
 import { initImageCodec } from "../wasm/imagecodec.ts";
 import { type OpenCV, loadOpenCV } from "../wasm/opencv.ts";
 
@@ -1327,4 +1328,12 @@ function minNeckPixels(config: PuzzleLayoutConfig): number {
   const pxPerMmY = config.heightPx / pyMax(config.totalHeightMm, 1e-6);
   const pxPerMm = pyMin(pxPerMmX, pxPerMmY);
   return pyMax(1.0, config.minNeckWidthMm * pxPerMm);
+}
+
+export const HIGH_FIDELITY_PIXELS_PER_MM = 10.0;
+
+/** The size in mm of one pixel in the mesh of a puzzle piece (`puzzle_piece_pixel_scale` @ e31d78c8). */
+export function puzzlePiecePixelScale(modelingMode: unknown = "high-fidelity", materialSource: unknown = null): number {
+  if (modelingMode === "pixel" && materialSource !== "material_archive") return PrinterConfig.NOZZLE_WIDTH;
+  return 1.0 / HIGH_FIDELITY_PIXELS_PER_MM;
 }

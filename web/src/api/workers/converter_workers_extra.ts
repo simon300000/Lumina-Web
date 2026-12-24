@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/workers/converter_workers.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/workers/converter_workers.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // The puzzle and large-format paths of converter_workers.py:
@@ -36,7 +36,7 @@ import {
 import { isException } from "../../core/vector_engine/legacy_support";
 import { BrokenProcessPool } from "../../engine/compute_client";
 import { TaskCancelled } from "../../core/task_cancellation";
-import { formatGeneral, pyBool, pyFloatValue, pyIntNumber, pyRound, pyRoundInt, pyStr } from "../../lib/py_builtins";
+import { pyBool, pyFloatValue, pyIntNumber, pyRound, pyRoundInt, pyStr } from "../../lib/py_builtins";
 import { pyFloat, pyJsonDumps } from "../../lib/python_json";
 import { openZipFile, ZipFileWriter } from "../../lib/zip_file";
 import {
@@ -46,7 +46,7 @@ import { readMergeSourceInfo } from "../../utils/merged_bambu_3mf_writer";
 import { initGeos } from "../../wasm/geos";
 import { initEarcut } from "../../wasm/earcut";
 import { loadOpenCV } from "../../wasm/opencv";
-import { initImageCodec, openImageAsync } from "../../lib/pillow_open";
+import { initImageCodec } from "../../lib/pillow_open";
 import { Image } from "../../lib/pillow_image";
 import { encodePng } from "../../lib/pillow_png";
 import { type NpyArray, loadNpy } from "../../lib/npy";
@@ -64,18 +64,23 @@ import {
   buildVectorProcessor, resolveVectorLayerHeightMm, styleVectorOutline,
   updateBambuBaseLayerCtxForVector,
 } from "../../core/pipeline/vector_branch";
-import { resolveCoatingHeightMm } from "../../core/print_layers";
+import { outlineWidths } from "../../core/outline_geometry";
+import { resolveCoatingHeightMm, resolveExportPlan } from "../../core/print_layers";
 import { loadRecipeOverrideMasks } from "../../core/recipe_override_masks";
 import { initLegacySvg } from "../../core/vector_engine/legacy_entry";
 import { applyMatchedRgbOverridesToAnalysis } from "../../core/vector_engine/matched_rgb_overrides";
-import { buildMesh, concatenateMeshesFast } from "../../core/vector_engine/mesh";
+import { flatPrintLayers } from "../../core/vector_engine/analysis";
+import {
+  type ReliefShape, buildMesh, concatenateMeshesFast, prepareReliefRuns, reliefFrameBands,
+} from "../../core/vector_engine/mesh";
+import { MASK_SUPERSAMPLE } from "../../core/vector_engine/preview_cache";
 import { applyRecipeOverridesToAnalysis } from "../../core/vector_engine/recipe_overrides";
 import {
   type SlicedVectorTile, formatLargeFormatTileLabel, resolveLargeFormatGridShape, sliceVectorAnalysisIntoTiles,
 } from "../../core/vector_large_format";
 import { resolveStructurePlan } from "../../core/vector_structure";
 import type { LUTMetadata } from "../../config/lut_metadata";
-import { exportSceneWithBambuMetadata, readWipeTowerPlacementWarnings } from "../../utils/bambu_3mf_writer";
+import { exportSceneWithBambuMetadata, readExportWarnings } from "../../utils/bambu_3mf_writer";
 import { LUTManager } from "../../utils/lut_manager";
 import { ensureMachineRegistrySource } from "../machine_registry_source";
 import { getLogger } from "../structured_logging";
@@ -172,6 +177,12 @@ const BATCH_ITEM_DEFAULTS = {
   outline_width: 2.0,
   external_spool_material: null as string | null,
   materials_dir: null as string | null,
+  cloisonne_options: null as Record<string, unknown> | null,
+  face_orientation: null as "down" | "up" | null,
+  material_backing_material_dir_name: null as string | null,
+  outline_through_backing: false,
+  enable_inner_outline: null as boolean | null,
+  inner_outline_width: 2.0,
 };
 
 /** The arguments of `worker_batch_convert_item`, by name. */
@@ -244,6 +255,7 @@ export async function workerBatchConvertItem(
     spacer_thick: args.spacer_thick,
     backing_infill_density_percent: args.backing_infill_density_percent,
     structure_mode: args.structure_mode,
+    face_orientation: args.face_orientation,
     color_mode: args.color_mode,
     color_layers: args.color_layers,
     layer_height_mm: args.layer_height_mm,
@@ -278,6 +290,7 @@ export async function workerBatchConvertItem(
     enable_wipe_tower_auto_placement: args.enable_wipe_tower_auto_placement,
     material_source: args.material_source,
     materials_dir: args.materials_dir,
+    material_backing_material_dir_name: args.material_backing_material_dir_name,
     native_filament_profiles: args.native_filament_profiles,
     selected_materials: args.selected_materials,
     material_layer_count: args.material_layer_count,
@@ -285,6 +298,7 @@ export async function workerBatchConvertItem(
     material_grid_resolution: args.material_grid_resolution,
     material_backing_material_index: args.material_backing_material_index,
     separate_backing: args.separate_backing,
+    outline_through_backing: args.outline_through_backing,
     use_lut_constrained: args.use_lut_constrained,
     auto_dynamic_range: args.auto_dynamic_range,
     high_precision_3d_preview: args.high_precision_3d_preview,
@@ -297,7 +311,11 @@ export async function workerBatchConvertItem(
     coating_material: args.coating_material,
     enable_outline: args.enable_outline,
     outline_width: args.outline_width,
+    enable_inner_outline: args.enable_inner_outline,
+    inner_outline_width: args.inner_outline_width,
+    ...args.cloisonne_options,
     batch_preview: true,
+    embed_lumina_materials_metadata: false,
   }, { context, output });
 
   // A conversion failure surfaces as no 3MF; the route records the item as failed.
@@ -343,7 +361,7 @@ export async function workerBatchConvertItem(
         });
       }
     }
-    return failedBatchItem("Cannot read the exported batch model footprint. Retry conversion.");
+    throw error;
   }
 
   const sourceFilename = baseName(imagePath) || "input.png";
@@ -576,6 +594,7 @@ export async function workerGenerateLargeFormatSvgNative(
         pixelsPerMm: matchedRgb.shape[1]! / analysisWidthMm, maxWidthPx: matchedRgb.shape[1]!, strict: true,
         preferCachedMaterialState: pyBool(workerCtx.material_dynamic_layer_count_enabled ?? false)
           && materialSource === "material_archive",
+        maskSupersample: MASK_SUPERSAMPLE,
       });
     } catch (error) {
       if (isCachedAnalysisInputError(error)) throw new CachedPreviewAnalysisError((error as Error).message);
@@ -631,18 +650,40 @@ export async function workerGenerateLargeFormatSvgNative(
     }
   }
 
-  const analysisNumLayers = Math.trunc(Number(analysis.num_layers));
+  let analysisNumLayers = Math.trunc(Number(analysis.num_layers));
   if (!Number.isFinite(analysisNumLayers)) throw new ValueError("Native SVG analysis must provide a valid num_layers value");
   if (analysisNumLayers < 0) throw new ValueError("Native SVG analysis num_layers must not be negative");
+  const enableRelief = pyBool(get(params, "enable_relief", false));
+  // One layer count for the whole model, so that the tiles are equally high.
+  if (!enableRelief) analysisNumLayers = flatPrintLayers(analysis);
   updateBambuBaseLayerCtxForVector(workerCtx, {
     colorMode: processor.color_mode, structureMode: pyStr(params.structure_mode), numLayers: analysisNumLayers,
     thicknessMm: pyFloatValue(params.spacer_thick), layerHeightMm,
   });
 
-  processor.enable_outline = pyBool(get(params, "enable_outline", false));
-  processor.outline_width_mm = pyFloatValue(get(params, "outline_width", 2.0));
+  processor.face_orientation = workerCtx.bambu_face_orientation;
+  const [outerWidth, innerWidth] = outlineWidths(params);
+  processor.enable_outline = outerWidth > 0 || innerWidth > 0;
+  processor.outline_width_mm = outerWidth;
+  processor.inner_outline_width_mm = innerWidth;
   processor.enable_coating = pyBool(get(params, "enable_coating", false));
-  analysis.structure_plan = resolveStructurePlan(analysis, processor.enable_outline ? processor.outline_width_mm : 0.0);
+  analysis.structure_plan = resolveStructurePlan(analysis, outerWidth, innerWidth);
+  const separateBacking = pyBool(get(params, "separate_backing"));
+  const through = pyBool(get(params, "outline_through_backing"));
+  let frameBands: ReturnType<typeof reliefFrameBands> | null = null;
+  if (enableRelief) {
+    // Heights are sampled on the whole shapes, before they are clipped into tiles.
+    const shapes: ReliefShape[] = await prepareReliefRuns(analysis.matched_shapes, {
+      numLayers: analysisNumLayers, layerH: layerHeightMm, numChannels: analysis.num_channels,
+      scaleFactor: analysis.scale_factor, defaultHeightMm: pyFloatValue(params.spacer_thick),
+      heightMode: get(params, "height_mode"),
+      colorHeightMap: (get(params, "color_height_map") ?? null) as Record<string, unknown> | null,
+      heightmapPath: (get(params, "heightmap_path") ?? null) as string | null,
+      heightmapMaxHeight: get(params, "heightmap_max_height"), bbox: analysis.bbox,
+    });
+    analysis.matched_shapes = shapes;
+    frameBands = reliefFrameBands(shapes, analysis.slot_names.length, { through: !separateBacking || through });
+  }
   const tileAnalyses = sliceVectorAnalysisIntoTiles(analysis, dimensions, false);
 
   let tileSkippedEmpty = 0;
@@ -662,49 +703,31 @@ export async function workerGenerateLargeFormatSvgNative(
     if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
     requestedBackingColorId = 0;
   }
-  const layerHeightSetting = formatGeneral(layerHeightMm);
+  const tilePlan = resolveExportPlan(workerCtx);
+  const tileLayerSettings = tilePlan.layerSettings();
 
   const successfulPaths: [string, string][] = [];
   const tileWarnings: string[] = [];
   const tileCleanupPaths = new Set<string>();
   let zipPath: string | null = null;
   let zipReady = false;
-  let fullHeightmap: Image | null = null;
-  const enableRelief = pyBool(get(params, "enable_relief", false));
-  if (enableRelief && pyStr(get(params, "height_mode") || "color").toLowerCase() === "heightmap") {
-    const heightmapPath = get(params, "heightmap_path");
-    if (!pyBool(heightmapPath)) throw new ValueError("Native SVG large-format heightmap relief requires heightmap_path");
-    fullHeightmap = (await openImageAsync(await readFileBytes(pyStr(heightmapPath)))).convert("L");
-  }
   await ensureMachineRegistrySource();
   setTemplateStore(new BrowserTemplateStore());
   try {
     for (const tile of tileAnalyses) {
       context?.checkCancelled();
       slicedTileCount += 1;
-      let tileHeightmapPath: string | null = null;
-      if (fullHeightmap !== null) {
-        const [hmWidth, hmHeight] = [fullHeightmap.width, fullHeightmap.height];
-        let pxX0 = pyRoundInt(tile.spec.x0Mm / totalWidthMm * hmWidth);
-        let pxY0 = pyRoundInt(tile.spec.y0Mm / totalHeightMm * hmHeight);
-        let pxX1 = pyRoundInt(tile.spec.x1Mm / totalWidthMm * hmWidth);
-        let pxY1 = pyRoundInt(tile.spec.y1Mm / totalHeightMm * hmHeight);
-        pxX0 = Math.min(Math.max(pxX0, 0), Math.max(hmWidth - 1, 0));
-        pxY0 = Math.min(Math.max(pxY0, 0), Math.max(hmHeight - 1, 0));
-        pxX1 = Math.min(Math.max(pxX1, pxX0 + 1), hmWidth);
-        pxY1 = Math.min(Math.max(pxY1, pxY0 + 1), hmHeight);
-        tileHeightmapPath = await writeFile(encodePng(fullHeightmap.crop([pxX0, pxY0, pxX1, pxY1])), ".png");
-        tileCleanupPaths.add(tileHeightmapPath);
-      }
-      const separateBacking = pyBool(get(params, "separate_backing", false));
       processor._merge_backing_into_material = !separateBacking;
+      if (!enableRelief) tile.analysis.flat_tile_layers = analysisNumLayers;
       const scene = await buildMesh(processor, tile.analysis, pyFloatValue(params.spacer_thick), {
         structureMode: params.structure_mode as string,
         backingColorId: requestedBackingColorId,
         enableRelief,
         heightMode: pyStr(get(params, "height_mode") || "color"),
         colorHeightMap: (get(params, "color_height_map") ?? null) as never,
-        heightmapPath: tileHeightmapPath,
+        frameBands,
+        separateBacking,
+        outlineThroughBacking: through,
         heightmapMaxHeight: (get(params, "heightmap_max_height") ?? null) as never,
         context,
       });
@@ -752,6 +775,7 @@ export async function workerGenerateLargeFormatSvgNative(
           scene.geometry.delete("Board");
         }
       } else if (boardGeom !== undefined && separateBacking) {
+        boardGeom.metadata.lumina_print_role = "backing";
         previewColors.set("Board", previewColors.get(tileBackingSlotIndex) ?? previewColors.get(0) ?? [255, 255, 255, 255]);
         if (targetSlot) boardGeom.metadata.bambu_material_name = targetSlot;
       }
@@ -792,7 +816,8 @@ export async function workerGenerateLargeFormatSvgNative(
         outputPath: tileName,
         slotNames: slotExportNames,
         previewColors,
-        settings: { layer_height: layerHeightSetting, initial_layer_height: layerHeightSetting },
+        settings: tileLayerSettings,
+        backingPlanesMm: tilePlan.backingPlanesMm,
         colorMode: processor.color_mode,
         printerId: pyStr(get(params, "printer_id", "bambu-h2d")),
         slicer: pyStr(get(params, "slicer", "BambuStudio")),
@@ -821,7 +846,7 @@ export async function workerGenerateLargeFormatSvgNative(
         preserveTemplateFilamentSlots: materialSource === "material_archive" ? false : null,
       });
       tileCleanupPaths.add(tile3mfPath);
-      for (const warningCode of await readWipeTowerPlacementWarnings(tile3mfPath)) {
+      for (const warningCode of await readExportWarnings(tile3mfPath)) {
         if (!tileWarnings.includes(warningCode)) tileWarnings.push(warningCode);
       }
       successfulPaths.push([
