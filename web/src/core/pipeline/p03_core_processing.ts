@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/p03_core_processing.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/p03_core_processing.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // P03: quantization and LUT matching of the preview, through LuminaImageProcessor. The ctx keeps upstream's
@@ -12,7 +12,7 @@
 
 import { normalizeSvgPixelsPerMm } from "../../api/schemas/converter";
 import { getLogger } from "../../api/structured_logging";
-import { MemoryError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
+import { OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
 import { readFileBytes } from "../../engine/storage";
 import type { TaskContext } from "../../engine/tasks";
 import { KDTree } from "../../lib/kdtree";
@@ -23,6 +23,7 @@ import { Image } from "../../lib/pillow_image";
 import { openImageAsync } from "../../lib/pillow_open";
 import { pyBool, pyFloatValue, pyGet, pyGetItem, pyIntNumber, pyStr } from "../../lib/py_builtins";
 import { loadOpenCV, type OpenCV } from "../../wasm/opencv";
+import { rasterizeCloisonneSvg } from "../cloisonne";
 import { LuminaImageProcessor, type ModelingMode } from "../image_processing";
 import { cleanupIsolatedPixels, cleanupIsolatedPixelsWithTargetMap } from "../isolated_pixel_cleanup";
 import { DEFAULT_GRID_RESOLUTION, MaterialSolverCache } from "../material_cache";
@@ -307,7 +308,9 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
     if (modelingMode === "high-fidelity") {
       pixelsPerMm = normalizeSvgPixelsPerMm(pyGet(ctx, "svg_pixels_per_mm", SVG_PIXELS_PER_MM_DEFAULT));
     }
-    img = Image.fromArray(await rasterizeSvg(imagePath, targetWidthMm, pixelsPerMm));
+    img = Image.fromArray(pyBool(ctx.enable_cloisonne)
+      ? await rasterizeCloisonneSvg(imagePath, targetWidthMm, pixelsPerMm)
+      : await rasterizeSvg(imagePath, targetWidthMm, pixelsPerMm, { antiAlias: false }));
     [targetW, targetH] = img.size;
     // The rasterizer alpha-crops canvas margins; the cropped width maps to the requested width.
     pixelScale = targetWidthMm / Math.max(1, targetW);
@@ -348,7 +351,7 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
       gridResolution: requestedGrid,
     });
   } catch (error) {
-    if (!(error instanceof MemoryError || error instanceof RuntimeError || error instanceof ValueError)) throw error;
+    if (!(error instanceof RuntimeError || error instanceof ValueError)) throw error;
     log.error(`Material solver cache load failed: ${error.message}`, {
       event: "material_solver_cache_load_failed", material_count: materials.length, layer_count: layerCount,
       layer_height_mm: layerHeightMm, substrate, error_type: error.name, error_message: error.message,
@@ -447,7 +450,7 @@ export async function runMaterialArchiveBranch<T extends Record<string, any>>(
         gridResolution: requestedGrid, context: deps.context,
       });
     } catch (error) {
-      if (!(error instanceof MemoryError || error instanceof RuntimeError || error instanceof ValueError)) throw error;
+      if (!(error instanceof RuntimeError || error instanceof ValueError)) throw error;
       log.error(`Material solver runtime build failed: ${error.message}`, {
         event: "material_solver_runtime_failed", material_count: materials.length, layer_count: layerCount,
         layer_height_mm: layerHeightMm, substrate, error_type: error.name, error_message: error.message,
@@ -721,6 +724,7 @@ export async function run<T extends Record<string, any>>(ctx: T, deps: P03Depend
     auto_dynamic_range: pyGet(ctx, "auto_dynamic_range", false),
     svg_pixels_per_mm: pyGet(ctx, "svg_pixels_per_mm", SVG_PIXELS_PER_MM_DEFAULT),
   });
+  processor.enable_cloisonne = pyBool(ctx.enable_cloisonne);
   processor.enable_cleanup = enableCleanup;
 
   const filename = String(imagePath);
