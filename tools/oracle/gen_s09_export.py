@@ -17,6 +17,7 @@ import re
 import uuid
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -27,7 +28,7 @@ from oracle_common import DATA, FIXTURES, deterministic
 
 deterministic()
 
-from threemf_common import BOX_FACES, describe, fixed_uuids  # noqa: E402
+from threemf_common import BOX_FACES, describe, fix_metadata_date, fixed_uuids  # noqa: E402
 
 from config import ModelingMode  # noqa: E402
 from core import custom_3mf_templates as templates  # noqa: E402
@@ -41,7 +42,9 @@ from core.mesh_export_parts import (  # noqa: E402
 )
 from core.pipeline import s09_export_3mf as s09  # noqa: E402
 from core.print_layers import resolve_coating_height_mm, resolve_layer_height_mm  # noqa: E402
-from utils.slicer_3mf_writer import read_wipe_tower_placement_warnings  # noqa: E402
+from utils.slicer_3mf_writer import read_export_warnings  # noqa: E402
+
+fix_metadata_date()
 
 OUT = FIXTURES / "s09_export"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -168,6 +171,12 @@ def make_context(scene: list[dict[str, Any]], values: dict[str, Any]) -> dict[st
         ctx["modeling_mode"] = ModelingMode(ctx["modeling_mode"])
     if ctx.get("cover_source_path") == "<cover>":
         ctx["cover_source_path"] = str(COVER)
+    if size := ctx.pop("_preview", None):
+        y, x = np.mgrid[:size[0], :size[1]]
+        ctx["matched_rgb"] = np.stack([(x * 7 + y * 3) % 256, x * 5 % 256, y * 11 % 256], axis=2).astype(np.uint8)
+        ctx["mask_solid"] = (x + y) % 5 != 0
+    if ctx.get("_material_params"):
+        ctx["_material_params"] = [SimpleNamespace(**item) for item in ctx["_material_params"]]
     for key in ("export_only_3mf_path",):
         if ctx.get(key):
             ctx[key] = str(WORK / ctx[key])
@@ -204,6 +213,8 @@ def execute(name: str, scene: list[dict[str, Any]], values: dict[str, Any], keyc
         result["file_name"] = normalize(str(path))
     for key in ("_hifi_timings",):
         result[key] = {name: "<time>" if isinstance(value, float) else value for name, value in ctx[key].items()} if key in ctx else None
+    if "cloisonne_bed_to_artwork" in ctx:
+        result["bed_to_artwork"] = (np.asarray(ctx["cloisonne_bed_to_artwork"]) + 0.0).ravel().tolist()
     result["export_transform_metadata"] = ctx.get("export_transform_metadata")
     result["scene"] = describe_scene(ctx["scene"]) if "scene" in ctx else None
     result["calls"] = list(calls)
@@ -218,7 +229,7 @@ def run(name: str, scene: list[dict[str, Any]], **values: Any) -> None:
     path = execute(name, scene, values)
     if path is not None:
         cases[-1]["expected"]["output"] = describe_output(path)
-        cases[-1]["expected"]["warnings"] = read_wipe_tower_placement_warnings(path)
+        cases[-1]["expected"]["warnings"] = read_export_warnings(path)
 
 
 TWO = [
@@ -338,6 +349,33 @@ for face in ("down", "up"):
 run("separate piece", SEPARATE, **X1C, **SIZE, backing_output="separate_project", export_only_3mf_path="piece.v2.3mf")
 run("separate in one project", SEPARATE, **X1C, **SIZE)
 run("separate without backing", TWO, **X1C, **SIZE, backing_output="separate_project")
+
+# What S09 takes from the export plan: planar shells, magnets, materials, preview covers, cloisonné
+for structure, face in (("单面", "down"), ("单面", "up"), ("双面", "down")):
+    for label, values in {
+        "sparse": {"backing_infill_density_percent": 15}, "layer 0.2": {"layer_height_mm": 0.2},
+        "magnet": {"enable_fridge_magnet": True, "spacer_thick": 1.2, "fridge_magnets": [{"thickness_mm": 0.4}]},
+        "five colour": {"color_mode": "5-Color Extended"}, "relief": {"enable_relief": True},
+        "coating 0.2": {"enable_coating": True, "coating_height_mm": 0.2},
+        "nozzle 0.2": {"nozzle_size": "0.2", "layer_height_mm": 0.06},
+    }.items():
+        run(f"plan {label} {structure} {face}", TWO, **{**X1C, **SIZE, **values}, structure_mode=structure, bambu_face_orientation=face)
+ARCHIVE = {"material_source": "material_archive", "_material_params": [
+    {"name": "白色 White", "material_id": "m1", "revision_id": "r1", "content_hash": "sha256:00"},
+    {"name": "Cyan & <Blue>", "material_id": None, "revision_id": None, "content_hash": None}]}
+for label, values in {
+    "list": {}, "off": {"embed_lumina_materials_metadata": False}, "card": {"is_color_card": True}, "relief": {"enable_relief": True},
+    "lut": {"material_source": "lut"}, "piece": {"export_only_3mf_path": "piece.3mf"}, "double": {"structure_mode": "双面"},
+}.items():
+    run(f"materials {label}", TWO, **{**X1C, **SIZE, **ARCHIVE, **values})
+for size in ([60, 90], [900, 1500]):
+    run(f"preview {size}", TWO, **X1C, **SIZE, _preview=size, cover_source_path="images/My photo.v2.png")
+run("preview and cover", TWO, **X1C, **SIZE, _preview=[60, 90], cover_source_path="<cover>")
+run("preview and piece", TWO, **X1C, **SIZE, _preview=[60, 90], export_only_3mf_path="piece.3mf")
+for structure in ("单面", "双面"):
+    for centre in (True, False):
+        run(f"cloisonne {structure} {centre}", TWO, **X1C, **SIZE, structure_mode=structure, center_on_bed=centre, cloisonne_parts_built=True)
+run("cloisonne empty", TWO, **X1C, **SIZE, cloisonne_parts_built=True, cloisonne_fill_mode="empty")
 
 # User templates
 imported = []
