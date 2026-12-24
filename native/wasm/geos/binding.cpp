@@ -315,6 +315,7 @@ enum UnaryOp {
     BOUNDARY = 0, ENVELOPE, CONVEX_HULL, CENTROID, POINT_ON_SURFACE, NORMALIZE,
     ORIENT_POLYGONS, BUFFER, SIMPLIFY, SIMPLIFY_PRESERVE, MAKE_VALID, SET_PRECISION,
     CONSTRAINED_DELAUNAY, MINIMUM_ROTATED_RECTANGLE, CLONE,
+    LINE_MERGE, NODE, CLIP_BY_RECT, MAXIMUM_INSCRIBED_CIRCLE, LINE_INTERPOLATE,
 };
 
 enum BinaryOp { INTERSECTION = 0, DIFFERENCE, UNION, SYMMETRIC_DIFFERENCE, SHORTEST_LINE };
@@ -513,8 +514,10 @@ API double lg_encoded_coords_size(const Encoded* e) { return static_cast<double>
 // Parameters by operation:
 //   ORIENT_POLYGONS exterior_cw; BUFFER quad_segs, cap, join, mitre_limit, single_sided
 //   MAKE_VALID method, keep_collapsed; SET_PRECISION mode
+//   CLIP_BY_RECT xmin, ymin, xmax, ymax; LINE_INTERPOLATE normalized (lines only)
 // `values` holds one double per geometry (or one for all): BUFFER distance,
-// SIMPLIFY tolerance, SET_PRECISION grid size.
+// SIMPLIFY tolerance, SET_PRECISION grid size, MAXIMUM_INSCRIBED_CIRCLE tolerance,
+// LINE_INTERPOLATE distance.
 API List* lg_unary(int op, const List* a, const double* p, const double* values, int value_count) {
     return guarded<List*>(nullptr, [&] {
         GEOSContextHandle_t ctx = context();
@@ -587,6 +590,20 @@ API List* lg_unary(int op, const List* a, const double* p, const double* values,
                     result = owned_or_none(GEOSMinimumRotatedRectangle_r(ctx, geometry));
                     break;
                 case CLONE: result = owned(GEOSGeom_clone_r(ctx, geometry)); break;
+                case LINE_MERGE: result = owned_or_none(GEOSLineMerge_r(ctx, geometry)); break;
+                case NODE: result = owned_or_none(GEOSNode_r(ctx, geometry)); break;
+                case CLIP_BY_RECT: result = owned(GEOSClipByRect_r(ctx, geometry, p[0], p[1], p[2], p[3])); break;
+                case MAXIMUM_INSCRIBED_CIRCLE:
+                    result = owned(GEOSMaximumInscribedCircle_r(ctx, geometry, value));
+                    break;
+                case LINE_INTERPOLATE:
+                    if (geometry->isEmpty()) {
+                        result = owned(GEOSGeom_createEmptyPoint_r(ctx));
+                    } else {
+                        result = owned(p[0] != 0.0 ? GEOSInterpolateNormalized_r(ctx, geometry, value)
+                                                   : GEOSInterpolate_r(ctx, geometry, value));
+                    }
+                    break;
                 default: throw std::invalid_argument("unknown unary operation");
             }
             out->items.push_back(std::move(result));
@@ -815,6 +832,16 @@ API int lg_contains_xy(const Prepared* a, int n, const double* xs, const double*
         for (int i = 0; i < n; ++i) {
             out[i] = !std::isnan(xs[i]) && !std::isnan(ys[i]) &&
                      truth(GEOSPreparedContainsXY_r(context(), a->prepared.get(), xs[i], ys[i]));
+        }
+        return 1;
+    });
+}
+
+API int lg_intersects_xy(const Prepared* a, int n, const double* xs, const double* ys, std::uint8_t* out) {
+    return guarded<int>(0, [&] {
+        for (int i = 0; i < n; ++i) {
+            out[i] = !std::isnan(xs[i]) && !std::isnan(ys[i]) &&
+                     truth(GEOSPreparedIntersectsXY_r(context(), a->prepared.get(), xs[i], ys[i]));
         }
         return 1;
     });
