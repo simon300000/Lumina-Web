@@ -1,135 +1,110 @@
-#include <neroued/vectorizer/vectorizer.h>
-
-#include "detail/cv_utils.h"
 #include "detail/icc_utils.h"
 #include "pipeline.h"
 
-#include <spdlog/spdlog.h>
+#include <neroued/vectorizer/error.h>
+#include <neroued/vectorizer/vectorizer.h>
+#include <opencv2/imgproc.hpp>
 
-#include <chrono>
-#include <stdexcept>
+#include <limits>
 
 namespace neroued::vectorizer {
-
 namespace {
 
-struct PreparedVectorizeInput {
-    cv::Mat bgr;
-    cv::Mat opaque_mask;
-};
+cv::Mat ImageViewToBgrMat(const ImageView& pixels) {
+    if (!pixels.data) throw InputError("image data pointer must not be null");
+    if (pixels.width <= 0 || pixels.height <= 0)
+        throw InputError("image width and height must be positive");
+    if (static_cast<size_t>(pixels.width) * static_cast<size_t>(pixels.height) >
+        static_cast<size_t>(std::numeric_limits<int>::max() / 8))
+        throw InputError("image dimensions exceed maximum supported pixel count");
 
-PreparedVectorizeInput PrepareVectorizeInput(const cv::Mat& input) {
-    PreparedVectorizeInput prepared;
-    if (input.empty()) {
-        spdlog::warn("Vectorize input prepare: empty input");
-        return prepared;
+    int depth        = CV_8U;
+    int channels     = 3;
+    bool swap_rb     = false;
+    size_t elem_size = 1;
+
+    switch (pixels.format) {
+    case PixelFormat::Gray8:
+        depth    = CV_8U;
+        channels = 1;
+        break;
+    case PixelFormat::Rgb8:
+        depth    = CV_8U;
+        channels = 3;
+        swap_rb  = true;
+        break;
+    case PixelFormat::Rgba8:
+        depth    = CV_8U;
+        channels = 4;
+        swap_rb  = true;
+        break;
+    case PixelFormat::Bgr8:
+        depth    = CV_8U;
+        channels = 3;
+        break;
+    case PixelFormat::Bgra8:
+        depth    = CV_8U;
+        channels = 4;
+        break;
+    case PixelFormat::Gray16:
+        depth     = CV_16U;
+        channels  = 1;
+        elem_size = 2;
+        break;
+    case PixelFormat::Rgb16:
+        depth     = CV_16U;
+        channels  = 3;
+        elem_size = 2;
+        swap_rb   = true;
+        break;
+    case PixelFormat::Rgba16:
+        depth     = CV_16U;
+        channels  = 4;
+        elem_size = 2;
+        swap_rb   = true;
+        break;
+    case PixelFormat::Bgr16:
+        depth     = CV_16U;
+        channels  = 3;
+        elem_size = 2;
+        break;
+    case PixelFormat::Bgra16:
+        depth     = CV_16U;
+        channels  = 4;
+        elem_size = 2;
+        break;
+    default:
+        throw InputError("unsupported pixel format");
     }
 
-    if (input.channels() == 4) {
-        prepared.opaque_mask    = detail::ExtractOpaqueMask(input, 0);
-        prepared.bgr            = detail::EnsureBgr(input, detail::BgraPolicy::DropAlpha);
-        const int opaque_pixels = cv::countNonZero(prepared.opaque_mask);
-        const int total_pixels  = prepared.opaque_mask.rows * prepared.opaque_mask.cols;
-        spdlog::debug("Vectorize input prepare: BGRA {}x{}, opaque_pixels={}, opaque_ratio={:.4f}",
-                      input.cols, input.rows, opaque_pixels,
-                      total_pixels > 0 ? static_cast<double>(opaque_pixels) / total_pixels : 0.0);
-        return prepared;
-    }
+    const size_t min_stride =
+        static_cast<size_t>(pixels.width) * static_cast<size_t>(channels) * elem_size;
+    const size_t step = pixels.stride_bytes == 0 ? min_stride : pixels.stride_bytes;
+    if (step < min_stride) throw InputError("image stride_bytes is smaller than one packed row");
 
-    prepared.bgr = detail::EnsureBgr(input);
-    spdlog::debug("Vectorize input prepare: channels={} -> BGR {}x{}", input.channels(),
-                  prepared.bgr.cols, prepared.bgr.rows);
-    return prepared;
-}
+    const cv::Mat view(pixels.height, pixels.width, CV_MAKETYPE(depth, channels),
+                       const_cast<void*>(pixels.data), step);
+    if (!swap_rb) return view;
 
-VectorizerResult VectorizeImpl(PreparedVectorizeInput& prepared, const VectorizerConfig& config,
-                               const char* tag) {
-    if (prepared.bgr.empty()) {
-        spdlog::error("Vectorize({}) failed: prepared image empty", tag);
-        throw std::runtime_error(std::string("Vectorize(") + tag + "): empty input");
-    }
-    return (config.pipeline_mode == PipelineMode::V2)
-               ? detail::RunPipelineV2(prepared.bgr, config, prepared.opaque_mask)
-               : detail::RunPipeline(prepared.bgr, config, prepared.opaque_mask);
+    cv::Mat converted;
+    cv::cvtColor(view, converted, channels == 4 ? cv::COLOR_RGBA2BGRA : cv::COLOR_RGB2BGR);
+    return converted;
 }
 
 } // namespace
 
-VectorizerResult Vectorize(const std::string& image_path, const VectorizerConfig& config) {
-    const auto start = std::chrono::steady_clock::now();
-    spdlog::info("Vectorize(file) start: path='{}'", image_path);
-    try {
-        cv::Mat img   = detail::LoadImageIcc(image_path);
-        auto prepared = PrepareVectorizeInput(img);
-        auto result   = VectorizeImpl(prepared, config, "file");
-        const auto elapsed_ms =
-            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start)
-                .count();
-        spdlog::info(
-            "Vectorize(file) completed: path='{}', elapsed_ms={:.2f}, width={}, height={}, "
-            "num_shapes={}, svg_bytes={}",
-            image_path, elapsed_ms, result.width, result.height, result.num_shapes,
-            result.svg_content.size());
-        return result;
-    } catch (const std::exception& e) {
-        const auto elapsed_ms =
-            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start)
-                .count();
-        spdlog::error("Vectorize(file) error: path='{}', elapsed_ms={:.2f}, error={}", image_path,
-                      elapsed_ms, e.what());
-        throw;
-    }
-}
-
-VectorizerResult Vectorize(const uint8_t* image_data, size_t image_size,
+VectorizerResult Vectorize(const std::filesystem::path& image_path,
                            const VectorizerConfig& config) {
-    const auto start = std::chrono::steady_clock::now();
-    spdlog::info("Vectorize(buffer) start: bytes={}", image_size);
-    try {
-        cv::Mat img   = detail::LoadImageIcc(image_data, image_size);
-        auto prepared = PrepareVectorizeInput(img);
-        auto result   = VectorizeImpl(prepared, config, "buffer");
-        const auto elapsed_ms =
-            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start)
-                .count();
-        spdlog::info(
-            "Vectorize(buffer) completed: bytes={}, elapsed_ms={:.2f}, width={}, height={}, "
-            "num_shapes={}, svg_bytes={}",
-            image_size, elapsed_ms, result.width, result.height, result.num_shapes,
-            result.svg_content.size());
-        return result;
-    } catch (const std::exception& e) {
-        const auto elapsed_ms =
-            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start)
-                .count();
-        spdlog::error("Vectorize(buffer) error: bytes={}, elapsed_ms={:.2f}, error={}", image_size,
-                      elapsed_ms, e.what());
-        throw;
-    }
+    return detail::RunPipeline(detail::LoadImageIcc(image_path.string()), config);
 }
 
-VectorizerResult Vectorize(const cv::Mat& bgr_image, const VectorizerConfig& config) {
-    const auto start = std::chrono::steady_clock::now();
-    spdlog::info("Vectorize(mat) start: width={}, height={}, channels={}", bgr_image.cols,
-                 bgr_image.rows, bgr_image.channels());
-    try {
-        auto prepared = PrepareVectorizeInput(bgr_image);
-        auto result   = VectorizeImpl(prepared, config, "mat");
-        const auto elapsed_ms =
-            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start)
-                .count();
-        spdlog::info(
-            "Vectorize(mat) completed: elapsed_ms={:.2f}, width={}, height={}, num_shapes={}, "
-            "svg_bytes={}",
-            elapsed_ms, result.width, result.height, result.num_shapes, result.svg_content.size());
-        return result;
-    } catch (const std::exception& e) {
-        const auto elapsed_ms =
-            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start)
-                .count();
-        spdlog::error("Vectorize(mat) error: elapsed_ms={:.2f}, error={}", elapsed_ms, e.what());
-        throw;
-    }
+VectorizerResult Vectorize(std::span<const uint8_t> encoded_bytes, const VectorizerConfig& config) {
+    return detail::RunPipeline(detail::LoadImageIcc(encoded_bytes.data(), encoded_bytes.size()),
+                               config);
+}
+
+VectorizerResult Vectorize(const ImageView& pixels, const VectorizerConfig& config) {
+    return detail::RunPipeline(ImageViewToBgrMat(pixels), config);
 }
 
 } // namespace neroued::vectorizer

@@ -15,7 +15,6 @@ concurrency:
 env:
   WIN_VCPKG_ROOT: C:/vcpkg
   WIN_VCPKG_TRIPLET: x64-windows-release
-  WIN_POTRACE_ROOT: C:/potrace
 
 jobs:
   # ── C++ format check (changed files only) ─────────────────────────────────
@@ -38,7 +37,7 @@ jobs:
           BASE="${{ github.event.pull_request.base.sha }}"
           FILES=$(git diff --name-only --diff-filter=ACM "$BASE" HEAD \
             | grep -E '\.(cpp|h|hpp|cc|cxx)$' \
-            | grep -E '^(src|include|python|tests|apps|eval)/' || true)
+            | grep -E '^(src|include|python|tests|apps)/' || true)
 
           if [ -z "$FILES" ]; then
             echo "No C++ files changed, skipping."
@@ -68,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, macos-14, windows-latest]
+        os: [ubuntu-24.04, macos-15, windows-latest]
 
     steps:
       - uses: actions/checkout@v4
@@ -81,7 +80,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            libopencv-dev libpotrace-dev ninja-build ccache
+            libopencv-dev liblcms2-dev libjpeg-dev zlib1g-dev ninja-build ccache
           mkdir -p ~/.cache/ccache
 
       - name: Cache ccache (Linux)
@@ -102,12 +101,12 @@ jobs:
           ccache -z
           cmake -S . -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
-            -DNV_BUILD_TESTS=ON -DNV_BUILD_EVAL=ON -DNV_BUILD_APPS=ON
+            -DNV_BUILD_TESTS=ON -DNV_BUILD_APPS=ON
 
       # ── macOS ─────────────────────────────────────────────────────────────
       - name: Install dependencies (macOS)
         if: runner.os == 'macOS'
-        run: brew install opencv potrace ninja ccache
+        run: brew install opencv little-cms2 zlib ninja ccache
 
       - name: Cache ccache (macOS)
         if: runner.os == 'macOS'
@@ -127,7 +126,7 @@ jobs:
           ccache -z
           cmake -S . -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
-            -DNV_BUILD_TESTS=ON -DNV_BUILD_EVAL=ON -DNV_BUILD_APPS=ON
+            -DNV_BUILD_TESTS=ON -DNV_BUILD_APPS=ON
 
       # ── Windows ───────────────────────────────────────────────────────────
       - name: Cache vcpkg packages (Windows)
@@ -135,7 +134,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.WIN_VCPKG_ROOT }}/installed
-          key: vcpkg-win-${{ hashFiles('ci/install-deps-windows.bat', 'ci/potrace-CMakeLists.txt') }}
+          key: vcpkg-win-${{ hashFiles('ci/install-deps-windows.bat') }}
           restore-keys: vcpkg-win-
 
       - name: Install dependencies (Windows)
@@ -152,9 +151,8 @@ jobs:
           cmake -S . -B build -G Ninja
           -DCMAKE_TOOLCHAIN_FILE="${{ env.WIN_VCPKG_ROOT }}/scripts/buildsystems/vcpkg.cmake"
           -DVCPKG_TARGET_TRIPLET=${{ env.WIN_VCPKG_TRIPLET }}
-          -DPOTRACE_ROOT=${{ env.WIN_POTRACE_ROOT }}
           -DCMAKE_BUILD_TYPE=Release
-          -DNV_BUILD_TESTS=ON -DNV_BUILD_EVAL=ON -DNV_BUILD_APPS=ON
+          -DNV_BUILD_TESTS=ON -DNV_BUILD_APPS=ON
 
       # ── Build & test ──────────────────────────────────────────────────────
       - name: Build
@@ -162,6 +160,22 @@ jobs:
 
       - name: Test
         run: ctest --test-dir build --build-config Release --output-on-failure
+
+      - name: Verify dependency-free public headers and NV_ENABLE_QUALITY_EVAL=OFF (Linux)
+        if: runner.os == 'Linux'
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: |
+          g++ -std=c++20 -fsyntax-only -Iinclude -Wall -Wextra -Werror \
+            -x c++ - <<< '#include <neroued/vectorizer/vectorizer.h>
+                          #include <neroued/vectorizer/logging.h>
+                          #include <neroued/vectorizer/error.h>'
+          cmake -S . -B build-no-eval -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DNV_ENABLE_QUALITY_EVAL=OFF \
+            -DNV_BUILD_TESTS=OFF -DNV_BUILD_APPS=ON -DNV_BUILD_PYTHON=OFF
+          cmake --build build-no-eval -j4
 
       - name: ccache stats
         if: always() && runner.os != 'Windows'
@@ -174,7 +188,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, macos-14, windows-latest]
+        os: [ubuntu-24.04, macos-15, windows-latest]
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
 
     steps:
@@ -187,18 +201,18 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libopencv-dev libpotrace-dev
+          sudo apt-get install -y --no-install-recommends libopencv-dev liblcms2-dev libjpeg-dev zlib1g-dev
 
       - name: Install system dependencies (macOS)
         if: runner.os == 'macOS'
-        run: brew install opencv potrace
+        run: brew install opencv little-cms2 zlib
 
       - name: Cache vcpkg packages (Windows)
         if: runner.os == 'Windows'
         uses: actions/cache@v4
         with:
           path: ${{ env.WIN_VCPKG_ROOT }}/installed
-          key: vcpkg-win-${{ hashFiles('ci/install-deps-windows.bat', 'ci/potrace-CMakeLists.txt') }}
+          key: vcpkg-win-${{ hashFiles('ci/install-deps-windows.bat') }}
           restore-keys: vcpkg-win-
 
       - name: Install system dependencies (Windows)
@@ -222,11 +236,11 @@ jobs:
         run: pip install --verbose .
         env:
           CMAKE_TOOLCHAIN_FILE: ${{ env.WIN_VCPKG_ROOT }}/scripts/buildsystems/vcpkg.cmake
-          SKBUILD_CMAKE_DEFINE: "VCPKG_TARGET_TRIPLET=${{ env.WIN_VCPKG_TRIPLET }};POTRACE_ROOT=${{ env.WIN_POTRACE_ROOT }}"
+          SKBUILD_CMAKE_DEFINE: "VCPKG_TARGET_TRIPLET=${{ env.WIN_VCPKG_TRIPLET }}"
 
       - name: Run tests
         run: |
-          pip install pytest numpy opencv-python-headless
+          pip install pytest numpy pillow
           pytest python/tests -v
         env:
           NV_DLL_DIR: ${{ runner.os == 'Windows' && format('{0}/installed/{1}/bin', env.WIN_VCPKG_ROOT, env.WIN_VCPKG_TRIPLET) || '' }}
