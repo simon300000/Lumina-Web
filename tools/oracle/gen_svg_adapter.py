@@ -229,7 +229,7 @@ def adapter_cases():
         if not mutate(result, change):
             continue
         adapter._load_native_module = lambda: SimpleNamespace(
-            __version__="0.3.5", RESULT_SCHEMA_VERSION=4, analyze_svg=lambda *args: result)
+            __version__="0.3.6", RESULT_SCHEMA_VERSION=4, analyze_svg=lambda *args: result)
         changed.append({"change": change, "outcome": outcome(
             lambda: adapter.analyze_native_svg("x.svg", 40.0, 0.02, expand_stroke_to_fill=True))})
 

@@ -380,6 +380,16 @@ export class VectorProcessor implements LegacyProcessor {
       }));
     }
 
+    // The native compositor starts on a transparent canvas: regions that still have alpha get the white of the
+    // source canvas behind them. The cache above keeps the original colours.
+    clippedShapes = clippedShapes.map((region) => {
+      const rgba = region.rgba_f64 as readonly number[] | undefined;
+      if (!rgba || !(rgba[3]! > 0 && rgba[3]! < 1)) return region;
+      const alpha = rgba[3]!;
+      const color = rgba.slice(0, 3).map((channel) => Math.trunc(255 * (channel * alpha + 1 - alpha) + 0.5));
+      return { ...region, color: color as unknown as Rgb };
+    });
+
     // Hole compensation is applied after the cache (which keeps the source geometry), before colour matching.
     if (this.svg_hole_compensation_enabled) {
       const kernel = native === null ? null : (svgCore as unknown as HoleCompensationKernel);
