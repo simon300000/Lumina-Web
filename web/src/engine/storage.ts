@@ -318,6 +318,28 @@ export function holdFile(path: string): Promise<() => void> {
   });
 }
 
+/** Read a stored file, or a part of it, and hold it until it was read completely or cancelled. */
+export async function streamHeldFile(body: Blob, path: string): Promise<ReadableStream<Uint8Array<ArrayBuffer>>> {
+  const release = await holdFile(path);
+  const reader = body.stream().getReader();
+  return new ReadableStream({
+    async pull(controller) {
+      try {
+        const { done, value } = await reader.read();
+        if (!done) return controller.enqueue(value);
+        controller.close();
+      } catch (error) {
+        controller.error(error);
+      }
+      release();
+    },
+    async cancel(reason) {
+      release();
+      await reader.cancel(reason);
+    },
+  });
+}
+
 const ENGINE_LOCK_PREFIX = "lumina-engine:";
 
 export function engineLockName(id: string): string {

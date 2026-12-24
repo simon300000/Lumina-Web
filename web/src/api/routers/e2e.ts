@@ -44,10 +44,11 @@ export function createE2eRouter(): APIRouter {
   router.post("/files", {
     query: {
       filename: t.str(), session_id: t.str().nullable().default(null), ttl: t.int().nullable().default(null),
-      size: t.int().default(0),
+      size: t.int().default(0), base64: t.str().nullable().default(null),
     },
   }, async ({ query }) => {
-    const data = query.size > 0 ? new Uint8Array(query.size).map((_, index) => index % 251) : "0123456789";
+    const data = query.base64 !== null ? Uint8Array.from(atob(query.base64), (char) => char.charCodeAt(0))
+      : query.size > 0 ? new Uint8Array(query.size).map((_, index) => index % 251) : "0123456789";
     const id = await fileRegistry.registerBytes(query.session_id, data, query.filename, { ttlSeconds: query.ttl });
     return { url: `/api/files/${id}`, file_id: id };
   });

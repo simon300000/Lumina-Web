@@ -3,7 +3,9 @@
 /** Entry of the site: prepare the service worker and the engine, then start the upstream interface. */
 import axios from "axios";
 import { createEngineAdapter } from "./axios_adapter";
-import { installBeacon, installDownloads, installFetch, installServiceWorkerRequests } from "./browser_requests";
+import {
+  installBeacon, installDownloads, installFetch, installImages, installServiceWorkerRequests,
+} from "./browser_requests";
 import { EngineClient } from "./engine_client";
 import { prepareServiceWorker } from "./service_worker";
 
@@ -32,6 +34,7 @@ async function start(): Promise<void> {
   axios.defaults.adapter = createEngineAdapter(engine, axios.getAdapter(axios.defaults.adapter));
   if (__LUMINA_E2E__) window.__luminaAxios = axios;
   installFetch(engine);
+  installImages();
   installBeacon(engine);
   installDownloads(engine);
   installServiceWorkerRequests(engine);

@@ -3,9 +3,9 @@
 /** Connect the few upstream requests that do not use axios to the same engine. */
 import {
   type ApiRequestMessage, type ServiceWorkerInput, type ServiceWorkerOutput, type ServiceWorkerReply,
-  STORAGE_PATH_HEADER, isApiPath, isResourcePath, toBrowserResponse,
+  STORAGE_PATH_HEADER, isApiPath, isStaticApiPath, toBrowserResponse,
 } from "../engine/protocol";
-import { holdFile } from "../engine/storage";
+import { holdFile, streamHeldFile } from "../engine/storage";
 import { toRequestBody } from "./axios_adapter";
 import type { EngineClient } from "./engine_client";
 
@@ -14,12 +14,16 @@ function apiUrl(input: RequestInfo | URL): URL | null {
   return url.origin === location.origin && isApiPath(url.pathname) ? url : null;
 }
 
-/** Send `fetch("/api/…")` to the engine. The service worker answers requests for files. */
+/**
+ * Send `fetch("/api/…")` to the engine, including requests for stored files. They must not depend on the service
+ * worker: when memory is low, WebKit stops its process, and sends the requests that it was handling to the static
+ * host. The page would then get "not found" or, from some hosts, an HTML page with status 200 instead of the file.
+ */
 export function installFetch(engine: EngineClient): void {
   const browserFetch = window.fetch.bind(window);
   window.fetch = async (input, init) => {
     const url = apiUrl(input);
-    if (url === null || isResourcePath(url.pathname)) return browserFetch(input, init);
+    if (url === null || isStaticApiPath(url.pathname)) return browserFetch(input, init);
     const request = new Request(input, init);
     request.signal.throwIfAborted();
     const body = init?.body instanceof FormData
@@ -28,12 +32,16 @@ export function installFetch(engine: EngineClient): void {
         ? null
         : toRequestBody(await request.blob());
     try {
-      return toBrowserResponse(await engine.request({
+      const message = await engine.request({
         method: request.method,
         url: url.pathname + url.search,
         headers: [...request.headers],
         body,
-      }, request.signal));
+      }, request.signal);
+      const response = toBrowserResponse({ ...message, body: null });
+      const path = response.headers.get(STORAGE_PATH_HEADER);
+      if (path === null || !(message.body instanceof Blob)) return toBrowserResponse(message);
+      return new Response(await streamHeldFile(message.body, path), response);
     } catch (error) {
       if (request.signal.aborted) throw request.signal.reason;
       throw new TypeError("Failed to fetch", { cause: error });
@@ -77,6 +85,55 @@ export function installServiceWorkerRequests(engine: EngineClient): void {
   navigator.serviceWorker.startMessages();
 }
 
+/**
+ * Load an image `/api/…` again through the engine if it failed. The service worker answers the first request, but
+ * WebKit can stop it (see `installFetch`), and a page cannot answer image requests itself. Every URL of an image is
+ * tried once more. Only then the error reaches the interface.
+ */
+export function installImages(): void {
+  const tried = new WeakMap<HTMLImageElement, string>();
+
+  const recover = async (image: HTMLImageElement, url: URL): Promise<void> => {
+    const source = image.src;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const blobUrl = URL.createObjectURL(await response.blob());
+    const finished = new AbortController();
+    const revoke = () => {
+      finished.abort();
+      URL.revokeObjectURL(blobUrl);
+    };
+    if (image.src !== source) return revoke();
+    image.addEventListener("load", revoke, { signal: finished.signal });
+    image.addEventListener("error", revoke, { signal: finished.signal });
+    image.src = blobUrl;
+  };
+
+  const onError = (event: Event): void => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement)) return;
+    const url = apiUrl(image.src);
+    if (url === null || isStaticApiPath(url.pathname) || tried.get(image) === url.href) return;
+    tried.set(image, url.href);
+    event.stopImmediatePropagation();
+    recover(image, url).catch(() => {
+      if (image.src === url.href) image.dispatchEvent(new Event("error"));
+    });
+  };
+
+  // Before the handlers of the interface.
+  window.addEventListener("error", onError, true);
+  // Events of an image outside the document, such as `new Image()`, do not reach `window`.
+  const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src")!;
+  Object.defineProperty(HTMLImageElement.prototype, "src", {
+    ...src,
+    set(this: HTMLImageElement, value: string) {
+      this.addEventListener("error", onError, true);
+      src.set!.call(this, value);
+    },
+  });
+}
+
 /** How long a finished file stays available after the browser started to save it. */
 const DOWNLOAD_HOLD_MS = 60_000;
 
@@ -96,7 +153,7 @@ export function installDownloads(engine: EngineClient): void {
   const downloadUrl = (link: HTMLAnchorElement): URL | null => {
     if (!link.hasAttribute("download") || !link.href) return null;
     const url = apiUrl(link.href);
-    return url?.pathname.startsWith("/api/system/machine-registry/assets/") ? null : url;
+    return url && isStaticApiPath(url.pathname) ? null : url;
   };
 
   const save = async (url: URL, fallbackName: string): Promise<void> => {
