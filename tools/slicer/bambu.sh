@@ -7,6 +7,7 @@
 #   tools/slicer/bambu.sh slice-original | slice-web     slice build/bambu/input/<name>.3mf, once only
 #   tools/slicer/bambu.sh reopen-original | reopen-web   open and save the result of slice, once only
 #   tools/slicer/bambu.sh slice-p8-<name>   slice one file listed in tools/slicer/p8_samples.sha256, once only
+#   tools/slicer/bambu.sh slice-s2-<name>   slice one file listed in tools/slicer/slice2_samples.sha256, once only
 #
 # The input is the generated model of tools/oracle/gen_slicing_input.py, and the results are checked by
 # web/test/slicing_result.test.ts. Each run has new, empty directories, which are kept.
@@ -17,7 +18,7 @@
 # the work directory), temporary folders, other volumes, or the preferences and application support
 # in /Library. Everything is saved in build/bambu/.
 set -euo pipefail
-[ $# -eq 1 ] || { sed -n '5,9s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+[ $# -eq 1 ] || { sed -n '5,10s/^# \{0,1\}//p' "$0" >&2; exit 2; }
 cd "$(dirname "$0")/../.."
 root="$(pwd -P)"
 program=/Applications/BambuStudio.app/Contents/MacOS/BambuStudio
@@ -163,7 +164,7 @@ hash_other_files() { # run
 
 stop() { echo "$1" | tee -a "$record/problems.txt" >&2; exit 1; }
 
-model_run() { # slice|reopen original|web|p8-<name>
+model_run() { # slice|reopen original|web|p8-<name>|s2-<name>
   local name="$1-$2" input output seconds=300
   record="$base/runs/$name" place="$work/runs/$name"
   if [ "$1" = slice ]; then input="$base/input/$2.3mf" output=sliced.3mf
@@ -180,11 +181,13 @@ model_run() { # slice|reopen original|web|p8-<name>
       echo "the slicing run was not successful, or its result changed" >&2; exit 1
     fi
   fi
-  # The P8 samples have fixed contents too. The computer can be very busy, so they get more time.
+  # The P8 and round 2 samples have fixed contents too. The computer can be very busy, so they get more time.
   # `repeat` is p8-double-coating-0.14 again, to see whether the slicer gives the same G-code each time.
-  if [[ "$2" = p8-* ]]; then
+  if [[ "$2" = p8-* || "$2" = s2-* ]]; then
+    local list=p8_samples
+    [[ "$2" = p8-* ]] || list=slice2_samples
     seconds=3000
-    if ! grep -qxF "$(shasum -a 256 < "$input" | cut -d' ' -f1)  $2.3mf" "$root/tools/slicer/p8_samples.sha256"; then
+    if ! grep -qxF "$(shasum -a 256 < "$input" | cut -d' ' -f1)  $2.3mf" "$root/tools/slicer/$list.sha256"; then
       echo "this is not the listed sample: $input" >&2; exit 1
     fi
   fi
@@ -262,6 +265,11 @@ case "$1" in
     slice-p8-down-separate-model | slice-p8-down-separate-backing | \
     slice-p8-up-separate-model | slice-p8-up-separate-backing | \
     slice-p8-original-double-coating-0.14 | \
-    slice-p8-repeat-1 | slice-p8-repeat-2 | slice-p8-repeat-3) model_run slice "${1#slice-}" ;;
-  *) sed -n '5,9s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
+    slice-p8-repeat-1 | slice-p8-repeat-2 | slice-p8-repeat-3 | \
+    slice-s2-photo-down | slice-s2-photo-up | slice-s2-photo-double | slice-s2-photo-relief | \
+    slice-s2-p3c | slice-s2-h3c | slice-s2-p3c-mixed | slice-s2-h3c-mixed | \
+    slice-s2-p3c-mixed-on | slice-s2-h3c-mixed-on | \
+    slice-s2-cloisonne-palette | slice-s2-cloisonne-structural | slice-s2-cloisonne-custom | \
+    slice-s2-cloisonne-empty | slice-s2-cloisonne-coating) model_run slice "${1#slice-}" ;;
+  *) sed -n '5,10s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
 esac
