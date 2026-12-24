@@ -3453,33 +3453,33 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        1997,
+        1104,
         3
        ],
-       "sha256": "7d04540a39958df9b12833b4da40cb8d25f7e39b74fc0e11a282805a5b9f5f27"
+       "sha256": "e3a94397e9a9b0b96be4689a8904a511fc419f7ccbc8cdba73a24c2e49d88aff"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        3094,
+        1728,
         3
        ],
-       "sha256": "7f1100c78af555623422dd5d85999639e3514070d1d0d253a00879795f4f35f1"
+       "sha256": "46f6eafddb52653c53ddb12003e65f2e406e87ff7c7ddb932ebca8f0a857acb7"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 412,
-        "component_count": 225,
-        "exposed_unit_face_count": 2064,
-        "merged_patch_count": 1490,
-        "component_chunk_count": 20,
+        "source_voxel_count": 229,
+        "component_count": 120,
+        "exposed_unit_face_count": 1132,
+        "merged_patch_count": 823,
+        "component_chunk_count": 14,
         "peak_component_patch_count": 26,
-        "vertex_count": 1997,
-        "face_count": 3094,
-        "lattice_float32_bytes": 61092,
-        "materialized_bytes": 122184,
-        "source_contact_edge_pair_count": 196,
-        "source_contact_point_pair_count": 182,
+        "vertex_count": 1104,
+        "face_count": 1728,
+        "lattice_float32_bytes": 33984,
+        "materialized_bytes": 67968,
+        "source_contact_edge_pair_count": 107,
+        "source_contact_point_pair_count": 92,
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
@@ -3488,10 +3488,11 @@
       "ranges": {
        "dtype": "int64",
        "shape": [
-        225,
+        120,
         4
        ],
-       "sha256": "a70234014b8c9d695b864ed94a0eb49ff1d7fcfb0e91b538231f49ed6d64ca51"
+       "sha256": "9980572da6120fe4a7b0552f83917b7ae9aeebfb486f5dc5ad5be9b67faf086d",
+       "array": "9980572da6120fe4"
       },
       "conditional": true
      },
@@ -3508,33 +3509,33 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        2040,
+        1099,
         3
        ],
-       "sha256": "d6d9a52fbe8211c0073e1e227ea08ad3c6c7e4172fa1d1a9febec06ca350af4c"
+       "sha256": "1504c7abf8ec856802354c9926d0b5fb1cd1a48239892f18b7701386e418ee55"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        3244,
+        1734,
         3
        ],
-       "sha256": "b00f55b69dbf1aadcc46d1575a26b1e7c4404336032f9dd072644fffd04a2924"
+       "sha256": "4b3b15717053ebf6ce51bc1a09aa473784240149242b98b52a7d4498cf9386f9"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 461,
-        "component_count": 209,
-        "exposed_unit_face_count": 2188,
-        "merged_patch_count": 1515,
-        "component_chunk_count": 35,
-        "peak_component_patch_count": 25,
-        "vertex_count": 2040,
-        "face_count": 3244,
-        "lattice_float32_bytes": 63408,
-        "materialized_bytes": 126816,
-        "source_contact_edge_pair_count": 202,
-        "source_contact_point_pair_count": 169,
+        "source_voxel_count": 250,
+        "component_count": 116,
+        "exposed_unit_face_count": 1202,
+        "merged_patch_count": 816,
+        "component_chunk_count": 18,
+        "peak_component_patch_count": 22,
+        "vertex_count": 1099,
+        "face_count": 1734,
+        "lattice_float32_bytes": 33996,
+        "materialized_bytes": 67992,
+        "source_contact_edge_pair_count": 97,
+        "source_contact_point_pair_count": 84,
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
@@ -3543,10 +3544,11 @@
       "ranges": {
        "dtype": "int64",
        "shape": [
-        209,
+        116,
         4
        ],
-       "sha256": "4d11e1a6284bc2cb20e24e0134494d374b04826f01d7eca3f8e211730b0d7362"
+       "sha256": "98e26fe882348b4ff0d1a5fba11f7f2e6d60583547b7d6f8a251bbb55fe5ea09",
+       "array": "98e26fe882348b4f"
       },
       "conditional": true
      },
@@ -3563,34 +3565,34 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        3057,
+        1937,
         3
        ],
-       "sha256": "18a6db73798560411786d42b0afe4ba5739cddacd8700bdcaac9b776ea9d52d2"
+       "sha256": "127592dd0af5bcaadf3ea4da0b9163965736ea4542efd53276f0fa5c86c90a31"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        5806,
+        3846,
         3
        ],
-       "sha256": "1bb771b129f33a1490452389954955e62fd811b008bf4e7f2cd9fc7be7fc423f"
+       "sha256": "e4914acfaa19bd2b548b1fd5763858ccfe10201257e1732530720854090caf96"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 914,
-        "component_count": 129,
-        "exposed_unit_face_count": 3164,
-        "merged_patch_count": 1962,
-        "component_chunk_count": 12,
-        "peak_component_patch_count": 1110,
-        "vertex_count": 3057,
-        "face_count": 5806,
-        "lattice_float32_bytes": 106356,
-        "materialized_bytes": 212712,
-        "source_contact_edge_pair_count": 190,
-        "source_contact_point_pair_count": 131,
-        "source_contact_normalized_edge_count": 240
+        "source_voxel_count": 626,
+        "component_count": 43,
+        "exposed_unit_face_count": 2094,
+        "merged_patch_count": 1204,
+        "component_chunk_count": 8,
+        "peak_component_patch_count": 905,
+        "vertex_count": 1937,
+        "face_count": 3846,
+        "lattice_float32_bytes": 69396,
+        "materialized_bytes": 138792,
+        "source_contact_edge_pair_count": 113,
+        "source_contact_point_pair_count": 78,
+        "source_contact_normalized_edge_count": 171
        },
        "integer_topology_scale": 2,
        "name": "Yellow"
@@ -3598,11 +3600,11 @@
       "ranges": {
        "dtype": "int64",
        "shape": [
-        129,
+        43,
         4
        ],
-       "sha256": "9c8d291cde089b89149e19f17cd1de89fe03151db2214a92a05c5af627708073",
-       "array": "9c8d291cde089b89"
+       "sha256": "e0823633548ec2c492b4b9c15121556890801610fd9f673ec8b68b95378687ca",
+       "array": "e0823633548ec2c4"
       },
       "conditional": true
      },
@@ -3619,33 +3621,33 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        1856,
+        926,
         3
        ],
-       "sha256": "c75cd3efc009d3a29f629542e7d44d888d9d91c4887eee40678ee4f75258cae6"
+       "sha256": "e9ed0dc0c32e3721c0fc126d6270dc31a49bb22f5bacc5782e6c02b51574683b"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        2888,
+        1440,
         3
        ],
-       "sha256": "85eaac1ab55e59039324b54ff101d0329a223d6f763fc453c083608c2be9265b"
+       "sha256": "91210637345c5d154d48c927a01590055e12a3e47d68f5549407ec38a4bf0481"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 394,
-        "component_count": 206,
-        "exposed_unit_face_count": 1950,
-        "merged_patch_count": 1382,
-        "component_chunk_count": 22,
+        "source_voxel_count": 188,
+        "component_count": 103,
+        "exposed_unit_face_count": 938,
+        "merged_patch_count": 689,
+        "component_chunk_count": 12,
         "peak_component_patch_count": 21,
-        "vertex_count": 1856,
-        "face_count": 2888,
-        "lattice_float32_bytes": 56928,
-        "materialized_bytes": 113856,
-        "source_contact_edge_pair_count": 178,
-        "source_contact_point_pair_count": 136,
+        "vertex_count": 926,
+        "face_count": 1440,
+        "lattice_float32_bytes": 28392,
+        "materialized_bytes": 56784,
+        "source_contact_edge_pair_count": 74,
+        "source_contact_point_pair_count": 45,
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
@@ -3654,10 +3656,11 @@
       "ranges": {
        "dtype": "int64",
        "shape": [
-        206,
+        103,
         4
        ],
-       "sha256": "bb343a3508cb3467605e6ab10e27456da2f7c95b98ab2a23b9fd3aa1d339aa8c"
+       "sha256": "4fcc5e0c93242e7a336def6ebc0b90e585229e73fe2aac903183460790b338ef",
+       "array": "4fcc5e0c93242e7a"
       },
       "conditional": true
      },
@@ -4365,33 +4368,33 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        32,
+        24,
         3
        ],
-       "sha256": "d3da72ed05be4c41fccd57fb2f268244ebc0cbdb031bf2921da7c6f881af1d42",
-       "array": "d3da72ed05be4c41"
+       "sha256": "9ae18fee20ba654f832c0a57da0c7d9ef281e8f55c0103918c11206ca87eb352",
+       "array": "9ae18fee20ba654f"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        60,
+        48,
         3
        ],
-       "sha256": "416a231f57d845be023d54d5c5612a203b1fda58917874358d5e3c0a4de793f7",
-       "array": "416a231f57d845be"
+       "sha256": "7aa6a7d4cdbf0fccfb48cb1af2b998738c1017d016022765c7c48d4f1d80106e",
+       "array": "7aa6a7d4cdbf0fcc"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 109,
-        "component_count": 2,
-        "exposed_unit_face_count": 330,
-        "merged_patch_count": 22,
-        "component_chunk_count": 2,
+        "source_voxel_count": 108,
+        "component_count": 1,
+        "exposed_unit_face_count": 324,
+        "merged_patch_count": 16,
+        "component_chunk_count": 1,
         "peak_component_patch_count": 16,
-        "vertex_count": 32,
-        "face_count": 60,
-        "lattice_float32_bytes": 1104,
-        "materialized_bytes": 2208,
+        "vertex_count": 24,
+        "face_count": 48,
+        "lattice_float32_bytes": 864,
+        "materialized_bytes": 1728,
         "source_contact_edge_pair_count": 0,
         "source_contact_point_pair_count": 0,
         "source_contact_normalized_edge_count": 0
@@ -4402,11 +4405,11 @@
       "ranges": {
        "dtype": "int64",
        "shape": [
-        2,
+        1,
         4
        ],
-       "sha256": "6abe3fddad97aafa47def423f4f21009feca8eb7e169b5d3ad539dfd1884c9a5",
-       "array": "6abe3fddad97aafa"
+       "sha256": "60a0e2c9cd404c49b9933b22d3aacfceb4438beaa88dc2747b60e1c804479b13",
+       "array": "60a0e2c9cd404c49"
       },
       "conditional": true
      },
@@ -6464,33 +6467,33 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        1997,
+        1104,
         3
        ],
-       "sha256": "908792c9e888d57e68530f787dcda97744ff1efc09c2abf6529f634f7cee48b0"
+       "sha256": "bf027b31016cc3b23b796223a3788831422e6025507537a16fef927f0bba4588"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        3094,
+        1728,
         3
        ],
-       "sha256": "7f1100c78af555623422dd5d85999639e3514070d1d0d253a00879795f4f35f1"
+       "sha256": "46f6eafddb52653c53ddb12003e65f2e406e87ff7c7ddb932ebca8f0a857acb7"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 1294,
-        "component_count": 225,
-        "exposed_unit_face_count": 5088,
-        "merged_patch_count": 1490,
-        "component_chunk_count": 20,
+        "source_voxel_count": 705,
+        "component_count": 120,
+        "exposed_unit_face_count": 2812,
+        "merged_patch_count": 823,
+        "component_chunk_count": 14,
         "peak_component_patch_count": 26,
-        "vertex_count": 1997,
-        "face_count": 3094,
-        "lattice_float32_bytes": 61092,
-        "materialized_bytes": 122184,
-        "source_contact_edge_pair_count": 322,
-        "source_contact_point_pair_count": 434,
+        "vertex_count": 1104,
+        "face_count": 1728,
+        "lattice_float32_bytes": 33984,
+        "materialized_bytes": 67968,
+        "source_contact_edge_pair_count": 177,
+        "source_contact_point_pair_count": 232,
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
@@ -6499,10 +6502,11 @@
       "ranges": {
        "dtype": "int64",
        "shape": [
-        225,
+        120,
         4
        ],
-       "sha256": "a70234014b8c9d695b864ed94a0eb49ff1d7fcfb0e91b538231f49ed6d64ca51"
+       "sha256": "9980572da6120fe4a7b0552f83917b7ae9aeebfb486f5dc5ad5be9b67faf086d",
+       "array": "9980572da6120fe4"
       },
       "conditional": true
      },
@@ -6519,33 +6523,33 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        2040,
+        1099,
         3
        ],
-       "sha256": "8c4cfb293f6cf4e58f9802891ddf4ff473ae802e3746525a56ea5ffe48d030c0"
+       "sha256": "2b00194ae1eb18da1f1e8ba426bbc4947c08de88a785f6db644829305d384292"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        3244,
+        1734,
         3
        ],
-       "sha256": "b00f55b69dbf1aadcc46d1575a26b1e7c4404336032f9dd072644fffd04a2924"
+       "sha256": "4b3b15717053ebf6ce51bc1a09aa473784240149242b98b52a7d4498cf9386f9"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 1511,
-        "component_count": 209,
-        "exposed_unit_face_count": 5576,
-        "merged_patch_count": 1515,
-        "component_chunk_count": 35,
-        "peak_component_patch_count": 25,
-        "vertex_count": 2040,
-        "face_count": 3244,
-        "lattice_float32_bytes": 63408,
-        "materialized_bytes": 126816,
-        "source_contact_edge_pair_count": 342,
-        "source_contact_point_pair_count": 449,
+        "source_voxel_count": 852,
+        "component_count": 116,
+        "exposed_unit_face_count": 3106,
+        "merged_patch_count": 816,
+        "component_chunk_count": 18,
+        "peak_component_patch_count": 22,
+        "vertex_count": 1099,
+        "face_count": 1734,
+        "lattice_float32_bytes": 33996,
+        "materialized_bytes": 67992,
+        "source_contact_edge_pair_count": 153,
+        "source_contact_point_pair_count": 196,
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
@@ -6554,10 +6558,11 @@
       "ranges": {
        "dtype": "int64",
        "shape": [
-        209,
+        116,
         4
        ],
-       "sha256": "4d11e1a6284bc2cb20e24e0134494d374b04826f01d7eca3f8e211730b0d7362"
+       "sha256": "98e26fe882348b4ff0d1a5fba11f7f2e6d60583547b7d6f8a251bbb55fe5ea09",
+       "array": "98e26fe882348b4f"
       },
       "conditional": true
      },
@@ -6574,34 +6579,34 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        3057,
+        1937,
         3
        ],
-       "sha256": "f651c2b69a2410089b178fb7ace7535ba7266052f588ad7084fdf0dcb6a3d5a8"
+       "sha256": "6af773e334e788a2616b74999379bd5bd34170bc3940ff15f43c29c83230ba31"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        5806,
+        3846,
         3
        ],
-       "sha256": "1bb771b129f33a1490452389954955e62fd811b008bf4e7f2cd9fc7be7fc423f"
+       "sha256": "e4914acfaa19bd2b548b1fd5763858ccfe10201257e1732530720854090caf96"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 3182,
-        "component_count": 129,
-        "exposed_unit_face_count": 8428,
-        "merged_patch_count": 1962,
-        "component_chunk_count": 12,
-        "peak_component_patch_count": 1110,
-        "vertex_count": 3057,
-        "face_count": 5806,
-        "lattice_float32_bytes": 106356,
-        "materialized_bytes": 212712,
-        "source_contact_edge_pair_count": 442,
-        "source_contact_point_pair_count": 635,
-        "source_contact_normalized_edge_count": 240
+        "source_voxel_count": 2194,
+        "component_count": 43,
+        "exposed_unit_face_count": 5454,
+        "merged_patch_count": 1204,
+        "component_chunk_count": 8,
+        "peak_component_patch_count": 905,
+        "vertex_count": 1937,
+        "face_count": 3846,
+        "lattice_float32_bytes": 69396,
+        "materialized_bytes": 138792,
+        "source_contact_edge_pair_count": 239,
+        "source_contact_point_pair_count": 330,
+        "source_contact_normalized_edge_count": 171
        },
        "integer_topology_scale": 2,
        "name": "Yellow"
@@ -6609,11 +6614,11 @@
       "ranges": {
        "dtype": "int64",
        "shape": [
-        129,
+        43,
         4
        ],
-       "sha256": "9c8d291cde089b89149e19f17cd1de89fe03151db2214a92a05c5af627708073",
-       "array": "9c8d291cde089b89"
+       "sha256": "e0823633548ec2c492b4b9c15121556890801610fd9f673ec8b68b95378687ca",
+       "array": "e0823633548ec2c4"
       },
       "conditional": true
      },
@@ -6630,33 +6635,33 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        1856,
+        926,
         3
        ],
-       "sha256": "c2e2c4e636507ac83a5c1081e059212183d97615bc000646eb486fe3acc94923"
+       "sha256": "357fa8cad5ca508f81b45232622fccafaec070f1b3a2f631066d81768406e7ee"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        2888,
+        1440,
         3
        ],
-       "sha256": "85eaac1ab55e59039324b54ff101d0329a223d6f763fc453c083608c2be9265b"
+       "sha256": "91210637345c5d154d48c927a01590055e12a3e47d68f5549407ec38a4bf0481"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 1262,
-        "component_count": 206,
-        "exposed_unit_face_count": 4946,
-        "merged_patch_count": 1382,
-        "component_chunk_count": 22,
+        "source_voxel_count": 580,
+        "component_count": 103,
+        "exposed_unit_face_count": 2366,
+        "merged_patch_count": 689,
+        "component_chunk_count": 12,
         "peak_component_patch_count": 21,
-        "vertex_count": 1856,
-        "face_count": 2888,
-        "lattice_float32_bytes": 56928,
-        "materialized_bytes": 113856,
-        "source_contact_edge_pair_count": 318,
-        "source_contact_point_pair_count": 416,
+        "vertex_count": 926,
+        "face_count": 1440,
+        "lattice_float32_bytes": 28392,
+        "materialized_bytes": 56784,
+        "source_contact_edge_pair_count": 186,
+        "source_contact_point_pair_count": 269,
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
@@ -6665,10 +6670,11 @@
       "ranges": {
        "dtype": "int64",
        "shape": [
-        206,
+        103,
         4
        ],
-       "sha256": "bb343a3508cb3467605e6ab10e27456da2f7c95b98ab2a23b9fd3aa1d339aa8c"
+       "sha256": "4fcc5e0c93242e7a336def6ebc0b90e585229e73fe2aac903183460790b338ef",
+       "array": "4fcc5e0c93242e7a"
       },
       "conditional": true
      },

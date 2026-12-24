@@ -54,6 +54,7 @@ describe("S06", () => {
     }
     await run(ctx, { reserve: tracker.reserve });
     const { full_matrix, backing_metadata, voxel_z_edges, error, ...values } = entry.result;
+    if (ctx.preview_colors instanceof Map) ctx.preview_colors = Object.fromEntries(ctx.preview_colors);
     expect(ctx.error ?? null).toBe(error ?? null);
     for (const [key, value] of Object.entries(values)) expect([key, (ctx as Json)[key]]).toEqual([key, voxels.value(value)]);
     if (error) {
@@ -113,6 +114,7 @@ describe("S06", () => {
         globalMaxHeight: input.global_max_height,
         backingMask: input.backing_mask,
         layerHeightMm: input.layer_height_mm,
+        minimumBackingLayers: input.minimum_backing_layers,
       }), ({ volume, metadata }) => {
         expectVolume(volume, entry.result[0]);
         expectMetadata(metadata, entry.result[1]);

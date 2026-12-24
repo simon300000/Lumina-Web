@@ -10,6 +10,7 @@
      "target_width_mm": 6.4,
      "spacer_thick": 1.2,
      "structure_mode": "双面",
+     "face_orientation": null,
      "color_mode": "BW (Black & White)",
      "add_loop": true,
      "loop_width": 4.0,
@@ -41,14 +42,27 @@
      "enable_cleanup": true,
      "enable_outline": true,
      "outline_width": 1.0,
+     "enable_inner_outline": null,
+     "inner_outline_width": 2.0,
      "enable_cloisonne": false,
      "wire_width_mm": 0.4,
      "wire_height_mm": 0.4,
+     "cloisonne_fill_mode": "printed",
+     "cloisonne_wire_profile": "bevel",
+     "cloisonne_wire_source": "palette",
+     "cloisonne_wire_map_path": null,
+     "cloisonne_tiled_export": false,
+     "cloisonne_wire_map_box": null,
+     "cloisonne_wire_map_invert": false,
+     "cloisonne_enamel_mode": "auto",
      "free_color_set": null,
      "enable_coating": false,
      "coating_height_mm": 0.08,
      "coating_material": null,
      "backing_output": "same_project",
+     "outline_through_backing": false,
+     "frame_crop": null,
+     "target_height_mm": null,
      "hue_weight": 0.0,
      "chroma_gate": 15.0,
      "matched_rgb_path": null,
@@ -81,7 +95,11 @@
      "fridge_magnets": null,
      "material_source": "lut",
      "selected_materials": null,
+     "selected_material_revisions": null,
+     "embed_lumina_materials_metadata": true,
      "materials_dir": null,
+     "material_backing_material_dir_name": null,
+     "workshop_form_plan": null,
      "material_layer_count": null,
      "material_layer_height_mm": null,
      "material_grid_resolution": null,
@@ -101,6 +119,7 @@
      "cover_source_path": "common/images/alpha.png",
      "export_transform_metadata": null,
      "export_only_3mf_path": null,
+     "managed_download": null,
      "material_dynamic_layer_count_enabled": false,
      "material_min_layer_count": 5,
      "material_max_layer_count": 10,
@@ -408,32 +427,41 @@
    {
     "step": "S05",
     "changed": {
+     "outline_ring": {
+      "array": "f4e9804187235a1b",
+      "dtype": "|b1",
+      "shape": [
+       86,
+       86
+      ],
+      "sha256": "f4e9804187235a1bb0f680e99ea0845e306ddcebedec03fb6fb01bd324d008be"
+     },
      "preview_rgba": {
-      "array": "85346a710cc7b96e",
+      "array": "023092428bfa99a4",
       "dtype": "|u1",
       "shape": [
        64,
        64,
        4
       ],
-      "sha256": "85346a710cc7b96e4d380f5fd4f90248f7715209fa7c06dff6c61a6e4190c52f"
+      "sha256": "023092428bfa99a464a05a301d37f2d869b6e06c09fb500ded0e73bcc41ec2f5"
      },
      "preview_img": {
       "mode": "RGBA",
       "pixels": {
-       "array": "85346a710cc7b96e",
+       "array": "023092428bfa99a4",
        "dtype": "|u1",
        "shape": [
         64,
         64,
         4
        ],
-       "sha256": "85346a710cc7b96e4d380f5fd4f90248f7715209fa7c06dff6c61a6e4190c52f"
+       "sha256": "023092428bfa99a464a05a301d37f2d869b6e06c09fb500ded0e73bcc41ec2f5"
       }
      },
      "loop_info": {
-      "attach_x_mm": 3.2,
-      "attach_y_mm": 6.0,
+      "attach_x_mm": 3.2000000000000006,
+      "attach_y_mm": 7.000000000000002,
       "width_mm": 4.0,
       "length_mm": 8.0,
       "hole_dia_mm": 2.5,
@@ -514,6 +542,34 @@
    {
     "step": "S07",
     "changed": {
+     "raster_frame": {
+      "body": {
+       "array": "a737032266c8623c",
+       "dtype": "|b1",
+       "shape": [
+        64,
+        64
+       ],
+       "sha256": "a737032266c8623cc4b71fd72106b7961ee6c5f24bc191b424e2b18581910d22"
+      },
+      "ring": {
+       "array": "f4e9804187235a1b",
+       "dtype": "|b1",
+       "shape": [
+        86,
+        86
+       ],
+       "sha256": "f4e9804187235a1bb0f680e99ea0845e306ddcebedec03fb6fb01bd324d008be"
+      },
+      "pad": 11,
+      "bands": [
+       {
+        "start": 0,
+        "stop": 25,
+        "owner": "outline"
+       }
+      ]
+     },
      "scene": {
       "scene": [
        {
@@ -665,16 +721,16 @@
        0,
        255
       ],
-      "Keychain_Loop": [
-       0,
-       0,
-       0,
-       255
-      ],
       "Outline": [
        255,
        255,
        255,
+       255
+      ],
+      "Keychain_Loop": [
+       0,
+       0,
+       0,
        255
       ]
      },
@@ -797,53 +853,16 @@
         }
        },
        {
-        "name": "Keychain_Loop",
-        "mesh": {
-         "vertices": {
-          "array": "dd987f2433787b24",
-          "dtype": "<f8",
-          "shape": [
-           134,
-           3
-          ],
-          "sha256": "dd987f2433787b24739f86717b4755bcc3beef6bf09bdec12cb5d28ea6093d53"
-         },
-         "faces": {
-          "array": "38d26b8eb4e2737a",
-          "dtype": "<i8",
-          "shape": [
-           268,
-           3
-          ],
-          "sha256": "38d26b8eb4e2737a9163e2dd80c726422fbbab0993fc70de0ed35aca2689e65a"
-         },
-         "face_color": [
-          [
-           0,
-           0,
-           0,
-           255
-          ]
-         ],
-         "metadata": {
-          "processed": true,
-          "name": "Keychain_Loop",
-          "bambu_material_name": "Black"
-         },
-         "watertight": true
-        }
-       },
-       {
         "name": "Outline",
         "mesh": {
          "vertices": {
-          "array": "23571278502afd1c",
+          "array": "80cad4e7d73541ed",
           "dtype": "<f8",
           "shape": [
            560,
            3
           ],
-          "sha256": "23571278502afd1c38bcb692f3dcab3db19802c1aa075ef6641c303582e5c28d"
+          "sha256": "80cad4e7d73541ed314f93af272f61db533eb47d48fd6e952238498d2ca5070d"
          },
          "faces": {
           "array": "d108bd2fbc58d9d6",
@@ -883,14 +902,52 @@
          },
          "watertight": true
         }
+       },
+       {
+        "name": "Keychain_Loop",
+        "mesh": {
+         "vertices": {
+          "array": "67e5cda378bc053d",
+          "dtype": "<f8",
+          "shape": [
+           134,
+           3
+          ],
+          "sha256": "67e5cda378bc053dd9983c1bc8dfc303ad876174a552cfbb3a2df91a065fd312"
+         },
+         "faces": {
+          "array": "8c528fdda5fe4d94",
+          "dtype": "<i8",
+          "shape": [
+           268,
+           3
+          ],
+          "sha256": "8c528fdda5fe4d9410b61c49e62341e67f8f5125f76951f9ea0692580c82f8fc"
+         },
+         "face_color": [
+          [
+           0,
+           0,
+           0,
+           255
+          ]
+         ],
+         "metadata": {
+          "processed": true,
+          "name": "Keychain_Loop",
+          "bambu_material_name": "Black",
+          "lumina_print_role": "fitted_keychain_loop"
+         },
+         "watertight": true
+        }
        }
       ]
      },
      "valid_slot_names": [
       "White",
       "Black",
-      "Keychain_Loop",
-      "Outline"
+      "Outline",
+      "Keychain_Loop"
      ],
      "loop_added": true,
      "outline_added": true
@@ -905,13 +962,13 @@
         "name": "White",
         "mesh": {
          "vertices": {
-          "array": "1da029a9efc14ea6",
+          "array": "a01e4d96e6f71808",
           "dtype": "<f8",
           "shape": [
            3270,
            3
           ],
-          "sha256": "1da029a9efc14ea66eb124c782440f004e433505bdf3f337b1ce84b963c19cf9"
+          "sha256": "a01e4d96e6f71808ad62f6a8b2231e4980821243fedb4945ef619daeb78b370c"
          },
          "faces": {
           "array": "8cdec9e3ff881335",
@@ -963,13 +1020,13 @@
         "name": "Black",
         "mesh": {
          "vertices": {
-          "array": "da4858f02bca5e69",
+          "array": "db5a52782e5291ea",
           "dtype": "<f8",
           "shape": [
            3048,
            3
           ],
-          "sha256": "da4858f02bca5e6932a605ec2d2a1cfdf210c43e3c1b6ca0258e66b421d98c19"
+          "sha256": "db5a52782e5291ea3ee7e2d703dd8e39fd69c9f2a20ff7ff6217551c5cb73f8a"
          },
          "faces": {
           "array": "fbf5071bae4b87a3",
@@ -1018,53 +1075,16 @@
         }
        },
        {
-        "name": "Keychain_Loop",
-        "mesh": {
-         "vertices": {
-          "array": "2819b2e4af6c4e11",
-          "dtype": "<f8",
-          "shape": [
-           134,
-           3
-          ],
-          "sha256": "2819b2e4af6c4e11a6e8ef03ef70751b5c5456000264ef1f95f024ba4166bc3e"
-         },
-         "faces": {
-          "array": "38d26b8eb4e2737a",
-          "dtype": "<i8",
-          "shape": [
-           268,
-           3
-          ],
-          "sha256": "38d26b8eb4e2737a9163e2dd80c726422fbbab0993fc70de0ed35aca2689e65a"
-         },
-         "face_color": [
-          [
-           0,
-           0,
-           0,
-           255
-          ]
-         ],
-         "metadata": {
-          "processed": true,
-          "name": "Keychain_Loop",
-          "bambu_material_name": "Black"
-         },
-         "watertight": true
-        }
-       },
-       {
         "name": "Outline",
         "mesh": {
          "vertices": {
-          "array": "152c22863942dbf0",
+          "array": "1602f7b5c192e3c0",
           "dtype": "<f8",
           "shape": [
            560,
            3
           ],
-          "sha256": "152c22863942dbf00f8cbf51b85ad5093bfe868ed5bcc91ef8f70e691f396707"
+          "sha256": "1602f7b5c192e3c0cad649a06fc1126419cf7ab97e0d9999d9cc12aab620f2bf"
          },
          "faces": {
           "array": "d108bd2fbc58d9d6",
@@ -1104,14 +1124,52 @@
          },
          "watertight": true
         }
+       },
+       {
+        "name": "Keychain_Loop",
+        "mesh": {
+         "vertices": {
+          "array": "612b379118cf3961",
+          "dtype": "<f8",
+          "shape": [
+           134,
+           3
+          ],
+          "sha256": "612b379118cf39617e53f40f0fe33dca0b86e583943a6fe51dbf30b0e150c896"
+         },
+         "faces": {
+          "array": "8c528fdda5fe4d94",
+          "dtype": "<i8",
+          "shape": [
+           268,
+           3
+          ],
+          "sha256": "8c528fdda5fe4d9410b61c49e62341e67f8f5125f76951f9ea0692580c82f8fc"
+         },
+         "face_color": [
+          [
+           0,
+           0,
+           0,
+           255
+          ]
+         ],
+         "metadata": {
+          "processed": true,
+          "name": "Keychain_Loop",
+          "bambu_material_name": "Black",
+          "lumina_print_role": "fitted_keychain_loop"
+         },
+         "watertight": true
+        }
        }
       ]
      },
      "slot_names": [
       "White",
       "Black",
-      "Keychain_Loop",
-      "Outline"
+      "Outline",
+      "Keychain_Loop"
      ],
      "preview_colors": {
       "0": [
@@ -1126,16 +1184,16 @@
        0,
        255
       ],
-      "Keychain_Loop": [
-       0,
-       0,
-       0,
-       255
-      ],
       "Outline": [
        255,
        255,
        255,
+       255
+      ],
+      "Keychain_Loop": [
+       0,
+       0,
+       0,
        255
       ]
      },
@@ -1150,9 +1208,17 @@
      "backing_output": "same_project",
      "external_spool_material": null,
      "native_filament_profiles": {},
+     "selected_materials": null,
      "settings": {
       "layer_height": "0.08",
-      "initial_layer_height": "0.08"
+      "initial_layer_height": "0.08",
+      "infill_direction": "0",
+      "internal_solid_infill_pattern": "monotonic",
+      "bottom_shell_thickness": "0",
+      "top_shell_thickness": "0",
+      "bottom_shell_layers": "5",
+      "top_shell_layers": "5",
+      "top_surface_pattern": "monotonicline"
      },
      "color_mode": "BW (Black & White)",
      "printer_id": "bambu-h2d",
@@ -1164,8 +1230,21 @@
      "base_height_mm": 1.2,
      "color_height_mm": 0.4,
      "face_orientation": "double",
+     "backing_planes_mm": [],
      "backing_infill_density_percent": 100,
-     "cover_source": "common/images/alpha.png",
+     "cover_source": {
+      "mode": "RGBA",
+      "pixels": {
+       "array": "8f1b483c51ad7ad0",
+       "dtype": "|u1",
+       "shape": [
+        64,
+        64,
+        4
+       ],
+       "sha256": "8f1b483c51ad7ad0480546caa315bb5beef81b69c6887fff346dcef67458e095"
+      }
+     },
      "coating_height_mm": 0.0,
      "device_profile_id": null,
      "custom_3mf_template_id": null,
@@ -1182,6 +1261,8 @@
     "step": "input",
     "changed": {
      "materials_dir": null,
+     "material_backing_material_dir_name": null,
+     "workshop_form_plan": null,
      "image_path": "common/images/alpha.png",
      "lut_path": "common/luts/bw.npy",
      "target_width_mm": 6.4,
@@ -1198,6 +1279,8 @@
      "enable_cleanup": true,
      "enable_outline": false,
      "outline_width": 2.0,
+     "enable_inner_outline": null,
+     "inner_outline_width": 2.0,
      "is_dark": true,
      "hue_weight": 0.0,
      "chroma_gate": 15.0,
