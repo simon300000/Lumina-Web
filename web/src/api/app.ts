@@ -6,6 +6,7 @@
 // timeout, CORS and serving the frontend do not apply, and cleanup only runs while a page is open.
 import { CoreError } from "../core/errors";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../core/material_dynamic_errors";
+import { TaskCancelled } from "../core/task_cancellation";
 import { WorkshopBackendError } from "../core/workshop/errors";
 import { isMemoryError } from "../engine/errors";
 import { ResourceLoadError } from "../engine/site_files";
@@ -233,6 +234,10 @@ async function respond(request: EngineRequest, context: LogExtra): Promise<HttpR
     if (isDomainError(error) || error instanceof ResourceLoadError) {
       return httpExceptionResponse(mapped, context, stage);
     }
+    const response = jsonResponse({ detail: mapped.detail }, { status: mapped.status_code });
+    // The page gave up this request, for example because a setting changed during a preview. Python's
+    // CancelledError is not an Exception, so upstream does not log it as a failure either.
+    if (error instanceof TaskCancelled && request.signal.aborted) return response;
     log.error("Unhandled API exception", {
       event: "api_unhandled_exception",
       ...context,
@@ -244,7 +249,7 @@ async function respond(request: EngineRequest, context: LogExtra): Promise<HttpR
       ),
       error,
     });
-    return jsonResponse({ detail: mapped.detail }, { status: mapped.status_code });
+    return response;
   }
 }
 
