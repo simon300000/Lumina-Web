@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/single_stage/material_library.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/single_stage/material_library.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Every change is made in a `MaterialTree` and saved in one transaction, so there is nothing to clean up
-// after an error. Archives are staged in memory instead of `_sync/staging`. Upstream does not lock when it
-// saves, edits or deletes one material; here those changes wait for the library lock, without a time limit.
+// after an error. Archives are staged in memory instead of `_sync/staging`. An export reads one saved state of the
+// library, so it does not need the lock.
 import { MATERIALS_DIR } from "./material_files";
-import { withLock } from "../../engine/db";
 import {
   FileNotFoundError,
   OSError,
@@ -21,6 +20,7 @@ import * as materialPackage from "./material_package";
 import { filamentDisplay } from "../filament_display";
 import { materialLutSynthesisPort, materialRunsPort } from "./material_ports";
 import { applyOfficialRegistryMetadata } from "./material_registry_client";
+import { type BackingRef, checkImportedBackings, parseBackingRef } from "./measurement";
 import * as materialSync from "./material_sync";
 import { MaterialTree, baseName, copyTree, joinPath, parentPath, relativeTo } from "./material_tree";
 import {
@@ -70,13 +70,15 @@ export interface MaterialArchiveImportResult {
   imported_materials: Dict[];
 }
 
-function editMaterialLibrary<T>(targetRoot: string, fn: (tree: MaterialTree) => Promise<T>): Promise<T> {
-  return withLock(materialFiles.MATERIALS_LOCK, async () => {
-    const tree = await MaterialTree.load(targetRoot);
-    const result = await fn(tree);
-    await tree.commit();
-    return result;
-  });
+/** `_valid_backing_ref`: a damaged reference is not shown. */
+function validBackingRef(value: unknown): BackingRef | null {
+  if (value === null) return null;
+  try {
+    return parseBackingRef(value);
+  } catch (error) {
+    if (error instanceof ValueError) return null;
+    throw error;
+  }
 }
 
 /** `int(value or runs or 1)`, or the number of runs if the value is not a number. */
@@ -177,6 +179,7 @@ async function savedMaterialLibraryItemFromArchive(
     mean_delta_e: isDict(validation) ? (get(validation, "mean_delta_e") as unknown) : null,
     verification_count: verificationCount(get(payload, "verification_count"), history.length),
     verification_history: history,
+    backing_ref: validBackingRef(get(payload, "backing_ref")),
     ...(await usageSummary(tree, materialDir)),
   };
 }
@@ -203,13 +206,14 @@ export async function saveStageAMaterialArchive(options: {
   }
   const targetRoot = options.materialsDir || MATERIALS_DIR;
   const runsModule = materialRunsPort();
-  return editMaterialLibrary(targetRoot, async (tree) => {
+  return materialSync.changeMaterialLibrary(targetRoot, async (tree) => {
     let materialDir: string;
     let createdAt: string;
     let materialName = options.materialName;
     let brand: string | null;
     const pickerMetadata: Record<string, string> = {};
     let runs: Dict[] = [];
+    let existingPayload: Dict = {};
     if (existingDirectoryName) {
       materialDir = materialFiles.resolveSavedMaterialDir(tree, targetRoot, existingDirectoryName);
       const archivePath = joinPath(materialDir, "material.json");
@@ -223,7 +227,7 @@ export async function saveStageAMaterialArchive(options: {
         if (!materialFiles.isJsonReadError(error)) throw error;
         throw new ValueError("Existing material archive is not valid UTF-8 JSON", { cause: error });
       }
-      const existingPayload = requireDict(existing);
+      existingPayload = requireDict(existing);
       createdAt = strOr(get(existingPayload, "created_at"), materialFiles.nowIso());
       materialName = strOr(get(existingPayload, "material_name"), materialName);
       brand = materialFiles.savedMaterialBrandFromArchivePayload(
@@ -288,6 +292,8 @@ export async function saveStageAMaterialArchive(options: {
     const selection: unknown = get(meta, "selection");
     const sources = [...runsModule.collectRunImageSources(runs)];
     const archivePayload: Dict = {
+      // Keep other fields, such as measured backings, when a material is fitted again.
+      ...existingPayload,
       schema_version: "1.1",
       kind: "lumina_stage_a_material",
       material_name: materialName,
@@ -354,7 +360,7 @@ export async function updateSavedStageAMaterialArchiveMetadata(options: {
     options.estimatedRgb === undefined ? null : validateEstimatedRgbOverride(options.estimatedRgb);
 
   const targetRoot = options.materialsDir || MATERIALS_DIR;
-  return editMaterialLibrary(targetRoot, async (tree) => {
+  return materialSync.changeMaterialLibrary(targetRoot, async (tree) => {
     const materialDir = materialFiles.resolveSavedMaterialDir(tree, targetRoot, options.directoryName);
     const archivePath = joinPath(materialDir, "material.json");
     if (!tree.exists(archivePath)) {
@@ -405,7 +411,7 @@ export async function deleteSavedStageAMaterialArchive(options: {
   materialsDir?: string | null;
 }): Promise<MaterialArchiveDeleteResult> {
   const targetRoot = options.materialsDir || MATERIALS_DIR;
-  return editMaterialLibrary(targetRoot, async (tree) => {
+  return materialSync.changeMaterialLibrary(targetRoot, async (tree) => {
     const materialDir = materialFiles.resolveSavedMaterialDir(tree, targetRoot, options.directoryName);
     const archivePath = joinPath(materialDir, "material.json");
     let materialName = baseName(materialDir);
@@ -560,6 +566,7 @@ export class PreparedMaterialArchive {
         archivePath,
         "Saved material archive is not valid UTF-8 JSON",
       );
+      materialPackage.validateArchiveExplicitIds(archivePayload);
       const stageAParamsPath = materialFiles.resolveStageAParamsPath(stagedDir, archivePayload);
       if (!staging.isFile(stageAParamsPath)) {
         throw new FileNotFoundError(`Saved Stage A parameters not found in ZIP: ${directoryName}`);
@@ -580,6 +587,7 @@ export class PreparedMaterialArchive {
         validateStageASolverParameters(stageAPayload, { materialLabel: directoryName });
       }
       const destinationDir = materialFiles.importTargetMaterialDir(tree, targetRoot, destinationName);
+      checkImportedBackings(archivePayload);
       tree.mkdir(parentPath(destinationDir));
       await copyTree(staging, this.publicationDirs[index], tree, destinationDir);
       if (packageManifest !== undefined) {
@@ -648,8 +656,8 @@ export async function prepareMaterialArchive(
       }
       if (selectedMaterialId) {
         if (
-          pyStrip(strOr(get(packageManifest, "material_id"))) !== selectedMaterialId ||
-          pyStrip(strOr(get(packageManifest, "revision_id"))) !== selectedRevisionId
+          get(packageManifest, "material_id") !== selectedMaterialId ||
+          get(packageManifest, "revision_id") !== selectedRevisionId
         ) {
           continue;
         }
@@ -722,6 +730,32 @@ export async function importSavedStageAMaterialArchives(
     prepared.install(tree, targetRoot, options));
 }
 
+/**
+ * `material_import_transaction`: import several archives as one change. If one of them fails, the library and the
+ * index stay as they were.
+ */
+export async function importMaterialArchives(archives: readonly Blob[]): Promise<Dict[]> {
+  if (archives.length === 0) return [];
+  return materialSync.changeMaterialLibrary(MATERIALS_DIR, async (tree) => {
+    const imported: Dict[] = [];
+    for (const archive of archives) {
+      const prepared = await prepareMaterialArchive(new Uint8Array(await archive.arrayBuffer()));
+      imported.push(...(await prepared.install(tree, MATERIALS_DIR)).imported_materials);
+    }
+    return imported;
+  });
+}
+
+/** Clean the names of a display. A contributor or author that is only a placeholder is removed. */
+function withCleanNames(display: Dict, contributor: string | null, author: string | null): Dict {
+  const result = { ...display };
+  for (const [key, name] of [["contributor_name", contributor], ["author", author]] as const) {
+    if (name === null) delete result[key];
+    else result[key] = name;
+  }
+  return result;
+}
+
 /** List the saved Stage A materials, with the most recent first. */
 export async function listSavedStageAMaterialArchives(
   options: { materialsDir?: string | null } = {},
@@ -748,7 +782,7 @@ export async function listSavedStageAMaterialArchives(
       );
       const stageAFile: unknown = get(archivePayload, "stage_a_params_file");
       materialFiles.normalizeRelativeDirectoryName(pyBool(stageAFile) ? stageAFile : "stage_A_parameters.json");
-      await loadMaterialParams(directoryName, { tree, materialsDir: targetRoot });
+      await loadMaterialParams(directoryName, { tree, materialsDir: targetRoot, syncByDirectory: syncMetadata });
       item = await savedMaterialLibraryItemFromArchive(tree, targetRoot, materialDir, archivePayload);
     } catch (error) {
       if (!(error instanceof OSError || error instanceof OverflowError || materialFiles.isValueOrTypeError(error))) {
@@ -764,6 +798,12 @@ export async function listSavedStageAMaterialArchives(
     }
     const contentHash = await materialPackage.localMaterialContentHash(tree, materialDir, archivePayload);
     if (contentHash) item.content_hash = contentHash;
+    const cleanName = materialFiles.cleanContributorName;
+    if (isDict(item.display)) {
+      item.display = withCleanNames(
+        item.display, cleanName(get(item.display, "contributor_name")), cleanName(get(item.display, "author")),
+      );
+    }
     const metadata = syncMetadata.get(directoryName);
     if (metadata !== undefined) {
       const { display, display_hash: displayHash, ...indexed } = metadata;
@@ -771,10 +811,15 @@ export async function listSavedStageAMaterialArchives(
       // A material that was renamed or calibrated again locally keeps its own display information.
       if (isDict(display) && contentHash && displayHash === contentHash) {
         const localDisplay = isDict(item.display) ? item.display : {};
-        const merged: Dict = { ...localDisplay, ...display };
+        const localAuthor = cleanName(get(localDisplay, "author"));
+        const author = cleanName(get(display, "author")) ?? localAuthor;
+        const contributor = cleanName(get(display, "contributor_name")) ?? cleanName(get(display, "author")) ??
+          cleanName(get(localDisplay, "contributor_name")) ?? localAuthor;
+        const merged = withCleanNames({ ...localDisplay, ...display }, contributor, author);
         const swatches: unknown = get(localDisplay, "preview_swatches");
         if (isDict(swatches) && get(swatches, "source") === "measured") merged.preview_swatches = swatches;
         item.display = merged;
+        if (cleanName(item.contributor_name) === null) item.contributor_name = contributor;
       }
     }
     items.push(item);

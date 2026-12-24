@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Reference: tools/oracle/gen_registry.py, which sends requests to the app of upstream ec3df716 (create_app) and runs
+// Reference: tools/oracle/gen_registry.py, which sends requests to the app of upstream e31d78c8 (create_app) and runs
 // api/material_sync_scheduler.py, with httpx.MockTransport. The same steps run here with a mocked `fetch`.
 //
 // Tolerance (set before any web result was seen): none. Status codes, JSON bodies (422 details included), results,

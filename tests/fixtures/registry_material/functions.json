@@ -1497,6 +1497,1252 @@
    }
   ]
  ],
+ "local_path": [
+  [
+   "",
+   {
+    "result": false
+   }
+  ],
+  [
+   "plain text",
+   {
+    "result": false
+   }
+  ],
+  [
+   "/etc/x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "a /etc",
+   {
+    "result": true
+   }
+  ],
+  [
+   "a/b",
+   {
+    "result": false
+   }
+  ],
+  [
+   "~/x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "x ~/y",
+   {
+    "result": true
+   }
+  ],
+  [
+   "file:x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "see file:///a",
+   {
+    "result": true
+   }
+  ],
+  [
+   "C:\\x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "C:x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "c:/x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "12:30",
+   {
+    "result": false
+   }
+  ],
+  [
+   "a 12:30",
+   {
+    "result": false
+   }
+  ],
+  [
+   "at C:/x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "\\\\server\\x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "x \\\\server\\x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "//server/x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "../a",
+   {
+    "result": true
+   }
+  ],
+  [
+   "x ../a",
+   {
+    "result": true
+   }
+  ],
+  [
+   "..\\a",
+   {
+    "result": true
+   }
+  ],
+  [
+   "https://example.com/a/b",
+   {
+    "result": false
+   }
+  ],
+  [
+   "HTTP://x/y /etc",
+   {
+    "result": true
+   }
+  ],
+  [
+   "https://x/y:/z",
+   {
+    "result": false
+   }
+  ],
+  [
+   "(/a)",
+   {
+    "result": true
+   }
+  ],
+  [
+   "x=/a",
+   {
+    "result": true
+   }
+  ],
+  [
+   "[/a]",
+   {
+    "result": true
+   }
+  ],
+  [
+   "x:/a",
+   {
+    "result": true
+   }
+  ],
+  [
+   "'/a'",
+   {
+    "result": true
+   }
+  ],
+  [
+   "a / b",
+   {
+    "result": false
+   }
+  ],
+  [
+   "a　/b",
+   {
+    "result": true
+   }
+  ],
+  [
+   "a/b",
+   {
+    "result": true
+   }
+  ],
+  [
+   "é:x",
+   {
+    "result": true
+   }
+  ],
+  [
+   "\u001c/a",
+   {
+    "result": true
+   }
+  ],
+  [
+   "x\n/a",
+   {
+    "result": true
+   }
+  ],
+  [
+   "1/2",
+   {
+    "result": false
+   }
+  ],
+  [
+   "a://b",
+   {
+    "result": true
+   }
+  ],
+  [
+   "中:文",
+   {
+    "result": true
+   }
+  ]
+ ],
+ "public_calibration": [
+  [
+   {
+    "a_path": 1,
+    "path": 2,
+    "calibration_ref": 3,
+    "paths": [
+     1,
+     2.0,
+     null,
+     true
+    ],
+    "note": "/tmp/x",
+    "url": "https://a/b"
+   },
+   {
+    "result": {
+     "paths": [
+      1,
+      2.0,
+      null,
+      true
+     ],
+     "note": null,
+     "url": "https://a/b"
+    }
+   }
+  ],
+  [
+   {
+    "warnings": [
+     "ok",
+     "C:\\x",
+     5,
+     "see ../x"
+    ],
+    "x": {
+     "warnings": "~/x",
+     "y": [
+      {
+       "b_path": 1,
+       "c": "file:x"
+      }
+     ]
+    }
+   },
+   {
+    "result": {
+     "warnings": [
+      "ok"
+     ],
+     "x": {
+      "warnings": null,
+      "y": [
+       {
+        "c": null
+       }
+      ]
+     }
+    }
+   }
+  ],
+  [
+   "",
+   {
+    "result": ""
+   }
+  ],
+  [
+   "plain text",
+   {
+    "result": "plain text"
+   }
+  ],
+  [
+   "/etc/x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "a /etc",
+   {
+    "result": null
+   }
+  ],
+  [
+   "a/b",
+   {
+    "result": "a/b"
+   }
+  ],
+  [
+   "~/x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "x ~/y",
+   {
+    "result": null
+   }
+  ],
+  [
+   "file:x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "see file:///a",
+   {
+    "result": null
+   }
+  ],
+  [
+   "C:\\x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "C:x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "c:/x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "12:30",
+   {
+    "result": "12:30"
+   }
+  ],
+  [
+   "a 12:30",
+   {
+    "result": "a 12:30"
+   }
+  ],
+  [
+   "at C:/x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "\\\\server\\x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "x \\\\server\\x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "//server/x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "../a",
+   {
+    "result": null
+   }
+  ],
+  [
+   "x ../a",
+   {
+    "result": null
+   }
+  ],
+  [
+   "..\\a",
+   {
+    "result": null
+   }
+  ],
+  [
+   "https://example.com/a/b",
+   {
+    "result": "https://example.com/a/b"
+   }
+  ],
+  [
+   "HTTP://x/y /etc",
+   {
+    "result": null
+   }
+  ],
+  [
+   "https://x/y:/z",
+   {
+    "result": "https://x/y:/z"
+   }
+  ],
+  [
+   "(/a)",
+   {
+    "result": null
+   }
+  ],
+  [
+   "x=/a",
+   {
+    "result": null
+   }
+  ],
+  [
+   "[/a]",
+   {
+    "result": null
+   }
+  ],
+  [
+   "x:/a",
+   {
+    "result": null
+   }
+  ],
+  [
+   "'/a'",
+   {
+    "result": null
+   }
+  ],
+  [
+   "a / b",
+   {
+    "result": "a / b"
+   }
+  ],
+  [
+   "a　/b",
+   {
+    "result": null
+   }
+  ],
+  [
+   "a/b",
+   {
+    "result": null
+   }
+  ],
+  [
+   "é:x",
+   {
+    "result": null
+   }
+  ],
+  [
+   "\u001c/a",
+   {
+    "result": null
+   }
+  ],
+  [
+   "x\n/a",
+   {
+    "result": null
+   }
+  ],
+  [
+   "1/2",
+   {
+    "result": "1/2"
+   }
+  ],
+  [
+   "a://b",
+   {
+    "result": null
+   }
+  ],
+  [
+   "中:文",
+   {
+    "result": null
+   }
+  ]
+ ],
+ "backing_ref": [
+  [
+   {
+    "white": {
+     "id": "b_white",
+     "revision": "1"
+    },
+    "black": {
+     "id": "b_black",
+     "revision": "1"
+    }
+   },
+   {
+    "result": {
+     "white": {
+      "id": "b_white",
+      "revision": "1"
+     },
+     "black": {
+      "id": "b_black",
+      "revision": "1"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "white": {
+     "id": "b_white",
+     "revision": "1"
+    },
+    "black": {
+     "id": "b_black",
+     "revision": "1"
+    },
+    "extra": 1
+   },
+   {
+    "result": {
+     "white": {
+      "id": "b_white",
+      "revision": "1"
+     },
+     "black": {
+      "id": "b_black",
+      "revision": "1"
+     }
+    }
+   }
+  ],
+  [
+   null,
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   [],
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {},
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "white": {
+     "id": "b_white",
+     "revision": "1"
+    }
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "white": {
+     "id": "b_white",
+     "revision": "1"
+    },
+    "black": {
+     "id": " ",
+     "revision": "1"
+    }
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "white": {
+     "id": "b_white",
+     "revision": "1"
+    },
+    "black": {
+     "id": "﻿",
+     "revision": "\u001c"
+    }
+   },
+   {
+    "result": {
+     "white": {
+      "id": "b_white",
+      "revision": "1"
+     },
+     "black": {
+      "id": "﻿",
+      "revision": "\u001c"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "white": {
+     "id": "b_white",
+     "revision": "1"
+    },
+    "black": {
+     "id": 1,
+     "revision": "1"
+    }
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ]
+ ],
+ "backing_fields": [
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "result": {
+     "id": "b_white",
+     "revision": "1",
+     "side": "white",
+     "thickness_mm": 3.0,
+     "reflectance_ratio": [
+      0.5,
+      0.25,
+      1.0
+     ],
+     "optics": {
+      "unit": "reflectance_ratio",
+      "channel_kind": "rgb",
+      "geometry": "45/0",
+      "centres_nm": [
+       450.0,
+       550.5,
+       650.0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   {
+    "id": "b_black",
+    "revision": "1",
+    "side": "black",
+    "thickness_mm": 3.0,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "result": {
+     "id": "b_black",
+     "revision": "1",
+     "side": "black",
+     "thickness_mm": 3.0,
+     "reflectance_ratio": [
+      0.5,
+      0.25,
+      1.0
+     ],
+     "optics": {
+      "unit": "reflectance_ratio",
+      "channel_kind": "rgb",
+      "geometry": "45/0",
+      "centres_nm": [
+       450.0,
+       550.5,
+       650.0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   {
+    "id": "b_red",
+    "revision": "1",
+    "side": "red",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": true,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": "3",
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     -1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {},
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": null,
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": null,
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "result": {
+     "id": "b_white",
+     "revision": "1",
+     "side": "white",
+     "thickness_mm": 3.0,
+     "reflectance_ratio": [
+      0.5,
+      0.25,
+      1.0
+     ],
+     "optics": {
+      "unit": "reflectance_ratio",
+      "channel_kind": "rgb",
+      "geometry": "45/0"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "curve 1",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "result": {
+     "id": "b_white",
+     "revision": "1",
+     "side": "white",
+     "thickness_mm": 3.0,
+     "reflectance_ratio": [
+      0.5,
+      0.25,
+      1.0
+     ],
+     "optics": {
+      "unit": "reflectance_ratio",
+      "channel_kind": "rgb",
+      "geometry": "45/0",
+      "centres_nm": [
+       450.0,
+       550.5,
+       650.0
+      ],
+      "response_curve_ref": "curve 1"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1,
+     "illuminant": "D50",
+     "observer": 2
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1,
+     "illuminant": "D50",
+     "observer": "2"
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "result": {
+     "id": "b_white",
+     "revision": "1",
+     "side": "white",
+     "thickness_mm": 3.0,
+     "reflectance_ratio": [
+      0.5,
+      0.25,
+      1.0
+     ],
+     "optics": {
+      "unit": "reflectance_ratio",
+      "channel_kind": "rgb",
+      "geometry": "45/0",
+      "centres_nm": [
+       450.0,
+       550.5,
+       650.0
+      ],
+      "illuminant": "D50",
+      "observer": "2"
+     }
+    }
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "x",
+     "channel_kind": "rgb",
+     "geometry": "45/0",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   {
+    "id": "b_white",
+    "revision": "1",
+    "side": "white",
+    "thickness_mm": 3,
+    "reflectance_ratio": [
+     0.5,
+     0.25,
+     1
+    ],
+    "optics": {
+     "unit": "reflectance_ratio",
+     "channel_kind": "rgb",
+     "geometry": "",
+     "centres_nm": [
+      450,
+      550.5,
+      650
+     ],
+     "response_curve_ref": "/home/x/curve.csv",
+     "slot": 1
+    },
+    "device_path": "/home/x"
+   },
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   null,
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ],
+  [
+   "x",
+   {
+    "error": "ValueError",
+    "message": "<pydantic>"
+   }
+  ]
+ ],
  "channels": [
   [
    null,

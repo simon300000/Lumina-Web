@@ -128,10 +128,8 @@ describe("full storage", () => {
       signal: new AbortController().signal,
     });
     failure.restore();
-    expect(response.status).toBe(422);
-    expect(JSON.parse(response.body as string)).toEqual({
-      detail: "Material package install failed. Check the material package and try again.",
-    });
+    expect(response.status).toBe(507);
+    expect((JSON.parse(response.body as string) as Dict).detail).toMatchObject({ code: "insufficient_storage" });
     expect(await readSavedData()).toEqual(before);
   });
 

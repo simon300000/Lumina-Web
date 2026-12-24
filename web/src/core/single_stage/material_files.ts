@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/single_stage/material_files.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/single_stage/material_files.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Paths are strings in a `MaterialTree`, which has no symbolic links, so `resolve()` is not needed.
 // Not ported:
 // - The saved-material list cache and its file-state snapshot. They only save time: the cache is dropped
 //   when a file changes. Here the list is always read again, so there is nothing to invalidate.
+// - `accessible_material_dirs` and `material_access.py`, which repair Windows file permissions.
 import { withLock } from "../../engine/db";
 import {
   FileNotFoundError,
@@ -15,7 +16,7 @@ import {
   UnicodeDecodeError,
   ValueError,
 } from "../../engine/errors";
-import { MaterialTree, baseName, joinPath, parentPath, relativeTo } from "./material_tree";
+import { MaterialTree, PROJECT_MATERIALS_INDEX, baseName, joinPath, parentPath, relativeTo } from "./material_tree";
 import {
   type Dict,
   decodeUtf8,
@@ -44,6 +45,8 @@ export const INTERNAL_MATERIAL_ROOT_NAMES: ReadonlySet<string> = new Set(["_sync
 
 /** Web Lock for every change to the material library. */
 export const MATERIALS_LOCK = "materials";
+
+export { PROJECT_MATERIALS_INDEX };
 
 export const nowIso = (): string => isoformatUtc();
 
@@ -88,11 +91,30 @@ export function normalizeRelativeDirectoryName(directoryName: unknown): string {
   return parts.join("/");
 }
 
-/** Resolve a saved-material directory below `baseDir`, such as `"瑞贝思/瑞贝思 PLA 白"`. */
+/** A material name that the project's own materials do not contain. */
+export class MaterialNotInProject extends ValueError {}
+
+/**
+ * Resolve a saved-material directory below `baseDir`, such as `"瑞贝思/瑞贝思 PLA 白"`. In the materials of
+ * a project, the names are keys of an index file and the directories have numbers.
+ */
 export function resolveSavedMaterialDir(tree: MaterialTree, baseDir: string, directoryName: unknown): string {
   const normalized = normalizeRelativeDirectoryName(directoryName);
-  if (normalized.includes("\0")) throw new ValueError("lstat: embedded null character in path");
-  const resolved = joinPath(baseDir, normalized);
+  let resolved: string;
+  const indexPath = joinPath(baseDir, PROJECT_MATERIALS_INDEX);
+  if (tree.isFile(indexPath)) {
+    const index: unknown = pyJsonLoads(decodeUtf8(tree.readLoaded(indexPath)));
+    if (!isDict(index)) throw new ValueError("Invalid project material index");
+    if (!hasKey(index, normalized)) throw new MaterialNotInProject("Material not in project");
+    const slot: unknown = index[normalized];
+    if (typeof slot !== "string" || !/^(?:0|[1-9][0-9]{0,5})$/.test(slot)) {
+      throw new ValueError("Invalid project material slot");
+    }
+    resolved = joinPath(baseDir, slot);
+  } else {
+    if (normalized.includes("\0")) throw new ValueError("lstat: embedded null character in path");
+    resolved = joinPath(baseDir, normalized);
+  }
   if (!tree.isDir(resolved)) throw new FileNotFoundError(`Saved material directory not found: ${normalized}`);
   return resolved;
 }
@@ -161,6 +183,24 @@ export const MATERIAL_PICKER_METADATA_KEYS = [
   "contributor_name",
 ] as const;
 
+const NO_ATTRIBUTION_PLACEHOLDERS: ReadonlySet<string> = new Set([
+  "原作者未留署名",
+  "未署名",
+  "未留署名",
+  "匿名",
+  "匿名用户",
+  "社区校准者",
+  "lumina 用户",
+  "anonymous",
+  "unknown",
+]);
+
+/** Return a trimmed contributor name, or null when it is empty or a placeholder such as "匿名". */
+export function cleanContributorName(value: unknown): string | null {
+  const cleaned = cleanOptionalArchiveText(value);
+  return cleaned === null || NO_ATTRIBUTION_PLACEHOLDERS.has(pyCasefold(cleaned)) ? null : cleaned;
+}
+
 /** Return a trimmed archive metadata string or null. */
 export function cleanOptionalArchiveText(value: unknown): string | null {
   return typeof value === "string" ? pyStrip(value) || null : null;
@@ -199,7 +239,7 @@ export function pickerMetadataFromArchive(
     material_type_source: source,
     material_product_id: cleanOptionalArchiveText(get(archivePayload, "material_product_id")),
     material_profile_id: cleanOptionalArchiveText(get(archivePayload, "material_profile_id")),
-    contributor_name: cleanOptionalArchiveText(get(archivePayload, "contributor_name")),
+    contributor_name: cleanContributorName(get(archivePayload, "contributor_name")),
   };
 }
 

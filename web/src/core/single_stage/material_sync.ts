@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/single_stage/material_sync.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/single_stage/material_sync.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // The Web Lock "materials" replaces the lock file. A lock is released when its tab closes.
@@ -8,23 +8,28 @@
 //   `_update_material_sync_catalog_validator` that saves a validator.
 // - `_material_sync_local_state_descriptor` and `_material_sync_binding_projection`, whose results are
 //   only used in those validators.
+// - `restricted_directories`, for files that Windows permissions block. The list is always empty.
 import { MATERIALS_DIR } from "./material_files";
 import { withLock } from "../../engine/db";
-import { FileNotFoundError, OSError, PyTypeError, ValueError } from "../../engine/errors";
+import { FileNotFoundError, OSError, PyTypeError, RecursionError, ValueError } from "../../engine/errors";
 import { getUserFile } from "../../engine/user_files";
 import { MaterialSyncBusyError } from "../errors";
 import * as materialFiles from "./material_files";
 import * as materialPackage from "./material_package";
+import { getLogger } from "../../api/structured_logging";
 import { filamentDisplay } from "../filament_display";
 import { MaterialTree, baseName, joinPath } from "./material_tree";
 import {
   type Dict,
   compareCodePoints,
+  decodeUtf8,
   deepcopyJson,
   dumpJson,
   get,
+  hasKey,
   isDict,
   pyCasefold,
+  pyJsonLoads,
   pyStrip,
   setDefault,
   setKey,
@@ -34,6 +39,8 @@ import {
 export const MATERIAL_REGISTRY_AMBIGUOUS_LOCAL_MATCH_FAILURE_DETAIL =
   "ambiguous_local_match: Local content cannot be matched to one Registry material " +
   "unambiguously; automatic installation was skipped.";
+
+const log = getLogger("core.single_stage.material_sync");
 
 const MATERIAL_SYNC_INDEX_SCHEMA_VERSION = "1.0";
 const MATERIAL_SYNC_LOCK_WAIT_MS = 15_000;
@@ -87,29 +94,78 @@ function emptyMaterialSyncIndex(): Dict {
   };
 }
 
+const INDEX_MAPPINGS = ["registries", "installed", "revisions", "local_overrides", "catalog_validators"];
+
+/** Parse the index, or return null if anything in it is damaged. A duplicate key could hide a record. */
+function parseMaterialSyncIndex(bytes: Uint8Array): Dict | null {
+  let index: unknown;
+  try {
+    index = pyJsonLoads(decodeUtf8(bytes), {
+      objectPairsHook: (pairs) => {
+        const result: Dict = {};
+        for (const [key, value] of pairs) {
+          if (hasKey(result, key)) throw new ValueError(`Duplicate JSON object key in sync index: '${key}'`);
+          setKey(result, key, value);
+        }
+        return result;
+      },
+    });
+  } catch (error) {
+    if (error instanceof ValueError || error instanceof RecursionError) return null;
+    throw error;
+  }
+  if (!isDict(index)) return null;
+  for (const key of INDEX_MAPPINGS) {
+    if (hasKey(index, key) && !isDict(index[key])) return null;
+  }
+  const allDicts = (value: Dict) => Object.values(value).every(isDict);
+  const revisions = (get(index, "revisions") ?? {}) as Dict;
+  if (!allDicts((get(index, "installed") ?? {}) as Dict) || !allDicts(revisions)) return null;
+  return (Object.values(revisions) as Dict[]).every(allDicts) ? index : null;
+}
+
 async function loadMaterialSyncIndexWithState(
   tree: MaterialTree,
   targetRoot: string,
 ): Promise<[index: Dict, state: "missing" | "invalid" | "ready"]> {
   const path = indexPath(targetRoot);
   if (!tree.isFile(path)) return [emptyMaterialSyncIndex(), "missing"];
-  let index: unknown;
+  let bytes: Uint8Array;
   try {
-    index = await materialFiles.readJson(tree, path);
+    bytes = await tree.read(path);
   } catch (error) {
-    if (materialFiles.isJsonReadError(error)) return [emptyMaterialSyncIndex(), "invalid"];
+    if (error instanceof OSError) return [emptyMaterialSyncIndex(), "invalid"];
     throw error;
   }
-  if (!isDict(index)) return [emptyMaterialSyncIndex(), "invalid"];
+  const index = parseMaterialSyncIndex(bytes);
+  if (index === null) return [emptyMaterialSyncIndex(), "invalid"];
   setDefault(index, "schema_version", MATERIAL_SYNC_INDEX_SCHEMA_VERSION);
-  for (const key of ["registries", "installed", "revisions", "local_overrides", "catalog_validators"]) {
-    setDefault(index, key, {});
-  }
+  for (const key of INDEX_MAPPINGS) setDefault(index, key, {});
   return [index, "ready"];
 }
 
-export async function loadMaterialSyncIndex(tree: MaterialTree, targetRoot: string): Promise<Dict> {
-  return (await loadMaterialSyncIndexWithState(tree, targetRoot))[0];
+/** Read the index. A damaged index counts as empty, but it must not be replaced: use `forUpdate` before a change. */
+export async function loadMaterialSyncIndex(
+  tree: MaterialTree, targetRoot: string, { forUpdate = false } = {},
+): Promise<Dict> {
+  const [index, state] = await loadMaterialSyncIndexWithState(tree, targetRoot);
+  if (forUpdate && state === "invalid") throw new ValueError("Cannot overwrite a damaged material sync index");
+  return index;
+}
+
+/**
+ * Normalize the display information of a synchronized material. Without a contributor, use the person who
+ * calibrated the material.
+ */
+export function resolveSyncDisplay(display: unknown, calibrationProvenance: unknown = null): Dict {
+  const clean = materialFiles.cleanContributorName;
+  const normalized = filamentDisplay(display);
+  const contributor = clean(get(normalized, "contributor_name")) ?? clean(get(normalized, "author")) ??
+    (isDict(calibrationProvenance) ? clean(get(calibrationProvenance, "calibrator_display_name")) : null);
+  if (contributor !== null) normalized.contributor_name = contributor;
+  else delete normalized.contributor_name;
+  if (clean(get(normalized, "author")) === null) delete normalized.author;
+  return normalized;
 }
 
 /** Local directory and content hash. Compare two signatures with `===`. */
@@ -319,6 +375,7 @@ export async function getMaterialSyncStatus(options: { materialsDir?: string | n
   const payload: Dict = {
     schema_version: strOr(get(index, "schema_version"), MATERIAL_SYNC_INDEX_SCHEMA_VERSION),
     index_state: indexState,
+    restricted_directories: [],
     last_sync_at: get(index, "last_sync_at"),
     registries: isDict(registries) ? registries : {},
     installed_count: installedEntries.filter((entry) => entry.local_exists && entry.material_file_exists).length,
@@ -338,7 +395,11 @@ export async function materialSyncMetadataByDirectory(
   targetRoot: string,
 ): Promise<Map<string, Dict>> {
   const metadata = new Map<string, Dict>();
-  const installed: unknown = get(await loadMaterialSyncIndex(tree, targetRoot), "installed");
+  const [index, state] = await loadMaterialSyncIndexWithState(tree, targetRoot);
+  if (state === "invalid") {
+    log.warning("Skipping invalid material sync index", { event: "material_sync_index_invalid" });
+  }
+  const installed: unknown = get(index, "installed");
   if (!isDict(installed)) return metadata;
   for (const [materialId, rawEntry] of Object.entries(installed)) {
     if (!isDict(rawEntry)) continue;
@@ -357,12 +418,11 @@ export async function materialSyncMetadataByDirectory(
       sync_revision_id: strOr(get(rawEntry, "revision_id")),
       sync_channel: channel,
       sync_official: channel === "official",
+      // Always present: calibrated materials get their IDs only if the contents still have this hash.
+      display_hash: get(rawEntry, "content_hash"),
     };
     const display = filamentDisplay(get(rawEntry, "display"));
-    if (Object.keys(display).length > 0) {
-      item.display = display;
-      item.display_hash = get(rawEntry, "content_hash");
-    }
+    if (Object.keys(display).length > 0) item.display = display;
     metadata.set(localDirectory, item);
   }
   return metadata;
@@ -388,7 +448,7 @@ export async function recordMaterialSyncEntries(
 ): Promise<void> {
   if (installedPackages.length === 0) return;
   const now = materialFiles.nowIso();
-  const index = await loadMaterialSyncIndex(tree, targetRoot);
+  const index = await loadMaterialSyncIndex(tree, targetRoot, { forUpdate: true });
   const installed = ensureDict(index, "installed");
   const revisions = ensureDict(index, "revisions");
   for (const [packageManifest, destinationDir] of installedPackages) {
@@ -412,7 +472,7 @@ export async function recordMaterialSyncEntries(
       local_directory: materialFiles.relativeDirectoryName(targetRoot, destinationDir),
       display_brand: strOr(get(display, "brand")),
       display_name: strOr(get(display, "material_name"), baseName(destinationDir)),
-      display: filamentDisplay(display),
+      display: resolveSyncDisplay(display, get(packageManifest, "calibration_provenance")),
       installed_at: now,
       updated_at: now,
     };
@@ -472,7 +532,7 @@ export async function recordMaterialRegistryRefresh(
   },
 ): Promise<void> {
   const now = materialFiles.nowIso();
-  const index = await loadMaterialSyncIndex(tree, targetRoot);
+  const index = await loadMaterialSyncIndex(tree, targetRoot, { forUpdate: true });
   setKey(ensureDict(index, "registries"), refresh.registryUrl, {
     url: refresh.registryUrl,
     channels: [...refresh.channels],
@@ -552,7 +612,7 @@ export async function linkExistingCatalogRevisions(
   matches: [packageManifest: Dict, materialDir: string][],
 ): Promise<void> {
   if (matches.length === 0) return;
-  const index = await loadMaterialSyncIndex(tree, targetRoot);
+  const index = await loadMaterialSyncIndex(tree, targetRoot, { forUpdate: true });
   const installed: unknown = get(index, "installed");
   if (!isDict(installed)) return;
   const revisions: unknown = get(index, "revisions");
@@ -593,7 +653,7 @@ export async function rollbackMaterialSyncRevision(options: {
   if (!materialId || !revisionId) throw new ValueError("material_id and revision_id are required");
   const targetRoot = options.materialsDir || MATERIALS_DIR;
   return changeMaterialLibrary(targetRoot, async (tree) => {
-    const index = await loadMaterialSyncIndex(tree, targetRoot);
+    const index = await loadMaterialSyncIndex(tree, targetRoot, { forUpdate: true });
     const installed: unknown = get(index, "installed");
     const revisions: unknown = get(index, "revisions");
     if (!isDict(installed) || !isDict(revisions)) throw new ValueError("Material sync index is invalid");

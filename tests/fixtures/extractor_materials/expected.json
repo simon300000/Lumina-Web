@@ -29,6 +29,7 @@
       "layer_height_mm": null,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -95,6 +96,7 @@
       "layer_height_mm": null,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -166,6 +168,7 @@
       "layer_height_mm": 0.08,
       "mean_delta_e": null,
       "verification_count": 2,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -239,6 +242,7 @@
       "layer_height_mm": null,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -315,6 +319,7 @@
       "layer_height_mm": 0.04,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -398,6 +403,7 @@
       "layer_height_mm": null,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -464,6 +470,7 @@
       "layer_height_mm": null,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -535,6 +542,7 @@
       "layer_height_mm": 0.08,
       "mean_delta_e": null,
       "verification_count": 2,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -608,6 +616,7 @@
       "layer_height_mm": null,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -684,6 +693,7 @@
       "layer_height_mm": 0.04,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -767,6 +777,7 @@
       "layer_height_mm": null,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -833,6 +844,7 @@
       "layer_height_mm": null,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -904,6 +916,7 @@
       "layer_height_mm": 0.08,
       "mean_delta_e": null,
       "verification_count": 2,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -977,6 +990,7 @@
       "layer_height_mm": null,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -1053,6 +1067,7 @@
       "layer_height_mm": 0.04,
       "mean_delta_e": null,
       "verification_count": 1,
+      "backing_ref": null,
       "verification_history": [
        {
         "verification_index": 1,
@@ -1114,13 +1129,12 @@
    "body": {
     "detail": [
      {
-      "type": "bool_parsing",
       "loc": [
        "query",
        "include_file_urls"
       ],
       "msg": "Input should be a valid boolean, unable to interpret input",
-      "input": "abc"
+      "type": "bool_parsing"
      }
     ]
    }

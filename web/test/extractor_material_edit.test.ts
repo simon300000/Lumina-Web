@@ -29,13 +29,12 @@ import type { EngineRequest, RequestBody } from "../src/engine/http";
 import { readFileBytes } from "../src/engine/storage";
 import { changeUserFiles, listUserFiles, readUserFileBytes } from "../src/engine/user_files";
 import { ZipReader } from "../src/lib/zip";
-import { withNewMaterialFields } from "./support/old_errors";
 
 const fixtures = fileURLToPath(new URL("../../tests/fixtures/", import.meta.url));
 const source = join(fixtures, "extractor_materials", "materials");
 const uploads = join(fixtures, "extractor_material_edit");
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const expected = withNewMaterialFields(JSON.parse(readFileSync(join(uploads, "expected.json"), "utf8")) as any);
+const expected = JSON.parse(readFileSync(join(uploads, "expected.json"), "utf8")) as any;
 const FILE_MTIME = 1767225600;
 
 function files(folder: string): string[] {

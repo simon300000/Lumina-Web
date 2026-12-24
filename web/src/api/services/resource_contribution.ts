@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Ported from Lumina-Layers (Lumina Studio) api/services/resource_contribution.py and
-// api/services/community_vault.py @ ec3df716
+// api/services/community_vault.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -58,6 +58,11 @@ export function configuredContributionServer(): string {
       !parsed.path.endsWith("/api/material-registry/v1") ||
       (parsed.scheme !== "https" && !["127.0.0.1", "localhost", "::1"].includes(parsed.hostname))) {
     throw new ContributionError(503, "The contribution server URL is invalid.");
+  }
+  if (parsed.hostname.replace(/\.$/, "") === "materials.luminastudio.com.cn") {
+    throw new ContributionError(
+      503, "The configured contribution server is a read-only mirror. Use a writable registry.",
+    );
   }
   return value;
 }

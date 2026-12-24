@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/schemas/single_stage.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/schemas/single_stage.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import { DEFAULT_PRINTER_ID, DEFAULT_SLICER_ID } from "../../config/printers";
@@ -113,6 +113,7 @@ export const MaterialRecipeSwatchRequest = t.model("MaterialRecipeSwatchRequest"
   block_size_mm: t.float().ge(5.0).le(50.0).default(15.0),
   gap_mm: t.float().ge(0.5).le(10.0).default(2.0),
   cols: t.int().ge(0).le(20).default(0),
+  face_orientation: t.literal("down", "up").nullable().default(null),
   structure_mode: t.str().default("Single-sided"),
   printer_id: t.str().default("bambu-h2d"),
   slicer: t.str().default("BambuStudio"),

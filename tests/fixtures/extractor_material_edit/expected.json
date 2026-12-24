@@ -34,6 +34,7 @@
      "layer_height_mm": null,
      "mean_delta_e": null,
      "verification_count": 1,
+     "backing_ref": null,
      "verification_history": [
       {
        "verification_index": 1,
@@ -309,6 +310,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -400,6 +404,7 @@
      "layer_height_mm": 0.08,
      "mean_delta_e": null,
      "verification_count": 2,
+     "backing_ref": null,
      "verification_history": [
       {
        "verification_index": 1,
@@ -670,6 +675,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -736,16 +744,12 @@
    "body": {
     "detail": [
      {
-      "type": "value_error",
       "loc": [
        "body",
        "material_name"
       ],
       "msg": "Value error, material_name is required",
-      "input": "  ",
-      "ctx": {
-       "error": {}
-      }
+      "type": "value_error"
      }
     ]
    },
@@ -964,6 +968,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -1030,19 +1037,12 @@
    "body": {
     "detail": [
      {
-      "type": "value_error",
       "loc": [
        "body",
        "estimated_rgb"
       ],
       "msg": "Value error, estimated_rgb must contain exactly 3 channels",
-      "input": [
-       1,
-       2
-      ],
-      "ctx": {
-       "error": {}
-      }
+      "type": "value_error"
      }
     ]
    },
@@ -1265,6 +1265,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -1331,20 +1334,12 @@
    "body": {
     "detail": [
      {
-      "type": "value_error",
       "loc": [
        "body",
        "estimated_rgb"
       ],
       "msg": "Value error, estimated_rgb channels must be integers in [0, 255]",
-      "input": [
-       1,
-       2,
-       256
-      ],
-      "ctx": {
-       "error": {}
-      }
+      "type": "value_error"
      }
     ]
    },
@@ -1567,6 +1562,9 @@
      "json": {
       "material_name": "cache"
      }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -1849,6 +1847,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -1940,6 +1941,7 @@
      "layer_height_mm": null,
      "mean_delta_e": null,
      "verification_count": 1,
+     "backing_ref": null,
      "verification_history": [
       {
        "verification_index": 1,
@@ -2208,6 +2210,9 @@
      "json": {
       "material_name": "cache"
      }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -2489,6 +2494,9 @@
      "json": {
       "material_name": "cache"
      }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -3001,6 +3009,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -3412,6 +3423,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -3478,18 +3492,12 @@
    "body": {
     "detail": [
      {
-      "type": "too_short",
       "loc": [
        "body",
        "directory_names"
       ],
       "msg": "List should have at least 1 item after validation, not 0",
-      "input": [],
-      "ctx": {
-       "field_type": "List",
-       "min_length": 1,
-       "actual_length": 0
-      }
+      "type": "too_short"
      }
     ]
    },
@@ -3708,6 +3716,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -3774,19 +3785,12 @@
    "body": {
     "detail": [
      {
-      "type": "value_error",
       "loc": [
        "body",
        "directory_names"
       ],
       "msg": "Value error, directory_names must contain non-empty strings",
-      "input": [
-       "a",
-       " "
-      ],
-      "ctx": {
-       "error": {}
-      }
+      "type": "value_error"
      }
     ]
    },
@@ -4007,6 +4011,9 @@
      "json": {
       "material_name": "cache"
      }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -4291,6 +4298,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -4512,6 +4522,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -4729,6 +4742,9 @@
      "json": {
       "material_name": "cache"
      }
+    },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -4948,6 +4964,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -5166,6 +5185,9 @@
       "material_name": "cache"
      }
     },
+    "_sync/refresh.lock": {
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
+    },
     "eSUN/PETG Blue/material.json": {
      "json": {
       "material_name": "PETG Blue",
@@ -5236,7 +5258,7 @@
     "imported_materials": [
      {
       "material_name": "x",
-      "directory_name": "Generic White_20261202_045649",
+      "directory_name": "Generic White_20261224_114504",
       "brand": null,
       "verification_count": 1,
       "created_at": null,
@@ -5421,7 +5443,7 @@
       }
      }
     },
-    "Generic White_20261202_045649/material.json": {
+    "Generic White_20261224_114504/material.json": {
      "json": {
       "material_name": "x",
       "material_summary": {
@@ -5435,7 +5457,7 @@
       "updated_at": "2026-01-02T00:00:00+00:00"
      }
     },
-    "Generic White_20261202_045649/stage_A_parameters.json": {
+    "Generic White_20261224_114504/stage_A_parameters.json": {
      "json": {
       "parameters": {
        "channels": [
@@ -5535,7 +5557,7 @@
         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
         "channel": "manual",
         "source": "package",
-        "local_directory": "Generic White_20261202_045649",
+        "local_directory": "Generic White_20261224_114504",
         "display_brand": "",
         "display_name": "x",
         "display": {
@@ -5570,7 +5592,7 @@
          "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
          "channel": "manual",
          "source": "package",
-         "local_directory": "Generic White_20261202_045649",
+         "local_directory": "Generic White_20261224_114504",
          "display_brand": "",
          "display_name": "x",
          "display": {
@@ -5606,7 +5628,7 @@
      }
     },
     "_sync/refresh.lock": {
-     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -5839,7 +5861,7 @@
       }
      }
     },
-    "Generic White_20261202_045649/material.json": {
+    "Generic White_20261224_114504/material.json": {
      "json": {
       "material_name": "x",
       "material_summary": {
@@ -5853,7 +5875,7 @@
       "updated_at": "2026-01-02T00:00:00+00:00"
      }
     },
-    "Generic White_20261202_045649/stage_A_parameters.json": {
+    "Generic White_20261224_114504/stage_A_parameters.json": {
      "json": {
       "parameters": {
        "channels": [
@@ -5953,7 +5975,7 @@
         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
         "channel": "manual",
         "source": "package",
-        "local_directory": "Generic White_20261202_045649",
+        "local_directory": "Generic White_20261224_114504",
         "display_brand": "",
         "display_name": "x",
         "display": {
@@ -5988,7 +6010,7 @@
          "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
          "channel": "manual",
          "source": "package",
-         "local_directory": "Generic White_20261202_045649",
+         "local_directory": "Generic White_20261224_114504",
          "display_brand": "",
          "display_name": "x",
          "display": {
@@ -6024,7 +6046,7 @@
      }
     },
     "_sync/refresh.lock": {
-     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -6257,7 +6279,7 @@
       }
      }
     },
-    "Generic White_20261202_045649/material.json": {
+    "Generic White_20261224_114504/material.json": {
      "json": {
       "material_name": "x",
       "material_summary": {
@@ -6271,7 +6293,7 @@
       "updated_at": "2026-01-02T00:00:00+00:00"
      }
     },
-    "Generic White_20261202_045649/stage_A_parameters.json": {
+    "Generic White_20261224_114504/stage_A_parameters.json": {
      "json": {
       "parameters": {
        "channels": [
@@ -6371,7 +6393,7 @@
         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
         "channel": "manual",
         "source": "package",
-        "local_directory": "Generic White_20261202_045649",
+        "local_directory": "Generic White_20261224_114504",
         "display_brand": "",
         "display_name": "x",
         "display": {
@@ -6406,7 +6428,7 @@
          "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
          "channel": "manual",
          "source": "package",
-         "local_directory": "Generic White_20261202_045649",
+         "local_directory": "Generic White_20261224_114504",
          "display_brand": "",
          "display_name": "x",
          "display": {
@@ -6442,7 +6464,7 @@
      }
     },
     "_sync/refresh.lock": {
-     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -6675,7 +6697,7 @@
       }
      }
     },
-    "Generic White_20261202_045649/material.json": {
+    "Generic White_20261224_114504/material.json": {
      "json": {
       "material_name": "x",
       "material_summary": {
@@ -6689,7 +6711,7 @@
       "updated_at": "2026-01-02T00:00:00+00:00"
      }
     },
-    "Generic White_20261202_045649/stage_A_parameters.json": {
+    "Generic White_20261224_114504/stage_A_parameters.json": {
      "json": {
       "parameters": {
        "channels": [
@@ -6789,7 +6811,7 @@
         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
         "channel": "manual",
         "source": "package",
-        "local_directory": "Generic White_20261202_045649",
+        "local_directory": "Generic White_20261224_114504",
         "display_brand": "",
         "display_name": "x",
         "display": {
@@ -6824,7 +6846,7 @@
          "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
          "channel": "manual",
          "source": "package",
-         "local_directory": "Generic White_20261202_045649",
+         "local_directory": "Generic White_20261224_114504",
          "display_brand": "",
          "display_name": "x",
          "display": {
@@ -6860,7 +6882,7 @@
      }
     },
     "_sync/refresh.lock": {
-     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -7097,7 +7119,7 @@
       }
      }
     },
-    "Generic White_20261202_045649/material.json": {
+    "Generic White_20261224_114504/material.json": {
      "json": {
       "material_name": "x",
       "material_summary": {
@@ -7111,7 +7133,7 @@
       "updated_at": "2026-01-02T00:00:00+00:00"
      }
     },
-    "Generic White_20261202_045649/stage_A_parameters.json": {
+    "Generic White_20261224_114504/stage_A_parameters.json": {
      "json": {
       "parameters": {
        "channels": [
@@ -7211,7 +7233,7 @@
         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
         "channel": "manual",
         "source": "package",
-        "local_directory": "Generic White_20261202_045649",
+        "local_directory": "Generic White_20261224_114504",
         "display_brand": "",
         "display_name": "x",
         "display": {
@@ -7237,22 +7259,6 @@
         },
         "installed_at": "2026-01-02T00:00:00+00:00",
         "updated_at": "2026-01-02T00:00:00+00:00"
-       },
-       "mat_387f3ba60ef9596139d86df500": {
-        "revision_id": "rev_5ae60795d3635c49880219189b",
-        "content_hash": "sha256:5ae60795d3635c49880219189b6579f956afcbdcef686a70b1286b0f9f6a6746",
-        "channel": "manual",
-        "source": "package",
-        "local_directory": "eSUN/PETG Blue_20261202_045649",
-        "display_brand": "eSUN",
-        "display_name": "PETG Blue",
-        "display": {
-         "brand": "eSUN",
-         "material_name": "PETG Blue",
-         "material_type": "PETG"
-        },
-        "installed_at": "2026-01-02T00:00:00+00:00",
-        "updated_at": "2026-01-02T00:00:00+00:00"
        }
       },
       "revisions": {
@@ -7262,7 +7268,7 @@
          "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
          "channel": "manual",
          "source": "package",
-         "local_directory": "Generic White_20261202_045649",
+         "local_directory": "Generic White_20261224_114504",
          "display_brand": "",
          "display_name": "x",
          "display": {
@@ -7291,24 +7297,6 @@
          "installed_at": "2026-01-02T00:00:00+00:00",
          "updated_at": "2026-01-02T00:00:00+00:00"
         }
-       },
-       "mat_387f3ba60ef9596139d86df500": {
-        "rev_5ae60795d3635c49880219189b": {
-         "revision_id": "rev_5ae60795d3635c49880219189b",
-         "content_hash": "sha256:5ae60795d3635c49880219189b6579f956afcbdcef686a70b1286b0f9f6a6746",
-         "channel": "manual",
-         "source": "package",
-         "local_directory": "eSUN/PETG Blue_20261202_045649",
-         "display_brand": "eSUN",
-         "display_name": "PETG Blue",
-         "display": {
-          "brand": "eSUN",
-          "material_name": "PETG Blue",
-          "material_type": "PETG"
-         },
-         "installed_at": "2026-01-02T00:00:00+00:00",
-         "updated_at": "2026-01-02T00:00:00+00:00"
-        }
        }
       },
       "local_overrides": {},
@@ -7316,7 +7304,7 @@
      }
     },
     "_sync/refresh.lock": {
-     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -7388,7 +7376,7 @@
     "imported_materials": [
      {
       "material_name": "PETG Blue",
-      "directory_name": "eSUN/PETG Blue_20261202_045649",
+      "directory_name": "eSUN/PETG Blue_20261224_114504",
       "brand": null,
       "verification_count": 2,
       "created_at": null,
@@ -7563,7 +7551,7 @@
       }
      }
     },
-    "Generic White_20261202_045649/material.json": {
+    "Generic White_20261224_114504/material.json": {
      "json": {
       "material_name": "x",
       "material_summary": {
@@ -7577,7 +7565,7 @@
       "updated_at": "2026-01-02T00:00:00+00:00"
      }
     },
-    "Generic White_20261202_045649/stage_A_parameters.json": {
+    "Generic White_20261224_114504/stage_A_parameters.json": {
      "json": {
       "parameters": {
        "channels": [
@@ -7677,7 +7665,7 @@
         "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
         "channel": "manual",
         "source": "package",
-        "local_directory": "Generic White_20261202_045649",
+        "local_directory": "Generic White_20261224_114504",
         "display_brand": "",
         "display_name": "x",
         "display": {
@@ -7709,7 +7697,7 @@
         "content_hash": "sha256:5ae60795d3635c49880219189b6579f956afcbdcef686a70b1286b0f9f6a6746",
         "channel": "manual",
         "source": "package",
-        "local_directory": "eSUN/PETG Blue_20261202_045649",
+        "local_directory": "eSUN/PETG Blue_20261224_114504",
         "display_brand": "eSUN",
         "display_name": "PETG Blue",
         "display": {
@@ -7728,7 +7716,7 @@
          "content_hash": "sha256:c30d85b0953a3ffbaa6530cd0f473b3c77c5061bc9feb57da9f3e15dd8ee5d33",
          "channel": "manual",
          "source": "package",
-         "local_directory": "Generic White_20261202_045649",
+         "local_directory": "Generic White_20261224_114504",
          "display_brand": "",
          "display_name": "x",
          "display": {
@@ -7764,7 +7752,7 @@
          "content_hash": "sha256:5ae60795d3635c49880219189b6579f956afcbdcef686a70b1286b0f9f6a6746",
          "channel": "manual",
          "source": "package",
-         "local_directory": "eSUN/PETG Blue_20261202_045649",
+         "local_directory": "eSUN/PETG Blue_20261224_114504",
          "display_brand": "eSUN",
          "display_name": "PETG Blue",
          "display": {
@@ -7782,7 +7770,7 @@
      }
     },
     "_sync/refresh.lock": {
-     "sha256": "fb029b2adb11e8a620e87175629bc2f2737fceae9b48b0e56c31e14f3a26722e"
+     "sha256": "9fda6b8a6c0a659fc29b2d2ee4a422a55ad808b5f5f0b7cf14e42caa169d215a"
     },
     "eSUN/PETG Blue/material.json": {
      "json": {
@@ -7840,7 +7828,7 @@
       }
      }
     },
-    "eSUN/PETG Blue_20261202_045649/material.json": {
+    "eSUN/PETG Blue_20261224_114504/material.json": {
      "json": {
       "material_name": "PETG Blue",
       "brand": null,
@@ -7857,7 +7845,7 @@
       "updated_at": "2026-01-02T00:00:00+00:00"
      }
     },
-    "eSUN/PETG Blue_20261202_045649/stage_A_parameters.json": {
+    "eSUN/PETG Blue_20261224_114504/stage_A_parameters.json": {
      "json": {
       "parameters": {
        "channels": [
