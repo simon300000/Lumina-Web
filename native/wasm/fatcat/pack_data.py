@@ -15,9 +15,9 @@ import json
 from pathlib import Path
 import sys
 
-# fatcat-metadata 0.1.11 (08cf530): everything the wheel installs at runtime.
-EXPECTED_FILES = 6903
-EXPECTED_BYTES = 21_904_286
+# fatcat-metadata 0.1.13 (e00faee): everything the wheel installs at runtime.
+EXPECTED_FILES = 8208
+EXPECTED_BYTES = 24_619_967
 
 
 def main(source: Path, output: Path) -> None:

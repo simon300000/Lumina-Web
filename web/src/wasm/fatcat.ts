@@ -3,7 +3,7 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
- * The `fatcat_metadata` 0.1.11 functions used by Lumina. Call `loadFatcat()` once in each
+ * The `fatcat_metadata` 0.1.13 functions used by Lumina. Call `loadFatcat()` once in each
  * Worker; the functions are then synchronous. JSON arguments and results are text: parse
  * them with `lib/python_json.ts` when they are written again.
  */
