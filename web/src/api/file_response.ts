@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/file_bridge.py (file_to_response) and api/app.py (serve_file) @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/file_bridge.py (file_to_response) and api/app.py (serve_file) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Range handling follows Starlette's FileResponse. The engine and the service worker both use this module, so

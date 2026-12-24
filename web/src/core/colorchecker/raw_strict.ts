@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/raw_strict.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/raw_strict.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // gaussian_blur_linear_rgb is not here: it is not part of decoding, and belongs to the calibration code

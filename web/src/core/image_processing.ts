@@ -46,7 +46,7 @@ import type { MaterialMatrix } from "./recipe_order";
 
 const log = getLogger("core.image_processing");
 
-/** config.py of upstream ec3df716. To do: import them once config is in main. */
+/** config.py of upstream e31d78c8. To do: import them once config is in main. */
 const MIN_PRINTABLE_ALPHA = 10;
 const SVG_PIXELS_PER_MM_DEFAULT = 10.0;
 
@@ -249,7 +249,7 @@ export class LuminaImageProcessor {
       };
     }
     // Upstream opens a temporary file whose suffix is os.path.splitext(filename)[1] or ".tmp"
-    // (api/file_bridge.py:200), so Pillow tries the plugin of that extension first. Its process registers HEIF.
+    // (api/file_bridge.py:316), so Pillow tries the plugin of that extension first. Its process registers HEIF.
     const name = file.filename.slice(file.filename.lastIndexOf("/") + 1);
     const dot = name.lastIndexOf(".");
     const extension = dot > 0 && /[^.]/.test(name.slice(0, dot)) ? name.slice(dot) : ".tmp";

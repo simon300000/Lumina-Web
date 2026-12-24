@@ -52,7 +52,7 @@ import {
 
 const log = getLogger("core.pipeline.p03_core_processing");
 
-/** config.SVG_PIXELS_PER_MM_DEFAULT of upstream ec3df716. */
+/** config.SVG_PIXELS_PER_MM_DEFAULT of upstream e31d78c8. */
 const SVG_PIXELS_PER_MM_DEFAULT = 10.0;
 
 /** The keyword arguments of LuminaImageProcessor in upstream's P03, with the Python names. */
@@ -89,7 +89,7 @@ const sharedOpenCV = (): Promise<OpenCV> => (openCV ??= loadOpenCV());
 /** LuminaImageProcessor.create, which loads the LUT with load_lut. */
 const defaultFactory: ProcessorFactory = (cv, settings) => LuminaImageProcessor.create(cv, settings);
 
-/** config.MIN_PRINTABLE_ALPHA of upstream ec3df716. */
+/** config.MIN_PRINTABLE_ALPHA of upstream e31d78c8. */
 const MIN_PRINTABLE_ALPHA = 10;
 
 /** `a or b or ...`: the first truthy value, or the last one. */

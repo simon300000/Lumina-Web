@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/schemas/calibration.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/schemas/calibration.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Also `CalibrationColorMode` of api/schemas/extractor.py, which the extractor schemas share. It is here until

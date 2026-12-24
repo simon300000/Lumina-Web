@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) config.py (ColorSystem) @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) config.py (ColorSystem) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 import { pyStrip } from "../lib/py_builtins";
 

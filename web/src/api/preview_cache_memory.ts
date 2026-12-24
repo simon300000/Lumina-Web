@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/preview_cache_memory.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/preview_cache_memory.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Difference: browsers cannot report the resident memory of a page, so getProcessRssBytes() is always null, as

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/color_similarity.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/color_similarity.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // parse_hex_color, delta_e00_to_reference and colors_within_delta_e. They use delta_e_2000 of

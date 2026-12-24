@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/isolated_pixel_cleanup.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/isolated_pixel_cleanup.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Upstream gives every stack a number, tile by tile, and only checks whether these numbers are equal.

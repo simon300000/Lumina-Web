@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/slicer.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/slicer.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Slicer detection and launch.

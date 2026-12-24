@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/color_matching_hue_aware.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/color_matching_hue_aware.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // `_delta_hue()` and `_weighted_distance()` are not ported, because nothing calls them.

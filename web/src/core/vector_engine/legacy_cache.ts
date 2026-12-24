@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
  * The rules of the parse and clip cache of `analyze_svg`, which keeps native and legacy results (lines
- * 2137-2247 and 4686-4930). Files with pickled entries are not ported.
+ * 2529-2719 and 5328-5576). Files with pickled entries are not ported, nor are the caches of hole compensation and
+ * structure bodies in the entries, which only save time.
  */
 
 import type { Geometry, MaybeGeometry } from "../../wasm/geos.ts";

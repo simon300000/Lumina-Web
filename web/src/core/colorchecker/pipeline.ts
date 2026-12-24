@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/pipeline.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/pipeline.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Images are ImageArray in OpenCV's BGR order (uint8 or uint16). Colour rows are flat float64 (N, 3) arrays.

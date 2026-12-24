@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/color_replacement.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/color_replacement.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Colour replacement mappings for the preview and the final model (vector analysis, and later S03 and the converter

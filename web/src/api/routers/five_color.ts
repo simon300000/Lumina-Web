@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/five_color.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/five_color.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Five-Color Query: base colours of a LUT, five-color combination lookups, matching a target colour, and recipe

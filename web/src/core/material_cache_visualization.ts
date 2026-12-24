@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/material_cache_visualization.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/material_cache_visualization.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // LUT-details-shaped chart payloads (Lab a*/b*, RGB projection, Lab 3-D points and the a*/b* hull) for a solver

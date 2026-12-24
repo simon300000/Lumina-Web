@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/feedback_materials_bundle.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/feedback_materials_bundle.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Materials are files in the user's library. It has no symbolic links, so the checks for them are not needed.

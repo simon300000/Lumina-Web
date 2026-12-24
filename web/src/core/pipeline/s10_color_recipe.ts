@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s10_color_recipe.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s10_color_recipe.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The browser has no LUMINA_COLOR_RECIPE_POLICY or LUMINA_COLOR_RECIPE_AUTO_MAX_PIXELS, so their

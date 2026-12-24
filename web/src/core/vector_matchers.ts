@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_matchers.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_matchers.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // MaterialVectorMatcher: the material-archive colour matcher of the vector pipeline (VectorProcessor reads it like

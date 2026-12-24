@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/processing_ops/lut_loader.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/processing_ops/lut_loader.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // load_lut: reads a LUT file with LUTManager and returns what LuminaImageProcessor needs: the LUT colours, their

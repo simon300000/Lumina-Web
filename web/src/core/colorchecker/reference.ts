@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/reference.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/reference.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Difference: upstream builds the brand registry when the module is imported, from every *.json in

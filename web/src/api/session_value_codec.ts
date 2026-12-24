@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/session_value_codec.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/session_value_codec.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Upstream uses this codec for Postgres sessions, which are not ported, and for feedback tickets. Only the
