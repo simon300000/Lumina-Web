@@ -17,11 +17,10 @@ import { externalizePreviewCacheToArtifacts } from "../src/api/preview_cache_art
 import type { HttpResponse } from "../src/engine/http";
 import { readFileBytes } from "../src/engine/storage";
 import { initImageCodec, openImageAsync } from "../src/lib/pillow_open";
-import { currentErrors } from "./support/old_errors";
 
 type Json = any;
-const cases = currentErrors(
-  JSON.parse(readFileSync(new URL("../../tests/fixtures/heightmap-keychain/cases.json", import.meta.url), "utf8")), { stage: "preview" });
+const cases = JSON.parse(
+  readFileSync(new URL("../../tests/fixtures/heightmap-keychain/cases.json", import.meta.url), "utf8"));
 const KEYCHAIN_TOLERANCE_MM = 1e-9;
 
 const TYPED: Record<string, (values: number[]) => Uint8Array> = {
@@ -103,6 +102,19 @@ test("upload-heightmap", async () => {
       heightmap_max_relief_height: data.heightmap_max_relief_height,
       heightmap_color_height_map: data.heightmap_color_height_map,
     }, label).toEqual(run.session);
+  }
+});
+
+test("upload-heightmap with other layer heights", async () => {
+  expect(cases.layer_height_runs).toHaveLength(3);
+  for (const run of cases.layer_height_runs) {
+    const metadata = { ...cases.heightmap_cache.metadata, ...(run.cache !== null && { layer_height_mm: run.cache }) };
+    const sid = await sessionWith({ ...cases.heightmap_cache, metadata });
+    if (run.session !== null) sessionStore.put(sid, "layer_height_mm", run.session);
+    const response = await request("POST", "/api/convert/upload-heightmap", {
+      entries: [["session_id", sid], ["max_relief_height", "2.0"], ["heightmap", upload("gray_10x13")]],
+    });
+    expect(recorded(response), `${run.cache} ${run.session}`).toEqual({ status: run.status, body: run.body });
   }
 });
 

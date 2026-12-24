@@ -7,6 +7,7 @@ import { afterEach, beforeAll, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
 import { fileRegistry, workerPool } from "../src/api/dependencies";
 import { resolveSurfacePreviewConfig } from "../src/api/routers/converter/model_surface";
+import { TaskCancelled } from "../src/core/task_cancellation";
 import { WorkerPoolManager } from "../src/api/worker_pool";
 import type { ComputeRequest } from "../src/engine/compute_client";
 import { MemoryError, serializeError } from "../src/engine/errors";
@@ -82,7 +83,7 @@ function usePool(failures: number): string[] {
   return runs;
 }
 
-async function resolveConfig(placement: Record<string, unknown> = { mode: "edge_to_edge" }) {
+async function resolveConfig(placement: Record<string, unknown> = { mode: "edge_to_edge" }, signal?: AbortSignal) {
   return resolveSurfacePreviewConfig({
     registry: fileRegistry,
     modelFileId,
@@ -90,8 +91,17 @@ async function resolveConfig(placement: Record<string, unknown> = { mode: "edge_
     footprintJson: JSON.stringify(selection.footprint),
     placementJson: JSON.stringify(placement),
     sourcePath: await writeFile(new Blob([SVG]), ".svg"),
+    signal,
   });
 }
+
+test("a cancelled request does not render the artwork", async () => {
+  const runs = usePool(0);
+  const controller = new AbortController();
+  controller.abort();
+  await expect(resolveConfig(undefined, controller.signal)).rejects.toBeInstanceOf(TaskCancelled);
+  expect(runs).toEqual([]);
+});
 
 test("the artwork is rendered in the pool and again after a failed memory reservation", async () => {
   const runs = usePool(1);

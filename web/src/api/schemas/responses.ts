@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/schemas/responses.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/schemas/responses.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Material and registry classes first, then the converter route classes, in the order of the Python module.
 
 import * as t from "../../engine/schema";
-import { RecipeOverrideItem, SelectionDocumentResponse } from "./converter";
+import { RecipeOverrideItem, SelectionDocumentResponse, VirtualMaterial } from "./converter";
 import { DynamicMaterialResultResponse, validateBenefitCaps } from "./dynamic_material";
 import { LutCoverageStatsResponse, LutHullPoint, LutPlotPoint, LutPlotPoint3D, PaletteEntrySchema } from "./lut";
 import { LutCardLayoutResponse } from "./responses_lut";
@@ -334,6 +334,7 @@ export type RecipeOverrideApplyResponse = t.Infer<typeof RecipeOverrideApplyResp
 export const RegionRecipeEntry = t.model("RegionRecipeEntry", {
   region_id: t.str(),
   recipe: t.list(t.int()).default(() => []),
+  virtual_materials: t.list(VirtualMaterial).nullable().default(null),
   color_layers: t.int().default(0),
   layer_height_mm: t.float().default(0.08),
   layer_order: t.str().default("Top2Bottom"),
@@ -372,6 +373,7 @@ export const PreviewResponse = DynamicMaterialResultResponse.extend("PreviewResp
   message: t.str(),
   preview_url: t.str(),
   preview_glb_url: t.str().nullable().default(null),
+  svg_hole_compensation_enabled: t.bool().default(false),
   lut_match_mode: t.str().nullable().default(null),
   lut_match_info: t.dict(t.any()).nullable().default(null),
   palette: t.list(t.dict(t.any())),
@@ -530,6 +532,15 @@ export const ManualFixResponse = t.model("ManualFixResponse", {
   lut_layout: LutCardLayoutResponse.nullable().default(null),
 });
 export type ManualFixResponse = t.Infer<typeof ManualFixResponse>;
+
+/** Custom cloisonné wire map upload response. */
+export const WireMapUploadResponse = t.model("WireMapUploadResponse", {
+  thumbnail_url: t.str(),
+  original_size: t.tuple<[number, number]>(t.int(), t.int()),
+  kind: t.literal("raster", "svg"),
+  warnings: t.list(t.str()),
+});
+export type WireMapUploadResponse = t.Infer<typeof WireMapUploadResponse>;
 
 /** Heightmap upload response. */
 export const HeightmapUploadResponse = t.model("HeightmapUploadResponse", {

@@ -9,7 +9,7 @@ The worker pool is replaced by one that calls worker_generate_preview in this pr
 core.converter.generate_preview_cached is replaced by a function that returns the small cache in
 inputs.json (the pipeline belongs to rasterpipe and is not compared here). generate_segmented_glb
 raises NotImplementedError, as the Web port does until rasterpipe adds it, so glb-status records
-the original's error state. The gradient group analyzer is the original one.
+the original's error answer. The gradient group analyzer is the original one.
 
 Rules for the comparison (written before the Web results were seen):
   - HTTP status codes and error ``detail`` must be equal. Request-validation 422 bodies keep only
@@ -77,6 +77,10 @@ for y in range(H):
 preview_rgba = np.zeros((H, W, 4), dtype=np.uint8)
 preview_rgba[mask, :3] = matched[mask]
 preview_rgba[mask, 3] = 255
+# Two solid pixels show another colour than the one that gives their height.
+identity = matched.copy()
+identity[0, 1] = (18, 52, 86)
+identity[2, 2] = (0, 0, 1)
 display = np.zeros((H, W, 4), dtype=np.uint8)
 display[..., :3] = matched
 display[..., 3] = 200
@@ -88,6 +92,7 @@ INPUTS: dict[str, Any] = {
         "mask_solid": {"dtype": "bool", "shape": list(mask.shape), "data": mask.astype(np.uint8).ravel().tolist()},
         "material_matrix": {"dtype": "int16", "shape": list(material.shape), "data": material.ravel().tolist()},
         "preview_rgba": {"dtype": "uint8", "shape": list(preview_rgba.shape), "data": preview_rgba.ravel().tolist()},
+        "height_identity_rgb": {"dtype": "uint8", "shape": list(identity.shape), "data": identity.ravel().tolist()},
         "display_image": {"dtype": "uint8", "shape": list(display.shape), "data": display.ravel().tolist()},
     },
     "metadata": {
@@ -111,6 +116,8 @@ INPUTS: dict[str, Any] = {
         },
         "preview_colors": None,
         "slot_names": None,
+        "svg_hole_compensation_enabled": True,
+        "selected_material_revisions": [{"directory_name": "Mat A", "revision": "r1"}],
         "lut_match_info": {"match_mode": "material_archive", "note": "fixture"},
     },
     "status_msg": "Preview fixture done",
@@ -125,7 +132,7 @@ def decode_inputs() -> tuple[dict, np.ndarray, str]:
     for key, value in INPUTS["metadata"].items():
         cache[key] = json.loads(json.dumps(value))
     cache["color_conf"]["preview"] = {k: v for k, v in INPUTS["metadata"]["color_conf"]["preview"]["$int_keys"]}
-    for name in ("matched_rgb", "quantized_image", "mask_solid", "material_matrix", "preview_rgba"):
+    for name in ("matched_rgb", "quantized_image", "mask_solid", "material_matrix", "preview_rgba", "height_identity_rgb"):
         cache[name] = arrays[name]
     return cache, arrays["display_image"], INPUTS["status_msg"]
 
@@ -181,7 +188,7 @@ def digest(array: np.ndarray) -> str:
     return hashlib.sha256(np.ascontiguousarray(array).tobytes()).hexdigest()
 
 
-RANDOM_KEYS = {"preview_cache_revision", "glb_job_token"}
+RANDOM_KEYS = {"preview_cache_revision", "glb_job_token", "request_id"}
 TIME_KEYS = {"glb_started_at", "glb_completed_at"}
 
 
@@ -217,7 +224,7 @@ def norm_response(body: Any, session_id: str | None) -> Any:
     def walk(value: Any, key: str | None = None) -> Any:
         if key == "performance_timing" and isinstance(value, dict):
             return {"$keys": sorted(value)}
-        if key == "job_token" and isinstance(value, str):
+        if key in ("job_token", "request_id") and isinstance(value, str):
             return "<random>"
         if isinstance(value, str):
             if session_id and value == session_id:
@@ -292,6 +299,17 @@ for name, form, files in [
     ("project_lut_with_archive", ARCHIVE, {"image": ("a.png", png_bytes(), "image/png"),
                                           "project_lut": ("lut.npy", b"x", "application/octet-stream")}),
     ("missing_image", {}, {}),
+    ("inner_outline_low", {"inner_outline_width": "0.4"}, None),
+    ("inner_outline_inf", {"inner_outline_width": "inf"}, None),
+    ("workshop_not_json", {"workshop_form_plan": "{"}, None),
+    ("workshop_not_object", {"workshop_form_plan": "[1]"}, None),
+    ("independent_backing_other_slot", {**ARCHIVE, "selected_materials": "[\"a\", \"b\"]",
+                                        "material_backing_material_dir_name": "c"}, None),
+    ("independent_backing_without_materials", {"material_source": "material_archive",
+                                               "material_backing_material_dir_name": "c"}, None),
+    ("hole_compensation_png", {**ARCHIVE, "svg_hole_compensation_enabled": "true"}, None),
+    ("project_editor_damaged", ARCHIVE, {"image": ("a.png", png_bytes(), "image/png"),
+                                         "project_editor": ("e.lumedit", b"x", "application/octet-stream")}),
 ]:
     status, body = post_preview(form, files)
     errors.append({"name": name, "form": form, "files": {k: [v[0], v[2]] for k, v in (files or {}).items()}
@@ -307,12 +325,19 @@ status, body = post_preview(form)
 assert status == 200, body
 session_id = body["session_id"]
 aliases = Aliases()
-deadline = time.time() + 20
-while time.time() < deadline:
-    glb = client.get(f"/api/convert/glb-status/{session_id}").json()
-    if glb["status"] != "pending":
-        break
-    time.sleep(0.05)
+
+
+def wait_for_glb(sid: str) -> dict[str, Any]:
+    """The first answer that is not pending. The segmented GLB fails here, so it is an error."""
+    deadline = time.time() + 20
+    while True:
+        answer = client.get(f"/api/convert/glb-status/{sid}")
+        if answer.json().get("status") != "pending" or time.time() > deadline:
+            return {"status": answer.status_code, "body": norm_response(answer.json(), sid)}
+        time.sleep(0.05)
+
+
+glb = wait_for_glb(session_id)
 session = store.get(session_id)
 cases["preview_ok"] = {
     "form": form,
@@ -321,7 +346,26 @@ cases["preview_ok"] = {
     "worker_args": norm(worker_calls[0], aliases),
     "session": {key: norm(value, aliases, key) for key, value in sorted(session.items())},
     "temp_files": [aliases(p) if os.path.isabs(p) else p for p in store.get_temp_file_paths(session_id)],
-    "glb_status": norm_response(glb, session_id),
+    "glb_status": glb,
+}
+# The backing has its own material, which is not one of the colour materials.
+independent_form = {
+    "material_source": "material_archive", "selected_materials": "[\"Mat A\", \"Mat B\"]",
+    "material_backing_material_dir_name": "Mat C", "material_backing_material_index": "2",
+    "enable_inner_outline": "true", "inner_outline_width": "1.5", "target_width_mm": "40.5",
+}
+worker_calls.clear()
+status, body = post_preview(independent_form)
+assert status == 200, body
+wait_for_glb(body["session_id"])
+other = store.get(body["session_id"])
+cases["preview_independent_backing"] = {
+    "form": independent_form,
+    "status": status,
+    "worker_args": norm(worker_calls[0], Aliases()),
+    "session": {key: norm(other[key], Aliases(), key) for key in (
+        "selected_materials", "material_backing_material_index", "material_backing_material_dir_name",
+        "selected_material_revisions")},
 }
 layers = client.get(f"/api/convert/layer-images/{session_id}")
 first = layers.json()
@@ -340,6 +384,16 @@ cases["gradient_groups_preview"] = {"status": groups.status_code, "response": no
 missing = "00000000-0000-0000-0000-000000000000"
 small = {}
 sid = store.create()
+small["glb_status_unavailable"] = []
+for changes in (
+    {"glb_url": "/api/files/unknown"},
+    {"glb_error": "3D preview cache is unavailable. Re-run preview before updating the 3D preview."},
+    {"glb_error": "3D preview could not be updated. Re-run preview and try again."},
+):
+    store.put(sid, "preview_cache", {"glb_job_token": "token", **changes})
+    r = client.get(f"/api/convert/glb-status/{sid}")
+    small["glb_status_unavailable"].append({"cache": changes, "status": r.status_code, "body": norm_response(r.json(), sid)})
+store.put(sid, "preview_cache", None)
 small["glb_status_no_cache"] = norm_response(client.get(f"/api/convert/glb-status/{sid}").json(), sid)
 small["glb_status_missing"] = {
     "status": client.get(f"/api/convert/glb-status/{missing}").status_code,
@@ -381,6 +435,29 @@ tie_palette = [
     {"hex": "#020202", "count": 1, "percentage": 25.25},
     {"hex": "#030303", "count": 0, "percentage": 0.0},
 ]
+identity_palette = [
+    {"hex": "#010101", "count": 3, "percentage": 60.0}, {"hex": "#020202", "count": 2, "percentage": 40.0},
+]
+identity_m = np.array([[[1, 1, 1], [1, 1, 1], [1, 1, 1], [2, 2, 2], [2, 2, 2]]], dtype=np.uint8)
+identity_i = np.array([[[255, 0, 0], [0, 0, 9], [255, 0, 0], [2, 2, 2], [7, 7, 7]]], dtype=np.uint8)
+identity_mask = np.array([[True, True, True, True, False]])
+cases["palette_identity"] = {
+    "matched_rgb": identity_m.ravel().tolist(), "height_identity_rgb": identity_i.ravel().tolist(),
+    "mask_solid": identity_mask.astype(np.uint8).ravel().tolist(), "shape": list(identity_m.shape),
+    "color_palette": identity_palette,
+    "output": build_preview_response_palette({
+        "matched_rgb": identity_m, "height_identity_rgb": identity_i, "mask_solid": identity_mask,
+        "color_palette": identity_palette,
+    }),
+    "same": build_preview_response_palette({
+        "matched_rgb": identity_m, "height_identity_rgb": identity_m.copy(), "mask_solid": identity_mask,
+        "color_palette": identity_palette,
+    }),
+    "other_shape": build_preview_response_palette({
+        "matched_rgb": identity_m, "height_identity_rgb": identity_i[:, :3], "mask_solid": identity_mask,
+        "color_palette": identity_palette,
+    }),
+}
 cases["palette"] = {
     "input": {
         "matched_rgb": tie_m.ravel().tolist(), "quantized_image": tie_q.ravel().tolist(),
@@ -402,5 +479,5 @@ cases["cleanup"] = {"status": r.status_code, "response": r.json(),
 
 OUT.mkdir(parents=True, exist_ok=True)
 save_json(OUT / "cases.json", cases)
-write_manifest(OUT, source="generated by calling Lumina-Layers ec3df716 with inputs made here",
+write_manifest(OUT, source="generated by calling Lumina-Layers e31d78c8 with inputs made here",
                license="AGPL-3.0-only")

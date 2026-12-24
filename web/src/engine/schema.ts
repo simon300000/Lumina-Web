@@ -182,6 +182,9 @@ export abstract class Schema<T> {
   /** Form and query parameters with this schema collect every value with the same name. */
   isSequence = false;
   private getDefault: (() => unknown) | null = null;
+  /** Accepted input names, or null for the field's own name. */
+  inputNames: readonly string[] | null = null;
+  private dataValidator: ((value: never, data: Record<string, unknown>) => unknown) | null = null;
   /** In the order of the Python source. Later validators wrap earlier ones. */
   private validators: Validator[] = [];
 
@@ -199,6 +202,32 @@ export abstract class Schema<T> {
     const copy = this.clone();
     copy.getDefault = typeof value === "function" ? (value as () => T) : () => value;
     return copy as unknown as DefaultSchema<T>;
+  }
+
+  /**
+   * `validation_alias=AliasChoices(...)`: the first name in the input gives the value, and errors use that name.
+   * Call it last: `nullable()` and `default()` before it.
+   */
+  alias(...names: string[]): this {
+    const copy = this.clone();
+    copy.inputNames = names;
+    return copy;
+  }
+
+  /**
+   * `@field_validator` that reads `info.data` (the valid fields before this one), on a field with
+   * `validate_default=True`. Only for a field of a model, one for each field, after its other validators.
+   */
+  afterFields(fn: (value: T, data: Record<string, unknown>) => T): this {
+    const copy = this.clone();
+    copy.dataValidator = fn;
+    return copy;
+  }
+
+  /** @internal The schema with the `afterFields` validator bound to the fields so far, or null without one. */
+  withFields(data: Record<string, unknown>): this | null {
+    const fn = this.dataValidator;
+    return fn === null ? null : this.after((value) => fn(value as never, data) as T);
   }
 
   nullable(): Schema<T | null> {
@@ -931,6 +960,17 @@ export function markFieldsSet<T extends object>(value: T, ...names: (keyof T & s
   for (const name of names) included.add(name);
 }
 
+/** `model.model_copy(update=…)`: a shallow copy without validation. The updated fields count as set. */
+export function modelCopy<T extends object>(value: T, update: Partial<T> = {}): T {
+  const included = fieldsSet.get(value);
+  const info = modelInfo.get(value);
+  if (!included || !info) throw new Error("modelCopy: the object was not created by a model");
+  const copy = { ...value, ...update };
+  fieldsSet.set(copy, new Set([...included, ...Object.keys(update)]));
+  modelInfo.set(copy, info);
+  return copy;
+}
+
 /** `model_dump(exclude_unset=True)`. */
 export function excludeUnset<T>(value: T): Partial<T> {
   if (Array.isArray(value)) return value.map((item: unknown) => excludeUnset(item)) as unknown as Partial<T>;
@@ -1020,13 +1060,17 @@ export class ModelSchema<F extends Fields> extends Schema<ModelValue<F>> {
     const included = new Set<string>();
     let valid = true;
     for (const [name, schema] of this.fieldMap) {
-      if (has(name)) {
-        const item = schema.run(get(name), [...loc, name], context);
+      const given = schema.inputNames === null ? name : schema.inputNames.find(has) ?? name;
+      if (has(given)) {
+        const item = (schema.withFields(result) ?? schema).run(get(given), [...loc, given], context);
         if (item === INVALID) valid = false;
         else setOwn(result, name, item);
         included.add(name);
       } else if (schema.hasDefault) {
-        setOwn(result, name, schema.defaultValue());
+        const checked = schema.withFields(result);
+        const item = checked === null ? schema.defaultValue() : checked.run(schema.defaultValue(), [...loc, name], context);
+        if (item === INVALID) valid = false;
+        else setOwn(result, name, item);
       } else {
         fail(context, [...loc, name], "missing", "Field required");
         valid = false;

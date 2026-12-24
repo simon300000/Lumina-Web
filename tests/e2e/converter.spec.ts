@@ -101,7 +101,7 @@ test("an uploaded LUT image goes from preview to a 3MF download", async ({ page,
     modeling_mode: "vector", quantize_colors: "8", project_editor: editor.bytes,
   });
   expect(wrongMode).toEqual({
-    status: 422, text: '{"detail":"Project edit source or mode does not match the current preview"}',
+    status: 422, text: '{"detail":{"code":"editor_project_invalid","message":"Project edit source or mode does not match the current preview","recoverable":false,"stage":"project"}}',
   });
 
   // The segmented GLB preview is built in the background.

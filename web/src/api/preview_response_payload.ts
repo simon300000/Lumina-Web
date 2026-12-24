@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/preview_response_payload.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/preview_response_payload.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import type { NdArray } from "../core/ndarray";
@@ -14,6 +14,9 @@ function item(entry: Record<string, any>, key: string): any {
 export interface PreviewPaletteEntry {
   quantized_hex: string;
   matched_hex: string;
+  /** The height keys (without #) of the pixels with this colour, when they are not the colour itself. */
+  height_keys?: string[];
+  height_key_counts?: Record<string, number>;
   pixel_count: unknown;
   percentage: unknown;
 }
@@ -21,6 +24,37 @@ export interface PreviewPaletteEntry {
 const hex = (value: number) =>
   `#${((value >> 16) & 0xff).toString(16).padStart(2, "0")}${((value >> 8) & 0xff).toString(16).padStart(2, "0")}` +
   `${(value & 0xff).toString(16).padStart(2, "0")}`;
+
+/**
+ * For each displayed colour, the height identities of its solid pixels with their counts, in ascending order: every
+ * pair that occurs, also after a partial replacement. Null when the identity is the displayed image. An identity of
+ * another size (an older cache whose canvas was replaced) is ignored, as in the GLB.
+ */
+function heightKeyCounts(cache: Record<string, any>, matched: NdArray, mask: NdArray): Map<string, [string, number][]> | null {
+  const identity = (cache.height_identity_rgb ?? null) as NdArray | null;
+  if (identity === null || identity.shape.length !== matched.shape.length ||
+    identity.shape.some((size, axis) => size !== matched.shape[axis])) return null;
+  const from = identity.data as ArrayLike<number>;
+  const shown = matched.data as ArrayLike<number>;
+  let same = true;
+  for (let i = 0; same && i < from.length; i++) same = from[i] === shown[i];
+  if (same) return null;
+  const solid = mask.data as ArrayLike<number>;
+  const pairs = new Map<number, number>();
+  for (let i = 0; i < solid.length; i++) {
+    if (!solid[i]) continue;
+    let code = 0;
+    for (const rgb of [from, shown]) for (let c = 0; c < 3; c++) code = code * 256 + rgb[i * 3 + c]!;
+    pairs.set(code, (pairs.get(code) ?? 0) + 1);
+  }
+  const counts = new Map<string, [string, number][]>();
+  for (const code of [...pairs.keys()].sort((a, b) => a - b)) {
+    const display = hex(code % 0x1000000);
+    if (!counts.has(display)) counts.set(display, []);
+    counts.get(display)!.push([hex(Math.floor(code / 0x1000000)).slice(1), pairs.get(code)!]);
+  }
+  return counts;
+}
 
 /**
  * Build the preview API palette from a preview cache: for each matched colour, the quantized colour that
@@ -61,11 +95,14 @@ export function buildPreviewResponsePalette(cacheData: Record<string, any> | nul
       matchedToQuantized.set(hex(mk), hex(best));
     }
   }
+  const heightCounts = heightKeyCounts(cacheData!, matched, mask);
   for (const entry of rawPalette) {
     const matchedHex = item(entry, "hex");
+    const counts = heightCounts?.get(String(matchedHex).toLowerCase());
     palette.push({
       quantized_hex: matchedToQuantized.get(matchedHex) ?? matchedHex,
       matched_hex: matchedHex,
+      ...(counts && { height_keys: counts.map(([key]) => key), height_key_counts: Object.fromEntries(counts) }),
       pixel_count: item(entry, "count"),
       percentage: item(entry, "percentage"),
     });
