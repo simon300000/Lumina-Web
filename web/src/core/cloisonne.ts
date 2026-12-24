@@ -5,6 +5,8 @@
 /**
  * Closed, shared enamel cells in physical millimetres. Image rows go down, geometry goes up:
  * `y = (height - row) * pitch`. `buildDesign()` loads GEOS and, without `cv`, OpenCV.
+ *
+ * cloisonne_wire_map.ts and this file import each other, so neither may use the other while it is loading.
  */
 
 import { normalizeSvgPixelsPerMm } from "../api/schemas/converter.ts";
@@ -27,10 +29,11 @@ import {
 } from "../wasm/opencv.ts";
 import { type LabelImage, frameInterior, paintPoly, sharedFaces, wireMeasure } from "./cloisonne_geometry.ts";
 import { pixelFills } from "./cloisonne_optics.ts";
+import { lineartLines, nativeLines, structuralLines } from "./cloisonne_structure.ts";
+import { type WireMapContext, customWireGuide } from "./cloisonne_wire_map.ts";
 import { deltaE2000Pair } from "./colorchecker/color_metrics.ts";
 import { CloisonneBudgetError, CloisonneChamberError, WireMapRequiredError } from "./errors.ts";
 import type { RasterMask } from "./outline_geometry.ts";
-import { NotPortedError } from "./pipeline/not_ported.ts";
 import { SvgRasterBudgetError, rasterizeSvg } from "./pipeline/processing_ops/svg_rasterizer.ts";
 import { checkTaskCancelled } from "./task_cancellation.ts";
 
@@ -129,18 +132,11 @@ export interface SourceGuideContext {
   target_width_mm?: number;
 }
 
-/** `cloisonne_wire_map.custom_wire_guide()`. */
-export type CustomWireGuide = (ctx: any, height: number, width: number) => Promise<ImageArray>;
-
-const customWireGuideNotPorted: CustomWireGuide = async () => {
-  throw new NotPortedError("Custom cloisonné wire maps are not available yet.");
-};
-
 /** Register the original artwork to the confirmed grid, including cached generation. */
 export async function sourceGuide(
-  ctx: SourceGuideContext, height: number, width: number, customWireGuide = customWireGuideNotPorted,
+  ctx: SourceGuideContext & WireMapContext, height: number, width: number, options: { threads?: number } = {},
 ): Promise<ImageArray | null> {
-  if (ctx.cloisonne_wire_source === "custom") return customWireGuide(ctx, height, width);
+  if (ctx.cloisonne_wire_source === "custom") return customWireGuide(ctx, height, width, options);
   const path = ctx.image_path;
   if (!path || !await fileExists(path)) return null;
   checkImageBudget(height, width);
@@ -325,7 +321,9 @@ export interface WireLineExtractors {
   structuralLines(rgb: ImageArray, solid: RasterMask, pitch: number, width: number, cv: OpenCV): Geometry | Promise<Geometry>;
   lineartLines(rgb: ImageArray, solid: RasterMask, pitch: number, width: number, cv: OpenCV): Geometry | Promise<Geometry>;
   /** Also gives the silhouette of the SVG. */
-  nativeLines(path: string, sizeMm: number, heightMm: number, width: number): Promise<{ lines: Geometry; body: Geometry }>;
+  nativeLines(
+    path: string, sizeMm: number, heightMm: number, width: number, options?: { threads?: number },
+  ): Promise<{ lines: Geometry; body: Geometry }>;
 }
 
 /** Centre lines for the wire, and the vector silhouette if the source has one. */
@@ -333,13 +331,6 @@ export interface WireLines {
   lines: Geometry;
   body: Geometry | null;
 }
-
-const linesNotPorted = (): never => {
-  throw new NotPortedError("This cloisonné wire source is not available yet.");
-};
-const NO_WIRE_LINES: WireLineExtractors = {
-  structuralLines: linesNotPorted, lineartLines: linesNotPorted, nativeLines: linesNotPorted,
-};
 
 export interface DesignOptions {
   /** The matched colours: 3 channels. */
@@ -413,7 +404,13 @@ const sameSize = (a: { height: number; width: number }, b: { height: number; wid
 
 /** Build the wire from the image and the flush enamel from actual print recipes. */
 export async function buildDesign(
-  options: DesignOptions, { cv, wireLines = NO_WIRE_LINES }: { cv?: OpenCV; wireLines?: WireLineExtractors } = {},
+  options: DesignOptions,
+  { cv, threads = 1, wireLines = { structuralLines, lineartLines, nativeLines } }: {
+    cv?: OpenCV;
+    /** For the rasterizer of SVG files. This never changes the result. */
+    threads?: number;
+    wireLines?: WireLineExtractors;
+  } = {},
 ): Promise<CloisonneDesign> {
   const {
     stacks, pitch, requestedWidth, nozzle, colors = 24, clip = null, sourceRgb = null, printedFill = true,
@@ -471,7 +468,7 @@ export async function buildDesign(
     let body: Geometry | null = null;
     if (wireSource === "svg") {
       if (!svgPath || !/[^/]\.svg$/i.test(svgPath)) throw new ValueError("Native SVG wire source requires an SVG input");
-      ({ lines, body } = await wireLines.nativeLines(svgPath, columns * pitch, height * pitch, width));
+      ({ lines, body } = await wireLines.nativeLines(svgPath, columns * pitch, height * pitch, width, { threads }));
     } else if (wireSource === "structural") {
       lines = await wireLines.structuralLines(guide, solid, pitch, width, cv);
     } else {

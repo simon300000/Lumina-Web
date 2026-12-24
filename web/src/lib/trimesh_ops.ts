@@ -345,6 +345,20 @@ export function extrudeTriangulation(flat: Float64Array, faces: Uint32Array, hei
 /** `util.TOL_ZERO`. */
 const TOL_ZERO = 1e-15 * 100;
 
+/** `util.unitize` of rows of three values. Rows that are not longer than `TOL_ZERO` are multiplied by their length. */
+export function unitizeRows(rows: Float64Array): Float64Array {
+  const out = new Float64Array(rows.length);
+  for (let at = 0; at < rows.length; at += 3) {
+    const [x, y, z] = [rows[at]!, rows[at + 1]!, rows[at + 2]!];
+    let factor = Math.sqrt(x * x + y * y + z * z);
+    if (factor > TOL_ZERO) factor = 1 / factor;
+    out[at] = x * factor;
+    out[at + 1] = y * factor;
+    out[at + 2] = z * factor;
+  }
+  return out;
+}
+
 /**
  * `Trimesh.face_normals` computed from the triangles (`triangles.normals`): the unit cross product of the
  * edges `b - a` and `c - b`, or zeros for a face whose cross product is not longer than `TOL_ZERO`.

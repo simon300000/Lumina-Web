@@ -173,8 +173,8 @@ const imageId = (image: Image | null): number | null => {
 };
 
 /**
- * `trimesh.visual.material.PBRMaterial` with the fields the preview steps set: a name and a base
- * colour, and (from {@link SimpleMaterial.toPbr}) a roughness and a base colour texture.
+ * `trimesh.visual.material.PBRMaterial` with the fields the preview steps set: a name, a base colour,
+ * a metallic and a roughness factor, and a base colour texture.
  * `doubleSided` is false by default, as in trimesh.
  */
 export class PBRMaterial {
@@ -182,16 +182,18 @@ export class PBRMaterial {
   /** RGBA, from `to_rgba`. */
   readonly baseColorFactor: Uint8Array | null;
   readonly doubleSided: boolean | null;
+  readonly metallicFactor: number | null;
   readonly roughnessFactor: number | null;
   readonly baseColorTexture: Image | null;
 
   constructor(options: {
     name?: string | null; baseColorFactor?: ColorInput | null; doubleSided?: boolean | null;
-    roughnessFactor?: number | null; baseColorTexture?: Image | null;
+    metallicFactor?: number | null; roughnessFactor?: number | null; baseColorTexture?: Image | null;
   } = {}) {
     this.name = options.name ?? null;
     this.baseColorFactor = options.baseColorFactor == null ? null : toRgba(options.baseColorFactor).slice(0, 4);
     this.doubleSided = options.doubleSided === undefined ? false : options.doubleSided;
+    this.metallicFactor = options.metallicFactor ?? null;
     this.roughnessFactor = options.roughnessFactor ?? null;
     this.baseColorTexture = options.baseColorTexture ?? null;
   }
@@ -203,7 +205,7 @@ export class PBRMaterial {
   get key(): string {
     return JSON.stringify([
       this.baseColorFactor && Array.from(this.baseColorFactor), this.doubleSided, this.name,
-      this.roughnessFactor, imageId(this.baseColorTexture),
+      this.metallicFactor, this.roughnessFactor, imageId(this.baseColorTexture),
     ]);
   }
 }
@@ -240,17 +242,23 @@ const noColors = (name: string): never => {
 /**
  * `trimesh.visual.TextureVisuals` with a material and optional UV coordinates (rows of two, one per
  * vertex), as set by `mesh.visual = TextureVisuals(material=PBRMaterial(...))` or
- * `TextureVisuals(uv=uv, material=SimpleMaterial(image=img))`. It has no face or vertex colours.
+ * `TextureVisuals(uv=uv, material=SimpleMaterial(image=img))`. It has no face or vertex colours; the GLB
+ * export writes `attributeColors`.
  */
 export class TextureVisuals extends ColorVisuals {
   readonly material: PBRMaterial | SimpleMaterial;
   readonly uv: Float64Array | null;
+  /** `vertex_attributes["color"]`: RGBA for each vertex, which multiplies the material. */
+  readonly attributeColors: Uint8Array | null;
 
-  constructor(material: PBRMaterial | SimpleMaterial, uv: Float64Array | null = null) {
+  constructor(
+    material: PBRMaterial | SimpleMaterial, uv: Float64Array | null = null, attributeColors: Uint8Array | null = null,
+  ) {
     // Not bound to a mesh: nothing here needs one.
     super(null as unknown as Trimesh);
     this.material = material;
     this.uv = uv;
+    this.attributeColors = attributeColors;
   }
 
   override get kind(): "texture" {
@@ -277,7 +285,7 @@ export class TextureVisuals extends ColorVisuals {
   }
 
   override copy(_mesh: Trimesh): TextureVisuals {
-    return new TextureVisuals(this.material, this.uv === null ? null : this.uv.slice());
+    return new TextureVisuals(this.material, this.uv?.slice() ?? null, this.attributeColors?.slice() ?? null);
   }
 
   override copyFrom(_other: ColorVisuals): void {
@@ -295,6 +303,8 @@ export class Trimesh {
    * use `copy.visual = mesh.visual.copy(copy)`.
    */
   visual: ColorVisuals = new ColorVisuals(this);
+  /** `Trimesh(vertex_normals=...)`: rows of three for the GLB export. As in trimesh, copies do not have them. */
+  vertexNormals: Float64Array | null = null;
   private cachedBounds: Bounds | null | undefined;
 
   constructor(vertices: VertexArray, faces: FaceArray, metadata: Record<string, unknown> = {}) {

@@ -3,7 +3,8 @@
 `scene.export(path, file_type="glb")`, with or without a `buffer_postprocessor`.
 
 The meshes use the visuals of core/pipeline/s11_glb_preview.py and vector_glb_preview.py: face
-colours (ColorVisuals) and a TextureVisuals with only `PBRMaterial(name=..., baseColorFactor=[...])`.
+colours (ColorVisuals), a TextureVisuals with only `PBRMaterial(name=..., baseColorFactor=[...])`, and the metal and
+textured enamel of cloisonné parts.
 
 Every case is written as its input and the exported bytes (base64). The Web port must give the
 same bytes.
@@ -18,6 +19,7 @@ from typing import Any
 
 import numpy as np
 import trimesh
+from PIL import Image
 from trimesh.visual.material import PBRMaterial
 
 from oracle_common import FIXTURES, deterministic, save_json
@@ -33,7 +35,8 @@ ODD_F = [[0, 1, 2], [0, 0, 1], [2, 1, 3]]
 
 def mesh(spec: dict[str, Any]) -> trimesh.Trimesh:
     result = trimesh.Trimesh(np.array(spec["vertices"], dtype=np.float64).reshape(-1, 3),
-                             np.array(spec["faces"], dtype=np.int64).reshape(-1, 3), process=False)
+                             np.array(spec["faces"], dtype=np.int64).reshape(-1, 3), process=False,
+                             vertex_normals=spec.get("normals"))
     result.metadata.update(spec.get("metadata", {}))
     visual = spec.get("visual")
     if visual is None:
@@ -43,6 +46,14 @@ def mesh(spec: dict[str, Any]) -> trimesh.Trimesh:
     elif visual["kind"] == "material":
         result.visual = trimesh.visual.TextureVisuals(
             material=PBRMaterial(name=visual["name"], baseColorFactor=[int(v) for v in visual["rgba"]]))
+    elif visual["kind"] == "pbr":
+        texture = visual.get("texture")
+        result.visual = trimesh.visual.TextureVisuals(uv=visual.get("uv"), material=PBRMaterial(
+            name=visual["name"], baseColorFactor=visual.get("rgba"), metallicFactor=visual["metallic"],
+            roughnessFactor=visual["roughness"],
+            baseColorTexture=None if texture is None else Image.fromarray(np.array(texture, dtype=np.uint8))))
+        if "colors" in visual:
+            result.visual.vertex_attributes["color"] = np.array(visual["colors"], dtype=np.uint8)
     return result
 
 
@@ -74,6 +85,23 @@ CASES: list[dict[str, Any]] = [
          "visual": {"kind": "material", "name": "mat_c", "rgba": [250, 128, 0, 255]}},
         {"geom": "d", "node": "d", "vertices": BOX_V, "faces": BOX_F,
          "visual": {"kind": "material", "name": "mat_a", "rgba": [1, 2, 3, 4]}},
+    ]},
+    {"name": "metal with normals", "geometry": [
+        {"geom": "Wire", "node": "Wire", "vertices": BOX_V, "faces": BOX_F,
+         "normals": [[x / 5 - 1, y / 10 - 1, z] for x, y, z in BOX_V],
+         "metadata": {"name": "Wire", "lumina_print_role": "wire"},
+         "visual": {"kind": "pbr", "name": "Gold", "rgba": [0.91, 0.74, 0.35, 1.0], "metallic": 0.88, "roughness": 0.25}},
+        {"geom": "Flat", "node": "Flat", "vertices": BOX_V, "faces": BOX_F,
+         "normals": [[0, 0, 1], [0, 0, -2], [0.3, 0.4, 0.5], [0, 0, 0]] * 2,
+         "visual": {"kind": "pbr", "name": "Gold", "rgba": [0.91, 0.74, 0.35, 1.0], "metallic": 0.0, "roughness": 0.65}},
+    ]},
+    {"name": "texture with vertex colours", "geometry": [
+        {"geom": name, "node": name, "vertices": BOX_V, "faces": BOX_F,
+         "visual": {"kind": "pbr", "name": "Enamel", "metallic": 0.0, "roughness": 0.65,
+                    "texture": [[[250, 10, 20], [0, 128, 255]], [[1, 2, 3], [4, 5, 6]], [[255] * 3] * 2],
+                    "uv": [[x / 10, y / 21 + 0.1] for x, y, _z in BOX_V],
+                    "colors": [[i, 255 - i, shade, 255] for i in range(count)]}}
+        for name, shade, count in (("a", 0, 8), ("b", 9, 8), ("fewer colours", 0, 7))
     ]},
     {"name": "names, empty meshes and shared data", "geometry": [
         {"geom": "part", "node": None, "vertices": BOX_V, "faces": BOX_F},

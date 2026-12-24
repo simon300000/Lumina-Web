@@ -1,0 +1,47 @@
+{
+ "generator": "gen_cloisonne_pipeline.py",
+ "source": "made by the generator, with upstream @ e31d78c8",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "backing.npy": {
+   "bytes": 40128,
+   "sha256": "58bedf71fd49a8e0f52be920efd562a82eb0acfd2f8a1273f5850eeb35c67875"
+  },
+  "badge.svg": {
+   "bytes": 401,
+   "sha256": "d3f3ebb956caba873f6f10635111ca94f1686e02c7370b07c719a73ccdf802fe"
+  },
+  "boundary.json": {
+   "bytes": 99,
+   "sha256": "17642dd898ac4bc1d5f8ffde0916e159a3c80efc0da3aa8408be6df51aa7ece6"
+  },
+  "cases.json": {
+   "bytes": 267539,
+   "sha256": "e49f310bf647f8ab61de6c2794a5c27402ecddd7b916a1722c6fe8492bd7fb6e"
+  },
+  "dust.png": {
+   "bytes": 254,
+   "sha256": "243076a69f10a8dfe89abccde673fe5dd49ccdfb16492f9e7f79af4ea4c86ed3"
+  },
+  "flower.png": {
+   "bytes": 22120,
+   "sha256": "b2f30d02b022b243c726c39f4a972f5540c85f31443350e961f4224fac37ec33"
+  },
+  "lined.png": {
+   "bytes": 30914,
+   "sha256": "aeec6d634a47a7fff152bd95f8971eca9bfad399b485a0131a991ac4f4f29805"
+  },
+  "map.png": {
+   "bytes": 1567,
+   "sha256": "2879ef2814448400f1267daa007db491e5d5ba059c51ded33cafe81b1ef4a25a"
+  },
+  "map_dark.png": {
+   "bytes": 1436,
+   "sha256": "4caec15651cd31e8aab4e476318e67f60d3ac4cf4fcd46b602482c17931499da"
+  },
+  "picture.png": {
+   "bytes": 19883,
+   "sha256": "0f87cfe68973ee1beb17d6c8852728d208a485ec1c8fb68caee1d67dea1ec6e0"
+  }
+ }
+}

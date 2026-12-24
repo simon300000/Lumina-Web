@@ -8,7 +8,8 @@ import {
 } from "../../src/core/cloisonne.ts";
 import { frameInterior, sharedFaces, wireMeasure } from "../../src/core/cloisonne_geometry.ts";
 import { extractWireframeMask } from "../../src/core/pipeline/processing_ops/wireframe_extractor.ts";
-import { NotPortedError } from "../../src/core/pipeline/not_ported.ts";
+import { WireMapRequiredError } from "../../src/core/errors.ts";
+import { customWireGuide } from "../../src/core/cloisonne_wire_map.ts";
 import { openFileWriter } from "../../src/engine/storage.ts";
 import { Image } from "../../src/lib/pillow_image.ts";
 import { initImageCodec } from "../../src/lib/pillow_open.ts";
@@ -126,9 +127,11 @@ describe("designs", () => {
     }
   });
 
-  test("needs the wire sources of cloisonne_structure.py", async () => {
+  test("takes the lines from cloisonne_structure.ts by default", { timeout: 60_000 }, async () => {
     const entry = designs.find(({ name }) => name === "lineart");
-    await expect(buildDesign(optionsOf(entry), { cv })).rejects.toThrow(NotPortedError);
+    const { solid } = optionsOf(entry);
+    const design = await buildDesign(optionsOf(entry), { cv });
+    expect(maskDigest(design.wireMask(solid.height, solid.width, entry.pitch))).toBe(entry.design.wire_mask);
   });
 });
 
@@ -194,8 +197,8 @@ describe("source guide", () => {
     expect(guide).toEqual({ data: Uint8Array.from(expected), height: 2, width: 3, channels: 3 });
     expect(await sourceGuide({ image_path: null }, 2, 3)).toBeNull();
     expect(await sourceGuide({ image_path: "cloisonne/absent.png" }, 2, 3)).toBeNull();
-    const map = { data: new Uint8Array(18), height: 2, width: 3, channels: 3 };
-    expect(await sourceGuide({ cloisonne_wire_source: "custom" }, 2, 3, async () => map)).toBe(map);
-    await expect(sourceGuide({ cloisonne_wire_source: "custom" }, 2, 3)).rejects.toThrow(NotPortedError);
+    const custom = { cloisonne_wire_source: "custom", cloisonne_wire_map_path: "cloisonne/artwork.png" };
+    expect(await sourceGuide(custom, 2, 3)).toEqual(await customWireGuide(custom, 2, 3));
+    await expect(sourceGuide({ cloisonne_wire_source: "custom" }, 2, 3)).rejects.toThrow(WireMapRequiredError);
   });
 });

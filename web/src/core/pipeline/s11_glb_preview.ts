@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s11_glb_preview.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s11_glb_preview.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// The segmented GLB, as a standard installation builds it: without rasterio, every mesh uses the Shapely v1
-// kernel. The GLB is written to temporary storage; `glb_path` is its storage path.
+// The GLB of the finished cloisonné parts, or the segmented GLB. For that, every mesh uses the Shapely v1 kernel,
+// like an installation of upstream without the native v2 kernel. The GLB is written to temporary storage; `glb_path` is its storage path.
 // The material-archive branch of generate_segmented_glb (material_matrix) is used by the preview cache of the
 // converter routes; run() never passes one. Not ported: generate_realtime_glb with _create_preview_mesh, the v2
-// kernel (rasterio and manifold3d), and the timings that upstream writes to the cache.
+// kernel (trace_mask and manifold3d), the workshop forms, and the timings that upstream writes to the cache.
 
 import { getLogger } from "../../api/structured_logging";
 import { PrinterConfig } from "../../config/printer_config";
@@ -17,10 +17,11 @@ import { pyFloatValue, pyIntNumber } from "../../lib/py_builtins";
 import { argsort, negative, unique } from "../../lib/np_sort";
 import { writeFile, fileExists } from "../../engine/storage";
 import { basenameWithoutExtension } from "../../lib/python_path";
+import { Image } from "../../lib/pillow_image";
 import { PBRMaterial, Scene, TextureVisuals, Trimesh } from "../../lib/trimesh";
 import { type GltfBufferItems, type GltfTree, exportSceneGlb } from "../../lib/trimesh_gltf";
 import {
-  applyTransform, concatenate, extrudePolygon, removeUnreferencedVertices, updateFaces,
+  applyTransform, concatenate, extrudePolygon, faceNormals, removeUnreferencedVertices, updateFaces,
 } from "../../lib/trimesh_ops";
 import type { ImageArray } from "../../lib/types";
 import { initEarcut } from "../../wasm/earcut";
@@ -29,6 +30,8 @@ import { type Geometry, MultiPolygon, Polygon, box, initGeos, unionAll } from ".
 import {
   CHAIN_APPROX_SIMPLE, INTER_NEAREST, RETR_EXTERNAL, type OpenCV, loadOpenCV,
 } from "../../wasm/opencv";
+import type { CloisonneDesign } from "../cloisonne";
+import { paintPoly } from "../cloisonne_geometry";
 import { generatePreviewFilename } from "../naming";
 import { resolveLayerHeightMm } from "../print_layers";
 import { checkTaskCancelled } from "../task_cancellation";
@@ -921,6 +924,162 @@ export async function generateEmptyBedGlb(
   }
 }
 
+// ---------------------------------------------------------------- cloisonné
+
+/** The keys of the pipeline context that the preview of the cloisonné parts reads. */
+export interface CloisonnePreviewContext {
+  scene: Scene;
+  cloisonne_design?: CloisonneDesign | null;
+  cloisonne_fill_mode?: string;
+  /** Row-major 4x4 matrix from the print bed to the artwork, from S09. */
+  cloisonne_bed_to_artwork?: readonly number[];
+  matched_rgb?: ImageArray;
+  pixel_scale?: number;
+}
+
+/** The unlit side of the artwork texture: a white texel, which leaves the colour of the filament. */
+const ENAMEL_SIDE_U = 0.5;
+
+/** `_apply_enamel_preview`: the matched enamel on the printed faces, and the filament on their edges. */
+function enamelPreview(cv: OpenCV, ctx: CloisonnePreviewContext): Map<string, Trimesh> {
+  const replacements = new Map<string, Trimesh>();
+  const { cloisonne_design: design, matched_rgb: matched, pixel_scale: pitch } = ctx;
+  if (!design || !matched || matched.channels !== 3 || matched.data.length === 0) return replacements;
+  if (pitch === undefined || !Number.isFinite(pitch) || pitch <= 0) return replacements;
+  const enamel = [...ctx.scene.geometry].filter(([, mesh]) => mesh.metadata.lumina_print_role === "optical_enamel");
+  if (enamel.length === 0) return replacements;
+
+  const { height, width } = matched;
+  // One shared texture. The last white texel multiplies the original filament colour on sidewalls and
+  // undersides. The artwork is padded at the seam.
+  const rows = height + 3;
+  const atlas = new Uint8Array(rows * width * 3).fill(255);
+  atlas.set(matched.data);
+  if (!design.pixelRecipes) {
+    const labels = { data: new Int32Array(height * width), height, width };
+    design.fills.forEach((cell, index) => paintPoly(cv, cell.footprint, labels, index + 1, [0, height * pitch], pitch));
+    labels.data.forEach((label, index) => {
+      if (label > 0) atlas.set(design.fills[label - 1].rgb, index * 3);
+    });
+  }
+  atlas.copyWithin(height * width * 3, (height - 1) * width * 3, height * width * 3);
+  const material = new PBRMaterial({
+    name: "Enamel", baseColorTexture: Image.fromArray({ data: atlas, height: rows, width, channels: 3 }),
+    metallicFactor: 0, roughnessFactor: 0.65,
+  });
+  const m = ctx.cloisonne_bed_to_artwork ?? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  for (const [name, mesh] of enamel) {
+    const normals = faceNormals(mesh);
+    const isTop = Uint8Array.from({ length: mesh.faceCount }, (_, face) => (normals[face * 3 + 2] > 0.9999 ? 1 : 0));
+    if (!isTop.includes(1)) continue;
+    // Split vertex UVs at the top/side seam without moving a triangle.
+    const { faces, vertexIds, mapped } = splitVertices(mesh, isTop);
+    const count = vertexIds.length;
+    const vertices = new Float64Array(count * 3);
+    const uv = new Float64Array(count * 2);
+    const colors = new Uint8Array(count * 4);
+    const filament = mesh.visual.vertexColors;
+    for (let index = 0; index < count; index++) {
+      const from = vertexIds[index];
+      const [x, y, z] = [mesh.vertices[from * 3], mesh.vertices[from * 3 + 1], mesh.vertices[from * 3 + 2]];
+      vertices.set([x, y, z], index * 3);
+      if (mapped[index]) {
+        uv[index * 2] = (m[0] * x + m[1] * y + m[2] * z + m[3]) / (pitch * width);
+        uv[index * 2 + 1] = ((m[4] * x + m[5] * y + m[6] * z + m[7]) / pitch + rows - height) / rows;
+        colors.fill(255, index * 4, index * 4 + 4);
+      } else {
+        uv[index * 2] = ENAMEL_SIDE_U;
+        uv[index * 2 + 1] = 1 / rows;
+        colors.set(filament.subarray(from * 4, from * 4 + 4), index * 4);
+      }
+    }
+    const preview = new Trimesh(vertices, faces, mesh.metadata);
+    preview.visual = new TextureVisuals(material, uv, colors);
+    replacements.set(name, preview);
+  }
+  return replacements;
+}
+
+/**
+ * `trimesh.visual.texture.unmerge_faces()` with one flag for each face: a vertex of faces with both flags becomes two.
+ * Gives the new faces, and the old vertex and the flag of each new vertex.
+ */
+function splitVertices(mesh: Trimesh, flags: Uint8Array): {
+  faces: Uint32Array; vertexIds: Int32Array; mapped: Uint8Array;
+} {
+  const { faces, vertexCount } = mesh;
+  // np.unique sorts the pairs by flag, then by vertex.
+  const position = new Int32Array(vertexCount * 2).fill(-1);
+  for (let corner = 0; corner < faces.length; corner++) {
+    position[flags[Math.floor(corner / 3)] * vertexCount + faces[corner]] = 0;
+  }
+  const pairs: number[] = [];
+  position.forEach((used, pair) => {
+    if (used === 0) position[pair] = pairs.push(pair) - 1;
+  });
+  // Upstream's argsort is not stable, which decides the order of the two vertices at a seam.
+  const order = argsort(Int32Array.from(pairs, (pair) => pair % vertexCount));
+  const remap = new Int32Array(order.length);
+  order.forEach((pair, index) => {
+    remap[pair] = index;
+  });
+  return {
+    faces: Uint32Array.from(faces, (vertex, corner) =>
+      remap[position[flags[Math.floor(corner / 3)] * vertexCount + vertex]]),
+    vertexIds: Int32Array.from(order, (pair) => pairs[pair] % vertexCount),
+    mapped: Uint8Array.from(order, (pair) => (pairs[pair] >= vertexCount ? 1 : 0)),
+  };
+}
+
+const WIRE_ROLES: readonly unknown[] = ["wire", "empty_lineart_wire", "custom_empty_wire", "custom_flat_wire"];
+
+/**
+ * `_cloisonne_preview_scene`: the parts of the print with materials for the 3D preview. The scene of the context stays
+ * as it is. The frontend finds the wire by the name of its material (utils/cloisonneWireMaterial.ts).
+ */
+export function cloisonnePreviewScene(cv: OpenCV, ctx: CloisonnePreviewContext): Scene {
+  const { scene } = ctx;
+  const replacements = (ctx.cloisonne_fill_mode ?? "printed") === "printed"
+    ? enamelPreview(cv, ctx) : new Map<string, Trimesh>();
+  for (const [name, mesh] of scene.geometry) {
+    const role = mesh.metadata.lumina_print_role;
+    if (role === "flat_enamel" && mesh.faces.length > 0) {
+      const flat = mesh.copy();
+      flat.visual = new TextureVisuals(new PBRMaterial({
+        name: "FlatEnamel", baseColorFactor: mesh.visual.faceColors.subarray(0, 4), metallicFactor: 0,
+        roughnessFactor: 0.65,
+      }));
+      replacements.set(name, flat);
+    } else if (WIRE_ROLES.includes(role)) {
+      // Independent face corners keep the crown, shoulder and sidewall normals distinct.
+      const { faces, vertices } = mesh;
+      const corners = new Float64Array(faces.length * 3);
+      const normals = new Float64Array(faces.length * 3);
+      const ofFaces = faceNormals(mesh);
+      for (let corner = 0; corner < faces.length; corner++) {
+        const face = Math.floor(corner / 3);
+        for (let axis = 0; axis < 3; axis++) {
+          corners[corner * 3 + axis] = vertices[faces[corner] * 3 + axis];
+          normals[corner * 3 + axis] = ofFaces[face * 3 + axis];
+        }
+      }
+      const wire = new Trimesh(corners, Uint32Array.from(faces, (_, corner) => corner), { ...mesh.metadata });
+      wire.vertexNormals = normals;
+      wire.visual = new TextureVisuals(new PBRMaterial({
+        name: "CloisonneWireGold", baseColorFactor: [0.91, 0.74, 0.35, 1.0], metallicFactor: 0.88,
+        roughnessFactor: 0.25,
+      }));
+      replacements.set(name, wire);
+    }
+  }
+  if (replacements.size === 0) return scene;
+  const preview = new Scene();
+  Object.assign(preview.metadata, scene.metadata);
+  for (const [name, mesh] of scene.geometry) preview.geometry.set(name, replacements.get(name) ?? mesh);
+  for (const [node, name] of scene.nodes) preview.nodes.set(node, name);
+  return preview;
+}
+
 // ---------------------------------------------------------------- stage
 
 /** The S11 keys of the pipeline context. */
@@ -942,22 +1101,35 @@ export interface GlbPreviewContext extends Record<string, unknown> {
   /** The separate backing that belongs to the outline, from S08. */
   preview_backing_mesh?: Trimesh | null;
   progress?: ((fraction: number, message: string) => void) | null;
+  /** From S07: the keys of CloisonnePreviewContext are also read. */
+  cloisonne_parts_built?: boolean;
   // Results
   /** The storage path of the GLB, or null. */
   glb_path?: string | null;
-  /** Web only: the name that upstream gives the file of `glb_path`, `{image name}_Preview_{time}.glb`. */
+  /**
+   * Web only: the name that upstream gives the file of `glb_path`: `{image name}_Preview_{time}.glb` or
+   * `cloisonne_{id}.glb`.
+   */
   glb_filename?: string;
   _hifi_timings?: Record<string, unknown>;
 }
 
 /**
- * S11: the segmented GLB preview. An existing `preview_glb_path` in temporary storage is reused. Otherwise
+ * S11: the preview of the finished cloisonné parts, or the segmented GLB preview. An existing `preview_glb_path` in temporary storage is reused. Otherwise
  * the GLB is built and written to temporary storage, and `glb_path` is its path; it is null where upstream
  * returns None (no solid pixels, no meshes, or a handled error).
  */
 export async function run(ctx: GlbPreviewContext, { cv }: { cv?: OpenCV } = {}): Promise<GlbPreviewContext> {
   const start = performance.now();
   const timings = (): Record<string, unknown> => (ctx._hifi_timings ??= {});
+  if (ctx.cloisonne_parts_built) {
+    const [opencv] = await Promise.all([cv ?? loadOpenCV(), initImageCodec()]);
+    const scene = cloisonnePreviewScene(opencv, ctx as unknown as CloisonnePreviewContext);
+    ctx.glb_path = await writeFile(exportSceneGlb(scene), ".glb");
+    ctx.glb_filename = `cloisonne_${crypto.randomUUID().replaceAll("-", "")}.glb`;
+    timings().glb_preview_s = (performance.now() - start) / 1000;
+    return ctx;
+  }
   const reusable = ctx.preview_glb_path;
   if (typeof reusable === "string" && await fileExists(reusable)) {
     ctx.progress?.(0.90, "复用 3D 预览中... | Reusing 3D preview...");

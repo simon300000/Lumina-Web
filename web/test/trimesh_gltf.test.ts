@@ -2,17 +2,25 @@
 // The GLB export against trimesh 5.2.2 (tools/oracle/gen_trimesh_glb.py). Rule, fixed before the
 // port: the same bytes; no tolerance.
 import { readFileSync } from "node:fs";
-import { describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
+import { Image } from "../src/lib/pillow_image.ts";
 import { PBRMaterial, Scene, TextureVisuals, Trimesh } from "../src/lib/trimesh.ts";
 import { type GltfAccessor, type GltfBufferItems, type GltfTree, exportSceneGlb } from "../src/lib/trimesh_gltf.ts";
 import { pyJsonLoads } from "../src/lib/python_json.ts";
+import { initImageCodec } from "../src/wasm/imagecodec.ts";
+
+beforeAll(() => initImageCodec());
 
 const cases = pyJsonLoads(readFileSync(
   new URL("../../tests/fixtures/trimesh_glb/cases.json", import.meta.url), "utf8")) as any[];
 
+/** Materials compare textures by object. */
+const textures = new Map<string, Image>();
+
 function mesh(spec: any): Trimesh {
   const result = new Trimesh(Float64Array.from(spec.vertices.flat(), Number), Int32Array.from(spec.faces.flat(), Number),
     { ...(spec.metadata ?? {}) });
+  if (spec.normals) result.vertexNormals = Float64Array.from(spec.normals.flat(), Number);
   const visual = spec.visual;
   if (visual?.kind === "face") {
     if (!("faceColors" in result.visual)) throw new Error("no face colours");
@@ -21,6 +29,23 @@ function mesh(spec: any): Trimesh {
     result.visual = new TextureVisuals(new PBRMaterial({
       name: visual.name, baseColorFactor: visual.rgba.map(Number),
     }));
+  } else if (visual?.kind === "pbr") {
+    const { texture, uv, colors, rgba } = visual;
+    let image = null;
+    if (texture) {
+      image = textures.get(JSON.stringify(texture)) ?? Image.fromArray({
+        data: Uint8Array.from(texture.flat(2), Number), height: texture.length, width: texture[0].length, channels: 3,
+      });
+      textures.set(JSON.stringify(texture), image);
+    }
+    result.visual = new TextureVisuals(
+      new PBRMaterial({
+        name: visual.name, baseColorFactor: rgba ?? null, metallicFactor: Number(visual.metallic),
+        roughnessFactor: Number(visual.roughness), baseColorTexture: image,
+      }),
+      uv ? Float64Array.from(uv.flat(), Number) : null,
+      colors ? Uint8Array.from(colors.flat(), Number) : null,
+    );
   }
   return result;
 }

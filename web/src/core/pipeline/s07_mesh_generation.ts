@@ -7,7 +7,6 @@
  *
  * Upstream uses threads that share the voxels. Here, compute Workers share them in a SharedArrayBuffer.
  * The engine limits the threads, in place of upstream's CPU detection and environment variables.
- *
  */
 
 import { getLogger } from "../../api/structured_logging.ts";
@@ -18,7 +17,9 @@ import { type TaskContext, transferResult } from "../../engine/tasks.ts";
 import { Scene, type Trimesh } from "../../lib/trimesh.ts";
 import type { NumberArray } from "../../lib/types.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
-import type { Geometry } from "../../wasm/geos.ts";
+import { type Geometry, initGeos } from "../../wasm/geos.ts";
+import { initManifold } from "../../wasm/manifold.ts";
+import type { CloisonneMeshContext } from "../cloisonne_mesh.ts";
 import { MeshArrays, type NdArray, type SurfaceMesh } from "../layered_meshing.ts";
 import {
   type BaseMesher, type MesherConfig, type ModelingMode, getMesher,
@@ -28,6 +29,7 @@ import { resolveLayerHeightMm } from "../print_layers.ts";
 import { type FrameContext, type RasterFrame, prepareRasterFrame } from "../raster_frame.ts";
 import { diagonalMatrix, meshBytes, toTrimesh, transformMesh } from "./mesh_transforms.ts";
 import { loadPieceBoundary } from "./piece_boundary.ts";
+import { previewColorMap } from "./pipeline_context.ts";
 
 export { diagonalMatrix, meshBytes, toTrimesh, transformMesh };
 
@@ -59,7 +61,11 @@ export interface MeshContext {
   enable_inner_outline?: boolean | null;
   inner_outline_width?: number;
   _bench_enabled?: boolean;
+  /** From S06 in cloisonné mode. Then the keys of CloisonneMeshContext are also read, and its results are written. */
+  cloisonne_design?: CloisonneMeshContext["cloisonne_design"];
   // Results
+  /** The scene has the parts of the design, not one mesh for each material. */
+  cloisonne_parts_built?: boolean;
   scene?: Scene;
   valid_slot_names?: string[];
   /** Row-major 4x4 matrix from pixels and layers to mm. */
@@ -252,6 +258,24 @@ function shareArray<T extends NumberArray>(data: T, arrays: MeshArrays): T {
 }
 
 /**
+ * Put the parts of the cloisonné design in the scene and register them. S08 registers the parts that it adds: the
+ * outline, the separate backing and the coating.
+ */
+async function addCloisonneParts(
+  ctx: MeshContext & CloisonneMeshContext, mesher: BaseMesher, transform: Float64Array, reserve?: ReserveMemory,
+): Promise<void> {
+  const [{ makePrintParts }] = await Promise.all([import("../cloisonne_mesh.ts"), initGeos(), initManifold()]);
+  Object.assign(ctx, { preview_colors: previewColorMap(ctx.preview_colors) });
+  const parts = await makePrintParts(ctx, mesher, Array.from(transform));
+  const scene = new Scene();
+  for (const [name, mesh] of parts) {
+    reserve?.(meshBytes(mesh));
+    scene.addGeometry(mesh, name, name);
+  }
+  Object.assign(ctx, { scene, valid_slot_names: [...parts.keys()], transform, mesher, cloisonne_parts_built: true });
+}
+
+/**
  * Generate multi-material 3D meshes, with optional parallel execution, and add them to the context.
  *
  * The available memory only limits the number of Workers. As in upstream, unknown memory means one
@@ -264,7 +288,8 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
   const { full_matrix: volume, slot_names: slotNames, pixel_scale: pixelScale } = ctx;
   const layerHeightMm = resolveLayerHeightMm(ctx);
   const disableMaterialDilation = ctx.disable_material_dilation ?? true;
-  const boundaryGeometry = ctx.piece_boundary_geometry_path
+  const hasDesign = "cloisonne_design" in ctx;
+  const boundaryGeometry = !hasDesign && ctx.piece_boundary_geometry_path
     ? await loadPieceBoundary(ctx.piece_boundary_geometry_path) : ctx.boundary_geometry ?? null;
   const start = performance.now();
   const arrays = new MeshArrays(reserve);
@@ -274,7 +299,7 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
       boundaryShape: boundaryGeometry === null ? null : [volume.shape[1], volume.shape[2]], allocations: arrays,
     });
     ctx.boundary_geometry = boundaryGeometry;
-    if (outlineWidths(ctx).some(Boolean)) {
+    if (!hasDesign && outlineWidths(ctx).some(Boolean)) {
       ctx.raster_frame = await prepareRasterFrame(ctx as MeshContext & FrameContext, mesher.boundaryMask);
     }
   } catch (error) {
@@ -288,6 +313,15 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
     event: "s07_transform_resolved", pixel_scale: pixelScale, layer_height_mm: layerHeightMm,
   });
   log.debug(`Using mesher: ${mesher.name}`, { event: "s07_mesher_resolved", mesher: mesher.name });
+  if (hasDesign) {
+    try {
+      await addCloisonneParts(ctx as MeshContext & CloisonneMeshContext, mesher, transform, reserve);
+      if (boundaryMask !== null) arrays.keep(boundaryMask.data);
+    } finally {
+      arrays.releaseAll();
+    }
+    return ctx;
+  }
   log.debug(`Generating meshes for ${slotNames.length} materials...`, {
     event: "s07_mesh_generation_started", count: slotNames.length,
   });
