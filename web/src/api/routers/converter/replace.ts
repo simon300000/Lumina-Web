@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/replace.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/replace.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Step A of the port: source-color-pick, color-highlight, region-detect, GET selection/{session_id},
@@ -20,11 +20,17 @@ import { DynamicMaterialCandidateError } from "../../../core/material_dynamic_er
 import { rebuildDynamicMaterialAfterReplacement } from "../../../core/material_dynamic_replacement";
 import { recomputeDynamicMaterialBenefitCurve } from "../../../core/pipeline/material_dynamic_layers";
 import { loadSolverRuntime } from "../../../core/material_lut_provider";
-import { inferMaterialArchiveBaseChannelIdx, loadMultipleMaterials } from "../../../core/material_lut_synthesis";
+import {
+  inferMaterialArchiveBaseChannelIdx, loadMultipleMaterials, materialOutputNames, withIndependentBacking,
+} from "../../../core/material_lut_synthesis";
 import { extractColorPalette } from "../../../core/pipeline/pipeline_utils";
 import { LUTMetadata, paletteEntry } from "../../../config/lut_metadata";
 import { predictRecipeColor } from "../../../core/predictive_lut";
 import { convertRecipeBetweenOrders, normalizeLayerOrder, padRecipeToLayerCount } from "../../../core/recipe_order";
+import {
+  type VirtualMaterial, buildVirtualMaterialRegistry, extendVirtualPalette, physicalPaletteLength,
+} from "../../../core/recipe_virtual_materials";
+import { isAllocationError } from "../../../core/errors";
 import { LUTManager } from "../../../utils/lut_manager";
 import { requantizeGradientRegions } from "../../../core/gradient_region_requantize";
 import { REGION_ID_ENCODING_MULTIPLIER } from "../../../core/gradient_group_analyzer";
@@ -32,8 +38,8 @@ import type { NdArray } from "../../../core/ndarray";
 import {
   EOFError, IndexError, KeyError, OSError, PyTypeError, RuntimeError, ValueError,
 } from "../../../engine/errors";
-import { HTTPException, HttpResponse } from "../../../engine/http";
-import { previewSessionExpired } from "../../errors";
+import { HTTPException, HttpResponse, jsonResponse, withCause } from "../../../engine/http";
+import { editorProjectError, previewSessionExpired } from "../../errors";
 import * as t from "../../../engine/schema";
 import { fileExists, readFileBytes } from "../../../engine/storage";
 import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
@@ -44,7 +50,7 @@ import { COLOR_RGB2LAB, type OpenCV, loadOpenCV } from "../../../wasm/opencv";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
 import { dynamicMaterialResultFromCache } from "../../dynamic_material_response";
 import { lutPathExists } from "../../lut_path";
-import { EDITOR_PROJECT_MAX_BYTES, buildEditorProject, decodeEditorProject } from "../../editor_project";
+import { decodeEditorProject, writeEditorProject } from "../../editor_project";
 import {
   EditorCommitReplayError, advanceEditorContentRevision, beginEditorCommit, failEditorCommit,
   getEditorCommitReceipt, getEditorContentRevision, publishEditorCommit,
@@ -118,6 +124,10 @@ function sharedOpenCV(): Promise<OpenCV> {
   });
   return openCV;
 }
+
+/** The names of all physical slots of a session: the selected materials, and an independent backing after them. */
+const physicalMaterialNames = (sessionData: SessionData): string[] =>
+  materialOutputNames(sessionData.selected_materials as string[] | null, sessionData.material_backing_material_dir_name);
 
 // ---------------------------------------------------------------- arrays
 
@@ -1061,9 +1071,11 @@ async function syncMaterialArchiveMatrixForDiff(
     }
     return;
   }
+  const independent = dynamicEnabled ? sessionData.material_backing_material_dir_name : null;
+  const slotNames = materialOutputNames(selected as string[], independent);
   let materials;
   try {
-    materials = await loadMultipleMaterials(selected as string[], {
+    materials = await loadMultipleMaterials(slotNames, {
       materialsDir: sessionData.project_materials_dir ? String(sessionData.project_materials_dir) : null,
     });
   } catch (error) {
@@ -1092,7 +1104,7 @@ async function syncMaterialArchiveMatrixForDiff(
         layer_count: maxLayers, phase: "target_map",
       });
     }
-    const backing = resolveMaterialBackingIndex(selected as unknown[], sessionData.material_backing_material_index);
+    const backing = resolveMaterialBackingIndex(slotNames, sessionData.material_backing_material_index);
     const minLayers = Math.trunc(Number(sessionData.material_min_layer_count || 5));
     const tolerance = Number(sessionData.material_delta_e00_tolerance ?? 0.5);
     let regionMasks: Map<string, NdArray>;
@@ -1109,7 +1121,7 @@ async function syncMaterialArchiveMatrixForDiff(
     const result = await rebuildDynamicMaterialAfterReplacement(await sharedOpenCV(), {
       updatedRgb: updated, diffMask: { dtype: "bool", shape: [updated.shape[0]!, updated.shape[1]!], data: diff },
       targetRgbMap: targetMap, solidMask: solidView ? { dtype: "bool", shape: [...solidView.shape], data: boolMask(solidView) } : null,
-      materialMatrix: matrix, materials, backingMaterialIndex: backing, layerHeightMm, substrate,
+      materialMatrix: matrix, materials: withIndependentBacking(materials, independent), backingMaterialIndex: backing, layerHeightMm, substrate,
       minLayerCount: minLayers, maxLayerCount: maxLayers, deltaE00Tolerance: tolerance, regionMasks,
       recipeOverrides: sessionData.recipe_overrides ?? null, existingSolverInfo: cache.material_solver_info ?? null,
     });
@@ -1489,7 +1501,9 @@ router.post("/reset-replacements", { body: ResetReplacementsRequest, response: R
         delete cache.material_solver_info;
       }
       cache.color_palette = paletteOf(cache);
-      const persisted = await transaction.commit(dirtyArrayFields(cache, "matched_rgb", "material_matrix", "quantized_image"),
+      const previewBytes = await renderStyledPreviewBytes(view(source)!, cache);
+      const persisted = await transaction.commit(
+        dirtyArrayFields(cache, "matched_rgb", "material_matrix", "quantized_image", "preview_rgba"),
         { metadataFields: REPLACEMENT_CACHE_METADATA_FIELDS });
       published = true;
       for (const [key, value] of [
@@ -1505,7 +1519,7 @@ router.post("/reset-replacements", { body: ResetReplacementsRequest, response: R
       const revision = advanceEditorContentRevision(sessionId, store, data);
       const selection = await selectionAfterContentCommit(sessionId, store, data, cache, undefined);
       await pushReplacementCheckpoint(sessionId, store, data, checkpoint, { held: history });
-      const previewId = await registry.registerBytes(sessionId, await imageToPngBytes(source), "preview_reset.png");
+      const previewId = await registry.registerBytes(sessionId, previewBytes, "preview_reset.png");
       const previewUrl = `/api/files/${previewId}`;
       publishEditorCommit(sessionId, store, data, {
         operationId: operationId!, editorContentRevision: revision, selectionRevision: getSelectionRevision(data),
@@ -1579,10 +1593,12 @@ const REGION_REQUANTIZE_CACHE_CONFLICT_DETAIL =
 
 /** `_raise_region_requantize_error` */
 function regionRequantizeError(error: Error, status: number, detail: string, sessionId: string, stage: string): never {
+  const sourceImageGone = detail === REGION_REQUANTIZE_SOURCE_IMAGE_UNAVAILABLE_DETAIL;
   (status >= 500 ? log.error : log.warning).call(log, "Region re-quantisation failed", {
     event: "converter_region_requantize_failed", session_id: sessionId, stage, status_code: status,
     error_type: error.name, error_message: error.message,
   });
+  if (sourceImageGone) throw withCause(previewSessionExpired(detail), error);
   throw new HTTPException(status, detail);
 }
 
@@ -1932,7 +1948,7 @@ router.post("/region-requantize", { body: RegionRequantizeRequest, response: Reg
         original = { dtype: "uint8", shape: [array.height, array.width, 3], data: array.data };
       } catch (error) {
         if (error instanceof OSError || error instanceof ValueError) {
-          regionRequantizeError(error, 500, REGION_REQUANTIZE_SOURCE_IMAGE_UNAVAILABLE_DETAIL, sessionId, "load_source_image");
+          regionRequantizeError(error, 409, REGION_REQUANTIZE_SOURCE_IMAGE_UNAVAILABLE_DETAIL, sessionId, "load_source_image");
         }
         throw error;
       }
@@ -2036,7 +2052,8 @@ async function resolveRecipeSourceMetadata(
       throw previewSessionExpired("Material-archive session missing selected_materials. Preview again first.");
     }
     const slotNames = Array.isArray(cache.slot_names) ? [...cache.slot_names] : [];
-    const baseChannelIdx = inferMaterialArchiveBaseChannelIdx(selected, slotNames, cache.preview_colors || new Map());
+    const baseChannelIdx = sessionData.material_backing_material_index
+      ?? inferMaterialArchiveBaseChannelIdx(selected, slotNames, cache.preview_colors || new Map());
     const palette = selected.map((dirName, idx) => {
       const rawSlot = idx < slotNames.length ? slotNames[idx] : null;
       return paletteEntry({ color: rawSlot ? String(rawSlot) : String(dirName), material: String(dirName) });
@@ -2102,7 +2119,7 @@ function prepareDynamicManualRecipe(
     throw new HTTPException(422, `Dynamic actual recipe length must be within the preview range ${minimum}-${maximum}.`);
   }
   const selected = (sessionData.selected_materials || []) as unknown[];
-  const backing = resolveMaterialBackingIndex(selected, sessionData.material_backing_material_index);
+  const backing = resolveMaterialBackingIndex(physicalMaterialNames(sessionData), sessionData.material_backing_material_index);
   if (actual.some((v) => v < 0 || v >= selected.length)) {
     throw new HTTPException(422, "Dynamic recipe contains a material index outside selected_materials.");
   }
@@ -2128,7 +2145,7 @@ function resolveDynamicRegionActualRecipe(
   if (!Array.isArray(selected) || !selected.length) conflict("Dynamic backing material metadata is unavailable. Re-run preview.");
   let backing = 0;
   try {
-    backing = resolveMaterialBackingIndex(selected as unknown[], sessionData.material_backing_material_index);
+    backing = resolveMaterialBackingIndex(physicalMaterialNames(sessionData), sessionData.material_backing_material_index);
   } catch (error) {
     if (!(error instanceof HTTPException)) throw error;
     conflict("Dynamic backing material metadata is inconsistent. Re-run preview.");
@@ -2223,40 +2240,6 @@ function hexToRgbTriple(hex: string): [number, number, number] {
   return [(value >> 16) & 0xff, (value >> 8) & 0xff, value & 0xff];
 }
 
-/** `_extend_cache_palette_with_virtuals` */
-function extendCachePaletteWithVirtuals(
-  cache: Record<string, any>, lutPaletteLength: number, virtuals: { name: string; hex: string }[],
-): void {
-  if (!virtuals.length) return;
-  const confSrc = cache.color_conf;
-  const conf: Record<string, any> = isDictLike(confSrc) && !(confSrc instanceof Map) ? { ...confSrc } : {};
-  cache.color_conf = conf;
-  const previewSrc = conf.preview;
-  const confPreview: Map<unknown, unknown> = previewSrc instanceof Map ? new Map(previewSrc)
-    : isDictLike(previewSrc) ? new Map(Object.entries(previewSrc)) : new Map();
-  conf.preview = confPreview;
-  const confSlots: string[] = Array.isArray(conf.slots) ? [...conf.slots] : [];
-  conf.slots = confSlots;
-  const previewColorsSrc = cache.preview_colors;
-  const previewColors: Map<unknown, unknown> = previewColorsSrc instanceof Map ? new Map(previewColorsSrc)
-    : isDictLike(previewColorsSrc) ? new Map(Object.entries(previewColorsSrc)) : new Map(confPreview);
-  cache.preview_colors = previewColors;
-  const slotNames: string[] = Array.isArray(cache.slot_names) ? [...cache.slot_names] : [...confSlots];
-  cache.slot_names = slotNames;
-  virtuals.forEach((material, offset) => {
-    const index = lutPaletteLength + offset;
-    const rgba = [...hexToRgbTriple(material.hex), 255];
-    previewColors.set(index, rgba);
-    while (slotNames.length < index) slotNames.push(`Slot_${slotNames.length}`);
-    if (slotNames.length === index) slotNames.push(material.name);
-    else slotNames[index] = material.name;
-    confPreview.set(index, rgba);
-    while (confSlots.length < index) confSlots.push(`Slot_${confSlots.length}`);
-    if (confSlots.length === index) confSlots.push(material.name);
-    else confSlots[index] = material.name;
-  });
-}
-
 /** `_recalc_matched_rgb_for_padded_pixels`: forward-model colours of the padded recipes of other pixels. */
 async function recalcMatchedRgbForPaddedPixels(
   updated: NdArray<"uint8">, matrix: NdArray, nonOverride: Uint8Array, sessionData: SessionData, layerHeightMm: number,
@@ -2264,7 +2247,7 @@ async function recalcMatchedRgbForPaddedPixels(
 ): Promise<void> {
   let materials;
   try {
-    materials = await loadMultipleMaterials((sessionData.selected_materials || []) as string[], {
+    materials = await loadMultipleMaterials(physicalMaterialNames(sessionData), {
       materialsDir: sessionData.project_materials_dir ? String(sessionData.project_materials_dir) : null,
     });
   } catch (error) {
@@ -2298,15 +2281,28 @@ router.post("/predict-recipe", { body: RecipePredictRequest, response: RecipePre
   const cache: Record<string, any> = data.preview_cache || {};
   const isArchive = String(data.material_source || "lut") === "material_archive";
   const [metadata] = await resolveRecipeSourceMetadata(data, cache);
+  const channels = metadata.palette.length;
   let prediction: { rgb: number[]; lab: number[]; source: string; runtime_mode_key: string | null };
   try {
-    if (!isArchive) {
+    if (isArchive && body.recipe.some((channel: number) => !(channel >= 0 && channel < channels))) {
+      const virtuals = body.virtual_materials ?? [];
+      if (data.material_dynamic_layer_count_enabled
+        || body.recipe.some((channel: number) => !(channel >= 0 && channel < channels + virtuals.length))) {
+        throw new HTTPException(422, "Invalid material recipe channel");
+      }
+      const top = topLayerChannel(body.recipe, body.layer_order);
+      if (top === null) throw new HTTPException(422, "Missing recipe layer");
+      const rgb = top >= channels ? hexToRgbTriple(virtuals[top - channels]!.hex)
+        : cachePreviewRgb(getPreviewCacheMetadata(cache), top);
+      if (rgb === null) throw new ValueError("Missing material preview colour");
+      prediction = { rgb, lab: await rgbToLab8(rgb), source: "virtual_material", runtime_mode_key: null };
+    } else if (!isArchive) {
       const result = await predictRecipeColor(await sharedOpenCV(), metadata, body.recipe, body.layer_height_mm,
         body.color_layers, body.layer_order);
       prediction = { ...result, runtime_mode_key: result.runtime_mode_key ?? null };
     } else {
       try {
-        const materials = await loadMultipleMaterials((data.selected_materials || []) as string[], {
+        const materials = await loadMultipleMaterials(physicalMaterialNames(data), {
           materialsDir: data.project_materials_dir ? String(data.project_materials_dir) : null,
         });
         let recipe = [...body.recipe];
@@ -2339,7 +2335,7 @@ router.post("/predict-recipe", { body: RecipePredictRequest, response: RecipePre
   };
 });
 
-router.post("/region-recipe", { body: RegionRecipeRequest, response: RegionRecipeResponse }, async ({ body }) => {
+router.post("/region-recipe", { body: RegionRecipeRequest }, async ({ body }) => {
   const data = requireSession(sessionStore, body.session_id);
   const cache = await requirePreviewCacheFields(data, ["material_matrix"]);
   const matrix = view(cache.material_matrix ?? null) as NdArray | null;
@@ -2349,6 +2345,14 @@ router.post("/region-recipe", { body: RegionRecipeRequest, response: RegionRecip
   const order = normalizeLayerOrder(body.layer_order);
   const dynamicEnabled = Boolean(data.material_dynamic_layer_count_enabled ?? false);
   const layerHeightMm = Number(cache.layer_height_mm || data.material_layer_height_mm || 0.08);
+  const channels = ((data.selected_materials || []) as unknown[]).length;
+  let physicalCount = channels;
+  let virtuals: VirtualMaterial[] = [];
+  if (channels && !dynamicEnabled && data.material_source === "material_archive") {
+    physicalCount = physicalPaletteLength(data, channels);
+    [virtuals] = buildVirtualMaterialRegistry(
+      (data.recipe_overrides || []) as unknown[], physicalCount, { recipeChannels: channels });
+  }
   const entries: Record<string, unknown>[] = [];
   for (const [regionId, mask] of items) {
     // _sample_region_recipe_top2bottom: the stack of the first masked pixel, without the -1 layers
@@ -2368,10 +2372,22 @@ router.post("/region-recipe", { body: RegionRecipeRequest, response: RegionRecip
       continue;
     }
     if (dynamicEnabled) recipe = resolveDynamicRegionActualRecipe(data, cache, regionId, mask, recipe);
+    else if (physicalCount > channels) {
+      // Only channels that can be edited. The padding of a shorter recipe on the substrate side is made again when
+      // the recipe is applied.
+      while (recipe.at(-1) === channels) recipe.pop();
+      recipe = recipe.map((channel) => (channel >= physicalCount ? channel - 1 : channel));
+    }
     const out = convertRecipeBetweenOrders(recipe, "Top2Bottom", order);
-    entries.push({ region_id: regionId, recipe: out, color_layers: out.length, layer_height_mm: layerHeightMm, layer_order: order });
+    entries.push({
+      region_id: regionId, recipe: out, virtual_materials: virtuals.length ? virtuals : null, color_layers: out.length,
+      layer_height_mm: layerHeightMm, layer_order: order,
+    });
   }
-  return { status: "ok", message: "Region recipes resolved", recipes: entries };
+  // `response_model_exclude_none=True`
+  return jsonResponse(t.excludeNone(RegionRecipeResponse.parse({
+    status: "ok", message: "Region recipes resolved", recipes: entries,
+  })));
 });
 
 router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, response: RecipeOverrideApplyResponse }, async ({ body }) => {
@@ -2458,7 +2474,7 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
           }
           if (isArchive) {
             try {
-              const materials = await loadMultipleMaterials((data.selected_materials || []) as string[], {
+              const materials = await loadMultipleMaterials(physicalMaterialNames(data), {
                 materialsDir: data.project_materials_dir ? String(data.project_materials_dir) : null,
               });
               const recipe = dynamicRecipe !== null ? dynamicRecipe.print_recipe_top_to_bottom : body.recipe;
@@ -2506,7 +2522,16 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
           matchMode = source;
         }
       }
-      extendCachePaletteWithVirtuals(cache, paletteLength, virtuals);
+      // The session keeps the recipe as the editor sent it. Only the matrix and the palettes have a slot for an
+      // independent backing, and share a virtual material between regions.
+      const physicalCount = physicalPaletteLength(data, paletteLength);
+      const virtualPayload = virtuals.map((m) => ({ name: m.name, hex: m.hex }));
+      const pendingRegion = items[0]![0];
+      const [registryEntries, mappings] = buildVirtualMaterialRegistry(
+        [...existing, { region_id: pendingRegion, virtual_materials: virtualPayload }], physicalCount,
+        { recipeChannels: paletteLength });
+      extendVirtualPalette(cache, physicalCount, registryEntries);
+      const channelMap = mappings.get(pendingRegion) ?? new Map<number, number>();
 
       const currentLayers = matrix.shape[2]!;
       let targetLayers = Math.trunc(body.color_layers);
@@ -2546,7 +2571,9 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
         matrix = { dtype: matrix.dtype, shape: [h, w, targetLayers], data: data2 } as NdArray;
       }
       const recipeFull = dynamicRecipe !== null ? (dynamicRecipe.print_recipe_top_to_bottom as number[])
-        : padRecipeToLayerCount(convertRecipeBetweenOrders(body.recipe, body.layer_order, "Top2Bottom"), matrix.shape[2]!, base, "Top2Bottom");
+        : padRecipeToLayerCount(convertRecipeBetweenOrders(
+          body.recipe.map((channel: number) => channelMap.get(channel) ?? channel), body.layer_order, "Top2Bottom"),
+        matrix.shape[2]!, base, "Top2Bottom");
       matrix = ensureMaterialMatrixSignedCapacity(matrix, { dtype: "int32", shape: [recipeFull.length], data: Int32Array.from(recipeFull) }, base);
       const updated = copyRgb(matched);
       const combined = new Uint8Array(updated.data.length / 3);
@@ -2609,7 +2636,6 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
       cache.layer_height_mm = Number(body.layer_height_mm);
       cache.lut_metadata = metadata;
       cache.lut_match_info = { match_mode: matchMode, runtime_mode_key: runtimeModeKey, override: true, source };
-      const virtualPayload = virtuals.length ? virtuals.map((m) => ({ name: m.name, hex: m.hex })) : null;
       for (const [regionId] of items) {
         existing.push({
           region_id: regionId, recipe: [...body.recipe], layer_order: body.layer_order,
@@ -2621,7 +2647,7 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
             actual_layer_count: dynamicRecipe.actual_layer_count,
             padding_layer_count: dynamicRecipe.padding_layer_count,
           } : {}),
-          ...(virtualPayload ? { virtual_materials: virtualPayload } : {}),
+          ...(virtualPayload.length ? { virtual_materials: virtualPayload } : {}),
         });
       }
       const previewBytes = await renderStyledPreviewBytes(updated, cache);
@@ -2678,24 +2704,29 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
 
 // ================================================================ step E: editor project files
 
+/** `except (ValueError, OSError)`. A failed allocation gets its own answer (507), as Python's MemoryError does. */
+const isEditorProjectError = (error: unknown): error is Error =>
+  error instanceof ValueError || error instanceof OSError || isAllocationError(error);
+
 router.get("/editor-project/{session_id}", {
   query: { editor_content_revision: t.int().nullable().default(null), selection_revision: t.int().nullable().default(null) },
 }, async ({ path, query }) => {
   const sessionId = path.session_id;
-  const payload = await replacementSelectionLock(sessionId, async () => {
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  await replacementSelectionLock(sessionId, async () => {
     const session = requireSession(sessionStore, sessionId);
     if ((query.editor_content_revision !== null && query.editor_content_revision !== getEditorContentRevision(session))
       || (query.selection_revision !== null && query.selection_revision !== getSelectionRevision(session))) {
       throw new HTTPException(409, "Editor changed while saving; wait for editing to finish and save again.");
     }
     try {
-      return await buildEditorProject(session);
+      await writeEditorProject(session, (chunk) => { chunks.push(chunk); });
     } catch (error) {
-      if (error instanceof ValueError || error instanceof OSError) throw new HTTPException(422, error.message);
+      if (isEditorProjectError(error)) throw withCause(editorProjectError(error, { exporting: true }), error);
       throw error;
     }
   });
-  return new HttpResponse(payload, { mediaType: "application/gzip", headers: { "Cache-Control": "no-store" } });
+  return new HttpResponse(new Blob(chunks), { mediaType: "application/zip", headers: { "Cache-Control": "no-store" } });
 });
 
 router.post("/editor-project/{session_id}/restore", {
@@ -2704,7 +2735,6 @@ router.post("/editor-project/{session_id}/restore", {
   const sessionId = path.session_id;
   const store = sessionStore;
   const registry = fileRegistry;
-  const payload = new Uint8Array(await form.file.slice(0, EDITOR_PROJECT_MAX_BYTES + 1).arrayBuffer());
   const operationId = form.operation_id;
   const cache = await replacementSelectionLock(sessionId, async (history, selectionHeld) => {
     const session = requireSession(store, sessionId);
@@ -2713,9 +2743,9 @@ router.post("/editor-project/{session_id}/restore", {
     }
     let checkpoint: Record<string, any>;
     try {
-      checkpoint = await decodeEditorProject(payload, session, { allowResize: true });
+      checkpoint = await decodeEditorProject(form.file, session, { allowResize: true });
     } catch (error) {
-      if (error instanceof ValueError || error instanceof OSError) throw new HTTPException(422, error.message);
+      if (isEditorProjectError(error)) throw withCause(editorProjectError(error), error);
       throw error;
     }
     beginEditorCommit(sessionId, store, session, { operationId, operation: "project_restore" });
