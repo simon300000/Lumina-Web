@@ -5,8 +5,8 @@
 /**
  * S08 — Auxiliary meshes: backing, outline, cloisonné wire, free colors, coating and keychain loop.
  *
- * Cloisonné mode still follows ec3df716: S08 makes the wire from the voxels. The prepared parts of e31d78c8
- * (`cloisonne_parts_built` and the cloisonne_*_mesh keys) are not read yet.
+ * In cloisonné mode, S07 has already made the wire, the free colours and the coating, and sometimes the outline and
+ * the backing.
  */
 
 import { getLogger } from "../../api/structured_logging.ts";
@@ -67,6 +67,10 @@ export interface AuxiliaryContext extends Omit<MeshContext, "preview_colors"> {
   matched_rgb: ImageArray;
   target_w?: number;
   total_layers: number;
+  /** From S07 in cloisonné mode. Not registered: S08 does that. */
+  cloisonne_outline_mesh?: Trimesh | null;
+  cloisonne_vector_backing_mesh?: Trimesh;
+  cloisonne_coating_mesh?: Trimesh;
   backing_metadata: Pick<BackingMetadata, "is_cloisonne" | "is_relief"> & Partial<Pick<BackingMetadata, "backing_z_range">>;
   preview_colors: PreviewColors;
   separate_backing?: boolean;
@@ -351,7 +355,7 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
   const structureMode = pyStr(ctx.structure_mode || "");
   const isDoubleSided = structureMode.includes("双面") || structureMode.includes("Double");
   let frame = ctx.raster_frame ?? null;
-  if (outlineWidths(ctx).some(Boolean) && frame === null) {
+  if (outlineWidths(ctx).some(Boolean) && frame === null && !("cloisonne_outline_mesh" in ctx)) {
     if (ctx.boundary_geometry) await initGeos();
     frame = await prepareRasterFrame(ctx as unknown as FrameContext, mesher.boundaryMask);
   }
@@ -364,6 +368,13 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
   /** Registered meshes that are not in the scene. */
   const pending = new Set<Trimesh>();
   const added: Trimesh[] = [];
+  const hasPrintParts = ctx.cloisonne_parts_built ?? false;
+  /** A part that S07 made without registering it. */
+  const adopt = (mesh: Trimesh | null | undefined): Trimesh | null => {
+    if (!mesh) return null;
+    reserve?.(meshBytes(mesh));
+    return track(mesh);
+  };
   const release = (mesh: Trimesh): void => {
     if (pending.delete(mesh)) reserve?.(-meshBytes(mesh));
   };
@@ -406,8 +417,8 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
     }
 
     // Finish both structural parts before changing the scene or the material table.
-    let backing: Trimesh | null = null;
-    if (separateBacking) {
+    let backing = adopt(ctx.cloisonne_vector_backing_mesh);
+    if (separateBacking && backing === null) {
       backing = track(voxelMesh(mesher.generateBackingMesh(volume, targetH, { ...meshOptions, frame })));
       if (backing === null) {
         const size = footprint.data.length;
@@ -418,10 +429,11 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
         }
       }
     }
-    const outline = track(frame?.mesh("outline", matrix, reserve) ?? null);
+    const outline = frame === null ? adopt(ctx.cloisonne_outline_mesh) : track(frame.mesh("outline", matrix, reserve));
     for (const [name, mesh] of [["Backing", backing], ["Outline", outline]] as const) {
       if (mesh === null) continue;
       if (mesh.faces.length === 0) throw new ValueError(`${name} has no printable faces`);
+      mesh.metadata.name = name;
       if (name === "Backing") mesh.metadata.lumina_print_role = "backing";
       if (baseMaterialName) mesh.metadata.bambu_material_name = baseMaterialName;
       setColor(colors, name, baseColor);
@@ -435,13 +447,13 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
       if (backing !== null) ctx.preview_backing_mesh = previewCopy(backing, height, isFaceDown);
     }
 
-    if (ctx.enable_cloisonne && ctx.backing_metadata.is_cloisonne) {
+    if (ctx.enable_cloisonne && ctx.backing_metadata.is_cloisonne && !hasPrintParts) {
       optionalPart("Wire", () => voxelMesh(mesher.generateMesh(volume, -3, targetH, meshOptions)), (mesh) => {
         addToScene(mesh, "Wire", [218, 165, 32, 255]);
       });
     }
 
-    if (ctx.free_color_set && !ctx.free_colors_in_optical_stack) {
+    if (ctx.free_color_set && !hasPrintParts && !ctx.free_colors_in_optical_stack) {
       const freeColors = [...new Set([...ctx.free_color_set].filter(Boolean).map(pyLower))].sort(compareCodePoints);
       for (const hex of freeColors) {
         let color: number[] = [];
@@ -476,7 +488,9 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
     if (ctx.enable_coating) {
       try {
         let mesh: Trimesh | null;
-        if (orientation === "up") {
+        if (hasPrintParts) {
+          mesh = adopt(ctx.cloisonne_coating_mesh);
+        } else if (orientation === "up") {
           mesh = track(generateFaceUpCoatingMesh(volume, zEdges, footprint, pixelScale, {
             layerHeightMm, coatingHeightMm, frame, reserve,
           }));
@@ -514,6 +528,7 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
           track(mesh);
           release(bottom);
         }
+        mesh.metadata.name = "Coating";
         mesh.metadata.bambu_material_name = material.name;
         addToScene(mesh, "Coating", [...material.rgb, 255]);
       } catch (error) {
@@ -538,7 +553,7 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
         };
         let [bottom, top] = [0, totalLayers * layerHeightMm];
         if (ctx.backing_output === "separate_project") [bottom, top] = modelPlateZRange(scene);
-        else if (ctx.enable_coating && orientation !== "up" && outlineAdded) bottom = -coatingHeightMm;
+        else if (ctx.enable_coating && orientation !== "up" && (outlineAdded || hasPrintParts)) bottom = -coatingHeightMm;
         const mesh = createKeychainLoop(
           value("width_mm"), value("length_mm"), value("hole_dia_mm"), top - bottom,
           value("attach_x_mm"), value("attach_y_mm"), value("angle_deg", 0.0),
@@ -564,7 +579,7 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
     }
 
     // Seat the loop against the completed shell, including any bed-side coating.
-    if (loopAdded && outlineAdded) {
+    if (loopAdded && (outlineAdded || hasPrintParts)) {
       await initManifold();
       const loop = added.pop()!;
       pending.add(loop);

@@ -5,8 +5,7 @@
 /**
  * S06 — Voxel matrix building (5 modes).
  *
- * Cloisonné mode still follows ec3df716: the wire is a raster mask. The vector design of e31d78c8 (printable
- * silhouettes, empty fields and pieces that only have a backing) is not here yet.
+ * In cloisonné mode, S07 takes the enamel and the wire from the vector design. The voxels only give it the backing.
  */
 
 import { getLogger } from "../../api/structured_logging.ts";
@@ -14,18 +13,24 @@ import {
   ImportError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
 } from "../../engine/errors.ts";
 import { searchsorted, union1d } from "../../lib/np_sort.ts";
-import { pyInt, pyRoundInt } from "../../lib/py_builtins.ts";
-import type { ImageArray, TypedArray } from "../../lib/types.ts";
+import { pyFloatValue, pyInt, pyRoundInt } from "../../lib/py_builtins.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
+import type { ImageArray, NumberArray, TypedArray } from "../../lib/types.ts";
+import { type Geometry, affineTransform } from "../../wasm/geos.ts";
+import { loadOpenCV } from "../../wasm/opencv.ts";
+import type { CloisonneDesign, EnamelMode, WireSource } from "../cloisonne.ts";
 import type { HeightmapStats } from "../heightmap_loader.ts";
 import { parseHexColor } from "../color_similarity.ts";
 import { CloisonneChamberError } from "../errors.ts";
 import { MeshArrays, type NdArray, type PyInt, equalMasks } from "../layered_meshing.ts";
+import type { RasterMask } from "../outline_geometry.ts";
 import {
   DEFAULT_LAYER_HEIGHT, backingLayers, magnetLayerCounts, reliefLayerCounts, resolveExportPlan,
 } from "../print_layers.ts";
 import { checkTaskCancelled } from "../task_cancellation.ts";
-import { toShaped } from "./pipeline_context.ts";
+import { loadPieceBoundary } from "./piece_boundary.ts";
+import { toImage, toShaped } from "./pipeline_context.ts";
+import { hexToRgbTuple } from "./pipeline_utils.ts";
 
 const log = getLogger("core.pipeline.s06_voxel_building");
 
@@ -72,15 +77,10 @@ export interface LutSource {
   base_channel_idx?: number | null;
 }
 
-interface WireProcessor {
-  extractWireframeMask?(
-    rgb: ImageArray, targetW: number, pixelScale: number, wireWidthMm: number,
-  ): Uint8Array | Promise<Uint8Array>;
-}
-
 export interface VoxelContext {
   material_matrix: NdArray;
-  mask_solid: Mask;
+  /** Either array form (toShaped). Cloisonné mode removes the parts that are too small to print. */
+  mask_solid: Mask | ImageArray;
   matched_rgb: ImageArray;
   pixel_scale: number;
   spacer_thick: number;
@@ -94,7 +94,21 @@ export interface VoxelContext {
   enable_cloisonne?: boolean;
   wire_width_mm?: number;
   wire_height_mm?: number;
-  processor?: WireProcessor | null;
+  nozzle_size?: string | number | null;
+  quantize_colors?: number;
+  cloisonne_wire_source?: string | null;
+  cloisonne_enamel_mode?: string | null;
+  cloisonne_fill_mode?: string;
+  cloisonne_recipe_mask?: RasterMask | null;
+  /** The artwork, which guides the wire. */
+  image_path?: string | null;
+  modeling_mode?: string | null;
+  svg_pixels_per_mm?: number | null;
+  target_width_mm?: number;
+  cloisonne_wire_map_path?: string | null;
+  cloisonne_wire_map_box?: readonly [number, number, number, number] | null;
+  cloisonne_wire_map_invert?: boolean | null;
+  piece_boundary_geometry_path?: string | null;
   target_w?: number;
   target_h?: number;
   enable_relief?: boolean;
@@ -118,6 +132,9 @@ export interface VoxelContext {
   /** The free colours already have their own labels in the volume, so S08 adds no meshes for them. */
   free_colors_in_optical_stack?: boolean;
   error?: string | null;
+  /** Cloisonné mode only. */
+  cloisonne_design?: CloisonneDesign;
+  boundary_geometry?: Geometry | null;
   full_matrix?: LabelVolume;
   voxel_z_edges?: BigInt64Array | null;
   backing_metadata?: BackingMetadata;
@@ -790,14 +807,69 @@ async function loadHeightmap(
   }
 }
 
-/** Extract the wire mask from the matched colours. */
-async function wireframeMask(ctx: VoxelContext): Promise<Uint8Array> {
-  const { matched_rgb: rgb, pixel_scale: pixelScale, wire_width_mm: wireWidth = 0.4, processor } = ctx;
-  if (processor?.extractWireframeMask) {
-    return processor.extractWireframeMask(rgb, ctx.target_w ?? rgb.width, pixelScale, wireWidth);
+/** The material matrix without its layers. */
+const withoutLayers = ({ shape: [height, width], dtype }: NdArray): NdArray =>
+  ({ data: new Int32Array(0), shape: [height, width, 0], dtype });
+
+/** `printable_silhouette()`, for a mask in either array form. */
+async function silhouette(ctx: VoxelContext, mask: NdArray | ImageArray, nozzle: number): Promise<Mask> {
+  const { printableSilhouette } = await import("../cloisonne.ts");
+  const { data, shape } = toShaped<NdArray>(mask, { mask: true });
+  const [height, width] = shape;
+  const binary = Uint8Array.from(data as ArrayLike<number>, (value) => (value ? 1 : 0));
+  const result = printableSilhouette({ data: binary, height, width }, ctx.pixel_scale, nozzle, await loadOpenCV());
+  return { data: result.data, shape: [height, width], dtype: "bool" };
+}
+
+/** Pixels whose recipes the design must not merge: those of the colour replacements, and the free colours. */
+function recipeMaskOf(ctx: VoxelContext): RasterMask | null {
+  const given = ctx.cloisonne_recipe_mask ?? null;
+  const freeColors = [...(ctx.free_color_set ?? [])];
+  if (freeColors.length === 0) return given;
+  const { data: rgb, height, width } = ctx.matched_rgb;
+  const free = new Set(freeColors.map((color) => {
+    const [r, g, b] = hexToRgbTuple(color);
+    return r * 65536 + g * 256 + b;
+  }));
+  const data = new Uint8Array(height * width);
+  for (let index = 0, at = 0; index < data.length; index++, at += 3) {
+    const isFree = free.has(rgb[at] * 65536 + rgb[at + 1] * 256 + rgb[at + 2]);
+    data[index] = isFree || (given !== null && given.data[index] !== 0) ? 1 : 0;
   }
-  const { extractWireframeMask } = await import("./processing_ops/wireframe_extractor.ts");
-  return extractWireframeMask(rgb, pixelScale, wireWidth);
+  return { data, height, width };
+}
+
+/** The vector design of cloisonné mode. Also puts it and the boundary of the piece in the context. */
+async function buildCloisonneDesign(
+  ctx: VoxelContext, material: NdArray, solid: Mask, nozzle: number, threads: number | undefined,
+): Promise<CloisonneDesign> {
+  const { buildDesign, sourceGuide } = await import("../cloisonne.ts");
+  const [height, width] = solid.shape;
+  const pitch = ctx.pixel_scale;
+  const boundary = await loadPieceBoundary(ctx.piece_boundary_geometry_path);
+  ctx.boundary_geometry = boundary;
+  const stacks = toImage(material) as ImageArray<NumberArray>;
+  const { data } = material;
+  if (data instanceof BigInt64Array || data instanceof BigUint64Array) stacks.data = Int32Array.from(data, Number);
+  const design = await buildDesign({
+    rgb: ctx.matched_rgb,
+    solid: { data: solid.data, height, width },
+    stacks,
+    pitch,
+    requestedWidth: ctx.wire_width_mm ?? 0.4,
+    nozzle,
+    colors: ctx.quantize_colors ?? 24,
+    clip: boundary && affineTransform(boundary, [pitch, 0, 0, -pitch, 0, height * pitch]),
+    recipeMask: recipeMaskOf(ctx),
+    sourceRgb: await sourceGuide(ctx, height, width, { threads }),
+    wireSource: (ctx.cloisonne_wire_source ?? "palette") as WireSource,
+    enamelMode: (ctx.cloisonne_enamel_mode ?? "auto") as EnamelMode,
+    svgPath: ctx.image_path,
+    sampledBacking: ctx.backing_mask != null || Boolean(ctx.enable_fridge_magnet && ctx.fridge_magnets?.length),
+    printedFill: (ctx.cloisonne_fill_mode ?? "printed") === "printed",
+  }, { threads });
+  ctx.cloisonne_design = design;
+  return design;
 }
 
 /**
@@ -846,7 +918,14 @@ function separateFreeColors(ctx: VoxelContext, material: NdArray, solid: Mask, a
  * Build the voxel matrix for the selected mode (standard, 5-color, cloisonné or relief) and add it to
  * the context, or set `ctx.error`. The caller releases `full_matrix` and both backing maps.
  */
-export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory } = {}): Promise<VoxelContext> {
+export async function run(
+  ctx: VoxelContext,
+  options: {
+    reserve?: ReserveMemory;
+    /** For the rasterizer of SVG files. This never changes the result. */
+    threads?: number;
+  } = {},
+): Promise<VoxelContext> {
   const start = performance.now();
   const allocations = new MeshArrays(options.reserve);
   const {
@@ -856,19 +935,31 @@ export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory 
     enable_fridge_magnet: enableFridgeMagnet = false,
   } = ctx;
   // Either array form (toShaped): S02 gives { dtype, shape, data }, the vector branch ImageArrays.
-  const solid = toShaped<Mask>(rawSolid, { mask: true });
+  let solid = toShaped<Mask>(rawSolid, { mask: true });
   const plan = resolveExportPlan(ctx);
   const { spacerThicknessMm: spacerThick, layerHeightMm, relief: enableRelief } = plan;
-  const structureMode = plan.structure.mode;
+  let structureMode = plan.structure.mode;
   ctx.layer_height_mm = layerHeightMm;
   const magnets = ctx.fridge_magnets ?? [];
   const backingColorId = resolveGenerationBackingColorId(ctx.backing_color_id ?? 0, ctx.lut_metadata);
 
   let heightmapStats: HeightmapStats | null = null;
+  const hasEmptyFields = enableCloisonne && ctx.cloisonne_fill_mode === "empty";
+  let isBackingOnly = false;
   let volume: LabelVolume;
   let metadata: BackingMetadata;
   try {
     checkTaskCancelled();
+    const nozzle = enableCloisonne ? pyFloatValue(ctx.nozzle_size || 0.4) : 0.4;
+    if (enableCloisonne) {
+      ctx.mask_solid = solid = await silhouette(ctx, solid, nozzle);
+      if (ctx.backing_mask != null) {
+        const backing = await silhouette(ctx, ctx.backing_mask, nozzle);
+        ctx.backing_mask = backing;
+        isBackingOnly = !solid.data.includes(1) && backing.data.includes(1);
+      }
+      structureMode = "单面";
+    }
     const build = {
       backingMask: ctx.backing_mask == null ? ctx.backing_mask : toShaped<NdArray>(ctx.backing_mask),
       layerHeightMm, allocations,
@@ -876,10 +967,17 @@ export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory 
     const hasColors = colorHeightMap instanceof Map
       ? colorHeightMap.size > 0 : Object.keys(colorHeightMap ?? {}).length > 0;
     let result: VoxelResult;
-    if (enableCloisonne) {
+    if (isBackingOnly) {
+      // A cropped piece can contain just the explicitly selected backing.
+      result = buildVoxelMatrixFaceup(
+        withoutLayers(material), solid, spacerThick, backingColorId, { ...build, compactBacking: true },
+      );
+    } else if (enableCloisonne) {
+      const design = await buildCloisonneDesign(ctx, material, solid, nozzle, options.threads);
+      const [height, width] = solid.shape;
       result = buildCloisonneVoxelMatrix(
-        material, solid, await wireframeMask(ctx), spacerThick, ctx.wire_height_mm ?? 0.4, backingColorId,
-        { ...build, compactBacking: true },
+        hasEmptyFields ? withoutLayers(material) : material, solid, design.wireMask(height, width, pixelScale).data,
+        spacerThick, ctx.wire_height_mm ?? 0.4, backingColorId, { ...build, compactBacking: true },
       );
     } else if (plan.fiveColor || plan.flatFaceUp || (enableRelief && heightMode === "color" && !hasColors)) {
       const optical = plan.flatFaceUp ? separateFreeColors(ctx, material, solid, allocations) : material;
@@ -947,7 +1045,7 @@ export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory 
   updateBambuBaseLayerCtxFromVoxels(ctx, {
     colorMode,
     structureMode,
-    numLayers: material.shape[2],
+    numLayers: isBackingOnly || hasEmptyFields ? 0 : material.shape[2],
     thicknessMm: spacerThick,
     faceOrientationOverride: metadata.is_relief || enableCloisonne ? "up" : null,
   });

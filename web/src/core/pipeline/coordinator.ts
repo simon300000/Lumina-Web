@@ -44,7 +44,9 @@ const s05: Step = async (ctx) => {
   return runS05(ctx);
 };
 
-const s06: Step = (ctx, env) => runS06(ctx as VoxelContext, { reserve: env.context?.reserve });
+const s06: Step = (ctx, env) => runS06(ctx as VoxelContext, {
+  reserve: env.context?.reserve, threads: env.context?.threads,
+});
 const s07: Step = (ctx, env) => runS07(ctx as MeshContext, { context: env.context });
 const s08: Step = (ctx, env) => runS08(ctx as AuxiliaryContext, { reserve: env.context?.reserve });
 const s09: Step = (ctx) => runS09(ctx, {
