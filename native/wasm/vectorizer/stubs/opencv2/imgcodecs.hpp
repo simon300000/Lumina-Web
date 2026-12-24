@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Lets icc.cpp include icc_utils.cpp without imgcodecs. The functions that decode image files are
-// never called here: the web image library decodes them.
+// Lets icc_utils.cpp work without imgcodecs: the web image library decodes the file first, and
+// "imdecode" returns that image (see nv_load in binding.cpp).
 #pragma once
 
 #include <opencv2/core.hpp>
 
+namespace lumina {
+cv::Mat TakeDecodedImage();
+}
+
 namespace cv {
 
-enum { IMREAD_UNCHANGED = -1, IMREAD_COLOR = 1 };
+enum { IMREAD_UNCHANGED = -1 };
 
-inline Mat imdecode(const Mat&, int) {
-    CV_Error(Error::StsNotImplemented, "imgcodecs is not linked");
-}
+inline Mat imdecode(const Mat&, int) { return lumina::TakeDecodedImage(); }
 
 } // namespace cv
