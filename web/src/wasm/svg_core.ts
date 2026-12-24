@@ -3,7 +3,7 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
- * The parts of lumina-svg-core 0.3.5 that upstream uses, with the same results and errors as the
+ * The parts of lumina-svg-core 0.3.6 that upstream uses, with the same results and errors as the
  * Python package. Paths are replaced by file contents.
  *
  * The module uses std::thread, so the page must be cross-origin isolated. Call
@@ -18,7 +18,7 @@ import { MemoryError, RuntimeError, ValueError, isMemoryError } from "../engine/
 import { ResourceLoadError } from "../engine/site_files";
 import { type EmscriptenModule, loadWasm, unloadWasm } from "./loader";
 
-export const SVG_CORE_VERSION = "0.3.5";
+export const SVG_CORE_VERSION = "0.3.6";
 export const RESULT_SCHEMA_VERSION = 4;
 
 /** Upper limit in lumina-svg-core (`MAX_REPLAY_WORKERS`). */
@@ -112,6 +112,67 @@ export interface NativeResult {
   visible: NativeGeometryCollection;
   silhouette: NativeGeometryCollection;
   unprintableFragments: NativeUnprintableFragments;
+}
+
+/** Corresponds to `lumina_svg_core.PaintStrokeStyle`. */
+export interface PaintStrokeStyle {
+  width: number;
+  miterLimit: number;
+  dashOffset: number;
+  lineCap: "butt" | "round" | "square";
+  lineJoin: "miter" | "round" | "bevel";
+  dashArray: Float64Array;
+}
+
+/**
+ * Corresponds to `lumina_svg_core.PaintCommand`. Paths are in the element's own coordinates; `matrix`
+ * is the complete transform (a, b, c, d, e, f).
+ */
+export interface PaintCommand {
+  kind: "fill" | "stroke" | "clip_begin" | "clip_end" | "group_begin" | "group_end";
+  /** move_to and line_to use one point, cubic_to three, close none. */
+  pathVerbs: ("move_to" | "line_to" | "cubic_to" | "close")[];
+  /** Interleaved x, y. */
+  pathPoints: Float64Array;
+  matrix: [a: number, b: number, c: number, d: number, e: number, f: number];
+  rgba: [r: number, g: number, b: number, a: number];
+  fillRule: "nonzero" | "evenodd";
+  stroke: PaintStrokeStyle;
+  hasPartialAlpha: boolean;
+  paintOpacity: number;
+  nonScalingStroke: boolean;
+  groupOpacity: number;
+  sourceIndex: number;
+  relativePathOperationCount: number;
+  transformOperationCount: number;
+  pathInputPrecisionError: number;
+  pathInputPrecisionErrorX: number;
+  pathInputPrecisionErrorY: number;
+  pathLoweringPrecisionError: number;
+  pathCoordinatesExact: boolean;
+  transformCoordinatesExact: boolean;
+  sourceFillAreaUpperBound: number;
+  sourceHasLoweredCurve: boolean;
+  strokeDirectionInputAmbiguous: boolean;
+  isolatedStrokeDirectionInputAmbiguous: boolean;
+  transformLinearPrecisionError: number;
+  transformTranslationPrecisionError: number;
+  sourceSubpathAreaPotential: Uint8Array;
+  sourceKind: string;
+}
+
+/** Corresponds to `lumina_svg_core.RecorderResult`. `commands` is empty unless `status` is "supported". */
+export interface RecorderResult {
+  status: string;
+  reasonCode: string;
+  schemaVersion: number;
+  /** x, y, width, height */
+  bounds: [x: number, y: number, width: number, height: number];
+  viewport: [x: number, y: number, width: number, height: number];
+  imageVectorizerOrigin: boolean;
+  hasNonScalingStroke: boolean;
+  /** `native_draw_order` of `analyzeSvg` results is an index into this list. */
+  commands: PaintCommand[];
 }
 
 /** Interleaved x, y coordinates, i.e. a float64 array of shape (N, 2). */
@@ -382,6 +443,98 @@ function readResult(m: SvgCoreModule, handle: number): NativeResult {
       visible: collection(1),
       silhouette: collection(2),
       unprintableFragments: fragments(),
+    };
+  });
+}
+
+// ------------------------------------------------------------------ recording
+
+/** `lumina_svg_core.record_paint_commands`, with the contents of the file instead of its path. */
+export function recordPaintCommands(svg: Uint8Array): RecorderResult {
+  return withScratch(svg.length, (m, input) => {
+    new Uint8Array(m.wasmMemory.buffer, input, svg.length).set(svg);
+    const handle = checkedHandle(m, () => m._lsc_record!(input, svg.length));
+    try {
+      return readRecording(m, handle);
+    } finally {
+      if (failure === undefined) call(() => m._lsc_recording_free!(handle));
+    }
+  });
+}
+
+/** `lumina_svg_core.record_paint_commands_svg`: the same for text. */
+export function recordPaintCommandsSvg(svg: string): RecorderResult {
+  return recordPaintCommands(new TextEncoder().encode(svg));
+}
+
+// Enum values of lunasvg.h.
+const COMMAND_KINDS = ["fill", "stroke", "clip_begin", "clip_end", "group_begin", "group_end"] as const;
+const PATH_VERBS = ["move_to", "line_to", "cubic_to", "close"] as const;
+const LINE_CAPS = ["butt", "round", "square"] as const;
+const LINE_JOINS = ["miter", "round", "bevel"] as const;
+/** Numbers per command, in the order of `Recording` in binding.cpp. */
+const COMMAND_SCALARS = 36;
+
+function readRecording(m: SvgCoreModule, handle: number): RecorderResult {
+  return withScratch(24 * 4, (_, out) => {
+    m._lsc_recording_scalars!(handle, out);
+    const r = copyArray(m, Float64Array, out, 11);
+    m._lsc_recording_arrays!(handle, out);
+    const a = copyArray(m, Uint32Array, out, 22);
+    const read = <T extends { slice(): unknown }>(type: ArrayType<T>, field: number): T =>
+      copyArray(m, type, a[2 * field]!, a[2 * field + 1]!);
+    const scalars = read(Float64Array, 0);
+    const [verbOffsets, verbs] = [read(Uint32Array, 1), read(Uint8Array, 2)];
+    const [pointOffsets, points] = [read(Uint32Array, 3), read(Float64Array, 4)];
+    const [dashOffsets, dashes] = [read(Uint32Array, 5), read(Float64Array, 6)];
+    const [potentialOffsets, potentials] = [read(Uint32Array, 7), read(Uint8Array, 8)];
+    const [kindOffsets, sourceKinds] = [read(Uint32Array, 9), read(Uint8Array, 10)];
+    const decoder = new TextDecoder();
+    const commands = Array.from({ length: scalars.length / COMMAND_SCALARS }, (__, i): PaintCommand => {
+      const v = scalars.subarray(i * COMMAND_SCALARS, (i + 1) * COMMAND_SCALARS);
+      return {
+        kind: COMMAND_KINDS[v[0]!]!,
+        matrix: [v[1]!, v[2]!, v[3]!, v[4]!, v[5]!, v[6]!],
+        rgba: [v[7]!, v[8]!, v[9]!, v[10]!],
+        fillRule: v[11] === 1 ? "evenodd" : "nonzero",
+        stroke: {
+          width: v[12]!, miterLimit: v[13]!, dashOffset: v[14]!, lineCap: LINE_CAPS[v[15]!]!, lineJoin: LINE_JOINS[v[16]!]!,
+          dashArray: dashes.slice(dashOffsets[i], dashOffsets[i + 1]),
+        },
+        hasPartialAlpha: v[17] !== 0,
+        paintOpacity: v[18]!,
+        nonScalingStroke: v[19] !== 0,
+        groupOpacity: v[20]!,
+        sourceIndex: v[21]!,
+        relativePathOperationCount: v[22]!,
+        transformOperationCount: v[23]!,
+        pathInputPrecisionError: v[24]!,
+        pathInputPrecisionErrorX: v[25]!,
+        pathInputPrecisionErrorY: v[26]!,
+        pathLoweringPrecisionError: v[27]!,
+        pathCoordinatesExact: v[28] !== 0,
+        transformCoordinatesExact: v[29] !== 0,
+        sourceFillAreaUpperBound: v[30]!,
+        sourceHasLoweredCurve: v[31] !== 0,
+        strokeDirectionInputAmbiguous: v[32] !== 0,
+        isolatedStrokeDirectionInputAmbiguous: v[33] !== 0,
+        transformLinearPrecisionError: v[34]!,
+        transformTranslationPrecisionError: v[35]!,
+        pathVerbs: Array.from(verbs.subarray(verbOffsets[i], verbOffsets[i + 1]), (verb) => PATH_VERBS[verb]!),
+        pathPoints: points.slice(2 * pointOffsets[i]!, 2 * pointOffsets[i + 1]!),
+        sourceSubpathAreaPotential: potentials.slice(potentialOffsets[i], potentialOffsets[i + 1]),
+        sourceKind: decoder.decode(sourceKinds.subarray(kindOffsets[i], kindOffsets[i + 1])),
+      };
+    });
+    return {
+      status: readString(m, m._lsc_recording_status!(handle)),
+      reasonCode: readString(m, m._lsc_recording_reason!(handle)),
+      schemaVersion: r[0]!,
+      bounds: [r[1]!, r[2]!, r[3]!, r[4]!],
+      viewport: [r[5]!, r[6]!, r[7]!, r[8]!],
+      imageVectorizerOrigin: r[9] !== 0,
+      hasNonScalingStroke: r[10] !== 0,
+      commands,
     };
   });
 }
