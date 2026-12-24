@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (_union_run_group_geometries,
-// _concatenate_meshes_fast, VectorProcessor.build_mesh, _build_backing_cavity_slabs, _build_channel_runs,
+// relief_frame_bands, _frame_slabs, _join_cleaned_frame, _coalesce_unmerged_slabs, _concatenate_meshes_fast, VectorProcessor.build_mesh, _build_backing_cavity_slabs, _build_channel_runs,
 // _extrude_spatial_geometry_group, _run_length_extrude, _materialize_vector_slabs,
 // _add_double_sided_layers, _fix_coordinates, _build_face_up_coating_slabs, _centered_mm_to_vector_coords,
-// _build_vector_fridge_magnet_outline, _build_vector_fridge_cavity_specs, _build_relief_meshes) @ ec3df716
+// _build_vector_fridge_magnet_outline, _build_vector_fridge_cavity_specs, _build_relief_meshes,
+// prepare_relief_runs) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
  * Block B of the vector flow: extrude an analysed SVG into one mesh per material.
  *
- * Ported: the single- and double-sided paths, 5-Color Extended face-up layers, the
- * uniform backing with fridge-magnet cavities, relief (colour and heightmap heights),
+ * Ported: the single- and double-sided paths, face-up layers, the uniform backing with
+ * fridge-magnet cavities, the outline frame, relief (colour and heightmap heights),
  * coating and the scene assembly.
  *
  * Differences from the original, none of which reaches the mesh:
@@ -18,6 +19,9 @@
  * - Diagnostic logs are left out. `progress_fn` was unused upstream and is not taken.
  * - The run counts of auxiliary slabs (`auxiliary_run_count`) and the
  *   `auxiliary_geometries` view are computed upstream but never read, so they are not.
+ *
+ * Upstream first tries one C++ call for all materials (`_materialize_native_layer_meshes`), which
+ * cuts the same solids into other triangles. Only its Python fallback is ported.
  */
 
 import { PyTypeError, ValueError } from "../../engine/errors.ts";
@@ -26,25 +30,32 @@ import { pyRoundInt } from "../../lib/py_builtins.ts";
 import { Scene, Trimesh } from "../../lib/trimesh.ts";
 import { concatenate } from "../../lib/trimesh_ops.ts";
 import {
-  BaseGeometry, type Geometry, type MaybeGeometry, Point, ShapelyError, box, difference, disjointSubsetUnionAll,
-  getNumCoordinates, getPrecision, intersection, makeValidIfNeeded, unionAll,
+  BaseGeometry, type Geometry, type MaybeGeometry, Point, ShapelyError, box, difference, getNumCoordinates,
+  getPrecision, intersection, makeValidIfNeeded, setPrecision, unionAll,
 } from "../../wasm/geos.ts";
 import * as svgCore from "../../wasm/svg_core.ts";
 import { LayeredCoordinateDomain, attachLayeredCoordinateDomain } from "../layered_coordinate_domain.ts";
 import type { ExportMaterial } from "../export_materials.ts";
-import { loadAndProcess } from "../heightmap_loader.ts";
-import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
+import type { ImageArray } from "../../lib/types.ts";
+import { loadOpenCV } from "../../wasm/opencv.ts";
+import { isFiveColorExtendedMode } from "../color_modes.ts";
+import { loadAndProcess, mapGrayscaleToHeight, resizeToTarget } from "../heightmap_loader.ts";
+import { type FrameBand, type FrameOwner, planFrameLayers } from "../outline_backing_policy.ts";
+import {
+  type PrintFace, backingLayers, magnetLayerCounts, reliefLayerCounts, resolveCoatingHeightMm, resolveLayerHeightMm,
+  resolvePrintStructure,
+} from "../print_layers.ts";
 import {
   PRINT_GRID_KEY, type PrintGridKernel, type PrintSlab, SvgCoordinateDomain, preparePrintSlabs,
-  projectPrintRegions, shouldMirrorVectorExport,
+  projectPrintRegions,
 } from "../svg_coordinate_domain.ts";
 import {
   type VectorLayerGeometryPolicy, type VectorSlab, buildVectorLayeredVolume, resolveVectorWriterGridMm,
 } from "../vector_layer_geometry.ts";
 import { type MaterialMeshes, type MaterialSlabs, materializeMaterialMeshes } from "../vector_material_meshing.ts";
 import { transformLayeredMesh } from "../vector_mesh_spill.ts";
-import { resolveStructurePlan as resolveVectorStructurePlan } from "../vector_structure.ts";
-import type { MatchedShape, VectorAnalysis } from "./analysis.ts";
+import { resolveStructurePlan as resolveVectorStructurePlan, safeUnionGeometries } from "../vector_structure.ts";
+import { type MatchedShape, type VectorAnalysis, flatPrintLayers, flatRecipeDepth } from "./analysis.ts";
 import { extractPolygonal } from "./legacy_geometry.ts";
 import type { VectorProcessor } from "./processor.ts";
 
@@ -57,8 +68,9 @@ export interface StructurePlan {
   outline: Geometry;
   inUnits(geometry: Geometry, mmPerUnit: number): Geometry;
 }
-export type ResolveStructurePlan = (analysis: VectorAnalysis, outlineWidthMm: number) => StructurePlan;
-
+export type ResolveStructurePlan = (
+  analysis: VectorAnalysis, outlineWidthMm: number, innerOutlineWidthMm: number | null,
+) => StructurePlan;
 
 export interface BuildMeshOptions {
   structureMode?: string;
@@ -68,6 +80,14 @@ export interface BuildMeshOptions {
   colorHeightMap?: Record<string, unknown> | null;
   heightmapPath?: string | null;
   heightmapMaxHeight?: unknown;
+  /** The backing is an object of its own. */
+  separateBacking?: boolean;
+  /** With `separateBacking`: the outline goes through the backing, instead of only around the colour layers. */
+  outlineThroughBacking?: boolean;
+  /** The backing goes to a file of its own: supports of short recipes stay with the model. */
+  splitBacking?: boolean;
+  /** Relief tiles: the frame bands of the whole model. The shapes were then prepared by `prepareReliefRuns`. */
+  frameBands?: readonly FrameBand[] | null;
   /** lumina-svg-core functions for the print projection; by default the WebAssembly module, which must be initialized. */
   kernel?: PrintGridKernel;
   /** The running compute task, to build materials in parallel Workers. Without it they are built here. */
@@ -82,17 +102,88 @@ interface SlotSlabs extends MaterialSlabs {
 type SlabsBySlot = Map<string, SlotSlabs>;
 
 /** Union run-group geometries using the sparse-geometry fast path. */
-export function unionRunGroupGeometries(geometries: readonly Geometry[]): Geometry {
-  const precisions = new Set(geometries.map((geometry) => getPrecision(geometry)));
-  const [first] = precisions;
-  if (precisions.size === 1 && first! > 0) return unionAll(geometries, first);
-  try {
-    return disjointSubsetUnionAll(geometries);
-  } catch (error) {
-    // VECTOR_HANDLED_ERRORS: fall back to the plain union.
-    if (!(error instanceof ShapelyError || error instanceof ValueError || error instanceof PyTypeError)) throw error;
+export function unionRunGroupGeometries(geometries: Iterable<MaybeGeometry>): Geometry {
+  return safeUnionGeometries(geometries, {
+    context: "run_group", allowDisjointFastPath: true, respectUniformPrecision: true, polygonalOnly: true,
+  });
+}
+
+/** A matched shape after `prepareReliefRuns`. */
+export interface ReliefShape extends MatchedShape {
+  /** Total height in layers. */
+  relief_layers: number;
+  relief_runs: Map<number, [number, number][]>;
+  relief_backing_layers: number;
+}
+
+/** Frame ownership of a relief from the optical runs of all its shapes. */
+export function reliefFrameBands(
+  records: Iterable<ReliefShape>, slotCount: number, { through }: { through: boolean },
+): readonly FrameBand[] {
+  const faces: [number, number][] = [];
+  let total = 0;
+  for (const item of records) {
+    const top = item.relief_layers;
+    total = Math.max(total, item.relief_backing_layers);
+    for (const [channel, runs] of item.relief_runs) {
+      if (channel >= slotCount) continue;
+      for (const [first, last] of runs) {
+        faces.push([top - last - 1, top - first]);
+        total = Math.max(total, top - first);
+      }
+    }
   }
-  return unionAll(geometries);
+  return planFrameLayers(total, faces, { through });
+}
+
+function frameSlabs(ring: Geometry, bands: readonly FrameBand[], owner: FrameOwner, layerH: number): VectorSlab[] {
+  return bands.filter((band) => band.owner === owner)
+    .map((band) => ({ geometry: ring, z_offset: band.start * layerH, height: (band.stop - band.start) * layerH }));
+}
+
+/** Bridge only the cleanup margin touching the inner edge of the ring. */
+export function joinCleanedFrame(ring: Geometry, body: Geometry, painted: MaybeGeometry, margin: number): Geometry {
+  if (painted === null || painted.isEmpty || margin <= 0) return ring;
+  const grid = getPrecision(painted);
+  const snappedBody = grid ? setPrecision(body, grid) : body;
+  const snappedRing = grid ? setPrecision(ring, grid) : ring;
+  const cleaned = difference(snappedBody, painted, grid);
+  const edge = snappedRing.buffer(margin + grid, { joinStyle: "mitre", mitreLimit: 2 });
+  return unionAll([snappedRing, intersection(cleaned, edge, grid)], grid);
+}
+
+/** Union the slabs of each slot that share (z_offset, height). */
+function coalesceUnmergedSlabs(slabsBySlot: SlabsBySlot): SlabsBySlot {
+  const result: SlabsBySlot = new Map();
+  for (const [name, data] of slabsBySlot) {
+    const grouped = new Map<string, VectorSlab[]>();
+    for (const slab of data.slabs) {
+      const key = `${Number(slab.z_offset)},${Number(slab.height)}`;
+      const group = grouped.get(key);
+      if (group === undefined) grouped.set(key, [slab]);
+      else group.push(slab);
+    }
+    if (grouped.size === data.slabs.length) {
+      result.set(name, data);
+      continue;
+    }
+    const slabs: VectorSlab[] = [];
+    for (const group of grouped.values()) {
+      if (group.length === 1) {
+        slabs.push(group[0]!);
+        continue;
+      }
+      const geometry = unionRunGroupGeometries(group.map((slab) => slab.geometry as Geometry));
+      if (geometry.isEmpty) continue;
+      const [first] = group as [VectorSlab];
+      slabs.push({
+        geometry, z_offset: first.z_offset, height: first.height,
+        ...(PRINT_GRID_KEY in first ? { [PRINT_GRID_KEY]: first[PRINT_GRID_KEY] } : {}),
+      });
+    }
+    result.set(name, { ...data, slabs });
+  }
+  return result;
 }
 
 /** Concatenate meshes as one object without retaining legacy leaf ranges. */
@@ -183,7 +274,9 @@ export function buildBackingCavitySlabs(
         .map((spec) => spec.geometry!);
       let band: Geometry | null;
       if (activeGeoms.length > 0) {
-        const cavityUnion = extractPolygonal(makeValidIfNeeded(unionAll(activeGeoms)));
+        const cavityUnion = extractPolygonal(makeValidIfNeeded(safeUnionGeometries(activeGeoms, {
+          context: "fridge_magnet_cavity", polygonalOnly: true,
+        })));
         band = cavityUnion !== null ? difference(backingSil, cavityUnion, getPrecision(backingSil)) : backingSil;
         bandKind = "cavity_band";
       } else {
@@ -261,8 +354,7 @@ export function runLengthSlabs(options: RunLengthOptions): SlabsBySlot {
     if (entry === undefined) slabsBySlot.set(slotName, (entry = { slabs: [], mat_id: channel }));
 
     const sources = geometries.filter((geometry) => geometry !== null && !geometry.isEmpty);
-    const runGeometry = unionRunGroupGeometries(sources);
-    if (runGeometry === null || runGeometry.isEmpty) continue;
+    if (sources.length === 0) continue;
 
     let zBottom: number;
     let height: number;
@@ -275,14 +367,39 @@ export function runLengthSlabs(options: RunLengthOptions): SlabsBySlot {
       zBottom = start * layerH;
       height = (end - start + 1) * layerH;
     }
-    entry.slabs.push({
-      geometry: runGeometry,
-      z_offset: zBottom,
-      height,
-      ...(printGridMm !== null ? { [PRINT_GRID_KEY]: printGridMm } : {}),
-    });
+    if (printGridMm !== null) {
+      // coalesceUnmergedSlabs unions them.
+      for (const geometry of sources) {
+        entry.slabs.push({ geometry, z_offset: zBottom, height, [PRINT_GRID_KEY]: printGridMm });
+      }
+    } else {
+      const geometry = unionRunGroupGeometries(sources);
+      if (!geometry.isEmpty) entry.slabs.push({ geometry, z_offset: zBottom, height });
+    }
   }
   return slabsBySlot;
+}
+
+/** Fill the inward side of shorter recipes without changing the exposed colour. */
+function flatSupportSlabs(
+  shapes: readonly MatchedShape[], depth: number, channels: number, pitch: number, backingHeight: number, face: PrintFace,
+): VectorSlab[] {
+  const slabs: VectorSlab[] = [];
+  for (const item of shapes) {
+    const local = flatRecipeDepth(item, depth, channels);
+    if (!(0 < local && local < depth)) continue;
+    const starts = [face === "up" ? backingHeight : local * pitch];
+    if (face === "double") starts.push(depth * pitch + backingHeight);
+    for (const start of starts) {
+      slabs.push({
+        geometry: ("print_geometry" in item ? item.print_geometry : item.geometry) as Geometry,
+        height: (depth - local) * pitch,
+        z_offset: start,
+        ...(PRINT_GRID_KEY in item ? { [PRINT_GRID_KEY]: item[PRINT_GRID_KEY] } : {}),
+      });
+    }
+  }
+  return slabs;
 }
 
 /** Mirror colour layers above the backing for double-sided mode (deferred slabs). */
@@ -355,26 +472,32 @@ export function buildVectorFridgeMagnetOutline(
   return null;
 }
 
-/** Build clipped cavity footprint geometries with per-magnet depths. */
+/**
+ * Build clipped cavity footprint geometries with per-magnet depths. The magnets are placed on and clipped to
+ * `anchorSil`, by default the backing itself. `layerHeightMm` rounds the depths up to whole layers.
+ */
 export function buildVectorFridgeCavitySpecs(
   backingSil: MaybeGeometry, fridgeMagnets: readonly unknown[], bbox: readonly number[], scaleFactor: number,
-  backingHeight: number, shellThicknessMm = 0.4,
+  backingHeight: number, shellThicknessMm = 0.4, layerHeightMm: number | null = null,
+  { anchorSil = null }: { anchorSil?: MaybeGeometry } = {},
 ): CavitySpec[] {
   if (fridgeMagnets.length === 0 || backingSil === null || backingSil.isEmpty) return [];
-  const [x0, y0, x1, y1] = backingSil.bounds;
+  const anchor = anchorSil !== null && !anchorSil.isEmpty ? anchorSil : backingSil;
+  const [x0, y0, x1, y1] = anchor.bounds;
   const backingBbox = [x0, y0, x1 - x0, y1 - y0];
   const specs: CavitySpec[] = [];
   for (const magnet of fridgeMagnets as FridgeMagnet[]) {
-    const depthMm = magnetNumber(magnet.thickness_mm);
+    let depthMm = magnetNumber(magnet.thickness_mm);
+    if (depthMm > 0 && layerHeightMm !== null) depthMm = magnetLayerCounts(depthMm, layerHeightMm)[1] * layerHeightMm;
     if (depthMm <= 0 || depthMm + shellThicknessMm > backingHeight + 1e-9) continue;
     const footprint = buildVectorFridgeMagnetOutline(magnet, backingBbox, scaleFactor);
     if (footprint === null || footprint.isEmpty) continue;
     let clipped: Geometry | null;
     try {
-      clipped = intersection(backingSil, footprint, getPrecision(backingSil));
+      clipped = intersection(anchor, footprint, getPrecision(anchor));
     } catch (error) {
       if (!isHandledError(error)) throw error;
-      clipped = footprint;
+      throw new ValueError("Failed to clip the magnet to the original backing");
     }
     clipped = extractPolygonal(makeValidIfNeeded(clipped));
     if (clipped === null || clipped.isEmpty) continue;
@@ -391,22 +514,18 @@ const isHandledError = (error: unknown): boolean =>
 export function buildFaceUpCoatingSlabs(
   surfaceSlabs: readonly VectorSlab[], structure: StructurePlan,
   options: {
-    layerHeightMm: number; coatingHeightMm: number; outlineTopMm: number; scaleFactor: number;
-    printGridMm: number | null; kernel: PrintGridKernel;
+    layerHeightMm: number; coatingHeightMm: number; scaleFactor: number; printGridMm: number | null;
+    kernel: PrintGridKernel;
   },
 ): VectorSlab[] {
-  const { layerHeightMm, coatingHeightMm, outlineTopMm, scaleFactor, printGridMm, kernel } = options;
+  const { layerHeightMm, coatingHeightMm, scaleFactor, printGridMm, kernel } = options;
   const envelope: PrintSlab = { geometry: structure.inUnits(structure.envelope, scaleFactor) };
-  const bodySlabs: VectorSlab[] = [...surfaceSlabs];
-  if (!structure.outline.isEmpty) {
-    bodySlabs.push({ geometry: structure.inUnits(structure.outline, scaleFactor), z_offset: 0.0, height: outlineTopMm });
-  }
   if (printGridMm !== null) {
-    preparePrintSlabs([envelope, ...bodySlabs] as PrintSlab[], { kernel, mmPerUnit: scaleFactor, gridMm: printGridMm });
+    preparePrintSlabs([envelope, ...surfaceSlabs] as PrintSlab[], { kernel, mmPerUnit: scaleFactor, gridMm: printGridMm });
   }
 
   const roofLayers = new Map<number, Geometry[]>();
-  for (const slab of bodySlabs) {
+  for (const slab of surfaceSlabs) {
     const geometry = slab.geometry!;
     if (geometry.isEmpty) continue;
     const roofLayer = pyRoundInt((Number(slab.z_offset) + Number(slab.height)) / layerHeightMm);
@@ -471,116 +590,157 @@ const heightColor = (item: Record<string, unknown>): unknown => {
   return [];
 };
 
-interface ReliefOptions extends RunLengthOptions {
+export interface PrepareReliefOptions {
+  numLayers: number;
+  layerH: number;
+  numChannels: number;
   scaleFactor: number;
-  backingColorId: unknown;
   defaultHeightMm: number;
-  heightMode: unknown;
-  colorHeightMap: Record<string, unknown> | null;
-  heightmapPath: string | null;
-  heightmapMaxHeight: unknown;
+  heightMode?: unknown;
+  colorHeightMap?: Record<string, unknown> | null;
+  heightmapPath?: string | null;
+  heightmapMaxHeight?: unknown;
   bbox: readonly number[];
-  enableFridgeMagnet: boolean;
-  fridgeMagnets: readonly unknown[];
-  mergeBackingIntoMaterial: boolean;
-  geometryPolicy: VectorLayerGeometryPolicy;
-  surfaceSlabs: VectorSlab[] | null;
-  kernel: PrintGridKernel;
-  context?: BuildMeshOptions["context"];
+  /** A decoded uint8 heightmap, used instead of the file. */
+  heightmapGray?: ImageArray | null;
 }
 
 /**
- * Extrude existing SVG regions at configured heights. Relief only changes each
- * region's backing depth and optical Z offset; it never rasterizes the colour geometry.
+ * `prepare_relief_runs`: the height, optical runs and backing depth of each visible shape. Heights are sampled
+ * from the source geometry, so this runs before the shapes are clipped into tiles.
  */
-export async function buildReliefMeshes(options: ReliefOptions): Promise<Map<string, MaterialMeshes>> {
-  const { matchedShapes, numLayers, layerH, numChannels, slotNames, scaleFactor, bbox, geometryPolicy } = options;
-  const printGridShape = matchedShapes.find((item) => PRINT_GRID_KEY in item);
-  const printGridMm = printGridShape === undefined ? null : Number(printGridShape[PRINT_GRID_KEY]);
-  const geometryScale = printGridMm !== null ? printGridMm : scaleFactor;
-  const geometryBbox = bbox.map((value) => value * scaleFactor / geometryScale);
-  const heights = normalizedHeights(options.colorHeightMap);
+export async function prepareReliefRuns(
+  matchedShapes: Iterable<MatchedShape>, options: PrepareReliefOptions,
+): Promise<ReliefShape[]> {
+  const { layerH, scaleFactor, defaultHeightMm, bbox, heightmapPath = null, heightmapGray = null } = options;
+  const numLayers = Math.trunc(options.numLayers);
+  const heights = normalizedHeights(options.colorHeightMap ?? null);
 
   const resolvedHeightMode = String(options.heightMode || "color").toLowerCase();
   let sampled: { matrix: Float32Array; width: number; height: number } | null = null;
   if (resolvedHeightMode === "heightmap") {
-    if (!options.heightmapPath) throw new ValueError("Native SVG heightmap relief requires heightmap_path");
+    if (!heightmapPath && heightmapGray === null) {
+      throw new ValueError("Native SVG heightmap relief requires heightmap_path");
+    }
     const bboxWidth = bbox[2]!;
     const bboxHeight = bbox[3]!;
     if (bboxWidth <= 0 || bboxHeight <= 0) throw new ValueError("Native SVG relief requires a positive SVG bounding box");
-    const sampleWidth = Math.max(2, Math.min(1600, pyRoundInt(bboxWidth * scaleFactor * 4.0)));
-    const sampleHeight = Math.max(2, Math.min(1600, pyRoundInt(sampleWidth * bboxHeight / bboxWidth)));
-    const maximum = options.heightmapMaxHeight ? pyFloat(options.heightmapMaxHeight) : options.defaultHeightMm;
+    const width = Math.max(2, Math.min(1600, pyRoundInt(bboxWidth * scaleFactor * 4.0)));
+    const height = Math.max(2, Math.min(1600, pyRoundInt(width * bboxHeight / bboxWidth)));
+    const maximum = options.heightmapMaxHeight ? pyFloat(options.heightmapMaxHeight) : defaultHeightMm;
     if (maximum === null) throw new ValueError(`could not convert string to float: ${JSON.stringify(options.heightmapMaxHeight)}`);
-    const result = await loadAndProcess({
-      heightmapPath: String(options.heightmapPath), targetW: sampleWidth, targetH: sampleHeight,
-      maxReliefHeight: maximum, baseThickness: options.defaultHeightMm,
-    });
-    if (!result.success) throw new ValueError(String(result.error || "Heightmap processing failed"));
-    sampled = { matrix: result.height_matrix!, width: sampleWidth, height: sampleHeight };
+    if (heightmapGray !== null) {
+      const gray = resizeToTarget(await loadOpenCV(), heightmapGray, width, height);
+      sampled = { matrix: mapGrayscaleToHeight(gray.data, Math.max(defaultHeightMm, maximum), defaultHeightMm), width, height };
+    } else {
+      const result = await loadAndProcess({
+        heightmapPath: String(heightmapPath), targetW: width, targetH: height,
+        maxReliefHeight: maximum, baseThickness: defaultHeightMm,
+      });
+      if (!result.success) throw new ValueError(String(result.error || "Heightmap processing failed"));
+      sampled = { matrix: result.height_matrix!, width, height };
+    }
   } else if (resolvedHeightMode !== "color") {
     throw new ValueError(`Unsupported native SVG relief height mode: ${pyStr(options.heightMode)}`);
   }
 
-  const minimumTotalLayers = Math.max(1, Math.trunc(numLayers)) + 1;
-  const defaultBackingLayers = Math.max(1, pyRoundInt(Math.max(options.defaultHeightMm, layerH) / layerH));
-  const defaultTotalLayers = Math.max(minimumTotalLayers, defaultBackingLayers + Math.trunc(numLayers));
-  const opticalGroups = new Map<string, { key: [number, number, number, number]; geometries: Geometry[] }>();
-  const backingGroups = new Map<number, Geometry[]>();
-
+  const defaultBackingLayers = Math.max(1, pyRoundInt(defaultHeightMm / layerH));
+  const prepared: ReliefShape[] = [];
   for (const item of matchedShapes) {
     const sourceGeometry = item.geometry as MaybeGeometry;
     const geometry = ("print_geometry" in item ? item.print_geometry : sourceGeometry) as MaybeGeometry | undefined;
     const recipe = (item.recipe ?? []).map((value) => Math.trunc(value));
     if (geometry === null || geometry === undefined || geometry.isEmpty || recipe.length === 0) continue;
-    const colorKey = hexColor(heightColor(item));
-    let requestedHeight: number | undefined;
+    // Heightmap samples keep their float32 precision, colour heights float64.
+    let requested: Float32Array | Float64Array | null = null;
     if (sampled !== null) {
-      const point = sourceGeometry!.representativePoint();
-      const [px, py] = point.coords[0]!;
+      const [px, py] = sourceGeometry!.representativePoint().coords[0]!;
       const xRatio = (px - bbox[0]!) / bbox[2]!;
       const yRatio = (py - bbox[1]!) / bbox[3]!;
       const clip = (value: number, size: number) => Math.min(Math.max(pyRoundInt(value * (size - 1)), 0), size - 1);
-      const sampleX = clip(xRatio, sampled.width);
-      const sampleY = clip(yRatio, sampled.height);
-      requestedHeight = sampled.matrix[sampleY * sampled.width + sampleX]!;
+      const index = clip(yRatio, sampled.height) * sampled.width + clip(xRatio, sampled.width);
+      requested = sampled.matrix.slice(index, index + 1);
     } else {
-      requestedHeight = heights.get(colorKey);
+      const height = heights.get(hexColor(heightColor(item)));
+      if (height !== undefined) requested = Float64Array.of(height);
     }
-    const totalLayers = requestedHeight === undefined
-      ? defaultTotalLayers
-      : Math.max(minimumTotalLayers, Math.ceil(requestedHeight / layerH));
+    const runs = buildChannelRuns(recipe, Math.min(numLayers, recipe.length), Math.trunc(options.numChannels));
+    // A LUT can advertise more layers than this recipe actually prints.
+    // Fill up to the lowest real optical run to keep the interface supported.
+    let depth = 0;
+    for (const group of runs.values()) for (const [, last] of group) depth = Math.max(depth, last + 1);
+    const totalLayers = requested === null
+      ? defaultBackingLayers + depth
+      : Math.max(depth + 1, reliefLayerCounts(requested, layerH)[0]!);
+    prepared.push({
+      ...item, relief_layers: totalLayers, relief_runs: runs, relief_backing_layers: totalLayers - depth,
+    });
+  }
+  return prepared;
+}
 
-    const backingLayers = totalLayers - Math.trunc(numLayers);
-    let backing = backingGroups.get(backingLayers);
-    if (backing === undefined) backingGroups.set(backingLayers, (backing = []));
+interface ReliefOptions extends Omit<PrepareReliefOptions, "heightmapGray"> {
+  matchedShapes: readonly MatchedShape[];
+  slotNames: readonly string[];
+  backingColorId: unknown;
+  enableFridgeMagnet: boolean;
+  fridgeMagnets: readonly unknown[];
+  mergeBackingIntoMaterial: boolean;
+  through: boolean;
+  /** Given: the shapes are already prepared (tiles). */
+  frameBands: readonly FrameBand[] | null;
+  cleanupMm: number;
+  /** null without an outline. */
+  structure: StructurePlan | null;
+  kernel: PrintGridKernel;
+}
+
+/**
+ * `_build_relief_meshes` with `defer_materialization=True`: the slabs of existing SVG regions at configured
+ * heights. Relief only changes each region's backing depth and optical Z offset; it never rasterizes the
+ * colour geometry.
+ */
+export async function reliefSlabs(options: ReliefOptions): Promise<SlabsBySlot> {
+  const { layerH, numChannels, slotNames, scaleFactor, bbox, structure, kernel } = options;
+  const printGridShape = options.matchedShapes.find((item) => PRINT_GRID_KEY in item);
+  const printGridMm = printGridShape === undefined ? null : Number(printGridShape[PRINT_GRID_KEY]);
+  const geometryScale = printGridMm !== null ? printGridMm : scaleFactor;
+  const geometryBbox = bbox.map((value) => value * scaleFactor / geometryScale);
+  const shapes = options.frameBands === null
+    ? await prepareReliefRuns(options.matchedShapes, options)
+    : options.matchedShapes as readonly ReliefShape[];
+
+  const opticalGroups = new Map<string, { key: [number, number, number, number]; geometries: Geometry[] }>();
+  const backingGroups = new Map<number, Geometry[]>();
+  for (const item of shapes) {
+    const geometry = ("print_geometry" in item ? item.print_geometry : item.geometry) as MaybeGeometry | undefined;
+    if (geometry === null || geometry === undefined || geometry.isEmpty) continue;
+    const top = item.relief_layers;
+    let backing = backingGroups.get(item.relief_backing_layers);
+    if (backing === undefined) backingGroups.set(item.relief_backing_layers, (backing = []));
     backing.push(geometry);
-    const layersToUse = Math.min(Math.trunc(numLayers), recipe.length);
-    for (const [channel, runs] of buildChannelRuns(recipe, layersToUse, Math.trunc(numChannels))) {
+    for (const [channel, runs] of item.relief_runs) {
       if (channel >= slotNames.length) continue;
-      for (const [runStart, runEnd] of runs) {
-        const id = `${totalLayers},${channel},${runStart},${runEnd}`;
+      for (const [first, last] of runs) {
+        const id = `${top},${channel},${first},${last}`;
         let group = opticalGroups.get(id);
-        if (group === undefined) opticalGroups.set(id, (group = { key: [totalLayers, channel, runStart, runEnd], geometries: [] }));
+        if (group === undefined) opticalGroups.set(id, (group = { key: [top, channel, first, last], geometries: [] }));
         group.geometries.push(geometry);
       }
     }
   }
 
-  const layers = Math.trunc(numLayers);
   const slabsBySlot: SlabsBySlot = new Map();
   for (const { key: [totalLayers, channel, runStart, runEnd], geometries } of opticalGroups.values()) {
-    const invertedStart = (layers - 1) - runEnd;
-    const invertedEnd = (layers - 1) - runStart;
     const slotName = slotNames[channel]!;
     let entry = slabsBySlot.get(slotName);
     if (entry === undefined) slabsBySlot.set(slotName, (entry = { slabs: [], mat_id: channel }));
     const merged = unionRunGroupGeometries(geometries);
-    if (merged === null || merged.isEmpty) continue;
+    if (merged.isEmpty) continue;
     entry.slabs.push({
       geometry: merged,
-      height: (invertedEnd - invertedStart + 1) * layerH,
-      z_offset: (totalLayers - layers + invertedStart) * layerH,
+      height: (runEnd - runStart + 1) * layerH,
+      z_offset: (totalLayers - runEnd - 1) * layerH,
       ...(printGridMm !== null ? { [PRINT_GRID_KEY]: printGridMm } : {}),
     });
   }
@@ -589,16 +749,17 @@ export async function buildReliefMeshes(options: ReliefOptions): Promise<Map<str
   const backingCandidate = pyInt(options.backingColorId);
   if (backingCandidate >= 0 && backingCandidate < slotNames.length) resolvedBackingMatId = backingCandidate;
   const backingName = options.mergeBackingIntoMaterial && slotNames.length > 0 ? slotNames[resolvedBackingMatId]! : "Board";
-  const backingVolumeSlabs: BackingSlab[] = [];
+  const backingVolumeSlabs: VectorSlab[] = [];
   const fullBackingSil = unionRunGroupGeometries([...backingGroups.values()].flat());
+  const shellHeight = magnetLayerCounts(0, layerH)[0] * layerH;
   let cavitySpecs: CavitySpec[] = [];
   if (options.enableFridgeMagnet && !fullBackingSil.isEmpty) {
     const maximumBackingHeight = Math.max(0, ...backingGroups.keys()) * layerH;
     cavitySpecs = buildVectorFridgeCavitySpecs(
-      fullBackingSil, options.fridgeMagnets, geometryBbox, geometryScale, maximumBackingHeight,
+      fullBackingSil, options.fridgeMagnets, geometryBbox, geometryScale, maximumBackingHeight, shellHeight, layerH,
     );
   }
-  for (const [backingLayers, geometries] of backingGroups) {
+  for (const [layers, geometries] of backingGroups) {
     const merged = unionRunGroupGeometries(geometries);
     const groupCavitySpecs: CavitySpec[] = [];
     for (const spec of cavitySpecs) {
@@ -606,30 +767,31 @@ export async function buildReliefMeshes(options: ReliefOptions): Promise<Map<str
       const clipped = extractPolygonal(getPrecision(merged) > 0 ? overlap : makeValidIfNeeded(overlap));
       if (clipped !== null && !clipped.isEmpty) groupCavitySpecs.push({ geometry: clipped, depth_mm: spec.depth_mm });
     }
-    backingVolumeSlabs.push(...buildBackingCavitySlabs(
-      merged, 0.0, backingLayers * layerH, groupCavitySpecs, "low",
-    ));
+    backingVolumeSlabs.push(...buildBackingCavitySlabs(merged, 0.0, layers * layerH, groupCavitySpecs, "low", shellHeight));
   }
-  if (printGridMm !== null) {
-    preparePrintSlabs(backingVolumeSlabs, { kernel: options.kernel, mmPerUnit: geometryScale, gridMm: printGridMm });
-  }
-  if (options.surfaceSlabs !== null) {
-    // The materializer empties its input lists. Keep the geometry for the coating plan.
-    options.surfaceSlabs.push(...[...slabsBySlot.values()].flatMap((entry) => entry.slabs), ...backingVolumeSlabs);
-  }
-  const meshesBySlot = await materializeMaterialMeshes(slabsBySlot, {
-    scaleFactor, geometryPolicy, context: options.context,
-  });
-  const boardMesh = buildVectorLayeredVolume(backingVolumeSlabs, { scaleMmPerSvgUnit: geometryScale, policy: geometryPolicy });
-  if (boardMesh !== null && boardMesh.faceCount > 0) {
-    let boardEntry = meshesBySlot.get(backingName);
-    if (boardEntry === undefined) {
-      meshesBySlot.set(backingName, (boardEntry = { meshes: [] as unknown as [Trimesh], mat_id: resolvedBackingMatId }));
+  const prepare = (slabs: VectorSlab[]): void => {
+    if (printGridMm !== null) {
+      preparePrintSlabs(slabs as PrintSlab[], { kernel, mmPerUnit: geometryScale, gridMm: printGridMm });
     }
-    (boardEntry.meshes as Trimesh[]).push(boardMesh);
-    if (boardEntry.meshes.length > 1) boardEntry.meshes = [concatenateMeshesFast(boardEntry.meshes)];
+  };
+  if (structure !== null && !structure.outline.isEmpty) {
+    const bands = options.frameBands ?? reliefFrameBands(shapes, slotNames.length, { through: options.through });
+    const ring = joinCleanedFrame(
+      structure.inUnits(structure.outline, geometryScale), structure.inUnits(structure.body, geometryScale),
+      fullBackingSil, .15 * options.cleanupMm / geometryScale,
+    );
+    backingVolumeSlabs.push(...frameSlabs(ring, bands, "backing", layerH));
+    const outlineSlabs = frameSlabs(ring, bands, "outline", layerH);
+    prepare(outlineSlabs);
+    slabsBySlot.set("Outline", { slabs: outlineSlabs, mat_id: numChannels + 1 });
   }
-  return meshesBySlot;
+  prepare(backingVolumeSlabs);
+  if (backingVolumeSlabs.length > 0) {
+    let board = slabsBySlot.get(backingName);
+    if (board === undefined) slabsBySlot.set(backingName, (board = { slabs: [], mat_id: resolvedBackingMatId }));
+    board.slabs.push(...backingVolumeSlabs);
+  }
+  return slabsBySlot;
 }
 
 /** Python `str()` of the height mode in the error message. */
@@ -649,6 +811,7 @@ export async function buildMesh(
 ): Promise<Scene> {
   const {
     structureMode = "Single-sided", backingColorId = 0, enableRelief = false,
+    separateBacking = false, outlineThroughBacking = false, splitBacking = false, frameBands = null,
     kernel = svgCore, context, resolveStructurePlan = resolveVectorStructurePlan,
   } = options;
   const stageTimings: Record<string, unknown> = { ...analysis.stage_timings };
@@ -660,18 +823,20 @@ export async function buildMesh(
   const { bbox } = analysis;
   const slotNames = analysis.slot_names;
   const numChannels = analysis.num_channels;
+  if (!enableRelief) analysis.num_layers = analysis.flat_tile_layers || flatPrintLayers(analysis);
   const numLayers = analysis.num_layers;
   const previewColors = analysis.preview_colors;
   const enableFridgeMagnet = Boolean(processor.enable_fridge_magnet);
   const fridgeMagnets = [...(processor.fridge_magnets ?? [])];
   const enableCoating = Boolean(processor.enable_coating);
   const enableOutline = Boolean(processor.enable_outline);
-  const outlineWidthMm = processor.outline_width_mm ?? 0.0;
   const mergeBackingIntoMaterial = Boolean(processor._merge_backing_into_material ?? false);
-  const structureModeValue = String(structureMode);
-  const isDoubleSided = structureModeValue.includes("双面") || structureModeValue.includes("Double");
-  const is5Color = processor.color_mode.includes("5-Color Extended");
-  const isSingleSided = structureModeValue.includes("单面") || structureModeValue.includes("Single");
+  const is5Color = isFiveColorExtendedMode(processor.color_mode, processor.material_source);
+  const { mode, face } = resolvePrintStructure(structureMode, processor.color_mode, processor.material_source, {
+    relief: Boolean(enableRelief), faceOrientation: processor.face_orientation, fridgeMagnet: enableFridgeMagnet,
+  });
+  const isDoubleSided = mode.includes("双面") || mode.includes("Double");
+  const isSingleSided = mode.includes("单面") || mode.includes("Single");
   const layerH = resolveLayerHeightMm({ layer_height_mm: processor.layer_height_mm ?? null });
 
   const displayLayerCount = Math.trunc(numLayers);
@@ -725,79 +890,96 @@ export async function buildMesh(
   if (enableRelief && (is5Color || !isSingleSided)) {
     throw new ValueError("Native SVG relief supports only single-sided, non-5-Color Extended models.");
   }
-  const reliefReplacesUniformBacking = Boolean(enableRelief) && isSingleSided && !is5Color;
-  const mirror = shouldMirrorVectorExport(structureModeValue, processor.color_mode, { enableRelief: Boolean(enableRelief) });
-  const backingLayerCount = Math.max(1, Math.trunc(pyRoundInt(thicknessMm / layerH)));
-  let backingHeight = backingLayerCount * layerH;
-  let deferredVectorSlabs = false;
-  const reliefSurfaceSlabs: VectorSlab[] | null = enableCoating && reliefReplacesUniformBacking ? [] : null;
+  const mirror = face === "down" && isSingleSided;
+  const backingLayerCount = backingLayers(thicknessMm, layerH);
+  const backingHeight = backingLayerCount * layerH;
+  const through = !separateBacking || outlineThroughBacking;
+  const sourceUnitsPerUnit = analysis.svg_coordinate_domain?.sourceUnitsPerUnit ?? 1;
+  const structure = resolveStructurePlan(
+    analysis, enableOutline ? Number(processor.outline_width_mm ?? 0.0) : 0.0,
+    enableOutline ? processor.inner_outline_width_mm ?? null : 0.0,
+  );
 
   let start = performance.now();
   const runOptions = { matchedShapes, numLayers, layerH, numChannels, slotNames };
-  let slabsBySlot: SlabsBySlot = new Map();
-  let meshesBySlot = new Map<string, MaterialMeshes>();
-  if (reliefReplacesUniformBacking) {
-    meshesBySlot = await buildReliefMeshes({
+  let slabsBySlot: SlabsBySlot;
+  if (enableRelief) {
+    slabsBySlot = await reliefSlabs({
       ...runOptions, scaleFactor, backingColorId, defaultHeightMm: thicknessMm,
       heightMode: options.heightMode, colorHeightMap: options.colorHeightMap ?? null,
       heightmapPath: options.heightmapPath ?? null, heightmapMaxHeight: options.heightmapMaxHeight ?? null, bbox,
-      enableFridgeMagnet, fridgeMagnets, mergeBackingIntoMaterial, geometryPolicy,
-      surfaceSlabs: reliefSurfaceSlabs, kernel, context,
+      enableFridgeMagnet, fridgeMagnets, mergeBackingIntoMaterial, through, frameBands,
+      cleanupMm: scaleFactor / sourceUnitsPerUnit, structure: enableOutline ? structure : null, kernel,
     });
   } else {
-    slabsBySlot = is5Color
-      ? runLengthSlabs({ ...runOptions, faceUp: true, opticalZBase: backingHeight })
-      : runLengthSlabs(runOptions);
-    deferredVectorSlabs = true;
+    slabsBySlot = runLengthSlabs(face === "up" ? { ...runOptions, faceUp: true, opticalZBase: backingHeight } : runOptions);
   }
   stageTimings.extrude_bottom_s = seconds(start);
   stageTimings.vector_mesh_rss_after_extrude_bottom_bytes = 0;
 
   // === Stage 6: Backing layer from silhouette ===
   start = performance.now();
-  const structure = resolveStructurePlan(analysis, enableOutline ? Number(outlineWidthMm) : 0.0);
   // Extrusion and cavity helpers still consume SVG units.
   const silhouette = structure.inUnits(structure.body, scaleFactor);
-  const backingZStart = is5Color ? 0 : numLayers * layerH;
-  if (!reliefReplacesUniformBacking && thicknessMm > 0 && silhouette !== null && !silhouette.isEmpty) {
-    backingHeight = backingLayerCount * layerH;
+  const backingZStart = face === "up" ? 0 : numLayers * layerH;
+  if (enableOutline && !enableRelief && !structure.outline.isEmpty) {
+    const total = backingLayerCount + numLayers * (isDoubleSided ? 2 : 1);
+    const first = face === "up" ? backingLayerCount : 0;
+    const intervals: [number, number][] = [[first, first + numLayers]];
+    if (isDoubleSided) intervals.push([total - numLayers, total]);
+    const bands = planFrameLayers(total, intervals, { through });
+    let ring = structure.inUnits(structure.outline, scaleFactor);
+    if (!through) {
+      const painted = unionRunGroupGeometries(matchedShapes.map((item) => item.geometry));
+      ring = joinCleanedFrame(ring, silhouette, painted, .15 / sourceUnitsPerUnit);
+    }
+    slabsBySlot.set("Outline", { slabs: frameSlabs(ring, bands, "outline", layerH), mat_id: numChannels + 1 });
+  }
+  const backingSil = enableOutline && !through ? structure.inUnits(structure.envelope, scaleFactor) : silhouette;
+  if (!enableRelief && thicknessMm > 0 && !backingSil.isEmpty) {
     // Coated parts share one exact Z partition with the optical shells.
-    const gapOffset = is5Color || enableCoating ? 0.0 : BASE_COLOR_GAP_MM;
+    const gapOffset = face === "up" || enableCoating || (separateBacking && enableOutline) ? 0.0 : BASE_COLOR_GAP_MM;
+    const shellHeight = magnetLayerCounts(0, layerH)[0] * layerH;
     const cavitySpecs = enableFridgeMagnet
-      ? buildVectorFridgeCavitySpecs(silhouette, fridgeMagnets, bbox, scaleFactor, backingHeight)
+      ? buildVectorFridgeCavitySpecs(
+        silhouette, fridgeMagnets, bbox, scaleFactor, backingHeight, shellHeight, layerH, { anchorSil: silhouette })
       : [];
     const backingSlabs = buildBackingCavitySlabs(
-      silhouette, backingZStart, backingHeight, cavitySpecs, is5Color ? "low" : "high",
+      backingSil, backingZStart, backingHeight, cavitySpecs, face === "up" ? "low" : "high", shellHeight,
     );
     // Clamp the backing material slot to a valid index; fall back to 0.
     const slotCount = slotNames.length;
     let resolvedBackingMatId = 0;
-    if (slotCount > 0) {
-      const candidate = pyInt(backingColorId);
-      if (candidate >= 0 && candidate < slotCount) resolvedBackingMatId = candidate;
-    }
-    const backingName = mergeBackingIntoMaterial && slotCount > 0 ? slotNames[resolvedBackingMatId]! : "Board";
-    // build_mesh always defers here: relief never reaches this branch.
-    let backingEntry = slabsBySlot.get(backingName);
-    if (backingEntry === undefined) slabsBySlot.set(backingName, (backingEntry = { slabs: [], mat_id: resolvedBackingMatId }));
-    for (const slab of backingSlabs) {
-      backingEntry.slabs.push({ geometry: slab.geometry, height: slab.height, z_offset: slab.z_offset + gapOffset });
+    const candidate = pyInt(backingColorId);
+    if (candidate >= 0 && candidate < slotCount) resolvedBackingMatId = candidate;
+    const entryOf = (name: string): SlotSlabs => {
+      let entry = slabsBySlot.get(name);
+      if (entry === undefined) slabsBySlot.set(name, (entry = { slabs: [], mat_id: resolvedBackingMatId }));
+      return entry;
+    };
+    const backingEntry = entryOf(mergeBackingIntoMaterial && slotCount > 0 ? slotNames[resolvedBackingMatId]! : "Board");
+    for (const slab of backingSlabs) backingEntry.slabs.push({ ...slab, z_offset: slab.z_offset + gapOffset });
+    const supports = flatSupportSlabs(
+      matchedShapes, numLayers, Math.min(numChannels, slotCount), layerH, backingHeight, face,
+    );
+    if (supports.length > 0) {
+      // In a ZIP the local supports must travel with the model, not the other plate.
+      const supportEntry = splitBacking ? entryOf(slotNames[resolvedBackingMatId]!) : backingEntry;
+      supportEntry.slabs.push(...supports);
     }
   }
   stageTimings.backing_s = seconds(start);
   stageTimings.vector_mesh_rss_after_backing_bytes = 0;
 
   start = performance.now();
-  if (enableCoating && silhouette !== null && !silhouette.isEmpty) {
+  if (enableCoating && !structure.envelope.isEmpty) {
     const coatingHeight = resolveCoatingHeightMm(processor.coating_height_mm);
     const coatingName = "Coating";
     let coatingSlabs: VectorSlab[];
-    if (is5Color || reliefSurfaceSlabs !== null) {
-      const printGridMm = hasSvgDomain ? geometryGridMm : [...preparedGrids][0] ?? null;
-      const surfaceSlabs = reliefSurfaceSlabs ?? [...slabsBySlot.values()].flatMap((entry) => entry.slabs);
-      coatingSlabs = buildFaceUpCoatingSlabs(surfaceSlabs, structure, {
-        layerHeightMm: layerH, coatingHeightMm: coatingHeight, outlineTopMm: backingHeight + numLayers * layerH,
-        scaleFactor, printGridMm, kernel,
+    if (face === "up") {
+      coatingSlabs = buildFaceUpCoatingSlabs([...slabsBySlot.values()].flatMap((entry) => entry.slabs), structure, {
+        layerHeightMm: layerH, coatingHeightMm: coatingHeight, scaleFactor,
+        printGridMm: hasSvgDomain ? geometryGridMm : [...preparedGrids][0] ?? null, kernel,
       });
     } else {
       const coatingSil = structure.inUnits(structure.envelope, scaleFactor);
@@ -806,15 +988,9 @@ export async function buildMesh(
       coatingSlabs = zOffsets.map((zOffset) => ({ geometry: coatingSil, height: coatingHeight, z_offset: zOffset }));
     }
     const coatingMaterial = (processor.coating_material ?? null) as ExportMaterial | null;
-    const matId = Math.max(numChannels, slotNames.length);
-    if (deferredVectorSlabs) {
-      slabsBySlot.set(coatingName, { slabs: coatingSlabs, mat_id: matId, export_material: coatingMaterial });
-    } else {
-      const coatingMesh = buildVectorLayeredVolume(coatingSlabs, { scaleMmPerSvgUnit: scaleFactor, policy: geometryPolicy });
-      meshesBySlot.set(coatingName, {
-        meshes: (coatingMesh !== null ? [coatingMesh] : []) as [Trimesh], mat_id: matId, export_material: coatingMaterial,
-      });
-    }
+    slabsBySlot.set(coatingName, {
+      slabs: coatingSlabs, mat_id: Math.max(numChannels, slotNames.length), export_material: coatingMaterial,
+    });
     previewColors.set(coatingName, coatingMaterial ? [...coatingMaterial.rgb, 255] : [200, 200, 200, 80]);
   }
   stageTimings.coating_s = seconds(start);
@@ -828,18 +1004,18 @@ export async function buildMesh(
   stageTimings.extrude_top_s = seconds(start);
   stageTimings.vector_mesh_rss_after_extrude_top_bytes = 0;
 
-  if (deferredVectorSlabs) {
-    const materializeStart = performance.now();
-    if (hasSvgDomain) {
-      preparePrintSlabs([...slabsBySlot.values()].flatMap((data) => data.slabs) as PrintSlab[], {
-        kernel, mmPerUnit: scaleFactor, gridMm: geometryGridMm,
-      });
-    }
-    meshesBySlot = await materializeMaterialMeshes(slabsBySlot, {
-      scaleFactor, geometryPolicy, context, timings: stageTimings,
+  // Sorted by name, for the error message below.
+  const expectedParts = ["Board", "Coating", "Outline"].filter((name) => (slabsBySlot.get(name)?.slabs.length ?? 0) > 0);
+  const materializeStart = performance.now();
+  if (hasSvgDomain) {
+    preparePrintSlabs([...slabsBySlot.values()].flatMap((data) => data.slabs) as PrintSlab[], {
+      kernel, mmPerUnit: scaleFactor, gridMm: geometryGridMm,
     });
-    stageTimings.materialize_s = seconds(materializeStart);
   }
+  const meshesBySlot = await materializeMaterialMeshes(coalesceUnmergedSlabs(slabsBySlot), {
+    scaleFactor, geometryPolicy, context, timings: stageTimings,
+  });
+  stageTimings.materialize_s = seconds(materializeStart);
 
   // === Stage 8: Assemble scene (sorted by material ID) ===
   start = performance.now();
@@ -861,7 +1037,12 @@ export async function buildMesh(
     combined.visual.faceColors = colorValue;
     combined.metadata.name = name;
     if (exportMaterial) combined.metadata.bambu_material_name = exportMaterial.name;
+    if (name === "Board") combined.metadata.lumina_print_role = "backing";
     scene.addGeometry(combined, name);
+  }
+  const missing = expectedParts.filter((name) => !scene.geometry.has(name));
+  if (missing.length > 0) {
+    throw new ValueError(`Failed to build vector parts: [${missing.map((name) => `'${name}'`).join(", ")}]`);
   }
   stageTimings.assemble_s = seconds(start);
   attachLayeredCoordinateDomain(scene, coordinateDomain);

@@ -113,7 +113,7 @@ describe("vector hue-aware matcher", () => {
       } as Json);
       expect(result[3]).toBe(wanted.status);
       const summary = summarise3mf(await readFileBytes(result[0] as string));
-      expect(threemfDifferences(summary, wanted.threemf, wanted.svg === "gradient" /* drawn by the legacy parser */)).toEqual([]);
+      expect(threemfDifferences(summary, wanted.threemf, false)).toEqual([]);
     }, 300_000);
   }
 });

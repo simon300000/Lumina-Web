@@ -2,7 +2,8 @@
 /**
  * Compares vector_engine/mesh.ts (VectorProcessor.build_mesh) with upstream, using the
  * references of tools/oracle/gen_vector_build_mesh.py (API defaults for an SVG) and
- * gen_vector_build_mesh_options.py (relief, coating, fridge magnets, 5-Color Extended).
+ * gen_vector_build_mesh_options.py (relief, coating, fridge magnets, outline frame, separate backing,
+ * face up, short recipes, 5-Color Extended).
  *
  * Acceptance, fixed before the first comparison (tolerances.json mesh_vertices_mm):
  * - The analysis is read from the fixture; the lumina-svg-core calls are replayed and
@@ -13,14 +14,17 @@
  *   watertight and winding flags are E; the sorted float32 vertices and the index-free
  *   sorted float32 triangles are E; bounds are E as float64.
  * - Volume and area are summed in another order: relative 1e-12.
+ * - The prepared runs and the frame bands of a relief, and the print role of a mesh are E.
  * - The layered coordinate domain and errors (type and message) are E.
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, test } from "vitest";
+import { loadAndValidate } from "../../src/core/heightmap_loader.ts";
+import type { FrameBand } from "../../src/core/outline_backing_policy.ts";
 import { SvgCoordinateDomain, type PrintGridKernel } from "../../src/core/svg_coordinate_domain.ts";
 import { VectorAnalysis, type MatchedShape } from "../../src/core/vector_engine/analysis.ts";
-import { type StructurePlan, buildMesh } from "../../src/core/vector_engine/mesh.ts";
+import { type StructurePlan, buildMesh, prepareReliefRuns, reliefFrameBands } from "../../src/core/vector_engine/mesh.ts";
 import { VectorProcessor } from "../../src/core/vector_engine/processor.ts";
 import { ValueError } from "../../src/engine/errors.ts";
 import { openFileWriter } from "../../src/engine/storage.ts";
@@ -39,11 +43,12 @@ interface Material {
   name: string; mesh_name: string; vertex_count: number; face_count: number;
   sorted_vertices_f32: string; sorted_triangles_f32: string; bounds: number[];
   watertight: boolean; winding: boolean; volume: number; area: number; face_color: number[];
+  print_role: string | null;
 }
 interface Shape { geometry: number; recipe: number[]; print_geometry?: number; svg_print_grid_mm?: number }
 interface Settings {
   svg: string; lut: string; color_mode: string; structure: string; thickness_mm: number;
-  processor: Record<string, unknown>; build: Record<string, unknown>;
+  processor: Record<string, unknown>; build: Record<string, unknown>; merge: boolean;
 }
 interface Case {
   name: string;
@@ -57,7 +62,8 @@ interface Case {
     shape_colors?: number[][];
   };
   calls: Call[];
-  structure_plans: { outline_width_mm: number; body: number; envelope: number; outline: number; mm_per_unit: number }[];
+  prepared?: { shapes: [number, number, [number, [number, number][]][]][]; frame_bands: [number, number, string][] };
+  structure_plans: { outline_width_mm: number; inner_outline_width_mm: number | null; body: number; envelope: number; outline: number; mm_per_unit: number }[];
   materials?: Material[];
   scene_domain?: Record<string, unknown>;
   error?: [string, string];
@@ -133,13 +139,13 @@ function analysisOf(c: Case, pool: g.MaybeGeometry[]): VectorAnalysis {
 /** Replays resolve_structure_plan; inUnits follows VectorStructurePlan.in_units. */
 function replayStructure(c: Case, pool: g.MaybeGeometry[]) {
   let next = 0;
-  const resolve = (_analysis: VectorAnalysis, outlineWidthMm: number): StructurePlan => {
+  const resolve = (_analysis: VectorAnalysis, outlineWidthMm: number, innerOutlineWidthMm: number | null): StructurePlan => {
     const recorded = c.structure_plans[next++]!;
-    expect(outlineWidthMm).toBe(recorded.outline_width_mm);
+    expect([outlineWidthMm, innerOutlineWidthMm]).toEqual([recorded.outline_width_mm, recorded.inner_outline_width_mm]);
     return {
       body: pool[recorded.body]!,
       // resolve_structure_plan returns the body itself as the envelope without an outline.
-      envelope: recorded.outline_width_mm > 0 ? pool[recorded.envelope]! : pool[recorded.body]!,
+      envelope: recorded.outline_width_mm > 0 || (recorded.inner_outline_width_mm ?? 0) > 0 ? pool[recorded.envelope]! : pool[recorded.body]!,
       outline: pool[recorded.outline]!,
       inUnits: (geometry, mmPerUnit) => {
         if (recorded.mm_per_unit === mmPerUnit) return geometry;
@@ -186,6 +192,7 @@ function describeMesh(name: string, mesh: Trimesh): Omit<Material, "volume" | "a
     volume: ops.meshVolume(mesh),
     area: ops.meshArea(mesh),
     face_color: [...mesh.visual.faceColors.subarray(0, 4)],
+    print_role: (mesh.metadata.lumina_print_role as string | undefined) ?? null,
   };
 }
 
@@ -202,17 +209,33 @@ async function check(c: Case, directory: string, replayPlan = true): Promise<voi
       enable_coating: enableCoating, coating_height_mm: enableCoating ? 0.08 : 0.0,
       coating_material: enableCoating ? COATING : null, enable_outline: Boolean(extra.enable_outline),
       outline_width_mm: Number(extra.outline_width_mm ?? 2.0), auto_dynamic_range: false,
-      _merge_backing_into_material: true,
+      inner_outline_width_mm: extra.inner_outline_width_mm ?? null, face_orientation: extra.face_orientation ?? null,
+      _merge_backing_into_material: settings?.merge ?? true,
     });
     const build = settings?.build ?? {};
     const { kernel, used } = replayKernel(c.calls);
     const structure = replayStructure(c, pool);
+    let frameBands: readonly FrameBand[] | null = null;
+    if (c.prepared) {
+      const shapes = await prepareReliefRuns(analysis.matched_shapes, {
+        numLayers: analysis.num_layers, layerH: 0.08, numChannels: analysis.num_channels,
+        scaleFactor: analysis.scale_factor, defaultHeightMm: settings!.thickness_mm, heightMode: build.height_mode,
+        heightmapMaxHeight: build.heightmap_max_height, bbox: analysis.bbox,
+        heightmapGray: (await loadAndValidate(HEIGHTMAP)).grayscale,
+      });
+      analysis.matched_shapes = shapes;
+      frameBands = reliefFrameBands(shapes, analysis.slot_names.length, { through: false });
+      expect(shapes.map((item) => [item.relief_layers, item.relief_backing_layers, [...item.relief_runs]])).toEqual(c.prepared.shapes);
+      expect(frameBands.map((band) => [band.start, band.stop, band.owner])).toEqual(c.prepared.frame_bands);
+    }
     let scene;
     try {
       scene = await buildMesh(processor, analysis, settings?.thickness_mm ?? 1.2, {
         structureMode: settings?.structure ?? "Double-sided", backingColorId: 0, enableRelief: build.enable_relief ?? null,
         heightMode: build.height_mode ?? null, colorHeightMap: (build.color_height_map ?? null) as Record<string, unknown> | null,
         heightmapPath: build.heightmap_path ? HEIGHTMAP : null, heightmapMaxHeight: build.heightmap_max_height ?? null,
+        separateBacking: Boolean(build.separate_backing), outlineThroughBacking: Boolean(build.outline_through_backing),
+        splitBacking: Boolean(build.split_backing), frameBands,
         kernel, ...(replayPlan ? { resolveStructurePlan: structure.resolve } : {}),
       });
     } catch (error) {
@@ -238,9 +261,9 @@ async function check(c: Case, directory: string, replayPlan = true): Promise<voi
     };
     const pick = (m: Material) => {
       const { name, mesh_name, vertex_count, face_count, sorted_vertices_f32, sorted_triangles_f32, bounds,
-        watertight, winding, face_color } = m;
+        watertight, winding, face_color, print_role } = m;
       return exact({ name, mesh_name, vertex_count, face_count, sorted_vertices_f32, sorted_triangles_f32, bounds,
-        watertight, winding, face_color, volume: 0, area: 0 });
+        watertight, winding, face_color, print_role, volume: 0, area: 0 });
     };
     expect(actual.map(pick)).toEqual(expected.map(pick));
     actual.forEach((m, i) => {
@@ -255,7 +278,7 @@ describe.each(fixture.cases)("$name", (c) => {
 });
 
 describe.each(optionsFixture.cases)("$name", (c) => {
-  test("build_mesh with relief, coating or fridge magnets", () => check(c, optionsRoot));
-  test("build_mesh with relief, coating or fridge magnets and vector_structure.resolveStructurePlan", () =>
+  test("build_mesh with these options", () => check(c, optionsRoot));
+  test("build_mesh with these options and vector_structure.resolveStructurePlan", () =>
     check(c, optionsRoot, false));
 });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** Gradients of the legacy SVG parser: they become shapes with one color each. */
@@ -8,8 +8,9 @@ import { MemoryError, PyTypeError, ValueError } from "../../engine/errors.ts";
 import type { Element } from "../../lib/element_tree.ts";
 import { pyFloatFromString, pyInt, pyLower, pyStrip } from "../../lib/py_builtins.ts";
 import { Color, max } from "../../lib/svgelements/index.ts";
-import { type Geometry, Polygon, unionAll } from "../../wasm/geos.ts";
+import { type Geometry, Polygon } from "../../wasm/geos.ts";
 import { CHAIN_APPROX_SIMPLE, type OpenCV, RETR_EXTERNAL } from "../../wasm/opencv.ts";
+import { safeUnionGeometries } from "../vector_structure.ts";
 import { type Matrix3, identity, parseSvgTransform, transformPoint } from "./legacy_matrix.ts";
 import { type Rgb, colorRgb } from "./legacy_style.ts";
 import { WS, checkStack, isException, linspace01, truncate } from "./legacy_support.ts";
@@ -333,7 +334,7 @@ export function flattenGradient(
 ): { poly: Geometry; color: Rgb }[] {
   const { stops } = gradient;
   if (stops.length === 0 || polygons.length === 0) return [];
-  const shape = unionAll(polygons);
+  const shape = safeUnionGeometries(polygons, { context: "gradient_subpaths", polygonalOnly: true });
   if (shape.isEmpty) return [];
   const area = gradientArea(shape);
   if (area === null) return [];

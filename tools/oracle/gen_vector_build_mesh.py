@@ -30,7 +30,9 @@ import lumina_svg_core
 import numpy as np
 import shapely
 import trimesh
-from oracle_common import FIXTURES, ROOT, UPSTREAM, array_digest, deterministic, save_json, save_npz, write_manifest
+from oracle_common import (
+    FIXTURES, ROOT, UPSTREAM, array_digest, deterministic, save_json, save_npz, use_python_vector_mesher, write_manifest,
+)
 
 from core.layered_coordinate_domain import LAYERED_COORDINATE_DOMAIN_KEY
 from core.svg_coordinate_domain import PRINT_GRID_KEY, SvgCoordinateDomain
@@ -89,13 +91,15 @@ structures: list[dict] = []
 _resolve_structure_plan = core.vector_engine.resolve_structure_plan
 
 
-def recorded_structure(analysis, outline_width_mm=0.0):
-    plan = _resolve_structure_plan(analysis, outline_width_mm)
-    structures.append({"outline_width_mm": float(outline_width_mm), "plan": plan})
+def recorded_structure(analysis, outline_width_mm=0.0, inner_outline_width_mm=None):
+    plan = _resolve_structure_plan(analysis, outline_width_mm, inner_outline_width_mm)
+    structures.append({"outline_width_mm": float(outline_width_mm), "inner_outline_width_mm": inner_outline_width_mm,
+                       "plan": plan})
     return plan
 
 
 core.vector_engine.resolve_structure_plan = recorded_structure
+use_python_vector_mesher()
 
 # svg_coordinate_domain imports these names inside its functions.
 lumina_svg_core.project_regions_to_grid = recorded("project", lumina_svg_core.project_regions_to_grid)
@@ -130,6 +134,7 @@ def describe(name: str, mesh) -> dict:
         "volume": float(mesh.volume), "area": float(mesh.area),
         "face_color": np.asarray(mesh.visual.face_colors[0]).tolist() if len(faces) else None,
         "metadata": mesh.metadata.get("vector_layer_geometry"),
+        "print_role": mesh.metadata.get("lumina_print_role"),
     }
 
 
@@ -200,7 +205,7 @@ def run_case(name: str, path) -> dict:
         recording = False
     case["calls"] = list(calls)
     case["structure_plans"] = [{
-        "outline_width_mm": item["outline_width_mm"],
+        "outline_width_mm": item["outline_width_mm"], "inner_outline_width_mm": item["inner_outline_width_mm"],
         "body": pool.add(item["plan"].body), "envelope": pool.add(item["plan"].envelope),
         "outline": pool.add(item["plan"].outline), "mm_per_unit": float(item["plan"].mm_per_unit),
         "precision_grid": float(item["plan"].precision_grid),

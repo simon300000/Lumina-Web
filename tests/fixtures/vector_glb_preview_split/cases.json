@@ -1,0 +1,1028 @@
+{
+ "inputs": {
+  "lut": "tests/fixtures/common/luts/rybw4.npy",
+  "color_mode": "4-Color (RYBW)",
+  "target_width_mm": 60,
+  "quantize_colors": 48
+ },
+ "cases": [
+  {
+   "name": "basic_shapes",
+   "preview_status": "[OK] Preview (600x400px, 5 colors) | Click image to place loop",
+   "fallbacks": [
+    "incomplete_coverage"
+   ],
+   "render_inputs": {
+    "backing_rgba": [
+     255,
+     255,
+     255,
+     255
+    ],
+    "backing_thickness_mm": 1.6,
+    "max_color_groups": 128
+   },
+   "parts": null
+  },
+  {
+   "name": "occlusion",
+   "preview_status": "[OK] Preview (600x600px, 4 colors) | Click image to place loop",
+   "fallbacks": [
+    "incomplete_coverage"
+   ],
+   "render_inputs": {
+    "backing_rgba": [
+     255,
+     255,
+     255,
+     255
+    ],
+    "backing_thickness_mm": 1.6,
+    "max_color_groups": 128
+   },
+   "parts": null
+  },
+  {
+   "name": "holes",
+   "preview_status": "[OK] Preview (600x300px, 2 colors) | Click image to place loop",
+   "fallbacks": [],
+   "render_inputs": {
+    "backing_rgba": [
+     255,
+     255,
+     255,
+     255
+    ],
+    "backing_thickness_mm": 1.6,
+    "max_color_groups": 128
+   },
+   "parts": [
+    {
+     "source_name": "color_0a141e",
+     "export_name": "color_0a141e",
+     "role": "color",
+     "rgba": [
+      10,
+      20,
+      30,
+      255
+     ],
+     "is_recolorable": true,
+     "height_key": "e02e40",
+     "extrusions": [
+      [
+       0.0,
+       0.08,
+       1
+      ],
+      [
+       0.0,
+       0.08,
+       1
+      ]
+     ]
+    },
+    {
+     "source_name": "color_4b54bd",
+     "export_name": "color_4b54bd",
+     "role": "color",
+     "rgba": [
+      75,
+      84,
+      189,
+      255
+     ],
+     "is_recolorable": true,
+     "height_key": "4b54bd",
+     "extrusions": [
+      [
+       0.0,
+       0.08,
+       1
+      ],
+      [
+       0.0,
+       0.08,
+       1
+      ]
+     ]
+    },
+    {
+     "source_name": "Board",
+     "export_name": "backing_plate",
+     "role": "backing",
+     "rgba": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "is_recolorable": false,
+     "height_key": null,
+     "extrusions": [
+      [
+       0.0,
+       1.6,
+       1
+      ]
+     ]
+    },
+    {
+     "source_name": "preview_canvas_bounds",
+     "export_name": "preview_canvas_bounds",
+     "role": "auxiliary",
+     "rgba": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "is_recolorable": false,
+     "height_key": null,
+     "extrusions": []
+    }
+   ],
+   "glb": {
+    "asset": {
+     "version": "2.0",
+     "generator": "https://github.com/mikedh/trimesh"
+    },
+    "extensionsUsed": [
+     "KHR_mesh_quantization"
+    ],
+    "extensionsRequired": null,
+    "scene": 0,
+    "scenes": [
+     {
+      "nodes": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "name": "color_0a141e",
+      "mesh": 0,
+      "matrix": null,
+      "translation": [
+       2.0,
+       2.0,
+       0.0
+      ],
+      "rotation": null,
+      "scale": [
+       26.0,
+       26.0,
+       0.07999999821186066
+      ],
+      "children": null,
+      "extras": null
+     },
+     {
+      "name": "color_4b54bd",
+      "mesh": 1,
+      "matrix": null,
+      "translation": [
+       32.0,
+       2.0,
+       0.0
+      ],
+      "rotation": null,
+      "scale": [
+       26.0,
+       26.0,
+       0.07999999821186066
+      ],
+      "children": null,
+      "extras": null
+     },
+     {
+      "name": "backing_plate",
+      "mesh": 2,
+      "matrix": null,
+      "translation": [
+       1.850000023841858,
+       1.850000023841858,
+       0.0
+      ],
+      "rotation": null,
+      "scale": [
+       56.30000150203705,
+       26.299999594688416,
+       1.600000023841858
+      ],
+      "children": null,
+      "extras": null
+     },
+     {
+      "name": "preview_canvas_bounds",
+      "mesh": 3,
+      "matrix": null,
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "children": null,
+      "extras": null
+     }
+    ],
+    "meshes": [
+     {
+      "name": "color_0a141e",
+      "primitives": [
+       {
+        "mode": 4,
+        "attributes": {
+         "POSITION": {
+          "count": 24,
+          "componentType": 5123,
+          "type": "VEC3",
+          "normalized": true,
+          "min": [
+           0,
+           0,
+           0
+          ],
+          "max": [
+           65535,
+           65535,
+           65535
+          ]
+         }
+        },
+        "indices": {
+         "count": 132,
+         "componentType": 5123,
+         "type": "SCALAR",
+         "normalized": null,
+         "min": [
+          0
+         ],
+         "max": [
+          23
+         ]
+        },
+        "material": 0,
+        "extras": null
+       }
+      ],
+      "extras": {
+       "height_key": "e02e40"
+      }
+     },
+     {
+      "name": "color_4b54bd",
+      "primitives": [
+       {
+        "mode": 4,
+        "attributes": {
+         "POSITION": {
+          "count": 24,
+          "componentType": 5123,
+          "type": "VEC3",
+          "normalized": true,
+          "min": [
+           0,
+           0,
+           0
+          ],
+          "max": [
+           65535,
+           65535,
+           65535
+          ]
+         }
+        },
+        "indices": {
+         "count": 132,
+         "componentType": 5123,
+         "type": "SCALAR",
+         "normalized": null,
+         "min": [
+          0
+         ],
+         "max": [
+          23
+         ]
+        },
+        "material": 1,
+        "extras": null
+       }
+      ],
+      "extras": {
+       "height_key": "4b54bd"
+      }
+     },
+     {
+      "name": "backing_plate",
+      "primitives": [
+       {
+        "mode": 4,
+        "attributes": {
+         "POSITION": {
+          "count": 48,
+          "componentType": 5123,
+          "type": "VEC3",
+          "normalized": true,
+          "min": [
+           0,
+           0,
+           0
+          ],
+          "max": [
+           65535,
+           65535,
+           65535
+          ]
+         }
+        },
+        "indices": {
+         "count": 264,
+         "componentType": 5123,
+         "type": "SCALAR",
+         "normalized": null,
+         "min": [
+          0
+         ],
+         "max": [
+          47
+         ]
+        },
+        "material": 2,
+        "extras": null
+       }
+      ],
+      "extras": {}
+     },
+     {
+      "name": "preview_canvas_bounds",
+      "primitives": [
+       {
+        "mode": 4,
+        "attributes": {
+         "POSITION": {
+          "count": 4,
+          "componentType": 5126,
+          "type": "VEC3",
+          "normalized": null,
+          "min": [
+           0.0,
+           0.0,
+           0.0
+          ],
+          "max": [
+           60.0,
+           30.0,
+           0.0
+          ]
+         }
+        },
+        "indices": {
+         "count": 6,
+         "componentType": 5123,
+         "type": "SCALAR",
+         "normalized": null,
+         "min": [
+          0
+         ],
+         "max": [
+          3
+         ]
+        },
+        "material": 3,
+        "extras": null
+       }
+      ],
+      "extras": {}
+     }
+    ],
+    "materials": [
+     {
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.0392156862745098,
+        0.0784313725490196,
+        0.11764705882352941,
+        1.0
+       ]
+      },
+      "name": "color_0a141e_material",
+      "doubleSided": false
+     },
+     {
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.29411764705882354,
+        0.32941176470588235,
+        0.7411764705882353,
+        1.0
+       ]
+      },
+      "name": "color_4b54bd_material",
+      "doubleSided": false
+     },
+     {
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ]
+      },
+      "name": "backing_plate_material",
+      "doubleSided": false
+     },
+     {
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "name": "preview_canvas_bounds_material",
+      "doubleSided": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "touching",
+   "preview_status": "[OK] Preview (600x600px, 4 colors) | Click image to place loop",
+   "fallbacks": [],
+   "render_inputs": {
+    "backing_rgba": [
+     255,
+     255,
+     255,
+     255
+    ],
+    "backing_thickness_mm": 1.6,
+    "max_color_groups": 128
+   },
+   "parts": [
+    {
+     "source_name": "color_0a141e",
+     "export_name": "color_0a141e",
+     "role": "color",
+     "rgba": [
+      10,
+      20,
+      30,
+      255
+     ],
+     "is_recolorable": true,
+     "height_key": "e02e40",
+     "extrusions": [
+      [
+       0.0,
+       0.08,
+       1
+      ]
+     ]
+    },
+    {
+     "source_name": "color_4b54bd",
+     "export_name": "color_4b54bd",
+     "role": "color",
+     "rgba": [
+      75,
+      84,
+      189,
+      255
+     ],
+     "is_recolorable": true,
+     "height_key": "4b54bd",
+     "extrusions": [
+      [
+       0.0,
+       0.08,
+       1
+      ]
+     ]
+    },
+    {
+     "source_name": "color_fcdd3c",
+     "export_name": "color_fcdd3c",
+     "role": "color",
+     "rgba": [
+      252,
+      221,
+      60,
+      255
+     ],
+     "is_recolorable": true,
+     "height_key": "fcdd3c",
+     "extrusions": [
+      [
+       0.0,
+       0.08,
+       1
+      ]
+     ]
+    },
+    {
+     "source_name": "color_0a141e_1",
+     "export_name": "color_0a141e_1",
+     "role": "color",
+     "rgba": [
+      10,
+      20,
+      30,
+      255
+     ],
+     "is_recolorable": true,
+     "height_key": "89ab7a",
+     "extrusions": [
+      [
+       0.0,
+       0.08,
+       1
+      ]
+     ]
+    },
+    {
+     "source_name": "Board",
+     "export_name": "backing_plate",
+     "role": "backing",
+     "rgba": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "is_recolorable": false,
+     "height_key": null,
+     "extrusions": [
+      [
+       0.0,
+       1.6,
+       1
+      ]
+     ]
+    },
+    {
+     "source_name": "preview_canvas_bounds",
+     "export_name": "preview_canvas_bounds",
+     "role": "auxiliary",
+     "rgba": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "is_recolorable": false,
+     "height_key": null,
+     "extrusions": []
+    }
+   ],
+   "glb": {
+    "asset": {
+     "version": "2.0",
+     "generator": "https://github.com/mikedh/trimesh"
+    },
+    "extensionsUsed": [
+     "KHR_mesh_quantization"
+    ],
+    "extensionsRequired": null,
+    "scene": 0,
+    "scenes": [
+     {
+      "nodes": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ],
+    "nodes": [
+     {
+      "name": "color_0a141e",
+      "mesh": 0,
+      "matrix": null,
+      "translation": [
+       4.0,
+       30.0,
+       0.0
+      ],
+      "rotation": null,
+      "scale": [
+       26.0,
+       26.0,
+       0.07999999821186066
+      ],
+      "children": null,
+      "extras": null
+     },
+     {
+      "name": "color_4b54bd",
+      "mesh": 1,
+      "matrix": null,
+      "translation": [
+       30.0,
+       30.0,
+       0.0
+      ],
+      "rotation": null,
+      "scale": [
+       26.0,
+       26.0,
+       0.07999999821186066
+      ],
+      "children": null,
+      "extras": null
+     },
+     {
+      "name": "color_fcdd3c",
+      "mesh": 2,
+      "matrix": null,
+      "translation": [
+       30.0,
+       4.0,
+       0.0
+      ],
+      "rotation": null,
+      "scale": [
+       26.0,
+       26.0,
+       0.07999999821186066
+      ],
+      "children": null,
+      "extras": null
+     },
+     {
+      "name": "color_0a141e_1",
+      "mesh": 3,
+      "matrix": null,
+      "translation": [
+       4.0,
+       4.0,
+       0.0
+      ],
+      "rotation": null,
+      "scale": [
+       25.959999084472656,
+       25.959999084472656,
+       0.07999999821186066
+      ],
+      "children": null,
+      "extras": null
+     },
+     {
+      "name": "backing_plate",
+      "mesh": 4,
+      "matrix": null,
+      "translation": [
+       3.700000047683716,
+       3.700000047683716,
+       0.0
+      ],
+      "rotation": null,
+      "scale": [
+       52.59999918937683,
+       52.59999918937683,
+       1.600000023841858
+      ],
+      "children": null,
+      "extras": null
+     },
+     {
+      "name": "preview_canvas_bounds",
+      "mesh": 5,
+      "matrix": null,
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "children": null,
+      "extras": null
+     }
+    ],
+    "meshes": [
+     {
+      "name": "color_0a141e",
+      "primitives": [
+       {
+        "mode": 4,
+        "attributes": {
+         "POSITION": {
+          "count": 8,
+          "componentType": 5123,
+          "type": "VEC3",
+          "normalized": true,
+          "min": [
+           0,
+           0,
+           0
+          ],
+          "max": [
+           65535,
+           65535,
+           65535
+          ]
+         }
+        },
+        "indices": {
+         "count": 36,
+         "componentType": 5123,
+         "type": "SCALAR",
+         "normalized": null,
+         "min": [
+          0
+         ],
+         "max": [
+          7
+         ]
+        },
+        "material": 0,
+        "extras": null
+       }
+      ],
+      "extras": {
+       "height_key": "e02e40"
+      }
+     },
+     {
+      "name": "color_4b54bd",
+      "primitives": [
+       {
+        "mode": 4,
+        "attributes": {
+         "POSITION": {
+          "count": 8,
+          "componentType": 5123,
+          "type": "VEC3",
+          "normalized": true,
+          "min": [
+           0,
+           0,
+           0
+          ],
+          "max": [
+           65535,
+           65535,
+           65535
+          ]
+         }
+        },
+        "indices": {
+         "count": 36,
+         "componentType": 5123,
+         "type": "SCALAR",
+         "normalized": null,
+         "min": [
+          0
+         ],
+         "max": [
+          7
+         ]
+        },
+        "material": 1,
+        "extras": null
+       }
+      ],
+      "extras": {
+       "height_key": "4b54bd"
+      }
+     },
+     {
+      "name": "color_fcdd3c",
+      "primitives": [
+       {
+        "mode": 4,
+        "attributes": {
+         "POSITION": {
+          "count": 8,
+          "componentType": 5123,
+          "type": "VEC3",
+          "normalized": true,
+          "min": [
+           0,
+           0,
+           0
+          ],
+          "max": [
+           65535,
+           65535,
+           65535
+          ]
+         }
+        },
+        "indices": {
+         "count": 36,
+         "componentType": 5123,
+         "type": "SCALAR",
+         "normalized": null,
+         "min": [
+          0
+         ],
+         "max": [
+          7
+         ]
+        },
+        "material": 2,
+        "extras": null
+       }
+      ],
+      "extras": {
+       "height_key": "fcdd3c"
+      }
+     },
+     {
+      "name": "color_0a141e_1",
+      "primitives": [
+       {
+        "mode": 4,
+        "attributes": {
+         "POSITION": {
+          "count": 8,
+          "componentType": 5123,
+          "type": "VEC3",
+          "normalized": true,
+          "min": [
+           0,
+           0,
+           0
+          ],
+          "max": [
+           65535,
+           65535,
+           65535
+          ]
+         }
+        },
+        "indices": {
+         "count": 36,
+         "componentType": 5123,
+         "type": "SCALAR",
+         "normalized": null,
+         "min": [
+          0
+         ],
+         "max": [
+          7
+         ]
+        },
+        "material": 0,
+        "extras": null
+       }
+      ],
+      "extras": {
+       "height_key": "89ab7a"
+      }
+     },
+     {
+      "name": "backing_plate",
+      "primitives": [
+       {
+        "mode": 4,
+        "attributes": {
+         "POSITION": {
+          "count": 8,
+          "componentType": 5123,
+          "type": "VEC3",
+          "normalized": true,
+          "min": [
+           0,
+           0,
+           0
+          ],
+          "max": [
+           65535,
+           65535,
+           65535
+          ]
+         }
+        },
+        "indices": {
+         "count": 36,
+         "componentType": 5123,
+         "type": "SCALAR",
+         "normalized": null,
+         "min": [
+          0
+         ],
+         "max": [
+          7
+         ]
+        },
+        "material": 3,
+        "extras": null
+       }
+      ],
+      "extras": {}
+     },
+     {
+      "name": "preview_canvas_bounds",
+      "primitives": [
+       {
+        "mode": 4,
+        "attributes": {
+         "POSITION": {
+          "count": 4,
+          "componentType": 5126,
+          "type": "VEC3",
+          "normalized": null,
+          "min": [
+           0.0,
+           0.0,
+           0.0
+          ],
+          "max": [
+           60.0,
+           60.0,
+           0.0
+          ]
+         }
+        },
+        "indices": {
+         "count": 6,
+         "componentType": 5123,
+         "type": "SCALAR",
+         "normalized": null,
+         "min": [
+          0
+         ],
+         "max": [
+          3
+         ]
+        },
+        "material": 4,
+        "extras": null
+       }
+      ],
+      "extras": {}
+     }
+    ],
+    "materials": [
+     {
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.0392156862745098,
+        0.0784313725490196,
+        0.11764705882352941,
+        1.0
+       ]
+      },
+      "name": "color_0a141e_material",
+      "doubleSided": false
+     },
+     {
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.29411764705882354,
+        0.32941176470588235,
+        0.7411764705882353,
+        1.0
+       ]
+      },
+      "name": "color_4b54bd_material",
+      "doubleSided": false
+     },
+     {
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.9882352941176471,
+        0.8666666666666667,
+        0.23529411764705882,
+        1.0
+       ]
+      },
+      "name": "color_fcdd3c_material",
+      "doubleSided": false
+     },
+     {
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ]
+      },
+      "name": "backing_plate_material",
+      "doubleSided": false
+     },
+     {
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "name": "preview_canvas_bounds_material",
+      "doubleSided": false
+     }
+    ]
+   }
+  }
+ ]
+}

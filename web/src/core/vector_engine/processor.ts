@@ -219,6 +219,12 @@ export class VectorProcessor implements LegacyProcessor {
   enable_outline = false;
   /** mesh */
   outline_width_mm = 0.0;
+  /** mesh: the outline width in holes. null: the same as outline_width_mm. */
+  inner_outline_width_mm: number | null = null;
+  /** mesh: "lut" or "material_archive". */
+  material_source: string;
+  /** mesh: "up" prints a single-sided model with its face up. */
+  face_orientation: string | null = null;
   expand_stroke_to_fill = false;
   svg_hole_compensation_enabled = false;
   svg_hole_max_area_mm2 = 0.5;
@@ -250,6 +256,8 @@ export class VectorProcessor implements LegacyProcessor {
   private constructor(colorMode: string, imgProcessor: VectorColorMatcher) {
     this.color_mode = colorMode;
     this.img_processor = imgProcessor;
+    // Only the matcher of a material archive brings its own colour system.
+    this.material_source = (imgProcessor.color_conf ?? null) !== null ? "material_archive" : "lut";
   }
 
   /** `from_img_processor`: wraps a prepared colour matcher (LUT or material archive). */
