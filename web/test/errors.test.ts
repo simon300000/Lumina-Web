@@ -196,6 +196,8 @@ describe("error types", () => {
   it("recognises failed memory allocation but not other range errors", () => {
     expect(isMemoryError(new RangeError("Array buffer allocation failed"))).toBe(true);
     expect(isMemoryError(new Error("Aborted(OOM)"))).toBe(true);
+    expect(isMemoryError(new RangeError("invalid array length"))).toBe(true); // Firefox
+    expect(isMemoryError(new RangeError("Invalid array length"))).toBe(false);
     expect(isMemoryError(new RangeError("Maximum call stack size exceeded"))).toBe(false);
     expect(isMemoryError(new ValueError("invalid buffer"))).toBe(false);
   });
