@@ -5490,12 +5490,12 @@
    "images": [
     {
      "filename": "preview_reset.png",
-     "mode": "RGB",
+     "mode": "RGBA",
      "size": [
       8,
       6
      ],
-     "rgba_sha256": "d80cf85d7b390f3d6a55d81f55baf7f9ab45e3a0ae62aefa7a18a0eaebac5ef2"
+     "rgba_sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
     }
    ],
    "state": {
@@ -5948,7 +5948,7 @@
        8,
        4
       ],
-      "sha256": "f9798ce4febe92693355924ddf9312100d55e91df6b02f579fe2bb32db36ab0b"
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
      },
      "color_palette": [
       {
@@ -6034,12 +6034,12 @@
    "images": [
     {
      "filename": "preview_reset.png",
-     "mode": "RGB",
+     "mode": "RGBA",
      "size": [
       8,
       6
      ],
-     "rgba_sha256": "d80cf85d7b390f3d6a55d81f55baf7f9ab45e3a0ae62aefa7a18a0eaebac5ef2"
+     "rgba_sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
     }
    ],
    "state": {
@@ -6518,7 +6518,7 @@
        8,
        4
       ],
-      "sha256": "f9798ce4febe92693355924ddf9312100d55e91df6b02f579fe2bb32db36ab0b"
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
      },
      "color_palette": [
       {
@@ -11456,12 +11456,12 @@
    "images": [
     {
      "filename": "preview_reset.png",
-     "mode": "RGB",
+     "mode": "RGBA",
      "size": [
       8,
       6
      ],
-     "rgba_sha256": "d80cf85d7b390f3d6a55d81f55baf7f9ab45e3a0ae62aefa7a18a0eaebac5ef2"
+     "rgba_sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
     }
    ],
    "state": {
@@ -11914,7 +11914,7 @@
        8,
        4
       ],
-      "sha256": "f9798ce4febe92693355924ddf9312100d55e91df6b02f579fe2bb32db36ab0b"
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
      },
      "color_palette": [
       {
@@ -11999,12 +11999,12 @@
    "images": [
     {
      "filename": "preview_reset.png",
-     "mode": "RGB",
+     "mode": "RGBA",
      "size": [
       8,
       6
      ],
-     "rgba_sha256": "d80cf85d7b390f3d6a55d81f55baf7f9ab45e3a0ae62aefa7a18a0eaebac5ef2"
+     "rgba_sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
     }
    ],
    "state": {
@@ -12483,7 +12483,7 @@
        8,
        4
       ],
-      "sha256": "f9798ce4febe92693355924ddf9312100d55e91df6b02f579fe2bb32db36ab0b"
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
      },
      "color_palette": [
       {
@@ -13141,7 +13141,12 @@
    "session": "lut",
    "status": 500,
    "response": {
-    "detail": "Color replacement failed. Check the server log for details."
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "preview",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
    },
    "images": [],
    "state": {
@@ -13710,7 +13715,12 @@
    "session": "lut",
    "status": 500,
    "response": {
-    "detail": "Color replacement failed. Check the server log for details."
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "preview",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
    },
    "images": [],
    "state": {
@@ -14865,9 +14875,14 @@
     "replacement_color": "#00ff00"
    },
    "session": "missing",
-   "status": 404,
+   "status": 409,
    "response": {
-    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data has expired. Run preview again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": null
@@ -14882,7 +14897,12 @@
    "session": "empty",
    "status": 409,
    "response": {
-    "detail": "Preview data is unavailable. Re-run preview and try again."
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data is unavailable. Re-run preview and try again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": null
@@ -14896,7 +14916,12 @@
    "session": "empty",
    "status": 409,
    "response": {
-    "detail": "Preview data is unavailable. Re-run preview and try again."
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data is unavailable. Re-run preview and try again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": null
@@ -14908,7 +14933,12 @@
    "session": "empty",
    "status": 409,
    "response": {
-    "detail": "Preview data is unavailable. Re-run preview and try again."
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data is unavailable. Re-run preview and try again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": null
@@ -14920,7 +14950,12 @@
    "session": "empty",
    "status": 409,
    "response": {
-    "detail": "Preview data is unavailable. Re-run preview and try again."
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data is unavailable. Re-run preview and try again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": null

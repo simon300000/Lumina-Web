@@ -1282,9 +1282,14 @@
     "y": 0
    },
    "session": "missing",
-   "status": 404,
+   "status": 409,
    "response": {
-    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data has expired. Run preview again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": {
@@ -1312,7 +1317,12 @@
    "session": "empty",
    "status": 409,
    "response": {
-    "detail": "Preview data is unavailable. Re-run preview and try again."
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data is unavailable. Re-run preview and try again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": {
@@ -1599,7 +1609,12 @@
    "session": "main",
    "status": 409,
    "response": {
-    "detail": "Gradient region data is unavailable: gradient_region_id_map is missing. Re-run preview and try again."
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Gradient region data is unavailable: gradient_region_id_map is missing. Re-run preview and try again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": {
@@ -2024,7 +2039,12 @@
    "session": "empty",
    "status": 409,
    "response": {
-    "detail": "Preview data is unavailable. Re-run preview and try again."
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data is unavailable. Re-run preview and try again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": {
@@ -2117,9 +2137,14 @@
    "path": "/api/convert/selection/{sid}",
    "body": null,
    "session": "missing",
-   "status": 404,
+   "status": 409,
    "response": {
-    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data has expired. Run preview again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": {
@@ -8211,9 +8236,14 @@
     "action": "clear"
    },
    "session": "missing",
-   "status": 404,
+   "status": 409,
    "response": {
-    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data has expired. Run preview again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": {

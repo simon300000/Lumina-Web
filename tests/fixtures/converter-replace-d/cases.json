@@ -1198,9 +1198,557 @@
   ],
   "material_backing_material_index": 1
  },
+ "backing_fields": {
+  "selected_materials": [
+   "PLA Red",
+   "PLA White"
+  ],
+  "material_backing_material_dir_name": "own ids",
+  "material_backing_material_index": 2
+ },
+ "resolved": [
+  {
+   "session": "lut",
+   "recipe_overrides": null,
+   "result": [
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      1
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5
+    },
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      2,
+      0,
+      1,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5,
+     "virtual_materials": [
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      }
+     ]
+    },
+    {
+     "region_id": "region-2:#ff0000:4:0,0,2,2",
+     "recipe": [
+      1,
+      0,
+      1
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 7
+    },
+    {
+     "region_id": "region-5:#0000ff:4:2,0,2,2",
+     "recipe": [
+      5,
+      0,
+      4,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 7,
+     "virtual_materials": [
+      {
+       "name": "Coral",
+       "hex": "#ff7f50"
+      },
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "session": "lut",
+   "recipe_overrides": [],
+   "result": [
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      1
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5
+    },
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      2,
+      0,
+      1,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5,
+     "virtual_materials": [
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      }
+     ]
+    },
+    {
+     "region_id": "region-2:#ff0000:4:0,0,2,2",
+     "recipe": [
+      1,
+      0,
+      1
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 7
+    },
+    {
+     "region_id": "region-5:#0000ff:4:2,0,2,2",
+     "recipe": [
+      5,
+      0,
+      4,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 7,
+     "virtual_materials": [
+      {
+       "name": "Coral",
+       "hex": "#ff7f50"
+      },
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "session": "lut",
+   "recipe_overrides": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      4,
+      0,
+      5,
+      1,
+      0
+     ]
+    }
+   ],
+   "result": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      4,
+      0,
+      5,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "virtual_materials": [
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      },
+      {
+       "name": "Coral",
+       "hex": "#FF7F50"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "session": "lut",
+   "recipe_overrides": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "result": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom"
+    }
+   ]
+  },
+  {
+   "session": "archive",
+   "recipe_overrides": null,
+   "result": [
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      1
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5
+    },
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      2,
+      0,
+      1,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5,
+     "virtual_materials": [
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      }
+     ]
+    },
+    {
+     "region_id": "region-2:#ff0000:4:0,0,2,2",
+     "recipe": [
+      1,
+      0,
+      1
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 7
+    }
+   ]
+  },
+  {
+   "session": "archive",
+   "recipe_overrides": [],
+   "result": [
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      1
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5
+    },
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      2,
+      0,
+      1,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5,
+     "virtual_materials": [
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      }
+     ]
+    },
+    {
+     "region_id": "region-2:#ff0000:4:0,0,2,2",
+     "recipe": [
+      1,
+      0,
+      1
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 7
+    }
+   ]
+  },
+  {
+   "session": "archive",
+   "recipe_overrides": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      2,
+      0,
+      3,
+      1,
+      0
+     ]
+    }
+   ],
+   "result": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      2,
+      0,
+      3,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "virtual_materials": [
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      },
+      {
+       "name": "Virtual_1",
+       "hex": "#808080"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "session": "archive",
+   "recipe_overrides": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "result": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom"
+    }
+   ]
+  },
+  {
+   "session": "backing",
+   "recipe_overrides": null,
+   "result": [
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      1
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5
+    },
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      2,
+      0,
+      1,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5,
+     "virtual_materials": [
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      }
+     ]
+    },
+    {
+     "region_id": "region-2:#ff0000:4:0,0,2,2",
+     "recipe": [
+      1,
+      2,
+      3
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5,
+     "virtual_materials": [
+      {
+       "name": "Coral",
+       "hex": "#ff7f50"
+      },
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "session": "backing",
+   "recipe_overrides": [],
+   "result": [
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      1
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5
+    },
+    {
+     "region_id": "region-0:#ff0000:4:4,2,2,2",
+     "recipe": [
+      2,
+      0,
+      1,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5,
+     "virtual_materials": [
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      }
+     ]
+    },
+    {
+     "region_id": "region-2:#ff0000:4:0,0,2,2",
+     "recipe": [
+      1,
+      2,
+      3
+     ],
+     "layer_order": "Top2Bottom",
+     "color_layers": 5,
+     "virtual_materials": [
+      {
+       "name": "Coral",
+       "hex": "#ff7f50"
+      },
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "session": "backing",
+   "recipe_overrides": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      2,
+      0,
+      3,
+      1,
+      0
+     ]
+    }
+   ],
+   "result": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      2,
+      0,
+      3,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom",
+     "virtual_materials": [
+      {
+       "name": "Teal",
+       "hex": "#008080"
+      },
+      {
+       "name": "Coral",
+       "hex": "#FF7F50"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "session": "backing",
+   "recipe_overrides": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "result": [
+    {
+     "region_id": "unknown",
+     "recipe": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "layer_order": "Top2Bottom"
+    }
+   ]
+  }
+ ],
  "cache_files_written": [
-  "_solver_cache/solver-99d03bb159c24735b842692a5f91f6da.meta.json",
-  "_solver_cache/solver-99d03bb159c24735b842692a5f91f6da.npz"
+  "_solver_cache/solver-b0d50ea9a7754ef6b2fe130870e35c83.meta.json",
+  "_solver_cache/solver-b0d50ea9a7754ef6b2fe130870e35c83.npz"
  ],
  "steps": [
   {
@@ -8764,7 +9312,7 @@
        8,
        7
       ],
-      "sha256": "da2d4a9ddfe579a57128d4d12cab694e6096c2ded23e1d3200940f12ff7d40ff"
+      "sha256": "142deb9005fbe1337cf4e3b23e952efc8b30b1f06c3a1e9f4f6b4f7cd31a03e4"
      },
      "quantized_image": {
       "$array": "uint8",
@@ -9990,7 +10538,7 @@
        8,
        7
       ],
-      "sha256": "da2d4a9ddfe579a57128d4d12cab694e6096c2ded23e1d3200940f12ff7d40ff"
+      "sha256": "142deb9005fbe1337cf4e3b23e952efc8b30b1f06c3a1e9f4f6b4f7cd31a03e4"
      },
      "quantized_image": {
       "$array": "uint8",
@@ -10705,7 +11253,7 @@
        8,
        7
       ],
-      "sha256": "f4e6c11241a01c202545f5839e91e1a0c86788580a8ef59c6daeaa57df3268d5"
+      "sha256": "0f19c8ea5577962f79f449ee71ba76f72d3f6af65228648eedc05baa7928397e"
      },
      "quantized_image": {
       "$array": "uint8",
@@ -11557,7 +12105,7 @@
        8,
        12
       ],
-      "sha256": "374857e680ab546ccd79461b852176a27c160c7e3d90c1a6a72186578480ca0e"
+      "sha256": "e51c51818192010ad77e9bb9e68dedf6c84eeba3ac839edf1d0e5687a54e8875"
      },
      "quantized_image": {
       "$array": "uint8",
@@ -12538,7 +13086,7 @@
        8,
        5
       ],
-      "sha256": "f566ca6b3e24dda1453add1f48f9f3ae0f47b957053ad1d9ac3972e9e196fc70"
+      "sha256": "2b9edd2b08b4fe632348017c7709054a9a141a8d2216b0fd110aaeb37f85c5ed"
      },
      "quantized_image": {
       "$array": "uint8",
@@ -14883,6 +15431,8510 @@
       }
      },
      "glb_max_meshes": 4
+    }
+   }
+  },
+  {
+   "name": "backing_predict",
+   "path": "/api/convert/predict-recipe",
+   "body": {
+    "recipe": [
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Recipe color predicted",
+    "rgb": [
+     247,
+     210,
+     187
+    ],
+    "lab": [
+     221.0,
+     137.0,
+     144.0
+    ],
+    "source": "material_archive_forward_model",
+    "runtime_mode_key": null
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_predict_virtual_top",
+   "path": "/api/convert/predict-recipe",
+   "body": {
+    "recipe": [
+     3,
+     0,
+     1,
+     1,
+     2
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "virtual_materials": [
+     {
+      "name": "Teal",
+      "hex": "#008080"
+     },
+     {
+      "name": "Coral",
+      "hex": "#ff7f50"
+     }
+    ]
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Recipe color predicted",
+    "rgb": [
+     255,
+     127,
+     80
+    ],
+    "lab": [
+     172.0,
+     173.0,
+     175.0
+    ],
+    "source": "virtual_material",
+    "runtime_mode_key": null
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_predict_virtual_below",
+   "path": "/api/convert/predict-recipe",
+   "body": {
+    "recipe": [
+     1,
+     0,
+     2,
+     1,
+     1
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "virtual_materials": [
+     {
+      "name": "Teal",
+      "hex": "#008080"
+     }
+    ]
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Recipe color predicted",
+    "rgb": [
+     220,
+     20,
+     20
+    ],
+    "lab": [
+     119.0,
+     198.0,
+     182.0
+    ],
+    "source": "virtual_material",
+    "runtime_mode_key": null
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_predict_virtual_bottom",
+   "path": "/api/convert/predict-recipe",
+   "body": {
+    "recipe": [
+     1,
+     0,
+     2,
+     1,
+     2
+    ],
+    "layer_order": "Bottom2Top",
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "virtual_materials": [
+     {
+      "name": "Teal",
+      "hex": "#008080"
+     }
+    ]
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Recipe color predicted",
+    "rgb": [
+     0,
+     128,
+     128
+    ],
+    "lab": [
+     123.0,
+     99.0,
+     119.0
+    ],
+    "source": "virtual_material",
+    "runtime_mode_key": null
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_predict_unknown_channel",
+   "path": "/api/convert/predict-recipe",
+   "body": {
+    "recipe": [
+     1,
+     0,
+     3,
+     1,
+     1
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "virtual_materials": [
+     {
+      "name": "Teal",
+      "hex": "#008080"
+     }
+    ]
+   },
+   "session": "backing",
+   "status": 422,
+   "response": {
+    "detail": "Invalid material recipe channel"
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_predict_undeclared",
+   "path": "/api/convert/predict-recipe",
+   "body": {
+    "recipe": [
+     2,
+     0,
+     0,
+     1,
+     1
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08
+   },
+   "session": "backing",
+   "status": 422,
+   "response": {
+    "detail": "Invalid material recipe channel"
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_detect",
+   "path": "/api/convert/region-detect",
+   "body": {
+    "x": 4,
+    "y": 2
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "region_id": "region-0:#ff0000:4:4,2,2,2",
+    "color_hex": "#ff0000",
+    "pixel_count": 4,
+    "preview_url": null,
+    "contours": [
+     [
+      [
+       20.25,
+       20.25
+      ],
+      [
+       30.375,
+       20.25
+      ],
+      [
+       30.375,
+       10.125
+      ],
+      [
+       20.25,
+       10.125
+      ]
+     ]
+    ],
+    "bbox": [
+     4,
+     2,
+     2,
+     2
+    ]
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "selected_region_id": "region-0:#ff0000:4:4,2,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_recipe_before",
+   "path": "/api/convert/region-recipe",
+   "body": {
+    "region_ids": [
+     "region-0:#ff0000:4:4,2,2,2"
+    ]
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Region recipes resolved",
+    "recipes": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1
+      ],
+      "color_layers": 2,
+      "layer_height_mm": 0.08,
+      "layer_order": "Top2Bottom"
+     }
+    ]
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "selected_region_id": "region-0:#ff0000:4:4,2,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_apply",
+   "path": "/api/convert/apply-recipe-override",
+   "body": {
+    "recipe": [
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "region_ids": [
+     "region-0:#ff0000:4:4,2,2,2"
+    ]
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "material_dynamic_recipes": null,
+    "material_layer_benefit_curve": null,
+    "material_layer_benefit_scope": null,
+    "material_layer_benefit_pixel_count": null,
+    "operation_id": "<op16>",
+    "editor_content_revision": 2,
+    "status": "ok",
+    "message": "Recipe override applied",
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "rgb": [
+     247,
+     210,
+     187
+    ],
+    "lab": [
+     221.0,
+     137.0,
+     144.0
+    ],
+    "source": "material_archive_forward_model",
+    "runtime_mode_key": null,
+    "override_count": 1,
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": null
+     }
+    ],
+    "can_undo": true,
+    "can_redo": false,
+    "selection": {
+     "selection_revision": 0,
+     "content_revision": 1,
+     "selected_pixel_count": 0,
+     "selected_component_count": 0,
+     "selected_color_hexes": [],
+     "region_ids": [],
+     "components": [],
+     "contours": [],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 2
+    }
+   },
+   "images": [
+    {
+     "filename": "preview_recipe_override.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "99ed1a86e9b459a7c7adb67c5c824bfae3a62886c407453200cd8fced410ee32"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 1,
+    "selected_region_id": "region-0:#ff0000:4:4,2,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 2,
+    "editor_commit_receipts": {
+     "<op16>": {
+      "operation_id": "<op16>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 1,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     }
+    ],
+    "recipe_override_count": 1,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "695c21f2d6c09aca859f887bb84e380376d87bbe9d8bdacad044d13c771d2166"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "7dca85ed985ca3a8409ea533fdfa9155107a8627e6c4120a485ac20b8be905f0"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "99ed1a86e9b459a7c7adb67c5c824bfae3a62886c407453200cd8fced410ee32"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "predictive",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "material_archive_forward_model"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_apply_teal",
+   "path": "/api/convert/apply-recipe-override",
+   "body": {
+    "recipe": [
+     2,
+     0,
+     1,
+     1,
+     0
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "region_ids": [
+     "region-0:#ff0000:4:4,2,2,2"
+    ],
+    "virtual_materials": [
+     {
+      "name": "Teal",
+      "hex": "#008080"
+     }
+    ]
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "material_dynamic_recipes": null,
+    "material_layer_benefit_curve": null,
+    "material_layer_benefit_scope": null,
+    "material_layer_benefit_pixel_count": null,
+    "operation_id": "<op17>",
+    "editor_content_revision": 3,
+    "status": "ok",
+    "message": "Recipe override applied",
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "rgb": [
+     0,
+     128,
+     128
+    ],
+    "lab": [
+     123.0,
+     99.0,
+     119.0
+    ],
+    "source": "virtual_material",
+    "runtime_mode_key": null,
+    "override_count": 2,
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": null
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "can_undo": true,
+    "can_redo": false,
+    "selection": {
+     "selection_revision": 0,
+     "content_revision": 2,
+     "selected_pixel_count": 0,
+     "selected_component_count": 0,
+     "selected_color_hexes": [],
+     "region_ids": [],
+     "components": [],
+     "contours": [],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 3
+    }
+   },
+   "images": [
+    {
+     "filename": "preview_recipe_override.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "b90ec1e79b3d00db9237d1ebdd02fe022371f0bafe8a8ffa92331d586f0a66af"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 2,
+    "selected_region_id": "region-0:#ff0000:4:4,2,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 3,
+    "editor_commit_receipts": {
+     "<op16>": {
+      "operation_id": "<op16>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op17>": {
+      "operation_id": "<op17>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 2,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "recipe_override_count": 2,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "fc3238ba5e68d2297fe30e4931694c8ed4d24600101bfb1e81a31c2494ee5009"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "a86b59158aac5df78f01b55c6b921ab8e8f11e96cbae1cbc65a2415fdfaa0e62"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "b90ec1e79b3d00db9237d1ebdd02fe022371f0bafe8a8ffa92331d586f0a66af"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "virtual_material",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "virtual_material"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Teal"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Teal"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         3,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_detect_red",
+   "path": "/api/convert/region-detect",
+   "body": {
+    "x": 0,
+    "y": 0
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "region_id": "region-2:#ff0000:4:0,0,2,2",
+    "color_hex": "#ff0000",
+    "pixel_count": 4,
+    "preview_url": null,
+    "contours": [
+     [
+      [
+       0.0,
+       30.375
+      ],
+      [
+       10.125,
+       30.375
+      ],
+      [
+       10.125,
+       20.25
+      ],
+      [
+       0.0,
+       20.25
+      ]
+     ]
+    ],
+    "bbox": [
+     0,
+     0,
+     2,
+     2
+    ]
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 2,
+    "selected_region_id": "region-2:#ff0000:4:0,0,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     }
+    },
+    "selected_region_component_refs": {
+     "region-2:#ff0000:4:0,0,2,2": {
+      "generation": 2,
+      "label": 7
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 3,
+    "editor_commit_receipts": {
+     "<op16>": {
+      "operation_id": "<op16>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op17>": {
+      "operation_id": "<op17>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 2,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "recipe_override_count": 2,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "fc3238ba5e68d2297fe30e4931694c8ed4d24600101bfb1e81a31c2494ee5009"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "a86b59158aac5df78f01b55c6b921ab8e8f11e96cbae1cbc65a2415fdfaa0e62"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "b90ec1e79b3d00db9237d1ebdd02fe022371f0bafe8a8ffa92331d586f0a66af"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "virtual_material",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "virtual_material"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Teal"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Teal"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         3,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_apply_shared",
+   "path": "/api/convert/apply-recipe-override",
+   "body": {
+    "recipe": [
+     1,
+     2,
+     3
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "region_ids": [
+     "region-2:#ff0000:4:0,0,2,2"
+    ],
+    "virtual_materials": [
+     {
+      "name": "Coral",
+      "hex": "#ff7f50"
+     },
+     {
+      "name": "Teal",
+      "hex": "#008080"
+     }
+    ]
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "material_dynamic_recipes": null,
+    "material_layer_benefit_curve": null,
+    "material_layer_benefit_scope": null,
+    "material_layer_benefit_pixel_count": null,
+    "operation_id": "<op18>",
+    "editor_content_revision": 4,
+    "status": "ok",
+    "message": "Recipe override applied",
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "rgb": [
+     220,
+     20,
+     20
+    ],
+    "lab": [
+     119.0,
+     198.0,
+     182.0
+    ],
+    "source": "material_archive_preview",
+    "runtime_mode_key": null,
+    "override_count": 3,
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": null
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       2,
+       3
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "can_undo": true,
+    "can_redo": false,
+    "selection": {
+     "selection_revision": 0,
+     "content_revision": 3,
+     "selected_pixel_count": 0,
+     "selected_component_count": 0,
+     "selected_color_hexes": [],
+     "region_ids": [],
+     "components": [],
+     "contours": [],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 4
+    }
+   },
+   "images": [
+    {
+     "filename": "preview_recipe_override.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "82239ed94bc70d4ebe8553a811152934e2cf9443318d2374819aeac4d68e82ac"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 3,
+    "selected_region_id": "region-2:#ff0000:4:0,0,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "region-2:#ff0000:4:0,0,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "26ed349b9875c1f161a0c15f85d31ee2609c1cc0d0dc249ba6f942cd8882ee7e"
+     }
+    },
+    "selected_region_component_refs": {
+     "region-2:#ff0000:4:0,0,2,2": {
+      "generation": 2,
+      "label": 7
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 4,
+    "editor_commit_receipts": {
+     "<op16>": {
+      "operation_id": "<op16>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op17>": {
+      "operation_id": "<op17>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op18>": {
+      "operation_id": "<op18>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 3,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       2,
+       3
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "recipe_override_count": 3,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "92b8033c81a7b176a60afa02c16e69ecfe2d078877e69a7ef3246fa8ae2a4af1"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "8753d477c46392a9a104683dbffcd0e72a53b88447ed6204514bf168391dfb93"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "82239ed94bc70d4ebe8553a811152934e2cf9443318d2374819aeac4d68e82ac"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive_preview",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "material_archive_preview"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ],
+       [
+        4,
+        [
+         255,
+         127,
+         80,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Teal",
+      "Coral"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Teal",
+       "Coral"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         3,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ],
+        [
+         4,
+         [
+          255,
+          127,
+          80,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_recipes",
+   "path": "/api/convert/region-recipe",
+   "body": {
+    "region_ids": [
+     "region-0:#ff0000:4:4,2,2,2",
+     "region-2:#ff0000:4:0,0,2,2"
+    ]
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Region recipes resolved",
+    "recipes": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       },
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       }
+      ],
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "layer_order": "Top2Bottom"
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       3,
+       2
+      ],
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       },
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       }
+      ],
+      "color_layers": 3,
+      "layer_height_mm": 0.08,
+      "layer_order": "Top2Bottom"
+     }
+    ]
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 3,
+    "selected_region_id": "region-2:#ff0000:4:0,0,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "region-2:#ff0000:4:0,0,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "26ed349b9875c1f161a0c15f85d31ee2609c1cc0d0dc249ba6f942cd8882ee7e"
+     }
+    },
+    "selected_region_component_refs": {
+     "region-2:#ff0000:4:0,0,2,2": {
+      "generation": 2,
+      "label": 7
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 4,
+    "editor_commit_receipts": {
+     "<op16>": {
+      "operation_id": "<op16>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op17>": {
+      "operation_id": "<op17>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op18>": {
+      "operation_id": "<op18>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 3,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       2,
+       3
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "recipe_override_count": 3,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "92b8033c81a7b176a60afa02c16e69ecfe2d078877e69a7ef3246fa8ae2a4af1"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "8753d477c46392a9a104683dbffcd0e72a53b88447ed6204514bf168391dfb93"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "82239ed94bc70d4ebe8553a811152934e2cf9443318d2374819aeac4d68e82ac"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive_preview",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "material_archive_preview"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ],
+       [
+        4,
+        [
+         255,
+         127,
+         80,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Teal",
+      "Coral"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Teal",
+       "Coral"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         3,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ],
+        [
+         4,
+         [
+          255,
+          127,
+          80,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_recipes_bottom",
+   "path": "/api/convert/region-recipe",
+   "body": {
+    "region_ids": [
+     "region-0:#ff0000:4:4,2,2,2",
+     "region-2:#ff0000:4:0,0,2,2"
+    ],
+    "layer_order": "Bottom2Top"
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "message": "Region recipes resolved",
+    "recipes": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       1,
+       0,
+       2
+      ],
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       },
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       }
+      ],
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "layer_order": "Bottom2Top"
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       2,
+       3,
+       1
+      ],
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       },
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       }
+      ],
+      "color_layers": 3,
+      "layer_height_mm": 0.08,
+      "layer_order": "Bottom2Top"
+     }
+    ]
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 3,
+    "selected_region_id": "region-2:#ff0000:4:0,0,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "region-2:#ff0000:4:0,0,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "26ed349b9875c1f161a0c15f85d31ee2609c1cc0d0dc249ba6f942cd8882ee7e"
+     }
+    },
+    "selected_region_component_refs": {
+     "region-2:#ff0000:4:0,0,2,2": {
+      "generation": 2,
+      "label": 7
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 4,
+    "editor_commit_receipts": {
+     "<op16>": {
+      "operation_id": "<op16>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op17>": {
+      "operation_id": "<op17>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op18>": {
+      "operation_id": "<op18>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 3,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       2,
+       3
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "recipe_override_count": 3,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "92b8033c81a7b176a60afa02c16e69ecfe2d078877e69a7ef3246fa8ae2a4af1"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "8753d477c46392a9a104683dbffcd0e72a53b88447ed6204514bf168391dfb93"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "82239ed94bc70d4ebe8553a811152934e2cf9443318d2374819aeac4d68e82ac"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive_preview",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "material_archive_preview"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ],
+       [
+        4,
+        [
+         255,
+         127,
+         80,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Teal",
+      "Coral"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Teal",
+       "Coral"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         3,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ],
+        [
+         4,
+         [
+          255,
+          127,
+          80,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_apply_padded",
+   "path": "/api/convert/apply-recipe-override",
+   "body": {
+    "recipe": [
+     1,
+     0,
+     1
+    ],
+    "color_layers": 7,
+    "layer_height_mm": 0.08,
+    "region_ids": [
+     "region-2:#ff0000:4:0,0,2,2"
+    ]
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "material_dynamic_recipes": null,
+    "material_layer_benefit_curve": null,
+    "material_layer_benefit_scope": null,
+    "material_layer_benefit_pixel_count": null,
+    "operation_id": "<op19>",
+    "editor_content_revision": 5,
+    "status": "ok",
+    "message": "Recipe override applied",
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "rgb": [
+     251,
+     233,
+     225
+    ],
+    "lab": [
+     239.0,
+     133.0,
+     134.0
+    ],
+    "source": "material_archive_forward_model",
+    "runtime_mode_key": null,
+    "override_count": 4,
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": null
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       2,
+       3
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       0,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 7,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": null
+     }
+    ],
+    "can_undo": true,
+    "can_redo": false,
+    "selection": {
+     "selection_revision": 0,
+     "content_revision": 4,
+     "selected_pixel_count": 0,
+     "selected_component_count": 0,
+     "selected_color_hexes": [],
+     "region_ids": [],
+     "components": [],
+     "contours": [],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 5
+    }
+   },
+   "images": [
+    {
+     "filename": "preview_recipe_override.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "89ae79e8d6b4e90af504df82963f9141ed2d52a0658a7c35540cb3b88e355839"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 4,
+    "selected_region_id": "region-2:#ff0000:4:0,0,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "region-2:#ff0000:4:0,0,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "26ed349b9875c1f161a0c15f85d31ee2609c1cc0d0dc249ba6f942cd8882ee7e"
+     }
+    },
+    "selected_region_component_refs": {
+     "region-2:#ff0000:4:0,0,2,2": {
+      "generation": 2,
+      "label": 7
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 5,
+    "editor_commit_receipts": {
+     "<op16>": {
+      "operation_id": "<op16>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op17>": {
+      "operation_id": "<op17>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op18>": {
+      "operation_id": "<op18>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op19>": {
+      "operation_id": "<op19>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          0,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 7,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 4,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 4,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       2,
+       3
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       0,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 7,
+      "layer_height_mm": 0.08
+     }
+    ],
+    "recipe_override_count": 4,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "ba8cb8c9e42835454b243ac13fa9da51c2c76c3f2e8d2b46286db244dc65425f"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       7
+      ],
+      "sha256": "f91604c32afc06de70cfd7e8dfd8950d27a91ce72258ea17a1dd2745f9cea49c"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "89ae79e8d6b4e90af504df82963f9141ed2d52a0658a7c35540cb3b88e355839"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 7,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "predictive",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "material_archive_forward_model"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ],
+       [
+        4,
+        [
+         255,
+         127,
+         80,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Teal",
+      "Coral"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Teal",
+       "Coral"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         3,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ],
+        [
+         4,
+         [
+          255,
+          127,
+          80,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_apply_out_of_range",
+   "path": "/api/convert/apply-recipe-override",
+   "body": {
+    "recipe": [
+     0,
+     2,
+     0,
+     1,
+     1
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "region_ids": [
+     "region-2:#ff0000:4:0,0,2,2"
+    ]
+   },
+   "session": "backing",
+   "status": 422,
+   "response": {
+    "detail": "recipe[1]=2 out of range; LUT has 2 channel(s) and 0 virtual material(s) were supplied."
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 4,
+    "selected_region_id": "region-2:#ff0000:4:0,0,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "region-2:#ff0000:4:0,0,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "26ed349b9875c1f161a0c15f85d31ee2609c1cc0d0dc249ba6f942cd8882ee7e"
+     }
+    },
+    "selected_region_component_refs": {
+     "region-2:#ff0000:4:0,0,2,2": {
+      "generation": 2,
+      "label": 7
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 5,
+    "editor_commit_receipts": {
+     "<op16>": {
+      "operation_id": "<op16>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op17>": {
+      "operation_id": "<op17>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op18>": {
+      "operation_id": "<op18>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op19>": {
+      "operation_id": "<op19>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          0,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 7,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 4,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op20>": {
+      "operation_id": "<op20>",
+      "operation": "apply_recipe_override",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 4,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       2,
+       3
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       0,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 7,
+      "layer_height_mm": 0.08
+     }
+    ],
+    "recipe_override_count": 4,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "ba8cb8c9e42835454b243ac13fa9da51c2c76c3f2e8d2b46286db244dc65425f"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       7
+      ],
+      "sha256": "f91604c32afc06de70cfd7e8dfd8950d27a91ce72258ea17a1dd2745f9cea49c"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "89ae79e8d6b4e90af504df82963f9141ed2d52a0658a7c35540cb3b88e355839"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 7,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "predictive",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "material_archive_forward_model"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ],
+       [
+        4,
+        [
+         255,
+         127,
+         80,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Teal",
+      "Coral"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Teal",
+       "Coral"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         3,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ],
+        [
+         4,
+         [
+          255,
+          127,
+          80,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_apply_bad_hex",
+   "path": "/api/convert/apply-recipe-override",
+   "body": {
+    "recipe": [
+     0,
+     2,
+     0,
+     1,
+     1
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "region_ids": [
+     "region-2:#ff0000:4:0,0,2,2"
+    ],
+    "virtual_materials": [
+     {
+      "name": "Bad",
+      "hex": "#12"
+     }
+    ]
+   },
+   "session": "backing",
+   "status": 422,
+   "response": {
+    "detail": [
+     {
+      "type": "string_pattern_mismatch",
+      "loc": [
+       "body",
+       "virtual_materials",
+       0,
+       "hex"
+      ],
+      "msg": "String should match pattern '^#[0-9A-Fa-f]{6}$'"
+     }
+    ]
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 4,
+    "selected_region_id": "region-2:#ff0000:4:0,0,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "region-2:#ff0000:4:0,0,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "26ed349b9875c1f161a0c15f85d31ee2609c1cc0d0dc249ba6f942cd8882ee7e"
+     }
+    },
+    "selected_region_component_refs": {
+     "region-2:#ff0000:4:0,0,2,2": {
+      "generation": 2,
+      "label": 7
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 5,
+    "editor_commit_receipts": {
+     "<op16>": {
+      "operation_id": "<op16>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op17>": {
+      "operation_id": "<op17>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op18>": {
+      "operation_id": "<op18>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op19>": {
+      "operation_id": "<op19>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          0,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 7,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 4,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op20>": {
+      "operation_id": "<op20>",
+      "operation": "apply_recipe_override",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     }
+    },
+    "visible_region_cache_generation": 4,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       2,
+       3
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       0,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 7,
+      "layer_height_mm": 0.08
+     }
+    ],
+    "recipe_override_count": 4,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "ba8cb8c9e42835454b243ac13fa9da51c2c76c3f2e8d2b46286db244dc65425f"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       7
+      ],
+      "sha256": "f91604c32afc06de70cfd7e8dfd8950d27a91ce72258ea17a1dd2745f9cea49c"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "89ae79e8d6b4e90af504df82963f9141ed2d52a0658a7c35540cb3b88e355839"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 7,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "predictive",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "material_archive_forward_model"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ],
+       [
+        4,
+        [
+         255,
+         127,
+         80,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Teal",
+      "Coral"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Teal",
+       "Coral"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         3,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ],
+        [
+         4,
+         [
+          255,
+          127,
+          80,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "backing_undo",
+   "path": "/api/convert/replacement-history",
+   "body": {
+    "action": "undo"
+   },
+   "session": "backing",
+   "status": 200,
+   "response": {
+    "status": "ok",
+    "action": "undo",
+    "label": "apply_recipe_override",
+    "entry_kind": "content",
+    "selection": {
+     "selection_revision": 1,
+     "content_revision": 5,
+     "selected_pixel_count": 0,
+     "selected_component_count": 0,
+     "selected_color_hexes": [],
+     "region_ids": [],
+     "components": [],
+     "contours": [],
+     "can_undo": true,
+     "can_redo": true,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 6
+    },
+    "message": "Replacement history restored",
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "can_undo": true,
+    "can_redo": true,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       2,
+       3
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "recipe_override_count": 3,
+    "region_replacement_count": 0,
+    "color_layers": null,
+    "layer_height_mm": null,
+    "gradient_groups": [],
+    "free_color_set": [],
+    "operation_id": "<op21>",
+    "editor_content_revision": 6
+   },
+   "images": [
+    {
+     "filename": "preview_replacement_undo.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "82239ed94bc70d4ebe8553a811152934e2cf9443318d2374819aeac4d68e82ac"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 1,
+    "editor_selection_content_generation": 5,
+    "selected_region_id": "region-2:#ff0000:4:0,0,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "region-2:#ff0000:4:0,0,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "26ed349b9875c1f161a0c15f85d31ee2609c1cc0d0dc249ba6f942cd8882ee7e"
+     }
+    },
+    "selected_region_component_refs": {
+     "region-2:#ff0000:4:0,0,2,2": {
+      "generation": 2,
+      "label": 7
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 6,
+    "editor_commit_receipts": {
+     "<op16>": {
+      "operation_id": "<op16>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op17>": {
+      "operation_id": "<op17>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op18>": {
+      "operation_id": "<op18>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op19>": {
+      "operation_id": "<op19>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          0,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 7,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 4,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op20>": {
+      "operation_id": "<op20>",
+      "operation": "apply_recipe_override",
+      "status": "failed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op21>": {
+      "operation_id": "<op21>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          2,
+          3
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 5,
+    "region_replacement_count": 0,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       2,
+       3
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 3,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [
+     [
+      "content",
+      "undo_current"
+     ]
+    ],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "92b8033c81a7b176a60afa02c16e69ecfe2d078877e69a7ef3246fa8ae2a4af1"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "8753d477c46392a9a104683dbffcd0e72a53b88447ed6204514bf168391dfb93"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "82239ed94bc70d4ebe8553a811152934e2cf9443318d2374819aeac4d68e82ac"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive_preview",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "material_archive_preview"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ],
+       [
+        4,
+        [
+         255,
+         127,
+         80,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Teal",
+      "Coral"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Teal",
+       "Coral"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         3,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ],
+        [
+         4,
+         [
+          255,
+          127,
+          80,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "lut_detect_blue",
+   "path": "/api/convert/region-detect",
+   "body": {
+    "x": 2,
+    "y": 0
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "region_id": "region-5:#0000ff:4:2,0,2,2",
+    "color_hex": "#0000ff",
+    "pixel_count": 4,
+    "preview_url": null,
+    "contours": [
+     [
+      [
+       10.125,
+       30.375
+      ],
+      [
+       20.25,
+       30.375
+      ],
+      [
+       20.25,
+       20.25
+      ],
+      [
+       10.125,
+       20.25
+      ]
+     ]
+    ],
+    "bbox": [
+     2,
+     0,
+     2,
+     2
+    ]
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 2,
+    "editor_selection_content_generation": 5,
+    "selected_region_id": "region-5:#0000ff:4:2,0,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "region-2:#ff0000:4:0,0,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "26ed349b9875c1f161a0c15f85d31ee2609c1cc0d0dc249ba6f942cd8882ee7e"
+     }
+    },
+    "selected_region_component_refs": {
+     "region-2:#ff0000:4:0,0,2,2": {
+      "generation": 2,
+      "label": 7
+     },
+     "region-5:#0000ff:4:2,0,2,2": {
+      "generation": 5,
+      "label": 1
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 6,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "apply_recipe_override",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "lut-ap1": {
+      "operation_id": "lut-ap1",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "apply_recipe_override",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          0,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 7,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "replacement_history_redo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          0,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 7,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 5,
+    "region_replacement_count": 0,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       0,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 7,
+      "layer_height_mm": 0.08
+     }
+    ],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 3,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "redo_current"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "8aea7970812207151d5291ba648ba760336e79c87b644faf2af1dea1b69c8b68"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       7
+      ],
+      "sha256": "da2d4a9ddfe579a57128d4d12cab694e6096c2ded23e1d3200940f12ff7d40ff"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "26ab0d0313930439c5566955b35b2808f790ad6c072fdc347118b00a6e6e7a69"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 7,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "pure_stack_fallback",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "pure_stack_fallback"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        4,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Slot_3",
+      "Teal"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Slot_3",
+       "Teal"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         4,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "lut_apply_shared",
+   "path": "/api/convert/apply-recipe-override",
+   "body": {
+    "recipe": [
+     5,
+     0,
+     4,
+     1,
+     0
+    ],
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "region_ids": [
+     "region-5:#0000ff:4:2,0,2,2"
+    ],
+    "virtual_materials": [
+     {
+      "name": "Coral",
+      "hex": "#ff7f50"
+     },
+     {
+      "name": "Teal",
+      "hex": "#008080"
+     }
+    ]
+   },
+   "session": "lut",
+   "status": 200,
+   "response": {
+    "material_dynamic_recipes": null,
+    "material_layer_benefit_curve": null,
+    "material_layer_benefit_scope": null,
+    "material_layer_benefit_pixel_count": null,
+    "operation_id": "<op22>",
+    "editor_content_revision": 7,
+    "status": "ok",
+    "message": "Recipe override applied",
+    "preview_url": "<file>",
+    "preview_glb_url": null,
+    "rgb": [
+     0,
+     128,
+     128
+    ],
+    "lab": [
+     123.0,
+     99.0,
+     119.0
+    ],
+    "source": "virtual_material",
+    "runtime_mode_key": null,
+    "override_count": 4,
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": null
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       0,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 7,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": null
+     },
+     {
+      "region_id": "region-5:#0000ff:4:2,0,2,2",
+      "recipe": [
+       5,
+       0,
+       4,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 7,
+      "actual_recipe_top_to_bottom": null,
+      "print_recipe_top_to_bottom": null,
+      "actual_layer_count": null,
+      "padding_layer_count": null,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "can_undo": true,
+    "can_redo": false,
+    "selection": {
+     "selection_revision": 2,
+     "content_revision": 6,
+     "selected_pixel_count": 0,
+     "selected_component_count": 0,
+     "selected_color_hexes": [],
+     "region_ids": [],
+     "components": [],
+     "contours": [],
+     "can_undo": true,
+     "can_redo": false,
+     "brush_hit_component_count": null,
+     "editor_content_revision": 7
+    }
+   },
+   "images": [
+    {
+     "filename": "preview_recipe_override.png",
+     "mode": "RGBA",
+     "size": [
+      8,
+      6
+     ],
+     "rgba_sha256": "37c7bfe5181e19ef9411f47ed9926f787e161d8b5426e8dc40fa412c6ec2e1f5"
+    }
+   ],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 2,
+    "editor_selection_content_generation": 6,
+    "selected_region_id": "region-5:#0000ff:4:2,0,2,2",
+    "selected_region_mask": null,
+    "selected_region_masks": {
+     "region-0:#ff0000:4:4,2,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "f2c4b26fceab2464e1b2d60c1f7353dc231685c32fc273d216f9553927dd78ed"
+     },
+     "region-2:#ff0000:4:0,0,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "26ed349b9875c1f161a0c15f85d31ee2609c1cc0d0dc249ba6f942cd8882ee7e"
+     },
+     "region-5:#0000ff:4:2,0,2,2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d7f87fa1bf06021ac74a21373e4314bdf4729e4a2618d79f3ef44242c7be6409"
+     }
+    },
+    "selected_region_component_refs": {
+     "region-2:#ff0000:4:0,0,2,2": {
+      "generation": 2,
+      "label": 7
+     },
+     "region-5:#0000ff:4:2,0,2,2": {
+      "generation": 5,
+      "label": 1
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 7,
+    "editor_commit_receipts": {
+     "<op0>": {
+      "operation_id": "<op0>",
+      "operation": "apply_recipe_override",
+      "status": "failed",
+      "editor_content_revision": 0,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "lut-ap1": {
+      "operation_id": "lut-ap1",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op1>": {
+      "operation_id": "<op1>",
+      "operation": "apply_recipe_override",
+      "status": "failed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "error_type": "HTTPException"
+     },
+     "<op2>": {
+      "operation_id": "<op2>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 3,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 2,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op3>": {
+      "operation_id": "<op3>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 4,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 3,
+      "selection_revision": 0,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          0,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 7,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op4>": {
+      "operation_id": "<op4>",
+      "operation": "replacement_history_undo",
+      "status": "committed",
+      "editor_content_revision": 5,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 4,
+      "selection_revision": 1,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 2,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": true,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op5>": {
+      "operation_id": "<op5>",
+      "operation": "replacement_history_redo",
+      "status": "committed",
+      "editor_content_revision": 6,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 5,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          0,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 7,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 3,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     },
+     "<op22>": {
+      "operation_id": "<op22>",
+      "operation": "apply_recipe_override",
+      "status": "committed",
+      "editor_content_revision": 7,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 6,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [],
+       "recipe_overrides": [
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-0:#ff0000:4:4,2,2,2",
+         "recipe": [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        },
+        {
+         "region_id": "region-2:#ff0000:4:0,0,2,2",
+         "recipe": [
+          1,
+          0,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 7,
+         "layer_height_mm": 0.08
+        },
+        {
+         "region_id": "region-5:#0000ff:4:2,0,2,2",
+         "recipe": [
+          5,
+          0,
+          4,
+          1,
+          0
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 7,
+         "layer_height_mm": 0.08,
+         "virtual_materials": [
+          {
+           "name": "Coral",
+           "hex": "#ff7f50"
+          },
+          {
+           "name": "Teal",
+           "hex": "#008080"
+          }
+         ]
+        }
+       ],
+       "recipe_override_count": 4,
+       "region_replacement_count": 0,
+       "free_color_set": [],
+       "can_undo": true,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 6,
+    "region_replacement_count": 0,
+    "replacement_regions": [],
+    "recipe_overrides": [
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-0:#ff0000:4:4,2,2,2",
+      "recipe": [
+       2,
+       0,
+       1,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     },
+     {
+      "region_id": "region-2:#ff0000:4:0,0,2,2",
+      "recipe": [
+       1,
+       0,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 7,
+      "layer_height_mm": 0.08
+     },
+     {
+      "region_id": "region-5:#0000ff:4:2,0,2,2",
+      "recipe": [
+       5,
+       0,
+       4,
+       1,
+       0
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 7,
+      "layer_height_mm": 0.08,
+      "virtual_materials": [
+       {
+        "name": "Coral",
+        "hex": "#ff7f50"
+       },
+       {
+        "name": "Teal",
+        "hex": "#008080"
+       }
+      ]
+     }
+    ],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 4,
+    "replacement_undo_stack": [
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ],
+     [
+      "content",
+      "redo_current"
+     ],
+     [
+      "content",
+      "apply_recipe_override"
+     ]
+    ],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "b27f4c128d059f96ca66b6e20458240ae88e5108c89abc1741aadd80b98e3d6e"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       7
+      ],
+      "sha256": "06a5ae294e1739212bb023df4036975159a1561820a1217109580a7c37dec795"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "37c7bfe5181e19ef9411f47ed9926f787e161d8b5426e8dc40fa412c6ec2e1f5"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "color_layers": 7,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "virtual_material",
+      "runtime_mode_key": null,
+      "override": true,
+      "source": "virtual_material"
+     },
+     "preview_colors": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         250,
+         250,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         220,
+         20,
+         20,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         20,
+         20,
+         220,
+         255
+        ]
+       ],
+       [
+        4,
+        [
+         0,
+         128,
+         128,
+         255
+        ]
+       ],
+       [
+        5,
+        [
+         255,
+         127,
+         80,
+         255
+        ]
+       ]
+      ]
+     },
+     "slot_names": [
+      "White",
+      "Red",
+      "Blue",
+      "Slot_3",
+      "Teal",
+      "Coral"
+     ],
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue",
+       "Slot_3",
+       "Teal",
+       "Coral"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ],
+        [
+         4,
+         [
+          0,
+          128,
+          128,
+          255
+         ]
+        ],
+        [
+         5,
+         [
+          255,
+          127,
+          80,
+          255
+         ]
+        ]
+       ]
+      }
+     }
     }
    }
   }
