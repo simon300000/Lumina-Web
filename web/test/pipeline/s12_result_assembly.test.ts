@@ -39,6 +39,11 @@ test("heightmap, loop and a simplified preview", async () => {
   );
 });
 
+test("a cloisonné preview is not simplified", async () => {
+  const ctx = await run({ ...base(), target_w: 1000, target_h: 600, glb_path: "p.glb", cloisonne_parts_built: true });
+  expect(ctx.result_tuple[3]).toBe("Conversion complete (High-Fidelity)! Resolution: 1000x600px");
+});
+
 test.each([
   [{ material_name: "  Gold  ", color_id: 1 }, "Gold"],
   [{ color_id: 7 }, "Material 7"],

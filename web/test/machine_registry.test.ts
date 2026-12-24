@@ -137,17 +137,17 @@ describe("bundled registry contents (upstream test_machine_registry_bundle_unit.
   });
 
   it("keeps the upgraded versions and nozzle lists", () => {
-    expect(bySlicer("AnycubicSlicerNext")[0].source_version).toBe("1.3.2605.22");
-    expect(bySlicer("ElegooSlicer")[0].source_version).toBe("01.05.01.06");
+    expect(bySlicer("AnycubicSlicerNext")[0].source_version).toBe("1.3.2611.15");
+    expect(bySlicer("ElegooSlicer")[0].source_version).toBe("01.05.03.08");
     const nozzles = (slicerId: string) => Object.fromEntries(
       bySlicer(slicerId)[0].machines.map((item: any) => [item.display_name, item.nozzles.map((nozzle: any) => nozzle.nozzle_size)]));
-    expect(bySlicer("FlashStudio")[0].source_version).toBe("02.01.01.00");
+    expect(bySlicer("FlashStudio")[0].source_version).toBe("02.04.00.10");
     expect(nozzles("FlashStudio")).toEqual({
       "Flashforge AD5X": ["0.25", "0.4"], "Flashforge Creator 5": ["0.25", "0.4"], "Flashforge Creator 5 Pro": ["0.25", "0.4"],
       "Flashforge Guider 3 Ultra": ["0.4"], "Flashforge Guider4": ["0.25", "0.4"], "Flashforge Guider4 Pro": ["0.25", "0.4"],
     });
-    expect(bySlicer("QIDIStudio")[0].source_version).toBe("02.07.02.60");
-    expect(nozzles("QIDIStudio")).toEqual({ Q2: ["0.2", "0.4"], Q2C: ["0.2", "0.4"], "X-Max 4": ["0.2", "0.4"], "X-Plus 5": ["0.4"] });
+    expect(bySlicer("QIDIStudio")[0].source_version).toBe("02.07.02.73");
+    expect(nozzles("QIDIStudio")).toEqual({ Q2: ["0.2", "0.4"], Q2C: ["0.2", "0.4"], "X-Max 4": ["0.2", "0.4"], "X-Plus 5": ["0.4"], "X-Smart 5": ["0.2", "0.4", "0.6", "0.8"] });
   });
 
   it("contains the acceptance profiles", () => {

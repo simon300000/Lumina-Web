@@ -109,6 +109,11 @@ def named_cases() -> list[tuple[str, WipeTowerPlacementRequest]]:
         ("extruder-area-degenerate", base(extruder_printable_areas=(((0.0, 0.0), (5.0, 0.0), (9.0, 0.0)), ()))),
         ("exclusion", base(model_bounds=Rect(0.0, 0.0, 80.0, 80.0),
                            bed_exclusions=(rect(0.0, 140.0, 180.0, 180.0),))),
+        ("closed-exclusion-ring", base(model_bounds=Rect(0.0, 0.0, 80.0, 80.0), bed_exclusions=(
+            ((0.0, 140.0), (180.0, 140.0), (180.0, 180.0), (0.0, 180.0), (0.0, 140.0)),))),
+        ("closed-bed-ring", base(printable_area=(*rect(0.0, 0.0, 180.0, 180.0), (0.0, 0.0)))),
+        ("extruder-area-collinear-only", base(
+            extruder_printable_areas=(((0.0, 0.0), (90.0, 0.0), (180.0, 0.0)),))),
         ("zero-area-exclusions", base(
             printable_area=bed(426.0, 420.0), model_bounds=Rect(0.0, 0.0, 60.0, 60.0), tower_x=20.0,
             tower_y=250.0, tower_width=200.0, minimum_tower_footprint_width=50.0, minimum_tower_depth=57.5,
@@ -265,18 +270,23 @@ def dump_rect(value: Rect | None):
     return None if value is None else [value.left, value.bottom, value.right, value.top]
 
 
-def layout_case(name: str, request: WipeTowerPlacementRequest) -> dict:
-    result = wtp.solve_wipe_tower_placement(request)
-    depth = wtp._estimate_request_tower_depth(request, request.tower_width)
+def dump_result(result) -> dict:
     expected = {
         field: dump_rect(value) if isinstance(value, Rect) else value
         for field in result.__dataclass_fields__ for value in [getattr(result, field)]
     }
+    return {**expected, "placement_available": result.placement_available}
+
+
+def layout_case(name: str, request: WipeTowerPlacementRequest) -> dict:
+    result = wtp.solve_wipe_tower_placement(request)
+    depth = wtp._estimate_request_tower_depth(request, request.tower_width)
     return {
         "name": name, "request": dump_request(request),
         "estimated_depth": depth,
         "footprint": wtp._tower_footprint_dimensions(request, request.tower_width, depth),
-        "expected": {**expected, "placement_available": result.placement_available},
+        "expected": dump_result(result),
+        "fixed_tower": dump_result(wtp.place_model_around_fixed_tower(request)),
     }
 
 
@@ -327,7 +337,7 @@ else:
     save_json(OUT / "layouts.json", layouts)
     save_json(OUT / "depths.json", depth_cases(random.Random(1)))
     save_json(OUT / "hypot.json", hypot_cases(random.Random(2)))
-    write_manifest(OUT, source="Synthetic layouts; expected values from Lumina-Layers ec3df716",
+    write_manifest(OUT, source="Synthetic layouts; expected values from Lumina-Layers e31d78c8",
                    license="AGPL-3.0-only")
     for case in layouts[:len(named_cases())]:
         print(case["name"], case["expected"]["reason"])

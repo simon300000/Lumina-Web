@@ -1251,7 +1251,7 @@
   },
   "lut-preset/Custom/uint16.npy": {
    "mode": {
-    "value": "4-Color (CMYW)"
+    "value": "6-Color (CMYWGK 1296)"
    },
    "load": {
     "value": {
@@ -1264,7 +1264,7 @@
       "sha256": "d3bdcb5c85d0995f4379fefe65958c7d1bc80a6bbdade29acb91933eb0ff2e52"
      },
      "stacks": null,
-     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"4-Color (CMYW)\"}"
+     "metadata": "{\"palette\": {\"White\": {\"material\": \"PLA Basic\"}, \"Cyan\": {\"material\": \"PLA Basic\"}, \"Magenta\": {\"material\": \"PLA Basic\"}, \"Green\": {\"material\": \"PLA Basic\"}, \"Yellow\": {\"material\": \"PLA Basic\"}, \"Black\": {\"material\": \"PLA Basic\"}}, \"manufacturer\": \"\", \"type\": \"\", \"max_color_layers\": 5, \"layer_height_mm\": 0.08, \"line_width_mm\": 0.42, \"base_layers\": 10, \"base_channel_idx\": 0, \"layer_order\": \"Top2Bottom\", \"color_mode\": \"6-Color (CMYWGK 1296)\"}"
     }
    }
   },
