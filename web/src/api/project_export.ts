@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/project_export.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/project_export.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Explicit revision attachment at the final artifact boundary. Differences: the revision is returned as a
 // Blob that is read on demand, and embedding writes a new file (see core/projects/export.ts), so
-// `embedGeneratedProject` returns the path of the result and deletes the input when they differ.
+// `embedProjectRevision` returns the path of the result and deletes the input when they differ.
 // core/projects/export is imported when a revision is embedded.
 import { FileNotFoundError } from "../engine/errors";
 import { HTTPException } from "../engine/http";
@@ -24,11 +24,8 @@ export async function revisionBytes(fileId: string | null | undefined, registry:
   return file;
 }
 
-/** Embed the revision in a generated 3MF or ZIP. Returns the path of the result. */
-export async function embedGeneratedProject(
-  path: string, fileId: string | null | undefined, registry: FileRegistry,
-): Promise<string> {
-  const data = await revisionBytes(fileId, registry);
+/** Embed the revision, if there is one, in a generated 3MF or ZIP. Returns the path of the result. */
+export async function embedProjectRevision(path: string, data: Blob | null): Promise<string> {
   if (data === null) return path;
   const { embedProjectInGeneratedFile } = await import("../core/projects/export");
   const embedded = await embedProjectInGeneratedFile(path, data);

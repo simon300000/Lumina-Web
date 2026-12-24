@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// POST /api/convert/generate (generate.py lines 1-2897), /color-card, /export-materials and
+// POST /api/convert/generate (generate.py), /color-card, /export-materials and
 // /project-export-materials, compared with the original.
 // Reference: tools/oracle/gen_converter_generate.py (rules at its top, fixed before the Web results):
 // * status codes and error details are equal; 422 validation bodies keep type, loc and msg;
@@ -28,7 +28,7 @@ import { CachedPreviewAnalysisError } from "../src/core/errors";
 import type { NdArray } from "../src/core/ndarray";
 import { TaskCancelled } from "../src/core/task_cancellation";
 import { BrokenProcessPool } from "../src/engine/compute_client";
-import { ValueError } from "../src/engine/errors";
+import { MemoryError, OSError, ValueError } from "../src/engine/errors";
 import type { HttpResponse } from "../src/engine/http";
 import { fileExists, getEngineId, readFileBytes, writeFile } from "../src/engine/storage";
 import { loadNpy } from "../src/lib/npy";
@@ -36,7 +36,7 @@ import { loadRecipeOverrideMasks } from "../src/core/recipe_override_masks";
 import { Image } from "../src/lib/pillow_image";
 import { initImageCodec } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
-import { currentErrors } from "./support/old_errors";
+import { withoutWorkshopForm } from "./support/generation";
 
 vi.mock("../src/core/export_material_selection", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/core/export_material_selection")>()),
@@ -44,15 +44,18 @@ vi.mock("../src/core/export_material_selection", async (importOriginal) => ({
   resolveExportMaterialSelection: vi.fn(),
 }));
 
+/** `fake_load_materials` of the generator. */
+vi.mock("../src/core/material_lut_provider", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../src/core/material_lut_provider")>()),
+  loadMaterials: async (names: readonly string[]) => {
+    if (names.includes("gone")) throw new ValueError("no such material: gone");
+    return names.map((name) => ({ directory_name: name, content_hash: `hash-${name}` }));
+  },
+}));
+
 type Json = any;
-const cases = currentErrors(
-  JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-generate/cases.json", import.meta.url), "utf8")), { stage: "export", brokenWorker: ["worker_broken_pool"] });
-// Upstream e31d78c8 added two fields to this error (common.py).
-for (const c of cases.generate) {
-  if (c.response?.detail?.code === "dynamic_material_preview_mismatch") {
-    Object.assign(c.response.detail, { action: "rerun_preview", recoverable: true });
-  }
-}
+const cases = withoutWorkshopForm(JSON.parse(
+  readFileSync(new URL("../../tests/fixtures/converter-generate/cases.json", import.meta.url), "utf8")));
 const MISSING_SESSION = "00000000-0000-0000-0000-000000000000";
 
 // ---------------------------------------------------------------- inputs
@@ -131,6 +134,8 @@ function workerError(spec: Json): Error {
   if (spec.raise === "ValueError") return new ValueError(spec.message);
   if (spec.raise === "CachedPreviewAnalysisError") return new CachedPreviewAnalysisError(spec.message);
   if (spec.raise === "BrokenProcessPool") return new BrokenProcessPool();
+  if (spec.raise === "MemoryError") return new MemoryError(spec.message);
+  if (spec.raise === "OSError") return new OSError(5, "io");
   throw new Error(`unknown worker error ${spec.raise}`);
 }
 
@@ -442,6 +447,26 @@ describe("generate in the Web engine", () => {
     const response = await request("POST", "/api/convert/generate", { json: { session_id: sid, params: cases.base_params } });
     expect(response.status).toBe(409);
     expect(await fileExists(written!)).toBe(false);
+  });
+
+  test("the input files stay until the worker has finished, also when the session ends", async () => {
+    recordSelection();
+    let sid = "";
+    const during: boolean[] = [];
+    let inputs: string[] = [];
+    vi.spyOn(workerPool, "submit").mockImplementation((async (_name: string, payload: Json) => {
+      inputs = [payload.image_path, payload.lut_path, payload.params.matched_rgb_path].filter(Boolean);
+      await sessionStore.close(sid);
+      for (const path of inputs) during.push(await fileExists(path));
+      return { threemf_path: await writeFile("x", ".3mf"), glb_path: null, status_msg: "" };
+    }) as never);
+    sid = await makeSession();
+    await request("POST", "/api/convert/generate", { json: { session_id: sid, params: cases.base_params } });
+    expect(inputs.length).toBeGreaterThanOrEqual(2);
+    expect(during).toEqual(inputs.map(() => true));
+    // The locks are released with the request.
+    const held = (await navigator.locks.query()).held!.map((lock) => lock.name!);
+    expect(held.filter((name) => inputs.some((path) => name.endsWith(path)))).toEqual([]);
   });
 
   test("a failed registration deletes the 3MF", async () => {
