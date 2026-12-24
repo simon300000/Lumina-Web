@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/resource_contribution.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/resource_contribution.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** Prepare selected local calibration data for the existing Registry intake. */
@@ -8,9 +8,10 @@ import {
 } from "../engine/errors";
 import { getUserFile } from "../engine/user_files";
 import { pyBool, pyGet, pyGetItem, pyStr } from "../lib/py_builtins";
-import { type JsonValue, PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json";
+import { type JsonValue, PyFloat, isPyNumber, pyFloat, pyJsonDumps, pyJsonLoads, toNumber } from "../lib/python_json";
 import { ZipReader, writeZip } from "../lib/zip";
 import { type Dict, isDict, isNonBlankString, toPlain, unpack } from "./python_dict";
+import { BACKING_SIDES, containsLocalPath, publicBackingFields } from "./single_stage/measurement";
 import { contributionDeps as library } from "./resource_contribution_deps";
 
 export type ResourceKind = "materials" | "luts";
@@ -125,6 +126,20 @@ function pick(source: Dict, fields: string[]): Dict {
   return Object.fromEntries(fields.filter((field) => Object.hasOwn(source, field)).map((field) => [field, source[field]]));
 }
 
+/** Device extensions inside otherwise public summaries may contain local evidence. */
+export function publicCalibration(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(publicCalibration);
+  if (typeof value === "string") return containsLocalPath(value) ? null : value;
+  if (!isDict(value)) return value;
+  return Object.fromEntries(Object.entries(value).flatMap(([key, item]): [string, unknown][] => {
+    if (key === "calibration_ref" || key === "path" || key.endsWith("_path")) return [];
+    if (key === "warnings" && Array.isArray(item)) {
+      return [[key, item.filter((text) => typeof text === "string" && !containsLocalPath(text))]];
+    }
+    return [[key, publicCalibration(item)]];
+  }));
+}
+
 async function prepareMaterial(key: string): Promise<PreparedContribution> {
   const directory = await library.resolveSavedMaterialDir(key);
   const archiveBytes = await readResource(`${directory}/material.json`);
@@ -159,6 +174,12 @@ async function prepareMaterial(key: string): Promise<PreparedContribution> {
     ]),
     stage_a_params_file: "stage_A_parameters.json",
   };
+  if (Object.hasOwn(archive, "backing_snapshot")) {
+    const snapshots = archive.backing_snapshot;
+    publicArchive.backing_snapshot = Object.fromEntries(
+      BACKING_SIDES.map((side) => [side, publicBackingFields(pyGetItem(snapshots, side))]),
+    );
+  }
   const publicParams: Dict = {
     ...pick(params, ["param_type", "parameters", "fitted_substrates", "validation"]),
     meta: pick(pyGet(params, "meta", {}) as Dict, [
@@ -167,14 +188,16 @@ async function prepareMaterial(key: string): Promise<PreparedContribution> {
     // Geometry is needed to reproduce model previews; file provenance is not.
     source: { spec: pyGet(pyGet(params, "source", {}), "spec", {}) },
   };
+  const layerHeight = pyGet(pyGet(archive, "material_summary", {}), "layer_height_mm");
   const separator = new Uint8Array(1);
   const fingerprint = await sha(new Uint8Array(await new Blob([archiveBytes, separator, paramsBytes]).arrayBuffer()));
   return new PreparedContribution("materials", key, fingerprint, display, {
     material_schema_version: pyStr(pyGet(archive, "schema_version", "1.1")),
-    layer_height_mm: pyGet(pyGet(archive, "material_summary", {}), "layer_height_mm"),
+    layer_height_mm: isPyNumber(layerHeight) && Number.isFinite(toNumber(layerHeight))
+      ? pyFloat(toNumber(layerHeight)) : null,
   }, new Map([
-    ["material.json", jsonBytes(publicArchive)],
-    ["stage_A_parameters.json", jsonBytes(publicParams)],
+    ["material.json", jsonBytes(publicCalibration(publicArchive))],
+    ["stage_A_parameters.json", jsonBytes(publicCalibration(publicParams))],
   ]));
 }
 
