@@ -4,9 +4,12 @@ POST editor-project/{session_id}/restore (api/editor_project.py).
 
 Run: tools/oracle/run.sh python tools/oracle/gen_converter_replace_e.py
 
-Edits are made on the LUT session (as in steps B-D), then exported. The export is a gzip file: it is compared as the
-JSON document inside it (``document``), not as gzip bytes. Then the export is restored into fresh sessions made by
+Edits are made on the LUT session (as in steps B-D), then exported. Each export is saved as <name>.lumedit, a
+ZIP file; the Web test compares the document and the arrays in it, not its bytes. Then the export is restored into fresh sessions made by
 the same preview, and the result is compared as in the other steps.
+
+export_old.lumedit and restore_*_old.lumedit are files of upstream ec3df716 (version 1 of the format). They are read
+here and must never be written again: projects saved by older versions have to open.
 
 Two sessions are made as in gen_converter_replace_a.py (same inputs and seams). "lut" then gets the session fields
 of a LUT preview (material_source "lut", lut_path of tests/fixtures/common/luts/rybw4.npy, color_mode
@@ -34,13 +37,13 @@ JavaScript cannot tell 1 from 1.0: numbers are compared as values.
 from __future__ import annotations
 
 import hashlib
-import gzip
 import io
 import json
 import re
 import threading
 import time
 from typing import Any
+from zipfile import ZipFile
 
 import numpy as np
 from PIL import Image
@@ -54,6 +57,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 import core.converter as core_converter  # noqa: E402
 import api.routers.converter.async_glb as async_glb  # noqa: E402
+from api.app import create_app  # noqa: E402
 from api.dependencies import get_file_registry, get_session_store, get_worker_pool  # noqa: E402
 from api.file_registry import FileRegistry  # noqa: E402
 from api.routers.converter import router  # noqa: E402
@@ -171,6 +175,8 @@ store = SessionStore()
 registry = FileRegistry()
 app = FastAPI()
 app.include_router(router)
+# The answers to errors, as in the complete application.
+app.exception_handlers.update(create_app().exception_handlers)
 app.dependency_overrides[get_session_store] = lambda: store
 app.dependency_overrides[get_file_registry] = lambda: registry
 app.dependency_overrides[get_worker_pool] = lambda: Pool()
@@ -380,14 +386,15 @@ def export(name: str, session: str, query: str = "") -> bytes | None:
     entry = {"name": name, "session": NAMES[session], "query": query, "status": response.status_code,
              "headers": {k: response.headers.get(k) for k in ("content-type", "cache-control")}}
     if response.status_code == 200:
-        document = json.loads(gzip.decompress(response.content))
-        entry["document"] = document
+        entry["file"] = f"{name}.lumedit"
+        PAYLOADS[entry["file"]] = response.content
     else:
         entry["response"] = response.json()
     steps.append(entry)
     return response.content if response.status_code == 200 else None
 
 
+PAYLOADS: dict[str, bytes] = {}
 payload = export("export", LUT)
 session_doc = client.get(f"/api/convert/selection/{LUT}").json()
 export("export_stale_content", LUT, "?editor_content_revision=99")
@@ -397,11 +404,13 @@ export("export_current_revisions", LUT,
 export("export_no_cache", EMPTY)
 
 
-PAYLOADS: dict[str, bytes] = {}
-
-
-def restore(name: str, session: str, data: bytes, operation_id: str) -> None:
-    PAYLOADS[name] = data
+def restore(name: str, session: str, data: bytes | str, operation_id: str) -> None:
+    """Upload new bytes, or a saved file of the older upstream."""
+    if isinstance(data, str):
+        file, data = data, (OUT / data).read_bytes()
+    else:
+        file = "export.lumedit" if data == payload else f"{name}.lumedit"
+        PAYLOADS[file] = data
     response = client.post(EP.replace("{sid}", session) + "/restore", data={"operation_id": operation_id},
                            files={"file": ("edits.lumedit", data, "application/gzip")})
     join_threads()
@@ -410,6 +419,7 @@ def restore(name: str, session: str, data: bytes, operation_id: str) -> None:
     except ValueError:
         body = {"$text": response.text}
     steps.append({"name": name, "session": NAMES.get(session, "fresh"), "operation_id": operation_id,
+                  "file": file,
                   "status": response.status_code, "response": norm_response(strip_validation(body), session),
                   "images": [], "state": state(session) if session in store._store else None})
 
@@ -429,25 +439,39 @@ NAMES[FRESH2] = "fresh2"
 join_threads()
 restore("restore_damaged", FRESH2, payload[: len(payload) // 2], "restore-4")
 restore("restore_not_gzip", FRESH2, b"{}", "restore-5")
-wrong = json.loads(gzip.decompress(payload))
-wrong["binding"]["source_sha256"] = "0" * 64
-restore("restore_other_source", FRESH2, gzip.compress(json.dumps(wrong).encode(), mtime=0), "restore-6")
-wrong = json.loads(gzip.decompress(payload))
-wrong["version"] = 2
-restore("restore_other_version", FRESH2, gzip.compress(json.dumps(wrong).encode(), mtime=0), "restore-7")
+
+
+def changed(change: Any) -> bytes:
+    """The export with another manifest."""
+    out = io.BytesIO()
+    with ZipFile(io.BytesIO(payload)) as source, ZipFile(out, "w") as target:
+        for info in source.infolist():
+            data = source.read(info)
+            if info.filename == "manifest.json":
+                document = json.loads(data)
+                change(document)
+                data = json.dumps(document).encode()
+            target.writestr(info, data)
+    return out.getvalue()
+
+
+restore("restore_other_source", FRESH2, changed(lambda d: d["binding"].update(source_sha256="0" * 64)), "restore-6")
+restore("restore_other_version", FRESH2, changed(lambda d: d.update(version=3)), "restore-7")
 restore("restore_missing_session", MISSING, payload, "restore-8")
+for number, name in enumerate(("damaged", "not_gzip", "other_source", "other_version"), 9):
+    restore(f"restore_{name}_old", FRESH2, f"restore_{name}_old.lumedit", f"restore-{number}")
+restore("restore_old", FRESH2, "export_old.lumedit", "restore-13")
+call("undo_restored_old", "/api/convert/replacement-history", {"action": "undo"}, FRESH2)
 
 OUT.mkdir(parents=True, exist_ok=True)
-(OUT / "export.lumedit").write_bytes(payload)
-# The uploaded bytes of each restore case, for the Web test.
+# The exports, and the uploaded bytes of each restore case, for the Web test.
 for name, data in PAYLOADS.items():
-    if data != payload:
-        (OUT / f"{name}.lumedit").write_bytes(data)
+    (OUT / name).write_bytes(data)
 save_json(OUT / "cases.json", {"generator": "tools/oracle/gen_converter_replace_e.py", "inputs": INPUTS,
                                "form": FORM, "lut_fields": {**LUT_FIELDS, "lut_path": "common/luts/rybw4.npy"},
                                "steps": steps})
-write_manifest(OUT, source="generated by calling Lumina-Layers ec3df716 with inputs made here",
+write_manifest(OUT, source="generated by calling Lumina-Layers e31d78c8 with inputs made here",
                license="AGPL-3.0-only")
 print(len(steps), "steps")
 for step in steps:
-    print(step["name"].ljust(28), step["status"], str(step.get("response", step.get("document", "")))[:140])
+    print(step["name"].ljust(28), step["status"], str(step.get("response", ""))[:140])

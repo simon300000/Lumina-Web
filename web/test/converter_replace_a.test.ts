@@ -17,7 +17,6 @@ import { readFileBytes } from "../src/engine/storage";
 import { Image } from "../src/lib/pillow_image";
 import { initImageCodec, openImageAsync } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
-import { currentErrors } from "./support/old_errors";
 
 vi.mock("../src/core/converter", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/core/converter")>()),
@@ -25,8 +24,7 @@ vi.mock("../src/core/converter", async (importOriginal) => ({
 }));
 
 type Json = any;
-const cases = currentErrors(
-  JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-replace-a/cases.json", import.meta.url), "utf8")), { stage: "preview" });
+const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-replace-a/cases.json", import.meta.url), "utf8"));
 
 const TYPED: Record<string, (values: number[]) => ArrayBufferView> = {
   uint8: (v) => Uint8Array.from(v), bool: (v) => Uint8Array.from(v), int16: (v) => Int16Array.from(v),

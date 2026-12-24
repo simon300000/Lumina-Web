@@ -234,6 +234,7 @@ beforeAll(async () => {
       await changes.write(`materials/${relative(materialsRoot, file).split("\\").join("/")}`, new Uint8Array(readFileSync(file)));
     }
   });
+  sessions.backing = await newSession();
   for (const name of ["lut", "archive"]) {
     sessionStore.put(sessions[name], "gradient_region_id_map", ndarray(cases.inputs.gradient_region_id_map));
   }
@@ -243,7 +244,7 @@ beforeAll(async () => {
 });
 afterAll(async () => {
   await settle();
-  for (const name of ["lut", "archive", "empty"]) await sessionStore.close(sessions[name]);
+  for (const name of ["lut", "archive", "backing", "empty"]) await sessionStore.close(sessions[name]);
 });
 
 // ---------------------------------------------------------------- known difference: zlib bytes of colour scopes
@@ -281,22 +282,26 @@ const raw: { name: string; actual: Json; expected: Json }[] = [];
 
 describe("dynamic sessions compared with the original", () => {
   for (const step of cases.steps as Json[]) {
-    if (step.name === "predict") {
-      test("prepare: dynamic session", async () => {
-        const id = sessions.archive;
-        for (const [key, value] of Object.entries(cases.dynamic_fields as Record<string, unknown>)) sessionStore.put(id, key, value);
-        const npz = loadNpz(readFileSync(new URL("../../tests/fixtures/converter-replace-dynamic/dynamic_cache.npz", import.meta.url)));
+    if (step.name === "predict" || step.name === "backing_predict") {
+      // The second session has a backing with its own material.
+      const [name, fields, meta, file] = step.name === "predict"
+        ? ["archive", cases.dynamic_fields, cases.dynamic_cache_raw, "dynamic_cache"]
+        : ["backing", cases.backing_fields, cases.backing_cache_raw, "backing_cache"];
+      test(`prepare: ${step.session} session`, async () => {
+        const id = sessions[name];
+        for (const [key, value] of Object.entries(fields as Record<string, unknown>)) sessionStore.put(id, key, value);
+        const npz = loadNpz(readFileSync(new URL(`../../tests/fixtures/converter-replace-dynamic/${file}.npz`, import.meta.url)));
         const current = sessionStore.get(id)!.preview_cache;
         const base = isPreviewCacheArtifactRef(current) ? getPreviewCacheMetadata(current) : current;
         const cache: Record<string, unknown> = {};
         for (const [key, value] of Object.entries(base as Record<string, unknown>)) {
           if (!(value !== null && typeof value === "object" && "data" in value)) cache[key] = value;
         }
-        Object.assign(cache, structuredClone(cases.dynamic_cache_raw));
+        Object.assign(cache, structuredClone(meta));
         for (const name of ["matched_rgb", "material_matrix", "quantized_image", "mask_solid"]) cache[name] = npz.get(name);
         sessionStore.put(id, "preview_cache", cache);
         sessionStore.put(id, "gradient_region_id_map", ndarray(cases.inputs.gradient_region_id_map));
-        sessions.dynamic = id;
+        sessions[step.session] = id;
       });
     }
     test(step.name, async () => {

@@ -7595,7 +7595,12 @@
    "session": "empty",
    "status": 409,
    "response": {
-    "detail": "Preview data is unavailable. Re-run preview and try again."
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data is unavailable. Re-run preview and try again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": null
@@ -7607,9 +7612,14 @@
     "target_color": "#123456"
    },
    "session": "missing",
-   "status": 404,
+   "status": 409,
    "response": {
-    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data has expired. Run preview again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": null
@@ -8200,7 +8210,12 @@
    "session": "archive",
    "status": 409,
    "response": {
-    "detail": "Preview data is unavailable. Re-run preview and try again."
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data is unavailable. Re-run preview and try again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    },
    "images": [],
    "state": {
@@ -10086,8 +10101,9 @@
    }
   },
   {
-   "name": "restore_resized",
+   "name": "restore_resized_big",
    "session": "big",
+   "file": "export.lumedit",
    "status": 200,
    "response": {
     "status": "committed",
@@ -10448,6 +10464,377 @@
     "action": "undo"
    },
    "session": "big",
+   "status": 409,
+   "response": {
+    "detail": "No replacement undo history available."
+   },
+   "images": [],
+   "state": null
+  },
+  {
+   "name": "restore_resized_big_old",
+   "session": "big_old",
+   "file": "export_old.lumedit",
+   "status": 200,
+   "response": {
+    "status": "committed",
+    "operation_id": "restore-big_old",
+    "operation": "project_restore",
+    "editor_content_revision": 2,
+    "visible_content_revision": 1,
+    "selection_revision": 2,
+    "result": {
+     "preview_url": "<file>",
+     "preview_glb_url": null,
+     "replacement_regions": [
+      {
+       "quantized_hex": "#0000ff",
+       "matched_hex": "#0000ff",
+       "replacement_hex": "#00ff00",
+       "source_scope": {
+        "shape": [
+         6,
+         8
+        ],
+        "bits": "eJwzMGBmZmAAAAIrAGc="
+       }
+      }
+     ],
+     "recipe_overrides": [
+      {
+       "region_id": "region-2:#00c800:4:6,0,2,2",
+       "recipe": [
+        0,
+        1,
+        0,
+        1,
+        1
+       ],
+       "layer_order": "Top2Bottom",
+       "color_layers": 5,
+       "actual_recipe_top_to_bottom": null,
+       "print_recipe_top_to_bottom": null,
+       "actual_layer_count": null,
+       "padding_layer_count": null,
+       "virtual_materials": null
+      }
+     ],
+     "recipe_override_count": 1,
+     "region_replacement_count": 1,
+     "color_layers": null,
+     "layer_height_mm": null,
+     "gradient_groups": [],
+     "free_color_set": [],
+     "can_undo": false,
+     "can_redo": false,
+     "material_dynamic_recipes": null,
+     "material_layer_benefit_curve": null,
+     "material_layer_benefit_scope": null,
+     "material_layer_benefit_pixel_count": null
+    }
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      12,
+      16
+     ],
+     "sha256": "e38e3ab598d1348612009535d30d82624e8c70efe15ad04df6f5b37eb12c7957"
+    },
+    "editor_selection_revision": 2,
+    "editor_selection_content_generation": 1,
+    "selected_region_masks": {
+     "__editor_selection__:2": {
+      "$array": "bool",
+      "shape": [
+       12,
+       16
+      ],
+      "sha256": "e38e3ab598d1348612009535d30d82624e8c70efe15ad04df6f5b37eb12c7957"
+     }
+    },
+    "free_color_set": {
+     "$set": []
+    },
+    "editor_content_revision": 2,
+    "editor_commit_receipts": {
+     "restore-big_old": {
+      "operation_id": "restore-big_old",
+      "operation": "project_restore",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [
+        {
+         "quantized_hex": "#0000ff",
+         "matched_hex": "#0000ff",
+         "replacement_hex": "#00ff00",
+         "source_scope": {
+          "shape": [
+           6,
+           8
+          ],
+          "bits": "eJwzMGBmZmAAAAIrAGc="
+         }
+        }
+       ],
+       "recipe_overrides": [
+        {
+         "region_id": "region-2:#00c800:4:6,0,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 1,
+       "free_color_set": [],
+       "can_undo": false,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "preview_glb_url": null,
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 1,
+    "region_replacement_count": 1,
+    "replacement_regions": [
+     {
+      "selected_color": "#0000ff",
+      "replacement_color": "#00ff00",
+      "source_scope": {
+       "shape": [
+        6,
+        8
+       ],
+       "bits": "eJwzMGBmZmAAAAIrAGc="
+      }
+     }
+    ],
+    "recipe_overrides": [
+     {
+      "region_id": "region-2:#00c800:4:6,0,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     }
+    ],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 1,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       12,
+       16,
+       3
+      ],
+      "sha256": "c62c5bb4492ed83d87e852d3f2d2f08abee769136cd50bdcf1599967c431d4f3"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       12,
+       16,
+       5
+      ],
+      "sha256": "ed37e334fee03a24c575932d3102444f36fdef4fbef1bdac8ce0a6d30d243924"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       12,
+       16,
+       3
+      ],
+      "sha256": "e18602e491ef67c3fd5b2f3786e1f8b28dad0b78f3db76213640737027da2d37"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       12,
+       16,
+       4
+      ],
+      "sha256": "e109124ddc4649d602547cc154cddddcdbb553ec1f992c635c7536e66636e244"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 6,
+       "percentage": 13.64
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "big_old_selection",
+   "path": "/api/convert/region-detect",
+   "body": {
+    "x": 9,
+    "y": 5
+   },
+   "session": "big_old",
+   "status": 200,
+   "response": {
+    "region_id": "region-1:#ff0000:16:8,4,4,4",
+    "color_hex": "#ff0000",
+    "pixel_count": 16,
+    "preview_url": null,
+    "contours": [
+     [
+      [
+       20.25,
+       20.25
+      ],
+      [
+       30.375,
+       20.25
+      ],
+      [
+       30.375,
+       10.125
+      ],
+      [
+       20.25,
+       10.125
+      ]
+     ]
+    ],
+    "bbox": [
+     8,
+     4,
+     4,
+     4
+    ]
+   },
+   "images": [],
+   "state": null
+  },
+  {
+   "name": "big_old_undo",
+   "path": "/api/convert/replacement-history",
+   "body": {
+    "action": "undo"
+   },
+   "session": "big_old",
    "status": 409,
    "response": {
     "detail": "No replacement undo history available."

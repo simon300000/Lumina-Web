@@ -3674,482 +3674,10 @@
    "query": "",
    "status": 200,
    "headers": {
-    "content-type": "application/gzip",
+    "content-type": "application/zip",
     "cache-control": "no-store"
    },
-   "document": {
-    "format": "lumina-editor-checkpoint",
-    "version": 1,
-    "binding": {
-     "source_sha256": "3ac156facd9194daa57d0520cf7fae827b390b32e2a88aa63a6d2562e3d5321f",
-     "width": 8,
-     "height": 6,
-     "target_width_mm": 40.5,
-     "pixel_scale": 5.0625,
-     "svg_pixels_per_mm": null,
-     "modeling_mode": "high-fidelity",
-     "material_source": "lut",
-     "selected_materials": [
-      "Mat A",
-      "Mat B",
-      "Mat C"
-     ],
-     "lut_source_kind": "legacy_single",
-     "palette": {
-      "White": {
-       "material": "PLA Basic"
-      },
-      "Red": {
-       "material": "PLA Basic"
-      },
-      "Yellow": {
-       "material": "PLA Basic"
-      },
-      "Blue": {
-       "material": "PLA Basic"
-      }
-     },
-     "base_channel_idx": 0,
-     "layer_order": "Top2Bottom"
-    },
-    "checkpoint": {
-     "__lumina_session_type__": "dict",
-     "items": [
-      [
-       "session_fields",
-       {
-        "__lumina_session_type__": "dict",
-        "items": [
-         [
-          "replacement_regions",
-          [
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "selected_color",
-              "#ff0000"
-             ],
-             [
-              "replacement_color",
-              "#00ff00"
-             ],
-             [
-              "source_scope",
-              {
-               "__lumina_session_type__": "dict",
-               "items": [
-                [
-                 "shape",
-                 [
-                  6,
-                  8
-                 ]
-                ],
-                [
-                 "bits",
-                 "eJw7cICHh4EZAAidAZw="
-                ]
-               ]
-              }
-             ]
-            ]
-           }
-          ]
-         ],
-         [
-          "recipe_overrides",
-          [
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "region_id",
-              "region-2:#00c800:4:6,0,2,2"
-             ],
-             [
-              "recipe",
-              [
-               0,
-               1,
-               0,
-               1,
-               1
-              ]
-             ],
-             [
-              "layer_order",
-              "Top2Bottom"
-             ],
-             [
-              "color_layers",
-              5
-             ],
-             [
-              "layer_height_mm",
-              0.08
-             ]
-            ]
-           }
-          ]
-         ],
-         [
-          "recipe_override_count",
-          1
-         ],
-         [
-          "region_replacement_count",
-          1
-         ],
-         [
-          "gradient_groups",
-          []
-         ],
-         [
-          "gradient_region_id_map",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint32",
-           "shape": [
-            6,
-            8
-           ],
-           "data": "EScAABEnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARJwAAEScAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIU4AACFOAAAhTgAAIU4AAAAAAAAAAAAAAAAAAAAAAAAhTgAAIU4AACFOAAAhTgAA"
-          }
-         ],
-         [
-          "editor_selection_mask",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "bool",
-           "shape": [
-            6,
-            8
-           ],
-           "data": "AAABAQAAAAAAAAEBAAAAAAAAAAAAAAEBAAAAAAAAAQEAAAAAAAAAAAAAAAAAAAAA"
-          }
-         ],
-         [
-          "editor_selection_revision",
-          1
-         ],
-         [
-          "editor_selection_content_generation",
-          3
-         ],
-         [
-          "free_color_set",
-          {
-           "__lumina_session_type__": "set",
-           "items": [
-            "123456"
-           ]
-          }
-         ],
-         [
-          "recipe_override_applied_masks",
-          {
-           "__lumina_session_type__": "dict",
-           "items": [
-            [
-             "region-2:#00c800:4:6,0,2,2",
-             {
-              "__lumina_session_type__": "dict",
-              "items": [
-               [
-                "shape",
-                [
-                 6,
-                 8
-                ]
-               ],
-               [
-                "packed",
-                {
-                 "__lumina_session_type__": "ndarray",
-                 "dtype": "uint8",
-                 "shape": [
-                  6
-                 ],
-                 "data": "AwMAAAAA"
-                }
-               ]
-              ]
-             }
-            ]
-           ]
-          }
-         ]
-        ]
-       }
-      ],
-      [
-       "preview_cache_arrays",
-       {
-        "__lumina_session_type__": "dict",
-        "items": [
-         [
-          "layer_height_mm",
-          0.08
-         ],
-         [
-          "color_palette",
-          [
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "color",
-              {
-               "__lumina_session_type__": "tuple",
-               "items": [
-                0,
-                200,
-                0
-               ]
-              }
-             ],
-             [
-              "hex",
-              "#00c800"
-             ],
-             [
-              "count",
-              12
-             ],
-             [
-              "percentage",
-              27.27
-             ]
-            ]
-           },
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "color",
-              {
-               "__lumina_session_type__": "tuple",
-               "items": [
-                0,
-                255,
-                0
-               ]
-              }
-             ],
-             [
-              "hex",
-              "#00ff00"
-             ],
-             [
-              "count",
-              10
-             ],
-             [
-              "percentage",
-              22.73
-             ]
-            ]
-           },
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "color",
-              {
-               "__lumina_session_type__": "tuple",
-               "items": [
-                18,
-                52,
-                86
-               ]
-              }
-             ],
-             [
-              "hex",
-              "#123456"
-             ],
-             [
-              "count",
-              10
-             ],
-             [
-              "percentage",
-              22.73
-             ]
-            ]
-           },
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "color",
-              {
-               "__lumina_session_type__": "tuple",
-               "items": [
-                0,
-                0,
-                255
-               ]
-              }
-             ],
-             [
-              "hex",
-              "#0000ff"
-             ],
-             [
-              "count",
-              8
-             ],
-             [
-              "percentage",
-              18.18
-             ]
-            ]
-           },
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "color",
-              {
-               "__lumina_session_type__": "tuple",
-               "items": [
-                255,
-                255,
-                255
-               ]
-              }
-             ],
-             [
-              "hex",
-              "#ffffff"
-             ],
-             [
-              "count",
-              4
-             ],
-             [
-              "percentage",
-              9.09
-             ]
-            ]
-           }
-          ]
-         ],
-         [
-          "color_layers",
-          5
-         ],
-         [
-          "original_quantized_image",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint8",
-           "shape": [
-            6,
-            8,
-            3
-           ],
-           "data": "/wAA/AIAAAT9AAD//P/++f/9AMgAAMoA/AIA+QQAAAD/AAL++f/9////AMoAAMwA+f/9/////P/++f/9/wAA/AIAAAT9AAD/AMgAAMoA+f/9/////AIA+QQAAAD/AAL+AAIAAAQA/////P/+AMwAAMgAAMoAAMwAAAQAAAAA/P/++f/9AMgAAMoA+QQA/wAA"
-          }
-         ],
-         [
-          "mask_solid",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "bool",
-           "shape": [
-            6,
-            8
-           ],
-           "data": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQAAAQEBAQEB"
-          }
-         ],
-         [
-          "original_matched_rgb",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint8",
-           "shape": [
-            6,
-            8,
-            3
-           ],
-           "data": "/wAA/wAAAAD/AAD/////////AMgAAMgA/wAA/wAAAAD/AAD/////////AMgAAMgA/////////////////wAA/wAAAAD/AAD/AMgAAMgA/////////wAA/wAAAAD/AAD/AAAAAAAA////////AMgAAMgAAMgAAMgAAAAAAAAA////////AMgAAMgA/wAA/wAA"
-          }
-         ],
-         [
-          "original_material_matrix",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "int16",
-           "shape": [
-            6,
-            8,
-            5
-           ],
-           "data": "//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAA"
-          }
-         ],
-         [
-          "height_identity_rgb",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint8",
-           "shape": [
-            6,
-            8,
-            3
-           ],
-           "data": "/wAA/wAAAAD/AAD/////////AMgAAMgA/wAA/wAAAAD/AAD/////////AMgAAMgA/////////////////wAA/wAAAAD/AAD/AMgAAMgA/////////wAA/wAAAAD/AAD/AAAAAAAA////////AMgAAMgAAMgAAMgAAAAAAAAA////////AMgAAMgA/wAA/wAA"
-          }
-         ],
-         [
-          "material_matrix",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "int16",
-           "shape": [
-            6,
-            8,
-            5
-           ],
-           "data": "AgACAAMAAgACAAIAAgADAAIAAgABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAAABAAAAAQABAAAAAQAAAAEAAQACAAIAAwACAAIAAgACAAMAAgACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgAAAAEAAAABAAEAAAABAAAAAQABAAMAAQABAAMAAgADAAEAAQADAAIAAwABAAEAAwACAAMAAQABAAMAAgACAAIAAwACAAIAAgACAAMAAgACAAEAAgD//wAAAQACAP//AAABAAIAAQACAP//AAABAAIA//8AAAEAAgADAAEAAQADAAIAAwABAAEAAwACAAIAAgADAAIAAgACAAIAAwACAAIA//8AAAEAAgD//wAAAQACAP//AAD//wAAAQACAP//AAABAAIA//8AAAMAAQABAAMAAgADAAEAAQADAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAAEAAgD//wAAAQACAP//AAABAAIAAwABAAEAAwACAAMAAQABAAMAAgABAAIA//8AAAEAAgD//wAAAQACAAIAAgADAAIAAgACAAIAAwACAAIA"
-          }
-         ],
-         [
-          "matched_rgb",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint8",
-           "shape": [
-            6,
-            8,
-            3
-           ],
-           "data": "AP8AAP8AAAD/AAD/////////+vr6+vr6AP8AAP8AAAD/AAD/////////+vr6+vr6EjRWEjRWEjRWEjRWAP8AAP8AAAD/AAD/AMgAAMgAEjRWEjRWAP8AAP8AAAD/AAD/AAAAAAAAEjRWEjRWAMgAAMgAAMgAAMgAAAAAAAAAEjRWEjRWAMgAAMgAAP8AAP8A"
-          }
-         ],
-         [
-          "quantized_image",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint8",
-           "shape": [
-            6,
-            8,
-            3
-           ],
-           "data": "/wAA/AIAAAT9AAD//P/++f/9AMgAAMoA/AIA+QQAAAD/AAL++f/9////AMoAAMwA+f/9/////P/++f/9/wAA/AIAAAT9AAD/AMgAAMoA+f/9/////AIA+QQAAAD/AAL+AAIAAAQA/////P/+AMwAAMgAAMoAAMwAAAQAAAAA/P/++f/9AMgAAMoA+QQA/wAA"
-          }
-         ]
-        ]
-       }
-      ]
-     ]
-    }
-   }
+   "file": "export.lumedit"
   },
   {
    "name": "export_stale_content",
@@ -4183,482 +3711,10 @@
    "query": "?editor_content_revision=5&selection_revision=1",
    "status": 200,
    "headers": {
-    "content-type": "application/gzip",
+    "content-type": "application/zip",
     "cache-control": "no-store"
    },
-   "document": {
-    "format": "lumina-editor-checkpoint",
-    "version": 1,
-    "binding": {
-     "source_sha256": "3ac156facd9194daa57d0520cf7fae827b390b32e2a88aa63a6d2562e3d5321f",
-     "width": 8,
-     "height": 6,
-     "target_width_mm": 40.5,
-     "pixel_scale": 5.0625,
-     "svg_pixels_per_mm": null,
-     "modeling_mode": "high-fidelity",
-     "material_source": "lut",
-     "selected_materials": [
-      "Mat A",
-      "Mat B",
-      "Mat C"
-     ],
-     "lut_source_kind": "legacy_single",
-     "palette": {
-      "White": {
-       "material": "PLA Basic"
-      },
-      "Red": {
-       "material": "PLA Basic"
-      },
-      "Yellow": {
-       "material": "PLA Basic"
-      },
-      "Blue": {
-       "material": "PLA Basic"
-      }
-     },
-     "base_channel_idx": 0,
-     "layer_order": "Top2Bottom"
-    },
-    "checkpoint": {
-     "__lumina_session_type__": "dict",
-     "items": [
-      [
-       "session_fields",
-       {
-        "__lumina_session_type__": "dict",
-        "items": [
-         [
-          "replacement_regions",
-          [
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "selected_color",
-              "#ff0000"
-             ],
-             [
-              "replacement_color",
-              "#00ff00"
-             ],
-             [
-              "source_scope",
-              {
-               "__lumina_session_type__": "dict",
-               "items": [
-                [
-                 "shape",
-                 [
-                  6,
-                  8
-                 ]
-                ],
-                [
-                 "bits",
-                 "eJw7cICHh4EZAAidAZw="
-                ]
-               ]
-              }
-             ]
-            ]
-           }
-          ]
-         ],
-         [
-          "recipe_overrides",
-          [
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "region_id",
-              "region-2:#00c800:4:6,0,2,2"
-             ],
-             [
-              "recipe",
-              [
-               0,
-               1,
-               0,
-               1,
-               1
-              ]
-             ],
-             [
-              "layer_order",
-              "Top2Bottom"
-             ],
-             [
-              "color_layers",
-              5
-             ],
-             [
-              "layer_height_mm",
-              0.08
-             ]
-            ]
-           }
-          ]
-         ],
-         [
-          "recipe_override_count",
-          1
-         ],
-         [
-          "region_replacement_count",
-          1
-         ],
-         [
-          "gradient_groups",
-          []
-         ],
-         [
-          "gradient_region_id_map",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint32",
-           "shape": [
-            6,
-            8
-           ],
-           "data": "EScAABEnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARJwAAEScAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIU4AACFOAAAhTgAAIU4AAAAAAAAAAAAAAAAAAAAAAAAhTgAAIU4AACFOAAAhTgAA"
-          }
-         ],
-         [
-          "editor_selection_mask",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "bool",
-           "shape": [
-            6,
-            8
-           ],
-           "data": "AAABAQAAAAAAAAEBAAAAAAAAAAAAAAEBAAAAAAAAAQEAAAAAAAAAAAAAAAAAAAAA"
-          }
-         ],
-         [
-          "editor_selection_revision",
-          1
-         ],
-         [
-          "editor_selection_content_generation",
-          3
-         ],
-         [
-          "free_color_set",
-          {
-           "__lumina_session_type__": "set",
-           "items": [
-            "123456"
-           ]
-          }
-         ],
-         [
-          "recipe_override_applied_masks",
-          {
-           "__lumina_session_type__": "dict",
-           "items": [
-            [
-             "region-2:#00c800:4:6,0,2,2",
-             {
-              "__lumina_session_type__": "dict",
-              "items": [
-               [
-                "shape",
-                [
-                 6,
-                 8
-                ]
-               ],
-               [
-                "packed",
-                {
-                 "__lumina_session_type__": "ndarray",
-                 "dtype": "uint8",
-                 "shape": [
-                  6
-                 ],
-                 "data": "AwMAAAAA"
-                }
-               ]
-              ]
-             }
-            ]
-           ]
-          }
-         ]
-        ]
-       }
-      ],
-      [
-       "preview_cache_arrays",
-       {
-        "__lumina_session_type__": "dict",
-        "items": [
-         [
-          "layer_height_mm",
-          0.08
-         ],
-         [
-          "color_palette",
-          [
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "color",
-              {
-               "__lumina_session_type__": "tuple",
-               "items": [
-                0,
-                200,
-                0
-               ]
-              }
-             ],
-             [
-              "hex",
-              "#00c800"
-             ],
-             [
-              "count",
-              12
-             ],
-             [
-              "percentage",
-              27.27
-             ]
-            ]
-           },
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "color",
-              {
-               "__lumina_session_type__": "tuple",
-               "items": [
-                0,
-                255,
-                0
-               ]
-              }
-             ],
-             [
-              "hex",
-              "#00ff00"
-             ],
-             [
-              "count",
-              10
-             ],
-             [
-              "percentage",
-              22.73
-             ]
-            ]
-           },
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "color",
-              {
-               "__lumina_session_type__": "tuple",
-               "items": [
-                18,
-                52,
-                86
-               ]
-              }
-             ],
-             [
-              "hex",
-              "#123456"
-             ],
-             [
-              "count",
-              10
-             ],
-             [
-              "percentage",
-              22.73
-             ]
-            ]
-           },
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "color",
-              {
-               "__lumina_session_type__": "tuple",
-               "items": [
-                0,
-                0,
-                255
-               ]
-              }
-             ],
-             [
-              "hex",
-              "#0000ff"
-             ],
-             [
-              "count",
-              8
-             ],
-             [
-              "percentage",
-              18.18
-             ]
-            ]
-           },
-           {
-            "__lumina_session_type__": "dict",
-            "items": [
-             [
-              "color",
-              {
-               "__lumina_session_type__": "tuple",
-               "items": [
-                255,
-                255,
-                255
-               ]
-              }
-             ],
-             [
-              "hex",
-              "#ffffff"
-             ],
-             [
-              "count",
-              4
-             ],
-             [
-              "percentage",
-              9.09
-             ]
-            ]
-           }
-          ]
-         ],
-         [
-          "color_layers",
-          5
-         ],
-         [
-          "original_quantized_image",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint8",
-           "shape": [
-            6,
-            8,
-            3
-           ],
-           "data": "/wAA/AIAAAT9AAD//P/++f/9AMgAAMoA/AIA+QQAAAD/AAL++f/9////AMoAAMwA+f/9/////P/++f/9/wAA/AIAAAT9AAD/AMgAAMoA+f/9/////AIA+QQAAAD/AAL+AAIAAAQA/////P/+AMwAAMgAAMoAAMwAAAQAAAAA/P/++f/9AMgAAMoA+QQA/wAA"
-          }
-         ],
-         [
-          "mask_solid",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "bool",
-           "shape": [
-            6,
-            8
-           ],
-           "data": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQAAAQEBAQEB"
-          }
-         ],
-         [
-          "original_matched_rgb",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint8",
-           "shape": [
-            6,
-            8,
-            3
-           ],
-           "data": "/wAA/wAAAAD/AAD/////////AMgAAMgA/wAA/wAAAAD/AAD/////////AMgAAMgA/////////////////wAA/wAAAAD/AAD/AMgAAMgA/////////wAA/wAAAAD/AAD/AAAAAAAA////////AMgAAMgAAMgAAMgAAAAAAAAA////////AMgAAMgA/wAA/wAA"
-          }
-         ],
-         [
-          "original_material_matrix",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "int16",
-           "shape": [
-            6,
-            8,
-            5
-           ],
-           "data": "//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAA"
-          }
-         ],
-         [
-          "height_identity_rgb",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint8",
-           "shape": [
-            6,
-            8,
-            3
-           ],
-           "data": "/wAA/wAAAAD/AAD/////////AMgAAMgA/wAA/wAAAAD/AAD/////////AMgAAMgA/////////////////wAA/wAAAAD/AAD/AMgAAMgA/////////wAA/wAAAAD/AAD/AAAAAAAA////////AMgAAMgAAMgAAMgAAAAAAAAA////////AMgAAMgA/wAA/wAA"
-          }
-         ],
-         [
-          "material_matrix",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "int16",
-           "shape": [
-            6,
-            8,
-            5
-           ],
-           "data": "AgACAAMAAgACAAIAAgADAAIAAgABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAAABAAAAAQABAAAAAQAAAAEAAQACAAIAAwACAAIAAgACAAMAAgACAP//AAABAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgAAAAEAAAABAAEAAAABAAAAAQABAAMAAQABAAMAAgADAAEAAQADAAIAAwABAAEAAwACAAMAAQABAAMAAgACAAIAAwACAAIAAgACAAMAAgACAAEAAgD//wAAAQACAP//AAABAAIAAQACAP//AAABAAIA//8AAAEAAgADAAEAAQADAAIAAwABAAEAAwACAAIAAgADAAIAAgACAAIAAwACAAIA//8AAAEAAgD//wAAAQACAP//AAD//wAAAQACAP//AAABAAIA//8AAAMAAQABAAMAAgADAAEAAQADAAIA//8AAAEAAgD//wAAAQACAP//AAABAAIA//8AAAEAAgD//wAAAQACAAEAAgD//wAAAQACAP//AAABAAIAAwABAAEAAwACAAMAAQABAAMAAgABAAIA//8AAAEAAgD//wAAAQACAAIAAgADAAIAAgACAAIAAwACAAIA"
-          }
-         ],
-         [
-          "matched_rgb",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint8",
-           "shape": [
-            6,
-            8,
-            3
-           ],
-           "data": "AP8AAP8AAAD/AAD/////////+vr6+vr6AP8AAP8AAAD/AAD/////////+vr6+vr6EjRWEjRWEjRWEjRWAP8AAP8AAAD/AAD/AMgAAMgAEjRWEjRWAP8AAP8AAAD/AAD/AAAAAAAAEjRWEjRWAMgAAMgAAMgAAMgAAAAAAAAAEjRWEjRWAMgAAMgAAP8AAP8A"
-          }
-         ],
-         [
-          "quantized_image",
-          {
-           "__lumina_session_type__": "ndarray",
-           "dtype": "uint8",
-           "shape": [
-            6,
-            8,
-            3
-           ],
-           "data": "/wAA/AIAAAT9AAD//P/++f/9AMgAAMoA/AIA+QQAAAD/AAL++f/9////AMoAAMwA+f/9/////P/++f/9/wAA/AIAAAT9AAD/AMgAAMoA+f/9/////AIA+QQAAAD/AAL+AAIAAAQA/////P/+AMwAAMgAAMoAAMwAAAQAAAAA/P/++f/9AMgAAMoA+QQA/wAA"
-          }
-         ]
-        ]
-       }
-      ]
-     ]
-    }
-   }
+   "file": "export_current_revisions.lumedit"
   },
   {
    "name": "export_no_cache",
@@ -4670,13 +3726,19 @@
     "cache-control": null
    },
    "response": {
-    "detail": "Preview data is unavailable; run preview before saving project edits"
+    "detail": {
+     "code": "editor_project_export_failed",
+     "message": "Preview data is unavailable; run preview before saving project edits",
+     "recoverable": false,
+     "stage": "project"
+    }
    }
   },
   {
    "name": "restore",
    "session": "fresh",
    "operation_id": "restore-1",
+   "file": "export.lumedit",
    "status": 200,
    "response": {
     "status": "committed",
@@ -4996,6 +4058,7 @@
    "name": "restore_again",
    "session": "fresh",
    "operation_id": "restore-2",
+   "file": "export.lumedit",
    "status": 409,
    "response": {
     "detail": "Project edits can only initialize a fresh preview session."
@@ -5259,6 +4322,7 @@
    "name": "restore_into_edited",
    "session": "lut",
    "operation_id": "restore-3",
+   "file": "export.lumedit",
    "status": 409,
    "response": {
     "detail": "Project edits can only initialize a fresh preview session."
@@ -5672,9 +4736,15 @@
    "name": "restore_damaged",
    "session": "fresh2",
    "operation_id": "restore-4",
+   "file": "restore_damaged.lumedit",
    "status": 422,
    "response": {
-    "detail": "Project edit asset is damaged or unsupported"
+    "detail": {
+     "code": "editor_project_invalid",
+     "message": "Project edit asset is damaged or unsupported",
+     "recoverable": false,
+     "stage": "project"
+    }
    },
    "images": [],
    "state": {
@@ -5820,9 +4890,15 @@
    "name": "restore_not_gzip",
    "session": "fresh2",
    "operation_id": "restore-5",
+   "file": "restore_not_gzip.lumedit",
    "status": 422,
    "response": {
-    "detail": "Project edit asset is damaged or unsupported"
+    "detail": {
+     "code": "editor_project_invalid",
+     "message": "Project edit asset is damaged or unsupported",
+     "recoverable": false,
+     "stage": "project"
+    }
    },
    "images": [],
    "state": {
@@ -5968,9 +5044,15 @@
    "name": "restore_other_source",
    "session": "fresh2",
    "operation_id": "restore-6",
+   "file": "restore_other_source.lumedit",
    "status": 422,
    "response": {
-    "detail": "Project edit source or coordinates do not match the current preview"
+    "detail": {
+     "code": "editor_project_invalid",
+     "message": "Project edit source or coordinates do not match the current preview",
+     "recoverable": false,
+     "stage": "project"
+    }
    },
    "images": [],
    "state": {
@@ -6116,9 +5198,15 @@
    "name": "restore_other_version",
    "session": "fresh2",
    "operation_id": "restore-7",
+   "file": "restore_other_version.lumedit",
    "status": 422,
    "response": {
-    "detail": "Unsupported project edit asset"
+    "detail": {
+     "code": "editor_project_invalid",
+     "message": "Unsupported project edit asset",
+     "recoverable": false,
+     "stage": "project"
+    }
    },
    "images": [],
    "state": {
@@ -6264,9 +5352,965 @@
    "name": "restore_missing_session",
    "session": "missing",
    "operation_id": "restore-8",
-   "status": 404,
+   "file": "export.lumedit",
+   "status": 409,
    "response": {
-    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data has expired. Run preview again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
+   },
+   "images": [],
+   "state": null
+  },
+  {
+   "name": "restore_damaged_old",
+   "session": "fresh2",
+   "operation_id": "restore-9",
+   "file": "restore_damaged_old.lumedit",
+   "status": 422,
+   "response": {
+    "detail": {
+     "code": "editor_project_invalid",
+     "message": "Project edit asset is damaged or unsupported",
+     "recoverable": false,
+     "stage": "project"
+    }
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "restore_not_gzip_old",
+   "session": "fresh2",
+   "operation_id": "restore-10",
+   "file": "restore_not_gzip_old.lumedit",
+   "status": 422,
+   "response": {
+    "detail": {
+     "code": "editor_project_invalid",
+     "message": "Project edit asset is damaged or unsupported",
+     "recoverable": false,
+     "stage": "project"
+    }
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "restore_other_source_old",
+   "session": "fresh2",
+   "operation_id": "restore-11",
+   "file": "restore_other_source_old.lumedit",
+   "status": 422,
+   "response": {
+    "detail": {
+     "code": "editor_project_invalid",
+     "message": "Project edit source or coordinates do not match the current preview",
+     "recoverable": false,
+     "stage": "project"
+    }
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "restore_other_version_old",
+   "session": "fresh2",
+   "operation_id": "restore-12",
+   "file": "restore_other_version_old.lumedit",
+   "status": 422,
+   "response": {
+    "detail": {
+     "code": "editor_project_invalid",
+     "message": "Unsupported project edit asset",
+     "recoverable": false,
+     "stage": "project"
+    }
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": null,
+    "editor_selection_revision": 0,
+    "editor_selection_content_generation": 0,
+    "free_color_set": {
+     "$set": []
+    },
+    "replacement_regions": [],
+    "recipe_overrides": [],
+    "recipe_override_count": 0,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "07190c4ac2151d25952883697ea1b857319e98a202c3e640638d8bc109bb6544"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "53c0297a9e36c7cd6ac7f29ca8c41059989f13e3cad3b9e8ea8091f8e2231c66"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "dac7acfbbb266b2cd3e124ca2d1db9f30736f9804400dfe207fd388bb38a43d9"
+     },
+     "color_palette": [
+      {
+       "color": [
+        255,
+        0,
+        0
+       ],
+       "hex": "#ff0000",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 14,
+       "percentage": 31.82
+      }
+     ],
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "restore_old",
+   "session": "fresh2",
+   "operation_id": "restore-13",
+   "file": "export_old.lumedit",
+   "status": 200,
+   "response": {
+    "status": "committed",
+    "operation_id": "restore-13",
+    "operation": "project_restore",
+    "editor_content_revision": 2,
+    "visible_content_revision": 1,
+    "selection_revision": 2,
+    "result": {
+     "preview_url": "<file>",
+     "preview_glb_url": null,
+     "replacement_regions": [
+      {
+       "quantized_hex": "#ff0000",
+       "matched_hex": "#ff0000",
+       "replacement_hex": "#00ff00",
+       "source_scope": {
+        "shape": [
+         6,
+         8
+        ],
+        "bits": "eJw7cICHh4EZAAidAZw="
+       }
+      }
+     ],
+     "recipe_overrides": [
+      {
+       "region_id": "region-2:#00c800:4:6,0,2,2",
+       "recipe": [
+        0,
+        1,
+        0,
+        1,
+        1
+       ],
+       "layer_order": "Top2Bottom",
+       "color_layers": 5,
+       "actual_recipe_top_to_bottom": null,
+       "print_recipe_top_to_bottom": null,
+       "actual_layer_count": null,
+       "padding_layer_count": null,
+       "virtual_materials": null
+      }
+     ],
+     "recipe_override_count": 1,
+     "region_replacement_count": 1,
+     "color_layers": null,
+     "layer_height_mm": null,
+     "gradient_groups": [],
+     "free_color_set": [
+      "123456"
+     ],
+     "can_undo": false,
+     "can_redo": false,
+     "material_dynamic_recipes": null,
+     "material_layer_benefit_curve": null,
+     "material_layer_benefit_scope": null,
+     "material_layer_benefit_pixel_count": null
+    }
+   },
+   "images": [],
+   "state": {
+    "editor_selection_mask": {
+     "$array": "bool",
+     "shape": [
+      6,
+      8
+     ],
+     "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+    },
+    "editor_selection_revision": 2,
+    "editor_selection_content_generation": 1,
+    "selected_region_masks": {
+     "__editor_selection__:2": {
+      "$array": "bool",
+      "shape": [
+       6,
+       8
+      ],
+      "sha256": "d21d44396bcddda33e4a69beb9eaceff31e039e66f33addcb01c5744703d2c23"
+     }
+    },
+    "free_color_set": {
+     "$set": [
+      "123456"
+     ]
+    },
+    "editor_content_revision": 2,
+    "editor_commit_receipts": {
+     "restore-13": {
+      "operation_id": "restore-13",
+      "operation": "project_restore",
+      "status": "committed",
+      "editor_content_revision": 2,
+      "started_at": "<time>",
+      "updated_at": "<time>",
+      "visible_content_revision": 1,
+      "selection_revision": 2,
+      "result": {
+       "replacement_regions": [
+        {
+         "quantized_hex": "#ff0000",
+         "matched_hex": "#ff0000",
+         "replacement_hex": "#00ff00",
+         "source_scope": {
+          "shape": [
+           6,
+           8
+          ],
+          "bits": "eJw7cICHh4EZAAidAZw="
+         }
+        }
+       ],
+       "recipe_overrides": [
+        {
+         "region_id": "region-2:#00c800:4:6,0,2,2",
+         "recipe": [
+          0,
+          1,
+          0,
+          1,
+          1
+         ],
+         "layer_order": "Top2Bottom",
+         "color_layers": 5,
+         "layer_height_mm": 0.08
+        }
+       ],
+       "recipe_override_count": 1,
+       "region_replacement_count": 1,
+       "free_color_set": [
+        "123456"
+       ],
+       "can_undo": false,
+       "can_redo": false,
+       "preview_url": "<file>",
+       "preview_glb_url": null,
+       "gradient_groups": []
+      }
+     }
+    },
+    "visible_region_cache_generation": 1,
+    "region_replacement_count": 1,
+    "replacement_regions": [
+     {
+      "selected_color": "#ff0000",
+      "replacement_color": "#00ff00",
+      "source_scope": {
+       "shape": [
+        6,
+        8
+       ],
+       "bits": "eJw7cICHh4EZAAidAZw="
+      }
+     }
+    ],
+    "recipe_overrides": [
+     {
+      "region_id": "region-2:#00c800:4:6,0,2,2",
+      "recipe": [
+       0,
+       1,
+       0,
+       1,
+       1
+      ],
+      "layer_order": "Top2Bottom",
+      "color_layers": 5,
+      "layer_height_mm": 0.08
+     }
+    ],
+    "global_replacement_base_matched_rgb": null,
+    "global_replacement_base_material_matrix": null,
+    "merge_map": null,
+    "recipe_override_count": 1,
+    "replacement_undo_stack": [],
+    "replacement_redo_stack": [],
+    "cache": {
+     "matched_rgb": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "e8288642b6c9cd8afe122742add3d22339720540ded4b007470293b1234c8ce6"
+     },
+     "material_matrix": {
+      "$array": "int16",
+      "shape": [
+       6,
+       8,
+       5
+      ],
+      "sha256": "6445f0eb2722f8d88e58c3e463180fd9cfa4199eceb9d4d114ecc8e3943aad95"
+     },
+     "quantized_image": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       3
+      ],
+      "sha256": "3e21bd37dfea74f36a8febe86cd8e3786bb2f2949b8c9c38beb987309bf036d9"
+     },
+     "preview_rgba": {
+      "$array": "uint8",
+      "shape": [
+       6,
+       8,
+       4
+      ],
+      "sha256": "8890b9223213227ecce4d90ef8f9cb0ab4eba0f70b09944aa70c21a96b42f071"
+     },
+     "color_palette": [
+      {
+       "color": [
+        0,
+        200,
+        0
+       ],
+       "hex": "#00c800",
+       "count": 12,
+       "percentage": 27.27
+      },
+      {
+       "color": [
+        0,
+        255,
+        0
+       ],
+       "hex": "#00ff00",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        18,
+        52,
+        86
+       ],
+       "hex": "#123456",
+       "count": 10,
+       "percentage": 22.73
+      },
+      {
+       "color": [
+        0,
+        0,
+        255
+       ],
+       "hex": "#0000ff",
+       "count": 8,
+       "percentage": 18.18
+      },
+      {
+       "color": [
+        255,
+        255,
+        255
+       ],
+       "hex": "#ffffff",
+       "count": 4,
+       "percentage": 9.09
+      }
+     ],
+     "color_layers": 5,
+     "layer_height_mm": 0.08,
+     "lut_match_info": {
+      "match_mode": "material_archive",
+      "note": "fixture"
+     },
+     "preview_colors": null,
+     "slot_names": null,
+     "color_conf": {
+      "slots": [
+       "White",
+       "Red",
+       "Blue"
+      ],
+      "preview": {
+       "$int_keys": [
+        [
+         0,
+         [
+          250,
+          250,
+          250,
+          255
+         ]
+        ],
+        [
+         1,
+         [
+          220,
+          20,
+          20,
+          255
+         ]
+        ],
+        [
+         2,
+         [
+          20,
+          20,
+          220,
+          255
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "undo_restored_old",
+   "path": "/api/convert/replacement-history",
+   "body": {
+    "action": "undo"
+   },
+   "session": "fresh2",
+   "status": 409,
+   "response": {
+    "detail": "No replacement undo history available."
    },
    "images": [],
    "state": null

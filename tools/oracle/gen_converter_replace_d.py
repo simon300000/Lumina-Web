@@ -40,6 +40,7 @@ import io
 import re
 import threading
 import time
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -61,6 +62,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 import core.converter as core_converter  # noqa: E402
 import api.routers.converter.async_glb as async_glb  # noqa: E402
+from api.app import create_app  # noqa: E402
 from api.dependencies import get_file_registry, get_session_store, get_worker_pool  # noqa: E402
 from api.file_registry import FileRegistry  # noqa: E402
 from api.routers.converter import router  # noqa: E402
@@ -178,6 +180,8 @@ store = SessionStore()
 registry = FileRegistry()
 app = FastAPI()
 app.include_router(router)
+# The answers to errors, as in the complete application.
+app.exception_handlers.update(create_app().exception_handlers)
 app.dependency_overrides[get_session_store] = lambda: store
 app.dependency_overrides[get_file_registry] = lambda: registry
 app.dependency_overrides[get_worker_pool] = lambda: Pool()
@@ -293,7 +297,7 @@ def join_threads() -> None:
     for thread in threading.enumerate():
         if thread.name.startswith("visible-region-prewarm-"):
             thread.join(timeout=20)
-    for sid in [globals().get("LUT"), globals().get("ARCH")]:
+    for sid in [globals().get("LUT"), globals().get("ARCH"), globals().get("BACK")]:
         deadline = time.time() + 20
         while sid and time.time() < deadline:
             if client.get(f"/api/convert/glb-status/{sid}").json().get("status") != "pending":
@@ -342,10 +346,11 @@ LUT_FIELDS = {"material_source": "lut", "lut_path": str(FIXTURES / "common" / "l
 for key, value in LUT_FIELDS.items():
     store.put(LUT, key, value)
 ARCH = new_session()
+BACK = new_session()
 join_threads()
 MISSING = "00000000-0000-0000-0000-000000000000"
 EMPTY = store.create()
-NAMES = {LUT: "lut", ARCH: "archive", EMPTY: "empty", MISSING: "missing"}
+NAMES = {LUT: "lut", ARCH: "archive", BACK: "backing", EMPTY: "empty", MISSING: "missing"}
 steps: list[dict] = []
 
 
@@ -362,7 +367,7 @@ def call(name: str, path: str, body: dict, session: str) -> dict:
     steps.append({"name": name, "path": path, "body": body, "session": NAMES[session],
                   "status": response.status_code, "response": norm_response(strip_validation(payload), session),
                   "images": images(payload) if response.status_code == 200 else [],
-                  "state": state(session) if session in (LUT, ARCH) else None})
+                  "state": state(session) if session in (LUT, ARCH, BACK) else None})
     return payload
 
 
@@ -379,7 +384,12 @@ CACHE_DIR.mkdir(parents=True)
 ARCHIVE_FIELDS = {"selected_materials": ["PLA Red", "PLA White"], "material_backing_material_index": 1}
 for key, value in ARCHIVE_FIELDS.items():
     store.put(ARCH, key, value)
-for session in (LUT, ARCH):
+# Two colour materials, and a backing with its own material, which recipes cannot use.
+BACKING_FIELDS = {"selected_materials": ["PLA Red", "PLA White"], "material_backing_material_dir_name": "own ids",
+                  "material_backing_material_index": 2}
+for key, value in BACKING_FIELDS.items():
+    store.put(BACK, key, value)
+for session in (LUT, ARCH, BACK):
     store.put(session, "gradient_region_id_map", region_ids)
 
 PR, AP, RR = "/api/convert/predict-recipe", "/api/convert/apply-recipe-override", "/api/convert/region-recipe"
@@ -426,6 +436,46 @@ call("archive_requantize", RQ, {"targets": [{"gradient_group_index": 1, "gradien
 call("archive_requantize_widened", RQ, {"targets": [{"gradient_group_index": 2, "gradient_region_index": 5}],
                                         "local_quantize_colors": 16}, ARCH)
 
+# An independent backing takes the physical slot after the colour materials; virtual materials follow it, and regions
+# share them. Recipes keep the channels of the editor, in which virtual materials follow the colour materials.
+TEAL, CORAL = {"name": "Teal", "hex": "#008080"}, {"name": "Coral", "hex": "#ff7f50"}
+SHEET = {"color_layers": 5, "layer_height_mm": 0.08}
+call("backing_predict", PR, {"recipe": [0, 1, 0, 1, 1], **SHEET}, BACK)
+call("backing_predict_virtual_top", PR, {"recipe": [3, 0, 1, 1, 2], **SHEET, "virtual_materials": [TEAL, CORAL]}, BACK)
+call("backing_predict_virtual_below", PR, {"recipe": [1, 0, 2, 1, 1], **SHEET, "virtual_materials": [TEAL]}, BACK)
+call("backing_predict_virtual_bottom", PR, {"recipe": [1, 0, 2, 1, 2], "layer_order": "Bottom2Top", **SHEET,
+                                            "virtual_materials": [TEAL]}, BACK)
+call("backing_predict_unknown_channel", PR, {"recipe": [1, 0, 3, 1, 1], **SHEET, "virtual_materials": [TEAL]}, BACK)
+call("backing_predict_undeclared", PR, {"recipe": [2, 0, 0, 1, 1], **SHEET}, BACK)
+white = call("backing_detect", RD, {"x": 4, "y": 2}, BACK)["region_id"]
+call("backing_recipe_before", RR, {"region_ids": [white]}, BACK)
+call("backing_apply", AP, {"recipe": [0, 1, 0, 1, 1], **SHEET, "region_ids": [white]}, BACK)
+call("backing_apply_teal", AP, {"recipe": [2, 0, 1, 1, 0], **SHEET, "region_ids": [white], "virtual_materials": [TEAL]}, BACK)
+red = call("backing_detect_red", RD, {"x": 0, "y": 0}, BACK)["region_id"]
+call("backing_apply_shared", AP, {"recipe": [1, 2, 3], **SHEET, "region_ids": [red], "virtual_materials": [CORAL, TEAL]}, BACK)
+call("backing_recipes", RR, {"region_ids": [white, red]}, BACK)
+call("backing_recipes_bottom", RR, {"region_ids": [white, red], "layer_order": "Bottom2Top"}, BACK)
+call("backing_apply_padded", AP, {"recipe": [1, 0, 1], "color_layers": 7, "layer_height_mm": 0.08,
+                                  "region_ids": [red]}, BACK)
+call("backing_apply_out_of_range", AP, {"recipe": [0, 2, 0, 1, 1], **SHEET, "region_ids": [red]}, BACK)
+call("backing_apply_bad_hex", AP, {"recipe": [0, 2, 0, 1, 1], **SHEET, "region_ids": [red],
+                                   "virtual_materials": [{"name": "Bad", "hex": "#12"}]}, BACK)
+call("backing_undo", HI, {"action": "undo"}, BACK)
+blue = call("lut_detect_blue", RD, {"x": 2, "y": 0}, LUT)["region_id"]
+call("lut_apply_shared", AP, {"recipe": [5, 0, 4, 1, 0], **SHEET, "region_ids": [blue],
+                              "virtual_materials": [CORAL, TEAL]}, LUT)
+
+# api/recipe_override_resolution.py on these sessions: a client that sends recipes without their virtual materials.
+from api.recipe_override_resolution import resolve_recipe_overrides  # noqa: E402
+
+RESOLVED = []
+for session in (LUT, ARCH, BACK):
+    channels = 4 if session == LUT else 2
+    for overrides in (None, [], [{"region_id": "unknown", "recipe": [channels, 0, channels + 1, 1, 0]}],
+                      [{"region_id": "unknown", "recipe": [0, 1, 0, 1, 0]}]):
+        RESOLVED.append({"session": NAMES[session], "recipe_overrides": overrides, "result": resolve_recipe_overrides(
+            store.get(session), SimpleNamespace(recipe_overrides=overrides))})
+
 # Copies of the saved solver cache, and what else the runs wrote to the cache directory.
 SOLVER = OUT / "solver_cache"
 if SOLVER.exists():
@@ -439,8 +489,8 @@ for path in CACHE_DIR.rglob("*"):
 OUT.mkdir(parents=True, exist_ok=True)
 save_json(OUT / "cases.json", {"generator": "tools/oracle/gen_converter_replace_d.py", "inputs": INPUTS,
                                "form": FORM, "lut_fields": {**LUT_FIELDS, "lut_path": "common/luts/rybw4.npy"},
-                               "archive_fields": ARCHIVE_FIELDS, "cache_files_written": written, "steps": steps})
-write_manifest(OUT, source="generated by calling Lumina-Layers ec3df716 with inputs made here",
+                               "archive_fields": ARCHIVE_FIELDS, "backing_fields": BACKING_FIELDS, "resolved": RESOLVED, "cache_files_written": written, "steps": steps})
+write_manifest(OUT, source="generated by calling Lumina-Layers e31d78c8 with inputs made here",
                license="AGPL-3.0-only")
 print(len(steps), "steps", written)
 for step in steps:

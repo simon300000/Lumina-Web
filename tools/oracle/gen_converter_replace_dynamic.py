@@ -38,6 +38,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 import core.converter as core_converter  # noqa: E402
 import api.routers.converter.async_glb as async_glb  # noqa: E402
+from api.app import create_app  # noqa: E402
 from api.dependencies import get_file_registry, get_session_store, get_worker_pool  # noqa: E402
 from api.file_registry import FileRegistry  # noqa: E402
 from api.routers.converter import router  # noqa: E402
@@ -155,6 +156,8 @@ store = SessionStore()
 registry = FileRegistry()
 app = FastAPI()
 app.include_router(router)
+# The answers to errors, as in the complete application.
+app.exception_handlers.update(create_app().exception_handlers)
 app.dependency_overrides[get_session_store] = lambda: store
 app.dependency_overrides[get_file_registry] = lambda: registry
 app.dependency_overrides[get_worker_pool] = lambda: Pool()
@@ -271,7 +274,7 @@ def join_threads() -> None:
     for thread in threading.enumerate():
         if thread.name.startswith("visible-region-prewarm-"):
             thread.join(timeout=20)
-    for sid in [globals().get("LUT"), globals().get("ARCH")]:
+    for sid in [globals().get("LUT"), globals().get("ARCH"), globals().get("BACK")]:
         deadline = time.time() + 20
         while sid and time.time() < deadline:
             if client.get(f"/api/convert/glb-status/{sid}").json().get("status") != "pending":
@@ -320,6 +323,7 @@ LUT_FIELDS = {"material_source": "lut", "lut_path": str(FIXTURES / "common" / "l
 for key, value in LUT_FIELDS.items():
     store.put(LUT, key, value)
 ARCH = new_session()
+BACK = new_session()
 join_threads()
 MISSING = "00000000-0000-0000-0000-000000000000"
 EMPTY = store.create()
@@ -340,7 +344,7 @@ def call(name: str, path: str, body: dict, session: str) -> dict:
     steps.append({"name": name, "path": path, "body": body, "session": NAMES[session],
                   "status": response.status_code, "response": norm_response(strip_validation(payload), session),
                   "images": images(payload) if response.status_code == 200 else [],
-                  "state": state(session) if session in (LUT, ARCH) else None})
+                  "state": state(session) if session in (LUT, ARCH, BACK) else None})
     return payload
 
 
@@ -410,13 +414,49 @@ call("replace_after_apply", RC, {"selected_color": "#808080", "replacement_color
 call("undo", HI, {"action": "undo"}, ARCH)
 call("redo", HI, {"action": "redo"}, ARCH)
 
+# The same with a backing of its own material, which is not one of the colour materials.
+BACKING_FIELDS = {**DYNAMIC_FIELDS, "material_backing_material_dir_name": "own ids", "material_backing_material_index": 2}
+for key, value in BACKING_FIELDS.items():
+    store.put(BACK, key, value)
+three = synthesis.with_independent_backing(synthesis.load_multiple_materials(["PLA Red", "PLA White", "own ids"]), "own ids")
+start = rebuild_dynamic_material_after_replacement(
+    updated_rgb=np.asarray(fixed["quantized_image"], dtype=np.uint8).copy(), diff_mask=solid.copy(),
+    target_rgb_map=np.asarray(fixed["quantized_image"], dtype=np.uint8), solid_mask=solid,
+    material_matrix=np.full((H, W, 7), 2, dtype=np.int16), materials=three, backing_material_index=2,
+    layer_height_mm=0.08, substrate="white", min_layer_count=5, max_layer_count=7, delta_e00_tolerance=0.5,
+)
+BACKING_ARRAYS = {"matched_rgb": start.matched_rgb, "material_matrix": start.material_matrix,
+                  "quantized_image": start.target_rgb_map, "mask_solid": solid}
+BACKING_META = {**DYNAMIC_META, "material_dynamic_layer_info": start.dynamic_layer_info,
+                "material_solver_info": start.solver_info}
+base = get_preview_cache_metadata(store.get(BACK)["preview_cache"])
+store.put(BACK, "preview_cache", {**{k: v for k, v in base.items() if not isinstance(v, np.ndarray)},
+                                  **BACKING_META, **BACKING_ARRAYS})
+store.put(BACK, "gradient_region_id_map", region_ids)
+NAMES[BACK] = "dynamic_backing"
+call("backing_predict", PR, {"recipe": [0, 1, 1, 0, 1], "color_layers": 5, "layer_height_mm": 0.08}, BACK)
+call("backing_predict_backing_channel", PR, {"recipe": [0, 1, 2, 0, 1], "color_layers": 5, "layer_height_mm": 0.08}, BACK)
+call("backing_replace", RC, {"selected_color": "#" + "".join(f"{v:02x}" for v in start.matched_rgb[0, 0]),
+                             "replacement_color": "#808080"}, BACK)
+detected = call("backing_detect", RD, {"x": 4, "y": 2}, BACK)
+call("backing_region_recipe_before", RR, {"region_ids": [detected["region_id"]]}, BACK)
+call("backing_apply", AP, {"recipe": [0, 1, 0, 0, 1, 1], "color_layers": 6, "layer_height_mm": 0.08,
+                           "region_ids": [detected["region_id"]]}, BACK)
+call("backing_region_recipe_after", RR, {"region_ids": [detected["region_id"]]}, BACK)
+call("backing_apply_backing_channel", AP, {"recipe": [0, 1, 2, 0, 1], "color_layers": 5, "layer_height_mm": 0.08,
+                                           "region_ids": [detected["region_id"]]}, BACK)
+call("backing_replace_after_apply", RC, {"selected_color": "#808080", "replacement_color": "#c0c0c0"}, BACK)
+call("backing_undo", HI, {"action": "undo"}, BACK)
+
 OUT.mkdir(parents=True, exist_ok=True)
 save_npz(OUT / "dynamic_cache.npz", **DYNAMIC_ARRAYS)
+save_npz(OUT / "backing_cache.npz", **BACKING_ARRAYS)
 save_json(OUT / "cases.json", {"generator": "tools/oracle/gen_converter_replace_dynamic.py", "inputs": INPUTS,
                                "form": FORM, "lut_fields": {**LUT_FIELDS, "lut_path": "common/luts/rybw4.npy"},
                                "dynamic_fields": DYNAMIC_FIELDS, "dynamic_cache": norm(DYNAMIC_META),
-                               "dynamic_cache_raw": DYNAMIC_META, "steps": steps})
-write_manifest(OUT, source="generated by calling Lumina-Layers ec3df716 with inputs made here",
+                               "dynamic_cache_raw": DYNAMIC_META,
+                               "backing_fields": BACKING_FIELDS, "backing_cache_raw": BACKING_META, "steps": steps})
+write_manifest(OUT, source="generated by calling Lumina-Layers e31d78c8 with inputs made here",
                license="AGPL-3.0-only")
 print(len(steps), "steps")
 for step in steps:

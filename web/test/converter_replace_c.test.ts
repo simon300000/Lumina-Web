@@ -20,7 +20,6 @@ import { readFileBytes } from "../src/engine/storage";
 import { Image } from "../src/lib/pillow_image";
 import { initImageCodec, openImageAsync } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
-import { currentErrors } from "./support/old_errors";
 
 // As tools/oracle/gen_converter_replace_c.py:152-156 (fake_generate_segmented_glb): the segmented GLB raises
 // NotImplementedError, so the references have no GLB and color_contours is null.
@@ -39,8 +38,7 @@ vi.mock("../src/core/converter", async (importOriginal) => ({
 }));
 
 type Json = any;
-const cases = currentErrors(
-  JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-replace-c/cases.json", import.meta.url), "utf8")), { stage: "preview" });
+const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-replace-c/cases.json", import.meta.url), "utf8"));
 
 const TYPED: Record<string, (values: number[]) => ArrayBufferView> = {
   uint8: (v) => Uint8Array.from(v), bool: (v) => Uint8Array.from(v), int16: (v) => Int16Array.from(v),

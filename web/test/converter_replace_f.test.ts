@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Step F compared with the original: similar-recipes, and the restore of an editor project into a preview of twice
 // the size. Reference: tools/oracle/gen_converter_replace_f.py (rules at its top, committed in 14725a9c before this
-// code). The restore uploads the export of the generator (tests/fixtures/converter-replace-f/export.lumedit).
+// code). The restores upload the export of the generator (tests/fixtures/converter-replace-f/export.lumedit)
+// and the one of upstream ec3df716 (export_old.lumedit, version 1 of the format).
 // The same fixed preview result makes the session; then the same requests run in order. After each request the
 // visible-region prewarm and the GLB job are awaited, as the generator joins its threads.
 import { createHash } from "node:crypto";
@@ -20,7 +21,6 @@ import { readFileBytes } from "../src/engine/storage";
 import { Image } from "../src/lib/pillow_image";
 import { initImageCodec, openImageAsync } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
-import { currentErrors } from "./support/old_errors";
 
 // As tools/oracle/gen_converter_replace_f.py:177-181 (fake_generate_segmented_glb): the segmented GLB raises
 // NotImplementedError, so the references have no GLB and color_contours is null.
@@ -39,8 +39,7 @@ vi.mock("../src/core/converter", async (importOriginal) => ({
 }));
 
 type Json = any;
-const cases = currentErrors(
-  JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-replace-f/cases.json", import.meta.url), "utf8")), { stage: "preview" });
+const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-replace-f/cases.json", import.meta.url), "utf8"));
 
 const TYPED: Record<string, (values: number[]) => ArrayBufferView> = {
   uint8: (v) => Uint8Array.from(v), bool: (v) => Uint8Array.from(v), int16: (v) => Int16Array.from(v),
@@ -284,24 +283,24 @@ describe("step F compared with the original", () => {
     if (step.name === "lut_red") test("prepare: LUT layer count", () => sessionStore.put(sessions.lut, "color_layers", 5));
     if (step.name === "lut_missing") test("prepare: archive session as LUT", () => sessionStore.put(sessions.archive, "material_source", "lut"));
     if (step.name === "edit_replace") test("prepare: archive session back", () => sessionStore.put(sessions.archive, "material_source", "material_archive"));
-    if (step.name === "restore_resized") {
+    if (step.file !== undefined) {
       test(step.name, async () => {
         activeInputs = cases.inputs_x2;
-        sessions.big = await newSession();
+        sessions[step.session] = await newSession();
         for (const [key, value] of Object.entries(cases.lut_fields as Record<string, string>)) {
-          sessionStore.put(sessions.big, key, key === "lut_path" ? sessionStore.get(sessions.lut)!.lut_path : value);
+          sessionStore.put(sessions[step.session], key, key === "lut_path" ? sessionStore.get(sessions.lut)!.lut_path : value);
         }
         await settle();
-        const data = new Uint8Array(readFileSync(new URL("../../tests/fixtures/converter-replace-f/export.lumedit", import.meta.url)));
+        const data = new Uint8Array(readFileSync(new URL(`../../tests/fixtures/converter-replace-f/${step.file}`, import.meta.url)));
         const response = await handleRequest({
-          method: "POST", path: `/api/convert/editor-project/${sessions.big}/restore`, query: new URLSearchParams(),
+          method: "POST", path: `/api/convert/editor-project/${sessions[step.session]}/restore`, query: new URLSearchParams(),
           headers: new Headers(),
-          body: { kind: "form", entries: [["operation_id", "restore-big"], ["file", new File([data.slice()], "edits.lumedit")]] },
+          body: { kind: "form", entries: [["operation_id", `restore-${step.session}`], ["file", new File([data.slice()], "edits.lumedit")]] },
           signal: new AbortController().signal,
         });
         await settle();
-        const actual = { status: response.status, response: normResponse(parse(response), sessions.big), images: [],
-          state: await state(sessions.big) };
+        const actual = { status: response.status, response: normResponse(parse(response), sessions[step.session]), images: [],
+          state: await state(sessions[step.session]) };
         const expected = { status: step.status, response: step.response, images: step.images, state: step.state };
         raw.push({ name: step.name, actual, expected });
         expect(decodedScopes(actual)).toEqual(decodedScopes(expected));

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Step E of api/routers/converter/replace.py compared with the original: editor-project export and restore
-// (api/editor_project.py). Reference: tools/oracle/gen_converter_replace_e.py (rules at its top, committed in
-// d9323257 before this code). The reference is the JSON document of upstream ec3df716, version 1 of the format. Upstream
-// e31d78c8 exports the same content as version 2, a ZIP; editorDocument() turns it into the older form. The restore
-// cases upload the version 1 files that the generator uploaded (tests/fixtures/converter-replace-e/*.lumedit).
+// (api/editor_project.py). Reference: tools/oracle/gen_converter_replace_e.py (rules at its top, first
+// committed in d9323257 before this code). The exports are ZIP files, version 2 of the format; editorDocument() turns
+// both sides into the form of version 1 for the comparison. The restore cases upload the files that the generator
+// uploaded. The *_old.lumedit files are of upstream ec3df716 (version 1, gzip): older projects have to open.
 // The same fixed preview result makes the session; then the same requests run in order. After each request the
 // visible-region prewarm and the GLB job are awaited, as the generator joins its threads.
 import { createHash } from "node:crypto";
@@ -22,7 +22,6 @@ import { readFileBytes } from "../src/engine/storage";
 import { Image } from "../src/lib/pillow_image";
 import { initImageCodec, openImageAsync } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
-import { currentErrors } from "./support/old_errors";
 import { editorDocument } from "./support/editor_project";
 
 // As tools/oracle/gen_converter_replace_e.py:158-162 (fake_generate_segmented_glb): the segmented GLB raises
@@ -42,8 +41,7 @@ vi.mock("../src/core/converter", async (importOriginal) => ({
 }));
 
 type Json = any;
-const cases = currentErrors(
-  JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-replace-e/cases.json", import.meta.url), "utf8")), { stage: "preview" });
+const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-replace-e/cases.json", import.meta.url), "utf8"));
 
 const TYPED: Record<string, (values: number[]) => ArrayBufferView> = {
   uint8: (v) => Uint8Array.from(v), bool: (v) => Uint8Array.from(v), int16: (v) => Int16Array.from(v),
@@ -298,8 +296,7 @@ const exportOrders: { name: string; actual: Json; expected: Json }[] = [];
 
 describe("step E compared with the original", () => {
   const fixture = (name: string) => new Uint8Array(readFileSync(new URL(`../../tests/fixtures/converter-replace-e/${name}`, import.meta.url)));
-  const exported = fixture("export.lumedit");
-  for (const step of cases.steps as Json[]) {
+    for (const step of cases.steps as Json[]) {
     if (step.name === "restore") {
       test("prepare: fresh sessions", async () => {
         for (const name of ["fresh", "fresh2"]) {
@@ -314,7 +311,7 @@ describe("step E compared with the original", () => {
     test(step.name, async () => {
       const session = sessions[step.session];
       let response: HttpResponse;
-      if (step.document !== undefined || (step.query !== undefined && !step.operation_id)) {
+      if (step.query !== undefined) {
         response = await handleRequest({
           method: "GET", path: `/api/convert/editor-project/${session}`, query: new URLSearchParams(step.query.slice(1)),
           headers: new Headers(), body: null, signal: new AbortController().signal,
@@ -322,24 +319,23 @@ describe("step E compared with the original", () => {
         await settle();
         const actual: Json = { status: response.status };
         if (response.status === 200) {
-          const body = response.body as Uint8Array;
-          actual.document = await editorDocument(body);
+          actual.document = await editorDocument(new Uint8Array(await (response.body as Blob).arrayBuffer()));
           expect({
-            "content-type": response.headers.get("content-type")?.split(";")[0] ?? null,
+            "content-type": response.headers.get("content-type"),
             "cache-control": response.headers.get("cache-control"),
-          }).toEqual({ ...step.headers, "content-type": step.headers["content-type"].split(";")[0] });
+          }).toEqual(step.headers);
         } else {
           actual.response = parse(response);
         }
-        const expected: Json = { status: step.status, ...(step.document ? { document: step.document } : { response: step.response }) };
+        const expected: Json = { status: step.status, 
+          ...(step.file ? { document: await editorDocument(fixture(step.file)) } : { response: step.response }) };
         raw.push({ name: step.name, actual: sortedDicts(actual), expected: sortedDicts(expected) });
         exportOrders.push({ name: step.name, actual, expected });
         expect(decodedScopes(sortedDicts(actual))).toEqual(decodedScopes(sortedDicts(expected)));
         return;
       }
       if (step.operation_id !== undefined) {
-        const data = step.name === "restore" || step.name === "restore_again" || step.name === "restore_into_edited"
-          || step.name === "restore_missing_session" ? exported : fixture(`${step.name}.lumedit`);
+        const data = fixture(step.file);
         response = await handleRequest({
           method: "POST", path: `/api/convert/editor-project/${session}/restore`, query: new URLSearchParams(),
           headers: new Headers(),
@@ -367,6 +363,21 @@ describe("step E compared with the original", () => {
       expect(decodedScopes(actual)).toEqual(decodedScopes(expected));
     });
   }
+
+  // Upstream reads and writes the project in a stream too; its MemoryError reaches the handler of api/app.py.
+  test("restore without enough memory", async () => {
+    const session = await newSession();
+    const file = new File([fixture("export.lumedit")], "edits.lumedit");
+    file.slice = () => { throw new RangeError("Array buffer allocation failed"); };
+    const response = await handleRequest({
+      method: "POST", path: `/api/convert/editor-project/${session}/restore`, query: new URLSearchParams(),
+      headers: new Headers(), body: { kind: "form", entries: [["operation_id", "memory"], ["file", file]] },
+      signal: new AbortController().signal,
+    });
+    expect([response.status, parse(response).detail]).toMatchObject([507, { code: "processing_out_of_memory", stage: "preview" }]);
+    await settle();
+    await sessionStore.close(session);
+  });
 
   test.skip("known differences: colour scopes have the same zlib bytes", () => {});
   test.skip("known differences: export documents list the cache arrays in the same order", () => {});
