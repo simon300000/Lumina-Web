@@ -48,7 +48,8 @@ export interface NativeSvgModule {
  */
 export async function loadNativeModule(threads: number): Promise<NativeSvgModule> {
   // expat removes the metadata of SVG editors (see stripNonRenderingAuthoringElements).
-  await Promise.all([svgCore.initSvgCore({ threads }), initElementTree()]);
+  await svgCore.initSvgCore({ threads });
+  await initElementTree();
   return svgCore;
 }
 

@@ -8,11 +8,12 @@
  * `ZipFileWriter` writes entries in order through a synchronous sink.
  * Use `zip.ts` for small archives that are already in memory.
  */
-import { Deflate, Inflate } from "fflate";
+import { Inflate } from "fflate";
 import {
   BadZipFile, EOFError, KeyError, NotImplementedError, OSError, RuntimeError, ZlibError,
 } from "../engine/errors.ts";
 import { crc32 } from "./crc32.ts";
+import { createDeflate } from "./deflate.ts";
 
 const CHUNK_BYTES = 1024 * 1024;
 // XML can expand more than 10 times, so decompress it in smaller parts.
@@ -307,7 +308,7 @@ export class ZipFileWriter {
 
     const start = this.offset;
     let crc = 0;
-    const deflate = new Deflate({ level: 6 }, (chunk) => this.put(chunk as Uint8Array<ArrayBuffer>));
+    const deflate = createDeflate(6, (chunk) => this.put(chunk as Uint8Array<ArrayBuffer>));
     let position = 0;
     const write = (chunk: Uint8Array<ArrayBuffer>) => {
       crc = crc32(chunk, crc);
