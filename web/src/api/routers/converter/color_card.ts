@@ -6,7 +6,8 @@
 // pipeline.
 import { DEFAULT_PRINTER_ID, DEFAULT_SLICER_ID } from "../../../config/printers";
 import { NotImplementedError } from "../../../engine/errors";
-import { HTTPException } from "../../../engine/http";
+import { HTTPException, withCause } from "../../../engine/http";
+import { previewSessionExpired } from "../../errors";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import { fileExists } from "../../../engine/storage";
@@ -35,8 +36,8 @@ const COLOR_CARD_GENERATION_FAILED_DETAIL =
 /** Preview-cache metadata needed for colour-card generation. */
 function requireColorCardCacheMetadata(sessionData: SessionData): Record<string, any> {
   const cache = sessionData.preview_cache ?? null;
-  if (cache === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
-  if (!isDict(cache)) throw new HTTPException(409, PREVIEW_CACHE_INVALID_DETAIL);
+  if (cache === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (!isDict(cache)) throw previewSessionExpired(PREVIEW_CACHE_INVALID_DETAIL);
   if (isPreviewCacheArtifactRef(cache)) return getPreviewCacheMetadata(cache);
   return cache;
 }
@@ -88,7 +89,7 @@ async function generateColorCard(body: ColorCardRequest): Promise<GenerateRespon
   let lutPath: string | null = sessionData.lut_path ?? null;
   const sessionMaterialSource: string = sessionData.material_source ?? "lut";
   if (sessionMaterialSource !== "material_archive") {
-    if (!lutPath || !(await nativeFileExists(lutPath))) throw new HTTPException(409, LUT_DATA_UNAVAILABLE_DETAIL);
+    if (!lutPath || !(await nativeFileExists(lutPath))) throw previewSessionExpired(LUT_DATA_UNAVAILABLE_DETAIL);
   } else {
     lutPath = "__material_archive__";
   }
@@ -103,10 +104,10 @@ async function generateColorCard(body: ColorCardRequest): Promise<GenerateRespon
 
   // 2. Unique colours from the preview cache.
   const colorPalette = cache.color_palette;
-  if (!colorPalette || !colorPalette.length) throw new HTTPException(409, PREVIEW_COLOR_PALETTE_UNAVAILABLE_DETAIL);
+  if (!colorPalette || !colorPalette.length) throw previewSessionExpired(PREVIEW_COLOR_PALETTE_UNAVAILABLE_DETAIL);
   const hexColors: string[] = (colorPalette as Record<string, unknown>[])
     .filter((entry) => "hex" in entry).map((entry) => entry.hex as string);
-  if (!hexColors.length) throw new HTTPException(409, "color_palette contains no hex entries.");
+  if (!hexColors.length) throw previewSessionExpired("color_palette contains no hex entries.");
   log.info("Color card generation started", {
     event: "color_card_init", session_id: body.session_id, color_count: hexColors.length,
     target_width_mm: body.target_width_mm,
@@ -194,7 +195,7 @@ async function generateColorCard(body: ColorCardRequest): Promise<GenerateRespon
     result = await workerPool.submit("converter.model", { image_path: svgPath, lut_path: lutPath, params });
   } catch (error) {
     if (error instanceof NotImplementedError) throw error;
-    if (isRouterHandledError(error)) throw new HTTPException(500, COLOR_CARD_GENERATION_FAILED_DETAIL);
+    if (isRouterHandledError(error)) throw withCause(new HTTPException(500, COLOR_CARD_GENERATION_FAILED_DETAIL), error);
     throw error;
   }
   const workerElapsed = performance.now() - workerStarted;
@@ -222,7 +223,7 @@ async function generateColorCard(body: ColorCardRequest): Promise<GenerateRespon
         artifact_role: "threemf_download", error_type: error.name, error_message: error.message, path: threemfPath,
         error,
       });
-      throw new HTTPException(500, COLOR_CARD_GENERATION_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, COLOR_CARD_GENERATION_FAILED_DETAIL), error);
     }
     if (glbPath && (await pathExists(glbPath))) {
       try {

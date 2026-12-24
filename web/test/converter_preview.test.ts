@@ -31,6 +31,7 @@ import { fileExists, getEngineId, readFileBytes } from "../src/engine/storage";
 import { Image } from "../src/lib/pillow_image";
 import { initImageCodec, openImageAsync } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
+import { currentErrors } from "./support/old_errors";
 
 // As tools/oracle/gen_converter_preview.py:141-145 (fake_generate_segmented_glb): the segmented GLB raises
 // NotImplementedError, so the references have no GLB and color_contours is null.
@@ -49,7 +50,8 @@ vi.mock("../src/core/converter", async (importOriginal) => ({
 }));
 
 type Json = any;
-const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-preview/cases.json", import.meta.url), "utf8"));
+const cases = currentErrors(
+  JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-preview/cases.json", import.meta.url), "utf8")), { stage: "preview" });
 
 // ---------------------------------------------------------------- the fixed pipeline result
 

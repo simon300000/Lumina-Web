@@ -22,7 +22,7 @@ import type { KDTree } from "../../../lib/kdtree";
 import { COLOR_RGB2LAB, Cv2Error, loadOpenCV } from "../../../wasm/opencv";
 import { type LoadedLutData, loadLut } from "../../../core/pipeline/processing_ops/lut_loader";
 import { normalizeDynamicMaterialSettings } from "../../dynamic_material_settings";
-import { toHttpException } from "../../errors";
+import { previewSessionExpired, resourceError, toHttpException } from "../../errors";
 import { computeGradientGroupPayload } from "../../gradient_group_payload";
 import { hydratePreviewCache, isPreviewCacheArtifactRef } from "../../preview_cache_artifacts";
 import type { SessionData, SessionStore } from "../../session_store";
@@ -384,6 +384,8 @@ export function resolveSessionDynamicMaterialSettings({
   if (mismatches.length) {
     throw new HTTPException(409, {
       code: "dynamic_material_preview_mismatch",
+      action: "rerun_preview",
+      recoverable: true,
       message: "Dynamic material settings differ from the preview. Re-run preview before generating.",
       fields: mismatches,
     });
@@ -535,7 +537,7 @@ export function handleCoreError(error: unknown, context: string): never {
 
 export function requireSession(store: SessionStore, sessionId: string): SessionData {
   const data = store.get(sessionId);
-  if (data === null) throw new HTTPException(404, `Session ${sessionId} not found`);
+  if (data === null) throw previewSessionExpired();
   return data;
 }
 
@@ -592,11 +594,13 @@ export async function requirePreviewCache(
   fields: ReadonlySet<string> | null = null,
 ): Promise<Record<string, any>> {
   const cache = sessionData.preview_cache ?? null;
-  if (cache === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (cache === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   if (isPreviewCacheArtifactRef(cache)) {
     try {
       return await hydratePreviewCache(cache, { fields: fields === null ? null : new Set(fields) });
     } catch (error) {
+      const resource = resourceError(error, "preview");
+      if (resource !== null) throw resource;
       if (error instanceof OSError || error instanceof EOFError || error instanceof ValueError) {
         log.warning("Preview cache artifact unavailable", {
           event: "converter_preview_cache_artifact_unavailable",
@@ -604,7 +608,7 @@ export async function requirePreviewCache(
           error_type: error.name,
           error_message: error.message,
         });
-        throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+        throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
       }
       throw error;
     }

@@ -29,6 +29,7 @@ import { type HttpResponse } from "../src/engine/http";
 import { changeUserFiles } from "../src/engine/user_files";
 import { pyJsonDumps, pyJsonLoads } from "../src/lib/python_json";
 import { MockServer, type RecordedRequest } from "./mocks/base";
+import { currentErrors } from "./support/old_errors";
 
 process.env.TZ = "UTC"; // ZIP files contain the local time.
 
@@ -440,7 +441,8 @@ describe("API scenarios", () => {
     return captureCalibration(kind, key, { newCalibration, printImages });
   }
 
-  test.each(load<{ name: string; library: World; steps: Step[] }[]>("scenarios").map((item) => [item.name, item] as const))(
+  test.each(currentErrors(
+    load<{ name: string; library: World; steps: Step[] }[]>("scenarios"), { stage: "api" }).map((item) => [item.name, item] as const))(
     "%s", async (_name, scenario) => {
       const clock = fixClock();
       await clearQueue();

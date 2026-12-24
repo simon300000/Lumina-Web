@@ -17,9 +17,11 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { handleRequest } from '../src/api/app.ts';
 import type { EngineRequest, FormEntry } from '../src/engine/http.ts';
+import { currentErrors } from './support/old_errors';
 
 const root = new URL('../../tests/fixtures/', import.meta.url);
-const { records } = JSON.parse(readFileSync(new URL('single_stage_routes/routes.json', root), 'utf8')) as { records: any[] };
+const { records } = currentErrors(
+  JSON.parse(readFileSync(new URL('single_stage_routes/routes.json', root), 'utf8')) as { records: any[] }, { stage: 'extractor', unchanged: ['missing_session'] });
 const input = (name: string) => {
   for (const dir of ['single_stage_routes/inputs/', 'numerics/gradient_fit/inputs/']) {
     try {
@@ -55,6 +57,6 @@ it.each(records.map((r) => [r.label, r]))('%s', async (_, record) => {
     const strip = (detail: any[]) => detail.map(({ loc, msg, type }) => ({ loc, msg, type }));
     expect(strip(body.detail)).toEqual(strip(record.body.detail));
   } else {
-    expect(body.detail).toBe(record.body.detail);
+    expect(body.detail).toEqual(record.body.detail);
   }
 });

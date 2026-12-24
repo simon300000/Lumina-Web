@@ -79,13 +79,18 @@ describe("/api/resources", () => {
 
   // Upstream: `except OSError` of PUT /source, and of the two functions that must not stop the app.
   test.each([
-    ["StorageQuotaError", new db.StorageQuotaError(28, "No space left on device")],
-    ["DOMException", new DOMException("disk error", "UnknownError")],
-  ])("the settings cannot be saved (%s)", async (_name, error) => {
+    // Upstream e31d78c8: ENOSPC behind a 503 is reported as insufficient_storage (resource_error in _log_http_exception).
+    ["StorageQuotaError", new db.StorageQuotaError(28, "No space left on device"), 507, {
+      code: "insufficient_storage", message: "Free up space on the destination drive and retry.", recoverable: true,
+      stage: "api",
+    }],
+    ["DOMException", new DOMException("disk error", "UnknownError"), 503,
+      "Resource source settings could not be saved. Check local storage and retry."],
+  ])("the settings cannot be saved (%s)", async (_name, error, status, detail) => {
     await saveSourcePreferences("mirror", BASE);
     vi.spyOn(db.Transaction.prototype, "put").mockRejectedValueOnce(error);
     expect(await call("PUT", "/source", { mode: "github" })).toEqual({
-      status: 503, body: { detail: "Resource source settings could not be saved. Check local storage and retry." },
+      status, body: { detail },
     });
     expect(await effectivePreferences()).toEqual({ mode: "mirror", mirror_url: BASE });
   });

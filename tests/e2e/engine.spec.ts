@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { readFileSync } from "node:fs";
-import { api, apiJson, expect, openApp, test, type Page } from "./fixtures";
+import {
+  CORE_VALIDATION, OUT_OF_MEMORY, WORKER_STOPPED, api, apiJson, expect, openApp, test, type Page,
+} from "./fixtures";
 
 interface StoredFile {
   url: string;
@@ -223,15 +225,14 @@ test("cancels and times out requests, and the engine keeps its sessions", async 
 
 test("recovers from task errors, full memory and Worker crashes", async ({ page }) => {
   const session = await createSession(page);
-  const internalError = { status: 500, text: '{"detail":"Internal server error"}' };
   const [crash, other] = await Promise.all([
     runTask(page, "e2e.crash", null),
     runTask(page, "e2e.spin", { ms: 500 }),
   ]);
-  expect(crash).toMatchObject(internalError);
+  expect(crash).toMatchObject(WORKER_STOPPED);
   expect(other.status).toBe(200);
-  expect(await runTask(page, "e2e.fail", null)).toMatchObject(internalError);
-  expect(await runTask(page, "e2e.memory", null)).toMatchObject(internalError);
+  expect(await runTask(page, "e2e.fail", null)).toMatchObject(CORE_VALIDATION);
+  expect(await runTask(page, "e2e.memory", null)).toMatchObject(OUT_OF_MEMORY);
   expect((await runTask(page, "e2e.spin", { ms: 1 })).status).toBe(200);
   expect((await api(page, "POST", "/api/session/heartbeat", session)).status).toBe(200);
 });

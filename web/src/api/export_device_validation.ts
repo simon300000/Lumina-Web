@@ -12,7 +12,7 @@ import {
   validateDeviceProfileSelection,
 } from "../core/machine_registry.ts";
 import { FileNotFoundError, KeyError, OSError, PyTypeError, ValueError } from "../engine/errors.ts";
-import { HTTPException } from "../engine/http.ts";
+import { HTTPException, withCause } from "../engine/http.ts";
 import { pyStrip } from "../lib/py_builtins.ts";
 import { loadFatcat } from "../wasm/fatcat.ts";
 import { toHttpException } from "./errors.ts";
@@ -89,7 +89,7 @@ export async function validateExportDeviceSelection(selection: ExportDeviceSelec
     registry = await loadRegistry();
   } catch (exc) {
     if (exc instanceof OSError || exc instanceof ValueError || exc instanceof KeyError || exc instanceof PyTypeError) {
-      throw new HTTPException(503, "Machine registry is unavailable.");
+      throw withCause(new HTTPException(503, "Machine registry is unavailable."), exc);
     }
     throw exc;
   }

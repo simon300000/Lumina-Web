@@ -18,7 +18,7 @@ import { TaskCancelled } from "../../../core/task_cancellation";
 import { WIPE_TOWER_MANUAL_WARNING_CODE } from "../../../core/wipe_tower_placement";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import { FileNotFoundError, IndexError, KeyError, NotImplementedError, OSError, ValueError } from "../../../engine/errors";
-import { HTTPException } from "../../../engine/http";
+import { HTTPException, withCause } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import { fileExists, getEngineId, newTempPath, readFile, readFileBytes, removeFile, writeFile } from "../../../engine/storage";
@@ -618,7 +618,7 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
     }
     workersCompleted = true;
   } catch (error) {
-    if (error instanceof BrokenProcessPool) throw new HTTPException(503, BATCH_GENERATION_FAILED_DETAIL);
+    if (error instanceof BrokenProcessPool) throw withCause(new HTTPException(503, BATCH_GENERATION_FAILED_DETAIL), error);
     if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
       handleCoreError(error, "batch material generation");
     }

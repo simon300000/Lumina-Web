@@ -14,7 +14,7 @@ import { OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/err
 import { Image } from "../../lib/pillow_image";
 import { initImageCodec } from "../../lib/pillow_open";
 import { encodePng } from "../../lib/pillow_png";
-import { HTTPException } from "../../engine/http";
+import { HTTPException, withCause } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import { removeFile } from "../../engine/storage";
 import { readWipeTowerPlacementWarnings } from "../../utils/bambu_3mf_writer";
@@ -75,7 +75,7 @@ function handleCoreError(e: Error, context: string, publicDetail: string): never
   log.error("Calibration core operation failed", {
     event: "calibration_core_operation_failed", context, error_type: e.name, error_message: e.message,
   });
-  throw new HTTPException(500, publicDetail);
+  throw withCause(new HTTPException(500, publicDetail), e);
 }
 
 /** Map FileRegistry/export handoff failures to readable HTTP errors. */
@@ -83,7 +83,7 @@ function handleOutputPreparationError(e: Error, context: string, publicDetail: s
   log.error("Calibration output preparation failed", {
     event: "calibration_output_preparation_failed", context, error_type: e.name, error_message: e.message,
   });
-  throw new HTTPException(500, publicDetail);
+  throw withCause(new HTTPException(500, publicDetail), e);
 }
 
 /** Record a degraded optional preview without failing the export. */

@@ -17,6 +17,16 @@ export class HTTPException extends Error {
 }
 registerError("HTTPException", HTTPException);
 
+/**
+ * Python's `raise error from cause`. `api/app.ts` uses the cause: failed allocations, a full disk and stopped
+ * Workers get their own response instead of the text of `error`. Python also remembers the cause of a plain
+ * `raise` in an `except` block; here it must be written: `throw withCause(new HTTPException(500, TEXT), error)`.
+ */
+export function withCause<T extends Error>(error: T, cause: unknown): T {
+  if (cause !== error) Object.defineProperty(error, "cause", { value: cause, configurable: true, writable: true });
+  return error;
+}
+
 const HTTP_PHRASES: Record<number, string> = {
   400: "Bad Request",
   403: "Forbidden",

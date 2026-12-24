@@ -123,12 +123,21 @@ router.post("/upload", {
   };
 });
 
+function sourceUnavailableError(): HTTPException {
+  return new HTTPException(409, {
+    code: "model_surface_source_unavailable",
+    message: "Upload the surface model again and select a surface.",
+    stage: "model_surface",
+    recoverable: true,
+  });
+}
+
 router.post("/select", {
   body: ModelSurfaceSelectRequest,
   response: ModelSurfaceSelectResponse,
 }, async ({ body: request }) => {
   const resolved = await fileRegistry.resolve(request.model_file_id);
-  if (resolved === null) throw new HTTPException(404, "Uploaded model file is unavailable.");
+  if (resolved === null) throw sourceUnavailableError();
   const modelPath = resolved.path;
   await Promise.all([initGeos(), initManifold()]);
 
@@ -256,7 +265,7 @@ export async function resolveSurfacePreviewConfig({
   }
 
   const resolved = await registry.resolve(modelFileId!);
-  if (resolved === null) throw new HTTPException(404, "Uploaded model file is unavailable.");
+  if (resolved === null) throw sourceUnavailableError();
   const modelPath = resolved.path;
   await initGeos();
 

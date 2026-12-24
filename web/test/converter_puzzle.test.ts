@@ -36,9 +36,11 @@ import { initImageCodec } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
 import { openZipFile } from "../src/lib/zip_file";
 import { installMachineRegistry } from "./support/threemf_package";
+import { currentErrors } from "./support/old_errors";
 
 type Json = any;
-const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-puzzle/cases.json", import.meta.url), "utf8"));
+const cases = currentErrors(
+  JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-puzzle/cases.json", import.meta.url), "utf8")), { stage: "puzzle", brokenWorker: ["worker_broken_pool"] });
 const lutBytes = new Uint8Array(readFileSync(new URL(`../../tests/fixtures/${cases.inputs.lut}`, import.meta.url)));
 const MISSING_SESSION = "00000000-0000-0000-0000-000000000000";
 /** GRID of the generator: the parameters of cases without their own. */

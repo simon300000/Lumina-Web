@@ -23,6 +23,7 @@ import { decodePng } from "../src/lib/pillow_cover_ops.ts";
 import { openZipFile } from "../src/lib/zip_file.ts";
 import { Stats } from "../src/utils/stats.ts";
 import { describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
+import { currentErrors } from "./support/old_errors.ts";
 
 const state = vi.hoisted(() => ({ uuid4: null as null | (() => string) }));
 
@@ -35,9 +36,9 @@ vi.mock("../src/utils/bambu_3mf_writer.ts", async (importOriginal) => {
   };
 });
 
-const reference = JSON.parse(readFileSync(
+const reference = currentErrors(JSON.parse(readFileSync(
   new URL("../../tests/fixtures/services/calibration/api.json", import.meta.url), "utf8",
-)) as any;
+)) as any, { stage: "calibration" });
 
 const sha256 = (data: Uint8Array): string => createHash("sha256").update(data).digest("hex");
 

@@ -25,6 +25,7 @@ import {
   BASE, START, type ServerReply, archive, canonical, connectReferencePorts, fixture, installFetch, readLibrary,
   resetData, server, writeLibrary,
 } from "./registry_material_support";
+import { currentErrors } from "./support/old_errors";
 
 process.env.TZ = "UTC";
 
@@ -150,7 +151,7 @@ afterAll(() => {
 });
 
 describe("material library references", () => {
-  for (const { name, library: initial, steps } of fixture("cases.json") as Case[]) {
+  for (const { name, library: initial, steps } of currentErrors(fixture("cases.json") as Case[], { stage: "material_sync" })) {
     it(name, async () => {
       vi.advanceTimersByTime(10 * 60 * 1000); // Let the caches in memory expire.
       vi.setSystemTime(START);

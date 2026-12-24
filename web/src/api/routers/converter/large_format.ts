@@ -29,7 +29,7 @@ import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
   BadZipFile, EOFError, MemoryError, OSError, PyTypeError, RuntimeError, ValueError, isMemoryError,
 } from "../../../engine/errors";
-import { HTTPException } from "../../../engine/http";
+import { HTTPException, withCause } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import { fileExists, readFileBytes, writeFile } from "../../../engine/storage";
@@ -41,7 +41,7 @@ import { encodePng } from "../../../lib/pillow_png";
 import { formatGeneral, pyBool, pyFloatValue, pyIntNumber, pyRound, pyRoundInt, pySplit, pyStr } from "../../../lib/py_builtins";
 import { readWipeTowerPlacementWarnings } from "../../../utils/bambu_3mf_writer";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
-import { toHttpException } from "../../errors";
+import { previewSessionExpired, toHttpException } from "../../errors";
 import { validateExportDeviceSelection } from "../../export_device_validation";
 import type { FileRegistry } from "../../file_registry";
 import { embedGeneratedProject, revisionBytes } from "../../project_export";
@@ -171,7 +171,7 @@ export function resolveLargeFormatDimensions(
   const ratioW = pyBool(cache.target_w) ? pyFloatValue(cache.target_w) : 0.0;
   const ratioH = pyBool(cache.target_h) ? pyFloatValue(cache.target_h) : 0.0;
   if (!Number.isFinite(ratioW) || !Number.isFinite(ratioH) || ratioW <= 0 || ratioH <= 0) {
-    throw new HTTPException(409, "Preview cache is missing valid aspect ratio data.");
+    throw previewSessionExpired("Preview cache is missing valid aspect ratio data.");
   }
   const aspectRatio = ratioW / ratioH;
   let requestedWidth = request.target_width_mm;
@@ -295,7 +295,7 @@ export function validatedLargeFormatAxisBoundaries(
   const cacheBoundaries = project(cachePixels);
   for (const boundaries of [sourceBoundaries, cacheBoundaries]) {
     for (let i = 1; i < boundaries.length; i += 1) {
-      if (boundaries[i]! <= boundaries[i - 1]!) throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+      if (boundaries[i]! <= boundaries[i - 1]!) throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
     }
   }
   return [sourceBoundaries, cacheBoundaries];
@@ -345,7 +345,7 @@ async function registerZip(
         sessionId: sid, failureKind: "zip_registration", errorType: errorName(error), errorMessage: errorMessage(error),
         artifactRole: "download_zip", path,
       });
-      throw new HTTPException(500, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, LARGE_FORMAT_GENERATION_FAILED_DETAIL), error);
     }
   } finally {
     if (!registered) await removeTempPath(path);
@@ -402,7 +402,7 @@ async function generateLargeFormatSvgNative(
       logLargeFormatFailure({
         sessionId: sid, failureKind: "cached_analysis", errorType: errorName(error), errorMessage: errorMessage(error),
       });
-      throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+      throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
     }
     if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
       handleCoreError(error, "large-format SVG generation");
@@ -412,13 +412,13 @@ async function generateLargeFormatSvgNative(
         sessionId: sid, failureKind: "svg_native_worker_pool_broken", errorType: errorName(error),
         errorMessage: errorMessage(error),
       });
-      throw new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+      throw withCause(new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL), error);
     }
     if (isRouterHandledError(error)) {
       logLargeFormatFailure({
         sessionId: sid, failureKind: "svg_native_worker", errorType: errorName(error), errorMessage: errorMessage(error),
       });
-      throw new HTTPException(500, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, LARGE_FORMAT_GENERATION_FAILED_DETAIL), error);
     }
     throw error;
   }
@@ -565,10 +565,10 @@ async function generateLargeFormatRaster(
   const cachedAnalysisRequested = matchedRgbPath !== null || maskSolidPath !== null || quantizedImagePath !== null;
   const dynamicCachedAnalysisRequested = cachedAnalysisRequested && dynamicMaterialSettings[0];
   if (cachedAnalysisRequested && !(matchedRgbPath !== null && maskSolidPath !== null && materialMatrixPath !== null)) {
-    throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+    throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
   }
   if (dynamicCachedAnalysisRequested && quantizedImagePath === null) {
-    throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+    throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
   }
 
   if (materialMatrixPath !== null) {
@@ -629,9 +629,9 @@ async function generateLargeFormatRaster(
         (!dynamicCachedAnalysisRequested || (
           material.dtype === "int32" && material.shape[2] === dynamicMaterialSettings[2]
         ));
-      if (!cachedAnalysisValid) throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+      if (!cachedAnalysisValid) throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
     } else if (material === null || material.shape.length !== 3) {
-      throw new HTTPException(500, "Large-format recipe override matrix must be 3-dimensional");
+      throw previewSessionExpired("Large-format recipe override matrix must be 3-dimensional");
     }
     fullMatchedRgb = matchedRgb;
     fullMaskSolid = maskSolid;
@@ -669,7 +669,7 @@ async function generateLargeFormatRaster(
         sessionId: sid, failureKind: "recipe_override_masks", errorType: errorName(error),
         errorMessage: errorMessage(error), artifactRole: "recipe_override_masks", path: recipeOverrideMasksPath,
       });
-      throw new HTTPException(500, LARGE_FORMAT_RECIPE_OVERRIDE_LOAD_FAILED_DETAIL);
+      throw previewSessionExpired(LARGE_FORMAT_RECIPE_OVERRIDE_LOAD_FAILED_DETAIL);
     }
   }
 
@@ -843,7 +843,7 @@ async function generateLargeFormatRaster(
       } catch (error) {
         // A fatal error leaves the later tiles unstarted (_discard_pending_awaitables).
         if (error instanceof MemoryError || isMemoryError(error)) throw error;
-        if (error instanceof BrokenProcessPool) throw new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+        if (error instanceof BrokenProcessPool) throw withCause(new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL), error);
         if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
           handleCoreError(error, "large-format tile generation");
         }
@@ -951,11 +951,11 @@ async function convertGenerateLargeFormat(
   const imagePath: string | null = sessionData.image_path ?? null;
   let lutPath: string | null = sessionData.lut_path ?? null;
   const sessionMaterialSource: string = sessionData.material_source ?? "lut";
-  if (!imagePath || !(await pathExists(imagePath))) throw new HTTPException(409, SOURCE_IMAGE_UNAVAILABLE_DETAIL);
+  if (!imagePath || !(await pathExists(imagePath))) throw previewSessionExpired(SOURCE_IMAGE_UNAVAILABLE_DETAIL);
   if (sessionMaterialSource === "material_archive") {
     lutPath = "__material_archive__";
   } else if (!lutPath || !(await nativeFileExists(lutPath))) {
-    throw new HTTPException(409, LUT_DATA_UNAVAILABLE_DETAIL);
+    throw previewSessionExpired(LUT_DATA_UNAVAILABLE_DETAIL);
   }
   const isSvgVector = imagePath.toLowerCase().endsWith(".svg") && request.modeling_mode === ModelingMode.VECTOR;
   validateSvgHoleCompensation({
@@ -1089,7 +1089,7 @@ async function convertGenerateLargeFormat(
       } catch (error) {
         // Starting a second, rasterized build after an allocator failure only increases pressure.
         if (error instanceof MemoryError || isMemoryError(error) || error instanceof TaskCancelled) throw error;
-        if (error instanceof BrokenProcessPool) throw new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+        if (error instanceof BrokenProcessPool) throw withCause(new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL), error);
         if (error instanceof HTTPException) {
           if (error.status_code !== 500 && error.status_code !== 504) throw error;
           if (dynamicMaterialSettings[0]) throw new HTTPException(422, DYNAMIC_NATIVE_REQUIRED_DETAIL);
@@ -1097,7 +1097,7 @@ async function convertGenerateLargeFormat(
           nativeFallbackCause = error;
         } else {
           if (dynamicMaterialSettings[0]) throw new HTTPException(422, DYNAMIC_NATIVE_REQUIRED_DETAIL);
-          nativeFallbackError = new HTTPException(500, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+          nativeFallbackError = withCause(new HTTPException(500, LARGE_FORMAT_GENERATION_FAILED_DETAIL), error);
           nativeFallbackCause = error;
         }
       }
@@ -1142,7 +1142,7 @@ async function convertGenerateLargeFormat(
           throw fallbackError;
         }
         if (fallbackError instanceof BrokenProcessPool) {
-          throw new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+          throw withCause(new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL), fallbackError);
         }
         if (
           nativeFallbackError === null ||

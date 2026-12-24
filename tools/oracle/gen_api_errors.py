@@ -6,14 +6,16 @@ Every case is ``[class, positional arguments, keyword arguments]``. A class with
 """
 from __future__ import annotations
 
+import ast
 import errno
 import inspect
+import re
 from concurrent.futures.process import BrokenProcessPool
 from subprocess import CalledProcessError
 from typing import Any
 
 from fastapi import HTTPException
-from oracle_common import FIXTURES, deterministic, save_json
+from oracle_common import FIXTURES, UPSTREAM, deterministic, save_json
 
 deterministic()
 
@@ -136,6 +138,40 @@ def other_cases() -> list[dict[str, Any]]:
     return [{"case": name, **http(exc, context)} for name, exc, contexts in cases for context in contexts]
 
 
+def expired_messages() -> list[str]:
+    """Patterns of every text that upstream passes to ``preview_session_expired``, found in its source.
+
+    The tests use them to convert references of older routes (``web/test/support/old_errors.ts``).
+    """
+    trees = [ast.parse(path.read_text("utf-8")) for path in sorted((UPSTREAM / "api").rglob("*.py"))]
+    constants: dict[str, list[str]] = {}
+    for tree in trees:
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name):
+                constants.setdefault(node.targets[0].id, []).extend(patterns(node.value, {}))
+            elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value is not None:
+                constants.setdefault(node.target.id, []).extend(patterns(node.value, {}))
+    found: set[str] = set()
+    for tree in trees:
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "preview_session_expired" and node.args:
+                found.update(patterns(node.args[0], constants))
+    return sorted(found)
+
+
+def patterns(node: ast.expr, constants: dict[str, list[str]]) -> list[str]:
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return [f"^{re.escape(node.value)}$"]
+    if isinstance(node, ast.JoinedStr):
+        return ["^" + "".join(re.escape(str(part.value)) if isinstance(part, ast.Constant) else ".+"
+                               for part in node.values) + "$"]
+    if isinstance(node, ast.IfExp):
+        return patterns(node.body, constants) + patterns(node.orelse, constants)
+    if isinstance(node, ast.Name):
+        return constants.get(node.id, [])
+    return []
+
+
 def detail(exc: HTTPException) -> dict[str, Any]:
     return {"status": exc.status_code, "detail": exc.detail}
 
@@ -149,6 +185,7 @@ if missing:
 save_json(FIXTURES / "engine" / "api_errors.json", {
     "core": [core_case(*case) for case in CORE],
     "other": other_cases(),
+    "expired_messages": expired_messages(),
     "stages": {path: api_errors.processing_stage(path) for path in PATHS},
     "preview_session_expired": detail(api_errors.preview_session_expired()),
     "preview_session_expired_message": detail(api_errors.preview_session_expired("m")),

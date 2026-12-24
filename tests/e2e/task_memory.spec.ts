@@ -14,9 +14,8 @@
  * - The numbers never refuse a task, also if more is registered than the whole estimate.
  * - The fourth argument of map() limits the number of helpers. The results stay in input order.
  */
-import { type Page, api, expect, openApp, test } from "./fixtures";
+import { type Page, CORE_VALIDATION, WORKER_STOPPED, api, expect, openApp, test } from "./fixtures";
 
-const FAILED = { status: 500, text: '{"detail":"Internal server error"}' };
 const BYTES = 1024 ** 2;
 
 function register(page: Page, end: string, bytes = BYTES, threads = 1) {
@@ -59,18 +58,18 @@ test("forgets the memory of a task however it ends", async ({ page, site, browse
   };
 
   await expectClean();
-  expect((await register(page, "fail")).status).toBe(500);
+  expect(await register(page, "fail")).toMatchObject(CORE_VALIDATION);
   await expectClean();
   for (const end of ["spin", "block"]) {
     expect(await cancel(page, end)).toBe("AbortError");
     await expectClean();
   }
   for (const end of ["crash", "thread"]) {
-    expect(await register(page, end), end).toMatchObject(FAILED);
+    expect(await register(page, end), end).toMatchObject(WORKER_STOPPED);
     await expectClean();
   }
   for (const end of ["helper-crash", "helper-thread"]) {
-    expect(await register(page, end, BYTES, 4), end).toMatchObject(FAILED);
+    expect(await register(page, end, BYTES, 4), end).toMatchObject(WORKER_STOPPED);
     await expectClean();
   }
 

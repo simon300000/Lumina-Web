@@ -12,8 +12,8 @@ import type { NdArray } from "../../../core/ndarray";
 import { opencvLabToRgbUint8 } from "../../../core/native_reference";
 import { convertRecipeBetweenOrders } from "../../../core/recipe_order";
 import { KeyError, OSError, PyTypeError, ValueError } from "../../../engine/errors";
-import { HTTPException } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
+import { previewSessionExpired } from "../../errors";
 import { pyRound } from "../../../lib/py_builtins";
 import { type OpenCV, loadOpenCV } from "../../../wasm/opencv";
 import { sessionStore } from "../../dependencies";
@@ -56,12 +56,12 @@ function asArray(value: unknown): NdArray | null {
 /** `_session_layer_params` */
 function sessionLayerParams(sessionData: SessionData): [number, number] {
   let cache: unknown = sessionData.preview_cache ?? null;
-  if (cache === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (cache === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   if (isPreviewCacheArtifactRef(cache)) cache = (cache as Record<string, unknown>).metadata || {};
   if (cache === null || typeof cache !== "object" || Array.isArray(cache)) cache = {};
   const c = cache as Record<string, unknown>;
   const layers = c.color_layers || sessionData.color_layers;
-  if (!layers) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (!layers) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   return [Math.trunc(Number(layers)), Number(c.layer_height_mm || sessionData.layer_height_mm || 0.08)];
 }
 
@@ -92,16 +92,16 @@ async function lutSuggestions(
       log.warning("Similar recipes LUT could not be loaded", {
         event: "converter_similar_recipes_lut_failed", error_type: error.name, error_message: error.message,
       });
-      throw new HTTPException(409, SIMILAR_RECIPES_LUT_UNAVAILABLE_DETAIL);
+      throw previewSessionExpired(SIMILAR_RECIPES_LUT_UNAVAILABLE_DETAIL);
     }
     throw error;
   }
-  if (lut === null) throw new HTTPException(409, SIMILAR_RECIPES_LUT_UNAVAILABLE_DETAIL);
+  if (lut === null) throw previewSessionExpired(SIMILAR_RECIPES_LUT_UNAVAILABLE_DETAIL);
   const lutRgb = lut.lut_rgb as unknown as { data: ArrayLike<number> };
   const stacks = lut.ref_stacks as unknown as NdArray;
   const rows = Math.trunc(lutRgb.data.length / 3);
   if (lutRgb.data.length === 0 || stacks.shape.length !== 2 || stacks.shape[0] !== rows) {
-    throw new HTTPException(409, SIMILAR_RECIPES_LUT_UNAVAILABLE_DETAIL);
+    throw previewSessionExpired(SIMILAR_RECIPES_LUT_UNAVAILABLE_DETAIL);
   }
   const cv = await sharedOpenCV();
   let predictive: [Uint8Array, NdArray, string] | null = null;
@@ -145,7 +145,7 @@ router.post("/similar-recipes", { body: SimilarRecipesRequest, response: Similar
   if (String(sessionData.material_source || "lut") === "material_archive") {
     const cache = await requirePreviewCache(sessionData, IMAGE_SUGGESTION_FIELDS);
     const matched = asArray(cache.matched_rgb ?? null);
-    if (matched === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+    if (matched === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
     candidates = rankImageColors(await sharedOpenCV(), reference, matched, asArray(cache.mask_solid ?? null),
       asArray(cache.material_matrix ?? null), { limit: body.limit });
   } else {
