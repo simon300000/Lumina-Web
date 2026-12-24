@@ -15,7 +15,7 @@ only has that fallback (Pillow's bundled default font), and the oracle must not 
 So these references cover the load_default branch only. With Arial installed (common on macOS and Windows)
 the original legend uses another font; that only changes the legend PNG, not the 3MF.
 
-Requests go to an in-process FastAPI test client with only the five-color router, in a fixed order (the
+Requests go to an in-process test client of the complete application, in a fixed order (the five-color
 router keeps an engine cache). The comparison rules are in web/test/five_color_combination.test.ts and
 web/test/five_color_router.test.ts.
 """
@@ -60,7 +60,7 @@ def _no_font_files(font: Any, *args: Any, **kwargs: Any) -> Any:
 
 ImageFont.truetype = _no_font_files
 
-from fastapi import FastAPI  # noqa: E402
+from api.app import create_app  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 import config  # noqa: E402
@@ -539,8 +539,7 @@ route_logger.setLevel(logging.DEBUG)
 route_logger.addHandler(Capture())
 route_logger.propagate = False
 
-app = FastAPI()
-app.include_router(router_module.router)
+app = create_app()  # With its answers to errors.
 client = TestClient(app, base_url="http://127.0.0.1:8000")
 store = get_session_store()
 SESSIONS = {
@@ -570,11 +569,7 @@ def mask_files(text: str) -> str:
 def route(case_id: str, method: str, path: str, *, query: dict[str, str] | None = None,
           headers: dict[str, str] | None = None, json_body: Any = None) -> dict[str, Any]:
     EVENTS.clear()
-    unhandled = None
-    try:
-        response = client.request(method, "/api/five-color" + path, params=query, headers=headers, json=json_body)
-    except Exception as exc:  # noqa: BLE001
-        unhandled = [type(exc).__name__, local(str(exc))]
+    response = client.request(method, "/api/five-color" + path, params=query, headers=headers, json=json_body)
     case: dict[str, Any] = {"id": case_id, "method": method, "path": "/api/five-color" + path}
     if query:
         case["query"] = query
@@ -582,13 +577,8 @@ def route(case_id: str, method: str, path: str, *, query: dict[str, str] | None 
         case["headers"] = headers
     if json_body is not None:
         case["json"] = json_body
-    if unhandled is not None:
-        case["status"] = 500
-        case["body"] = {"detail": "Internal server error"}
-        case["unhandled"] = unhandled
-    else:
-        case["status"] = response.status_code
-        case["body"] = json.loads(mask_files(local(json.dumps(reduce_422(response.json()), ensure_ascii=False))))
+    case["status"] = response.status_code
+    case["body"] = json.loads(mask_files(local(json.dumps(reduce_422(response.json()), ensure_ascii=False))))
     case["events"] = [[level, event] for level, _message, event in EVENTS]
     ROUTE_CASES.append(case)
     return case

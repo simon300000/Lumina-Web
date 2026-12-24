@@ -801,7 +801,12 @@
     "slicer": "NoSuchSlicer"
    },
    "response": {
-    "detail": "Calibration board could not be generated. Check calibration settings and try again."
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "calibration",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
    },
    "stats": [],
    "registered": 0

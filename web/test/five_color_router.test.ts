@@ -21,7 +21,6 @@ import { readFileBytes } from "../src/engine/storage.ts";
 import { decodePng } from "../src/lib/pillow_cover_ops.ts";
 import { expected, installLibrary, maskTimestamp, sha256 } from "./support/five_color.ts";
 import { installMachineRegistry } from "./support/threemf_package.ts";
-import { currentErrors } from "./support/old_errors.ts";
 
 const state = vi.hoisted(() => ({ events: [] as [string, unknown][], exports: [] as any[] }));
 
@@ -60,12 +59,11 @@ interface Case {
   status: number;
   body: unknown;
   events: [string, unknown][];
-  unhandled?: [string, string];
   exports?: unknown[];
   download_filename?: string;
   preview?: unknown[];
 }
-const cases = currentErrors(expected.routes as Case[], { stage: "five_color" });
+const cases = expected.routes as Case[];
 
 beforeAll(async () => {
   installMachineRegistry();
