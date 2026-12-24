@@ -19,25 +19,44 @@ test("the header shows Lumina Web and About, and the menu has no problem report"
   const title = page.getByTestId("header-brand-title");
   await expect(title.getByRole("heading", { level: 1 })).toHaveText("Lumina Web关于");
   await page.getByTestId("header-menu-button").click();
-  await expect(page.getByRole("menuitem", { name: "关于 Lumina Studio" })
-    .or(page.getByRole("button", { name: "关于 Lumina Studio" })).first()).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "关于 Lumina Web" })
+    .or(page.getByRole("button", { name: "关于 Lumina Web" })).first()).toBeVisible();
   await expect(page.getByTestId("bug-report-button")).toHaveCount(0);
   await expect(page.getByText("反馈问题")).toHaveCount(0);
   await page.keyboard.press("Escape");
 
   await title.getByRole("button", { name: "关于" }).click();
-  const dialog = page.getByRole("dialog", { name: "关于 Lumina Studio" });
+  const dialog = page.getByRole("dialog", { name: "关于 Lumina Web" });
   await expect(dialog).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
 
+for (const [language, title, body] of [
+  ["zh", "欢迎使用 Lumina Web", "Lumina Web 可以把一张普通图片"],
+  ["en", "Welcome to Lumina Web", "Lumina Web turns an ordinary picture"],
+] as const) {
+  test(`the welcome window of the first visit names Lumina Web (${language})`, async ({ page, site }) => {
+    await page.addInitScript((value) => {
+      if (!localStorage.getItem("lumina-settings")) {
+        localStorage.setItem("lumina-settings", JSON.stringify({ state: { language: value }, version: 1 }));
+      }
+    }, language);
+    await openApp(page, site, { firstVisit: true });
+    await closeStartupDialogs(page);
+    const welcome = page.getByTestId("tutorial-welcome-dialog");
+    await expect(welcome.getByRole("heading")).toHaveText(title);
+    await expect(welcome.getByTestId("tutorial-welcome-body")).toContainText(body);
+    await expect(welcome).not.toContainText("Lumina Studio");
+  });
+}
+
 test("About window shows the credit, source and modification note (Chinese)", async ({ page, site }) => {
   await openApp(page, site);
   await closeStartupDialogs(page);
 
-  await openAbout(page, "关于 Lumina Studio");
-  const dialog = page.getByRole("dialog", { name: "关于 Lumina Studio" });
+  await openAbout(page, "关于 Lumina Web");
+  const dialog = page.getByRole("dialog", { name: "关于 Lumina Web" });
   await expect(dialog).toBeVisible();
   const notices = dialog.getByTestId("about-notices");
   const credit = notices.getByRole("link", { name: "Lumina-Layers (Lumina Studio)" });
@@ -81,8 +100,8 @@ test("About window shows the credit, source and modification note (English)", as
   await openApp(page, site);
   await closeStartupDialogs(page);
 
-  await openAbout(page, "About Lumina Studio");
-  const english = page.getByRole("dialog", { name: "About Lumina Studio" });
+  await openAbout(page, "About Lumina Web");
+  const english = page.getByRole("dialog", { name: "About Lumina Web" });
   await expect(english).toBeVisible();
   const englishNotices = english.getByTestId("about-notices");
   await expect(englishNotices).toContainText("Original project: Lumina-Layers (Lumina Studio)");
