@@ -1,0 +1,2058 @@
+{
+ "archive_size": [
+  {
+   "result": null
+  },
+  {
+   "error": "ZipBudgetError",
+   "message": "ZIP compressed size exceeds 10 bytes.",
+   "code": "zip_archive_too_large"
+  }
+ ],
+ "cases": [
+  {
+   "name": "plain",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAGR6cK8GAAAAZAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAADAAMAmQAAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       1024,
+       0
+      ],
+      "expanded_bytes": 1124
+     }
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 1023 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 1124
+     }
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 1124
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    }
+   ]
+  },
+  {
+   "name": "stored",
+   "data": "UEsDBBQAAAAAAAAAIQBkenCvZAAAAGQAAAAFAAAAYS50eHRhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhUEsDBBQAAAAAAAAAIQC1vtrOMgAAADIAAAAFAAAAYi50eHRiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYlBLAQIUAxQAAAAAAAAAIQBkenCvZAAAAGQAAAAFAAAAAAAAAAAAAACAAQAAAABhLnR4dFBLAQIUAxQAAAAAAAAAIQC1vtrOMgAAADIAAAAFAAAAAAAAAAAAAACAAYcAAABiLnR4dFBLBQYAAAAAAgACAGYAAADcAAAAAAA=",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "result": null
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 150
+     }
+    }
+   ]
+  },
+  {
+   "name": "comment",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwECFAMUAAAACAAAACEAZHpwrwYAAABkAAAABQAAAAAAAAAAAAAAgAEAAAAAYS50eHRQSwUGAAAAAAEAAQAzAAAAKQAAAMgAUEsgY29tbWVudFBLIGNvbW1lbnRQSyBjb21tZW50UEsgY29tbWVudFBLIGNvbW1lbnRQSyBjb21tZW50UEsgY29tbWVudFBLIGNvbW1lbnRQSyBjb21tZW50UEsgY29tbWVudFBLIGNvbW1lbnRQSyBjb21tZW50UEsgY29tbWVudFBLIGNvbW1lbnRQSyBjb21tZW50UEsgY29tbWVudFBLIGNvbW1lbnRQSyBjb21tZW50UEsgY29tbWVudFBLIGNvbW1lbnQ=",
+   "preflight": {
+    "1": {
+     "result": null
+    },
+    "2": {
+     "result": null
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    }
+   ]
+  },
+  {
+   "name": "prefixed",
+   "data": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBLAwQUAAAACAAAACEAZHpwrwYAAABkAAAABQAAAGEudHh0S0ykPQAAUEsDBBQAAAAIAAAAIQAmTAu3GAEAAAAEAAAFAAAAYi50eHRjYGRiZmFlY+fg5OLm4eXjFxAUEhYRFROXkJSSlpGVk1dQVFJWUVVT19DU0tbR1dM3MDQyNjE1M7ewtLK2sbWzd3B0cnZxdXP38PTy9vH18w8IDAoOCQ0Lj4iMio6JjYtPSExKTklNS8/IzMrOyc3LLygsKi4pLSuvqKyqrqmtq29obGpuaW1r7+js6u7p7eufMHHS5ClTp02fMXPW7Dlz581fsHDR4iVLly1fsXLV6jVr163fsHHT5i1bt23fsXPX7j179+0/cPDQ4SNHjx0/cfLU6TNnz52/cPHS5StXr12/cfPW7Tt3791/8PDR4ydPnz1/8fLV6zdv373/8PHT5y9fv33/8fPX7z9///1nGPX/qP9HsP8BUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAAFAAAAZW1wdHkDAFBLAQIUAxQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAAAAAAAAAAACAAQAAAABhLnR4dFBLAQIUAxQAAAAIAAAAIQAmTAu3GAEAAAAEAAAFAAAAAAAAAAAAAACAASkAAABiLnR4dFBLAQIUAxQAAAAIAAAAIQAAAAAAAgAAAAAAAAAFAAAAAAAAAAAAAACAAWQBAABlbXB0eVBLBQYAAAAAAwADAJkAAACJAQAAAAA=",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       1024,
+       0
+      ],
+      "expanded_bytes": 1124
+     }
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 1023 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 1124
+     }
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 1124
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    }
+   ]
+  },
+  {
+   "name": "zip64",
+   "data": "UEsDBC0AAAAIAAAAIQBkenCv//////////8FABQAYS50eHQBABAAZAAAAAAAAAAGAAAAAAAAAEtMpD0AAFBLAwQtAAAACAAAACEAtb7azv//////////BQAUAGIudHh0AQAQADIAAAAAAAAABgAAAAAAAABLSiIVAABQSwECLQMtAAAACAAAACEAZHpwr///////////BQAUAAAAAAAAAAAAgAEAAAAAYS50eHQBABAAZAAAAAAAAAAGAAAAAAAAAFBLAQItAy0AAAAIAAAAIQC1vtrO//////////8FABwAAAAAAAAAAACAAf////9iLnR4dAEAGAAyAAAAAAAAAAYAAAAAAAAAPQAAAAAAAABQSwYGLAAAAAAAAAAtAC0AAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAlgAAAAAAAAB6AAAAAAAAAFBLBgcAAAAAEAEAAAAAAAABAAAAUEsFBgAAAAACAAIAlgAAAHoAAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "result": null
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 150
+     }
+    }
+   ]
+  },
+  {
+   "name": "zip64_prefixed",
+   "data": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBLAwQtAAAACAAAACEAZHpwr///////////BQAUAGEudHh0AQAQAGQAAAAAAAAABgAAAAAAAABLTKQ9AABQSwMELQAAAAgAAAAhALW+2s7//////////wUAFABiLnR4dAEAEAAyAAAAAAAAAAYAAAAAAAAAS0oiFQAAUEsBAi0DLQAAAAgAAAAhAGR6cK///////////wUAFAAAAAAAAAAAAIABAAAAAGEudHh0AQAQAGQAAAAAAAAABgAAAAAAAABQSwECLQMtAAAACAAAACEAtb7azv//////////BQAcAAAAAAAAAAAAgAH/////Yi50eHQBABgAMgAAAAAAAAAGAAAAAAAAAD0AAAAAAAAAUEsGBiwAAAAAAAAALQAtAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAJYAAAAAAAAAegAAAAAAAABQSwYHAAAAABABAAAAAAAAAQAAAFBLBQYAAAAAAgACAJYAAAB6AAAAAAA=",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "result": null
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       50
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 150
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 150
+     }
+    }
+   ]
+  },
+  {
+   "name": "bzip2",
+   "data": "UEsDBC4AAAAMAAAAIQBkenCvJQAAAGQAAAAFAAAAYS50eHRCWmg5MUFZJlNZilchvQAAAgEAYAAgACEAggsXckU4UJCKVyG9UEsBAi4DLgAAAAwAAAAhAGR6cK8lAAAAZAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsFBgAAAAABAAEAMwAAAEgAAAAAAA==",
+   "preflight": {
+    "1": {
+     "result": null
+    },
+    "2": {
+     "result": null
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    }
+   ]
+  },
+  {
+   "name": "no_end",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAGR6cK8GAAAAZAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5",
+   "preflight": {
+    "1": {
+     "error": "BadZipFile",
+     "message": "ZIP end record not found",
+     "code": null
+    },
+    "2": {
+     "error": "BadZipFile",
+     "message": "ZIP end record not found",
+     "code": null
+    },
+    "3": {
+     "error": "BadZipFile",
+     "message": "ZIP end record not found",
+     "code": null
+    }
+   },
+   "extract": []
+  },
+  {
+   "name": "empty_file",
+   "data": "",
+   "preflight": {
+    "1": {
+     "error": "BadZipFile",
+     "message": "ZIP end record not found",
+     "code": null
+    },
+    "2": {
+     "error": "BadZipFile",
+     "message": "ZIP end record not found",
+     "code": null
+    },
+    "3": {
+     "error": "BadZipFile",
+     "message": "ZIP end record not found",
+     "code": null
+    }
+   },
+   "extract": []
+  },
+  {
+   "name": "text",
+   "data": "bm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlwbm90IGEgemlw",
+   "preflight": {
+    "1": {
+     "error": "BadZipFile",
+     "message": "ZIP end record not found",
+     "code": null
+    },
+    "2": {
+     "error": "BadZipFile",
+     "message": "ZIP end record not found",
+     "code": null
+    },
+    "3": {
+     "error": "BadZipFile",
+     "message": "ZIP end record not found",
+     "code": null
+    }
+   },
+   "extract": []
+  },
+  {
+   "name": "count_too_small",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAGR6cK8GAAAAZAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAABAAEAmQAAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100,
+       1024,
+       0
+      ],
+      "expanded_bytes": 1124
+     }
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 1023 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 1124
+     }
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 1124
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    }
+   ]
+  },
+  {
+   "name": "directory_too_large",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAGR6cK8GAAAAZAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAADAAMAAQCAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "error": "ZipBudgetError",
+     "message": "ZIP central directory exceeds 8388608 bytes.",
+     "code": "zip_central_directory_too_large"
+    }
+   },
+   "extract": []
+  },
+  {
+   "name": "directory_before_file",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAGR6cK8GAAAAZAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAADAAMAOAIAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "error": "BadZipFile",
+     "message": "Invalid ZIP central directory offset",
+     "code": null
+    }
+   },
+   "extract": []
+  },
+  {
+   "name": "bad_signature",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAGR6cK8GAAAAZAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0AAAAABQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAADAAMAmQAAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "error": "BadZipFile",
+     "message": "Invalid ZIP central directory header",
+     "code": null
+    }
+   },
+   "extract": []
+  },
+  {
+   "name": "long_comment_field",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAGR6cK8GAAAAZAAAAAUAAACIEwAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAADAAMAmQAAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "error": "BadZipFile",
+     "message": "Invalid ZIP central directory header",
+     "code": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "result": {
+      "sizes": [
+       100
+      ],
+      "expanded_bytes": 100
+     }
+    }
+   ]
+  },
+  {
+   "name": "declared_smaller",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAGR6cK8GAAAACgAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAADAAMAmQAAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 1023 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    }
+   ]
+  },
+  {
+   "name": "declared_larger",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAGR6cK8GAAAAyAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAADAAMAmQAAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1124 bytes.",
+     "code": "zip_expanded_too_large"
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 1023 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 100 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 100 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 100 bytes.",
+     "code": "zip_entry_too_large"
+    }
+   ]
+  },
+  {
+   "name": "stored_declared_smaller",
+   "data": "UEsDBBQAAAAAAAAAIQBkenCvZAAAAGQAAAAFAAAAYS50eHRhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhUEsDBBQAAAAAAAAAIQC1vtrOMgAAADIAAAAFAAAAYi50eHRiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYlBLAQIUAxQAAAAAAAAAIQBkenCvZAAAAAoAAAAFAAAAAAAAAAAAAACAAQAAAABhLnR4dFBLAQIUAxQAAAAAAAAAIQC1vtrOMgAAADIAAAAFAAAAAAAAAAAAAACAAYcAAABiLnR4dFBLBQYAAAAAAgACAGYAAADcAAAAAAA=",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "result": null
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "ZIP member expanded size differs from its declaration",
+     "code": null
+    }
+   ]
+  },
+  {
+   "name": "bad_crc",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAAEAAAAGAAAAZAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAADAAMAmQAAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a.txt'",
+     "code": null
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 1023 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a.txt'",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "Bad CRC-32 for file 'a.txt'",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    }
+   ]
+  },
+  {
+   "name": "encrypted_flag",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHRLTKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAABAAgAAAAhAGR6cK8GAAAAZAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAADAAMAmQAAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "error": "BadZipFile",
+     "message": "Unreadable ZIP member",
+     "code": null
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 1023 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "Unreadable ZIP member",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "Unreadable ZIP member",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    }
+   ]
+  },
+  {
+   "name": "broken_data",
+   "data": "UEsDBBQAAAAIAAAAIQBkenCvBgAAAGQAAAAFAAAAYS50eHT/TKQ9AABQSwMEFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAABiLnR4dGNgZGJmYWVj5+Dk4ubh5eMXEBQSFhEVE5eQlJKWkZWTV1BUUlZRVVPX0NTS1tHV0zcwNDI2MTUzt7C0sraxtbN3cHRydnF1c/fw9PL28fXzDwgMCg4JDQuPiIyKjomNi09ITEpOSU1Lz8jMys7JzcsvKCwqLiktK6+orKquqa2rb2hsam5pbWvv6Ozq7unt658wcdLkKVOnTZ8xc9bsOXPnzV+wcNHiJUuXLV+xctXqNWvXrd+wcdPmLVu3bd+xc9fuPXv37T9w8NDhI0ePHT9x8tTpM2fPnb9w8dLlK1evXb9x89btO3fv3X/w8NHjJ0+fPX/x8tXrN2/fvf/w8dPnL1+/ff/x89fvP3///WcY9f+o/0ew/wFQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAABlbXB0eQMAUEsBAhQDFAAAAAgAAAAhAGR6cK8GAAAAZAAAAAUAAAAAAAAAAAAAAIABAAAAAGEudHh0UEsBAhQDFAAAAAgAAAAhACZMC7cYAQAAAAQAAAUAAAAAAAAAAAAAAIABKQAAAGIudHh0UEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAAAUAAAAAAAAAAAAAAIABZAEAAGVtcHR5UEsFBgAAAAADAAMAmQAAAIkBAAAAAA==",
+   "preflight": {
+    "1": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 1 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "2": {
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    "3": {
+     "result": null
+    }
+   },
+   "extract": [
+    {
+     "limits": [
+      3,
+      1024,
+      1124
+     ],
+     "selected": null,
+     "error": "BadZipFile",
+     "message": "Unreadable ZIP member",
+     "code": null
+    },
+    {
+     "limits": [
+      2,
+      1024,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP contains more than 2 entries.",
+     "code": "zip_too_many_entries"
+    },
+    {
+     "limits": [
+      3,
+      1023,
+      5000
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 1023 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      1024,
+      1123
+     ],
+     "selected": null,
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "Unreadable ZIP member",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      50,
+      5000
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP entry expanded size exceeds 50 bytes.",
+     "code": "zip_entry_too_large"
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1124
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "BadZipFile",
+     "message": "Unreadable ZIP member",
+     "code": null
+    },
+    {
+     "limits": [
+      3,
+      100,
+      1123
+     ],
+     "selected": [
+      "a.txt"
+     ],
+     "error": "ZipBudgetError",
+     "message": "ZIP total expanded size exceeds 1123 bytes.",
+     "code": "zip_expanded_too_large"
+    }
+   ]
+  }
+ ]
+}

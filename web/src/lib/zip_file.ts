@@ -62,11 +62,16 @@ export class ZipFile implements PackageReader {
     return this.byName.has(name);
   }
 
-  /** Decompress an entry in chunks. The size and CRC are checked at the end. */
-  async *stream(name: string): AsyncGenerator<Uint8Array<ArrayBuffer>, void, undefined> {
-    const entry = this.byName.get(name);
+  /**
+   * Decompress an entry in chunks. The size and CRC are checked at the end. With `allData`, data after the
+   * declared size is returned too and only the CRC is checked (`core/zip_budget.ts` checks the size).
+   */
+  async *stream(
+    nameOrEntry: string | ZipFileEntry, { allData = false } = {},
+  ): AsyncGenerator<Uint8Array<ArrayBuffer>, void, undefined> {
+    const entry = typeof nameOrEntry === "string" ? this.byName.get(nameOrEntry) : nameOrEntry;
     if (!entry) {
-      throw new KeyError(`There is no item named '${name}' in the archive`);
+      throw new KeyError(`There is no item named '${nameOrEntry as string}' in the archive`);
     }
     const header = await readRange(this.blob, entry.headerOffset, entry.headerOffset + 30);
     if (header.byteLength !== 30) throw new BadZipFile("Truncated file header");
@@ -112,14 +117,14 @@ export class ZipFile implements PackageReader {
         }
         for (const chunk of pending) {
           size += chunk.length;
-          if (size > entry.size) throw new BadZipFile(`Bad CRC-32 for file '${entry.name}'`);
+          if (size > entry.size && !allData) throw new BadZipFile(`Bad CRC-32 for file '${entry.name}'`);
           crc = crc32(chunk, crc);
           yield chunk;
         }
       }
     }
     if (!finished && entry.size > 0) throw new EOFError("");
-    if (size !== entry.size || crc !== entry.crc) throw new BadZipFile(`Bad CRC-32 for file '${entry.name}'`);
+    if ((size !== entry.size && !allData) || crc !== entry.crc) throw new BadZipFile(`Bad CRC-32 for file '${entry.name}'`);
   }
 
   async read(name: string): Promise<Uint8Array<ArrayBuffer>> {
@@ -139,25 +144,70 @@ export class ZipFile implements PackageReader {
   }
 }
 
+export interface ZipEnd {
+  /** The number of entries that the file declares. */
+  entryCount: number;
+  directorySize: number;
+  directoryOffset: number;
+  /** Where the central directory ends: the position of the ZIP64 or the classic end record. */
+  directoryEnd: number;
+}
+
+/** `zipfile._EndRecData`: the end record, with the ZIP64 values if there are any. Null if there is no record. */
+export async function readZipEnd(blob: Blob): Promise<ZipEnd | null> {
+  const tailStart = Math.max(0, blob.size - (0xffff + 22));
+  const tail = await readRange(blob, tailStart, blob.size);
+  const isEnd = (offset: number): boolean => tail.getUint32(offset, true) === 0x06054b50;
+  let eocd = tail.byteLength - 22;
+  if (eocd < 0) return null;
+  if (!isEnd(eocd) || tail.getUint16(eocd + 20, true) !== 0) {
+    eocd = tail.byteLength - 4;
+    while (eocd >= 0 && !isEnd(eocd)) eocd -= 1;
+    // As in Python, an incomplete last record is not skipped.
+    if (eocd < 0 || eocd + 22 > tail.byteLength) return null;
+  }
+  const classic: ZipEnd = {
+    entryCount: tail.getUint16(eocd + 10, true),
+    directorySize: tail.getUint32(eocd + 12, true),
+    directoryOffset: tail.getUint32(eocd + 16, true),
+    directoryEnd: tailStart + eocd,
+  };
+
+  const locatorStart = classic.directoryEnd - 20;
+  if (locatorStart < 0) return classic;
+  const locator = await readRange(blob, locatorStart, locatorStart + 20);
+  if (locator.getUint32(0, true) !== 0x07064b50) return classic;
+  if (locator.getUint32(4, true) !== 0 || locator.getUint32(16, true) > 1) {
+    throw new BadZipFile("zipfiles that span multiple disks are not supported");
+  }
+  const declared = Number(locator.getBigUint64(8, true));
+  const last = locatorStart - 56;
+  if (declared > last) throw new BadZipFile("Corrupt zip64 end of central directory locator");
+  const isRecord = (view: DataView): boolean => view.getUint32(0, true) === 0x06064b50;
+  let position = declared;
+  let record = await readRange(blob, position, position + 56);
+  if (!isRecord(record)) {
+    // Data before the archive moves the record. Then it cannot have extensible data.
+    position = last;
+    record = await readRange(blob, position, position + 56);
+    if (!isRecord(record)) throw new BadZipFile("Zip64 end of central directory record not found");
+  }
+  const directorySize = Number(record.getBigUint64(40, true));
+  const directoryOffset = Number(record.getBigUint64(48, true));
+  if (directoryOffset + directorySize !== declared ||
+      Number(record.getBigUint64(4, true)) + 12 !== 56 + (last - position)) {
+    throw new BadZipFile("Corrupt zip64 end of central directory record");
+  }
+  return {
+    entryCount: Number(record.getBigUint64(32, true)), directorySize, directoryOffset, directoryEnd: position,
+  };
+}
+
 /** `zipfile.ZipFile(blob)`. */
 export async function openZipFile(blob: Blob): Promise<ZipFile> {
-  const notZip = (): BadZipFile => new BadZipFile("File is not a zip file");
-  const tailStart = Math.max(0, blob.size - (0xffff + 22 + 20 + 56));
-  const tail = await readRange(blob, tailStart, blob.size);
-  let eocd = tail.byteLength - 22;
-  const isEnd = (offset: number): boolean => tail.getUint32(offset, true) === 0x06054b50;
-  while (eocd >= 0 && !isEnd(eocd)) eocd -= 1;
-  if (eocd < 0) throw notZip();
-
-  let directorySize = tail.getUint32(eocd + 12, true);
-  let directoryOffset = tail.getUint32(eocd + 16, true);
-  let directoryEnd = tailStart + eocd;
-  const zip64 = eocd - 20 - 56;
-  if (zip64 >= 0 && tail.getUint32(eocd - 20, true) === 0x07064b50 && tail.getUint32(zip64, true) === 0x06064b50) {
-    directorySize = Number(tail.getBigUint64(zip64 + 40, true));
-    directoryOffset = Number(tail.getBigUint64(zip64 + 48, true));
-    directoryEnd = tailStart + zip64;
-  }
+  const end = await readZipEnd(blob);
+  if (end === null) throw new BadZipFile("File is not a zip file");
+  const { directorySize, directoryOffset, directoryEnd } = end;
   const directoryStart = directoryEnd - directorySize;
   const shift = directoryStart - directoryOffset;
   if (directoryStart < 0 || shift < 0) throw new BadZipFile("Bad offset for central directory");
