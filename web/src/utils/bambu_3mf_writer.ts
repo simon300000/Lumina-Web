@@ -1642,7 +1642,7 @@ function buildCoatingAlignmentMetadataPayload(plan: CoatingLayerPlan): JsonObjec
 }
 
 /** Add a JSON part with the coating conflicts. Changes `modelMetadata`. */
-function attachCoatingAlignmentMetadataPart(modelMetadata: JsonObject, content: string): void {
+export function attachCoatingAlignmentMetadataPart(modelMetadata: JsonObject, content: string): void {
   (modelMetadata["parts"] ??= []).push({
     path: `/${COATING_ALIGNMENT_METADATA_PATH}`, media_type: "application/json", content,
   });

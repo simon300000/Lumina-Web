@@ -30,11 +30,13 @@ from oracle_common import DATA, FIXTURES, LOCAL, UPSTREAM, deterministic
 
 deterministic()
 
-from threemf_common import build_scene, describe, fixed_uuids  # noqa: E402
+from threemf_common import build_scene, describe, fix_metadata_date, fixed_uuids  # noqa: E402
+
+fix_metadata_date()
 
 import core.puzzle_3mf as puzzle  # noqa: E402
 from core import custom_3mf_templates as templates  # noqa: E402
-from core.errors import NativeMaterialSelectionError  # noqa: E402
+from core.errors import NativeMaterialSelectionError, PuzzleLayoutError  # noqa: E402
 from core.machine_registry import (  # noqa: E402
     _registry_printer_slug, load_machine_registry, resolve_machine_registry_root,
 )
@@ -183,6 +185,8 @@ def record(case: dict[str, Any], call: Any, keep: bool) -> None:
             for key in ERROR_FIELDS:
                 if hasattr(error, key):
                     case["error"][key] = getattr(error, key)
+            if isinstance(error, PuzzleLayoutError):
+                case["error"].update(reason=error.reason, measurements=error.measurements)
             key = (type(error).__name__, str(error)[:150])
             errors_seen[key] = errors_seen.get(key, 0) + 1
         case["uuid_count"] = uuids.count
@@ -360,6 +364,8 @@ X1C = {"slicer": "BambuStudio", "printer_id": "bambu-x1c", "nozzle_size": "0.4"}
 X1C_HARDWARE = {"printer_id": "bambu-x1c", "nozzle_size": "0.4"}
 two = base("x1c-two", TWO, **X1C)
 one = base("x1c-one", ONE, **X1C, enable_base_layer_height_modifier=False)
+# Objects on one plate need the same layer heights, so `one` is merged with `two` in this form.
+matched = edit("x1c-one-matched", one, contents={RANGES: members[two][RANGES]})
 core = first_source["PrusaSlicer"]
 CORE_HARDWARE = {key: PRUSA[key] for key in ("printer_id", "nozzle_size", "device_profile_id")}
 
@@ -373,7 +379,7 @@ write("source missing", [item(one), item("does-not-exist", [slot(0)])], X1C)
 for name in ("合并 & <1>.3mf", "a.b.c.3MF"):
     write(f"output {name}", [item(two)], X1C, output=name, **X1C_HARDWARE)
 for label, name in [("empty", ""), ("chinese", "小猫 & <图>.png"), ("quotes", "a\"b'c\n.png")]:
-    write(f"file name {label}", [item(two, name=name), item(one, x=50.0, name=name)], X1C, **X1C_HARDWARE)
+    write(f"file name {label}", [item(two, name=name), item(matched, x=50.0, name=name)], X1C, **X1C_HARDWARE)
 black, red = slot(0), slot(0, "Red", "#FF0000", "GFA00")
 write("materials same", [item(one, [black]), item(one, [black], 30.0)], X1C, **X1C_HARDWARE, keep=True)
 write("materials same slot, other material", [item(one, [black]), item(one, [red], 30.0)], X1C, **X1C_HARDWARE, keep=True)
@@ -387,7 +393,7 @@ write("materials negative slot", [item(one, [slot(-1)])], X1C, **X1C_HARDWARE)
 pair_slots = slots_of(two)
 write("slots reversed", [item(two, pair_slots[::-1]), item(two, pair_slots, 60.0)], X1C, **X1C_HARDWARE)
 write("slots subset", [item(two, pair_slots[:1])], X1C, **X1C_HARDWARE)
-write("slots subset second", [item(two, pair_slots[1:]), item(one, x=80.0)], X1C, **X1C_HARDWARE)
+write("slots subset second", [item(two, pair_slots[1:]), item(matched, x=80.0)], X1C, **X1C_HARDWARE)
 swapped = [{**pair_slots[0], "source_slot_index": 1}, {**pair_slots[1], "source_slot_index": 0}]
 write("source_slot_index swapped", [item(two, swapped), item(two, pair_slots, 60.0)], X1C, **X1C_HARDWARE, keep=True)
 write("source_slot_index moved", [item(two, [slot(4, "C", "#00FF00", "c", 1), slot(2, "D", "#0000FF", "d", 0)])], X1C, **X1C_HARDWARE)
@@ -395,12 +401,12 @@ write("source_slot_index missing", [item(two, [slot(0, "C", "#00FF00", "c", 9)])
 write("source_slot_index repeated", [item(two, [slot(0, "C", "#00FF00", "c", 0), slot(1, "D", "#0000FF", "d", 0)])], X1C, **X1C_HARDWARE)
 many = base("x1c-many", [{"name": f"Slot {i}", "boxes": [[i * 5.0, 0, 0, i * 5.0 + 4.1, 7, 1]]} for i in range(6)], **X1C)
 write("materials many", [item(many), item(two, x=40.0), item(one, x=90.0)], X1C, **X1C_HARDWARE)
-write("items many", [item([one, two][i % 2], x=i % 4 * 45.0, y=i // 4 * 35.0) for i in range(12)], X1C, **X1C_HARDWARE)
+write("items many", [item([matched, two][i % 2], x=i % 4 * 45.0, y=i // 4 * 35.0) for i in range(12)], X1C, **X1C_HARDWARE)
 for number in range(24):
     chosen = []
     for index in range(random.randint(1, 5)):
-        source = random.choice([one, one, two])
-        count = 1 if source == one else random.randint(1, 2)
+        source = random.choice([matched, matched, two])
+        count = 1 if source == matched else random.randint(1, 2)
         ids = random.sample(range(5), count)
         chosen.append(item(source, [slot(value, f"材料 {value}", f"#{value:02X}10FF", f"id-{value}") for value in ids],
                            round(random.uniform(-20, 200), 3), round(random.uniform(-20, 200), 3), f"图 {index}.png"))
@@ -487,7 +493,7 @@ A1 = {"slicer": "BambuStudio", "printer_id": "bambu-a1-mini", "nozzle_size": "0.
 write_puzzle("tower puzzle no fit", [item(full)], [shift(0.5, 0.5)], A1, overview=overview)
 write_puzzle("tower puzzle group", [item(wide), item(wide)], [shift(10, 10), shift(120, 10)], A1)
 write_puzzle("tower puzzle off", [item(wide), item(wide)], [shift(10, 10), shift(120, 10)], A1, enable_wipe_tower_auto_placement=False)
-write("tower tall", [item(tall), item(one, x=60.0)], X1C, **X1C_HARDWARE)
+write("tower tall", [item(tall), item(tall, x=60.0)], X1C, **X1C_HARDWARE)
 write("tower outside", [item(one, x=-500.0, y=1000.0)], X1C, **X1C_HARDWARE)
 write("tower far apart", [item(one), item(one, x=250.0, y=250.0)], X1C, **X1C_HARDWARE)
 
@@ -511,15 +517,15 @@ range_texts = {
 COAT = [{**slot(0), "slot_name": "Coating"}]
 for label, text in range_texts.items():
     name = edit(f"ranges-{label}", one, contents={RANGES: text})
-    write(f"ranges {label}", [item(name, [black]), item(one, [black], 40.0)], X1C, **X1C_HARDWARE)
+    write(f"ranges {label}", [item(name, [black]), item(name, [black], 40.0)], X1C, **X1C_HARDWARE)
     write(f"ranges {label} coating", [item(name, COAT)], X1C, **X1C_HARDWARE)
-    write_puzzle(f"ranges {label} puzzle coating", [item(one, COAT), item(name, COAT)], [shift(5, 6), shift(40, 6)], X1C)
+    write_puzzle(f"ranges {label} puzzle coating", [item(name, COAT), item(name, COAT)], [shift(5, 6), shift(40, 6)], X1C)
 name = edit("ranges-utf8", one, contents={RANGES: b"<objects>\xff</objects>"})
 write("ranges invalid utf-8", [item(name, [black])], X1C, **X1C_HARDWARE)
 film = base("x1c-film", [
     {"name": "body", "boxes": [[0, 0, 0, 30, 30, 1.2]]}, {"name": "Coating", "boxes": [[0, 0, -0.08, 30, 30, 0.0]]},
 ], **{**X1C, "face_orientation": "down"}, coating_height_mm=0.08)
-write("coating", [item(film), item(one, x=50.0)], X1C, **X1C_HARDWARE)
+write("coating", [item(film), item(film, x=50.0)], X1C, **X1C_HARDWARE)
 write_puzzle("coating puzzle", [item(film), item(two)], [shift(5, 6), shift(60, 30)], X1C, overview=overview)
 for names in (["body"], ["body", "Coating"], ["Coating", "body"], ["body", "Other"], None):
     assemble(f"coating assemble {names}", [["A1", film, 5.0, 6.0], ["A2", film, 60.0, 6.0]], X1C, slot_names=names,
@@ -568,7 +574,7 @@ transforms = {
 }
 for label, values in transforms.items():
     name = transformed(f"component-{label}", *values)
-    write(f"component {label}", [item(name, pair_slots, 12.5, 13.5), item(one, x=100.0)], X1C, **X1C_HARDWARE, keep=label == "rotate all")
+    write(f"component {label}", [item(name, pair_slots, 12.5, 13.5), item(matched, x=100.0)], X1C, **X1C_HARDWARE, keep=label == "rotate all")
     info(f"component {label} info", name)
     if label in ("move both", "rotate all", "mirror"):
         write_puzzle(f"component {label} puzzle", [item(name, pair_slots), item(two)],
@@ -596,7 +602,7 @@ builds = {
     "other path": ('p:path="/3D/Objects/object_1.model" objectid="3"', 'p:path="/3D/Objects/b.model" objectid="3"'),
     "no path": ('p:path="/3D/Objects/object_1.model" objectid="3"', 'objectid="3"'),
     "components renamed": ("<components>", "<parts>"), "resources renamed": ("<resources>", "<things>"),
-    "other namespace": ("core/2015/02", "core/2099/01"), "application": ("BambuStudio-02.09.01.70", "PrusaSlicer-2.9"),
+    "other namespace": ("core/2015/02", "core/2099/01"), "application": ("BambuStudio-02.09.02.62", "PrusaSlicer-2.9"),
     "no application": ('<metadata name="Application">', '<metadata name="Other">'),
     "entity": ("<model ", '<!DOCTYPE model [<!ENTITY id "4"><!ATTLIST component transform CDATA "1 0 0 0 1 0 0 0 1 3 0 0">]><model '),
 }
@@ -607,12 +613,12 @@ for label, pair in builds.items():
         for z in ("5.25", "-5.25"):
             tail = members[two][MODEL].decode().split(BUILD, 1)[1].split('"', 1)[0]
             name = edit(f"build-z{z}", two, {MODEL: [(BUILD + tail, BUILD + f"1 2 {z}")]})
-            write(f"build z {z}", [item(name), item(one, x=60.0)], X1C, **X1C_HARDWARE)
-            write_puzzle(f"build z {z} puzzle", [item(name), item(one)], [shift(1, 2), shift(60, 0, 0.5)], X1C)
+            write(f"build z {z}", [item(name), item(matched, x=60.0)], X1C, **X1C_HARDWARE)
+            write_puzzle(f"build z {z} puzzle", [item(name), item(matched)], [shift(1, 2), shift(60, 0, 0.5)], X1C)
         continue
     pairs = [pair] + ([CLOSE[label]] if label in CLOSE else [])
     name = edit(f"build-{label}", two, {MODEL: pairs})
-    write(f"build {label}", [item(one, x=60.0), item(name, pair_slots)], X1C, **X1C_HARDWARE)
+    write(f"build {label}", [item(matched, x=60.0), item(name, pair_slots)], X1C, **X1C_HARDWARE)
     info(f"build {label} info", name)
 two_model = members[two][MODEL].decode()
 component = two_model[two_model.index("<component p:path"):two_model.index("/>", two_model.index("<component p:path")) + 2]
@@ -726,7 +732,7 @@ for label, pairs in parts.items():
         name = edit(f"part-{label}", two, contents={PART: "<vertex xmlns='http://schemas.microsoft.com/3dmanufacturing/core/2015/02'/>"})
     else:
         name = edit(f"part-{label}", two, {PART: pairs})
-    write(f"part {label}", [item(name, pair_slots, 12.5, 13.5), item(one, x=100.0)], X1C, **X1C_HARDWARE, keep=label == "property all")
+    write(f"part {label}", [item(name, pair_slots, 12.5, 13.5), item(matched, x=100.0)], X1C, **X1C_HARDWARE, keep=label == "property all")
     info(f"part {label} info", name, names=True)
     if label.startswith(("property", "material", "object")):
         assemble(f"part {label} puzzle", [["A1", name, 5.5, 6.5]], X1C, slot_names=palette_names,
@@ -746,7 +752,7 @@ for label, removed in {"project": PROJECT, "settings": SETTINGS, "model": MODEL,
                        "slice info": "Metadata/slice_info.config", "placement": "Metadata/lumina_wipe_tower_placement.json"}.items():
     name = edit(f"without-{label}", two, remove=[removed])
     write(f"package without {label}", [item(name, pair_slots)], X1C, **X1C_HARDWARE)
-    write(f"package without {label} inferred", [item(name, pair_slots), item(one, x=60.0)])
+    write(f"package without {label} inferred", [item(name, pair_slots), item(matched, x=60.0)])
 for label, contents in {
     "bad project": {PROJECT: "{"}, "list project": {PROJECT: "[1]"}, "bom project": {PROJECT: b"\xef\xbb\xbf{}"}, "empty project": {PROJECT: "{}"},
     "binary project": {PROJECT: b"\xff\xfe"}, "bad settings": {SETTINGS: "<config>"}, "binary settings": {SETTINGS: b"<config>\xff</config>"},
@@ -823,7 +829,7 @@ write_puzzle("puzzle missing", [item("does-not-exist", [black])], [shift(0, 0)],
 write_puzzle("puzzle integers", [item(one)], [[1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6, 0]], X1C)
 write_puzzle("puzzle scaled", [item(one)], [[2, 0, 0, 0, 2, 0, 0, 0, 1, 5.5, 6.25, 0]], X1C)
 write_puzzle("puzzle short transform", [item(one)], [[1, 0, 0]], X1C)
-write_puzzle("puzzle materials", [item(two), item(one)], [shift(0, 0), shift(60, 0)], X1C, source_materials=[
+write_puzzle("puzzle materials", [item(two), item(matched)], [shift(0, 0), shift(60, 0)], X1C, source_materials=[
     {"name": "Cyan & <Blue>", "colour": "#0000FF", "material_type": "PLA"}, {"name": "白色 White", "colour": "#FFFFFF80", "material_type": None},
     {"name": "Black", "colour": "#000000", "material_type": "PLA", "native_filament_profile_name": "Bambu PLA Basic @BBL X1C"}])
 write_puzzle("puzzle missing material", [item(two)], [shift(0, 0)], X1C, source_materials=[
@@ -881,17 +887,154 @@ for slicer, printer in (("BambuStudio", "bambu-h2d"), ("OrcaSlicer", "bambu-h2d"
             assemble(f"assemble {slicer} {printer} mixed prime volume {volume}", [["A1", name, 0, 0], ["A2", derived, 20, 0]],
                      target, slot_names=PALETTE, colors=PALETTE_COLORS)
 
+# ------------------------------------------------ separate print positions
+project = json.loads(members[one][PROJECT])
+GRID = [("A1", 0, 0), ("A2", 40, 0), ("A10", 80, 0), ("B1", 0, 30), ("B2", 40, 30)]
+
+
+def grid(sources: list[str], step_x: float, step_y: float, columns: int) -> tuple[list[dict[str, Any]], list[list[float]]]:
+    """Pieces in rows A, B, ...; the last row comes first."""
+    order = sorted(range(len(sources)), key=lambda index: (-(index // columns), index))
+    return ([item(sources[i], name=f"{chr(65 + i // columns)}{i % columns + 1}") for i in order],
+            [shift(i % columns * step_x, i // columns * step_y, 0.25 * (i % 2)) for i in order])
+
+
+for slicer in SLICERS:
+    target, source = targets[slicer], first_source[slicer]
+    pieces, moves = grid([source] * 4, 20.0, 15.0, 2)
+    for automatic in (True, False):
+        write_puzzle(f"separate {slicer} {automatic}", pieces, moves, target, overview=overview,
+                     separate_print_positions=True, enable_wipe_tower_auto_placement=automatic)
+    large = base(f"{slicer}-large", [{"name": "Black", "boxes": [[-10, -5, 0, 130, 120, 2]]}], **target)
+    pieces, moves = grid([large, source, large], 120.0, 100.0, 2)
+    for automatic in (True, False):
+        write_puzzle(f"separate {slicer} plates {automatic}", pieces, moves, target, overview=overview, keep=automatic,
+                     separate_print_positions=True, enable_wipe_tower_auto_placement=automatic)
+pieces = [item(two, name=name) for name, _, _ in GRID]
+moves = [shift(x, y) for _, x, y in GRID]
+write_puzzle("separate no overview", pieces, moves, X1C, separate_print_positions=True)
+write_puzzle("separate names", [item(two, name=name) for name in ("", "7", "行1", "行2", "行3a")], moves, X1C, separate_print_positions=True)
+write_puzzle("separate one piece", pieces[:1], moves[:1], X1C, separate_print_positions=True)
+write_puzzle("separate shelves", *grid([one, tall, one, one, tall, two], 20.0, 20.0, 6), X1C, separate_print_positions=True)
+write_puzzle("separate exceeds bed", [item(full), item(wide)], moves[:2], A1, separate_print_positions=True)
+write_puzzle("separate exceeds bed fixed", [item(full), item(wide)], moves[:2], A1, separate_print_positions=True, enable_wipe_tower_auto_placement=False)
+huge = base("a1mini-huge", [{"name": "Black", "boxes": [[0, 0, 0, 181, 60, 2]]}], **A1, enable_wipe_tower_auto_placement=False)
+write_puzzle("separate too large", [item(wide), item(huge)], moves[:2], A1, separate_print_positions=True)
+write_puzzle("separate plates A1 mini", *grid([wide] * 9, 50.0, 60.0, 3), A1, separate_print_positions=True)
+write_puzzle("separate 36 plates", *grid([wide] * 36, 50.0, 60.0, 6), A1, separate_print_positions=True)
+write_puzzle("separate 37 plates", *grid([wide] * 37, 50.0, 60.0, 6), A1, separate_print_positions=True)
+write_puzzle("separate no bed", [item(edit("separate-no-area", one, contents={PROJECT: json.dumps({**project, "printable_area": []})}))],
+             moves[:1], X1C, separate_print_positions=True)
+write_puzzle("separate small bed fixed", *grid([edit("separate-small-area", one, contents={
+    PROJECT: json.dumps({**project, "printable_area": ["0x0", "40x0", "40x40", "0x40"]})})] * 3, 10.0, 10.0, 3), X1C,
+    separate_print_positions=True, enable_wipe_tower_auto_placement=False)
+write_puzzle("separate missing material", [item(two)], moves[:1], X1C, separate_print_positions=True,
+             source_materials=[{"name": "白色 White", "colour": "#FFFFFF", "material_type": "PLA"}])
+write_puzzle("separate external spool", [item(spool), item(spool)], moves[:2], x2d, separate_print_positions=True,
+             external_spool_material="白色 White")
+assemble("assemble separate", [["A1", two, 0.0, 0.0], ["A2", one, 41.0, 0.0]], X1C, slot_names=[*palette_names, "Black"], colors=[],
+         overview=overview, separate_print_positions=True)
+
+# ------------------------------------------------ variable layer heights on one plate
+RANGE = '<range min_z="{}" max_z="{}"><option opt_key="{}">{}</option></range>'
+
+
+def ranged(name: str, *spans: tuple[str, str, str, str], origin: str = one) -> str:
+    text = "".join(RANGE.format(*span) for span in spans)
+    return edit(f"spans-{name}", origin, contents={RANGES: HEAD + f'<objects><object id="1">{text}</object></objects>'})
+
+
+coarse = ranged("coarse", ("0.2", "1.2", "layer_height", "0.16"))
+split = ranged("split", ("0.7", "1.2", "layer_height", "0.16"), ("0.2", "0.70000001", "layer_height", "0.160"), ("0", "3", "wall_loops", "2"))
+other = ranged("other", ("0.2", "1.3", "layer_height", "0.16"))
+wide_other = ranged("wide other", ("0.2", "1.3", "layer_height", "0.16"), origin=wide)
+unit = ranged("no edge", ("0.2", "1.2", "layer_height", "0.16"), origin=one)
+no_edge = edit("spans-no-start", one, contents={RANGES: HEAD + '<objects><object id="1"><range max_z="1"><option opt_key="layer_height">0.1</option></range></object></objects>'})
+for label, pair in {"same": (coarse, unit), "split": (coarse, split), "other": (coarse, other), "none": (coarse, one), "no start": (no_edge, no_edge)}.items():
+    write(f"spans {label}", [item(pair[0], [black], 10.0, 60.0), item(pair[1], [black], 40.0, 60.0)], X1C, **X1C_HARDWARE)
+    for automatic in (True, False):
+        write_puzzle(f"spans {label} puzzle {automatic}", [item(name, [black], name=f"A{i}") for i, name in enumerate(pair)],
+                     [shift(0, 0), shift(30, 0)], X1C, separate_print_positions=automatic, enable_wipe_tower_auto_placement=False)
+write_puzzle("spans other plates", [item(name, [black], name=f"A{i}") for i, name in enumerate([wide, wide_other, wide, wide, wide, wide])],
+             [shift(60 * i, 0) for i in range(6)], A1, separate_print_positions=True)
+
+# ------------------------------------------------ machine minimum, coating conflicts, base material names
+def limited(name: str, minimum: Any, registered: bool, **changes: Any) -> str:
+    value = {**project, "min_layer_height": minimum, **changes}
+    if registered:
+        scopes = list(value.get("different_settings_to_system") or ["", "", ""])
+        scopes[-1] = "min_layer_height"
+        value["different_settings_to_system"] = scopes
+    return edit(f"limit-{name}", one, contents={PROJECT: json.dumps(value, ensure_ascii=False)})
+
+
+low, lower = limited("low", ["0.04"], True), limited("lower", ["0.0350"], False)
+limits = {"registered": (low, one), "second": (one, low), "both": (low, lower), "not registered": (lower, one),
+          "wrong": (low, limited("text", ["x"], False)), "zero": (low, limited("zero", ["0"], True)),
+          "string": (low, limited("string", "0.05", False)), "lengths": (low, limited("lengths", ["0.05", "0.05"], False)),
+          "other printer": (low, limited("printer", ["0.05"], False, printer_settings_id="Other printer"))}
+for label, pair in limits.items():
+    write(f"limit {label}", [item(pair[0], [black], 10.0, 60.0), item(pair[1], [black], 40.0, 60.0)], X1C, **X1C_HARDWARE)
+    write_puzzle(f"limit {label} puzzle", [item(name, [black]) for name in pair], [shift(0, 0), shift(30, 0)], X1C)
+COATING_PART = "Metadata/lumina_coating_alignment.json"
+CONFLICT = {"schema_version": 1, "warning_code": "coating_stepped_roof_alignment_conflict", "requested_thickness_mm": 0.16,
+            "conflicts": [{"deviation_mm": 0.04}], "recommended_thicknesses_mm": [0.12, 0.2]}
+conflict = edit("coating-conflict", one, contents={COATING_PART: json.dumps(CONFLICT)})
+second_conflict = edit("coating-conflict-2", one, contents={COATING_PART: json.dumps({**CONFLICT, "备注": "层", "requested_thickness_mm": 0.2})})
+nothing = edit("coating-conflict-none", one, contents={COATING_PART: "{"})
+for label, names in {"one": [one, conflict], "two": [conflict, second_conflict], "none": [nothing, one]}.items():
+    write(f"conflict {label}", [item(name, [black], 10.0 + 30 * i, 60.0) for i, name in enumerate(names)], X1C, **X1C_HARDWARE)
+materials = lambda *names: [{"name": name, "colour": "#FFFFFF", "material_type": "PLA"} for name in names]  # noqa: E731
+for label, names in {"spaces": ("  cyan & <BLUE> ", "白色 white"), "normalized twice": ("cyan & <blue>", "CYAN & <BLUE>", "白色 White"),
+                     "exact first": ("CYAN & <BLUE>", "Cyan & <Blue>", "白色 White"), "blank": (" ", "白色 White", "Cyan & <Blue>")}.items():
+    write_puzzle(f"names {label}", [item(two)], [shift(0, 0)], X1C, source_materials=materials(*names))
+    write_puzzle(f"names {label} slot subset", [item(two, pair_slots[:1])], [shift(0, 0)], X1C, source_materials=materials(*names))
+three = edit("names-three", two, {PART: [(CYAN, CYAN + '<base name="cyan &amp; &lt;blue&gt;" displaycolor="#010203"/><base name="第三"/>')]})
+write_puzzle("names source twice", [item(three, pair_slots[:1])], [shift(0, 0)], X1C, source_materials=materials("白色 White", "CYAN & <BLUE>"))
+write_puzzle("names unused base", [item(three, pair_slots)], [shift(0, 0)], X1C, source_materials=materials(*palette_names))
+for label, changes in {"manual": {"filament_map_mode": "Nozzle Manual", "filament_nozzle_map": ["0", "3"]},
+                       "default": {}, "sublayer": {"enable_mixed_color_sublayer": "1"}}.items():
+    p3c = edit(f"p3c-{label}", two, contents={PROJECT: json.dumps({**json.loads(members[two][PROJECT]), "printer_model": "Bambu Lab P3C", **changes})})
+    write(f"P3C {label}", [item(p3c, pair_slots), item(p3c, pair_slots, 60.0)], X1C, **X1C_HARDWARE)
+anycubic = targets["AnycubicSlicerNext"]
+colours = base("anycubic-five", [{"name": f"C{i}", "boxes": [[i * 5.0, 0, 0, i * 5.0 + 4.1, 7, 1]]} for i in range(5)], **anycubic)
+write("purge volumes", [item(colours), item(colours, x=40.0)], anycubic,
+      **{key: anycubic[key] for key in ("printer_id", "nozzle_size", "device_profile_id")})
+
+# ------------------------------------------------ auxiliary slots of puzzle pieces
+wired = base("x1c-wire", [*TWO, {"name": "Wire", "boxes": [[0.2, -15.25, 1.2, 5, 15.75, 1.6]]},
+                         {"name": " Frame PETG ", "boxes": [[6, -15.25, 1.2, 9, 15.75, 1.6]]}], **X1C)
+wired_slots = slots_of(wired, X1C)
+unnamed = edit("wire-unnamed", wired, {PART: [('<base name="Wire"', '<base name="Slot 3"')]})
+no_bases = edit("wire-no-bases", wired, {PART: [("<basematerials ", "<other "), ("</basematerials>", "</other>")]})
+types = json.loads(members[wired][PROJECT])
+petg = edit("wire-types", wired, contents={PROJECT: json.dumps({**types, "filament_type": ["PLA", "", " PETG ", None]})})
+for source in (wired, unnamed, no_bases, petg):
+    for label, names in {"optical": palette_names, "all": [*palette_names, "Wire", "Frame PETG"], "own wire": ["Wire", *palette_names],
+                         "spaces": [f" {name} " for name in palette_names], "none": None}.items():
+        assemble(f"auxiliary {source} {label}", [["A1", source, 0.0, 0.0], ["A2", two, 60.0, 0.0]], X1C, slot_names=names, colors=[],
+                 slot_index_by_name=None if label != "spaces" else {" 白色 White": 0, "Cyan & <Blue> ": 1},
+                 material_types=None if label != "all" else {" Wire ": "PETG", "Frame PETG": None})
+for label, names in {"alias": ["body", "outline", "Wire", "Air"], "air": ["空气", " Slot  12 ", "Wire ", "x"], "blank": ["", " ", "Coating", "Wire"]}.items():
+    aliased = [{**value, "slot_name": name} for value, name in zip(wired_slots, names)]
+    for source in (wired, unnamed, no_bases):
+        assemble(f"auxiliary {source} names {label}", [["A1", source, 0.0, 0.0]], X1C, piece_slots=[aliased], slot_names=palette_names, colors=[])
+
 # ------------------------------------------------ palette selection without files
 palettes: list[dict[str, Any]] = []
 
 
 def palette(piece_slots: list[list[dict[str, Any]]], names: list[str] | None, colors: list[list[Any]] | None,
-            indexes: dict[str, int] | None) -> None:
+            indexes: dict[str, int] | None, auxiliary: list[str] | None = None) -> None:
     case: dict[str, Any] = {"piece_slots": piece_slots, "slot_names": names, "colors": colors, "indexes": indexes}
+    options = {}
+    if auxiliary is not None:
+        case["auxiliary"] = auxiliary
+        options["auxiliary_names"] = tuple(auxiliary)
     try:
         case["result"] = [[asdict(value) for value in selected] for selected in puzzle._select_puzzle_palette_slots(
             piece_slots=[[MaterialSlot(**value) for value in slots] for slots in piece_slots], slot_names=names,
-            preview_colors=None if colors is None else {key: value for key, value in colors}, slot_index_by_name=indexes)]
+            preview_colors=None if colors is None else {key: value for key, value in colors}, slot_index_by_name=indexes, **options)]
     except Exception as error:
         case["error"] = {"type": type(error).__name__, "message": str(error)}
     palettes.append(case)
@@ -913,6 +1056,11 @@ for _ in range(600):
                                    for key in random.sample(keys, k=random.randint(0, 4))]])
     indexes = random.choice([None, {}, {key: random.randrange(5) for key in random.sample(vocabulary, k=3)}])
     palette(pieces, names, colors, indexes)
+vocabulary += [" Red", "Wire", "Wire "]
+for number in range(200):
+    palette([[slot(index, random.choice(vocabulary), "#102030", f"m{index}") for index in range(random.randint(0, 5))]],
+            random.choices(vocabulary, k=random.randint(1, 5)), [], random.choice([None, {"Red ": 2, "Wire": 0}]),
+            random.choice([None, [], ["Coating", "Wire"], [" Red "]]))
 palette([full_palette], ["Red"], [["Red", [1]]], None)
 palette([full_palette], ["Red"], [["Red", "red"]], None)
 

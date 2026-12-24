@@ -728,7 +728,7 @@ export function registerMachineLayerMinimum(project: JsonObject, options: { slic
 }
 
 /** Python `==` for JSON values: numbers compare by value. */
-function sameJson(left: unknown, right: unknown): boolean {
+export function sameJson(left: unknown, right: unknown): boolean {
   const number = (value: unknown): number | null =>
     (typeof value === "boolean" ? Number(value) : isPyNumber(value) ? toNumber(value) : null);
   const first = number(left);

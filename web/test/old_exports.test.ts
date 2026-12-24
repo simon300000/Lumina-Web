@@ -3,7 +3,7 @@
 // version 02.09.01.70): the results must be those of the current upstream
 // (tests/fixtures/old_exports/cases.json.gz from tools/oracle/gen_old_exports.py).
 //
-// Rules, committed before the first run of the Web code: exported files as in
+// Rules, committed before the first run of the Web code: exported and merged files as in
 // bambu_3mf_writer.test.ts; template metadata, slots and errors: exact.
 import { gunzipSync } from "fflate";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -12,9 +12,9 @@ import { readFileBytes } from "../src/engine/storage";
 import { pyJsonDumps, pyJsonLoads } from "../src/lib/python_json.ts";
 import { openZipFile } from "../src/lib/zip_file.ts";
 import { readSourceMetadata, selectMetadataTarget } from "../src/utils/fatcat_metadata.ts";
-import { exportSceneWithSlicerMetadata } from "../src/utils/slicer_3mf_writer.ts";
+import { MergedSlicer3MFWriter, exportSceneWithSlicerMetadata } from "../src/utils/slicer_3mf_writer.ts";
 import { loadFatcat } from "../src/wasm/fatcat.ts";
-import { toOptions } from "./support/merged_threemf.ts";
+import { toOptions, toSlot } from "./support/merged_threemf.ts";
 import { fixtureBytes } from "./support/threemf.ts";
 import { METADATA_DATE, buildScene, describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
 
@@ -86,6 +86,15 @@ describe("3MF files exported by the previous version", () => {
         (await readSourceMetadata(await openZipFile(file), { target: given })).slots;
       expect(await outcome(() => slots(null))).toBe(expected(wanted.read));
       expect(await outcome(() => slots(target))).toBe(expected(wanted.read_target));
+      expect(await outcome(async () => describePackage(await readFileBytes(await new MergedSlicer3MFWriter().write(
+        [{ sourceFilename: item.file, source3mfPath: file, slots: item.slots.map(toSlot), txMm: 10, tyMm: 10 }],
+        "output.3mf",
+        {
+          plateWidthMm: 200, plateDepthMm: 200, metadataTarget: target, printerId: item.device.printer_id,
+          nozzleSize: item.device.nozzle_size, deviceProfileId: item.device.device_profile_id,
+          uuid4: fixedUuids().next, metadataDate: METADATA_DATE,
+        },
+      ))))).toBe(expected(wanted.merge));
     }, 120_000);
   }
 });

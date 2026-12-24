@@ -246,7 +246,12 @@ function loadGeometry(value: unknown): Geometry | null {
 }
 
 function storeLayout(layout: PuzzleLayout): unknown {
-  return { [WKB]: true, ...layout, pieces: layout.pieces.map((piece) => ({ ...piece, cutEdgesPx: storeGeometry(piece.cutEdgesPx) })) };
+  return {
+    [WKB]: true,
+    ...layout,
+    outlineFootprintPx: storeGeometry(layout.outlineFootprintPx ?? null),
+    pieces: layout.pieces.map((piece) => ({ ...piece, cutEdgesPx: storeGeometry(piece.cutEdgesPx) })),
+  };
 }
 
 /** `isinstance(cached_layout, PuzzleLayout)` and the layout. */
@@ -256,6 +261,7 @@ function loadLayout(value: unknown): PuzzleLayout | null {
   if (!Array.isArray(layout.pieces)) return null;
   return {
     ...layout,
+    outlineFootprintPx: loadGeometry(layout.outlineFootprintPx),
     pieces: layout.pieces.map((piece: Record<string, unknown>) => ({ ...piece, cutEdgesPx: loadGeometry(piece.cutEdgesPx) })),
   } as unknown as PuzzleLayout;
 }

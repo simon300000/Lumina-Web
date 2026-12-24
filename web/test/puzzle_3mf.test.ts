@@ -10,7 +10,7 @@ import { loadFatcat } from "../src/wasm/fatcat.ts";
 import {
   compareCases, describeError, makeTarget, reference, runCase, sourcePath, toOptions, toSlot,
 } from "./support/merged_threemf.ts";
-import { installMachineRegistry } from "./support/threemf_package.ts";
+import { METADATA_DATE, installMachineRegistry } from "./support/threemf_package.ts";
 
 const toMap = (value: any): Map<any, any> | null =>
   (value === null || value === undefined ? null : new Map(Array.isArray(value) ? value : Object.entries(value)));
@@ -43,6 +43,7 @@ describe("puzzle 3MF", () => {
         materialTypes: toMap(material_types),
         nativeFilamentProfiles: toMap(native_filament_profiles),
         uuid4,
+        metadataDate: METADATA_DATE,
         ...toOptions(options),
       });
     })), 600_000);
@@ -56,6 +57,7 @@ describe("puzzle 3MF", () => {
         actual = selectPuzzlePaletteSlots({
           pieceSlots: item.piece_slots.map((slots: any[]) => slots.map(toSlot)), slotNames: item.slot_names,
           previewColors: toMap(item.colors), slotIndexByName: toMap(item.indexes),
+          ...(item.auxiliary === undefined ? {} : { auxiliaryNames: item.auxiliary }),
         });
       } catch (error) {
         actual = describeError(error);

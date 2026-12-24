@@ -355,5 +355,17 @@ describe("plate preview", () => {
     const renderer = new cover.PlatePreviewRenderer([[0, 0], [9, 0], [9, 9]]);
     expect(() => renderer.addMesh([0, 0, 0], [0, 0, 0], [1, 2, 3], 0x1000000)).toThrow("Native picking identify_id must fit in 24 bits");
   });
+
+  // Seen with lumina_kernels.project_plate: the transform, all indices and then all vertices are checked.
+  it("rejects values that are not finite and missing vertices", () => {
+    const renderer = new cover.PlatePreviewRenderer([[0, 0], [9, 0], [9, 9]]);
+    const vertices = [0, 0, 0, 9, 0, 0, 0, 9, 0];
+    const add = (points: number[], faces: number[], transform: number[] | null = null) => () =>
+      renderer.addMesh(points, faces, [1, 2, 3], 5, transform);
+    expect(add([...vertices, NaN, 0, 0], [0, 1, 2])).toThrow("vertex coordinates must be finite");
+    expect(add([...vertices, NaN, 0, 0], [0, 1, 9])).toThrow("face index is out of range");
+    expect(add(vertices, [0, 1, 2, 0, 1, 3])).toThrow("face index is out of range");
+    expect(add(vertices, [0, 1, 9], new Array<number>(12).fill(NaN))).toThrow("transform must be finite");
+  });
 });
 

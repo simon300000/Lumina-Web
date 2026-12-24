@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/puzzle.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/puzzle.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -9,8 +9,10 @@
  * Call `await initGeos()` before the synchronous functions. `buildPuzzleLayout` and the renderers are
  * asynchronous (SHA-256 of the edge keys, OpenCV, the default font): they load what they need.
  */
+import { PrinterConfig } from "../config/printer_config.ts";
 import { ValueError } from "../engine/errors.ts";
 import { FLOAT64, decode, roundTo } from "../lib/atan2.ts";
+import { distanceTransformIndices } from "../lib/label.ts";
 import { ImageDraw } from "../lib/pillow_draw.ts";
 import { Image, alphaComposite } from "../lib/pillow_image.ts";
 import { formatFixed, pyFloatValue, pyIntNumber, pyRound, pyRoundInt } from "../lib/py_builtins.ts";
@@ -30,6 +32,7 @@ import {
 } from "../wasm/geos.ts";
 import { initImageCodec } from "../wasm/imagecodec.ts";
 import { type OpenCV, loadOpenCV } from "../wasm/opencv.ts";
+import { expandOutline } from "./outline_geometry.ts";
 
 export type PuzzleStyle = "regular" | "irregular";
 export type PuzzleSizingMode = "piece_size" | "grid" | "piece_count";
@@ -157,6 +160,8 @@ export interface PuzzleLayout {
   readonly warnings: readonly string[];
   /** All puzzle pieces in row-major order. */
   readonly pieces: readonly PuzzlePiece[];
+  /** The uncut artwork in preview pixels. Absent or null: the full rectangle. */
+  readonly outlineFootprintPx?: Geometry | null;
 }
 
 /** The JSON payload of a piece boundary (`export_piece_boundary_geometry`). */
@@ -287,6 +292,7 @@ export async function buildPuzzleLayout(config: PuzzleLayoutConfig): Promise<Puz
     layoutMode,
     warnings,
     pieces,
+    outlineFootprintPx: footprint,
   };
 }
 
@@ -862,6 +868,96 @@ export function rasterizePieceMask(piece: PuzzlePiece): [BBox, ImageArray] {
   }
   const inside = containsXY(new Polygon(piece.polygonPx, piece.holesPx), xs, ys);
   return [piece.bboxPx, { data: inside.map((value) => value * 255), height, width, channels: 1 }];
+}
+
+const HIGH_FIDELITY_PIXELS_PER_MM = 10.0;
+
+/** The physical mm/px spacing used when meshing a puzzle piece. */
+export function puzzlePiecePixelScale(modelingMode = "high-fidelity", materialSource: string | null = null): number {
+  return modelingMode === "pixel" && materialSource !== "material_archive"
+    ? PrinterConfig.NOZZLE_WIDTH : 1.0 / HIGH_FIDELITY_PIXELS_PER_MM;
+}
+
+/** The shared worker grid of one piece. */
+export function resolvePuzzlePieceRasterGrid(
+  piece: PuzzlePiece, modelingMode = "high-fidelity", materialSource: string | null = null,
+): [widthPx: number, heightPx: number, pixelScaleMm: number] {
+  const pixelScale = puzzlePiecePixelScale(modelingMode, materialSource);
+  const [x0, y0, x1, y1] = piece.bboxMm;
+  const cells = (sizeMm: number): number => Math.max(1, pyRoundInt(pyMax(0.0, sizeMm) / pixelScale));
+  return [cells(x1 - x0), cells(y1 - y0), pixelScale];
+}
+
+/** The outline regions outside and inside the uncut artwork, in preview pixels. Call initGeos() first. */
+export function puzzleSourceOutline(layout: PuzzleLayout, outerMm: number, innerMm: number): Geometry {
+  const footprint = layout.outlineFootprintPx ?? box(0, 0, layout.widthPx, layout.heightPx);
+  const pixelsPerMm = layout.widthPx / layout.totalWidthMm;
+  return expandOutline(footprint, outerMm * pixelsPerMm, innerMm * pixelsPerMm).difference(footprint);
+}
+
+/**
+ * Sample the uncut band and continue the cut clearance through it. The mask has `size` cells for the
+ * piece's bounding box plus a border of `radius + 1` cells, with values 0 and 1. Call initGeos() first.
+ */
+export function puzzleFrameMask(
+  layout: PuzzleLayout, piece: PuzzlePiece, size: readonly [width: number, height: number], radius: number,
+  sourceOutline: Geometry | null = null,
+): { data: Uint8Array; width: number; height: number } {
+  const [width, height] = size;
+  const [x0, y0, x1, y1] = piece.bboxPx;
+  const sx = width / (x1 - x0);
+  const sy = height / (y1 - y0);
+  const pad = radius + 1;
+  // Include neighbouring polygons even when only their expanded bands reach this crop.
+  const halo = 2 * pad;
+  const local = [sx, 0.0, 0.0, sy, halo - x0 * sx, halo - y0 * sy] as const;
+  const window = box(x0 - halo / sx, y0 - halo / sy, x1 + halo / sx, y1 + halo / sy);
+  const localPolygon = (part: PuzzlePiece): Geometry =>
+    affineTransform(new Polygon(part.polygonPx, part.holesPx), local);
+  const own = localPolygon(piece);
+  const others = unionAll(layout.pieces
+    .filter((other) => other.label !== piece.label && window.intersects(box(...other.bboxPx))).map(localPolygon));
+  let ring: Geometry;
+  if (sourceOutline === null) {
+    const body = own.union(others);
+    ring = body.buffer(radius).difference(body);
+  } else ring = affineTransform(sourceOutline.intersection(window), local);
+
+  const [columns, rows] = [width + 2 * halo, height + 2 * halo];
+  const xs = Float64Array.from({ length: columns * rows }, (_, cell) => cell % columns + 0.5);
+  const ys = Float64Array.from({ length: columns * rows }, (_, cell) => Math.floor(cell / columns) + 0.5);
+  const result = containsXY(ring, xs, ys);
+  if (!others.isEmpty && result.includes(1)) {
+    /** Squared distances to the nearest cell of the geometry (`distance_transform_edt`). */
+    const squaredDistances = (geometry: Geometry): Float64Array => {
+      const outside = containsXY(geometry, xs, ys).map((value) => 1 - value);
+      const nearest = distanceTransformIndices(outside, rows, columns);
+      return Float64Array.from(outside, (_, cell) => {
+        const dy = nearest[cell]! - Math.floor(cell / columns);
+        const dx = nearest[columns * rows + cell]! - cell % columns;
+        return dy * dy + dx * dx;
+      });
+    };
+    const here = squaredDistances(own);
+    const there = squaredDistances(others);
+    // One worker cell per side at an exterior cut endpoint. Never grow into a tab.
+    // This is `cv2.erode()` with a 3x3 kernel: cells beyond the border do not count.
+    for (let y = 0; y < rows; y += 1) {
+      for (let x = 0; x < columns; x += 1) {
+        for (let ny = Math.max(0, y - 1); ny <= Math.min(rows - 1, y + 1); ny += 1) {
+          for (let nx = Math.max(0, x - 1); nx <= Math.min(columns - 1, x + 1); nx += 1) {
+            if (here[ny * columns + nx]! >= there[ny * columns + nx]!) result[y * columns + x] = 0;
+          }
+        }
+      }
+    }
+  }
+  const mask = { data: new Uint8Array((columns - 2 * pad) * (rows - 2 * pad)), width: columns - 2 * pad, height: rows - 2 * pad };
+  for (let y = 0; y < mask.height; y += 1) {
+    const start = (y + pad) * columns + pad;
+    mask.data.set(result.subarray(start, start + mask.width), y * mask.width);
+  }
+  return mask;
 }
 
 function resolveGrid(config: PuzzleLayoutConfig): [number, number] {
