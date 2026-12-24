@@ -1,21 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s01_input_validation.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s01_input_validation.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // S01: checks the inputs, resolves the LUT path, the colour system, the slot names and preview colours (from the
 // LUT's palette when it has one), the backing ids and the coating material, and detects SVG vector input.
-// Not ported: the material archive and the opacity check of vector SVGs (see input_validation_common.ts).
+// SVG files whose paint effects only the rasterizer can draw, and cloisonné from SVG files, use high fidelity.
 import { getLogger } from "../../api/structured_logging";
 import { ColorSystem } from "../../config/color_system";
 import type { LUTMetadata } from "../../config/lut_metadata";
 import {
   AttributeError, KeyError, OSError, PyTypeError, RuntimeError, ValueError,
 } from "../../engine/errors";
+import type { TaskContext } from "../../engine/tasks";
 import { pyBool } from "../../lib/py_builtins";
 import { LUTManager } from "../../utils/lut_manager";
+import { CloisonneHoleCompensationError } from "../errors";
 import { configureCoatingMaterial } from "../export_materials";
 import {
-  applyMaterialArchiveBranch, resolveLutPathOrError, shouldUseOpacitySafeSvgRasterFallback, validateVectorSvgInput,
+  applyMaterialArchiveBranch, resolveLutPathOrError, resolveSvgPipelineMode, validateVectorSvgInput,
 } from "./input_validation_common";
 import { buildLutMaterialTypes, buildPalettePreviewColors } from "./preview_color_utils";
 import { previewColorMap } from "./pipeline_context";
@@ -76,7 +78,9 @@ export async function resolveLutPalette(
   return { colorConf, slotNames, previewColors, metadata };
 }
 
-export async function run(ctx: Record<string, any>): Promise<Record<string, any>> {
+export async function run(
+  ctx: Record<string, any>, deps: { context?: Pick<TaskContext, "threads"> } = {},
+): Promise<Record<string, any>> {
   const t0 = performance.now();
   const imagePath = required(ctx, "image_path");
   required(ctx, "lut_path");
@@ -84,11 +88,14 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
   let modelingMode = required(ctx, "modeling_mode");
   const materialSource = ctx.material_source ?? "lut";
 
-  if (await shouldUseOpacitySafeSvgRasterFallback(imagePath, colorMode, modelingMode)) {
-    modelingMode = "high-fidelity";
-    ctx.modeling_mode = modelingMode;
-    ctx.svg_vector_opacity_fallback = true;
+  if (pyBool(ctx.enable_cloisonne) && pyBool(ctx.svg_hole_compensation_enabled)) {
+    throw new CloisonneHoleCompensationError();
   }
+  if (pyBool(ctx.enable_cloisonne) && modelingMode === "vector" && String(imagePath).toLowerCase().endsWith(".svg")) {
+    modelingMode = "high-fidelity";
+  }
+  modelingMode = await resolveSvgPipelineMode(ctx, modelingMode, deps.context?.threads);
+  ctx.modeling_mode = modelingMode;
 
   if (imagePath === null || imagePath === undefined) {
     ctx.error = "[ERROR] Please upload an image";
