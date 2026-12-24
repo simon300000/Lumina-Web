@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/lut_details/catalog.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/lut_details/catalog.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Indexes the LUT library into a manufacturer-grouped catalog. Roots and paths are library paths ("lut-preset",

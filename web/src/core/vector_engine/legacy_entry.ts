@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
- * The entry points of the legacy SVG parser: the legacy part of `VectorProcessor.analyze_svg` (lines 4815-4908)
- * and of `parse_svg_geometry` (lines 9432-9472). Call them only when `analyzeNativeSvg` returns
+ * The entry points of the legacy SVG parser: the legacy part of `VectorProcessor.analyze_svg` (lines 5458-5554)
+ * and of `parse_svg_geometry` (lines 10233-10273). Call them only when `analyzeNativeSvg` returns
  * `NativeSvgFallback`. Every other error of the native adapter must be raised.
  */
 

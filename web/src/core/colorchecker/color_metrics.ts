@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/color_metrics.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/color_metrics.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Element-wise, in the order of the NumPy expressions; `x ** 2` is x * x as in NumPy, `x ** 7` is pow7() (correctly

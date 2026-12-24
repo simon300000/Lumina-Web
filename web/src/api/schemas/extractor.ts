@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/schemas/extractor.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/schemas/extractor.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Request models of the color extraction API: calibration board scanning and manual LUT cell correction.

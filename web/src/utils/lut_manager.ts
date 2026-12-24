@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) utils/lut_manager.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) utils/lut_manager.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // LUT discovery and loading. The library is in `engine/user_files.ts` with the original layout: `lut-preset/`,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/feedback_hosted.py and api/feedback_sources.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/feedback_hosted.py and api/feedback_sources.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // The parts that upstream runs with `asyncio.to_thread`: proof of work, file hashes and ZIP archives.

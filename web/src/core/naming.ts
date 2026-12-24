@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/naming.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/naming.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // parse_filename and generate_batch_filename are not ported. On 2026-12-02, a search of all files in upstream/

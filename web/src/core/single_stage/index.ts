@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/single_stage/__init__.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/single_stage/__init__.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Only the exports of the material library. `invalidate_material_library_cache` is not needed, because

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/feedback_time.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/feedback_time.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** Beijing time (UTC+8, without daylight saving time). A `Date` has milliseconds where Python has microseconds. */

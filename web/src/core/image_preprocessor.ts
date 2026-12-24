@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/image_preprocessor.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/image_preprocessor.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // The parts the API uses (/crop and /auto-detect-colors): CropRegion, get_image_dimensions, crop_image,

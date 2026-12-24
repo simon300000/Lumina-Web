@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/schemas/lut.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/schemas/lut.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 import { JSONDecodeError, ValueError } from "../../engine/errors";
 import * as t from "../../engine/schema";

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/visible_region_cache.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/visible_region_cache.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Upstream stores one dict per component. A JavaScript Map or Set cannot hold more than 2**24 entries and
