@@ -10,10 +10,9 @@ replacement input for the Web test.
 """
 from __future__ import annotations
 
-import dataclasses
 import os
 
-from gen_vector_analysis import COLOR_MODE, LUT, TARGET_WIDTH_MM, enc, non_timing
+from gen_vector_analysis import analysis_fields, COLOR_MODE, LUT, TARGET_WIDTH_MM, enc, non_timing
 from oracle_common import FIXTURES, ROOT, deterministic, save_json, write_manifest
 
 from core.vector_engine import VectorProcessor  # noqa: E402
@@ -41,7 +40,7 @@ def record(name, svg, replacements) -> dict:
     except Exception as exc:  # an error is also a result
         return {**case, "error": [type(exc).__name__, str(exc)]}
     fields = {f.name: enc(non_timing(getattr(analysis, f.name)) if f.name == "stage_timings"
-                          else getattr(analysis, f.name)) for f in dataclasses.fields(analysis)}
+                          else getattr(analysis, f.name)) for f in analysis_fields(analysis)}
     return {**case, "parse_warnings": list(processor.parse_warnings), "color_mode_after": processor.color_mode,
             "analysis": fields}
 

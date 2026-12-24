@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import os
 
-from gen_vector_analysis import COLOR_MODE, LUT, TARGET_WIDTH_MM, enc, non_timing  # noqa: F401
+from gen_vector_analysis import analysis_fields, COLOR_MODE, LUT, TARGET_WIDTH_MM, enc, non_timing  # noqa: F401
 from oracle_common import FIXTURES, ROOT, UPSTREAM, deterministic, save_json, write_manifest
 
 import dataclasses  # noqa: E402
@@ -41,7 +41,7 @@ def run_case(name, path, area, width) -> dict:
     processor.svg_hole_max_width_mm = float(width)
     analysis = processor.analyze_svg(svg_path=str(path), target_width_mm=TARGET_WIDTH_MM, color_replacements=None)
     fields = {}
-    for field in dataclasses.fields(analysis):
+    for field in analysis_fields(analysis):
         value = getattr(analysis, field.name)
         fields[field.name] = enc(non_timing(value) if field.name == "stage_timings" else value)
     return {"name": name, "svg": path.name, "max_hole_area_mm2": area, "max_hole_width_mm": width,

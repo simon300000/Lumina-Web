@@ -53,6 +53,14 @@ CASES = [
 TIMING_SUFFIXES = ("_s", "_ms", "_seconds", "_bytes")
 
 
+# Results that upstream keeps for the next export of the same preview. The Web does not have them.
+CACHE_FIELDS = ("structure_cache", "structure_cache_source")
+
+
+def analysis_fields(analysis):
+    return [field for field in dataclasses.fields(analysis) if field.name not in CACHE_FIELDS]
+
+
 def enc(value):
     if value is None or isinstance(value, (bool, str)):
         return value
@@ -96,7 +104,7 @@ def run_case(name: str, path: Path) -> dict:
     processor.layer_height_mm = 0.08  # _resolve_vector_layer_height_mm without a request value
     analysis = processor.analyze_svg(svg_path=str(path), target_width_mm=TARGET_WIDTH_MM, color_replacements=None)
     fields = {}
-    for field in dataclasses.fields(analysis):
+    for field in analysis_fields(analysis):
         value = getattr(analysis, field.name)
         if field.name == "stage_timings":
             value = non_timing(value)

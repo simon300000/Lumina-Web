@@ -10,10 +10,9 @@ already holds (cases hifi_keyed_no_cleanup and hifi_merged_constrained).
 """
 from __future__ import annotations
 
-import dataclasses
 import os
 
-from gen_vector_analysis import TARGET_WIDTH_MM, enc, non_timing
+from gen_vector_analysis import analysis_fields, TARGET_WIDTH_MM, enc, non_timing
 from oracle_common import FIXTURES, ROOT, deterministic, save_json, write_manifest
 
 from core.vector_engine import VectorProcessor  # noqa: E402
@@ -34,7 +33,7 @@ def run_case(name, svg, lut, color_mode) -> dict:
     processor.layer_height_mm = 0.08
     analysis = processor.analyze_svg(svg_path=str(svg), target_width_mm=TARGET_WIDTH_MM, color_replacements=None)
     fields = {}
-    for field in dataclasses.fields(analysis):
+    for field in analysis_fields(analysis):
         value = getattr(analysis, field.name)
         fields[field.name] = enc(non_timing(value) if field.name == "stage_timings" else value)
     return {"name": name, "svg": svg.name, "lut": lut.name, "color_mode": color_mode,

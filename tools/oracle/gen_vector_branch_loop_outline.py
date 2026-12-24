@@ -15,7 +15,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from gen_vector_branch import LUT, SVG, summarise_3mf
+from gen_vector_branch import LUT, summarise_3mf, svg_path
 from oracle_common import DATA, FIXTURES, ROOT, deterministic, save_json, write_manifest
 
 from config import ModelingMode  # noqa: E402
@@ -35,7 +35,7 @@ CASES = [
     ("outline_single", "touching", "Single-sided", None, 1.0),
     ("loop_and_outline_single", "basic_shapes", "Single-sided", dict(LOOP_DEFAULT, loop_position_preset="top-right"),
      1.0),
-    ("legacy_loop_and_outline", "mask_pattern", "Double-sided", dict(LOOP_DEFAULT), 2.0),
+    ("legacy_loop_and_outline", "legacy_shapes", "Double-sided", dict(LOOP_DEFAULT), 2.0),
 ]
 
 
@@ -44,7 +44,7 @@ def run_case(name: str, svg: str, structure: str, loop: dict | None, outline: fl
     settings = dict(LOOP_DEFAULT if loop is None else loop)
     positional = {key: settings.pop(key) for key in ("loop_width", "loop_length", "loop_hole", "loop_pos")}
     result = generate_final_model(
-        str(SVG / f"{svg}.svg"), str(LUT), 60.0, 1.2, structure, "4-Color (RYBW)", loop is not None,
+        str(svg_path(svg)), str(LUT), 60.0, 1.2, structure, "4-Color (RYBW)", loop is not None,
         positional["loop_width"], positional["loop_length"], positional["loop_hole"], positional["loop_pos"],
         modeling_mode=ModelingMode.VECTOR, quantize_colors=48,
         enable_outline=outline is not None, outline_width=2.0 if outline is None else outline, **settings,

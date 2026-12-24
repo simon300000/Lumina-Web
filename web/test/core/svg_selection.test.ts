@@ -13,11 +13,14 @@ import {
   type NativeSvgModule, type PaintRecorder, NativeSvgFallback, analyzeNativeSvg, loadNativeModule,
   stripNonRenderingAuthoringElements, svgVectorRequiresRasterCompositing,
 } from "../../src/core/native_svg_adapter";
+import { VectorProcessor } from "../../src/core/vector_engine/processor";
 import { ValueError } from "../../src/engine/errors";
 import { openFileWriter } from "../../src/engine/storage";
 import { type Geometry, Polygon, initGeos } from "../../src/wasm/geos";
+import { loadOpenCV } from "../../src/wasm/opencv";
 import { disposeSvgCore } from "../../src/wasm/svg_core";
 import { load } from "../wasm/svg_core_cases";
+import { rybw4Lut } from "./vector_analysis_compare";
 
 type Rings = number[][][];
 interface Analysis {
@@ -123,4 +126,21 @@ describe("SVG checks before the vector engine", () => {
     expect(run(1)).toThrow(CloisonneBudgetError);
     expect(run(1000)).not.toThrow();
   });
+});
+
+it("blends translucent colours of the native engine over white, and opaque ones not", async () => {
+  // test_native_alpha_on_white_and_over_opaque_paint of tests/test_vector_native_svg_selection_unit.py
+  const svg = new TextEncoder().encode(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 10"><rect width="10" height="10" fill="blue"/>'
+    + '<rect width="20" height="10" fill="red" opacity="0.5"/>'
+    + '<rect x="15" width="5" height="10" fill="blue" fill-opacity="0.5"/></svg>');
+  const processor = VectorProcessor.fromImgProcessor(rybw4Lut(await loadOpenCV()), "4-Color (RYBW)");
+  processor.expand_stroke_to_fill = false;
+  // The second run uses the parse cache, which keeps the original colours.
+  for (let run = 0; run < 2; run += 1) {
+    const analysis = await processor.analyzeSvg(svg, 20, null, { native });
+    expect(analysis.stage_timings.geometry_backend).toBe("native");
+    expect(new Set(analysis.clipped_shapes.map((shape) => shape.color.join())))
+      .toEqual(new Set(["255,128,128", "128,0,128", "128,64,191"]));
+  }
 });

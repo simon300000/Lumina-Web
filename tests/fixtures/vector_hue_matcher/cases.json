@@ -2044,7 +2044,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -2052,7 +2052,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -4293,7 +4293,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -4301,7 +4301,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -5040,7 +5040,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_cache_hit",
@@ -5674,7 +5674,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_cache_hit",
@@ -6298,7 +6298,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_cache_hit",
@@ -6335,8 +6335,8 @@
  ],
  "generate": [
   {
-   "name": "3mf_hue050/gradient",
-   "svg": "gradient",
+   "name": "3mf_hue050/occlusion",
+   "svg": "occlusion",
    "hue_weight": 0.5,
    "chroma_gate": 15.0,
    "status": "Vector conversion complete! Objects merged by material.",
@@ -6374,22 +6374,22 @@
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "2",
-          "UUID": "c0d24eb9-4649-4f5b-ab1b-f2be4d4aba30"
+          "UUID": "c7766f0d-669d-450b-9bf7-e5ffb25edd5d"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "3",
-          "UUID": "586b7658-ac33-4e79-9ee8-72b1fcf4bc2c"
+          "UUID": "3acb3e29-ca92-47d4-b37f-9cae28ca4dc8"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "4",
-          "UUID": "bb57ede7-638d-43d9-959e-d47f46d0c539"
+          "UUID": "2c1269ff-845f-4b5f-a656-71473e7df092"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "5",
-          "UUID": "d168c612-120a-44a2-a297-e6a6ae4d0abb"
+          "UUID": "25f89971-6446-4130-afb8-1416dd8b8d83"
          }
         ]
        }
@@ -6397,8 +6397,8 @@
       "build": [
        {
         "objectid": "6",
-        "transform": "1 0 0 0 1 0 0 0 1 145.075012 189.924988 -0",
-        "UUID": "90011511-43cc-42c8-bd97-ee641f61c3bb",
+        "transform": "1 0 0 0 1 0 0 0 1 145 190 -0",
+        "UUID": "abba8736-ec95-4362-985b-80b6e6d54e0e",
         "printable": "1"
        }
       ]
@@ -6410,21 +6410,21 @@
         "type": "model",
         "name": "White",
         "mesh": {
-         "vertices": 92,
-         "triangles": 176,
+         "vertices": 696,
+         "triangles": 1388,
          "bbox": [
           [
            2.77502441,
-           -57.0749512,
-           0.405000001
+           -57.2249756,
+           0.159999996
           ],
           [
-           57.0749512,
+           57.2249756,
            -2.77502441,
-           1.60500002
+           1.84000003
           ]
          ],
-         "volume": 2290.0061548941935,
+         "volume": 3977.3308168008293,
          "painted_triangles": 0
         },
         "components": []
@@ -6434,21 +6434,21 @@
         "type": "model",
         "name": "Red",
         "mesh": {
-         "vertices": 64,
-         "triangles": 96,
+         "vertices": 1920,
+         "triangles": 3816,
          "bbox": [
           [
            3.0,
-           -26.8499756,
+           -57.0,
            0.0
           ],
           [
-           56.8499756,
+           57.0,
            -3.0,
            2.0
           ]
          ],
-         "volume": 614.7562963684987,
+         "volume": 779.3889424444187,
          "painted_triangles": 0
         },
         "components": []
@@ -6458,21 +6458,21 @@
         "type": "model",
         "name": "Yellow",
         "mesh": {
-         "vertices": 184,
-         "triangles": 352,
+         "vertices": 2256,
+         "triangles": 4472,
          "bbox": [
           [
            3.0,
-           -56.8499756,
-           0.0799999982
+           -57.0,
+           0.0
           ],
           [
-           43.3499756,
+           57.0,
            -3.0,
-           1.91999996
+           2.0
           ]
          ],
-         "volume": 467.0224694310613,
+         "volume": 728.6273730627663,
          "painted_triangles": 0
         },
         "components": []
@@ -6482,21 +6482,21 @@
         "type": "model",
         "name": "Blue",
         "mesh": {
-         "vertices": 200,
-         "triangles": 376,
+         "vertices": 1392,
+         "triangles": 2752,
          "bbox": [
           [
-           16.5,
-           -56.8499756,
+           15.0,
+           -54.0,
            0.0
           ],
           [
-           56.8499756,
-           -3.0,
+           54.0,
+           -15.0,
            2.0
           ]
          ],
-         "volume": 398.51906992359756,
+         "volume": 405.20950471119045,
          "painted_triangles": 0
         },
         "components": []
@@ -6525,11 +6525,11 @@
          ],
          [
           "matrix",
-          "1 0 0 57.074951171875 0 1 0 -2.7750244140625 0 0 1 1.605 0 0 0 1"
+          "1 0 0 57.2249755859375 0 1 0 -2.7750244140625 0 0 1 1.84 0 0 0 1"
          ],
          [
           "source_file",
-          "gradient_Lumina_Vector_4C_<timestamp>.3mf"
+          "occlusion_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -6541,15 +6541,15 @@
          ],
          [
           "source_offset_x",
-          "29.9249877929688"
+          "30"
          ],
          [
           "source_offset_y",
-          "-29.9249877929688"
+          "-30"
          ],
          [
           "source_offset_z",
-          "1.005"
+          "1"
          ],
          [
           "extruder",
@@ -6567,11 +6567,11 @@
          ],
          [
           "matrix",
-          "1 0 0 56.8499755859375 0 1 0 -3 0 0 1 2 0 0 0 1"
+          "1 0 0 57 0 1 0 -3 0 0 1 2 0 0 0 1"
          ],
          [
           "source_file",
-          "gradient_Lumina_Vector_4C_<timestamp>.3mf"
+          "occlusion_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -6583,11 +6583,11 @@
          ],
          [
           "source_offset_x",
-          "29.9249877929688"
+          "30"
          ],
          [
           "source_offset_y",
-          "-14.9249877929688"
+          "-30"
          ],
          [
           "source_offset_z",
@@ -6609,11 +6609,11 @@
          ],
          [
           "matrix",
-          "1 0 0 43.3499755859375 0 1 0 -3 0 0 1 1.92 0 0 0 1"
+          "1 0 0 57 0 1 0 -3 0 0 1 2 0 0 0 1"
          ],
          [
           "source_file",
-          "gradient_Lumina_Vector_4C_<timestamp>.3mf"
+          "occlusion_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -6625,11 +6625,11 @@
          ],
          [
           "source_offset_x",
-          "23.1749877929688"
+          "30"
          ],
          [
           "source_offset_y",
-          "-29.9249877929688"
+          "-30"
          ],
          [
           "source_offset_z",
@@ -6651,11 +6651,11 @@
          ],
          [
           "matrix",
-          "1 0 0 56.8499755859375 0 1 0 -3 0 0 1 2 0 0 0 1"
+          "1 0 0 54 0 1 0 -15 0 0 1 2 0 0 0 1"
          ],
          [
           "source_file",
-          "gradient_Lumina_Vector_4C_<timestamp>.3mf"
+          "occlusion_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -6667,11 +6667,11 @@
          ],
          [
           "source_offset_x",
-          "36.6749877929688"
+          "34.5"
          ],
          [
           "source_offset_y",
-          "-29.9249877929688"
+          "-34.5"
          ],
          [
           "source_offset_z",
