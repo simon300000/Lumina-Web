@@ -1,0 +1,20 @@
+{
+ "generator": "gen_project_materials.py",
+ "source": "Lumina-Layers ec3df716 core/single_stage/material_library.py",
+ "license": "AGPL-3.0-only (synthetic materials)",
+ "note": "Packages of older projects. Do not generate them again.",
+ "files": {
+  "all.zip": {
+   "bytes": 3869,
+   "sha256": "eecfa042dd2e5047edaf3e9de738c2853dafb566d786150489dc467cc42fa4c6"
+  },
+  "nested.zip": {
+   "bytes": 2945,
+   "sha256": "153b1fb17719ab4d37a46c5cc999dfa5773660b684224d5eb3941313074d1254"
+  },
+  "single.zip": {
+   "bytes": 1892,
+   "sha256": "a35031f1e003f4d7f68be92688823f1b9fbcb6fb34caa47e2716c895514d3155"
+  }
+ }
+}

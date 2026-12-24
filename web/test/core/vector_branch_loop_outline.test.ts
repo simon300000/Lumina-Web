@@ -17,7 +17,7 @@
 //      selected values of Metadata/project_settings.config. For documents that svg-core draws, also the number of
 //      vertices and triangles of every mesh and the number of painted triangles.
 //   N: the bounding box of every mesh within 1e-4 mm, and its volume within 1e-6 relative or 1e-6 mm³. For
-//      documents that the legacy parser draws (mask_pattern), the number of vertices and triangles is not compared,
+//      documents that the legacy parser draws (legacy_shapes), the number of vertices and triangles is not compared,
 //      the volume is within 1e-4 relative and the bounding box within 1e-3 mm.
 //   Not compared: thumbnails, the GLB, times (`_YYYYMMDD_HHMMSS` in file names becomes `_<timestamp>` on both
 //   sides), and the random `UUID` attributes of build items and components.
@@ -30,7 +30,7 @@ import { summarise3mf, threemfDifferences } from "./vector_3mf_summary.ts";
 
 const fixtures = new URL("../../../tests/fixtures/", import.meta.url);
 const reference = JSON.parse(readFileSync(new URL("vector_branch_loop_outline/cases.json", fixtures), "utf8"));
-const LEGACY = new Set(["mask_pattern"]);
+const LEGACY = new Set(["legacy_shapes"]);
 const BASE = { lut_path: "luts/rybw4.npy", target_width_mm: 60, color_mode: "4-Color (RYBW)", modeling_mode: "vector", quantize_colors: 48 };
 const LOOP_DEFAULT = { loop_width: 4.0, loop_length: 8.0, loop_hole: 2.5, loop_pos: null };
 
@@ -57,7 +57,7 @@ function numbersWithin(actual: unknown, wanted: unknown, limit: number): boolean
 
 beforeAll(async () => {
   installMachineRegistry();
-  for (const [from, to] of [["common/luts/", "luts"], ["common/svg/", "svg"]]) {
+  for (const [from, to] of [["common/luts/", "luts"], ["common/svg/", "svg"], ["vector_extra_svg/", "svg"]]) {
     const dir = new URL(from, fixtures);
     for (const file of readdirSync(dir)) {
       const writer = await openFileWriter(`${to}/${file}`);

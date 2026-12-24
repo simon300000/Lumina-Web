@@ -46,11 +46,11 @@ import { closeNumber, geometryDifference, num } from "./legacy_svg_compare.ts";
 const fixtures = new URL("../../../tests/fixtures/", import.meta.url);
 const reference = JSON.parse(readFileSync(new URL("vector_branch/cases.json", fixtures), "utf8"));
 const arrays = loadNpz(new Uint8Array(readFileSync(new URL("vector_branch/arrays.npz", fixtures))));
-const LEGACY = new Set(["mask_pattern"]);
+const LEGACY = new Set(["legacy_shapes"]);
 
 beforeAll(async () => {
   await initGeos();
-  for (const [from, to] of [["common/luts/", "luts"], ["common/svg/", "svg"]]) {
+  for (const [from, to] of [["common/luts/", "luts"], ["common/svg/", "svg"], ["vector_extra_svg/", "svg"]]) {
     const dir = new URL(from, fixtures);
     for (const file of readdirSync(dir)) {
       const writer = await openFileWriter(`${to}/${file}`);
@@ -170,7 +170,7 @@ const BASE = { lut_path: "luts/rybw4.npy", target_width_mm: 60, color_mode: "4-C
 
 describe("vector preview", () => {
   it("has the expected references", () => {
-    expect(reference.preview.map((c: { name: string }) => c.name)).toEqual(["basic_shapes", "occlusion", "holes", "mask_pattern"]);
+    expect(reference.preview.map((c: { name: string }) => c.name)).toEqual(["basic_shapes", "occlusion", "holes", "legacy_shapes"]);
     expect(reference.inputs).toEqual({ lut: "tests/fixtures/common/luts/rybw4.npy", color_mode: "4-Color (RYBW)",
       target_width_mm: 60, quantize_colors: 48, spacer_thick: 1.2 });
   });

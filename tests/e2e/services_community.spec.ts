@@ -7,7 +7,7 @@
 import { randomBytes } from "node:crypto";
 import { CommunityServer } from "../../web/test/mocks/community_server";
 import { encodedForms, findSecret } from "../../web/test/mocks/token_search";
-import { type Page, apiJson, engineOf, expect, openApp, test as base } from "./services_fixtures";
+import { type Page, apiJson, closeStartupDialogs, engineOf, expect, openApp, test as base } from "./services_fixtures";
 import { useLocalCatalog } from "./local_catalog";
 
 const API = "/api/contributions";
@@ -139,13 +139,7 @@ test.afterEach(async () => {
 });
 
 test("connects in the settings with the code shown to the user", async ({ page, context, community }) => {
-  // The welcome tutorial and the announcement cover the page on a first visit.
-  const startup = page.locator('[aria-labelledby="tutorial-welcome-title"], [aria-label="版本更新"]');
-  for (let count = 0; count < 2; count += 1) {
-    await startup.first().waitFor({ timeout: 10_000 });
-    await page.keyboard.press("Escape");
-    await expect(startup).toHaveCount(1 - count, { timeout: 5_000 }).catch(() => undefined);
-  }
+  await closeStartupDialogs(page);
   // Other parts of the app may still be missing, and report that.
   await page.addLocatorHandler(page.getByRole("button", { name: "本次不再提示" }), (button) => button.click());
   await page.getByTestId("header-menu-button").click();

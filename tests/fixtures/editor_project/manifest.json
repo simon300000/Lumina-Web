@@ -1,0 +1,171 @@
+{
+ "generator": "gen_editor_project.py",
+ "source": "Lumina-Layers e31d78c8 api/editor_project.py, api/editor_snapshot_archive.py",
+ "license": "AGPL-3.0-only (all images and values are made by the generator)",
+ "files": {
+  "reference.json": {
+   "bytes": 78155,
+   "sha256": "6db7779797267dd49eedadd00351f7654087307f2189e0c909fe783f13266de2"
+  },
+  "upstream/backing_dynamic.zip": {
+   "bytes": 2036,
+   "sha256": "132ffdf52ce3cbdb0bf1798b739b74e4eb0845cadb252bb09a18a3f2e6bc42b2"
+  },
+  "upstream/backing_plain.zip": {
+   "bytes": 1849,
+   "sha256": "94908abba5b9d68fbaea95ed00b707be7439f6a27d7f2edec8a3b15e987d33fc"
+  },
+  "upstream/backing_recipe.zip": {
+   "bytes": 2174,
+   "sha256": "9d1aff570c487e2d5c4d417f5a0a9958d16d43c6dc577b7bfc3897cee0403447"
+  },
+  "upstream/backing_resized.zip": {
+   "bytes": 1849,
+   "sha256": "94908abba5b9d68fbaea95ed00b707be7439f6a27d7f2edec8a3b15e987d33fc"
+  },
+  "upstream/backing_virtual.zip": {
+   "bytes": 2198,
+   "sha256": "f34126f8046d1aecbd0070b4f222b72d991cdac06dc56c5b110b8ee1bfc466bf"
+  },
+  "upstream/collision.zip": {
+   "bytes": 2214,
+   "sha256": "3d2bd54afadd408abcbeadfac721b500bc4425c866809a75a6b2b863db03fcfb"
+  },
+  "upstream/collision_name.zip": {
+   "bytes": 2219,
+   "sha256": "9e81961d75268101a22772be942980fccaa2388afb862fa69e8e1e5bea4ee8ad"
+  },
+  "upstream/collision_pixels.zip": {
+   "bytes": 2206,
+   "sha256": "4f7979e878f5b4645f293a07dd6431bd4761a84660ae7c6e6809b55263f9e5f4"
+  },
+  "upstream/material.zip": {
+   "bytes": 2174,
+   "sha256": "9d1aff570c487e2d5c4d417f5a0a9958d16d43c6dc577b7bfc3897cee0403447"
+  },
+  "upstream/material_dynamic.zip": {
+   "bytes": 2036,
+   "sha256": "132ffdf52ce3cbdb0bf1798b739b74e4eb0845cadb252bb09a18a3f2e6bc42b2"
+  },
+  "upstream/material_other_backing.zip": {
+   "bytes": 2168,
+   "sha256": "29c52e3beb79dc128f11133e21a83d774d8ec9d8a887a33150d34f38eb27ab2e"
+  },
+  "upstream/material_virtual.zip": {
+   "bytes": 2199,
+   "sha256": "97410a3b7fd835c8f6dd1cbc62cbdba25641e0b6c1195f71106d31a5f98b27a2"
+  },
+  "upstream/raster.zip": {
+   "bytes": 2954,
+   "sha256": "31ae35085427782b5a1fac86a3077de2e38d477f254112067fdb14d01145e2f7"
+  },
+  "upstream/raster_int32.zip": {
+   "bytes": 2965,
+   "sha256": "f5fe47b25279d789cd86c5897493ea29a2a92a6372de0744cb89ccc6e2a926f1"
+  },
+  "upstream/raster_other_material.zip": {
+   "bytes": 2954,
+   "sha256": "31ae35085427782b5a1fac86a3077de2e38d477f254112067fdb14d01145e2f7"
+  },
+  "upstream/raster_other_source.zip": {
+   "bytes": 2954,
+   "sha256": "31ae35085427782b5a1fac86a3077de2e38d477f254112067fdb14d01145e2f7"
+  },
+  "upstream/raster_resized.zip": {
+   "bytes": 2954,
+   "sha256": "31ae35085427782b5a1fac86a3077de2e38d477f254112067fdb14d01145e2f7"
+  },
+  "upstream/raster_without_scale.zip": {
+   "bytes": 2958,
+   "sha256": "070aa2b2de6acd8cf424987ffafa68f206590a06027aea1c821388fbbe89dfef"
+  },
+  "upstream/svg_density.zip": {
+   "bytes": 2952,
+   "sha256": "22976670945484e8d19335ac356754ce3e5b09f398237412ea905e727b17765c"
+  },
+  "upstream/vector.zip": {
+   "bytes": 2923,
+   "sha256": "c05ae257eabf65c4acc4dfb4fab120605d7925a809308dc3726d1e875826b22d"
+  },
+  "web/backing_dynamic.zip": {
+   "bytes": 1883,
+   "sha256": "05536c767a05aa4dbc698884cf51b9b85dc1ba5517a4e3e258056a41ff608d01"
+  },
+  "web/backing_plain.zip": {
+   "bytes": 1698,
+   "sha256": "8b9bb9599e9e3e2269d188670fccaaaa9ed0b73ba1395b3881591e066a60de2b"
+  },
+  "web/backing_recipe.zip": {
+   "bytes": 1985,
+   "sha256": "549cb09d78ad7d58571ae693e6816677238ddbf92a0a2882738762873037f08d"
+  },
+  "web/backing_resized.zip": {
+   "bytes": 1698,
+   "sha256": "8b9bb9599e9e3e2269d188670fccaaaa9ed0b73ba1395b3881591e066a60de2b"
+  },
+  "web/backing_virtual.zip": {
+   "bytes": 2015,
+   "sha256": "5482fdaa478c9bc686e39e1e9679236485532bcc0449b97ad6305ea9f6233de2"
+  },
+  "web/collision.zip": {
+   "bytes": 2030,
+   "sha256": "1196f2ca2a6e56dff6a7a708264057cfedbd7d8870a44892dd31b56a2ce8b692"
+  },
+  "web/collision_name.zip": {
+   "bytes": 2033,
+   "sha256": "423d53424823a77a65e10c898c9c36169acf3b1966f4c6f541a1adef2b47974e"
+  },
+  "web/collision_pixels.zip": {
+   "bytes": 2023,
+   "sha256": "668ed7bcae4d9cccb86af6556c583b143aa112b72e3c10dcff9d5cac6173182f"
+  },
+  "web/material.zip": {
+   "bytes": 1985,
+   "sha256": "549cb09d78ad7d58571ae693e6816677238ddbf92a0a2882738762873037f08d"
+  },
+  "web/material_dynamic.zip": {
+   "bytes": 1883,
+   "sha256": "05536c767a05aa4dbc698884cf51b9b85dc1ba5517a4e3e258056a41ff608d01"
+  },
+  "web/material_other_backing.zip": {
+   "bytes": 1979,
+   "sha256": "ece627ecb4000800b5031e886efc68ce6f15ee51327a10520f356ac1c49cddc4"
+  },
+  "web/material_virtual.zip": {
+   "bytes": 2016,
+   "sha256": "534522b4117c695027b4eb6b4e7996599f71f9bd16f2a72dfad0010d85ff2bcd"
+  },
+  "web/raster.zip": {
+   "bytes": 2692,
+   "sha256": "ed5512a6f3151fac01e8918e52edd4ce1f013e5a5d5d8c93cc7b539f28932518"
+  },
+  "web/raster_int32.zip": {
+   "bytes": 2702,
+   "sha256": "ae30bc173bb9b4748d8586e6187899ad6a96606dd5274680ad8f2e5d01d50341"
+  },
+  "web/raster_other_material.zip": {
+   "bytes": 2692,
+   "sha256": "ed5512a6f3151fac01e8918e52edd4ce1f013e5a5d5d8c93cc7b539f28932518"
+  },
+  "web/raster_other_source.zip": {
+   "bytes": 2692,
+   "sha256": "ed5512a6f3151fac01e8918e52edd4ce1f013e5a5d5d8c93cc7b539f28932518"
+  },
+  "web/raster_resized.zip": {
+   "bytes": 2692,
+   "sha256": "ed5512a6f3151fac01e8918e52edd4ce1f013e5a5d5d8c93cc7b539f28932518"
+  },
+  "web/raster_without_scale.zip": {
+   "bytes": 2697,
+   "sha256": "07a0dee986cf49389c8345b508953dce8b6a28b71581f1902e45fe2563cf5cb9"
+  },
+  "web/svg_density.zip": {
+   "bytes": 2693,
+   "sha256": "2fc65469eb97cb0e1e27903abca64a8e3040d9821c0add8bc5e1770eea55b791"
+  },
+  "web/vector.zip": {
+   "bytes": 2663,
+   "sha256": "306818af5679c53f5406e867e588bff65ef9a32d7068735612103641751592f3"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/projects/export.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/projects/export.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -12,7 +12,7 @@
 import { BadZipFile, FileNotFoundError, KeyError, OSError, ParseError } from "../../engine/errors.ts";
 import { type FileWriter, newTempPath, openFileWriter, readFile } from "../../engine/storage.ts";
 import { DomElement, type DomDocument, documentToXml, parseMinidom } from "../../lib/minidom.ts";
-import { Spool, ZipSource, ZipTarget, newZipInfo, readParts } from "../../lib/zip_copy.ts";
+import { Spool, type ZipInfo, ZipSource, ZipTarget, newZipInfo, readParts } from "../../lib/zip_copy.ts";
 import { ProjectValidationError } from "./errors.ts";
 
 type Bytes = Uint8Array<ArrayBuffer>;
@@ -21,6 +21,9 @@ export const EMBEDDED_PROJECT_PATH = "Metadata/Lumina/project.lum";
 export const PROJECT_CONTENT_TYPE = "application/vnd.lumina.project+zip";
 export const PROJECT_RELATIONSHIP_TYPE = "https://lumina.studio/relationships/project";
 export const MAX_EMBEDDED_PROJECT_BYTES = 512 * 1024 * 1024;
+const DEFLATE_LEVEL = 1;
+const COMPRESS_THRESHOLD_BYTES = 16 * 1024;
+const PRECOMPRESSED_SUFFIXES = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".zip", ".lum"]);
 
 const CONTENT_TYPES_PATH = "[Content_Types].xml";
 const RELATIONSHIPS_PATH = "_rels/.rels";
@@ -102,6 +105,16 @@ export function ensureRelationships(xml: Uint8Array): Bytes {
   return documentToXml(document);
 }
 
+function shouldDeflateMember(info: ZipInfo): boolean {
+  if (info.filename.endsWith("/") || PRECOMPRESSED_SUFFIXES.has(fileSuffix(info.filename).toLowerCase())) return false;
+  return info.fileSize >= COMPRESS_THRESHOLD_BYTES || info.method === 8;
+}
+
+/** Copy a member. Large members are compressed, and members that are already compressed are only stored. */
+function copyMember(source: ZipSource, destination: ZipTarget, info: ZipInfo): Promise<void> {
+  return destination.add({ ...info, method: shouldDeflateMember(info) ? 8 : 0 }, source.stream(info));
+}
+
 /** Copy mesh members in bounded chunks and replace the frozen project. */
 async function embedProjectStream(
   source3mf: Blob, sink: (chunk: Bytes) => void | Promise<void>, project: Blob,
@@ -128,10 +141,10 @@ async function embedProjectStream(
   const contentTypes = ensureContentType(await readXml(CONTENT_TYPES_PATH, "Types", CONTENT_TYPES_NS));
   const relationships = ensureRelationships(await readXml(RELATIONSHIPS_PATH, "Relationships", RELATIONSHIPS_NS));
 
-  const destination = new ZipTarget(sink);
+  const destination = new ZipTarget(sink, DEFLATE_LEVEL);
   for (const info of source.infos) {
     if ([EMBEDDED_PROJECT_PATH, CONTENT_TYPES_PATH, RELATIONSHIPS_PATH].includes(info.filename)) continue;
-    await destination.add(info, source.stream(info));
+    await copyMember(source, destination, info);
   }
   for (const [name, data] of [
     [CONTENT_TYPES_PATH, new Blob([contentTypes])], [RELATIONSHIPS_PATH, new Blob([relationships])],
@@ -208,10 +221,10 @@ export async function embedProjectInGeneratedFile(
   return writeNewFile(outputPath, async (data, file) => {
     let count = 0;
     const source = await ZipSource.open(data);
-    const destination = new ZipTarget((chunk) => file.write(chunk));
+    const destination = new ZipTarget((chunk) => file.write(chunk), DEFLATE_LEVEL);
     for (const info of source.infos) {
       if (!info.filename.toLowerCase().endsWith(".3mf")) {
-        await destination.add(info, source.stream(info));
+        await copyMember(source, destination, info);
         continue;
       }
       // Nested ZIP readers need random access. Large tiles are kept in temporary files, so

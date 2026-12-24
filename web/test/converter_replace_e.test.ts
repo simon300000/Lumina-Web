@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Step E of api/routers/converter/replace.py compared with the original: editor-project export and restore
 // (api/editor_project.py). Reference: tools/oracle/gen_converter_replace_e.py (rules at its top, committed in
-// d9323257 before this code). The export is compared as the JSON document inside the gzip file; the restore cases
-// upload the bytes that the generator uploaded (tests/fixtures/converter-replace-e/*.lumedit).
+// d9323257 before this code). The reference is the JSON document of upstream ec3df716, version 1 of the format. Upstream
+// e31d78c8 exports the same content as version 2, a ZIP; editorDocument() turns it into the older form. The restore
+// cases upload the version 1 files that the generator uploaded (tests/fixtures/converter-replace-e/*.lumedit).
 // The same fixed preview result makes the session; then the same requests run in order. After each request the
 // visible-region prewarm and the GLB job are awaited, as the generator joins its threads.
 import { createHash } from "node:crypto";
-import { gunzipSync, unzlibSync } from "fflate";
+import { unzlibSync } from "fflate";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
@@ -22,6 +23,7 @@ import { Image } from "../src/lib/pillow_image";
 import { initImageCodec, openImageAsync } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
 import { currentErrors } from "./support/old_errors";
+import { editorDocument } from "./support/editor_project";
 
 // As tools/oracle/gen_converter_replace_e.py:158-162 (fake_generate_segmented_glb): the segmented GLB raises
 // NotImplementedError, so the references have no GLB and color_contours is null.
@@ -321,7 +323,7 @@ describe("step E compared with the original", () => {
         const actual: Json = { status: response.status };
         if (response.status === 200) {
           const body = response.body as Uint8Array;
-          actual.document = JSON.parse(new TextDecoder().decode(gunzipSync(body)));
+          actual.document = await editorDocument(body);
           expect({
             "content-type": response.headers.get("content-type")?.split(";")[0] ?? null,
             "cache-control": response.headers.get("cache-control"),

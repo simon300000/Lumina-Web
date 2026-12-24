@@ -4,7 +4,7 @@ and _svg_canvas_height_width_ratio.
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_svg_raster.py
 
-Runs upstream ec3df716 (resvg-py 0.5.0) on tests/fixtures/common/svg and on synthetic SVGs written to
+Runs upstream e31d78c8 (resvg-py 0.5.0) on tests/fixtures/common/svg and on synthetic SVGs written to
 tests/fixtures/rasterpipe/svg_raster/inputs (canvas sizes for the ratio and the pixel budget). Writes
 tests/fixtures/rasterpipe/svg_raster/: cases.json (arguments, result shape and array key, or the error
 class and message) and arrays.npz (RGBA results). The cache is cleared before each case.
@@ -55,6 +55,17 @@ for name, attrs in canvases.items():
     (INPUTS / name).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" {attrs}><rect x="1" y="1" width="6" height="4" fill="#c03"/>'
         '<circle cx="5" cy="5" r="3" fill="#2a7" fill-opacity="0.5"/></svg>\n', encoding="utf-8")
+# From tests/test_svg_rasterizer_crisp_edges_unit.py.
+crisp = {
+    "crisp_two_colors.svg": '<rect x="0" y="0" width="100" height="100" fill="#ff0000"/>'
+                            '<polygon points="10,10 90,30 70,90 20,70" fill="#0000ff"/>',
+    "crisp_thin_lines.svg": '<path d="M10 15 L90 27" fill="none" stroke="#f00" stroke-width="0.8"/>'
+                            '<path d="M10 70 C30 30 70 95 90 60" fill="none" stroke="#00f" stroke-width="0.8"/>',
+    "crisp_padding.svg": '<rect x="20" y="25" width="60" height="50" fill="#fe0000"/>'
+                         '<path d="M30 35 L65 40 L45 60 Z" fill="#00f" fill-opacity="0.5"/>',
+}
+for name, body in crisp.items():
+    (INPUTS / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">{body}</svg>\n', encoding="utf-8")
 (INPUTS / "bad_xml.svg").write_text("<svg", encoding="utf-8")
 
 ratio_files = [f"rasterpipe/svg_raster/inputs/{n}" for n in [*canvases, "bad_xml.svg"]] + \
@@ -77,6 +88,15 @@ for name in canvases:
 calls += [("rasterpipe/svg_raster/inputs/wide.svg", 400.0, {"_max_longest_px": 1}),
           ("rasterpipe/svg_raster/inputs/tall.svg", 1.0, {"_max_total_pixels": 1}),
           ("common/svg/basic_shapes.svg", 0.01, {"_min_quality_px": 0})]
+for name in crisp:
+    rel = f"rasterpipe/svg_raster/inputs/{name}"
+    calls += [(rel, 20.0, {"pixels_per_mm": 10.0, "anti_alias": anti_alias, **options}) for anti_alias in (True, False)
+              for options in ({}, {"_min_quality_px": 1}, {"crop_to_content": False, "_min_quality_px": 1})]
+for name in common:
+    calls.append((f"common/svg/{name}", 12.0, {"pixels_per_mm": 10.0, "anti_alias": False}))
+for name in ("wide.svg", "tall.svg", "vb_only.svg"):
+    calls += [(f"rasterpipe/svg_raster/inputs/{name}", 20.0, {**COVER, "_max_total_pixels": pixels, "_strict_target_budget": True})
+              for pixels in (100, 20000)]
 
 raster_cases = []
 for rel, width, kwargs in calls:
@@ -90,5 +110,5 @@ for rel, width, kwargs in calls:
 
 save_json(OUT / "cases.json", {"lengths": length_cases, "ratios": ratio_cases, "rasters": raster_cases})
 save_npz(OUT / "arrays.npz", **arrays)
-write_manifest(OUT, source="Upstream ec3df716 results (resvg-py 0.5.0); inputs/ are synthetic",
+write_manifest(OUT, source="Upstream e31d78c8 results (resvg-py 0.5.0); inputs/ are synthetic",
                license="AGPL-3.0-only")

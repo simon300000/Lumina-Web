@@ -36,7 +36,7 @@ import { type OpenCV, loadOpenCV } from "../../src/wasm/opencv.ts";
 
 const fixtures = new URL("../../../tests/fixtures/", import.meta.url);
 const reference = JSON.parse(readFileSync(new URL("vector_glb_preview/cases.json", fixtures), "utf8"));
-const LEGACY = new Set(["mask_pattern"]);
+const LEGACY = new Set(["legacy_shapes"]);
 const BASE = { lut_path: "luts/rybw4.npy", target_width_mm: 60, color_mode: "4-Color (RYBW)", modeling_mode: "vector", quantize_colors: 48 };
 
 let cv: OpenCV;
@@ -45,7 +45,7 @@ let native: NativeSvgModule;
 beforeAll(async () => {
   [cv] = await Promise.all([loadOpenCV(), initGeos(), initEarcut()]);
   native = await loadNativeModule(1);
-  for (const [from, to] of [["common/luts/", "luts"], ["common/svg/", "svg"]]) {
+  for (const [from, to] of [["common/luts/", "luts"], ["common/svg/", "svg"], ["vector_extra_svg/", "svg"]]) {
     const dir = new URL(from, fixtures);
     for (const file of readdirSync(dir)) {
       const writer = await openFileWriter(`${to}/${file}`);
@@ -189,7 +189,7 @@ async function runCase(name: string): Promise<any> {
 
 describe("analytic vector GLB preview", () => {
   it("has the expected references", () => {
-    expect(reference.cases.map((c: { name: string }) => c.name)).toEqual(["basic_shapes", "occlusion", "holes", "mask_pattern", "touching"]);
+    expect(reference.cases.map((c: { name: string }) => c.name)).toEqual(["basic_shapes", "occlusion", "holes", "legacy_shapes", "touching"]);
     expect(reference.inputs).toEqual({ lut: "tests/fixtures/common/luts/rybw4.npy", color_mode: "4-Color (RYBW)",
       target_width_mm: 60, quantize_colors: 48 });
   });

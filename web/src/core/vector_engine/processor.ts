@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (VectorProcessor: __init__,
 // _init_runtime_defaults, from_img_processor, analyze_svg, _with_near_fill_match_queries,
-// _match_lut_index_for_rgb, _match_colors; _normalise_cached_stack_for_vector_recipe) @ ec3df716
+// _match_lut_index_for_rgb, _match_colors; _normalise_cached_stack_for_vector_recipe) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Fields keep Python's names, so that the same object is also a `LegacyProcessor` of the legacy parser
@@ -379,6 +379,16 @@ export class VectorProcessor implements LegacyProcessor {
         geometry_stage_timings: { ...stageTimings },
       }));
     }
+
+    // The native compositor starts on a transparent canvas: regions that still have alpha get the white of the
+    // source canvas behind them. The cache above keeps the original colours.
+    clippedShapes = clippedShapes.map((region) => {
+      const rgba = region.rgba_f64 as readonly number[] | undefined;
+      if (!rgba || !(rgba[3]! > 0 && rgba[3]! < 1)) return region;
+      const alpha = rgba[3]!;
+      const color = rgba.slice(0, 3).map((channel) => Math.trunc(255 * (channel * alpha + 1 - alpha) + 0.5));
+      return { ...region, color: color as unknown as Rgb };
+    });
 
     // Hole compensation is applied after the cache (which keeps the source geometry), before colour matching.
     if (this.svg_hole_compensation_enabled) {

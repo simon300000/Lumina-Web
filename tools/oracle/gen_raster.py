@@ -106,7 +106,7 @@ def main() -> None:
         errors = {k: v["error"] for k, v in index.items()}
         print(f"{name}: {len(arrays)} arrays, {target.stat().st_size / 1024:.0f} KiB, errors={errors}", flush=True)
     if not args.check:
-        write_manifest(OUT, source="Upstream ec3df716 outputs (hifi_bw_outline_loop: e31d78c8) for the synthetic samples in ../common",
+        write_manifest(OUT, source="Upstream e31d78c8 outputs for the synthetic samples in ../common",
                        license="AGPL-3.0-only")
     if failed:
         sys.exit(f"not reproducible: {failed}")

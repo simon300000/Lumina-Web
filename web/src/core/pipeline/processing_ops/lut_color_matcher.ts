@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/processing_ops/lut_color_matcher.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/processing_ops/lut_color_matcher.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Not ported yet: match_colors_to_lut and the native model fallback. They need predictive_lut.
@@ -132,26 +132,41 @@ function preferAchromaticMatches(
   const resolved = indices.slice();
   for (const row of rows) {
     checkTaskCancelled();
-    const neighbours = tree.query(uniqueLab.subarray(row * 3, row * 3 + 3), k);
+    // Consider every LUT row within the k-th neighbour distance: widen the query until a tie at that boundary
+    // is complete, because the tree lists equal distances in a build-dependent order. Upstream widens all rows
+    // together; rows beyond the cutoff are not candidates, so the result is the same.
+    const point = uniqueLab.subarray(row * 3, row * 3 + 3);
+    let queryK = Math.min(k + 1, lutCount);
+    let neighbours = tree.query(point, queryK);
+    const cutoff = neighbours.distances[k - 1] + TIE_DISTANCE_ATOL;
+    while (queryK < lutCount && neighbours.distances[queryK - 1] <= cutoff) {
+      queryK = Math.min(2 * queryK, lutCount);
+      neighbours = tree.query(point, queryK);
+    }
     const [lightness] = lightnessAndChroma(uniqueLab, row);
     const allowedLightness = Math.max(NEUTRAL_LIGHTNESS_SLACK, distances[row] * NEUTRAL_DISTANCE_RATIO);
     const allowedDistance = distances[row] * NEUTRAL_DISTANCE_RATIO + NEUTRAL_DISTANCE_SLACK;
     let best = Infinity;
-    for (let i = 0; i < k; i++) {
+    const scores = new Float64Array(queryK).fill(Infinity);
+    for (let i = 0; i < queryK; i++) {
       const [candidateLightness, chroma] = lightnessAndChroma(lutLab, neighbours.indices[i]);
       if (
+        neighbours.distances[i] <= cutoff &&
         chroma <= NEUTRAL_CANDIDATE_CHROMA_MAX &&
         Math.abs(candidateLightness - lightness) <= allowedLightness &&
         neighbours.distances[i] <= allowedDistance
       ) {
-        const score = neighbours.distances[i] + chroma * NEUTRAL_CHROMA_SCORE_WEIGHT;
-        // Like argmin: the first of equal scores
-        if (score < best) {
-          best = score;
-          resolved[row] = neighbours.indices[i];
-        }
+        scores[i] = neighbours.distances[i] + chroma * NEUTRAL_CHROMA_SCORE_WEIGHT;
+        best = Math.min(best, scores[i]);
       }
     }
+    if (best === Infinity) continue;
+    // Duplicate LUT colors take the lowest index, like the ties of the nearest match.
+    let lowest = lutCount;
+    for (let i = 0; i < queryK; i++) {
+      if (scores[i] <= best + TIE_DISTANCE_ATOL) lowest = Math.min(lowest, neighbours.indices[i]);
+    }
+    resolved[row] = lowest;
   }
   return resolved;
 }

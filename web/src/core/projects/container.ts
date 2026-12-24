@@ -22,6 +22,7 @@ import { pyCasefold, pyLower } from "../../lib/py_builtins";
 import { pyJsonDumps } from "../../lib/python_json";
 import { decodeUtf8 } from "../../lib/utf8";
 import { type ZipEntry, ZipReader, writeZip } from "../../lib/zip";
+import { ZipBudgetError, preflightZipDirectory } from "../zip_budget";
 import {
   ProjectFormatError, ProjectResourceLimitError, ProjectSecurityError, ProjectValidationError,
 } from "./errors";
@@ -471,7 +472,18 @@ export async function readProject(
   } else {
     data = source;
   }
+  if (data.length <= activeLimits.max_archive_bytes) await checkDirectory(data, activeLimits);
   return readFromBytes(data, activeLimits);
+}
+
+/** Check the number of entries before all of them are read. `readFromBytes` reports packages that are not ZIP files. */
+async function checkDirectory(data: Uint8Array, limits: ProjectLimits): Promise<void> {
+  try {
+    await preflightZipDirectory(data as Uint8Array<ArrayBuffer>, limits.max_entries);
+  } catch (exc) {
+    if (exc instanceof ZipBudgetError) throw new ProjectResourceLimitError("project ZIP has too many entries");
+    if (!(exc instanceof BadZipFile)) throw exc;
+  }
 }
 
 /**

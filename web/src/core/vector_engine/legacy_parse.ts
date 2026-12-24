@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** `_parse_svg`: the legacy SVG parser. */
@@ -20,7 +20,9 @@ import {
 import { type GradientCv, flattenGradient, parseGradientDefs } from "./legacy_gradient.ts";
 import { isVectorHandledError } from "./legacy_normalize.ts";
 import { type ParsedSvg, type RawShape, boundsOf, finalizeShapes, normalizeRawShapes } from "./legacy_shapes.ts";
-import { type Rgb, colorRgb, colorToHex, elementOpacity, isHidden, rgbToHex, valueOf } from "./legacy_style.ts";
+import {
+  type Rgb, VISIBLE_OPACITY_THRESHOLD, colorRgb, colorToHex, elementOpacity, isHidden, paintOpacity, rgbToHex, valueOf,
+} from "./legacy_style.ts";
 import { isException, log, pyMax, pyMin } from "./legacy_support.ts";
 import { ElementContexts } from "./legacy_viewport.ts";
 
@@ -123,11 +125,14 @@ export function parseSvg(
       skippedTypes[name] = (skippedTypes[name] ?? 0) + 1;
       continue;
     }
-    if (isHidden(element) || elementOpacity(element) < 0.01) continue;
+    if (isHidden(element) || elementOpacity(element) < VISIBLE_OPACITY_THRESHOLD) continue;
 
     const { fill, stroke } = element;
-    const hasFill = fill !== null && fill.value !== null;
-    const hasStroke = stroke !== null && stroke.value !== null;
+    // Either paint can be nearly transparent; the other one is still used.
+    const hasFill = fill !== null && fill.value !== null
+      && paintOpacity(element, fill, "fill") >= VISIBLE_OPACITY_THRESHOLD;
+    const hasStroke = stroke !== null && stroke.value !== null
+      && paintOpacity(element, stroke, "stroke") >= VISIBLE_OPACITY_THRESHOLD;
     let strokeRgb: Rgb | null = null;
     let strokeHex: string | null = null;
     let strokeWidth = 0;
@@ -173,7 +178,7 @@ export function parseSvg(
     if (gradient === null) {
       // A transparent fill is no fill, but the element can still have a visible stroke.
       const { fill: pathFill } = path;
-      rgb = pathFill!.alpha! < 0.01 ? null : colorRgb(pathFill!);
+      rgb = elementOpacity(element) * (pathFill!.alpha! / 255) < VISIBLE_OPACITY_THRESHOLD ? null : colorRgb(pathFill!);
       if (rgb === null) {
         if (hasStroke && expand) addStroke(path);
         log.debug(`Skipping '${path.id || `element#${skippedGradients}`}' — unresolvable fill: ${pathFill!.value}`);

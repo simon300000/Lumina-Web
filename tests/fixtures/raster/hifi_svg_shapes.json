@@ -10,6 +10,7 @@
      "target_width_mm": 12.0,
      "spacer_thick": 1.2,
      "structure_mode": "双面",
+     "face_orientation": null,
      "color_mode": "4-Color (RYBW)",
      "add_loop": false,
      "loop_width": 4.0,
@@ -41,14 +42,27 @@
      "enable_cleanup": true,
      "enable_outline": false,
      "outline_width": 2.0,
+     "enable_inner_outline": null,
+     "inner_outline_width": 2.0,
      "enable_cloisonne": false,
      "wire_width_mm": 0.4,
      "wire_height_mm": 0.4,
+     "cloisonne_fill_mode": "printed",
+     "cloisonne_wire_profile": "bevel",
+     "cloisonne_wire_source": "palette",
+     "cloisonne_wire_map_path": null,
+     "cloisonne_tiled_export": false,
+     "cloisonne_wire_map_box": null,
+     "cloisonne_wire_map_invert": false,
+     "cloisonne_enamel_mode": "auto",
      "free_color_set": null,
      "enable_coating": false,
      "coating_height_mm": 0.08,
      "coating_material": null,
      "backing_output": "same_project",
+     "outline_through_backing": false,
+     "frame_crop": null,
+     "target_height_mm": null,
      "hue_weight": 0.0,
      "chroma_gate": 15.0,
      "matched_rgb_path": null,
@@ -81,7 +95,11 @@
      "fridge_magnets": null,
      "material_source": "lut",
      "selected_materials": null,
+     "selected_material_revisions": null,
+     "embed_lumina_materials_metadata": true,
      "materials_dir": null,
+     "material_backing_material_dir_name": null,
+     "workshop_form_plan": null,
      "material_layer_count": null,
      "material_layer_height_mm": null,
      "material_grid_resolution": null,
@@ -101,6 +119,7 @@
      "cover_source_path": "common/svg/basic_shapes.svg",
      "export_transform_metadata": null,
      "export_only_3mf_path": null,
+     "managed_download": null,
      "material_dynamic_layer_count_enabled": false,
      "material_min_layer_count": 5,
      "material_max_layer_count": 10,
@@ -217,18 +236,18 @@
     "step": "op:_load_and_resize_image",
     "values": {
      "rgba": {
-      "array": "96777ff4d4004d24",
+      "array": "cb75bf5293ae4e12",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        4
       ],
-      "sha256": "96777ff4d4004d24452081b211953a3d0d82ff4ba3b7b76d0ea6825e94be9172"
+      "sha256": "cb75bf5293ae4e12c5c373f3b9649e9aaa60edab1e62f4f78bb02d1cede8a400"
      },
-     "target_w": 113,
+     "target_w": 112,
      "target_h": 69,
-     "pixel_scale": 0.10619469026548672,
+     "pixel_scale": 0.10714285714285714,
      "blur_kernel": 0,
      "smooth_sigma": 0
     }
@@ -237,14 +256,14 @@
     "step": "op:apply_bilateral_filter",
     "values": {
      "rgb": {
-      "array": "9b62ccb04ad27b3d",
+      "array": "26feba2f8d4df363",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        3
       ],
-      "sha256": "9b62ccb04ad27b3d7fb6d27f6ca663eb4f0c6f975fb4d3b99a45a53aba191bce"
+      "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
      }
     }
    },
@@ -252,14 +271,14 @@
     "step": "op:apply_median_filter",
     "values": {
      "rgb": {
-      "array": "9b62ccb04ad27b3d",
+      "array": "26feba2f8d4df363",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        3
       ],
-      "sha256": "9b62ccb04ad27b3d7fb6d27f6ca663eb4f0c6f975fb4d3b99a45a53aba191bce"
+      "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
      }
     }
    },
@@ -267,14 +286,14 @@
     "step": "op:kmeans_quantize",
     "values": {
      "rgb": {
-      "array": "ecbebde51c769ea6",
+      "array": "26feba2f8d4df363",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        3
       ],
-      "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+      "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
      }
     }
    },
@@ -282,13 +301,13 @@
     "step": "op:_unique_rgb_rows_fast",
     "values": {
      "unique_colors": {
-      "array": "f35fc41e0370457a",
+      "array": "566040e4feacfec8",
       "dtype": "|u1",
       "shape": [
-       48,
+       6,
        3
       ],
-      "sha256": "f35fc41e0370457a6d14c894837d785aa399406812d2cb1043476911c846db35"
+      "sha256": "566040e4feacfec827beda7fa9f0336f0ac2ed73f846cf5c737814f5bedea32f"
      }
     }
    },
@@ -296,12 +315,12 @@
     "step": "op:match_colors_to_lut",
     "values": {
      "indices": {
-      "array": "2cf30976611013f3",
+      "array": "e82526bbc86e9a05",
       "dtype": "<i4",
       "shape": [
-       48
+       6
       ],
-      "sha256": "2cf30976611013f3929ec9063e4c4f4d8847b9704f2cc4146c9ef60a7e835eb7"
+      "sha256": "e82526bbc86e9a0528049e8ae8b93e96d5a5360bbf9eaededf81cfee0eb00379"
      }
     }
    },
@@ -334,72 +353,72 @@
       "color_mode": "4-Color (RYBW)"
      },
      "matched_rgb": {
-      "array": "666a567d69a70281",
+      "array": "7630787552f8ee1c",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        3
       ],
-      "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+      "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
      },
      "material_matrix": {
-      "array": "46b5c1bb3c2e12f9",
+      "array": "66defbb62367dd3c",
       "dtype": "<i8",
       "shape": [
        69,
-       113,
+       112,
        5
       ],
-      "sha256": "46b5c1bb3c2e12f953f6d20fefa37614bfad126d33199ab213b422e8170cc5fd"
+      "sha256": "66defbb62367dd3c65908425c2e9a68d7e3f45b319c2e85410584fa7720c0560"
      },
      "mask_solid": {
-      "array": "d3c3f15d423a1a34",
+      "array": "107c070dc40f92e8",
       "dtype": "|b1",
       "shape": [
        69,
-       113
+       112
       ],
-      "sha256": "d3c3f15d423a1a3414213d548cc2d93fbfe5309a770dc2b3b782dedc9489abab"
+      "sha256": "107c070dc40f92e8d6d0282d5ea7ae0fbe5c624a1b4c22d1047148831b67fac9"
      },
-     "target_w": 113,
+     "target_w": 112,
      "target_h": 69,
-     "pixel_scale": 0.10619469026548672,
+     "pixel_scale": 0.10714285714285714,
      "mode_info": {
       "mode": "high-fidelity",
       "lut_match_mode": "legacy"
      },
      "debug_data": {
       "quantized_image": {
-       "array": "ecbebde51c769ea6",
+       "array": "26feba2f8d4df363",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+       "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
       },
-      "num_colors": 48,
+      "num_colors": 6,
       "bilateral_filtered": {
-       "array": "9b62ccb04ad27b3d",
+       "array": "26feba2f8d4df363",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "9b62ccb04ad27b3d7fb6d27f6ca663eb4f0c6f975fb4d3b99a45a53aba191bce"
+       "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
       },
       "sharpened": {
-       "array": "9b62ccb04ad27b3d",
+       "array": "26feba2f8d4df363",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "9b62ccb04ad27b3d7fb6d27f6ca663eb4f0c6f975fb4d3b99a45a53aba191bce"
+       "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
       },
       "filter_settings": {
        "blur_kernel": 0,
@@ -426,14 +445,14 @@
     "step": "S03",
     "changed": {
      "height_identity_rgb": {
-      "array": "666a567d69a70281",
+      "array": "7630787552f8ee1c",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        3
       ],
-      "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+      "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
      }
     }
    },
@@ -445,26 +464,26 @@
     "step": "S05",
     "changed": {
      "preview_rgba": {
-      "array": "e9c6b860e651db8e",
+      "array": "9c04f76cec458a53",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        4
       ],
-      "sha256": "e9c6b860e651db8ee2ed7bbbeac08e7d3fe8e3fee36164de83bb5f09d2426403"
+      "sha256": "9c04f76cec458a53aeb1b1a85161501b604541924462213789daee276aafdec1"
      },
      "preview_img": {
       "mode": "RGBA",
       "pixels": {
-       "array": "e9c6b860e651db8e",
+       "array": "9c04f76cec458a53",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         4
        ],
-       "sha256": "e9c6b860e651db8ee2ed7bbbeac08e7d3fe8e3fee36164de83bb5f09d2426403"
+       "sha256": "9c04f76cec458a53aeb1b1a85161501b604541924462213789daee276aafdec1"
       }
      },
      "loop_info": null
@@ -474,14 +493,14 @@
     "step": "S06",
     "changed": {
      "full_matrix": {
-      "array": "86c0aeb7cc13afd4",
+      "array": "c49c76224cb6c756",
       "dtype": "<i8",
       "shape": [
        11,
        69,
-       113
+       112
       ],
-      "sha256": "86c0aeb7cc13afd45ae0f5f4eade39012ecc5cfb198b4d1475c835c847cec85d"
+      "sha256": "c49c76224cb6c756e7fc2bac09f696a1a8b91a6999a03f1ec1873cbe7a41d0f3"
      },
      "voxel_z_edges": {
       "array": "46b59d4f8159d482",
@@ -498,22 +517,22 @@
        19
       ],
       "backing_z_min_map": {
-       "array": "dfa783af482e5617",
+       "array": "755a3490bc33db3d",
        "dtype": "<i8",
        "shape": [
         69,
-        113
+        112
        ],
-       "sha256": "dfa783af482e56172092bbec1f3e9ebb2fcb522a6000a7fe4a9af5fde839ca8a"
+       "sha256": "755a3490bc33db3d63f935504b5719e2201cdc36322b990f1376ac64024512dc"
       },
       "backing_z_max_map": {
-       "array": "30378505ccd911aa",
+       "array": "ed040286b01a5bcb",
        "dtype": "<i8",
        "shape": [
         69,
-        113
+        112
        ],
-       "sha256": "30378505ccd911aaab1e9b27131f02b6d9e4c6594b33d31a3e5de6b7b4235b85"
+       "sha256": "ed040286b01a5bcbe8a11cdd47c68aed2b2203f96fff9f16ee85fd3fc8427cbd"
       },
       "voxel_z_edges": {
        "array": "46b59d4f8159d482",
@@ -540,22 +559,22 @@
         "name": "White",
         "mesh": {
          "vertices": {
-          "array": "96ab38cb7b0858b5",
+          "array": "d8cba1ae6a6c187a",
           "dtype": "<f8",
           "shape": [
-           1032,
+           996,
            3
           ],
-          "sha256": "96ab38cb7b0858b5e3fbd876fc9ae54ef723752805a1dfe0beb09db9ca1df745"
+          "sha256": "d8cba1ae6a6c187a6ec0b0d6b4a3d37f88bfd78189aa690292e5da52c95b9ee8"
          },
          "faces": {
-          "array": "0ce357cf859b8d8b",
+          "array": "6a73ae398bdc3ac8",
           "dtype": "<i8",
           "shape": [
-           2036,
+           1964,
            3
           ],
-          "sha256": "0ce357cf859b8d8be64ff28a9801cd980347d4fabedebc4cbdd80c2b36591fed"
+          "sha256": "6a73ae398bdc3ac856f8f8ae80e41538be2f0b801d5f7c659dfe6cb087d85057"
          },
          "face_color": [
           [
@@ -567,24 +586,24 @@
          ],
          "metadata": {
           "layered_mesh_stats": {
-           "source_voxel_count": 54639,
+           "source_voxel_count": 50429,
            "component_count": 7,
-           "exposed_unit_face_count": 18934,
-           "merged_patch_count": 740,
+           "exposed_unit_face_count": 17984,
+           "merged_patch_count": 702,
            "component_chunk_count": 6,
-           "peak_component_patch_count": 166,
-           "vertex_count": 1032,
-           "face_count": 2036,
-           "lattice_float32_bytes": 36816,
-           "materialized_bytes": 73632,
+           "peak_component_patch_count": 158,
+           "vertex_count": 996,
+           "face_count": 1964,
+           "lattice_float32_bytes": 35520,
+           "materialized_bytes": 71040,
            "source_contact_edge_pair_count": 0,
            "source_contact_point_pair_count": 0,
            "source_contact_normalized_edge_count": 0
           },
           "integer_topology_scale": 2,
           "raster_surface_stats": {
-           "patch_count": 740,
-           "lattice_patch_count": 740,
+           "patch_count": 702,
+           "lattice_patch_count": 702,
            "boundary_rasterized": false,
            "boundary_enabled": false,
            "material_dilation_applied": false
@@ -598,22 +617,22 @@
         "name": "Red",
         "mesh": {
          "vertices": {
-          "array": "e0be38e933876632",
+          "array": "a092d593ef219d51",
           "dtype": "<f8",
           "shape": [
-           5594,
+           2192,
            3
           ],
-          "sha256": "e0be38e9338766320c57022dc3972f4829fc41ae9bde22121d9cdc0447d064b9"
+          "sha256": "a092d593ef219d51445ac585d239db4614e7e894c6864182a9d84aaac22b20bc"
          },
          "faces": {
-          "array": "19d41363a2343d86",
+          "array": "5fea1e2c815c200b",
           "dtype": "<i8",
           "shape": [
-           9708,
+           4320,
            3
           ],
-          "sha256": "19d41363a2343d8634dbcc1446932e3c60e455b4aea597e02bff8b7262bf6424"
+          "sha256": "5fea1e2c815c200bf5e7e569a3ee99ab200ec5ea880b06de5e484822291f2686"
          },
          "face_color": [
           [
@@ -625,24 +644,24 @@
          ],
          "metadata": {
           "layered_mesh_stats": {
-           "source_voxel_count": 16304,
-           "component_count": 370,
-           "exposed_unit_face_count": 28676,
-           "merged_patch_count": 4116,
-           "component_chunk_count": 16,
-           "peak_component_patch_count": 170,
-           "vertex_count": 5594,
-           "face_count": 9708,
-           "lattice_float32_bytes": 183624,
-           "materialized_bytes": 367248,
-           "source_contact_edge_pair_count": 1120,
-           "source_contact_point_pair_count": 1384,
+           "source_voxel_count": 14978,
+           "component_count": 16,
+           "exposed_unit_face_count": 23736,
+           "merged_patch_count": 1552,
+           "component_chunk_count": 6,
+           "peak_component_patch_count": 158,
+           "vertex_count": 2192,
+           "face_count": 4320,
+           "lattice_float32_bytes": 78144,
+           "materialized_bytes": 156288,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
            "source_contact_normalized_edge_count": 0
           },
           "integer_topology_scale": 2,
           "raster_surface_stats": {
-           "patch_count": 4116,
-           "lattice_patch_count": 4116,
+           "patch_count": 1552,
+           "lattice_patch_count": 1552,
            "boundary_rasterized": false,
            "boundary_enabled": false,
            "material_dilation_applied": false
@@ -656,22 +675,22 @@
         "name": "Yellow",
         "mesh": {
          "vertices": {
-          "array": "4dbac30fa02b9f1b",
+          "array": "b0eafd8e8240db41",
           "dtype": "<f8",
           "shape": [
-           1103,
+           860,
            3
           ],
-          "sha256": "4dbac30fa02b9f1bc47f53d3b52fca9912c0ceb166450776b653137f8d2fd639"
+          "sha256": "b0eafd8e8240db41033247da19709241156034810819f976df2bab57b9214e29"
          },
          "faces": {
-          "array": "e526c29654c044c8",
+          "array": "66e0df5214a254e2",
           "dtype": "<i8",
           "shape": [
-           2134,
+           1696,
            3
           ],
-          "sha256": "e526c29654c044c87baea7d371e529de669f2ceaf733e591fae4548e6f7c6e49"
+          "sha256": "66e0df5214a254e29c40abc8835eeb304aa8b72eb36d5b28c68aa7888ff0cef5"
          },
          "face_color": [
           [
@@ -683,24 +702,24 @@
          ],
          "metadata": {
           "layered_mesh_stats": {
-           "source_voxel_count": 5522,
-           "component_count": 18,
-           "exposed_unit_face_count": 10392,
-           "merged_patch_count": 790,
-           "component_chunk_count": 5,
-           "peak_component_patch_count": 150,
-           "vertex_count": 1103,
-           "face_count": 2134,
-           "lattice_float32_bytes": 38844,
-           "materialized_bytes": 77688,
-           "source_contact_edge_pair_count": 90,
-           "source_contact_point_pair_count": 158,
+           "source_voxel_count": 5464,
+           "component_count": 6,
+           "exposed_unit_face_count": 9876,
+           "merged_patch_count": 596,
+           "component_chunk_count": 3,
+           "peak_component_patch_count": 158,
+           "vertex_count": 860,
+           "face_count": 1696,
+           "lattice_float32_bytes": 30672,
+           "materialized_bytes": 61344,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
            "source_contact_normalized_edge_count": 0
           },
           "integer_topology_scale": 2,
           "raster_surface_stats": {
-           "patch_count": 790,
-           "lattice_patch_count": 790,
+           "patch_count": 596,
+           "lattice_patch_count": 596,
            "boundary_rasterized": false,
            "boundary_enabled": false,
            "material_dilation_applied": false
@@ -714,22 +733,22 @@
         "name": "Blue",
         "mesh": {
          "vertices": {
-          "array": "1817348eb9a30763",
+          "array": "1ac211002ebf71eb",
           "dtype": "<f8",
           "shape": [
-           5037,
+           1836,
            3
           ],
-          "sha256": "1817348eb9a30763b9c82517b96cdfc647f81cfa911f1a5330dbae84435fc4f8"
+          "sha256": "1ac211002ebf71ebe76e316a4ed97e2f49869dfaded371243cfafa7391668925"
          },
          "faces": {
-          "array": "7a10c8f612b4511b",
+          "array": "e52b99373d3a214b",
           "dtype": "<i8",
           "shape": [
-           8906,
+           3632,
            3
           ],
-          "sha256": "7a10c8f612b4511b405ca3845979704c7fc2838c4452e1341a8a09835dcbb0b8"
+          "sha256": "e52b99373d3a214b8bc21069e7c24bc95fadd28a07cd09cca49a91bb2f3eb1c0"
          },
          "face_color": [
           [
@@ -741,24 +760,24 @@
          ],
          "metadata": {
           "layered_mesh_stats": {
-           "source_voxel_count": 11260,
-           "component_count": 294,
-           "exposed_unit_face_count": 18956,
-           "merged_patch_count": 3699,
-           "component_chunk_count": 14,
-           "peak_component_patch_count": 292,
-           "vertex_count": 5037,
-           "face_count": 8906,
-           "lattice_float32_bytes": 167316,
-           "materialized_bytes": 334632,
-           "source_contact_edge_pair_count": 692,
-           "source_contact_point_pair_count": 710,
+           "source_voxel_count": 9804,
+           "component_count": 10,
+           "exposed_unit_face_count": 13724,
+           "merged_patch_count": 1272,
+           "component_chunk_count": 5,
+           "peak_component_patch_count": 158,
+           "vertex_count": 1836,
+           "face_count": 3632,
+           "lattice_float32_bytes": 65616,
+           "materialized_bytes": 131232,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
            "source_contact_normalized_edge_count": 0
           },
           "integer_topology_scale": 2,
           "raster_surface_stats": {
-           "patch_count": 3699,
-           "lattice_patch_count": 3699,
+           "patch_count": 1272,
+           "lattice_patch_count": 1272,
            "boundary_rasterized": false,
            "boundary_enabled": false,
            "material_dilation_applied": false
@@ -777,13 +796,13 @@
       "Blue"
      ],
      "transform": {
-      "array": "cdcf221deb1d5e9f",
+      "array": "b2a0579bff808b47",
       "dtype": "<f8",
       "shape": [
        4,
        4
       ],
-      "sha256": "cdcf221deb1d5e9fbc9e5e48293ea4ccc829b551ee5db4846f1ee3f718700742"
+      "sha256": "b2a0579bff808b4775c7591262463a3e6e85a79f7232cb39e0cb6b74ae863e6f"
      }
     }
    },
@@ -803,22 +822,22 @@
         "name": "White",
         "mesh": {
          "vertices": {
-          "array": "5f9522495b9c90b1",
+          "array": "6bf3ccca565e22ce",
           "dtype": "<f8",
           "shape": [
-           1032,
+           996,
            3
           ],
-          "sha256": "5f9522495b9c90b1ca55a3d4296b630ceb3056887be902c2764af825df5947b9"
+          "sha256": "6bf3ccca565e22ce4523ad2e091883082547a01e85a0c7cbce5a24d169dd77aa"
          },
          "faces": {
-          "array": "0ce357cf859b8d8b",
+          "array": "6a73ae398bdc3ac8",
           "dtype": "<i8",
           "shape": [
-           2036,
+           1964,
            3
           ],
-          "sha256": "0ce357cf859b8d8be64ff28a9801cd980347d4fabedebc4cbdd80c2b36591fed"
+          "sha256": "6a73ae398bdc3ac856f8f8ae80e41538be2f0b801d5f7c659dfe6cb087d85057"
          },
          "face_color": [
           [
@@ -830,24 +849,24 @@
          ],
          "metadata": {
           "layered_mesh_stats": {
-           "source_voxel_count": 54639,
+           "source_voxel_count": 50429,
            "component_count": 7,
-           "exposed_unit_face_count": 18934,
-           "merged_patch_count": 740,
+           "exposed_unit_face_count": 17984,
+           "merged_patch_count": 702,
            "component_chunk_count": 6,
-           "peak_component_patch_count": 166,
-           "vertex_count": 1032,
-           "face_count": 2036,
-           "lattice_float32_bytes": 36816,
-           "materialized_bytes": 73632,
+           "peak_component_patch_count": 158,
+           "vertex_count": 996,
+           "face_count": 1964,
+           "lattice_float32_bytes": 35520,
+           "materialized_bytes": 71040,
            "source_contact_edge_pair_count": 0,
            "source_contact_point_pair_count": 0,
            "source_contact_normalized_edge_count": 0
           },
           "integer_topology_scale": 2,
           "raster_surface_stats": {
-           "patch_count": 740,
-           "lattice_patch_count": 740,
+           "patch_count": 702,
+           "lattice_patch_count": 702,
            "boundary_rasterized": false,
            "boundary_enabled": false,
            "material_dilation_applied": false
@@ -861,22 +880,22 @@
         "name": "Red",
         "mesh": {
          "vertices": {
-          "array": "ba543ec839fc3569",
+          "array": "ace3e61599049771",
           "dtype": "<f8",
           "shape": [
-           5594,
+           2192,
            3
           ],
-          "sha256": "ba543ec839fc3569af11d66e0aefffda0675fa34c76f06caf63129ea1ebc28c6"
+          "sha256": "ace3e6159904977122a2f83da0f02293cfaa85b019c10b642e2064e8b4185f94"
          },
          "faces": {
-          "array": "19d41363a2343d86",
+          "array": "5fea1e2c815c200b",
           "dtype": "<i8",
           "shape": [
-           9708,
+           4320,
            3
           ],
-          "sha256": "19d41363a2343d8634dbcc1446932e3c60e455b4aea597e02bff8b7262bf6424"
+          "sha256": "5fea1e2c815c200bf5e7e569a3ee99ab200ec5ea880b06de5e484822291f2686"
          },
          "face_color": [
           [
@@ -888,24 +907,24 @@
          ],
          "metadata": {
           "layered_mesh_stats": {
-           "source_voxel_count": 16304,
-           "component_count": 370,
-           "exposed_unit_face_count": 28676,
-           "merged_patch_count": 4116,
-           "component_chunk_count": 16,
-           "peak_component_patch_count": 170,
-           "vertex_count": 5594,
-           "face_count": 9708,
-           "lattice_float32_bytes": 183624,
-           "materialized_bytes": 367248,
-           "source_contact_edge_pair_count": 1120,
-           "source_contact_point_pair_count": 1384,
+           "source_voxel_count": 14978,
+           "component_count": 16,
+           "exposed_unit_face_count": 23736,
+           "merged_patch_count": 1552,
+           "component_chunk_count": 6,
+           "peak_component_patch_count": 158,
+           "vertex_count": 2192,
+           "face_count": 4320,
+           "lattice_float32_bytes": 78144,
+           "materialized_bytes": 156288,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
            "source_contact_normalized_edge_count": 0
           },
           "integer_topology_scale": 2,
           "raster_surface_stats": {
-           "patch_count": 4116,
-           "lattice_patch_count": 4116,
+           "patch_count": 1552,
+           "lattice_patch_count": 1552,
            "boundary_rasterized": false,
            "boundary_enabled": false,
            "material_dilation_applied": false
@@ -919,22 +938,22 @@
         "name": "Yellow",
         "mesh": {
          "vertices": {
-          "array": "d988b1629a79cd04",
+          "array": "55fa165496056daa",
           "dtype": "<f8",
           "shape": [
-           1103,
+           860,
            3
           ],
-          "sha256": "d988b1629a79cd041dd3be3683c536facdb14aca09e70295cf2720b28bf2bf86"
+          "sha256": "55fa165496056daaf966495b2894d9d794cf5cff1acbfed00d3484de196ea5f1"
          },
          "faces": {
-          "array": "e526c29654c044c8",
+          "array": "66e0df5214a254e2",
           "dtype": "<i8",
           "shape": [
-           2134,
+           1696,
            3
           ],
-          "sha256": "e526c29654c044c87baea7d371e529de669f2ceaf733e591fae4548e6f7c6e49"
+          "sha256": "66e0df5214a254e29c40abc8835eeb304aa8b72eb36d5b28c68aa7888ff0cef5"
          },
          "face_color": [
           [
@@ -946,24 +965,24 @@
          ],
          "metadata": {
           "layered_mesh_stats": {
-           "source_voxel_count": 5522,
-           "component_count": 18,
-           "exposed_unit_face_count": 10392,
-           "merged_patch_count": 790,
-           "component_chunk_count": 5,
-           "peak_component_patch_count": 150,
-           "vertex_count": 1103,
-           "face_count": 2134,
-           "lattice_float32_bytes": 38844,
-           "materialized_bytes": 77688,
-           "source_contact_edge_pair_count": 90,
-           "source_contact_point_pair_count": 158,
+           "source_voxel_count": 5464,
+           "component_count": 6,
+           "exposed_unit_face_count": 9876,
+           "merged_patch_count": 596,
+           "component_chunk_count": 3,
+           "peak_component_patch_count": 158,
+           "vertex_count": 860,
+           "face_count": 1696,
+           "lattice_float32_bytes": 30672,
+           "materialized_bytes": 61344,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
            "source_contact_normalized_edge_count": 0
           },
           "integer_topology_scale": 2,
           "raster_surface_stats": {
-           "patch_count": 790,
-           "lattice_patch_count": 790,
+           "patch_count": 596,
+           "lattice_patch_count": 596,
            "boundary_rasterized": false,
            "boundary_enabled": false,
            "material_dilation_applied": false
@@ -977,22 +996,22 @@
         "name": "Blue",
         "mesh": {
          "vertices": {
-          "array": "6698e2bee4a667da",
+          "array": "1468d767f6e4789d",
           "dtype": "<f8",
           "shape": [
-           5037,
+           1836,
            3
           ],
-          "sha256": "6698e2bee4a667daa4665b3a2e9fcbb51e98547a1d47f06f3d241c02f8c42b73"
+          "sha256": "1468d767f6e4789d37119a8297abaf9582f315987ead9cbd1a7502a87c99e0dd"
          },
          "faces": {
-          "array": "7a10c8f612b4511b",
+          "array": "e52b99373d3a214b",
           "dtype": "<i8",
           "shape": [
-           8906,
+           3632,
            3
           ],
-          "sha256": "7a10c8f612b4511b405ca3845979704c7fc2838c4452e1341a8a09835dcbb0b8"
+          "sha256": "e52b99373d3a214b8bc21069e7c24bc95fadd28a07cd09cca49a91bb2f3eb1c0"
          },
          "face_color": [
           [
@@ -1004,24 +1023,24 @@
          ],
          "metadata": {
           "layered_mesh_stats": {
-           "source_voxel_count": 11260,
-           "component_count": 294,
-           "exposed_unit_face_count": 18956,
-           "merged_patch_count": 3699,
-           "component_chunk_count": 14,
-           "peak_component_patch_count": 292,
-           "vertex_count": 5037,
-           "face_count": 8906,
-           "lattice_float32_bytes": 167316,
-           "materialized_bytes": 334632,
-           "source_contact_edge_pair_count": 692,
-           "source_contact_point_pair_count": 710,
+           "source_voxel_count": 9804,
+           "component_count": 10,
+           "exposed_unit_face_count": 13724,
+           "merged_patch_count": 1272,
+           "component_chunk_count": 5,
+           "peak_component_patch_count": 158,
+           "vertex_count": 1836,
+           "face_count": 3632,
+           "lattice_float32_bytes": 65616,
+           "materialized_bytes": 131232,
+           "source_contact_edge_pair_count": 0,
+           "source_contact_point_pair_count": 0,
            "source_contact_normalized_edge_count": 0
           },
           "integer_topology_scale": 2,
           "raster_surface_stats": {
-           "patch_count": 3699,
-           "lattice_patch_count": 3699,
+           "patch_count": 1272,
+           "lattice_patch_count": 1272,
            "boundary_rasterized": false,
            "boundary_enabled": false,
            "material_dilation_applied": false
@@ -1080,9 +1099,17 @@
      "backing_output": "same_project",
      "external_spool_material": null,
      "native_filament_profiles": {},
+     "selected_materials": null,
      "settings": {
       "layer_height": "0.08",
-      "initial_layer_height": "0.08"
+      "initial_layer_height": "0.08",
+      "infill_direction": "0",
+      "internal_solid_infill_pattern": "monotonic",
+      "bottom_shell_thickness": "0",
+      "top_shell_thickness": "0",
+      "bottom_shell_layers": "5",
+      "top_shell_layers": "5",
+      "top_surface_pattern": "monotonicline"
      },
      "color_mode": "4-Color (RYBW)",
      "printer_id": "bambu-h2d",
@@ -1094,8 +1121,21 @@
      "base_height_mm": 1.2,
      "color_height_mm": 0.4,
      "face_orientation": "double",
+     "backing_planes_mm": [],
      "backing_infill_density_percent": 100,
-     "cover_source": "common/svg/basic_shapes.svg",
+     "cover_source": {
+      "mode": "RGBA",
+      "pixels": {
+       "array": "d1fb4580348cf283",
+       "dtype": "|u1",
+       "shape": [
+        69,
+        112,
+        4
+       ],
+       "sha256": "d1fb4580348cf28360b4ea2c5e0448a1443de3632a82df8c47aba6cede91185a"
+      }
+     },
      "coating_height_mm": 0.0,
      "device_profile_id": null,
      "custom_3mf_template_id": null,
@@ -1112,6 +1152,8 @@
     "step": "input",
     "changed": {
      "materials_dir": null,
+     "material_backing_material_dir_name": null,
+     "workshop_form_plan": null,
      "image_path": "common/svg/basic_shapes.svg",
      "lut_path": "common/luts/rybw4.npy",
      "target_width_mm": 12.0,
@@ -1128,6 +1170,8 @@
      "enable_cleanup": true,
      "enable_outline": false,
      "outline_width": 2.0,
+     "enable_inner_outline": null,
+     "inner_outline_width": 2.0,
      "is_dark": true,
      "hue_weight": 0.0,
      "chroma_gate": 15.0,
@@ -1279,98 +1323,98 @@
     "step": "P03",
     "changed": {
      "matched_rgb": {
-      "array": "666a567d69a70281",
+      "array": "7630787552f8ee1c",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        3
       ],
-      "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+      "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
      },
      "material_matrix": {
-      "array": "46b5c1bb3c2e12f9",
+      "array": "66defbb62367dd3c",
       "dtype": "<i8",
       "shape": [
        69,
-       113,
+       112,
        5
       ],
-      "sha256": "46b5c1bb3c2e12f953f6d20fefa37614bfad126d33199ab213b422e8170cc5fd"
+      "sha256": "66defbb62367dd3c65908425c2e9a68d7e3f45b319c2e85410584fa7720c0560"
      },
      "original_matched_rgb": {
-      "array": "666a567d69a70281",
+      "array": "7630787552f8ee1c",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        3
       ],
-      "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+      "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
      },
      "height_identity_rgb": {
-      "array": "666a567d69a70281",
+      "array": "7630787552f8ee1c",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        3
       ],
-      "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+      "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
      },
      "original_material_matrix": {
-      "array": "46b5c1bb3c2e12f9",
+      "array": "66defbb62367dd3c",
       "dtype": "<i8",
       "shape": [
        69,
-       113,
+       112,
        5
       ],
-      "sha256": "46b5c1bb3c2e12f953f6d20fefa37614bfad126d33199ab213b422e8170cc5fd"
+      "sha256": "66defbb62367dd3c65908425c2e9a68d7e3f45b319c2e85410584fa7720c0560"
      },
      "mask_solid": {
-      "array": "d3c3f15d423a1a34",
+      "array": "107c070dc40f92e8",
       "dtype": "|b1",
       "shape": [
        69,
-       113
+       112
       ],
-      "sha256": "d3c3f15d423a1a3414213d548cc2d93fbfe5309a770dc2b3b782dedc9489abab"
+      "sha256": "107c070dc40f92e8d6d0282d5ea7ae0fbe5c624a1b4c22d1047148831b67fac9"
      },
-     "target_w": 113,
+     "target_w": 112,
      "target_h": 69,
-     "pixel_scale": 0.10619469026548672,
+     "pixel_scale": 0.10714285714285714,
      "debug_data": {
       "quantized_image": {
-       "array": "ecbebde51c769ea6",
+       "array": "26feba2f8d4df363",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+       "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
       },
-      "num_colors": 48,
+      "num_colors": 6,
       "bilateral_filtered": {
-       "array": "9b62ccb04ad27b3d",
+       "array": "26feba2f8d4df363",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "9b62ccb04ad27b3d7fb6d27f6ca663eb4f0c6f975fb4d3b99a45a53aba191bce"
+       "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
       },
       "sharpened": {
-       "array": "9b62ccb04ad27b3d",
+       "array": "26feba2f8d4df363",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "9b62ccb04ad27b3d7fb6d27f6ca663eb4f0c6f975fb4d3b99a45a53aba191bce"
+       "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
       },
       "filter_settings": {
        "blur_kernel": 0,
@@ -1378,24 +1422,24 @@
       }
      },
      "quantized_image": {
-      "array": "ecbebde51c769ea6",
+      "array": "26feba2f8d4df363",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        3
       ],
-      "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+      "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
      },
      "original_quantized_image": {
-      "array": "ecbebde51c769ea6",
+      "array": "26feba2f8d4df363",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        3
       ],
-      "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+      "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
      },
      "lut_match_info": {
       "match_mode": "legacy",
@@ -1417,17 +1461,17 @@
     "step": "P04",
     "changed": {
      "preview_rgba": {
-      "array": "e9c6b860e651db8e",
+      "array": "9c04f76cec458a53",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        4
       ],
-      "sha256": "e9c6b860e651db8ee2ed7bbbeac08e7d3fe8e3fee36164de83bb5f09d2426403"
+      "sha256": "9c04f76cec458a53aeb1b1a85161501b604541924462213789daee276aafdec1"
      },
      "cache": {
-      "target_w": 113,
+      "target_w": 112,
       "target_h": 69,
       "target_width_mm": 12.0,
       "color_layers": 5,
@@ -1437,73 +1481,73 @@
       "model_threshold": null,
       "model_margin": null,
       "mask_solid": {
-       "array": "d3c3f15d423a1a34",
+       "array": "107c070dc40f92e8",
        "dtype": "|b1",
        "shape": [
         69,
-        113
+        112
        ],
-       "sha256": "d3c3f15d423a1a3414213d548cc2d93fbfe5309a770dc2b3b782dedc9489abab"
+       "sha256": "107c070dc40f92e8d6d0282d5ea7ae0fbe5c624a1b4c22d1047148831b67fac9"
       },
       "material_matrix": {
-       "array": "46b5c1bb3c2e12f9",
+       "array": "66defbb62367dd3c",
        "dtype": "<i8",
        "shape": [
         69,
-        113,
+        112,
         5
        ],
-       "sha256": "46b5c1bb3c2e12f953f6d20fefa37614bfad126d33199ab213b422e8170cc5fd"
+       "sha256": "66defbb62367dd3c65908425c2e9a68d7e3f45b319c2e85410584fa7720c0560"
       },
       "matched_rgb": {
-       "array": "666a567d69a70281",
+       "array": "7630787552f8ee1c",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+       "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
       },
       "original_matched_rgb": {
-       "array": "666a567d69a70281",
+       "array": "7630787552f8ee1c",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+       "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
       },
       "height_identity_rgb": {
-       "array": "666a567d69a70281",
+       "array": "7630787552f8ee1c",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+       "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
       },
       "original_material_matrix": {
-       "array": "46b5c1bb3c2e12f9",
+       "array": "66defbb62367dd3c",
        "dtype": "<i8",
        "shape": [
         69,
-        113,
+        112,
         5
        ],
-       "sha256": "46b5c1bb3c2e12f953f6d20fefa37614bfad126d33199ab213b422e8170cc5fd"
+       "sha256": "66defbb62367dd3c65908425c2e9a68d7e3f45b319c2e85410584fa7720c0560"
       },
       "preview_rgba": {
-       "array": "e9c6b860e651db8e",
+       "array": "9c04f76cec458a53",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         4
        ],
-       "sha256": "e9c6b860e651db8ee2ed7bbbeac08e7d3fe8e3fee36164de83bb5f09d2426403"
+       "sha256": "9c04f76cec458a53aeb1b1a85161501b604541924462213789daee276aafdec1"
       },
       "color_conf": {
        "name": "RYBW",
@@ -1642,38 +1686,38 @@
        "Yellow",
        "Blue"
       ],
-      "pixel_scale": 0.10619469026548672,
+      "pixel_scale": 0.10714285714285714,
       "debug_data": {
        "quantized_image": {
-        "array": "ecbebde51c769ea6",
+        "array": "26feba2f8d4df363",
         "dtype": "|u1",
         "shape": [
          69,
-         113,
+         112,
          3
         ],
-        "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+        "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
        },
-       "num_colors": 48,
+       "num_colors": 6,
        "bilateral_filtered": {
-        "array": "9b62ccb04ad27b3d",
+        "array": "26feba2f8d4df363",
         "dtype": "|u1",
         "shape": [
          69,
-         113,
+         112,
          3
         ],
-        "sha256": "9b62ccb04ad27b3d7fb6d27f6ca663eb4f0c6f975fb4d3b99a45a53aba191bce"
+        "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
        },
        "sharpened": {
-        "array": "9b62ccb04ad27b3d",
+        "array": "26feba2f8d4df363",
         "dtype": "|u1",
         "shape": [
          69,
-         113,
+         112,
          3
         ],
-        "sha256": "9b62ccb04ad27b3d7fb6d27f6ca663eb4f0c6f975fb4d3b99a45a53aba191bce"
+        "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
        },
        "filter_settings": {
         "blur_kernel": 0,
@@ -1681,24 +1725,24 @@
        }
       },
       "quantized_image": {
-       "array": "ecbebde51c769ea6",
+       "array": "26feba2f8d4df363",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+       "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
       },
       "original_quantized_image": {
-       "array": "ecbebde51c769ea6",
+       "array": "26feba2f8d4df363",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+       "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
       }
      }
     }
@@ -1707,7 +1751,7 @@
     "step": "P05",
     "changed": {
      "cache": {
-      "target_w": 113,
+      "target_w": 112,
       "target_h": 69,
       "target_width_mm": 12.0,
       "color_layers": 5,
@@ -1717,73 +1761,73 @@
       "model_threshold": null,
       "model_margin": null,
       "mask_solid": {
-       "array": "d3c3f15d423a1a34",
+       "array": "107c070dc40f92e8",
        "dtype": "|b1",
        "shape": [
         69,
-        113
+        112
        ],
-       "sha256": "d3c3f15d423a1a3414213d548cc2d93fbfe5309a770dc2b3b782dedc9489abab"
+       "sha256": "107c070dc40f92e8d6d0282d5ea7ae0fbe5c624a1b4c22d1047148831b67fac9"
       },
       "material_matrix": {
-       "array": "46b5c1bb3c2e12f9",
+       "array": "66defbb62367dd3c",
        "dtype": "<i8",
        "shape": [
         69,
-        113,
+        112,
         5
        ],
-       "sha256": "46b5c1bb3c2e12f953f6d20fefa37614bfad126d33199ab213b422e8170cc5fd"
+       "sha256": "66defbb62367dd3c65908425c2e9a68d7e3f45b319c2e85410584fa7720c0560"
       },
       "matched_rgb": {
-       "array": "666a567d69a70281",
+       "array": "7630787552f8ee1c",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+       "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
       },
       "original_matched_rgb": {
-       "array": "666a567d69a70281",
+       "array": "7630787552f8ee1c",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+       "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
       },
       "height_identity_rgb": {
-       "array": "666a567d69a70281",
+       "array": "7630787552f8ee1c",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "666a567d69a70281223f54f7a3ad3579781fba60259ff9231dd35606753ea5bc"
+       "sha256": "7630787552f8ee1ccaeaf9ee7fc14868028d5a11795c20c2f8e2a9a301322d57"
       },
       "original_material_matrix": {
-       "array": "46b5c1bb3c2e12f9",
+       "array": "66defbb62367dd3c",
        "dtype": "<i8",
        "shape": [
         69,
-        113,
+        112,
         5
        ],
-       "sha256": "46b5c1bb3c2e12f953f6d20fefa37614bfad126d33199ab213b422e8170cc5fd"
+       "sha256": "66defbb62367dd3c65908425c2e9a68d7e3f45b319c2e85410584fa7720c0560"
       },
       "preview_rgba": {
-       "array": "e9c6b860e651db8e",
+       "array": "9c04f76cec458a53",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         4
        ],
-       "sha256": "e9c6b860e651db8ee2ed7bbbeac08e7d3fe8e3fee36164de83bb5f09d2426403"
+       "sha256": "9c04f76cec458a53aeb1b1a85161501b604541924462213789daee276aafdec1"
       },
       "color_conf": {
        "name": "RYBW",
@@ -1922,38 +1966,38 @@
        "Yellow",
        "Blue"
       ],
-      "pixel_scale": 0.10619469026548672,
+      "pixel_scale": 0.10714285714285714,
       "debug_data": {
        "quantized_image": {
-        "array": "ecbebde51c769ea6",
+        "array": "26feba2f8d4df363",
         "dtype": "|u1",
         "shape": [
          69,
-         113,
+         112,
          3
         ],
-        "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+        "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
        },
-       "num_colors": 48,
+       "num_colors": 6,
        "bilateral_filtered": {
-        "array": "9b62ccb04ad27b3d",
+        "array": "26feba2f8d4df363",
         "dtype": "|u1",
         "shape": [
          69,
-         113,
+         112,
          3
         ],
-        "sha256": "9b62ccb04ad27b3d7fb6d27f6ca663eb4f0c6f975fb4d3b99a45a53aba191bce"
+        "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
        },
        "sharpened": {
-        "array": "9b62ccb04ad27b3d",
+        "array": "26feba2f8d4df363",
         "dtype": "|u1",
         "shape": [
          69,
-         113,
+         112,
          3
         ],
-        "sha256": "9b62ccb04ad27b3d7fb6d27f6ca663eb4f0c6f975fb4d3b99a45a53aba191bce"
+        "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
        },
        "filter_settings": {
         "blur_kernel": 0,
@@ -1961,24 +2005,24 @@
        }
       },
       "quantized_image": {
-       "array": "ecbebde51c769ea6",
+       "array": "26feba2f8d4df363",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+       "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
       },
       "original_quantized_image": {
-       "array": "ecbebde51c769ea6",
+       "array": "26feba2f8d4df363",
        "dtype": "|u1",
        "shape": [
         69,
-        113,
+        112,
         3
        ],
-       "sha256": "ecbebde51c769ea6453ff71554da327b8999ff33ff69bccfa5cb2f2a418a0be1"
+       "sha256": "26feba2f8d4df363cba43440bdfe70ab8e605355ae04387ff900aabdf55f1a5e"
       },
       "color_palette": [
        {
@@ -1988,18 +2032,8 @@
          64
         ],
         "hex": "#e02e40",
-        "count": 1051,
-        "percentage": 29.95
-       },
-       {
-        "color": [
-         75,
-         84,
-         189
-        ],
-        "hex": "#4b54bd",
-        "count": 612,
-        "percentage": 17.44
+        "count": 1087,
+        "percentage": 33.68
        },
        {
         "color": [
@@ -2008,8 +2042,18 @@
          117
         ],
         "hex": "#91a175",
-        "count": 610,
-        "percentage": 17.38
+        "count": 633,
+        "percentage": 19.62
+       },
+       {
+        "color": [
+         75,
+         84,
+         189
+        ],
+        "hex": "#4b54bd",
+        "count": 615,
+        "percentage": 19.06
        },
        {
         "color": [
@@ -2018,8 +2062,8 @@
          60
         ],
         "hex": "#fcdd3c",
-        "count": 501,
-        "percentage": 14.28
+        "count": 506,
+        "percentage": 15.68
        },
        {
         "color": [
@@ -2028,128 +2072,8 @@
          151
         ],
         "hex": "#794397",
-        "count": 364,
-        "percentage": 10.37
-       },
-       {
-        "color": [
-         129,
-         64,
-         145
-        ],
-        "hex": "#814091",
-        "count": 187,
-        "percentage": 5.33
-       },
-       {
-        "color": [
-         192,
-         41,
-         93
-        ],
-        "hex": "#c0295d",
-        "count": 46,
-        "percentage": 1.31
-       },
-       {
-        "color": [
-         131,
-         135,
-         132
-        ],
-        "hex": "#838784",
-        "count": 39,
-        "percentage": 1.11
-       },
-       {
-        "color": [
-         183,
-         44,
-         100
-        ],
-        "hex": "#b72c64",
-        "count": 29,
-        "percentage": 0.83
-       },
-       {
-        "color": [
-         112,
-         70,
-         159
-        ],
-        "hex": "#70469f",
-        "count": 21,
-        "percentage": 0.6
-       },
-       {
-        "color": [
-         176,
-         47,
-         106
-        ],
-        "hex": "#b02f6a",
-        "count": 19,
-        "percentage": 0.54
-       },
-       {
-        "color": [
-         183,
-         147,
-         85
-        ],
-        "hex": "#b79355",
-        "count": 8,
-        "percentage": 0.23
-       },
-       {
-        "color": [
-         96,
-         76,
-         172
-        ],
-        "hex": "#604cac",
-        "count": 6,
-        "percentage": 0.17
-       },
-       {
-        "color": [
-         142,
-         59,
-         134
-        ],
-        "hex": "#8e3b86",
-        "count": 6,
-        "percentage": 0.17
-       },
-       {
-        "color": [
-         176,
-         102,
-         98
-        ],
-        "hex": "#b06662",
-        "count": 6,
-        "percentage": 0.17
-       },
-       {
-        "color": [
-         131,
-         80,
-         140
-        ],
-        "hex": "#83508c",
-        "count": 2,
-        "percentage": 0.06
-       },
-       {
-        "color": [
-         165,
-         97,
-         108
-        ],
-        "hex": "#a5616c",
-        "count": 2,
-        "percentage": 0.06
+        "count": 386,
+        "percentage": 11.96
        }
       ]
      }
@@ -2159,16 +2083,16 @@
     "step": "P06",
     "changed": {
      "display_image": {
-      "array": "e9c6b860e651db8e",
+      "array": "9c04f76cec458a53",
       "dtype": "|u1",
       "shape": [
        69,
-       113,
+       112,
        4
       ],
-      "sha256": "e9c6b860e651db8ee2ed7bbbeac08e7d3fe8e3fee36164de83bb5f09d2426403"
+      "sha256": "9c04f76cec458a53aeb1b1a85161501b604541924462213789daee276aafdec1"
      },
-     "status_msg": "[OK] Preview (113x69px, 17 colors) | Click image to place loop"
+     "status_msg": "[OK] Preview (112x69px, 5 colors) | Click image to place loop"
     }
    }
   ]

@@ -213,9 +213,12 @@ describe("embedding in generated files", () => {
     const large = new Uint8Array(3 * 1024 * 1024);
     for (let at = 0, value = 1; at < large.length; at += 1) large[at] = (value = (value * 48271) % 2147483647) >> 8;
     const tile = await embedProjectBytesIn3mf(emptyEntriesZip(1), large);
-    const tiles = Buffer.from(await embedProjectBytesIn3mf(emptyEntriesZip(1), tile)).toString("latin1")
-      .replaceAll("project.lum", "project.3mf");
-    const source = new Uint8Array(Buffer.from(tiles, "latin1"));
+    const tiles = Buffer.from(await embedProjectBytesIn3mf(emptyEntriesZip(1), tile));
+    // Rename the member in both of its headers. Its content can contain the same name.
+    const central = tiles.lastIndexOf("Metadata/Lumina/project.lum");
+    const local = tiles.readUInt32LE(central - 46 + 42) + 30;
+    for (const at of [central, local]) expect(tiles.write("Metadata/Lumina/project.3mf", at, "latin1")).toBe(27);
+    const source = new Uint8Array(tiles);
     const path = await writeFile(source, ".zip");
     const project = large.slice(1);
     const result = await embedProjectInGeneratedFile(path, project);

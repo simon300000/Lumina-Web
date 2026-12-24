@@ -17,13 +17,14 @@
  *   a member with a bad CRC is rejected here with BadZipFile.
  */
 import { LUTMetadata, getSourceKind } from "../../config/lut_metadata";
-import { PyTypeError, UnicodeEncodeError, ValueError } from "../../engine/errors";
+import { BadZipFile, PyTypeError, UnicodeEncodeError, ValueError } from "../../engine/errors";
 import { readFileBytes } from "../../engine/storage";
 import { type NpyArray, NpzFile, npLoad, readNpyArrayHeader, readNpyMagic, saveNpy, saveNpz } from "../../lib/npy";
 import { pyBool, pyIterate, pyStr, pyTypeName } from "../../lib/py_builtins";
 import { pyJsonDumps } from "../../lib/python_json";
 import { decodeUtf8 } from "../../lib/utf8";
 import { ZipReader, writeZip } from "../../lib/zip";
+import { ZipBudgetError, preflightZipDirectory } from "../zip_budget";
 import { LUTManager } from "../../utils/lut_manager";
 import { lutJsonLoads, lutMsgpackDumps, lutMsgpackLoads } from "../lut_payload";
 import { nativeFileExists, nativeOpenCV, readNativeFile } from "../native_reference";
@@ -32,6 +33,7 @@ import { pyEq } from "./schema";
 import { TempDirectory } from "./temp_directory";
 
 export const MAX_DEPENDENCY_BYTES = 512 * 1024 * 1024;
+const MAX_ENTRIES = 256;
 const PATH_FIELDS = ["native_model_package_path", "native_stage_model_path", "native_recipe_path"] as const;
 const DEPENDENCY_SUFFIXES = new Set([".json", ".msgpack", ".npz", ".npy"]);
 const SOURCE_HEADER = '{"format":"lumina-lut-source","version":1}';
@@ -230,6 +232,12 @@ export async function unpackLutSource(data: Uint8Array, directory: TempDirectory
   if (data.length > MAX_DEPENDENCY_BYTES) throw new ValueError("LUT source exceeds the project resource limit");
   // PR606 used direct NPZ snapshots. Convert those through the same loader, dropping machine paths before exposing
   // the resource to a new session.
+  try {
+    await preflightZipDirectory(data as Uint8Array<ArrayBuffer>, MAX_ENTRIES);
+  } catch (exc) {
+    if (exc instanceof ZipBudgetError) throw new ValueError("Invalid LUT resource entries", { cause: exc });
+    if (!(exc instanceof BadZipFile)) throw exc; // ZipReader reports it like the original
+  }
   const archive = new ZipReader(data);
   const namelist = archive.entries.map((entry) => entry.name);
   const isLegacy = !namelist.includes("source.json") && namelist.includes("rgb.npy");
@@ -244,7 +252,7 @@ export async function unpackLutSource(data: Uint8Array, directory: TempDirectory
     return saveSnapshotNpz(directory, "lut.npz", rgb, stacks, metadata);
   }
   const infos = archive.entries;
-  if (infos.length > 256 || new Set(infos.map((info) => info.name)).size !== infos.length) {
+  if (infos.length > MAX_ENTRIES || new Set(infos.map((info) => info.name)).size !== infos.length) {
     throw new ValueError("Invalid LUT resource entries");
   }
   if (infos.reduce((total, info) => total + info.size, 0) > MAX_DEPENDENCY_BYTES) {

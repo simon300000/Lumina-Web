@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/heightmap_loader.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/heightmap_loader.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -71,11 +71,12 @@ export function toGrayscale(cv: OpenCV, image: ImageArray<NumberArray>): ImageAr
   return { data, height, width, channels: 1 };
 }
 
+/** `_resize_to_target()`: linear resize to the given pixels. */
 export function resizeToTarget(cv: OpenCV, grayscale: ImageArray, targetW: number, targetH: number): ImageArray {
   return cv.resize(grayscale, [targetW, targetH]);
 }
 
-/** base + (gray / 255) * (max - base), where the scalars are converted to float32 as in NumPy. */
+/** `_map_grayscale_to_height()`: base + (gray / 255) * (max - base), where the scalars are converted to float32 as in NumPy. */
 export function mapGrayscaleToHeight(
   grayscale: ArrayLike<number>, maxReliefHeight: number, baseThickness: number,
 ): Float32Array {
@@ -84,17 +85,25 @@ export function mapGrayscaleToHeight(
   return Float32Array.from(grayscale, (gray) => base + Math.fround(Math.fround(gray / 255) * span));
 }
 
-/** Warn when the aspect ratio of the heightmap differs by more than 20%. */
+/**
+ * `_check_aspect_ratio()`: warn when the aspect ratios differ by more than `maxDeviation`. Without it, the limit is
+ * 20% with the original floating-point boundary. With it, whole pixel grids are compared without rounding.
+ */
 export function checkAspectRatio(
   heightmapW: number, heightmapH: number, targetW: number, targetH: number,
+  { maxDeviation = null }: { maxDeviation?: number | null } = {},
 ): string | null {
   if (heightmapH === 0 || targetH === 0) {
     return "[WARNING] ⚠️ Invalid dimensions: height cannot be zero for aspect-ratio check.";
   }
+  if (targetW === 0) {
+    throw new ZeroDivisionError(maxDeviation === null ? "float division by zero" : "division by zero");
+  }
   const ratio = targetW / targetH;
-  if (ratio === 0) throw new ZeroDivisionError("float division by zero");
-  const deviation = Math.abs(heightmapW / heightmapH - ratio) / ratio;
-  if (deviation <= 0.2) return null;
+  const deviation = maxDeviation === null
+    ? Math.abs(heightmapW / heightmapH - ratio) / ratio
+    : Math.abs(heightmapW * targetH - targetW * heightmapH) / (targetW * heightmapH);
+  if (deviation <= (maxDeviation ?? 0.2)) return null;
   return `⚠️ Aspect ratio deviation is ${formatPercent(deviation)}; this may distort relief details ` +
     `(heightmap: ${heightmapW}x${heightmapH}, target: ${targetW}x${targetH}).`;
 }

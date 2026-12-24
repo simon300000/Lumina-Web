@@ -9,8 +9,8 @@ read only here) as the materials root. Writes tests/fixtures/material_archive_va
 
 Rules for the comparison (written before the Web results were seen; level E):
   - the outcome ("error" or "validated") and the value of every ctx key that the call adds or changes here are
-    equal in the Web ctx; the loaded MaterialParams list (_material_params) is compared by directory_name, name
-    and material_type; timing keys (_hifi_timings, _preview_timings) by their key names only;
+    equal in the Web ctx; the loaded MaterialParams list (_material_params) is compared by directory_name, name,
+    material_type and backing_only; timing keys (_hifi_timings, _preview_timings) by their key names only;
   - branch: the records of the logger passed in, at DEBUG and above, are equal: level, message and the extra
     fields, in order. S01/P01 log through their module loggers, whose DEBUG records the Web logger does not emit
     (its minimum level is INFO): only the WARNING records are compared there.
@@ -55,7 +55,7 @@ def plain(value: Any) -> Any:
         return {k: plain(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
         if value and all(hasattr(item, "E") and hasattr(item, "directory_name") for item in value):
-            return {"$materials": [[p.directory_name, p.name, p.material_type] for p in value]}
+            return {"$materials": [[p.directory_name, p.name, p.material_type, p.backing_only] for p in value]}
         return [plain(v) for v in value]
     return value
 
@@ -116,7 +116,26 @@ BRANCH_CASES: list[tuple[str, dict[str, Any]]] = [
     ("grid_list", {**BASE, "material_grid_resolution": [64]}),
     ("materials_dir", {**BASE, "materials_dir": "materials"}),
     ("white_second", {"selected_materials": ["PLA Red", "PLA White"]}),
+    ("backing", {**BASE, "material_backing_material_dir_name": "custom params"}),
+    ("backing_dynamic", {**BASE, "material_backing_material_dir_name": "custom params", "material_dynamic_layer_count_enabled": True}),
+    ("backing_selected", {**BASE, "material_backing_material_dir_name": "PLA Red"}),
+    ("backing_missing", {**BASE, "material_backing_material_dir_name": "missing dir"}),
+    ("revisions", {**BASE, "selected_material_revisions": "captured"}),
+    ("revisions_empty", {**BASE, "selected_material_revisions": []}),
+    ("revisions_changed", {**BASE, "selected_material_revisions": "changed"}),
+    ("revisions_count", {**BASE, "selected_material_revisions": "captured", "material_backing_material_dir_name": "custom params"}),
 ]
+REVISIONS = "selected_material_revisions"
+
+
+def saved_revisions(kind: str) -> list[dict[str, Any]]:
+    """The revisions that a preview of BASE saves; "changed": the second archive had other content."""
+    materials = synthesis.load_multiple_materials(BASE["selected_materials"], materials_dir=str(MATERIALS))
+    saved = synthesis.capture_locked_material_revisions(materials)
+    if kind == "changed":
+        saved[1]["content_hash"] = "0" * 64
+    return saved
+
 
 STAGE_CTX = {
     "image_path": "picture.png", "lut_path": None, "color_mode": "4-Color (RYBW)", "modeling_mode": "high-fidelity",
@@ -135,6 +154,9 @@ def main() -> None:
     synthesis.MATERIALS_DIR = str(MATERIALS)
     provider.MATERIALS_DIR = str(MATERIALS)
     cases: list[dict[str, Any]] = []
+    for _name, ctx in BRANCH_CASES:
+        if isinstance(ctx.get(REVISIONS), str):
+            ctx[REVISIONS] = saved_revisions(ctx[REVISIONS])
     for name, ctx in BRANCH_CASES:
         if ctx.get("materials_dir") == "materials":
             ctx = {**ctx, "materials_dir": str(MATERIALS)}

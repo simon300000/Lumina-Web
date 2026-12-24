@@ -2,15 +2,28 @@
 // Run with `upstream/frontend` as the working directory (see package.json): the upstream config reads
 // its package.json from there and Tailwind scans that directory for class names.
 import { join } from "node:path";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, type Plugin, type Rollup } from "vite";
 import upstream from "../upstream/frontend/vite.config";
-import { REPO_DIR, computeEntryPlugin, entryPlugin, sitePlugin } from "./vite-plugins";
+import { REPO_DIR, computeEntryPlugin, entryChunksPlugin, entryPlugin, sitePlugin } from "./vite-plugins";
 import { overridesPlugin } from "./vite-overrides";
+
+const upstreamOutput = upstream.build!.rollupOptions!.output as Rollup.OutputOptions;
+const upstreamChunks = upstreamOutput.manualChunks as Rollup.GetManualChunk;
+
+/**
+ * The chunks of upstream, except that axios and Vite's preload function are not in the same chunk as upstream code.
+ * Our entry imports both, and would otherwise run `api/client.ts` before `bootstrap.ts` installs the axios adapter.
+ */
+const manualChunks: Rollup.GetManualChunk = (id, meta) => {
+  if (id.includes("vite/preload-helper")) return "vite-preload";
+  if (id.includes("/node_modules/axios/")) return "vendor-axios";
+  return upstreamChunks(id, meta);
+};
 
 export default defineConfig({
   ...upstream,
   root: join(REPO_DIR, "upstream/frontend"),
-  plugins: [entryPlugin(), computeEntryPlugin(), overridesPlugin(), ...(upstream.plugins as Plugin[]),
+  plugins: [entryPlugin(), computeEntryPlugin(), overridesPlugin(), entryChunksPlugin(), ...(upstream.plugins as Plugin[]),
     sitePlugin()],
   define: {
     ...upstream.define,
@@ -39,6 +52,10 @@ export default defineConfig({
     fs: { allow: [REPO_DIR] },
   },
   build: {
+    ...upstream.build,
+    // Upstream's desktop packager copies the public files (fonts) itself.
+    copyPublicDir: true,
+    rollupOptions: { ...upstream.build!.rollupOptions, output: { ...upstreamOutput, manualChunks } },
     outDir: process.env.LUMINA_OUT_DIR ?? join(REPO_DIR, "dist"),
     emptyOutDir: true,
     target: "es2022",

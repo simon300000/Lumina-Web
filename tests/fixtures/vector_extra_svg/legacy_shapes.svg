@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:lumina-web-test" viewBox="0 0 40 20">
+  <!-- svg-core rejects the unknown element, so the legacy parser draws this file. -->
+  <x:note/>
+  <path d="M0 0H20V20H0Z M5 5V15H15V5Z" fill="#d22630"/><path d="M20 0H40V20H20Z" fill="#124ebe"/><circle cx="30" cy="10" r="5" fill="#d22630"/>
+</svg>

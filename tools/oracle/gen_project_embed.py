@@ -296,6 +296,14 @@ FIELDS = [
     (info(RELS), RELS_XML), (info("zip64.bin", file_size=1), b"z" * 100),
 ]
 embed_case("fields", build(FIELDS, comment=b"archive \xff comment"))
+RULES = [
+    *((info(name), b"abc" * 9) for name in ("a.png", "b.JPG", "c.jpeg", "d.webp", "e.gif", "f.zip", "g.LUM", "dir.png/h",
+                                           ".png", "a/.png", "..png", "i.png.", "i.png ", "j.png.bin")),
+    (info("small stored", method=0), b"a" * (16 * 1024 - 1)), (info("large stored", method=0), b"a" * 16 * 1024),
+    (info("small deflated"), b"a"), (info("large.png", method=0), b"a" * 20_000), (info("large deflated.png"), b"a" * 20_000),
+    (info("deflated directory/"), b""),
+]
+embed_case("compression rules", build(RULES))
 embed_case("data descriptors", build(FIELDS, unseekable=True))
 embed_case("empty archive", build([]))
 embed_case("no XML parts", build([(info("a"), b"a")]), b"")
@@ -511,6 +519,7 @@ generated_case("tiles", ".zip", build(tiles, comment=b"outer"))
 generated_case("tiles with data descriptors", ".ZIP", build(tiles, unseekable=True))
 generated_case("same tile name twice", ".zip", build([(info("a.3mf"), tile), (info("a.3mf"), other)]))
 generated_case("declared tile size above 2 GiB", ".zip", patch_central(build([(info("a.3mf"), tile)]), 0, 24, "L", 3_000_000_000))
+generated_case("compression rules", ".zip", build([*RULES[:-1], (info("b.3mf", method=0), build(RULES)), (info("b/c.3MF"), tile)]))
 generated_case("no 3MF", ".zip", build([(info("a.txt"), b"a")], comment=b"c"))
 generated_case("empty ZIP", ".zip", build([]))
 generated_case("other suffix", ".obj", b"data")

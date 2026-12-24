@@ -140,11 +140,11 @@
      "layer_count": 5,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.09359254201990552,
+     "elapsed_seconds": 0.1112816659733653,
      "unique_color_count": 12,
      "mean_delta_e": 33.20768673283898,
      "max_delta_e": 50.3278400824037,
-     "palette_hash": "5c934034c39149c7ad9513c99af7fd0e",
+     "palette_hash": "ae5a80e3fe71406bb9b78001c790f84b",
      "requested_grid_resolution": 64,
      "grid_resolution": 64,
      "grid_fallback_used": false,
@@ -159,7 +159,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.13680379200377502
+     "p03_s": 0.27169191697612405
     }
    }
   },
@@ -292,7 +292,7 @@
      "layer_count": 5,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.0005964999727439135,
+     "elapsed_seconds": 0.0006642499938607216,
      "unique_color_count": 10,
      "mean_delta_e": 11.305836716463126,
      "max_delta_e": 26.162639917545384,
@@ -311,7 +311,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.01067891699494794
+     "p03_s": 0.012722500134259462
     }
    }
   },
@@ -444,11 +444,11 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.020649208017857745,
+     "elapsed_seconds": 0.024321916978806257,
      "unique_color_count": 6,
      "mean_delta_e": 16.19471514434621,
      "max_delta_e": 41.0693986343669,
-     "palette_hash": "dcab75bec7914d8ea721ca4a03c7612c",
+     "palette_hash": "221a6a37b283433c83266bb0a3c075fc",
      "requested_grid_resolution": 64,
      "grid_resolution": 64,
      "grid_fallback_used": false,
@@ -466,7 +466,7 @@
       "max_delta_e_before": 41.0693986343669,
       "mean_delta_e_after": 16.19471514434621,
       "max_delta_e_after": 41.0693986343669,
-      "elapsed_seconds": 0.0005440829845611006
+      "elapsed_seconds": 0.0006050840020179749
      }
     },
     "mode_info": {
@@ -474,7 +474,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.022363875003065914
+     "p03_s": 0.0262039159424603
     }
    }
   },
@@ -605,11 +605,11 @@
      "layer_count": 11,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.08553066698368639,
+     "elapsed_seconds": 0.004319750238209963,
      "unique_color_count": 4,
      "mean_delta_e": 21.44695805370224,
      "max_delta_e": 45.09984942588707,
-     "palette_hash": "448f6e34702f4610a4d79a1fcebef02f",
+     "palette_hash": "60bad9adfc6e4e5e871f6cd93b2a63d4",
      "requested_grid_resolution": 64,
      "grid_resolution": 64,
      "grid_fallback_used": false,
@@ -627,7 +627,7 @@
       "max_delta_e_before": 45.09984942588707,
       "mean_delta_e_after": 21.44695805370224,
       "max_delta_e_after": 45.09984942588707,
-      "elapsed_seconds": 0.003850042005069554
+      "elapsed_seconds": 0.0015765423886477947
      }
     },
     "mode_info": {
@@ -635,7 +635,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.09448970798985101
+     "p03_s": 0.012610875070095062
     }
    }
   },
@@ -765,7 +765,7 @@
      "layer_count": 5,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 3.6660057958215475e-06,
+     "elapsed_seconds": 2.4996697902679443e-06,
      "unique_color_count": 0,
      "mean_delta_e": 0.0,
      "max_delta_e": 0.0,
@@ -784,7 +784,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.002374375006183982
+     "p03_s": 0.0012773331254720688
     }
    }
   },
@@ -839,7 +839,7 @@
      "array": "svg_shapes_m3n5/20",
      "dtype": "uint8",
      "shape": [
-      28,
+      27,
       45,
       3
      ]
@@ -848,7 +848,7 @@
      "array": "svg_shapes_m3n5/21",
      "dtype": "int32",
      "shape": [
-      28,
+      27,
       45,
       5
      ]
@@ -857,7 +857,7 @@
      "array": "svg_shapes_m3n5/20",
      "dtype": "uint8",
      "shape": [
-      28,
+      27,
       45,
       3
      ]
@@ -866,7 +866,7 @@
      "array": "svg_shapes_m3n5/20",
      "dtype": "uint8",
      "shape": [
-      28,
+      27,
       45,
       3
      ]
@@ -875,7 +875,7 @@
      "array": "svg_shapes_m3n5/21",
      "dtype": "int32",
      "shape": [
-      28,
+      27,
       45,
       5
      ]
@@ -884,19 +884,19 @@
      "array": "svg_shapes_m3n5/22",
      "dtype": "bool",
      "shape": [
-      28,
+      27,
       45
      ]
     },
     "target_w": 45,
-    "target_h": 28,
+    "target_h": 27,
     "pixel_scale": 0.26666666666666666,
     "debug_data": null,
     "quantized_image": {
      "array": "svg_shapes_m3n5/23",
      "dtype": "uint8",
      "shape": [
-      28,
+      27,
       45,
       3
      ]
@@ -905,7 +905,7 @@
      "array": "svg_shapes_m3n5/23",
      "dtype": "uint8",
      "shape": [
-      28,
+      27,
       45,
       3
      ]
@@ -916,11 +916,11 @@
      "layer_count": 5,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.008534499997040257,
-     "unique_color_count": 32,
-     "mean_delta_e": 44.88982489294452,
-     "max_delta_e": 85.70399354339844,
-     "palette_hash": "795cff65b2a74085af6a1f2c35768ccb",
+     "elapsed_seconds": 0.003457124810665846,
+     "unique_color_count": 5,
+     "mean_delta_e": 43.4439000325649,
+     "max_delta_e": 85.11813013641104,
+     "palette_hash": "7a0c1ce520194d228daa5975456e7cd9",
      "requested_grid_resolution": 64,
      "grid_resolution": 64,
      "grid_fallback_used": false,
@@ -935,7 +935,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.08778433399857022
+     "p03_s": 0.12727991677820683
     }
    }
   },
@@ -1065,11 +1065,11 @@
      "layer_count": 5,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.02825162501540035,
+     "elapsed_seconds": 0.07204504171386361,
      "unique_color_count": 2,
      "mean_delta_e": 45.79921044847628,
      "max_delta_e": 85.11813013641104,
-     "palette_hash": "e69f1393694245c5979efaa6e7512859",
+     "palette_hash": "2c4def5d44894a67a46313bff022ce0d",
      "requested_grid_resolution": 64,
      "grid_resolution": 64,
      "grid_fallback_used": false,
@@ -1084,7 +1084,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.13271979099954478
+     "p03_s": 0.13876291690394282
     }
    }
   },
@@ -1236,7 +1236,7 @@
      "layer_count": 5,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.0004787500074598938,
+     "elapsed_seconds": 0.0006368751637637615,
      "unique_color_count": 10,
      "mean_delta_e": 11.305836716463126,
      "max_delta_e": 26.162639917545384,
@@ -1255,7 +1255,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.004252209007972851
+     "p03_s": 0.009429624769836664
     }
    }
   },
@@ -1403,11 +1403,11 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.07339499998488463,
+     "elapsed_seconds": 0.016068916767835617,
      "unique_color_count": 6,
      "mean_delta_e": 16.19471514434621,
      "max_delta_e": 41.0693986343669,
-     "palette_hash": "785bfc76756346a9bd164970051fcc06",
+     "palette_hash": "9cb503dde7414714adbd2f287fcd0419",
      "requested_grid_resolution": 64,
      "grid_resolution": 64,
      "grid_fallback_used": false,
@@ -1425,7 +1425,7 @@
       "max_delta_e_before": 41.0693986343669,
       "mean_delta_e_after": 16.19471514434621,
       "max_delta_e_after": 41.0693986343669,
-      "elapsed_seconds": 0.0004844169889111072
+      "elapsed_seconds": 0.0005352078005671501
      }
     },
     "mode_info": {
@@ -1433,7 +1433,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.12191179199726321
+     "p03_s": 0.022850791923701763
     }
    }
   },
@@ -1579,11 +1579,11 @@
      "layer_count": 11,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.018279499985510483,
+     "elapsed_seconds": 0.014151290990412235,
      "unique_color_count": 4,
      "mean_delta_e": 21.44695805370224,
      "max_delta_e": 45.09984942588707,
-     "palette_hash": "1d3e8a5acc1f4021b0026aa406f674c7",
+     "palette_hash": "dfd6a652642c43d6a54f061efeda3e12",
      "requested_grid_resolution": 64,
      "grid_resolution": 64,
      "grid_fallback_used": false,
@@ -1601,7 +1601,7 @@
       "max_delta_e_before": 45.09984942588707,
       "mean_delta_e_after": 21.44695805370224,
       "max_delta_e_after": 45.09984942588707,
-      "elapsed_seconds": 0.0015581670159008354
+      "elapsed_seconds": 0.002904000226408243
      }
     },
     "mode_info": {
@@ -1609,7 +1609,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.02744037500815466
+     "p03_s": 0.0892808330245316
     }
    }
   }
@@ -1761,11 +1761,11 @@
      "layer_count": 6,
      "layer_height_mm": 0.08,
      "substrate": "white",
-     "elapsed_seconds": 0.003910125000402331,
+     "elapsed_seconds": 0.014622332993894815,
      "unique_color_count": 6,
      "mean_delta_e": 16.19471514434621,
      "max_delta_e": 41.0693986343669,
-     "palette_hash": "41c6ddda30ec48948a9b7020284e1d5f",
+     "palette_hash": "d3de246c210b48f5860a1b1c6be740d7",
      "requested_grid_resolution": 64,
      "grid_resolution": 64,
      "grid_fallback_used": false,
@@ -1783,7 +1783,7 @@
       "max_delta_e_before": 41.0693986343669,
       "mean_delta_e_after": 16.19471514434621,
       "max_delta_e_after": 41.0693986343669,
-      "elapsed_seconds": 0.00043766701128333807
+      "elapsed_seconds": 0.0004769586957991123
      }
     },
     "mode_info": {
@@ -1791,7 +1791,7 @@
      "lut_match_mode": "material_archive"
     },
     "_preview_timings": {
-     "p03_s": 0.005425290990388021
+     "p03_s": 0.01631091581657529
     }
    }
   },
@@ -1881,7 +1881,7 @@
     "debug_data": null,
     "lut_match_info": null,
     "_hifi_timings": {
-     "image_proc_s": 0.0002483749995008111
+     "image_proc_s": 0.00024399999529123306
     }
    }
   }
@@ -2069,7 +2069,7 @@
      ]
     },
     "_hifi_timings": {
-     "color_replace_s": 0.007240291975904256
+     "color_replace_s": 0.0035500000230968
     }
    }
   }
