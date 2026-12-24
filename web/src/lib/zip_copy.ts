@@ -479,7 +479,10 @@ export class ZipTarget {
   private offset = 0;
   private readonly infos: ZipInfo[] = [];
 
-  constructor(private readonly sink: (chunk: Bytes) => void | Promise<void>) {}
+  /** `level` is `compresslevel`: 1 is fast, 6 is zlib's default. */
+  constructor(
+    private readonly sink: (chunk: Bytes) => void | Promise<void>, private readonly level: 1 | 6 = 6,
+  ) {}
 
   private async put(chunk: Bytes): Promise<void> {
     await this.sink(chunk);
@@ -501,7 +504,7 @@ export class ZipTarget {
     };
     const spool = new Spool();
     try {
-      const deflate = new Deflate({ level: 6 }, (chunk) => spool.add(chunk as Bytes));
+      const deflate = new Deflate({ level: this.level }, (chunk) => spool.add(chunk as Bytes));
       for await (const part of parts) {
         info.crc = crc32(part, info.crc);
         info.fileSize += part.length;
