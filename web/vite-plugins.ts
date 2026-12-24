@@ -329,6 +329,11 @@ export function sitePlugin(): Plugin {
         if (contentVersion(copies) !== id) throw new Error(`${base}: the copied files do not match their version`);
       }
       for (const file of listFiles(PUBLIC_DIR)) writeFileSync(join(outDir, relative(PUBLIC_DIR, file)), readFileSync(file));
+      // Vite publishes all files that a `new URL` with a template can match, so a small mistake publishes upstream/.
+      const python = listFiles(outDir).filter((file) => file.endsWith(".py"));
+      if (python.length > 0) {
+        throw new Error(`The site contains ${python.length} Python files, such as ${relative(outDir, python[0])}`);
+      }
       const onDemand = new Set([...published].filter(([, file]) => file.onDemand).map(([url]) => url));
       const files: AppManifest["files"] = {};
       for (const file of listFiles(outDir)) {
