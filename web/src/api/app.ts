@@ -144,7 +144,11 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
   return { ok: true };
 });
 
-/** Routers in upstream's order. Routes are matched from top to bottom. */
+/**
+ * Routers in upstream's order. Routes are matched from top to bottom. A new router file exports `router` and gets
+ * one line here, at its place in `create_app()`. Routes below /api/convert are included by
+ * `routers/converter/index.ts` instead. Upstream's library router (after `converterRouter`) is not ported.
+ */
 const ROUTERS: APIRouter[] = [
   converterRouter,
   projectsRouter,

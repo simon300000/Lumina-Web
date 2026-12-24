@@ -94,6 +94,15 @@ export const SavedMaterialVerificationHistoryItemResponse = t.model("SavedMateri
   black_detected_orientation: optionalStr(),
 });
 
+const nonBlank = () => t.str().pattern(/\S/);
+
+/** `core/single_stage/measurement.py: BackingVersion`. */
+export const BackingVersion = t.model("BackingVersion", { id: nonBlank(), revision: nonBlank() });
+
+/** `core/single_stage/measurement.py: BackingRef`: the measured backings that a calibration used. */
+export const BackingRef = t.model("BackingRef", { white: BackingVersion, black: BackingVersion });
+export type BackingRef = t.Infer<typeof BackingRef>;
+
 /** Public library row for a saved Stage A material archive. */
 export const SavedMaterialLibraryItemResponse = t.model("SavedMaterialLibraryItemResponse", {
   material_name: t.str(),
@@ -113,6 +122,7 @@ export const SavedMaterialLibraryItemResponse = t.model("SavedMaterialLibraryIte
   layer_height_mm: t.float().nullable().default(null),
   mean_delta_e: t.float().nullable().default(null),
   verification_count: t.int().default(1),
+  backing_ref: BackingRef.nullable().default(null),
   verification_history: t.list(SavedMaterialVerificationHistoryItemResponse).default(() => []),
   usage_total: t.int().default(0),
   usage_by_color_mode: t.dict(t.int()).default(() => ({})),
@@ -186,6 +196,8 @@ export const MaterialSyncStatusResponse = t.model("MaterialSyncStatusResponse", 
   index_state: t.literal("missing", "ready", "invalid"),
   last_sync_at: optionalStr(),
   registries: anyDict(),
+  // Folders that Windows does not let the server read. Always empty here.
+  restricted_directories: strList(),
   installed_count: t.int().default(0),
   installed: t.list(MaterialSyncInstalledEntryResponse).default(() => []),
   local_overrides_count: t.int().default(0),
@@ -242,6 +254,8 @@ export const MaterialRegistryCatalogEntryResponse = t.model("MaterialRegistryCat
   package_sha256: t.str(),
   package_bytes: t.int(),
   card_metadata: t.dict(t.any()).nullable().default(null),
+  /** Calibrator display name, method and time. */
+  calibration_provenance: t.dict(t.any()).nullable().default(null),
 });
 
 export const MaterialRegistryCatalogResponse = t.model("MaterialRegistryCatalogResponse", {

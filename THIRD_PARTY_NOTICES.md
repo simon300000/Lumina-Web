@@ -139,7 +139,7 @@ their sources and SHA-256 are in [web/licenses/SOURCES.json](web/licenses/SOURCE
   Which libraries each module links is taken from the default build settings and still has to be confirmed by
   its owner.
 - **ChromaPrint3D data**: the license is published unchanged from
-  `upstream/native/lumina-svg-core/THIRD_PARTY_LICENSES/ChromaPrint3D.txt`; the data is described in
+  `upstream/assets/native_sources/ChromaPrint3D/LICENSE`; the data is described in
   [upstream/THIRD_PARTY_NOTICES.md](upstream/THIRD_PARTY_NOTICES.md).
 
 Before a public release, the address of the corresponding source and a description of the changes must be added.
