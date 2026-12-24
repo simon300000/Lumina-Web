@@ -1,6 +1,6 @@
 {
  "generator": "gen_rastermesh.py",
- "source": "Upstream e31d78c8 (kernels, mesh and validation: ec3df716) outputs for inputs made by gen_rastermesh.py",
+ "source": "Upstream e31d78c8 (kernels, validation and the tie_order of mesh: ec3df716) outputs for inputs made by gen_rastermesh.py",
  "license": "AGPL-3.0-only",
  "files": {
   "boundary.json": {
@@ -256,12 +256,12 @@
    "sha256": "85acaed9d241d686fe42ea30da503cda2c63a55a6b20bdb63cb472b6db8005a5"
   },
   "mesh.json": {
-   "bytes": 452168,
-   "sha256": "63cbeba379012958850034f8ae2d7a067d5124c78eabd8bd1f65e3901991da53"
+   "bytes": 453242,
+   "sha256": "9fb26e21d767b17941ffa615f472c7eb707bf58ff9485b6c0794cd1dfbbb6256"
   },
   "mesh.npz": {
-   "bytes": 487907,
-   "sha256": "f7b59eebf2a718c1edc8d40245934d646ac8b1d23e59f8d59d44d40219ae5800"
+   "bytes": 488124,
+   "sha256": "d6cef572b36985cea9fd72322cb6dc54e6ce991fc321269da97fbeb87fdf24dd"
   },
   "negative_scale.json": {
    "bytes": 66887,

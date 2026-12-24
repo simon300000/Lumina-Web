@@ -214,6 +214,8 @@ export class LatticeFloat32Audit {
 
 /** Small non-negative grid fields packed into one sortable key, as uint64 or exact float64. */
 export class GridKeys {
+  /** The largest base with 3 * base**4 < 2**64. */
+  static readonly MAX_BASE = 49796;
   readonly values: Float64Array | BigUint64Array;
   private readonly words: Uint32Array | null;
 
@@ -254,6 +256,39 @@ export class GridKeys {
   isEqual(a: number, b: number): boolean {
     if (this.words === null) return this.values[a] === this.values[b];
     return this.words[2 * a] === this.words[2 * b] && this.words[2 * a + 1] === this.words[2 * b + 1];
+  }
+}
+
+/**
+ * Segment keys of grids that are too large for `GridKeys`, in the same order. Upstream e31d78c8 has no limit for
+ * them. Each axis has its own range of keys, and each field only as many values as its dimension of the grid, so
+ * uint64 is enough for every grid that fits in memory (two sides of 140000 cells with 200 layers).
+ */
+export class WideGridKeys {
+  readonly values: BigUint64Array;
+  /** For each axis: the first key, and the number of values of each field after the first. */
+  private readonly ranges: readonly (readonly [bigint, bigint, bigint])[];
+
+  /** `sizes`: more than the largest x, y and z coordinate. */
+  constructor(sizes: readonly [number, number, number], length: number, allocations = new MeshArrays()) {
+    const [x, y, z] = sizes.map(BigInt) as [bigint, bigint, bigint];
+    const volume = x * y * z;
+    if (volume * (x + y + z) - 1n > UINT64_MAX) {
+      throw new ValueError("Layered mesh grid is too large for compact topology keys");
+    }
+    this.ranges = [[0n, z, x], [volume * x, z, y], [volume * (x + y), y, z]];
+    this.values = allocations.create(BigUint64Array, length);
+  }
+
+  /** The fields of `GridKeys.set`: the axis of a segment, its two fixed coordinates, and its ends. */
+  set(index: number, axis: number, firstFixed: number, secondFixed: number, low: number, high: number): void {
+    const [start, second, along] = this.ranges[axis]!;
+    this.values[index] = start +
+      ((BigInt(firstFixed) * second + BigInt(secondFixed)) * along + BigInt(low)) * along + BigInt(high);
+  }
+
+  isEqual(a: number, b: number): boolean {
+    return this.values[a] === this.values[b];
   }
 }
 
@@ -760,11 +795,13 @@ function tokenVertices(
   voxels: ComponentVoxels, allocations: MeshArrays,
 ): Int32Array {
   const tokenCount = segmentEnd.length;
-  let largest = 0;
+  const sizes: [number, number, number] = [0, 0, 0];
   for (let index = 0; index < coordinates.length; index++) {
-    if (coordinates[index] > largest) largest = coordinates[index];
+    if (coordinates[index] >= sizes[index % 3]) sizes[index % 3] = coordinates[index] + 1;
   }
-  const keys = new GridKeys(Math.max(3, largest + 1), tokenCount, allocations);
+  const base = Math.max(3, ...sizes);
+  const keys = base <= GridKeys.MAX_BASE
+    ? new GridKeys(base, tokenCount, allocations) : new WideGridKeys(sizes, tokenCount, allocations);
   for (let segment = 0; segment < tokenCount; segment++) {
     const a = segment * 3;
     const b = segmentEnd[segment] * 3;
