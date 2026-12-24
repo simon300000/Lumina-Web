@@ -122,8 +122,8 @@ export function setVectorBranches(branches: VectorBranches | null): void {
   vectorBranches = branches ?? VECTOR_NOT_PORTED;
 }
 
-export const S01: Step = (ctx) => runS01(ctx);
-export const P01: Step = (ctx) => runP01(ctx);
+export const S01: Step = (ctx, env) => runS01(ctx, { context: env.context });
+export const P01: Step = (ctx, env) => runP01(ctx, { context: env.context });
 
 /** S01 runs on its own, before the check for the vector branch. */
 export const RASTER_STEPS: StepDefinition[] = [

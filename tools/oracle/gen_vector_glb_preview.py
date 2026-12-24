@@ -23,6 +23,7 @@ import os
 import struct
 from pathlib import Path
 
+from gen_vector_branch import svg_path
 from oracle_common import DATA, FIXTURES, ROOT, deterministic, save_json, write_manifest
 
 from api.routers.converter.async_glb import _vector_backing_rgba  # noqa: E402
@@ -34,8 +35,7 @@ from core.pipeline.vector_glb_preview import (  # noqa: E402
 
 OUT = FIXTURES / "vector_glb_preview"
 LUT = FIXTURES / "common" / "luts" / "rybw4.npy"
-SVG = FIXTURES / "common" / "svg"
-CASES = ["basic_shapes", "occlusion", "holes", "mask_pattern", "touching"]
+CASES = ["basic_shapes", "occlusion", "holes", "legacy_shapes", "touching"]
 WORK = DATA / "work"
 
 
@@ -85,7 +85,7 @@ def summarise(tree: dict) -> dict:
 def run_case(name: str) -> dict:
     deterministic()
     image, cache, status = generate_preview_cached(
-        str(SVG / f"{name}.svg"), str(LUT), 60.0, "4-Color (RYBW)", modeling_mode=ModelingMode.VECTOR,
+        str(svg_path(name)), str(LUT), 60.0, "4-Color (RYBW)", modeling_mode=ModelingMode.VECTOR,
         quantize_colors=48,
     )
     case: dict = {"name": name, "preview_status": status, "fallbacks": []}

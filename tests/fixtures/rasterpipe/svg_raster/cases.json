@@ -871,7 +871,7 @@
     "_min_quality_px": 300
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG renderer exceeded the declared pixel budget"
    }
   },
@@ -960,7 +960,7 @@
     "_cache_result": false
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas ratio is required for bounded raster rendering"
    }
   },
@@ -972,7 +972,7 @@
     "_min_quality_px": 300
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas ratio is required for bounded raster rendering"
    }
   },
@@ -987,7 +987,7 @@
     "_cache_result": false
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas ratio is required for bounded raster rendering"
    }
   },
@@ -999,7 +999,7 @@
     "_min_quality_px": 300
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas ratio is required for bounded raster rendering"
    }
   },
@@ -1014,7 +1014,7 @@
     "_cache_result": false
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas ratio is required for bounded raster rendering"
    }
   },
@@ -1026,7 +1026,7 @@
     "_min_quality_px": 300
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas ratio is required for bounded raster rendering"
    }
   },
@@ -1041,7 +1041,7 @@
     "_cache_result": false
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas ratio is required for bounded raster rendering"
    }
   },
@@ -1053,7 +1053,7 @@
     "_min_quality_px": 300
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas ratio is required for bounded raster rendering"
    }
   },
@@ -1068,7 +1068,7 @@
     "_cache_result": false
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas ratio is required for bounded raster rendering"
    }
   },
@@ -1080,7 +1080,7 @@
     "_min_quality_px": 300
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas ratio is required for bounded raster rendering"
    }
   },
@@ -1181,7 +1181,7 @@
     "_max_total_pixels": 1
    },
    "error": {
-    "type": "ValueError",
+    "type": "SvgRasterBudgetError",
     "message": "SVG canvas aspect ratio exceeds the raster pixel budget"
    }
   },
@@ -1197,6 +1197,738 @@
     "shape": [
      1,
      1,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_two_colors.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": true
+   },
+   "result": {
+    "array": "6b1795fdf3614578",
+    "dtype": "|u1",
+    "shape": [
+     200,
+     200,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_two_colors.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": true,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "618e052873127267",
+    "dtype": "|u1",
+    "shape": [
+     200,
+     200,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_two_colors.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": true,
+    "crop_to_content": false,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "618e052873127267",
+    "dtype": "|u1",
+    "shape": [
+     200,
+     200,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_two_colors.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "4069908b7c693c54",
+    "dtype": "|u1",
+    "shape": [
+     200,
+     200,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_two_colors.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "2352feb50a975625",
+    "dtype": "|u1",
+    "shape": [
+     200,
+     200,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_two_colors.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false,
+    "crop_to_content": false,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "2352feb50a975625",
+    "dtype": "|u1",
+    "shape": [
+     200,
+     200,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_thin_lines.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": true
+   },
+   "result": {
+    "array": "cd5c9f509163ab3b",
+    "dtype": "|u1",
+    "shape": [
+     114,
+     162,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_thin_lines.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": true,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "625a3e4d76aff3b6",
+    "dtype": "|u1",
+    "shape": [
+     118,
+     166,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_thin_lines.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": true,
+    "crop_to_content": false,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "7e59e467fcd489eb",
+    "dtype": "|u1",
+    "shape": [
+     200,
+     200,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_thin_lines.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "5ceea5f5ff494871",
+    "dtype": "|u1",
+    "shape": [
+     114,
+     162,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_thin_lines.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "3476a64538b76aa6",
+    "dtype": "|u1",
+    "shape": [
+     117,
+     166,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_thin_lines.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false,
+    "crop_to_content": false,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "87695ae28dd9a66b",
+    "dtype": "|u1",
+    "shape": [
+     200,
+     200,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_padding.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": true
+   },
+   "result": {
+    "array": "2048dfbd2c1d6c04",
+    "dtype": "|u1",
+    "shape": [
+     101,
+     121,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_padding.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": true,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "8ee11eece04f8c47",
+    "dtype": "|u1",
+    "shape": [
+     104,
+     124,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_padding.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": true,
+    "crop_to_content": false,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "22bb216b57c5806a",
+    "dtype": "|u1",
+    "shape": [
+     200,
+     200,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_padding.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "9dd3f8f472efb010",
+    "dtype": "|u1",
+    "shape": [
+     101,
+     121,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_padding.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "876d925565eb610c",
+    "dtype": "|u1",
+    "shape": [
+     104,
+     124,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/crisp_padding.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false,
+    "crop_to_content": false,
+    "_min_quality_px": 1
+   },
+   "result": {
+    "array": "d84d633f29769974",
+    "dtype": "|u1",
+    "shape": [
+     200,
+     200,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/bad_not_svg.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "unknown token at 1:1"
+   }
+  },
+  {
+   "file": "common/svg/bad_truncated.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "the root node was opened but never closed"
+   }
+  },
+  {
+   "file": "common/svg/bad_zero_bytes.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "error": {
+    "type": "ValueError",
+    "message": "`svg_string` is empty or `svg_path` contains empty invalid svg"
+   }
+  },
+  {
+   "file": "common/svg/basic_shapes.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "cb75bf5293ae4e12",
+    "dtype": "|u1",
+    "shape": [
+     69,
+     112,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/clip_path.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "aed445464762bd34",
+    "dtype": "|u1",
+    "shape": [
+     91,
+     85,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/css.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "d9fc18207a3b5b30",
+    "dtype": "|u1",
+    "shape": [
+     55,
+     115,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/empty.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "42b272ee6e373928",
+    "dtype": "|u1",
+    "shape": [
+     120,
+     120,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/gradient.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "3d46c831697bb2f7",
+    "dtype": "|u1",
+    "shape": [
+     109,
+     109,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/holes.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "60bdd64b3a781434",
+    "dtype": "|u1",
+    "shape": [
+     52,
+     112,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/mask_pattern.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "97194bcaf31a4224",
+    "dtype": "|u1",
+    "shape": [
+     60,
+     114,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/nested_viewbox.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "0394ba36da854d35",
+    "dtype": "|u1",
+    "shape": [
+     49,
+     109,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/no_fill.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "42b272ee6e373928",
+    "dtype": "|u1",
+    "shape": [
+     120,
+     120,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/occlusion.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "76587847145ed503",
+    "dtype": "|u1",
+    "shape": [
+     109,
+     109,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/paint_order.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "9a771725c456a4c1",
+    "dtype": "|u1",
+    "shape": [
+     68,
+     98,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/short_arcs.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "fac4c5d7ae7cd11e",
+    "dtype": "|u1",
+    "shape": [
+     78,
+     97,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/strokes.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "426f21b7e922e124",
+    "dtype": "|u1",
+    "shape": [
+     70,
+     103,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/touching.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "7ab64b8e5dccf1a5",
+    "dtype": "|u1",
+    "shape": [
+     105,
+     105,
+     4
+    ]
+   }
+  },
+  {
+   "file": "common/svg/use_transform.svg",
+   "target_width_mm": 12.0,
+   "kwargs": {
+    "pixels_per_mm": 10.0,
+    "anti_alias": false
+   },
+   "result": {
+    "array": "ac0c6770490f3ab7",
+    "dtype": "|u1",
+    "shape": [
+     52,
+     90,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/wide.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 2.0,
+    "crop_to_content": false,
+    "_min_quality_px": 1,
+    "_max_longest_px": 512,
+    "_cache_result": false,
+    "_max_total_pixels": 100,
+    "_strict_target_budget": true
+   },
+   "result": {
+    "array": "e926ccd9307db925",
+    "dtype": "|u1",
+    "shape": [
+     1,
+     40,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/wide.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 2.0,
+    "crop_to_content": false,
+    "_min_quality_px": 1,
+    "_max_longest_px": 512,
+    "_cache_result": false,
+    "_max_total_pixels": 20000,
+    "_strict_target_budget": true
+   },
+   "result": {
+    "array": "e926ccd9307db925",
+    "dtype": "|u1",
+    "shape": [
+     1,
+     40,
+     4
+    ]
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/tall.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 2.0,
+    "crop_to_content": false,
+    "_min_quality_px": 1,
+    "_max_longest_px": 512,
+    "_cache_result": false,
+    "_max_total_pixels": 100,
+    "_strict_target_budget": true
+   },
+   "error": {
+    "type": "SvgRasterBudgetError",
+    "message": "SVG canvas aspect ratio exceeds the raster pixel budget"
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/tall.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 2.0,
+    "crop_to_content": false,
+    "_min_quality_px": 1,
+    "_max_longest_px": 512,
+    "_cache_result": false,
+    "_max_total_pixels": 20000,
+    "_strict_target_budget": true
+   },
+   "error": {
+    "type": "SvgRasterBudgetError",
+    "message": "Requested SVG output dimensions exceed the raster budget"
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/vb_only.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 2.0,
+    "crop_to_content": false,
+    "_min_quality_px": 1,
+    "_max_longest_px": 512,
+    "_cache_result": false,
+    "_max_total_pixels": 100,
+    "_strict_target_budget": true
+   },
+   "error": {
+    "type": "SvgRasterBudgetError",
+    "message": "Requested SVG output dimensions exceed the raster budget"
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/vb_only.svg",
+   "target_width_mm": 20.0,
+   "kwargs": {
+    "pixels_per_mm": 2.0,
+    "crop_to_content": false,
+    "_min_quality_px": 1,
+    "_max_longest_px": 512,
+    "_cache_result": false,
+    "_max_total_pixels": 20000,
+    "_strict_target_budget": true
+   },
+   "result": {
+    "array": "61359b77401b3173",
+    "dtype": "|u1",
+    "shape": [
+     16,
+     40,
      4
     ]
    }

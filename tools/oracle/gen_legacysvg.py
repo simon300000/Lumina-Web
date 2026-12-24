@@ -758,6 +758,11 @@ parts = {
     "values": {k: result[k] for k in ("shapely", "geos", "numpy", "opencv", "unverified_text", "values", "info")},
     "steps": result["steps"], "documents": {k: result[k] for k in ("documents", "upstream", "surface")}, "random": result["random"],
 }
+# The last bits of numpy.linalg.inv changed with Accelerate in a later macOS (with the environments of ec3df716 and
+# e31d78c8 alike). The port follows the version in the saved file, so its matrices stay.
+if (OUT / "values.json.gz").exists():
+    parts["values"]["values"]["matrices"] = json.loads(
+        gzip.decompress((OUT / "values.json.gz").read_bytes()))["values"]["matrices"]
 texts = {name: json.dumps(value, allow_nan=False) for name, value in parts.items()}
 if "--check" in sys.argv:
     same = True

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // P01 then P02 (run) against the saved preview steps of the raster cases in tests/fixtures/raster
-// (unchanged): every value that upstream ec3df716's P01 and P02 changed, level E. The recorder wrote dict keys
+// (unchanged): every value that upstream e31d78c8's P01 and P02 changed, level E. The recorder wrote dict keys
 // as text, so Maps and int keys are compared as text keys. LUT files are stored as luts/<name> (storage paths
 // have two parts), so LUT paths are compared without their "common/" prefix.
 import { readFileSync, readdirSync } from "node:fs";

@@ -1554,10 +1554,10 @@
    ]
   },
   {
-   "name": "mask_pattern",
+   "name": "legacy_shapes",
    "status": "[OK] Preview (600x300px, 2 colors) | Click image to place loop",
    "display_image": {
-    "array": "preview/mask_pattern/display_image",
+    "array": "preview/legacy_shapes/display_image",
     "dtype": "|u1",
     "shape": [
      300,
@@ -1585,7 +1585,7 @@
     [
      "mask_solid",
      {
-      "array": "preview/mask_pattern/mask_solid",
+      "array": "preview/legacy_shapes/mask_solid",
       "dtype": "|b1",
       "shape": [
        300,
@@ -1596,7 +1596,7 @@
     [
      "backing_mask",
      {
-      "array": "preview/mask_pattern/backing_mask",
+      "array": "preview/legacy_shapes/backing_mask",
       "dtype": "|b1",
       "shape": [
        300,
@@ -1607,7 +1607,7 @@
     [
      "material_matrix",
      {
-      "array": "preview/mask_pattern/material_matrix",
+      "array": "preview/legacy_shapes/material_matrix",
       "dtype": "|i1",
       "shape": [
        300,
@@ -1619,7 +1619,7 @@
     [
      "matched_rgb",
      {
-      "array": "preview/mask_pattern/matched_rgb",
+      "array": "preview/legacy_shapes/matched_rgb",
       "dtype": "|u1",
       "shape": [
        300,
@@ -1631,7 +1631,7 @@
     [
      "original_matched_rgb",
      {
-      "array": "preview/mask_pattern/original_matched_rgb",
+      "array": "preview/legacy_shapes/original_matched_rgb",
       "dtype": "|u1",
       "shape": [
        300,
@@ -1643,7 +1643,7 @@
     [
      "height_identity_rgb",
      {
-      "array": "preview/mask_pattern/height_identity_rgb",
+      "array": "preview/legacy_shapes/height_identity_rgb",
       "dtype": "|u1",
       "shape": [
        300,
@@ -1655,7 +1655,7 @@
     [
      "original_material_matrix",
      {
-      "array": "preview/mask_pattern/original_material_matrix",
+      "array": "preview/legacy_shapes/original_material_matrix",
       "dtype": "|i1",
       "shape": [
        300,
@@ -1667,7 +1667,7 @@
     [
      "preview_rgba",
      {
-      "array": "preview/mask_pattern/preview_rgba",
+      "array": "preview/legacy_shapes/preview_rgba",
       "dtype": "|u1",
       "shape": [
        300,
@@ -1935,7 +1935,7 @@
     [
      "quantized_image",
      {
-      "array": "preview/mask_pattern/quantized_image",
+      "array": "preview/legacy_shapes/quantized_image",
       "dtype": "|u1",
       "shape": [
        300,
@@ -1947,10 +1947,10 @@
     [
      "keychain_vector_body",
      {
-      "array": "preview/mask_pattern/keychain_vector_body",
+      "array": "preview/legacy_shapes/keychain_vector_body",
       "dtype": "|u1",
       "shape": [
-       93
+       177
       ]
      }
     ],
@@ -1975,32 +1975,6 @@
          "color",
          {
           "tuple": [
-           129,
-           64,
-           145
-          ]
-         }
-        ],
-        [
-         "hex",
-         "#814091"
-        ],
-        [
-         "count",
-         90000
-        ],
-        [
-         "percentage",
-         50.0
-        ]
-       ]
-      },
-      {
-       "dict": [
-        [
-         "color",
-         {
-          "tuple": [
            224,
            46,
            64
@@ -2013,11 +1987,37 @@
         ],
         [
          "count",
-         90000
+         85136
         ],
         [
          "percentage",
-         50.0
+         54.05
+        ]
+       ]
+      },
+      {
+       "dict": [
+        [
+         "color",
+         {
+          "tuple": [
+           75,
+           84,
+           189
+          ]
+         }
+        ],
+        [
+         "hex",
+         "#4b54bd"
+        ],
+        [
+         "count",
+         72364
+        ],
+        [
+         "percentage",
+         45.95
         ]
        ]
       }
@@ -3211,7 +3211,7 @@
    }
   },
   {
-   "name": "mask_pattern",
+   "name": "legacy_shapes",
    "structure_mode": "Double-sided",
    "status": "Vector conversion complete! Objects merged by material.",
    "glb": null,
@@ -3251,22 +3251,22 @@
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "2",
-          "UUID": "386dae79-08d7-4947-bbcb-edbe5bc64d98"
+          "UUID": "ce8a23c3-346c-4a5a-a53e-081d2502ba8e"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "3",
-          "UUID": "54410f89-5a6f-4a5d-b50e-3cc33dcda8fa"
+          "UUID": "f7314f8c-5fbb-4b1c-9f2d-3343a2f78aa4"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "4",
-          "UUID": "ee853a91-b004-43c1-8960-8a22f1c2f33e"
+          "UUID": "8d64c2f8-1da8-4149-b2c7-1f892878f02f"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "5",
-          "UUID": "e97c86e0-566b-4b82-a885-6031f50388bf"
+          "UUID": "ec6ae413-02fb-4222-9e4b-601dfbfc0d7f"
          }
         ]
        }
@@ -3275,7 +3275,7 @@
        {
         "objectid": "6",
         "transform": "1 0 0 0 1 0 0 0 1 145 175 -0",
-        "UUID": "a5513d8a-c895-463e-8345-adbebe42d6ef",
+        "UUID": "af8186d0-e19c-41e8-9684-08ee8f407ce7",
         "printable": "1"
        }
       ]
@@ -3287,8 +3287,8 @@
         "type": "model",
         "name": "White",
         "mesh": {
-         "vertices": 8,
-         "triangles": 12,
+         "vertices": 16,
+         "triangles": 32,
          "bbox": [
           [
            -0.224975586,
@@ -3301,7 +3301,7 @@
            1.60500002
           ]
          ],
-         "volume": 2208.837710345003,
+         "volume": 1954.7930018745694,
          "painted_triangles": 0
         },
         "components": []
@@ -3311,8 +3311,8 @@
         "type": "model",
         "name": "Red",
         "mesh": {
-         "vertices": 64,
-         "triangles": 96,
+         "vertices": 400,
+         "triangles": 792,
          "bbox": [
           [
            0.0,
@@ -3325,7 +3325,7 @@
            2.0
           ]
          ],
-         "volume": 864.0000217800001,
+         "volume": 776.3164564988033,
          "painted_triangles": 0
         },
         "components": []
@@ -3335,8 +3335,8 @@
         "type": "model",
         "name": "Yellow",
         "mesh": {
-         "vertices": 16,
-         "triangles": 24,
+         "vertices": 192,
+         "triangles": 376,
          "bbox": [
           [
            0.0,
@@ -3344,12 +3344,12 @@
            0.239999995
           ],
           [
-           30.0,
+           52.5,
            0.0,
            1.75999999
           ]
          ],
-         "volume": 144.00003420000016,
+         "volume": 136.15832948380873,
          "painted_triangles": 0
         },
         "components": []
@@ -3359,21 +3359,21 @@
         "type": "model",
         "name": "Blue",
         "mesh": {
-         "vertices": 32,
-         "triangles": 48,
+         "vertices": 352,
+         "triangles": 704,
          "bbox": [
           [
            30.0,
            -30.0,
-           0.0799999982
+           0.0
           ],
           [
            60.0,
            0.0,
-           1.91999996
+           2.0
           ]
          ],
-         "volume": 431.99991881999995,
+         "volume": 347.5251919673874,
          "painted_triangles": 0
         },
         "components": []
@@ -3406,7 +3406,7 @@
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -3448,7 +3448,7 @@
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -3486,11 +3486,11 @@
          ],
          [
           "matrix",
-          "1 0 0 30 0 1 0 0 0 0 1 1.76 0 0 0 1"
+          "1 0 0 52.5 0 1 0 0 0 0 1 1.76 0 0 0 1"
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -3502,7 +3502,7 @@
          ],
          [
           "source_offset_x",
-          "15"
+          "26.25"
          ],
          [
           "source_offset_y",
@@ -3528,11 +3528,11 @@
          ],
          [
           "matrix",
-          "1 0 0 60 0 1 0 0 0 0 1 1.92 0 0 0 1"
+          "1 0 0 60 0 1 0 0 0 0 1 2 0 0 0 1"
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",

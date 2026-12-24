@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** Colors, opacity, visibility and other style values of the legacy SVG parser. */
@@ -50,10 +50,14 @@ export function styleProperty(style: string | null, name: string): string | null
   return resolved;
 }
 
+/** `_SVG_VISIBLE_OPACITY_THRESHOLD` */
+export const VISIBLE_OPACITY_THRESHOLD = 0.01;
+
 /** `_parse_svg_opacity_scalar`: null when it is absent or invalid. */
 export function parseOpacity(raw: string | null): number | null {
-  const value = pyStrip(raw ?? "");
+  let value = pyStrip(raw ?? "");
   if (value === "") return null;
+  if (pyLower(value).endsWith("!important")) value = pyStrip(value.slice(0, -"!important".length));
   let parsed: number;
   try {
     parsed = value.endsWith("%") ? pyFloatFromString(pyStrip(value.slice(0, -1))) / 100 : pyFloatFromString(value);
@@ -94,13 +98,60 @@ export function attributesOf(element: SVGElement): ReadonlyMap<string, string> {
 const bothValues = (element: SVGElement, name: string): (string | null)[] =>
   [valueOf(element, name), attributesOf(element).get(name) ?? null];
 
-/** `_svg_element_opacity`. */
-export function elementOpacity(element: SVGElement): number {
-  for (const raw of bothValues(element, "opacity")) {
+/** The values of a property in the attributes of an element, then in its styles. */
+function* propertyValues(element: SVGElement, name: string): Generator<string | null> {
+  yield* bothValues(element, name);
+  for (const style of bothValues(element, "style")) {
+    for (const [property, value] of declarations(style)) if (property === name) yield value;
+  }
+}
+
+/** `_svg_element_attr_opacity`. */
+function attributeOpacity(element: SVGElement, name: string): number | null {
+  for (const raw of propertyValues(element, name)) {
     const opacity = parseOpacity(raw);
     if (opacity !== null) return opacity;
   }
-  return 1;
+  return null;
+}
+
+/** `_svg_element_opacity`. */
+export const elementOpacity = (element: SVGElement): number => attributeOpacity(element, "opacity") ?? 1;
+
+/** `_svg_color_opacity`: from 0 to 1. */
+const colorOpacity = (color: Color): number | null => color.alpha === null ? null : color.alpha / 255;
+
+/** `_svg_paint_literal_opacity`: the alpha of a fill or stroke as written, or null when it is not a color. */
+function literalOpacity(raw: string): number | null {
+  let text = raw;
+  if (pyLower(text).endsWith("!important")) text = pyStrip(text.slice(0, -"!important".length));
+  const lower = pyLower(text);
+  if (text === "" || lower === "none" || lower.startsWith("url(")) return null;
+  try {
+    return colorOpacity(new Color(text));
+  } catch (error) {
+    if (isVectorHandledError(error)) return null;
+    throw error;
+  }
+}
+
+/** The opacity of a fill or stroke with its element: `_svg_element_opacity() * _svg_paint_opacity()`. */
+export function paintOpacity(element: SVGElement, paint: Color, name: "fill" | "stroke"): number {
+  const color = colorOpacity(paint);
+  const attribute = attributeOpacity(element, `${name}-opacity`);
+  let opacity = color ?? 1;
+  if (attribute !== null) {
+    // The color of svgelements already has this opacity in its alpha, so use the color as written.
+    let literal: number | null = null;
+    for (const raw of propertyValues(element, name)) {
+      const text = pyStrip(raw ?? "");
+      if (text === "") continue;
+      literal = literalOpacity(text);
+      break;
+    }
+    opacity = literal !== null ? literal * attribute : color !== null ? Math.min(color, attribute) : attribute;
+  }
+  return elementOpacity(element) * opacity;
 }
 
 /** `_svg_element_hidden_by_visibility`. */
@@ -128,8 +179,7 @@ export function directFill(raw: string | null): Rgb | null {
   if (value === "" || pyLower(value) === "none") return null;
   try {
     const color = new Color(value);
-    const { alpha } = color;
-    if (alpha !== null && alpha < 0.01) return null;
+    if ((colorOpacity(color) ?? 1) < VISIBLE_OPACITY_THRESHOLD) return null;
     return colorRgb(color);
   } catch (error) {
     if (isVectorHandledError(error)) return null;

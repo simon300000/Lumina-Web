@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/image_processing.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/image_processing.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The LUT data comes from load_lut (lut_loader), which is passed in because LUT files are read
@@ -9,11 +9,13 @@ import { getLogger } from "../api/structured_logging";
 import { PrinterConfig } from "../config/printer_config";
 import { HueAwareColorMatcher } from "./color_matching_hue_aware";
 import { ValueError } from "../engine/errors";
+import { rasterizeCloisonneSvg } from "./cloisonne";
 import type { KDTree } from "../lib/kdtree";
 import type { NpyArray } from "../lib/npy";
 import { openImageAsync } from "../lib/pillow_open";
 import { Image } from "../lib/pillow_image";
 import { unique } from "../lib/np_sort";
+import { pyRoundInt } from "../lib/py_builtins";
 import type { ImageArray } from "../lib/types";
 import type { OpenCV } from "../wasm/opencv";
 import { cleanupIsolatedPixels } from "./isolated_pixel_cleanup";
@@ -141,6 +143,7 @@ export class LuminaImageProcessor {
   readonly auto_dynamic_range: boolean;
   readonly svg_pixels_per_mm: number;
   enable_cleanup = true;
+  enable_cloisonne = false;
   hue_matcher: HueAwareColorMatcher | null = null;
   lastUniqueColors = 0;
   lastPixelSkipCount = 0;
@@ -228,13 +231,14 @@ export class LuminaImageProcessor {
     modelingMode: ModelingMode,
     blurKernel: number,
     smoothSigma: number,
+    targetHeightMm: number | null = null,
   ): Promise<{ image: Image; targetW: number; targetH: number; pixelScale: number; blurKernel: number; smoothSigma: number }> {
     if (file.filename.toLowerCase().endsWith(".svg")) {
       const svgPixelsPerMm = modelingMode === "high-fidelity" ? this.svg_pixels_per_mm : SVG_PIXELS_PER_MM_DEFAULT;
       log.debug("SVG input detected", { event: "svg_input_detected", pixels_per_mm: svgPixelsPerMm, mode: modelingMode });
-      const image = Image.fromArray(
-        await rasterizeSvg(file.filename, targetWidthMm, svgPixelsPerMm, { svgBytes: file.bytes }),
-      );
+      const image = Image.fromArray(this.enable_cloisonne
+        ? await rasterizeCloisonneSvg(file.filename, targetWidthMm, svgPixelsPerMm, { svgBytes: file.bytes })
+        : await rasterizeSvg(file.filename, targetWidthMm, svgPixelsPerMm, { svgBytes: file.bytes, antiAlias: false }));
       log.debug("SVG filters disabled", { event: "svg_filters_disabled", blur_kernel: 0, smooth_sigma: 0 });
       const targetW = image.width;
       const targetH = image.height;
@@ -250,17 +254,19 @@ export class LuminaImageProcessor {
     const dot = name.lastIndexOf(".");
     const extension = dot > 0 && /[^.]/.test(name.slice(0, dot)) ? name.slice(dot) : ".tmp";
     const image = (await openImageAsync(file.bytes, { filename: file.filename, extension })).convert("RGBA");
+    const highFidelity = modelingMode === "high-fidelity";
+    const pixelScale = highFidelity ? 1.0 / 10 : PrinterConfig.NOZZLE_WIDTH;
     let targetW: number;
-    let pixelScale: number;
-    if (modelingMode === "high-fidelity") {
-      targetW = Math.trunc(targetWidthMm * 10);
-      pixelScale = 1.0 / 10;
+    let targetH: number;
+    if (targetHeightMm !== null) {
+      // Tile crops round each source edge independently. Keep the requested physical grid.
+      const pixelsPerMm = highFidelity ? 10 : 1.0 / pixelScale;
+      targetW = Math.max(1, pyRoundInt(targetWidthMm * pixelsPerMm));
+      targetH = Math.max(1, pyRoundInt(targetHeightMm * pixelsPerMm));
     } else {
-      targetW = Math.trunc(targetWidthMm / PrinterConfig.NOZZLE_WIDTH);
-      pixelScale = PrinterConfig.NOZZLE_WIDTH;
+      targetW = Math.max(1, Math.trunc(highFidelity ? targetWidthMm * 10 : targetWidthMm / PrinterConfig.NOZZLE_WIDTH));
+      targetH = Math.max(1, Math.trunc((targetW * image.height) / image.width));
     }
-    targetW = Math.max(1, targetW);
-    const targetH = Math.max(1, Math.trunc((targetW * image.height) / image.width));
     return {
       image: image.resize(targetW, targetH, "NEAREST"), targetW, targetH, pixelScale, blurKernel, smoothSigma,
     };
@@ -370,9 +376,12 @@ export class LuminaImageProcessor {
     quantizeColorCount: number,
     blurKernel = 0,
     smoothSigma = 10,
+    targetHeightMm: number | null = null,
   ): Promise<ProcessResult> {
     const started = performance.now();
-    const loaded = await this.loadAndResizeImage(file, targetWidthMm, modelingMode, blurKernel, smoothSigma);
+    const loaded = await this.loadAndResizeImage(
+      file, targetWidthMm, modelingMode, blurKernel, smoothSigma, targetHeightMm,
+    );
     const { targetW, targetH, pixelScale } = loaded;
     const rgba = loaded.image.toUint8Array();
     const pixels = targetW * targetH;

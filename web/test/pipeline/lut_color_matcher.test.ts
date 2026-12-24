@@ -129,3 +129,15 @@ test("wrapping squares change the selection in the reference data", () => {
     expect(different, c.name).toBeGreaterThan(0);
   }
 });
+
+test("an almost black colour takes the lowest of many equal black rows", () => {
+  // From tests/test_lut_color_matcher_unit.py of upstream e31d78c8: more equal rows than the search returns at first.
+  const rows = Array.from({ length: 200 }, (_, i) => (i % 5 === 1 ? [60 + (i * 7) % 196, 60 + (i * 31) % 196, 60 + (i * 13) % 196] : [0, 0, 0]));
+  rows[0] = [200, 60, 90];
+  const lutRgb = { dtype: "uint8", shape: [200, 3], data: Uint8Array.from(rows.flat()) } as any;
+  const lutLab = rgbToLab(cv, lutRgb);
+  for (const leafsize of [1, 4, 16, 64]) {
+    const { indices } = matchColorsToDb(cv, Uint8Array.of(0, 0, 2), { lutLab, tree: new KDTree(lutLab, leafsize), lutRgb });
+    expect([...indices], String(leafsize)).toEqual([2]);
+  }
+});

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/processing_ops/svg_rasterizer.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/processing_ops/svg_rasterizer.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // SVG -> RGBA with resvg (wasm/resvg.ts, resvg 0.48.1 as in resvg-py 0.5.0). The SVG is a file in storage
@@ -7,15 +7,21 @@
 // happen. A website cannot read system fonts: an SVG with <text> may render differently (a warning is logged).
 
 import { getLogger } from "../../../api/structured_logging";
-import { OSError, OverflowError, ParseError, PyTypeError, ValueError } from "../../../engine/errors";
+import {
+  OSError, OverflowError, ParseError, PyTypeError, ValueError, registerError,
+} from "../../../engine/errors";
 import { readFile } from "../../../engine/storage";
 import { pyFloatFromString, pyRound, pyRoundInt, pyStrip } from "../../../lib/py_builtins";
 import type { ImageArray } from "../../../lib/types";
 import { parseXml } from "../../../lib/xml_stream";
-import { INTER_AREA, loadOpenCV } from "../../../wasm/opencv";
+import { INTER_AREA, INTER_NEAREST, loadOpenCV } from "../../../wasm/opencv";
 import { svgToRgba } from "../../../wasm/resvg";
 
 const log = getLogger("core.pipeline.processing_ops.svg_rasterizer");
+
+/** The SVG viewport cannot be sampled within the caller's limits. */
+export class SvgRasterBudgetError extends ValueError {}
+registerError("SvgRasterBudgetError", SvgRasterBudgetError);
 
 const SVG_RASTER_CACHE = new Map<string, ImageArray>();
 const SVG_RASTER_CACHE_MAX = 4;
@@ -98,10 +104,17 @@ export function svgCanvasHeightWidthRatio(svg: Uint8Array): number | null {
 export interface RasterizeSvgOptions {
   /** Alpha-crop to the content and scale back to the target width (default true). */
   cropToContent?: boolean;
+  /**
+   * Default true. False is for colour matching: shapes without anti-aliasing, and no blending when resizing.
+   * Text and rendering hints written in the SVG keep resvg's behaviour.
+   */
+  antiAlias?: boolean;
   _minQualityPx?: number;
   _maxLongestPx?: number | null;
   _maxTotalPixels?: number | null;
   _cacheResult?: boolean;
+  /** Reject a requested output grid that exceeds the limits, instead of rendering a smaller one. */
+  _strictTargetBudget?: boolean;
   /**
    * The content of the file, when the caller has already read it (Web only). The result is then not cached,
    * because there is no modification time to key it by.
@@ -126,15 +139,15 @@ function crop(image: ImageArray, y0: number, x0: number, y1: number, x1: number)
 /**
  * rasterize_svg: the (H, W, 4) uint8 RGBA image of an SVG file in storage, rendered by resvg at
  * max(target width, _minQualityPx) pixels, then (by default) alpha-cropped with a 2-pixel border and scaled
- * back to the target width with INTER_AREA. Keeps up to 4 results, keyed by path and modification time.
+ * back to the target width with INTER_AREA (INTER_NEAREST without anti-aliasing). Keeps up to 4 results, keyed by path and modification time.
  */
 export async function rasterizeSvg(
   svgPath: string,
   targetWidthMm: number,
   pixelsPerMm = 20.0,
   {
-    cropToContent = true, _minQualityPx = 800, _maxLongestPx = null, _maxTotalPixels = null, _cacheResult = true,
-    svgBytes,
+    cropToContent = true, antiAlias = true, _minQualityPx = 800, _maxLongestPx = null, _maxTotalPixels = null,
+    _cacheResult = true, _strictTargetBudget = false, svgBytes,
   }: RasterizeSvgOptions = {},
 ): Promise<ImageArray> {
   const minQualityPx = Math.max(1, Math.trunc(_minQualityPx));
@@ -147,7 +160,7 @@ export async function rasterizeSvg(
   if (_cacheResult && file !== null) {
     cacheKey = JSON.stringify([
       svgPath, pyRound(targetWidthMm, 4), pyRound(pixelsPerMm, 2), file.lastModified, Boolean(cropToContent),
-      minQualityPx, maxLongestPx, maxTotalPixels,
+      Boolean(antiAlias), minQualityPx, maxLongestPx, maxTotalPixels, Boolean(_strictTargetBudget),
     ]);
     const cached = SVG_RASTER_CACHE.get(cacheKey);
     if (cached !== undefined) {
@@ -162,32 +175,42 @@ export async function rasterizeSvg(
   let renderWidthPx = Math.max(targetWidthPx, minQualityPx);
   if (maxLongestPx !== null || maxTotalPixels !== null) {
     const canvasRatio = svgCanvasHeightWidthRatio(svg);
-    if (canvasRatio === null) throw new ValueError("SVG canvas ratio is required for bounded raster rendering");
+    if (canvasRatio === null) throw new SvgRasterBudgetError("SVG canvas ratio is required for bounded raster rendering");
     if (maxLongestPx !== null) {
       const longestBoundedWidthPx = Math.floor(maxLongestPx / Math.max(1.0, canvasRatio));
-      if (longestBoundedWidthPx < 1) throw new ValueError("SVG canvas is too narrow to render safely as a thumbnail");
+      if (longestBoundedWidthPx < 1) {
+        throw new SvgRasterBudgetError("SVG canvas is too narrow to render safely as a thumbnail");
+      }
       renderWidthPx = Math.min(renderWidthPx, longestBoundedWidthPx);
     }
     if (maxTotalPixels !== null) {
       const pixelBoundedWidthPx = Math.floor(Math.sqrt(maxTotalPixels / canvasRatio));
-      if (pixelBoundedWidthPx < 1) throw new ValueError("SVG canvas aspect ratio exceeds the raster pixel budget");
+      if (pixelBoundedWidthPx < 1) {
+        throw new SvgRasterBudgetError("SVG canvas aspect ratio exceeds the raster pixel budget");
+      }
       renderWidthPx = Math.min(renderWidthPx, pixelBoundedWidthPx);
+    }
+    if (_strictTargetBudget && renderWidthPx < targetWidthPx) {
+      throw new SvgRasterBudgetError("Requested SVG output dimensions exceed the raster budget");
     }
   }
 
-  const rendered = await svgToRgba(svg, renderWidthPx, { path: svgPath });
+  const rendered = await svgToRgba(svg, renderWidthPx, {
+    path: svgPath, ...(antiAlias ? {} : { shapeRendering: "crisp_edges" as const }),
+  });
+  const resizeInterpolation = antiAlias ? INTER_AREA : INTER_NEAREST;
   if (rendered.hasText) {
     log.warning("SVG text is rendered without system fonts", { event: "svg_raster_text_without_system_fonts" });
   }
   if (maxTotalPixels !== null && rendered.width * rendered.height > maxTotalPixels) {
-    throw new ValueError("SVG renderer exceeded the declared pixel budget");
+    throw new SvgRasterBudgetError("SVG renderer exceeded the declared pixel budget");
   }
   let image: ImageArray = { data: rendered.data, width: rendered.width, height: rendered.height, channels: 4 };
   if (maxLongestPx !== null && Math.max(image.height, image.width) > maxLongestPx) {
     const resizeScale = maxLongestPx / Math.max(image.height, image.width);
     const boundedWidth = Math.max(1, pyRoundInt(image.width * resizeScale));
     const boundedHeight = Math.max(1, pyRoundInt(image.height * resizeScale));
-    image = (await loadOpenCV()).resize(image, [boundedWidth, boundedHeight], INTER_AREA);
+    image = (await loadOpenCV()).resize(image, [boundedWidth, boundedHeight], resizeInterpolation);
   }
   log.debug(`Rendered: ${image.width}x${image.height} px`);
 
@@ -214,7 +237,7 @@ export async function rasterizeSvg(
       const scaleBack = targetWidthPx / renderWidthPx;
       const outW = Math.max(1, pyRoundInt(image.width * scaleBack));
       const outH = Math.max(1, pyRoundInt(image.height * scaleBack));
-      image = (await loadOpenCV()).resize(image, [outW, outH], INTER_AREA);
+      image = (await loadOpenCV()).resize(image, [outW, outH], resizeInterpolation);
       log.debug(`Scaled to target: ${outW}x${outH} px`);
     }
   } else {

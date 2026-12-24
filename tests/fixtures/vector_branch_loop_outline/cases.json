@@ -2447,7 +2447,7 @@
   },
   {
    "name": "legacy_loop_and_outline",
-   "svg": "mask_pattern",
+   "svg": "legacy_shapes",
    "structure_mode": "Double-sided",
    "loop": {
     "loop_width": 4.0,
@@ -2491,32 +2491,32 @@
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "2",
-          "UUID": "551db6e0-018e-4bcf-bd63-aec42004946c"
+          "UUID": "1f025df7-3157-486d-8ed3-df2a144e021b"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "3",
-          "UUID": "bb17803e-5481-4a5e-9a13-81b3f9fad3cb"
+          "UUID": "0fb31e18-292c-401c-bd1a-0f57e7651695"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "4",
-          "UUID": "73a883d7-85a1-4a37-a677-8b57ca00e301"
+          "UUID": "bc4a3579-59a3-4a8c-809e-803abd14f2b2"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "5",
-          "UUID": "4e9a56da-8553-461d-86b0-5ce446b75825"
+          "UUID": "edc1b359-078a-4d2d-b557-d6112e800d63"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "6",
-          "UUID": "510f82d7-e348-4452-a2b2-766a4609886b"
+          "UUID": "a898be07-7ff9-4828-a556-647def1531a0"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "7",
-          "UUID": "ce5842cd-9236-4215-a217-1b0efd04613d"
+          "UUID": "04928bf7-e3fc-436b-917f-5c343af726cb"
          }
         ]
        }
@@ -2525,7 +2525,7 @@
        {
         "objectid": "8",
         "transform": "1 0 0 0 1 0 0 0 1 145 172.199997 -0",
-        "UUID": "644bda58-636c-4dc4-9336-51c77896b81c",
+        "UUID": "96cebbd1-3034-4732-a111-5bf445832479",
         "printable": "1"
        }
       ]
@@ -2537,8 +2537,8 @@
         "type": "model",
         "name": "White",
         "mesh": {
-         "vertices": 8,
-         "triangles": 12,
+         "vertices": 16,
+         "triangles": 32,
          "bbox": [
           [
            -0.224975586,
@@ -2551,7 +2551,7 @@
            1.60500002
           ]
          ],
-         "volume": 2208.837710345003,
+         "volume": 1954.7930018745694,
          "painted_triangles": 0
         },
         "components": []
@@ -2561,8 +2561,8 @@
         "type": "model",
         "name": "Red",
         "mesh": {
-         "vertices": 64,
-         "triangles": 96,
+         "vertices": 400,
+         "triangles": 792,
          "bbox": [
           [
            0.0,
@@ -2575,7 +2575,7 @@
            2.0
           ]
          ],
-         "volume": 864.0000217800001,
+         "volume": 776.3164564988033,
          "painted_triangles": 0
         },
         "components": []
@@ -2585,8 +2585,8 @@
         "type": "model",
         "name": "Yellow",
         "mesh": {
-         "vertices": 16,
-         "triangles": 24,
+         "vertices": 192,
+         "triangles": 376,
          "bbox": [
           [
            0.0,
@@ -2594,12 +2594,12 @@
            0.239999995
           ],
           [
-           30.0,
+           52.5,
            0.0,
            1.75999999
           ]
          ],
-         "volume": 144.00003420000016,
+         "volume": 136.15832948380873,
          "painted_triangles": 0
         },
         "components": []
@@ -2609,21 +2609,21 @@
         "type": "model",
         "name": "Blue",
         "mesh": {
-         "vertices": 32,
-         "triangles": 48,
+         "vertices": 352,
+         "triangles": 704,
          "bbox": [
           [
            30.0,
            -30.0,
-           0.0799999982
+           0.0
           ],
           [
            60.0,
            0.0,
-           1.91999996
+           2.0
           ]
          ],
-         "volume": 431.9999188199999,
+         "volume": 347.5251919673874,
          "painted_triangles": 0
         },
         "components": []
@@ -2657,8 +2657,8 @@
         "type": "model",
         "name": "Outline",
         "mesh": {
-         "vertices": 16,
-         "triangles": 32,
+         "vertices": 32,
+         "triangles": 64,
          "bbox": [
           [
            -2.22497559,
@@ -2671,7 +2671,7 @@
            2.0
           ]
          ],
-         "volume": 759.1992197671992,
+         "volume": 960.0000007271993,
          "painted_triangles": 0
         },
         "components": []
@@ -2704,7 +2704,7 @@
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -2746,7 +2746,7 @@
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -2784,11 +2784,11 @@
          ],
          [
           "matrix",
-          "1 0 0 30 0 1 0 0 0 0 1 1.76 0 0 0 1"
+          "1 0 0 52.5 0 1 0 0 0 0 1 1.76 0 0 0 1"
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -2800,7 +2800,7 @@
          ],
          [
           "source_offset_x",
-          "15"
+          "26.25"
          ],
          [
           "source_offset_y",
@@ -2826,11 +2826,11 @@
          ],
          [
           "matrix",
-          "1 0 0 60 0 1 0 0 0 0 1 1.92 0 0 0 1"
+          "1 0 0 60 0 1 0 0 0 0 1 2 0 0 0 1"
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -2872,7 +2872,7 @@
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -2914,7 +2914,7 @@
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",

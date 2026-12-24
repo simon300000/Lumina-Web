@@ -4,7 +4,7 @@
 // user's library as "materials/".
 // Reference: tools/oracle/gen_material_archive_validation.py. Rules (at its top, fixed before the Web results; E):
 // * the outcome and the value of every ctx key that the reference call added or changed are equal; the
-//   MaterialParams list by directory_name, name and material_type; timing dicts by their key names;
+//   MaterialParams list by directory_name, name, material_type and backing_only; timing dicts by their key names;
 // * branch: the records of the logger passed in are equal (level, message, extra fields, in order); S01/P01: only
 //   their WARNING records (level and message; the event when the original sets one);
 // * an exception is equal by type and message.
@@ -47,7 +47,7 @@ afterEach(() => setLogSink(() => {}));
 /** The ctx values in the generator's form. */
 function plain(key: string, value: Json): Json {
   if (key === "_hifi_timings" || key === "_preview_timings") return { $keys: Object.keys(value).sort() };
-  if (key === "_material_params") return { $materials: value.map((p: Json) => [p.directory_name, p.name, p.material_type]) };
+  if (key === "_material_params") return { $materials: value.map((p: Json) => [p.directory_name, p.name, p.material_type, p.backing_only ?? false]) };
   // S09 and the 3MF writer take these dicts as Maps.
   if (key === "material_types") return value instanceof Map ? Object.fromEntries(value) : { $not_a_map: value };
   if (key === "preview_colors") return value instanceof Map ? intKeys(value) : { $not_a_map: value };

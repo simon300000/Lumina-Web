@@ -39,15 +39,20 @@ from core.converter import generate_final_model, generate_preview_cached  # noqa
 OUT = FIXTURES / "vector_branch"
 LUT = FIXTURES / "common" / "luts" / "rybw4.npy"
 SVG = FIXTURES / "common" / "svg"
-PREVIEW_CASES = ["basic_shapes", "occlusion", "holes", "mask_pattern"]
+PREVIEW_CASES = ["basic_shapes", "occlusion", "holes", "legacy_shapes"]
 GENERATE_CASES = [("basic_shapes", "Double-sided"), ("occlusion", "Double-sided"), ("holes", "Single-sided"),
-                  ("mask_pattern", "Double-sided")]
+                  ("legacy_shapes", "Double-sided")]
 PROJECT_KEYS = ["layer_height", "initial_layer_print_height", "filament_colour", "filament_type", "nozzle_diameter",
                 "printer_model", "printer_settings_id", "print_settings_id", "filament_settings_id", "wall_loops",
                 "sparse_infill_density", "different_settings_to_system"]
 OMIT = ("path", "provenance", "blob")
 
 arrays: dict[str, np.ndarray] = {}
+
+
+def svg_path(name: str) -> Path:
+    """legacy_shapes is the file that the legacy parser draws; masks and patterns go to the rasterizer."""
+    return (FIXTURES / "vector_extra_svg" if name == "legacy_shapes" else SVG) / f"{name}.svg"
 
 
 def value_of(prefix: str, key: str, value):
@@ -64,7 +69,7 @@ def value_of(prefix: str, key: str, value):
 
 def preview_case(name: str) -> dict:
     deterministic()
-    svg = SVG / f"{name}.svg"
+    svg = svg_path(name)
     image, cache, status = generate_preview_cached(
         str(svg), str(LUT), 60.0, "4-Color (RYBW)", modeling_mode=ModelingMode.VECTOR, quantize_colors=48,
     )
@@ -143,7 +148,7 @@ def summarise_3mf(path: str) -> dict:
 
 def generate_case(name: str, structure: str) -> dict:
     deterministic()
-    svg = SVG / f"{name}.svg"
+    svg = svg_path(name)
     result = generate_final_model(
         str(svg), str(LUT), 60.0, 1.2, structure, "4-Color (RYBW)", False, 4.0, 8.0, 2.5, None,
         modeling_mode=ModelingMode.VECTOR, quantize_colors=48,

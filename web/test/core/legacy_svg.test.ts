@@ -547,7 +547,7 @@ const KNOWN_DIFFERENCES: Record<string, readonly string[]> = {
     "M0 0A1e8 1e8 0 0 1 1 1 10",
   ],
   "postprocess": [
-    "453",
+    "456",
   ],
   "documents": [
     "gap/exact {\"expand\":true,\"width\":40}",

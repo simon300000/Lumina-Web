@@ -56,7 +56,8 @@ export function shouldMirrorVectorExport(
   }).face === "down";
 }
 
-function areaGeometry(geometry: Geometry): Geometry {
+/** `_area_geometry`: the polygons of a geometry. */
+export function areaGeometry(geometry: Geometry): Geometry {
   if (geometry instanceof Polygon || geometry instanceof MultiPolygon) return geometry;
   const polygons: Polygon[] = [];
   if (geometry instanceof GeometryCollection) {

@@ -12,12 +12,12 @@ import { summarise3mf, threemfDifferences } from "./vector_3mf_summary.ts";
 
 const fixtures = new URL("../../../tests/fixtures/", import.meta.url);
 const reference = JSON.parse(readFileSync(new URL("vector_branch/cases.json", fixtures), "utf8"));
-const LEGACY = new Set(["mask_pattern"]);
+const LEGACY = new Set(["legacy_shapes"]);
 const BASE = { lut_path: "luts/rybw4.npy", target_width_mm: 60, color_mode: "4-Color (RYBW)", modeling_mode: "vector", quantize_colors: 48 };
 
 beforeAll(async () => {
   installMachineRegistry();
-  for (const [from, to] of [["common/luts/", "luts"], ["common/svg/", "svg"]]) {
+  for (const [from, to] of [["common/luts/", "luts"], ["common/svg/", "svg"], ["vector_extra_svg/", "svg"]]) {
     const dir = new URL(from, fixtures);
     for (const file of readdirSync(dir)) {
       const writer = await openFileWriter(`${to}/${file}`);
@@ -30,7 +30,7 @@ beforeAll(async () => {
 describe("vector 3MF", () => {
   it("has the expected references", () => {
     expect(reference.generate.map((c: { name: string; structure_mode: string }) => [c.name, c.structure_mode])).toEqual([
-      ["basic_shapes", "Double-sided"], ["occlusion", "Double-sided"], ["holes", "Single-sided"], ["mask_pattern", "Double-sided"],
+      ["basic_shapes", "Double-sided"], ["occlusion", "Double-sided"], ["holes", "Single-sided"], ["legacy_shapes", "Double-sided"],
     ]);
   });
 

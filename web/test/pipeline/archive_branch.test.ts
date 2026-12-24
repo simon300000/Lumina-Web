@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Tests of the material-archive branch with a fixed layer count against upstream ec3df716
+// Tests of the material-archive branch with a fixed layer count against upstream e31d78c8
 // (tools/oracle/gen_rasterpipe_archive.py, tests/fixtures/rasterpipe/archive):
 // - P03 runMaterialArchiveBranch (through run): photo, pixel art, partial alpha, fully transparent and SVG inputs;
 //   high-fidelity and pixel modes; a persisted exact cache, candidate runtimes built during the call (3, 4 and 2
