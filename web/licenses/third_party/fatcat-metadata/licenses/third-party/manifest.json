@@ -1,34 +1,35 @@
 {
   "schema_version": 1,
-  "generated_on": "2026-11-06",
+  "generated_on": "2026-12-02",
   "files": [
     {
       "kind": "slicer-profile-source",
       "name": "Bambu Studio",
-      "application_version": "02.09.01.70",
+      "application_version": "02.09.02.62",
       "repository": "https://github.com/bambulab/BambuStudio",
-      "release_tag": "v02.09.01.70",
-      "source_commit": "56a57d00a591360cf41bf21383915ee5bf357be5",
+      "release_tag": "v02.09.02.62",
+      "source_commit": "23a33758933e712c6041e1f8f135f7d6b50004aa",
       "license_path": "LICENSE",
       "license_file": "slicer-profiles/bambu-studio/LICENSE",
       "license": "AGPL-3.0-only",
       "license_sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
       "license_bytes": 34520,
-      "license_source_url": "https://github.com/bambulab/BambuStudio/blob/56a57d00a591360cf41bf21383915ee5bf357be5/LICENSE"
+      "license_source_url": "https://github.com/bambulab/BambuStudio/blob/23a33758933e712c6041e1f8f135f7d6b50004aa/LICENSE"
     },
     {
       "kind": "slicer-profile-source",
       "name": "OrcaSlicer",
-      "application_version": "2.4.2",
+      "application_version": "2.5.3",
       "repository": "https://github.com/OrcaSlicer/OrcaSlicer",
-      "release_tag": "v2.4.2",
-      "source_commit": "8500fcdccaa10b5099ac20d252af3a7c560046f1",
+      "release_tag": "v2.5.3",
+      "source_commit": "40c05129f566f3aef354ef4f9a6b3761fc678365",
       "license_path": "LICENSE.txt",
       "license_file": "slicer-profiles/orcaslicer/LICENSE.txt",
       "license": "AGPL-3.0-only",
       "license_sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
       "license_bytes": 34520,
-      "license_source_url": "https://github.com/OrcaSlicer/OrcaSlicer/blob/8500fcdccaa10b5099ac20d252af3a7c560046f1/LICENSE.txt"
+      "license_source_url": "https://github.com/OrcaSlicer/OrcaSlicer/blob/40c05129f566f3aef354ef4f9a6b3761fc678365/LICENSE.txt",
+      "note": "Profile JSON comes from the source commit matching the official 2.5.3 application, which ships compiled OPC bundles."
     },
     {
       "kind": "slicer-profile-source",
@@ -56,19 +57,20 @@
       "license": "AGPL-3.0-only",
       "license_sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
       "license_bytes": 34520,
-      "license_source_url": "https://github.com/ElegooOfficial/ElegooSlicer/blob/3f1042e9e44c4ad10a721d7c9432c8fe15205202/LICENSE.txt"
+      "license_source_url": "https://github.com/ElegooOfficial/ElegooSlicer/blob/3f1042e9e44c4ad10a721d7c9432c8fe15205202/LICENSE.txt",
+      "note": "The official 1.5.3.5 application profiles are overlaid with its installed Elegoo 01.05.03.08 vendor update."
     },
     {
       "kind": "slicer-profile-source",
       "name": "Anycubic Slicer Next",
-      "application_version": "2.0.0.6",
+      "application_version": "2.0.0.7",
       "repository": "https://github.com/ANYCUBIC-3D/AnycubicSlicerNext",
       "release_tag": null,
       "source_commit": "6103ed8b511609658d00d0538cc7f0609cdb57da",
       "license_path": "LICENSE.txt",
       "license_file": "slicer-profiles/anycubic-slicer-next/LICENSE.txt",
       "license": "AGPL-3.0-only",
-      "note": "Profiles are copied from the official 2.0.0.6 macOS package. No repository tag matching this application version was found. This is the license file at the repository main commit listed here.",
+      "note": "Profiles come from the official 2.0.0.7 macOS application (Anycubic 1.3.2611.15). The listed main commit supplies the license and public definitions. No matching application tag is available.",
       "license_sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
       "license_bytes": 34520,
       "license_source_url": "https://github.com/ANYCUBIC-3D/AnycubicSlicerNext/blob/6103ed8b511609658d00d0538cc7f0609cdb57da/LICENSE.txt"
@@ -76,7 +78,7 @@
     {
       "kind": "slicer-profile-source",
       "name": "Flash Studio",
-      "application_version": "1.7.19",
+      "application_version": "1.7.23",
       "repository": "https://github.com/FlashForge/Orca-Flashforge",
       "release_tag": "1.7.15",
       "source_commit": "84b7074b252af144a75fec04a0db3c21e6e65536",
@@ -86,37 +88,37 @@
       "license_sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
       "license_bytes": 34520,
       "license_source_url": "https://github.com/FlashForge/Orca-Flashforge/blob/84b7074b252af144a75fec04a0db3c21e6e65536/LICENSE.txt",
-      "note": "Profiles are copied from the official 1.7.19 macOS package. No matching public source tag was found; the license and definition baseline are the listed 1.7.15 source revision."
+      "note": "Profiles come from the official 1.7.23 macOS package (Flashforge 02.04.00.10). The license and public definitions come from the listed 1.7.15 tag."
     },
     {
       "kind": "slicer-profile-source",
       "name": "Snapmaker Orca",
-      "application_version": "2.4.1",
+      "application_version": "2.4.2",
       "repository": "https://github.com/Snapmaker/OrcaSlicer",
-      "release_tag": "v2.4.1",
-      "source_commit": "bac6fd5c1e1c23ddf057cf6471ba4ed7ed621c4c",
-      "note": "Native profiles are copied from the official Snapmaker 02.03.04.05 preset update offered by Snapmaker Orca 2.4.1. The source commit identifies the application and its license.",
+      "release_tag": "v2.4.2",
+      "source_commit": "e8f1aa06d6881c87083fcb79c674479dae22b6a7",
+      "note": "Profiles come from the Snapmaker 02.03.09.00 vendor pack bundled with the official 2.4.2 application.",
       "license_path": "LICENSE.txt",
       "license_file": "slicer-profiles/snapmaker-orca/LICENSE.txt",
       "license": "AGPL-3.0-only",
       "license_sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
       "license_bytes": 34520,
-      "license_source_url": "https://github.com/Snapmaker/OrcaSlicer/blob/bac6fd5c1e1c23ddf057cf6471ba4ed7ed621c4c/LICENSE.txt"
+      "license_source_url": "https://github.com/Snapmaker/OrcaSlicer/blob/e8f1aa06d6881c87083fcb79c674479dae22b6a7/LICENSE.txt"
     },
     {
       "kind": "slicer-profile-source",
       "name": "PrusaSlicer",
-      "application_version": "3.0.0-alpha13",
+      "application_version": "3.0.0-alpha15",
       "repository": "https://github.com/prusa3d/PrusaSlicer",
-      "release_tag": "version_3.0.0-alpha13",
-      "source_commit": "ff3d6677cfccfc7fbad72acc63f01c9abec6f5d9",
+      "release_tag": "version_3.0.0-alpha15",
+      "source_commit": "a765244dc9b12d8c2c9927596cf2a393bf67ff04",
       "license_path": "LICENSE",
       "license_file": "slicer-profiles/prusaslicer/LICENSE",
       "license": "AGPL-3.0-only",
       "license_sha256": "282751b8c98ee9e445346eb57a992c9ecbe25ed8dd554df046777313e19b10f9",
       "license_bytes": 35181,
-      "license_source_url": "https://github.com/prusa3d/PrusaSlicer/blob/ff3d6677cfccfc7fbad72acc63f01c9abec6f5d9/LICENSE",
-      "note": "Native CLI resolved preset data and schema from the exact alpha13 app; no upstream implementation code or binaries included."
+      "license_source_url": "https://github.com/prusa3d/PrusaSlicer/blob/a765244dc9b12d8c2c9927596cf2a393bf67ff04/LICENSE",
+      "note": "The exact alpha15 CLI exports the resolved preset catalog and schema."
     },
     {
       "kind": "build-dependency",
