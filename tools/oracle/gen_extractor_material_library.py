@@ -20,10 +20,9 @@ from oracle_common import FIXTURES, deterministic
 
 deterministic()
 
-from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from api.routers import single_stage as single_stage_router  # noqa: E402
+from api.app import create_app  # noqa: E402
 from core import material_lut_synthesis  # noqa: E402
 from core.single_stage import material_files  # noqa: E402
 
@@ -91,9 +90,7 @@ def main() -> None:
     material_files._now_iso = lambda: NOW_ISO
     material_files.MATERIALS_DIR = str(MATERIALS)
     material_lut_synthesis.MATERIALS_DIR = str(MATERIALS)
-    app = FastAPI()
-    app.include_router(single_stage_router.router)
-    client = TestClient(app, base_url="http://127.0.0.1:8000")
+    client = TestClient(create_app(), base_url="http://127.0.0.1:8000")
     cases = []
     for label, params in [("default", None), ("with file urls", {"include_file_urls": "true"}),
                           ("include_file_urls=no", {"include_file_urls": "no"}),
