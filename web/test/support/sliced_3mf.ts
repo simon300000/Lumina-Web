@@ -5,6 +5,7 @@ import { decodePng } from "../../src/lib/pillow_cover_ops.ts";
 import { pyJsonDumps, pyJsonLoads } from "../../src/lib/python_json.ts";
 import { type XmlElement, parseXml } from "../../src/lib/xml_stream.ts";
 import { openZipFile } from "../../src/lib/zip_file.ts";
+import { closeTimes } from "./gcode.ts";
 
 const CORE = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}";
 export const GCODE_PATH = "Metadata/plate_1.gcode";
@@ -152,9 +153,11 @@ export function compareInputWithSliced(input: SavedProject, sliced: SavedProject
  * - the G-code, which `compareGcode` compares, and its MD5 file, which must match its own G-code;
  * - PNG files, whose decoded pixels must be the same;
  * - the values of CreationDate and ModificationDate in 3D/3dmodel.model;
- * - the random UUIDs of the parts in Metadata/model_settings.config, which Bambu Studio makes when it saves.
+ * - the random UUIDs of the parts in Metadata/model_settings.config, which Bambu Studio makes when it saves;
+ * - with `otherPatchOrder` (`hasOtherPatchOrder` of the two G-codes), the estimated time in
+ *   Metadata/slice_info.config, within `closeTimes`, because the travels are different.
  */
-export function compareSlicedProjects(a: SavedProject, b: SavedProject): string[] {
+export function compareSlicedProjects(a: SavedProject, b: SavedProject, otherPatchOrder = false): string[] {
   const problems: string[] = [];
   if (sorted([...a.files.keys()].sort()) !== sorted([...b.files.keys()].sort())) {
     problems.push(`files: ${[...a.files.keys()].sort().join()} and ${[...b.files.keys()].sort().join()}`);
@@ -181,6 +184,16 @@ export function compareSlicedProjects(a: SavedProject, b: SavedProject): string[
         const expected = createHash("md5").update(project.files.get(GCODE_PATH)!).digest("hex");
         const actual = Buffer.from(project.files.get(name)!).toString("latin1").trim();
         if (actual.toLowerCase() !== expected) problems.push(`${name}: ${actual}, expected ${expected}`);
+      }
+    } else if (name === "Metadata/slice_info.config" && otherPatchOrder) {
+      const [x, y] = [data, other].map((bytes) => {
+        const text = Buffer.from(bytes).toString("utf8");
+        const times: number[] = [];
+        const rest = text.replace(/(key="prediction" value=")(\d+)(?=")/g, (_, key, value) => (times.push(Number(value)), key));
+        return { times, rest };
+      });
+      if (x!.rest !== y!.rest || !x!.times.every((time, index) => closeTimes(time, y!.times[index]!))) {
+        problems.push(`different content: ${name}`);
       }
     } else if (normalize(name, data) !== normalize(name, other)) problems.push(`different content: ${name}`);
   }
@@ -220,4 +233,21 @@ export function normalizeResult(text: string): string {
       .filter(([key]) => key !== "times" && key !== "peak_rss_mb").map(([key, item]) => [key, clean(item)]));
   };
   return sorted(clean(pyJsonLoads(text)));
+}
+
+/** The estimated times that contain travels. */
+const TRAVEL_TIMES = new Set(["Travel", "Undefined", "main_predication", "total_predication"]);
+
+/** Two texts of `normalizeResult`. With `otherPatchOrder`, only the times that contain travels may differ a little. */
+export function compareResults(first: string, second: string, otherPatchOrder = false): string[] {
+  const problems: string[] = [];
+  const visit = (a: any, b: any, path: string, key: string): void => {
+    if (a !== null && b !== null && typeof a === "object" && typeof b === "object") {
+      for (const name of new Set([...Object.keys(a), ...Object.keys(b)])) visit(a[name], b[name], `${path}/${name}`, name);
+    } else if (a !== b && !(otherPatchOrder && TRAVEL_TIMES.has(key) && closeTimes(a, b))) {
+      problems.push(`${path}: ${a} and ${b}`);
+    }
+  };
+  visit(JSON.parse(first), JSON.parse(second), "", "");
+  return problems;
 }

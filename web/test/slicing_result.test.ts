@@ -8,14 +8,16 @@
 // - slice: each file has G-code with the expected 13 layers, colours, places, prime tower, printer, plate
 //   and settings (these values follow from the model, not from a slicer). The model, materials, main
 //   settings and layer ranges of the input are kept. The two G-code files are the same as defined in
-//   support/gcode.ts, and the two projects and results as defined in support/sliced_3mf.ts;
+//   support/gcode.ts, and the two projects and results as defined in support/sliced_3mf.ts. Bambu Studio may
+//   print the patches of one tool in one layer in another order each time, so this order, the travels
+//   and times that follow from it, and the progress lines (M73) are not compared (added later);
 // - reopen: the saved project has lost nothing and gained no file or setting. It has the same meshes, and
 //   both reopened projects are the same.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { type GcodeExpectation, checkGcode, compareGcode, parseGcode } from "./support/gcode.ts";
+import { type GcodeExpectation, checkGcode, compareGcode, hasOtherPatchOrder, parseGcode } from "./support/gcode.ts";
 import {
-  GCODE_PATH, type SavedProject, compareInputWithSliced, compareReopened, compareSlicedProjects,
+  GCODE_PATH, type SavedProject, compareInputWithSliced, compareReopened, compareResults, compareSlicedProjects,
   normalizeResult, readSavedProject,
 } from "./support/sliced_3mf.ts";
 
@@ -94,8 +96,9 @@ describe.runIf(stage === "slice")("sliced by Bambu Studio", () => {
       });
     }
     expect(compareGcode(gcodes[0]!, gcodes[1]!)).toEqual([]);
-    expect(compareSlicedProjects(projects[0]!, projects[1]!)).toEqual([]);
-    expect(results[0]).toBe(results[1]);
+    const otherOrder = hasOtherPatchOrder(gcodes[0]!, gcodes[1]!);
+    expect(compareSlicedProjects(projects[0]!, projects[1]!, otherOrder)).toEqual([]);
+    expect(compareResults(results[0]!, results[1]!, otherOrder)).toEqual([]);
   });
 });
 
