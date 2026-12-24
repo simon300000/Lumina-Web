@@ -1,0 +1,6860 @@
+{
+ "cases": [
+  {
+   "name": "apart",
+   "svg": "holes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "separate_backing": true,
+    "separate_backing_color_id": 0
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/layer_config_ranges.xml",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "6",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "82919c55-115b-4736-942e-f48cf017f4e3"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "c7c5608f-9a53-4519-8e02-bee01fb4d29d"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "398c1c63-de0f-404f-9b01-03ca48badc07"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "c1e19da4-19a0-4540-bffe-98ab1bc0ae27"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "6",
+        "transform": "1 0 0 0 1 0 0 0 1 205 175 -0",
+        "UUID": "9539104a-7b0c-4a53-9486-eae3f81a5aa0",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "Board",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.1500244,
+           -28.1500244,
+           0.405000001
+          ],
+          [
+           -1.84997559,
+           -1.84997559,
+           1.60500002
+          ]
+         ],
+         "volume": 1162.7887396033386,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 96,
+         "triangles": 176,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.400000006
+          ]
+         ],
+         "volume": 216.96000849760006,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 24,
+         "triangles": 44,
+         "bbox": [
+          [
+           -28.0,
+           -28.0,
+           0.239999995
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 36.15999909599998,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -32.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 108.47999783039995,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "6",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Board"
+         ],
+         [
+          "matrix",
+          "1 0 0 -1.8499755859375 0 1 0 -1.8499755859375 0 0 1 1.605 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "1.005"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.2"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "-15"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.28"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 -32 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "-45"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.16"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "apart_outline",
+   "svg": "holes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "separate_backing": true,
+    "separate_backing_color_id": 0,
+    "enable_outline": true,
+    "outline_width": 1.5
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/layer_config_ranges.xml",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "7",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "d7a416e3-7a1e-4d20-bf0c-076811a13327"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "30e37b5f-d30e-4c76-831b-2642e7ee7042"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "1e6bbf32-fdc2-4fee-9a79-69b6f107f989"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "a9f35e09-d0cd-469e-829a-a965d48ff4d4"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "6",
+          "UUID": "964df84b-5013-4c28-835e-e71aae4b80e2"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "7",
+        "transform": "1 0 0 0 1 0 0 0 1 205 175 -0",
+        "UUID": "3e22fe06-ba78-4c8e-94bd-16273c506202",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "Board",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -59.6500244,
+           -29.6500244,
+           0.400000006
+          ],
+          [
+           -0.349975586,
+           -0.349975586,
+           1.60000002
+          ]
+         ],
+         "volume": 1966.309447382714,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 96,
+         "triangles": 176,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.400000006
+          ]
+         ],
+         "volume": 216.9600084976001,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 24,
+         "triangles": 44,
+         "bbox": [
+          [
+           -28.0,
+           -28.0,
+           0.239999995
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 36.15999909599997,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -32.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 108.47999783039997,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "6",
+        "type": "model",
+        "name": "Outline",
+        "mesh": {
+         "vertices": 96,
+         "triangles": 192,
+         "bbox": [
+          [
+           -59.6500244,
+           -29.6500244,
+           0.0
+          ],
+          [
+           -0.349975586,
+           -0.349975586,
+           0.400000006
+          ]
+         ],
+         "volume": 293.8364792216931,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "7",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Board"
+         ],
+         [
+          "matrix",
+          "1 0 0 -0.3499755859375 0 1 0 -0.3499755859375 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "1"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.2"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "-15"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.28"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 -32 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "-45"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.16"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       },
+       {
+        "id": "6",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Outline"
+         ],
+         [
+          "matrix",
+          "1 0 0 -0.3499755859375 0 1 0 -0.3499755859375 0 0 1 0.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "4"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.2"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "apart_outline_through",
+   "svg": "holes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "separate_backing": true,
+    "separate_backing_color_id": 0,
+    "enable_outline": true,
+    "outline_width": 1.5,
+    "outline_through_backing": true
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/layer_config_ranges.xml",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "7",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "737eabe6-635f-41c8-92f4-ac986a986a1b"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "530ad126-cfaf-4c42-9d15-f2c562cc6fbb"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "f7ffcbe3-185c-4a6b-bf5f-ca9d4af7a64e"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "8e807621-5803-4b26-9184-015f4ca6879c"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "6",
+          "UUID": "1f9f5a72-2103-482d-bbd8-ced5ca605058"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "7",
+        "transform": "1 0 0 0 1 0 0 0 1 205 175 -0",
+        "UUID": "0a355d42-a619-48db-9c72-d50c6f3d6768",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "Board",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.1500244,
+           -28.1500244,
+           0.400000006
+          ],
+          [
+           -1.84997559,
+           -1.84997559,
+           1.60000002
+          ]
+         ],
+         "volume": 1162.7887347583858,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 96,
+         "triangles": 176,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.400000006
+          ]
+         ],
+         "volume": 216.9600084976001,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 24,
+         "triangles": 44,
+         "bbox": [
+          [
+           -28.0,
+           -28.0,
+           0.239999995
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 36.15999909599997,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -32.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 108.47999783039997,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "6",
+        "type": "model",
+        "name": "Outline",
+        "mesh": {
+         "vertices": 96,
+         "triangles": 192,
+         "bbox": [
+          [
+           -59.6500244,
+           -29.6500244,
+           0.0
+          ],
+          [
+           -0.349975586,
+           -0.349975586,
+           1.60000002
+          ]
+         ],
+         "volume": 1071.3609510585723,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "7",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Board"
+         ],
+         [
+          "matrix",
+          "1 0 0 -1.8499755859375 0 1 0 -1.8499755859375 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "1"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.2"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "-15"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.28"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 -32 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "-45"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.16"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       },
+       {
+        "id": "6",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Outline"
+         ],
+         [
+          "matrix",
+          "1 0 0 -0.3499755859375 0 1 0 -0.3499755859375 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "4"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.8"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "apart_double",
+   "svg": "basic_shapes",
+   "structure_mode": "Double-sided",
+   "options": {
+    "separate_backing": true,
+    "separate_backing_color_id": 0,
+    "enable_outline": true,
+    "outline_width": 1.5
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "8",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "f8464838-8808-4e9b-bf8d-3e159ccc94fd"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "feba64cd-04ea-4e64-8060-ac1cff471e80"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "2af534e8-6592-4cbf-96ba-5f86fb557176"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "755f6f83-1ce6-4090-baed-c86c7681a58d"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "6",
+          "UUID": "4982a193-7992-493f-88c6-fe504b6f1e77"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "7",
+          "UUID": "3a9c5bbb-0624-4c58-921d-5019182ab09b"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "8",
+        "transform": "1 0 0 0 1 0 0 0 1 145 179.017517 -0",
+        "UUID": "4b1f95d4-d522-46b5-ac3a-90fd33edaa7f",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "White",
+        "mesh": {
+         "vertices": 512,
+         "triangles": 1016,
+         "bbox": [
+          [
+           42.0,
+           -33.0,
+           0.159999996
+          ],
+          [
+           58.0,
+           -23.0,
+           1.84000003
+          ]
+         ],
+         "volume": 40.196192919290404,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Board",
+        "mesh": {
+         "vertices": 816,
+         "triangles": 1620,
+         "bbox": [
+          [
+           0.460327148,
+           -37.574707,
+           0.400000006
+          ],
+          [
+           59.5396729,
+           -0.460327148,
+           1.60000002
+          ]
+         ],
+         "volume": 1475.455424209751,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 2860,
+         "triangles": 5656,
+         "bbox": [
+          [
+           2.0,
+           -36.0,
+           0.0
+          ],
+          [
+           58.0,
+           -2.0,
+           2.0
+          ]
+         ],
+         "volume": 300.1361193208804,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 796,
+         "triangles": 1568,
+         "bbox": [
+          [
+           2.0,
+           -36.0,
+           0.0
+          ],
+          [
+           58.0,
+           -2.0,
+           2.0
+          ]
+         ],
+         "volume": 109.35285252585909,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "6",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 1432,
+         "triangles": 2824,
+         "bbox": [
+          [
+           4.0,
+           -36.0,
+           0.0
+          ],
+          [
+           43.0,
+           -3.0,
+           2.0
+          ]
+         ],
+         "volume": 197.11715815199167,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "7",
+        "type": "model",
+        "name": "Outline",
+        "mesh": {
+         "vertices": 3324,
+         "triangles": 6664,
+         "bbox": [
+          [
+           0.460327148,
+           -37.574707,
+           0.0
+          ],
+          [
+           59.5396729,
+           -0.460327148,
+           2.0
+          ]
+         ],
+         "volume": 336.83459786573354,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "8",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "White"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -23 0 0 1 1.84 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "50"
+         ],
+         [
+          "source_offset_y",
+          "-28"
+         ],
+         [
+          "source_offset_z",
+          "1"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Board"
+         ],
+         [
+          "matrix",
+          "1 0 0 59.5396728515625 0 1 0 -0.4603271484375 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19.0175170898438"
+         ],
+         [
+          "source_offset_z",
+          "1"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -2 0 0 1 2 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19"
+         ],
+         [
+          "source_offset_z",
+          "1"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -2 0 0 1 2 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19"
+         ],
+         [
+          "source_offset_z",
+          "1"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "6",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 43 0 1 0 -3 0 0 1 2 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "4"
+         ],
+         [
+          "source_offset_x",
+          "23.5"
+         ],
+         [
+          "source_offset_y",
+          "-19.5"
+         ],
+         [
+          "source_offset_z",
+          "1"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       },
+       {
+        "id": "7",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Outline"
+         ],
+         [
+          "matrix",
+          "1 0 0 59.5396728515625 0 1 0 -0.4603271484375 0 0 1 2 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "5"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19.0175170898438"
+         ],
+         [
+          "source_offset_z",
+          "1"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;top_surface_pattern;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "two_widths",
+   "svg": "holes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "enable_outline": true,
+    "outline_width": 1.5,
+    "enable_inner_outline": true,
+    "inner_outline_width": 0.6
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/layer_config_ranges.xml",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "7",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "ef23cfae-a7e4-4453-bc68-20b0c9b3bfe7"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "ab8536da-cfb8-4feb-8907-74003616f69c"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "c014cb29-9ed8-4c10-9e6c-1fa62415b17a"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "3ea27532-0e62-4ccd-8e5a-c169706aa152"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "6",
+          "UUID": "7d02d521-d14c-42ba-a65f-557ef2888d19"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "7",
+        "transform": "1 0 0 0 1 0 0 0 1 205 175 -0",
+        "UUID": "1a071bdf-dc83-4bc5-a2db-4d3c9145a4fe",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "White",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.1500244,
+           -28.1500244,
+           0.405000001
+          ],
+          [
+           -1.84997559,
+           -1.84997559,
+           1.60500002
+          ]
+         ],
+         "volume": 1162.7887396033389,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 96,
+         "triangles": 176,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.400000006
+          ]
+         ],
+         "volume": 216.9600084976001,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 24,
+         "triangles": 44,
+         "bbox": [
+          [
+           -28.0,
+           -28.0,
+           0.239999995
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 36.15999909599997,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -32.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 108.47999783039997,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "6",
+        "type": "model",
+        "name": "Outline",
+        "mesh": {
+         "vertices": 96,
+         "triangles": 192,
+         "bbox": [
+          [
+           -59.6500244,
+           -29.6500244,
+           0.0
+          ],
+          [
+           -0.349975586,
+           -0.349975586,
+           1.60000002
+          ]
+         ],
+         "volume": 748.7922007224633,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "7",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "White"
+         ],
+         [
+          "matrix",
+          "1 0 0 -1.8499755859375 0 1 0 -1.8499755859375 0 0 1 1.605 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "1.005"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.2"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "-15"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.28"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 -32 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "-45"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.16"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       },
+       {
+        "id": "6",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Outline"
+         ],
+         [
+          "matrix",
+          "1 0 0 -0.3499755859375 0 1 0 -0.3499755859375 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "4"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.8"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "inner_only",
+   "svg": "holes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "enable_inner_outline": true,
+    "inner_outline_width": 0.6
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/layer_config_ranges.xml",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "7",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "972761d1-69a8-4f18-8d77-7705bbf4a0a7"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "773a125f-1a64-4d2e-b924-1574de4820c2"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "01bcc04b-7d41-4b85-a803-c7dccf7cf267"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "7d5e3e7a-1fed-4ad2-855c-acc3be0408f4"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "6",
+          "UUID": "fbfd8e25-746e-451d-a4e0-45e1c0ca0eef"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "7",
+        "transform": "1 0 0 0 1 0 0 0 1 205 175 -0",
+        "UUID": "d3c16d6c-f5a9-4bd8-846d-5b53a59c3a33",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "White",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.1500244,
+           -28.1500244,
+           0.405000001
+          ],
+          [
+           -1.84997559,
+           -1.84997559,
+           1.60500002
+          ]
+         ],
+         "volume": 1162.7887396033386,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 96,
+         "triangles": 176,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.400000006
+          ]
+         ],
+         "volume": 216.96000849760006,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 24,
+         "triangles": 44,
+         "bbox": [
+          [
+           -28.0,
+           -28.0,
+           0.239999995
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 36.15999909599998,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -32.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 108.47999783039995,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "6",
+        "type": "model",
+        "name": "Outline",
+        "mesh": {
+         "vertices": 64,
+         "triangles": 128,
+         "bbox": [
+          [
+           -53.8499756,
+           -23.8499756,
+           0.0
+          ],
+          [
+           -6.15002441,
+           -6.15002441,
+           1.60000002
+          ]
+         ],
+         "volume": 215.03125638389056,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "7",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "White"
+         ],
+         [
+          "matrix",
+          "1 0 0 -1.8499755859375 0 1 0 -1.8499755859375 0 0 1 1.605 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "1.005"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.2"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "-15"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.28"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 -32 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "-45"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.16"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       },
+       {
+        "id": "6",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Outline"
+         ],
+         [
+          "matrix",
+          "1 0 0 -6.1500244140625 0 1 0 -6.1500244140625 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "4"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.8"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "outer_only",
+   "svg": "holes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "enable_outline": true,
+    "outline_width": 1.5,
+    "enable_inner_outline": false
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/layer_config_ranges.xml",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "7",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "7a0cde8b-8f7a-4fa2-b2b8-372416ee7faa"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "3004d651-008f-4ffd-83a6-daed549fb315"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "2d3169a0-65aa-4539-8596-f0eec72cc914"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "54525249-4d4e-44b5-b6ad-0ce4b0c5003a"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "6",
+          "UUID": "115c4cd8-51dd-4773-87a3-a5c9b42a6f5a"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "7",
+        "transform": "1 0 0 0 1 0 0 0 1 205 175 -0",
+        "UUID": "6d625555-b2f3-456d-b76b-ed9d1e9bbc32",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "White",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.1500244,
+           -28.1500244,
+           0.405000001
+          ],
+          [
+           -1.84997559,
+           -1.84997559,
+           1.60500002
+          ]
+         ],
+         "volume": 1162.7887396033386,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 96,
+         "triangles": 176,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.400000006
+          ]
+         ],
+         "volume": 216.96000849760006,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 24,
+         "triangles": 44,
+         "bbox": [
+          [
+           -28.0,
+           -28.0,
+           0.239999995
+          ],
+          [
+           -2.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 36.15999909599998,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 48,
+         "triangles": 88,
+         "bbox": [
+          [
+           -58.0,
+           -28.0,
+           0.0
+          ],
+          [
+           -32.0,
+           -2.0,
+           0.319999993
+          ]
+         ],
+         "volume": 108.47999783039995,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "6",
+        "type": "model",
+        "name": "Outline",
+        "mesh": {
+         "vertices": 32,
+         "triangles": 64,
+         "bbox": [
+          [
+           -59.6500244,
+           -29.6500244,
+           0.0
+          ],
+          [
+           -0.349975586,
+           -0.349975586,
+           1.60000002
+          ]
+         ],
+         "volume": 533.7609443385728,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "7",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "White"
+         ],
+         [
+          "matrix",
+          "1 0 0 -1.8499755859375 0 1 0 -1.8499755859375 0 0 1 1.605 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "1.005"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.2"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 -2 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "-15"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.28"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 -32 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "-45"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.16"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       },
+       {
+        "id": "6",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Outline"
+         ],
+         [
+          "matrix",
+          "1 0 0 -0.3499755859375 0 1 0 -0.3499755859375 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "holes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "4"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-15"
+         ],
+         [
+          "source_offset_z",
+          "0.8"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "face_up",
+   "svg": "touching",
+   "structure_mode": "Single-sided",
+   "options": {
+    "enable_outline": true,
+    "outline_width": 1.5,
+    "face_orientation": "up"
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/layer_config_ranges.xml",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "7",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "30ec65fb-e802-4a5e-9543-6de8684bddcc"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "94a1ae61-d03d-4b7a-ae71-6be58542a898"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "c4919ca6-a9b5-4da6-b9a1-107106cba927"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "f9a5004a-fb47-4975-9edf-9c48fc9bf395"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "6",
+          "UUID": "38efaa02-63e2-4e43-a1e2-793f0204c4a1"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "7",
+        "transform": "1 0 0 0 1 0 0 0 1 145 190 -0",
+        "UUID": "dca5d517-9924-4984-9251-d0146a75727d",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "White",
+        "mesh": {
+         "vertices": 16,
+         "triangles": 24,
+         "bbox": [
+          [
+           3.69995117,
+           -56.3000488,
+           0.0
+          ],
+          [
+           56.3000488,
+           -3.69995117,
+           1.44000006
+          ]
+         ],
+         "volume": 3428.284524001152,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 28,
+         "triangles": 44,
+         "bbox": [
+          [
+           4.0,
+           -56.0,
+           1.20000005
+          ],
+          [
+           56.0,
+           -4.0,
+           1.60000002
+          ]
+         ],
+         "volume": 378.55979043999946,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 24,
+         "triangles": 36,
+         "bbox": [
+          [
+           4.0,
+           -56.0,
+           1.20000005
+          ],
+          [
+           56.0,
+           -4.0,
+           1.60000002
+          ]
+         ],
+         "volume": 377.8942152030791,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 24,
+         "triangles": 36,
+         "bbox": [
+          [
+           4.0,
+           -56.0,
+           1.27999997
+          ],
+          [
+           56.0,
+           -4.0,
+           1.60000002
+          ]
+         ],
+         "volume": 216.15368043114518,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "6",
+        "type": "model",
+        "name": "Outline",
+        "mesh": {
+         "vertices": 16,
+         "triangles": 32,
+         "bbox": [
+          [
+           2.19995117,
+           -57.8000488,
+           0.0
+          ],
+          [
+           57.8000488,
+           -2.19995117,
+           1.60000002
+          ]
+         ],
+         "volume": 519.3609437400116,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "7",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "White"
+         ],
+         [
+          "matrix",
+          "1 0 0 56.300048828125 0 1 0 -3.699951171875 0 0 1 1.44 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "touching_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-30"
+         ],
+         [
+          "source_offset_z",
+          "0.72"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 56 0 1 0 -4 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "touching_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-30"
+         ],
+         [
+          "source_offset_z",
+          "1.4"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 56 0 1 0 -4 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "touching_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-30"
+         ],
+         [
+          "source_offset_z",
+          "1.4"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 56 0 1 0 -4 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "touching_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-30"
+         ],
+         [
+          "source_offset_z",
+          "1.44"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       },
+       {
+        "id": "6",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Outline"
+         ],
+         [
+          "matrix",
+          "1 0 0 57.800048828125 0 1 0 -2.199951171875 0 0 1 1.6 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "touching_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "4"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-30"
+         ],
+         [
+          "source_offset_z",
+          "0.8"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.2",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;top_surface_pattern;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "face_down",
+   "svg": "touching",
+   "structure_mode": "Single-sided",
+   "options": {
+    "face_orientation": "down"
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/layer_config_ranges.xml",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "6",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "cd1bb6b7-528e-4aab-9722-b843d961432e"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "6f26fb18-bf7b-4d24-b030-f5dea879989b"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "6b487595-5a44-4de0-9712-a21e4c871c42"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "07706d14-1f3e-4cf0-a5c7-b76b24aad75b"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "6",
+        "transform": "1 0 0 0 1 0 0 0 1 205 190 -0",
+        "UUID": "2cfc73fc-afa1-45fa-b3a8-71fe03969be7",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "White",
+        "mesh": {
+         "vertices": 16,
+         "triangles": 24,
+         "bbox": [
+          [
+           -56.3000488,
+           -56.3000488,
+           0.159999996
+          ],
+          [
+           -3.69995117,
+           -3.69995117,
+           1.60500002
+          ]
+         ],
+         "volume": 3428.284375363273,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 28,
+         "triangles": 44,
+         "bbox": [
+          [
+           -56.0,
+           -56.0,
+           0.0
+          ],
+          [
+           -4.0,
+           -4.0,
+           0.400000006
+          ]
+         ],
+         "volume": 378.5600214968001,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 24,
+         "triangles": 36,
+         "bbox": [
+          [
+           -56.0,
+           -56.0,
+           0.0
+          ],
+          [
+           -4.0,
+           -4.0,
+           0.400000006
+          ]
+         ],
+         "volume": 377.89426357802176,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 24,
+         "triangles": 36,
+         "bbox": [
+          [
+           -56.0,
+           -56.0,
+           0.0
+          ],
+          [
+           -4.0,
+           -4.0,
+           0.319999993
+          ]
+         ],
+         "volume": 216.15356113650705,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "6",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "White"
+         ],
+         [
+          "matrix",
+          "1 0 0 -3.699951171875 0 1 0 -3.699951171875 0 0 1 1.605 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "touching_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-30"
+         ],
+         [
+          "source_offset_z",
+          "0.8825"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 -4 0 1 0 -4 0 0 1 0.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "touching_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-30"
+         ],
+         [
+          "source_offset_z",
+          "0.2"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 -4 0 1 0 -4 0 0 1 0.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "touching_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-30"
+         ],
+         [
+          "source_offset_z",
+          "0.2"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 -4 0 1 0 -4 0 0 1 0.32 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "touching_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "-30"
+         ],
+         [
+          "source_offset_y",
+          "-30"
+         ],
+         [
+          "source_offset_z",
+          "0.16"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "split",
+   "svg": "holes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "separate_backing": true,
+    "separate_backing_color_id": 0,
+    "backing_output": "separate_project"
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "projects": {
+    "plate_1_model.3mf": {
+     "entries": [
+      "3D/3dmodel.model",
+      "3D/Objects/object_1.model",
+      "3D/_rels/3dmodel.model.rels",
+      "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+      "Auxiliaries/.thumbnails/thumbnail_middle.png",
+      "Auxiliaries/.thumbnails/thumbnail_small.png",
+      "Metadata/cut_information.xml",
+      "Metadata/filament_sequence.json",
+      "Metadata/lumina_wipe_tower_placement.json",
+      "Metadata/model_settings.config",
+      "Metadata/pick_1.png",
+      "Metadata/plate_1.png",
+      "Metadata/plate_no_light_1.png",
+      "Metadata/project_settings.config",
+      "Metadata/slice_info.config",
+      "Metadata/top_1.png",
+      "[Content_Types].xml",
+      "_rels/.rels"
+     ],
+     "models": {
+      "3D/3dmodel.model": {
+       "objects": [
+        {
+         "id": "5",
+         "type": "model",
+         "name": null,
+         "mesh": null,
+         "components": [
+          {
+           "path": "/3D/Objects/object_1.model",
+           "objectid": "2",
+           "UUID": "36fc93a1-48bb-453b-aec8-5cbbd702d132"
+          },
+          {
+           "path": "/3D/Objects/object_1.model",
+           "objectid": "3",
+           "UUID": "506ee5c9-01cb-49a5-b0cd-f82c3a122fbc"
+          },
+          {
+           "path": "/3D/Objects/object_1.model",
+           "objectid": "4",
+           "UUID": "af76d41a-9e76-42a0-b628-b5ea9b437cbc"
+          }
+         ]
+        }
+       ],
+       "build": [
+        {
+         "objectid": "5",
+         "transform": "1 0 0 0 1 0 0 0 1 205 175 -0",
+         "UUID": "61a53437-c0ca-4755-9662-c91cb76b53d9",
+         "printable": "1"
+        }
+       ]
+      },
+      "3D/Objects/object_1.model": {
+       "objects": [
+        {
+         "id": "2",
+         "type": "model",
+         "name": "Red",
+         "mesh": {
+          "vertices": 96,
+          "triangles": 176,
+          "bbox": [
+           [
+            -58.0,
+            -28.0,
+            0.0
+           ],
+           [
+            -2.0,
+            -2.0,
+            0.400000006
+           ]
+          ],
+          "volume": 216.96000849760003,
+          "painted_triangles": 0
+         },
+         "components": []
+        },
+        {
+         "id": "3",
+         "type": "model",
+         "name": "Yellow",
+         "mesh": {
+          "vertices": 24,
+          "triangles": 44,
+          "bbox": [
+           [
+            -28.0,
+            -28.0,
+            0.239999995
+           ],
+           [
+            -2.0,
+            -2.0,
+            0.319999993
+           ]
+          ],
+          "volume": 36.15999909599997,
+          "painted_triangles": 0
+         },
+         "components": []
+        },
+        {
+         "id": "4",
+         "type": "model",
+         "name": "Blue",
+         "mesh": {
+          "vertices": 48,
+          "triangles": 88,
+          "bbox": [
+           [
+            -58.0,
+            -28.0,
+            0.0
+           ],
+           [
+            -32.0,
+            -2.0,
+            0.319999993
+           ]
+          ],
+          "volume": 108.47999783039995,
+          "painted_triangles": 0
+         },
+         "components": []
+        }
+       ],
+       "build": []
+      }
+     },
+     "model_settings": [
+      {
+       "id": "5",
+       "metadata": [
+        [
+         "extruder",
+         "1"
+        ]
+       ],
+       "parts": [
+        {
+         "id": "2",
+         "subtype": "normal_part",
+         "metadata": [
+          [
+           "name",
+           "Red"
+          ],
+          [
+           "matrix",
+           "1 0 0 -2 0 1 0 -2 0 0 1 0.4 0 0 0 1"
+          ],
+          [
+           "source_file",
+           "plate_1_model.3mf"
+          ],
+          [
+           "source_object_id",
+           "0"
+          ],
+          [
+           "source_volume_id",
+           "0"
+          ],
+          [
+           "source_offset_x",
+           "-30"
+          ],
+          [
+           "source_offset_y",
+           "-15"
+          ],
+          [
+           "source_offset_z",
+           "0.2"
+          ],
+          [
+           "extruder",
+           "1"
+          ]
+         ]
+        },
+        {
+         "id": "3",
+         "subtype": "normal_part",
+         "metadata": [
+          [
+           "name",
+           "Yellow"
+          ],
+          [
+           "matrix",
+           "1 0 0 -2 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+          ],
+          [
+           "source_file",
+           "plate_1_model.3mf"
+          ],
+          [
+           "source_object_id",
+           "0"
+          ],
+          [
+           "source_volume_id",
+           "1"
+          ],
+          [
+           "source_offset_x",
+           "-15"
+          ],
+          [
+           "source_offset_y",
+           "-15"
+          ],
+          [
+           "source_offset_z",
+           "0.28"
+          ],
+          [
+           "extruder",
+           "2"
+          ]
+         ]
+        },
+        {
+         "id": "4",
+         "subtype": "normal_part",
+         "metadata": [
+          [
+           "name",
+           "Blue"
+          ],
+          [
+           "matrix",
+           "1 0 0 -32 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+          ],
+          [
+           "source_file",
+           "plate_1_model.3mf"
+          ],
+          [
+           "source_object_id",
+           "0"
+          ],
+          [
+           "source_volume_id",
+           "2"
+          ],
+          [
+           "source_offset_x",
+           "-45"
+          ],
+          [
+           "source_offset_y",
+           "-15"
+          ],
+          [
+           "source_offset_z",
+           "0.16"
+          ],
+          [
+           "extruder",
+           "3"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "project_settings": {
+      "layer_height": "0.08",
+      "initial_layer_print_height": "0.08",
+      "filament_colour": [
+       "#DC143C",
+       "#FFE600",
+       "#0064F0"
+      ],
+      "filament_type": [
+       "PLA",
+       "PLA",
+       "PLA"
+      ],
+      "nozzle_diameter": [
+       "0.4",
+       "0.4"
+      ],
+      "printer_model": "Bambu Lab H2D",
+      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+      "print_settings_id": "0.20mm Standard @BBL H2D",
+      "filament_settings_id": [
+       "Bambu PLA Basic @BBL H2D",
+       "Bambu PLA Basic @BBL H2D",
+       "Bambu PLA Basic @BBL H2D"
+      ],
+      "wall_loops": "1",
+      "sparse_infill_density": "100%",
+      "different_settings_to_system": [
+       "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+       "filament_colour;filament_multi_colour",
+       "filament_colour;filament_multi_colour",
+       "filament_colour;filament_multi_colour",
+       ""
+      ]
+     }
+    },
+    "plate_2_backing.3mf": {
+     "entries": [
+      "3D/3dmodel.model",
+      "3D/Objects/object_1.model",
+      "3D/_rels/3dmodel.model.rels",
+      "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+      "Auxiliaries/.thumbnails/thumbnail_middle.png",
+      "Auxiliaries/.thumbnails/thumbnail_small.png",
+      "Metadata/cut_information.xml",
+      "Metadata/filament_sequence.json",
+      "Metadata/lumina_wipe_tower_placement.json",
+      "Metadata/model_settings.config",
+      "Metadata/pick_1.png",
+      "Metadata/plate_1.png",
+      "Metadata/plate_no_light_1.png",
+      "Metadata/project_settings.config",
+      "Metadata/slice_info.config",
+      "Metadata/top_1.png",
+      "[Content_Types].xml",
+      "_rels/.rels"
+     ],
+     "models": {
+      "3D/3dmodel.model": {
+       "objects": [
+        {
+         "id": "3",
+         "type": "model",
+         "name": null,
+         "mesh": null,
+         "components": [
+          {
+           "path": "/3D/Objects/object_1.model",
+           "objectid": "2",
+           "UUID": "3b128453-3a78-4e0b-97ad-ef0c3d3c3466"
+          }
+         ]
+        }
+       ],
+       "build": [
+        {
+         "objectid": "3",
+         "transform": "1 0 0 0 1 0 0 0 1 205 175 -0",
+         "UUID": "ad9898d9-bc00-4977-a32e-0f67c1fcf809",
+         "printable": "1"
+        }
+       ]
+      },
+      "3D/Objects/object_1.model": {
+       "objects": [
+        {
+         "id": "2",
+         "type": "model",
+         "name": "Board",
+         "mesh": {
+          "vertices": 48,
+          "triangles": 88,
+          "bbox": [
+           [
+            -58.1500244,
+            -28.1500244,
+            0.0
+           ],
+           [
+            -1.84997559,
+            -1.84997559,
+            1.20000005
+           ]
+          ],
+          "volume": 1162.7887696420476,
+          "painted_triangles": 0
+         },
+         "components": []
+        }
+       ],
+       "build": []
+      }
+     },
+     "model_settings": [
+      {
+       "id": "3",
+       "metadata": [
+        [
+         "extruder",
+         "1"
+        ]
+       ],
+       "parts": [
+        {
+         "id": "2",
+         "subtype": "normal_part",
+         "metadata": [
+          [
+           "name",
+           "Board"
+          ],
+          [
+           "matrix",
+           "1 0 0 -1.8499755859375 0 1 0 -1.8499755859375 0 0 1 1.2 0 0 0 1"
+          ],
+          [
+           "source_file",
+           "plate_2_backing.3mf"
+          ],
+          [
+           "source_object_id",
+           "0"
+          ],
+          [
+           "source_volume_id",
+           "0"
+          ],
+          [
+           "source_offset_x",
+           "-30"
+          ],
+          [
+           "source_offset_y",
+           "-15"
+          ],
+          [
+           "source_offset_z",
+           "0.6"
+          ],
+          [
+           "extruder",
+           "1"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "project_settings": {
+      "layer_height": "0.08",
+      "initial_layer_print_height": "0.08",
+      "filament_colour": [
+       "#FFFFFF"
+      ],
+      "filament_type": [
+       "PLA"
+      ],
+      "nozzle_diameter": [
+       "0.4",
+       "0.4"
+      ],
+      "printer_model": "Bambu Lab H2D",
+      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+      "print_settings_id": "0.20mm Standard @BBL H2D",
+      "filament_settings_id": [
+       "Bambu PLA Basic @BBL H2D"
+      ],
+      "wall_loops": "1",
+      "sparse_infill_density": "100%",
+      "different_settings_to_system": [
+       "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+       "filament_colour;filament_multi_colour",
+       ""
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "split_outline_loop",
+   "svg": "holes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "separate_backing": true,
+    "separate_backing_color_id": 0,
+    "enable_outline": true,
+    "outline_width": 1.5,
+    "add_loop": true,
+    "loop_position_preset": "top-center",
+    "backing_output": "separate_project"
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "projects": {
+    "plate_1_model.3mf": {
+     "entries": [
+      "3D/3dmodel.model",
+      "3D/Objects/object_1.model",
+      "3D/_rels/3dmodel.model.rels",
+      "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+      "Auxiliaries/.thumbnails/thumbnail_middle.png",
+      "Auxiliaries/.thumbnails/thumbnail_small.png",
+      "Metadata/cut_information.xml",
+      "Metadata/filament_sequence.json",
+      "Metadata/lumina_wipe_tower_placement.json",
+      "Metadata/model_settings.config",
+      "Metadata/pick_1.png",
+      "Metadata/plate_1.png",
+      "Metadata/plate_no_light_1.png",
+      "Metadata/project_settings.config",
+      "Metadata/slice_info.config",
+      "Metadata/top_1.png",
+      "[Content_Types].xml",
+      "_rels/.rels"
+     ],
+     "models": {
+      "3D/3dmodel.model": {
+       "objects": [
+        {
+         "id": "7",
+         "type": "model",
+         "name": null,
+         "mesh": null,
+         "components": [
+          {
+           "path": "/3D/Objects/object_1.model",
+           "objectid": "2",
+           "UUID": "68bc5562-e873-4dc4-bdf6-8728e8dc8ddd"
+          },
+          {
+           "path": "/3D/Objects/object_1.model",
+           "objectid": "3",
+           "UUID": "51bd0ac1-88af-4aaa-9c74-4d8ab88f75e1"
+          },
+          {
+           "path": "/3D/Objects/object_1.model",
+           "objectid": "4",
+           "UUID": "7b5e762e-74e4-400b-98be-936a3f6e462f"
+          },
+          {
+           "path": "/3D/Objects/object_1.model",
+           "objectid": "5",
+           "UUID": "f9362f2d-5aad-4440-9fd4-54adf71a4da8"
+          },
+          {
+           "path": "/3D/Objects/object_1.model",
+           "objectid": "6",
+           "UUID": "9f51eb43-6f97-4c52-96b9-2a9f20f65c95"
+          }
+         ]
+        }
+       ],
+       "build": [
+        {
+         "objectid": "7",
+         "transform": "1 0 0 0 1 0 0 0 1 205 171.200012 -0",
+         "UUID": "8684d6a4-3da2-479c-bb19-243bf012a05f",
+         "printable": "1"
+        }
+       ]
+      },
+      "3D/Objects/object_1.model": {
+       "objects": [
+        {
+         "id": "2",
+         "type": "model",
+         "name": "Red",
+         "mesh": {
+          "vertices": 96,
+          "triangles": 176,
+          "bbox": [
+           [
+            -58.0,
+            -28.0,
+            0.0
+           ],
+           [
+            -2.0,
+            -2.0,
+            0.400000006
+           ]
+          ],
+          "volume": 216.96000849760006,
+          "painted_triangles": 0
+         },
+         "components": []
+        },
+        {
+         "id": "3",
+         "type": "model",
+         "name": "Yellow",
+         "mesh": {
+          "vertices": 24,
+          "triangles": 44,
+          "bbox": [
+           [
+            -28.0,
+            -28.0,
+            0.239999995
+           ],
+           [
+            -2.0,
+            -2.0,
+            0.319999993
+           ]
+          ],
+          "volume": 36.15999909599997,
+          "painted_triangles": 0
+         },
+         "components": []
+        },
+        {
+         "id": "4",
+         "type": "model",
+         "name": "Blue",
+         "mesh": {
+          "vertices": 48,
+          "triangles": 88,
+          "bbox": [
+           [
+            -58.0,
+            -28.0,
+            0.0
+           ],
+           [
+            -32.0,
+            -2.0,
+            0.319999993
+           ]
+          ],
+          "volume": 108.4799978304,
+          "painted_triangles": 0
+         },
+         "components": []
+        },
+        {
+         "id": "5",
+         "type": "model",
+         "name": "Outline",
+         "mesh": {
+          "vertices": 96,
+          "triangles": 192,
+          "bbox": [
+           [
+            -59.6500244,
+            -29.6500244,
+            0.0
+           ],
+           [
+            -0.349975586,
+            -0.349975586,
+            0.400000006
+           ]
+          ],
+          "volume": 293.8364792216931,
+          "painted_triangles": 0
+         },
+         "components": []
+        },
+        {
+         "id": "6",
+         "type": "model",
+         "name": "Keychain_Loop",
+         "mesh": {
+          "vertices": 142,
+          "triangles": 284,
+          "bbox": [
+           [
+            -32.0,
+            -0.75,
+            0.0
+           ],
+           [
+            -28.0,
+            7.25,
+            0.400000006
+           ]
+          ],
+          "volume": 9.630295422315603,
+          "painted_triangles": 0
+         },
+         "components": []
+        }
+       ],
+       "build": []
+      }
+     },
+     "model_settings": [
+      {
+       "id": "7",
+       "metadata": [
+        [
+         "extruder",
+         "1"
+        ]
+       ],
+       "parts": [
+        {
+         "id": "2",
+         "subtype": "normal_part",
+         "metadata": [
+          [
+           "name",
+           "Red"
+          ],
+          [
+           "matrix",
+           "1 0 0 -2 0 1 0 -2 0 0 1 0.4 0 0 0 1"
+          ],
+          [
+           "source_file",
+           "plate_1_model.3mf"
+          ],
+          [
+           "source_object_id",
+           "0"
+          ],
+          [
+           "source_volume_id",
+           "0"
+          ],
+          [
+           "source_offset_x",
+           "-30"
+          ],
+          [
+           "source_offset_y",
+           "-15"
+          ],
+          [
+           "source_offset_z",
+           "0.2"
+          ],
+          [
+           "extruder",
+           "2"
+          ]
+         ]
+        },
+        {
+         "id": "3",
+         "subtype": "normal_part",
+         "metadata": [
+          [
+           "name",
+           "Yellow"
+          ],
+          [
+           "matrix",
+           "1 0 0 -2 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+          ],
+          [
+           "source_file",
+           "plate_1_model.3mf"
+          ],
+          [
+           "source_object_id",
+           "0"
+          ],
+          [
+           "source_volume_id",
+           "1"
+          ],
+          [
+           "source_offset_x",
+           "-15"
+          ],
+          [
+           "source_offset_y",
+           "-15"
+          ],
+          [
+           "source_offset_z",
+           "0.28"
+          ],
+          [
+           "extruder",
+           "3"
+          ]
+         ]
+        },
+        {
+         "id": "4",
+         "subtype": "normal_part",
+         "metadata": [
+          [
+           "name",
+           "Blue"
+          ],
+          [
+           "matrix",
+           "1 0 0 -32 0 1 0 -2 0 0 1 0.32 0 0 0 1"
+          ],
+          [
+           "source_file",
+           "plate_1_model.3mf"
+          ],
+          [
+           "source_object_id",
+           "0"
+          ],
+          [
+           "source_volume_id",
+           "2"
+          ],
+          [
+           "source_offset_x",
+           "-45"
+          ],
+          [
+           "source_offset_y",
+           "-15"
+          ],
+          [
+           "source_offset_z",
+           "0.16"
+          ],
+          [
+           "extruder",
+           "4"
+          ]
+         ]
+        },
+        {
+         "id": "5",
+         "subtype": "normal_part",
+         "metadata": [
+          [
+           "name",
+           "Outline"
+          ],
+          [
+           "matrix",
+           "1 0 0 -0.3499755859375 0 1 0 -0.3499755859375 0 0 1 0.4 0 0 0 1"
+          ],
+          [
+           "source_file",
+           "plate_1_model.3mf"
+          ],
+          [
+           "source_object_id",
+           "0"
+          ],
+          [
+           "source_volume_id",
+           "3"
+          ],
+          [
+           "source_offset_x",
+           "-30"
+          ],
+          [
+           "source_offset_y",
+           "-15"
+          ],
+          [
+           "source_offset_z",
+           "0.2"
+          ],
+          [
+           "extruder",
+           "1"
+          ]
+         ]
+        },
+        {
+         "id": "6",
+         "subtype": "normal_part",
+         "metadata": [
+          [
+           "name",
+           "Keychain_Loop"
+          ],
+          [
+           "matrix",
+           "1 0 0 -28 0 1 0 7.25 0 0 1 0.4 0 0 0 1"
+          ],
+          [
+           "source_file",
+           "plate_1_model.3mf"
+          ],
+          [
+           "source_object_id",
+           "0"
+          ],
+          [
+           "source_volume_id",
+           "4"
+          ],
+          [
+           "source_offset_x",
+           "-30"
+          ],
+          [
+           "source_offset_y",
+           "3.25"
+          ],
+          [
+           "source_offset_z",
+           "0.2"
+          ],
+          [
+           "extruder",
+           "2"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "project_settings": {
+      "layer_height": "0.08",
+      "initial_layer_print_height": "0.08",
+      "filament_colour": [
+       "#FFFFFF",
+       "#DC143C",
+       "#FFE600",
+       "#0064F0"
+      ],
+      "filament_type": [
+       "PLA",
+       "PLA",
+       "PLA",
+       "PLA"
+      ],
+      "nozzle_diameter": [
+       "0.4",
+       "0.4"
+      ],
+      "printer_model": "Bambu Lab H2D",
+      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+      "print_settings_id": "0.20mm Standard @BBL H2D",
+      "filament_settings_id": [
+       "Bambu PLA Basic @BBL H2D",
+       "Bambu PLA Basic @BBL H2D",
+       "Bambu PLA Basic @BBL H2D",
+       "Bambu PLA Basic @BBL H2D"
+      ],
+      "wall_loops": "1",
+      "sparse_infill_density": "100%",
+      "different_settings_to_system": [
+       "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+       "filament_colour;filament_multi_colour",
+       "filament_colour;filament_multi_colour",
+       "filament_colour;filament_multi_colour",
+       "filament_colour;filament_multi_colour",
+       ""
+      ]
+     }
+    },
+    "plate_2_backing.3mf": {
+     "entries": [
+      "3D/3dmodel.model",
+      "3D/Objects/object_1.model",
+      "3D/_rels/3dmodel.model.rels",
+      "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+      "Auxiliaries/.thumbnails/thumbnail_middle.png",
+      "Auxiliaries/.thumbnails/thumbnail_small.png",
+      "Metadata/cut_information.xml",
+      "Metadata/filament_sequence.json",
+      "Metadata/lumina_wipe_tower_placement.json",
+      "Metadata/model_settings.config",
+      "Metadata/pick_1.png",
+      "Metadata/plate_1.png",
+      "Metadata/plate_no_light_1.png",
+      "Metadata/project_settings.config",
+      "Metadata/slice_info.config",
+      "Metadata/top_1.png",
+      "[Content_Types].xml",
+      "_rels/.rels"
+     ],
+     "models": {
+      "3D/3dmodel.model": {
+       "objects": [
+        {
+         "id": "3",
+         "type": "model",
+         "name": null,
+         "mesh": null,
+         "components": [
+          {
+           "path": "/3D/Objects/object_1.model",
+           "objectid": "2",
+           "UUID": "f73b1b71-c17f-464b-acbd-04093dd6ac74"
+          }
+         ]
+        }
+       ],
+       "build": [
+        {
+         "objectid": "3",
+         "transform": "1 0 0 0 1 0 0 0 1 205 175 -0",
+         "UUID": "bdca5187-1e33-4657-8414-4d28c34bab26",
+         "printable": "1"
+        }
+       ]
+      },
+      "3D/Objects/object_1.model": {
+       "objects": [
+        {
+         "id": "2",
+         "type": "model",
+         "name": "Board",
+         "mesh": {
+          "vertices": 48,
+          "triangles": 88,
+          "bbox": [
+           [
+            -59.6500244,
+            -29.6500244,
+            0.0
+           ],
+           [
+            -0.349975586,
+            -0.349975586,
+            1.20000005
+           ]
+          ],
+          "volume": 1966.3095063719973,
+          "painted_triangles": 0
+         },
+         "components": []
+        }
+       ],
+       "build": []
+      }
+     },
+     "model_settings": [
+      {
+       "id": "3",
+       "metadata": [
+        [
+         "extruder",
+         "1"
+        ]
+       ],
+       "parts": [
+        {
+         "id": "2",
+         "subtype": "normal_part",
+         "metadata": [
+          [
+           "name",
+           "Board"
+          ],
+          [
+           "matrix",
+           "1 0 0 -0.3499755859375 0 1 0 -0.3499755859375 0 0 1 1.2 0 0 0 1"
+          ],
+          [
+           "source_file",
+           "plate_2_backing.3mf"
+          ],
+          [
+           "source_object_id",
+           "0"
+          ],
+          [
+           "source_volume_id",
+           "0"
+          ],
+          [
+           "source_offset_x",
+           "-30"
+          ],
+          [
+           "source_offset_y",
+           "-15"
+          ],
+          [
+           "source_offset_z",
+           "0.6"
+          ],
+          [
+           "extruder",
+           "1"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "project_settings": {
+      "layer_height": "0.08",
+      "initial_layer_print_height": "0.08",
+      "filament_colour": [
+       "#FFFFFF"
+      ],
+      "filament_type": [
+       "PLA"
+      ],
+      "nozzle_diameter": [
+       "0.4",
+       "0.4"
+      ],
+      "printer_model": "Bambu Lab H2D",
+      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+      "print_settings_id": "0.20mm Standard @BBL H2D",
+      "filament_settings_id": [
+       "Bambu PLA Basic @BBL H2D"
+      ],
+      "wall_loops": "1",
+      "sparse_infill_density": "100%",
+      "different_settings_to_system": [
+       "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+       "filament_colour;filament_multi_colour",
+       ""
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "relief",
+   "svg": "basic_shapes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "enable_relief": true,
+    "color_height_map": {
+     "#4b54bd": 1.7,
+     "#794397": 2.07,
+     "#91a175": 2.44,
+     "#e02e40": 2.81,
+     "#fcdd3c": 3.18
+    }
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "6",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "74b32a00-4ebc-48e0-8466-524f3136ddd9"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "00f3030b-bd80-4d36-9d48-0786c2207a26"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "120329d6-a1b9-491c-bc66-5951f2d92c88"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "fb856600-0c1f-4a1a-a568-9a3d36cdf581"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "6",
+        "transform": "1 0 0 0 1 0 0 0 1 145 179 -0",
+        "UUID": "a83e498d-5c73-447f-8b99-33bac06292e2",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "White",
+        "mesh": {
+         "vertices": 1102,
+         "triangles": 2180,
+         "bbox": [
+          [
+           2.0,
+           -36.0,
+           0.0
+          ],
+          [
+           58.0,
+           -2.0,
+           3.03999996
+          ]
+         ],
+         "volume": 1751.6124492713373,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 1430,
+         "triangles": 2828,
+         "bbox": [
+          [
+           2.0,
+           -36.0,
+           1.36000001
+          ],
+          [
+           58.0,
+           -2.0,
+           2.88000011
+          ]
+         ],
+         "volume": 150.06805942170766,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 398,
+         "triangles": 784,
+         "bbox": [
+          [
+           2.0,
+           -36.0,
+           2.4000001
+          ],
+          [
+           58.0,
+           -2.0,
+           3.20000005
+          ]
+         ],
+         "volume": 54.67646223183312,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 716,
+         "triangles": 1412,
+         "bbox": [
+          [
+           4.0,
+           -36.0,
+           1.44000006
+          ],
+          [
+           43.0,
+           -3.0,
+           2.4000001
+          ]
+         ],
+         "volume": 98.55861976427768,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "6",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "White"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -2 0 0 1 3.04 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19"
+         ],
+         [
+          "source_offset_z",
+          "1.52"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -2 0 0 1 2.88 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19"
+         ],
+         [
+          "source_offset_z",
+          "2.12"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -2 0 0 1 3.2 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19"
+         ],
+         [
+          "source_offset_z",
+          "2.8"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 43 0 1 0 -3 0 0 1 2.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "23.5"
+         ],
+         [
+          "source_offset_y",
+          "-19.5"
+         ],
+         [
+          "source_offset_z",
+          "1.92"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "relief_apart_outline",
+   "svg": "basic_shapes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "enable_relief": true,
+    "separate_backing": true,
+    "separate_backing_color_id": 0,
+    "enable_outline": true,
+    "outline_width": 1.5,
+    "color_height_map": {
+     "#4b54bd": 1.7,
+     "#794397": 2.07,
+     "#91a175": 2.44,
+     "#e02e40": 2.81,
+     "#fcdd3c": 3.18
+    }
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "8",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "9e868857-5b97-4da6-a109-e4ea8b725dcd"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "cdf4023c-f3b4-4444-ad51-458221c4262a"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "66301687-e7fe-4b09-a683-626eef7cf8cc"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "75095895-392b-4fe6-bf88-920896765e7f"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "6",
+          "UUID": "adf610b9-c83f-4843-92b7-e89f38de985b"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "7",
+          "UUID": "3a4395f2-c19a-451c-95ab-c81a0e17cbdb"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "8",
+        "transform": "1 0 0 0 1 0 0 0 1 145 179.017517 -0",
+        "UUID": "8f824647-bbf6-411a-9e93-9cced3fd5316",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "White",
+        "mesh": {
+         "vertices": 256,
+         "triangles": 508,
+         "bbox": [
+          [
+           42.0,
+           -33.0,
+           2.88000011
+          ],
+          [
+           58.0,
+           -23.0,
+           3.03999996
+          ]
+         ],
+         "volume": 20.098072781581664,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Board",
+        "mesh": {
+         "vertices": 2320,
+         "triangles": 4644,
+         "bbox": [
+          [
+           0.460327148,
+           -37.574707,
+           0.0
+          ],
+          [
+           59.5396729,
+           -0.460327148,
+           2.79999995
+          ]
+         ],
+         "volume": 2304.1331299907015,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 1430,
+         "triangles": 2828,
+         "bbox": [
+          [
+           2.0,
+           -36.0,
+           1.36000001
+          ],
+          [
+           58.0,
+           -2.0,
+           2.88000011
+          ]
+         ],
+         "volume": 150.06805942170766,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 398,
+         "triangles": 784,
+         "bbox": [
+          [
+           2.0,
+           -36.0,
+           2.4000001
+          ],
+          [
+           58.0,
+           -2.0,
+           3.20000005
+          ]
+         ],
+         "volume": 54.67646223183312,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "6",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 716,
+         "triangles": 1412,
+         "bbox": [
+          [
+           4.0,
+           -36.0,
+           1.44000006
+          ],
+          [
+           43.0,
+           -3.0,
+           2.4000001
+          ]
+         ],
+         "volume": 98.55861976427768,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "7",
+        "type": "model",
+        "name": "Outline",
+        "mesh": {
+         "vertices": 2076,
+         "triangles": 4160,
+         "bbox": [
+          [
+           0.460327148,
+           -37.574707,
+           1.36000001
+          ],
+          [
+           59.5396729,
+           -0.460327148,
+           3.20000005
+          ]
+         ],
+         "volume": 774.7194332400795,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "8",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "White"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -23 0 0 1 3.04 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "50"
+         ],
+         [
+          "source_offset_y",
+          "-28"
+         ],
+         [
+          "source_offset_z",
+          "2.96"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Board"
+         ],
+         [
+          "matrix",
+          "1 0 0 59.5396728515625 0 1 0 -0.4603271484375 0 0 1 2.8 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19.0175170898438"
+         ],
+         [
+          "source_offset_z",
+          "1.4"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -2 0 0 1 2.88 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19"
+         ],
+         [
+          "source_offset_z",
+          "2.12"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -2 0 0 1 3.2 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19"
+         ],
+         [
+          "source_offset_z",
+          "2.8"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "6",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 43 0 1 0 -3 0 0 1 2.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "4"
+         ],
+         [
+          "source_offset_x",
+          "23.5"
+         ],
+         [
+          "source_offset_y",
+          "-19.5"
+         ],
+         [
+          "source_offset_z",
+          "1.92"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       },
+       {
+        "id": "7",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Outline"
+         ],
+         [
+          "matrix",
+          "1 0 0 59.5396728515625 0 1 0 -0.4603271484375 0 0 1 3.2 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "5"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19.0175170898438"
+         ],
+         [
+          "source_offset_z",
+          "2.28"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "relief_loop_outline",
+   "svg": "basic_shapes",
+   "structure_mode": "Single-sided",
+   "options": {
+    "enable_relief": true,
+    "enable_outline": true,
+    "outline_width": 1.5,
+    "add_loop": true,
+    "loop_position_preset": "top-center",
+    "color_height_map": {
+     "#4b54bd": 1.7,
+     "#794397": 2.07,
+     "#91a175": 2.44,
+     "#e02e40": 2.81,
+     "#fcdd3c": 3.18
+    }
+   },
+   "status": "Vector conversion complete! Objects merged by material.",
+   "threemf": {
+    "entries": [
+     "3D/3dmodel.model",
+     "3D/Objects/object_1.model",
+     "3D/_rels/3dmodel.model.rels",
+     "Auxiliaries/.thumbnails/thumbnail_3mf.png",
+     "Auxiliaries/.thumbnails/thumbnail_middle.png",
+     "Auxiliaries/.thumbnails/thumbnail_small.png",
+     "Metadata/cut_information.xml",
+     "Metadata/filament_sequence.json",
+     "Metadata/lumina_wipe_tower_placement.json",
+     "Metadata/model_settings.config",
+     "Metadata/pick_1.png",
+     "Metadata/plate_1.png",
+     "Metadata/plate_no_light_1.png",
+     "Metadata/project_settings.config",
+     "Metadata/slice_info.config",
+     "Metadata/top_1.png",
+     "[Content_Types].xml",
+     "_rels/.rels"
+    ],
+    "models": {
+     "3D/3dmodel.model": {
+      "objects": [
+       {
+        "id": "8",
+        "type": "model",
+        "name": null,
+        "mesh": null,
+        "components": [
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "2",
+          "UUID": "497c3a20-89ed-4a7c-8169-2073acc22444"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "3",
+          "UUID": "88a3f3d1-5da8-42af-8e8b-b20ad3b69ad2"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "4",
+          "UUID": "67c29549-89d7-4f68-8fe7-fd4ecbcbc418"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "5",
+          "UUID": "a73e5cff-7b85-47a1-9d6f-9e1db0615545"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "6",
+          "UUID": "886bd8c7-9421-4024-b80e-0120546ae9ab"
+         },
+         {
+          "path": "/3D/Objects/object_1.model",
+          "objectid": "7",
+          "UUID": "7889edff-7189-473c-838c-0b1e36a3f85e"
+         }
+        ]
+       }
+      ],
+      "build": [
+       {
+        "objectid": "8",
+        "transform": "1 0 0 0 1 0 0 0 1 145 176.054459 -0",
+        "UUID": "0dab70a8-5d58-42af-bf01-04dcb6bc4f7e",
+        "printable": "1"
+       }
+      ]
+     },
+     "3D/Objects/object_1.model": {
+      "objects": [
+       {
+        "id": "2",
+        "type": "model",
+        "name": "White",
+        "mesh": {
+         "vertices": 1102,
+         "triangles": 2180,
+         "bbox": [
+          [
+           2.0,
+           -36.0,
+           0.0
+          ],
+          [
+           58.0,
+           -2.0,
+           3.03999996
+          ]
+         ],
+         "volume": 1751.6124492713373,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "3",
+        "type": "model",
+        "name": "Red",
+        "mesh": {
+         "vertices": 1430,
+         "triangles": 2828,
+         "bbox": [
+          [
+           2.0,
+           -36.0,
+           1.36000001
+          ],
+          [
+           58.0,
+           -2.0,
+           2.88000011
+          ]
+         ],
+         "volume": 150.06805942170766,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "4",
+        "type": "model",
+        "name": "Yellow",
+        "mesh": {
+         "vertices": 398,
+         "triangles": 784,
+         "bbox": [
+          [
+           2.0,
+           -36.0,
+           2.4000001
+          ],
+          [
+           58.0,
+           -2.0,
+           3.20000005
+          ]
+         ],
+         "volume": 54.67646223183312,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "5",
+        "type": "model",
+        "name": "Blue",
+        "mesh": {
+         "vertices": 716,
+         "triangles": 1412,
+         "bbox": [
+          [
+           4.0,
+           -36.0,
+           1.44000006
+          ],
+          [
+           43.0,
+           -3.0,
+           2.4000001
+          ]
+         ],
+         "volume": 98.55861976427768,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "6",
+        "type": "model",
+        "name": "Outline",
+        "mesh": {
+         "vertices": 2076,
+         "triangles": 4160,
+         "bbox": [
+          [
+           0.460327148,
+           -37.574707,
+           0.0
+          ],
+          [
+           59.5396729,
+           -0.460327148,
+           3.20000005
+          ]
+         ],
+         "volume": 1347.3381365275561,
+         "painted_triangles": 0
+        },
+        "components": []
+       },
+       {
+        "id": "7",
+        "type": "model",
+        "name": "Keychain_Loop",
+        "mesh": {
+         "vertices": 1278,
+         "triangles": 2556,
+         "bbox": [
+          [
+           28.9194298,
+           -2.53419709,
+           0.0
+          ],
+          [
+           32.9194298,
+           5.46580315,
+           3.20000005
+          ]
+         ],
+         "volume": 80.37008441332483,
+         "painted_triangles": 0
+        },
+        "components": []
+       }
+      ],
+      "build": []
+     }
+    },
+    "model_settings": [
+     {
+      "id": "8",
+      "metadata": [
+       [
+        "extruder",
+        "1"
+       ]
+      ],
+      "parts": [
+       {
+        "id": "2",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "White"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -2 0 0 1 3.04 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "0"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19"
+         ],
+         [
+          "source_offset_z",
+          "1.52"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "3",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Red"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -2 0 0 1 2.88 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "1"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19"
+         ],
+         [
+          "source_offset_z",
+          "2.12"
+         ],
+         [
+          "extruder",
+          "2"
+         ]
+        ]
+       },
+       {
+        "id": "4",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Yellow"
+         ],
+         [
+          "matrix",
+          "1 0 0 58 0 1 0 -2 0 0 1 3.2 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "2"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19"
+         ],
+         [
+          "source_offset_z",
+          "2.8"
+         ],
+         [
+          "extruder",
+          "3"
+         ]
+        ]
+       },
+       {
+        "id": "5",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Blue"
+         ],
+         [
+          "matrix",
+          "1 0 0 43 0 1 0 -3 0 0 1 2.4 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "3"
+         ],
+         [
+          "source_offset_x",
+          "23.5"
+         ],
+         [
+          "source_offset_y",
+          "-19.5"
+         ],
+         [
+          "source_offset_z",
+          "1.92"
+         ],
+         [
+          "extruder",
+          "4"
+         ]
+        ]
+       },
+       {
+        "id": "6",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Outline"
+         ],
+         [
+          "matrix",
+          "1 0 0 59.5396728515625 0 1 0 -0.4603271484375 0 0 1 3.2 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "4"
+         ],
+         [
+          "source_offset_x",
+          "30"
+         ],
+         [
+          "source_offset_y",
+          "-19.0175170898438"
+         ],
+         [
+          "source_offset_z",
+          "1.6"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       },
+       {
+        "id": "7",
+        "subtype": "normal_part",
+        "metadata": [
+         [
+          "name",
+          "Keychain_Loop"
+         ],
+         [
+          "matrix",
+          "1 0 0 32.9194292500615 0 1 0 5.46580291539431 0 0 1 3.2 0 0 0 1"
+         ],
+         [
+          "source_file",
+          "basic_shapes_Lumina_Vector_4C_<timestamp>.3mf"
+         ],
+         [
+          "source_object_id",
+          "0"
+         ],
+         [
+          "source_volume_id",
+          "5"
+         ],
+         [
+          "source_offset_x",
+          "30.9194292500615"
+         ],
+         [
+          "source_offset_y",
+          "1.46580291539431"
+         ],
+         [
+          "source_offset_z",
+          "1.6"
+         ],
+         [
+          "extruder",
+          "1"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "project_settings": {
+     "layer_height": "0.08",
+     "initial_layer_print_height": "0.08",
+     "filament_colour": [
+      "#FFFFFF",
+      "#DC143C",
+      "#FFE600",
+      "#0064F0"
+     ],
+     "filament_type": [
+      "PLA",
+      "PLA",
+      "PLA",
+      "PLA"
+     ],
+     "nozzle_diameter": [
+      "0.4",
+      "0.4"
+     ],
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
+     "filament_settings_id": [
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D",
+      "Bambu PLA Basic @BBL H2D"
+     ],
+     "wall_loops": "1",
+     "sparse_infill_density": "100%",
+     "different_settings_to_system": [
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      "filament_colour;filament_multi_colour",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "name": "loop_detached",
+   "svg": "touching",
+   "structure_mode": "Single-sided",
+   "options": {
+    "add_loop": true,
+    "loop_position_preset": "top-center",
+    "loop_offset_y": 30.0
+   },
+   "error": [
+    "KeychainPlacementError",
+    "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   ]
+  },
+  {
+   "name": "loop_detached_outline",
+   "svg": "touching",
+   "structure_mode": "Single-sided",
+   "options": {
+    "enable_outline": true,
+    "outline_width": 1.5,
+    "add_loop": true,
+    "loop_position_preset": "top-center",
+    "loop_offset_y": 30.0
+   },
+   "error": [
+    "KeychainPlacementError",
+    "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   ]
+  }
+ ],
+ "relief_points": {
+  "basic_shapes": [
+   [
+    0.199999994113,
+    0.22500003627220883
+   ],
+   [
+    0.599999982337,
+    0.25430249029387136
+   ],
+   [
+    0.833333308802,
+    0.7030731888776495
+   ],
+   [
+    0.233333326464,
+    0.7000000063090421
+   ],
+   [
+    0.583333316161,
+    0.7483886751305774
+   ]
+  ],
+  "holes": [
+   [
+    0.066666666667,
+    0.5
+   ],
+   [
+    0.25,
+    0.5
+   ],
+   [
+    0.566666666667,
+    0.5
+   ],
+   [
+    0.75,
+    0.5
+   ]
+  ],
+  "touching": [
+   [
+    0.283333333334,
+    0.283333333334
+   ],
+   [
+    0.716666666667,
+    0.283333333334
+   ],
+   [
+    0.716666666667,
+    0.716666666667
+   ],
+   [
+    0.283,
+    0.717
+   ]
+  ],
+  "nested_viewbox": [
+   [
+    0.104576827522,
+    0.498347083072
+   ],
+   [
+    0.25,
+    0.422950255454
+   ],
+   [
+    0.75,
+    0.5
+   ]
+  ]
+ }
+}

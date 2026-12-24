@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/vector_branch.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/vector_branch.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The SVG branches of the coordinator: _run_vector_preview_branch (instead of P02-P06) and _run_vector_branch
@@ -15,22 +15,19 @@ import {
   RuntimeError, ValueError,
 } from "../../engine/errors.ts";
 import { fileExists, readFileBytes } from "../../engine/storage.ts";
-import { rint } from "../../lib/np_round.ts";
-import { encodePng } from "../../lib/pillow_png.ts";
-import { Image } from "../../lib/pillow_image.ts";
+import { encodePng } from "../../lib/pillow_cover_ops.ts";
 import { pyFloatValue, pyInt } from "../../lib/py_builtins.ts";
 import type { TaskContext } from "../../engine/tasks.ts";
 import { DEFAULT_GRID_RESOLUTION } from "../material_cache.ts";
 import type { MaterialParams } from "../material_color_solver.ts";
 import { MaterialVectorMatcher } from "../vector_matchers.ts";
 import { basenameWithoutExtension } from "../../lib/python_path.ts";
+import { buildPreviewCoverImage, renderSvgCover } from "../../utils/bambu_3mf_cover.ts";
 import { exportSceneWithSlicerMetadata } from "../../utils/slicer_3mf_writer.ts";
 import { Stats } from "../../utils/stats.ts";
-import { initImageCodec } from "../../wasm/imagecodec.ts";
 import { Cv2Error } from "../../wasm/opencv.ts";
-import { normalizeNozzleSize } from "../../config/printers.ts";
 import { parseHexColor } from "../color_similarity.ts";
-import { CachedPreviewAnalysisError } from "../errors.ts";
+import { CachedPreviewAnalysisError, KeychainPlacementError } from "../errors.ts";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../material_dynamic_errors.ts";
 import { recordDynamicMaterialError } from "./material_dynamic_layers.ts";
 import { planarMaterials } from "./input_validation_common.ts";
@@ -39,35 +36,31 @@ import { previewAnalysisReuseIsRequired } from "../preview_analysis_cache.ts";
 import { buildMesh, concatenateMeshesFast } from "../vector_engine/mesh.ts";
 import { centerSceneOnPrinterBed } from "./s09_export_3mf.ts";
 import { coercePreviewRgba } from "./s08_auxiliary_meshes.ts";
-import { rasterizeSvg } from "./processing_ops/svg_rasterizer.ts";
-import { toWkb } from "../../wasm/geos.ts";
-import { initGeos } from "../../wasm/geos.ts";
+import { type Geometry, getCoordinates, initGeos, pointOnSurface, toWkb } from "../../wasm/geos.ts";
+import { initManifold } from "../../wasm/manifold.ts";
 import { initEarcut } from "../../wasm/earcut.ts";
 import { type OpenCV, loadOpenCV } from "../../wasm/opencv.ts";
 import { LuminaImageProcessor } from "../image_processing.ts";
 import { type NativeSvgModule, loadNativeModule } from "../native_svg_adapter.ts";
-import { resolveCoatingHeightMm, resolveExportPlan, resolveLayerHeightMm } from "../print_layers.ts";
+import { outlineWidths } from "../outline_geometry.ts";
+import { resolveCoatingHeightMm, resolveExportPlan, resolveLayerHeightMm, resolveVectorLineWidthMm } from "../print_layers.ts";
 import { VectorAnalysis } from "../vector_engine/analysis.ts";
 import { initLegacySvg } from "../vector_engine/legacy_entry.ts";
 import { parseClipCacheProvenance, serializeParseClipCache } from "../vector_engine/parse_clip_cache.ts";
 import {
   VectorNotPortedError, VectorProcessor, lutMatcher, peekParseClipCacheEntry, vectorParseClipCacheKey,
 } from "../vector_engine/processor.ts";
-import { buildPreviewCache } from "../vector_engine/preview_cache.ts";
+import { MASK_SUPERSAMPLE, buildPreviewCache } from "../vector_engine/preview_cache.ts";
 import { applyRecipeOverridesToAnalysis } from "../vector_engine/recipe_overrides.ts";
 import { applyMatchedRgbOverridesToAnalysis } from "../vector_engine/matched_rgb_overrides.ts";
 import { loadRecipeOverrideMasks } from "../recipe_override_masks.ts";
 import { type Bounds as Bounds3, Scene, Trimesh } from "../../lib/trimesh.ts";
 import { applyTransform } from "../../lib/trimesh_ops.ts";
-import { type Geometry, scale as scaleGeometry } from "../../wasm/geos.ts";
-import * as svgCore from "../../wasm/svg_core.ts";
 import { createKeychainLoop } from "../geometry_utils.ts";
-import { LoopProfile, solveVectorLoop, validateKeychainExport } from "../keychain_attachment.ts";
-import type { LayeredCoordinateDomain } from "../layered_coordinate_domain.ts";
-import { type PrintSlab, SvgCoordinateDomain, preparePrintSlabs, shouldMirrorVectorExport } from "../svg_coordinate_domain.ts";
 import {
-  type VectorLayerGeometryPolicy, type VectorSlab, buildVectorLayeredVolume, resolveVectorWriterGridMm,
-} from "../vector_layer_geometry.ts";
+  LoopProfile, modelPlateZRange, solveVectorLoop, validateKeychainExport, vectorKeychainBody,
+} from "../keychain_attachment.ts";
+import { fitKeychainLoop } from "../keychain_fit.ts";
 import { resolveStructurePlan } from "../vector_structure.ts";
 import { type PipelineContext, type PipelineEnvironment, setVectorBranches } from "./coordinator.ts";
 import { run as runP06 } from "./p06_bed_rendering.ts";
@@ -194,12 +187,6 @@ function resolveVectorLoopStyle(
   return [colorIdx, coercePreviewRgba(color ?? null), materialName];
 }
 
-/** `vector_keychain_body`: the print body in millimetres, Y up. */
-function vectorKeychainBody(analysis: VectorAnalysis): Geometry {
-  const structure = resolveStructurePlan(analysis);
-  return scaleGeometry(structure.body, structure.mmPerUnit, -structure.mmPerUnit, [0, 0]);
-}
-
 /** Replace a scene geometry by name (`del scene.geometry[name]`, then `add_geometry(node_name=name, geom_name=name)`). */
 function setSceneGeometry(scene: Scene, name: string, mesh: Trimesh): void {
   if (scene.geometry.has(name)) {
@@ -209,14 +196,17 @@ function setSceneGeometry(scene: Scene, name: string, mesh: Trimesh): void {
   scene.addGeometry(mesh, name, name);
 }
 
-/** `_inject_vector_keychain_loop`: adds the keychain loop to the export scene when requested. */
+/**
+ * `_inject_vector_keychain_loop`: adds the keychain loop to the export scene when requested. Next to an outline its
+ * foot is cut to the outer wall; call initManifold() first.
+ */
 function injectVectorKeychainLoop(
   ctx: PipelineContext, scene: Scene, previewColors: Map<number | string, unknown>, slotNames: readonly string[],
   body: Geometry, { xMirrored = false }: { xMirrored?: boolean } = {},
 ): boolean {
   if (!truthy(ctx.add_loop)) return false;
   const bounds = finiteSceneBounds(scene);
-  if (bounds === null) return false;
+  if (bounds === null) throw KeychainPlacementError.detached();
   const profile = new LoopProfile(
     coercePositiveFloat(ctx.loop_width, 4.0), coercePositiveFloat(ctx.loop_length, 8.0),
     coercePositiveFloat(ctx.loop_hole, 2.5), coerceFiniteFloat(ctx.loop_angle, 0.0),
@@ -232,14 +222,24 @@ function injectVectorKeychainLoop(
   const [, rgba, materialName] = resolveVectorLoopStyle(
     ctx, scene, xMirrored ? -attachX : attachX, attachY, previewColors, slotNames,
   );
-  const thicknessMm = Math.max(resolveLayerHeightMm(ctx), bounds[1][2]! - bounds[0][2]!);
+  let zOffset: number;
+  let thicknessMm: number;
+  if (ctx.backing_output === "separate_project") {
+    const [bottom, top] = modelPlateZRange(scene);
+    zOffset = bottom;
+    thicknessMm = top - bottom;
+  } else {
+    zOffset = bounds[0][2]!;
+    thicknessMm = Math.max(resolveLayerHeightMm(ctx), bounds[1][2]! - zOffset);
+  }
   let loopMesh: Trimesh | null = createKeychainLoop(
     profile.width, profile.length, profile.hole, thicknessMm, attachX, attachY, profile.angle,
   );
-  if (loopMesh === null || loopMesh.vertexCount === 0 || loopMesh.faceCount === 0) return false;
+  if (loopMesh === null || loopMesh.vertexCount === 0 || loopMesh.faceCount === 0) {
+    throw KeychainPlacementError.blocked();
+  }
   // The body is already in print space: mirror the loop built in artwork space with the same transform.
   if (xMirrored) loopMesh = applyTransform(loopMesh, [-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
-  const zOffset = bounds[0][2]!;
   if (zOffset !== 0.0) {
     const vertices = Float64Array.from(loopMesh.vertices);
     for (let i = 2; i < vertices.length; i += 3) vertices[i] = vertices[i]! + zOffset;
@@ -249,13 +249,14 @@ function injectVectorKeychainLoop(
   loopMesh.metadata.name = "Keychain_Loop";
   if (materialName) loopMesh.metadata.bambu_material_name = materialName;
   setSceneGeometry(scene, "Keychain_Loop", loopMesh);
+  if (scene.geometry.has("Outline")) scene.geometry.set("Keychain_Loop", fitKeychainLoop(scene));
   previewColors.set("Keychain_Loop", rgba);
   ctx.loop_added = true;
   return true;
 }
 
 /** `_resolve_vector_outline_base_aux_style`: the outline colour and material of the backing slot. */
-export function resolveVectorOutlineBaseAuxStyle(
+function resolveVectorOutlineBaseAuxStyle(
   ctx: PipelineContext, previewColors: Map<number | string, unknown>, slotNames: readonly string[],
 ): [number[], string | null] {
   let baseIdx: number;
@@ -275,79 +276,16 @@ export function resolveVectorOutlineBaseAuxStyle(
   return [rgba, materialName];
 }
 
-/** `_resolve_vector_outline_z_span`: the Z range of the body that the outline covers (build_mesh's layout). */
-function resolveVectorOutlineZSpan(
-  ctx: PipelineContext, analysis: VectorAnalysis, exportColorMode: unknown, layerHeightMm: number,
-): [number, number] {
-  const spacerThick = pyFloatOrNull(ctx.spacer_thick || 1.6) ?? 1.6;
-  const backingLayers = Math.max(1, rint(spacerThick / layerHeightMm));
-  const backingHeightMm = backingLayers * layerHeightMm;
-  const numLayers = Math.max(0, pyIntOrNull(analysis.num_layers ?? 0) ?? 0);
-  const colorHeightMm = numLayers * layerHeightMm;
-  const structureModeText = String(ctx.structure_mode || "");
-  const colorModeText = String(exportColorMode ?? ctx.color_mode ?? "");
-  const isDouble = structureModeText.includes("双面") || structureModeText.includes("Double");
-  const is5Color = colorModeText.includes("5-Color Extended");
-  const colorPasses = is5Color ? 1 : isDouble ? 2 : 1;
-  const zMin = 0.0;
-  let zMax = backingHeightMm + colorPasses * colorHeightMm;
-  if (!Number.isFinite(zMax) || zMax <= zMin) zMax = zMin + backingHeightMm;
-  return [zMin, zMax];
-}
-
-/** `_resolve_vector_outline_export_size_mm` */
-function vectorOutlineExportSizeOk(analysis: VectorAnalysis, scaleFactor: number): boolean {
-  const bbox = analysis.bbox as unknown;
-  if (!(Array.isArray(bbox) || ArrayBuffer.isView(bbox)) || (bbox as ArrayLike<number>).length < 4) return false;
-  const widthMm = Number((bbox as ArrayLike<number>)[2]) * scaleFactor;
-  const heightMm = Number((bbox as ArrayLike<number>)[3]) * scaleFactor;
-  return Number.isFinite(widthMm) && Number.isFinite(heightMm) && widthMm > 0 && heightMm > 0;
-}
-
-/** `_generate_vector_outline_mesh`: the structural ring extruded over the body's Z range, in print orientation. */
-export function generateVectorOutlineMesh(
-  analysis: VectorAnalysis, outlineWidthMm: number, baseAuxColor: number[], baseAuxMaterialName: string | null,
-  ctx: PipelineContext, exportColorMode: unknown,
-): Trimesh | null {
-  const structure = resolveStructurePlan(analysis, outlineWidthMm);
-  const ring = structure.outline;
-  if (ring.isEmpty) {
-    log.warning("Vector outline rejected: structural ring is empty", {
-      event: "vector_outline_rejected_unsupported", error_type: "unsupported_subset",
-      unsupported_reason: "D6_ring_empty", outline_width_mm: outlineWidthMm,
-    });
-    return null;
-  }
-  const scaleFactor = Number(analysis.scale_factor ?? 1.0);
-  const layerH = resolveVectorLayerHeightMm(ctx);
-  const [zMinMm, zMaxMm] = resolveVectorOutlineZSpan(ctx, analysis, exportColorMode, layerH);
-  const thicknessMm = Math.max(layerH, zMaxMm - zMinMm);
-  const outlineLayers = Math.max(1, rint(thicknessMm / layerH));
-  const outlineHeightMm = outlineLayers * layerH;
-  const slabs: PrintSlab[] = [{ geometry: ring, height: outlineHeightMm, z_offset: zMinMm }];
-  let policy: VectorLayerGeometryPolicy | null = null;
-  if (analysis.svg_coordinate_domain instanceof SvgCoordinateDomain) {
-    const domain = analysis.coordinate_domain as LayeredCoordinateDomain | null | undefined;
-    const gridMm = domain !== null && domain !== undefined ? domain.xyGridMm
-      : resolveVectorWriterGridMm(Math.max(...structure.envelope.bounds.map(Math.abs)) * structure.mmPerUnit);
-    policy = { gridMm };
-    preparePrintSlabs(slabs, { kernel: svgCore, mmPerUnit: structure.mmPerUnit, gridMm });
-  }
-  let mesh = buildVectorLayeredVolume(slabs as VectorSlab[], { scaleMmPerSvgUnit: structure.mmPerUnit, policy });
-  if (mesh === null) return null;
-  // _apply_vector_outline_export_transform: the Y flip of build_mesh, and its X mirror for face-down artwork.
-  if (vectorOutlineExportSizeOk(analysis, scaleFactor)) {
-    mesh = applyTransform(mesh, [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
-    if (shouldMirrorVectorExport(String(ctx.structure_mode || ""), String(exportColorMode ?? ctx.color_mode ?? "") || "",
-      { enableRelief: Boolean(ctx.enable_relief ?? false) })) {
-      mesh = applyTransform(mesh, [-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
-    }
-  }
-  const rgba = baseAuxColor.length < 4 ? [baseAuxColor[0]!, baseAuxColor[1]!, baseAuxColor[2]!, 255] : baseAuxColor.slice(0, 4);
-  mesh.visual.faceColors = rgba;
-  mesh.metadata.name = "Outline";
-  if (baseAuxMaterialName) mesh.metadata.bambu_material_name = baseAuxMaterialName;
-  return mesh;
+/** `style_vector_outline`: colours the outline of buildMesh and names its material, without a palette slot. */
+export function styleVectorOutline(
+  scene: Scene, ctx: PipelineContext, previewColors: Map<number | string, unknown>, slotNames: readonly string[],
+): void {
+  const mesh = scene.geometry.get("Outline");
+  if (mesh === undefined) return;
+  const [color, material] = resolveVectorOutlineBaseAuxStyle(ctx, previewColors, slotNames);
+  mesh.visual.faceColors = color;
+  if (material) mesh.metadata.bambu_material_name = material;
+  previewColors.set("Outline", color);
 }
 
 /** `_configure_svg_hole_compensation` */
@@ -576,6 +514,17 @@ export async function runVectorPreviewBranch(ctx: PipelineContext, env: Pipeline
     const body = toWkb(structure.body);
     cache.keychain_vector_body = { dtype: "uint8", shape: [body.length], data: body };
     cache.keychain_vector_mm_per_unit = structure.mmPerUnit;
+    // One location per visible shape, as the exporter samples a height map: the pixels between them must not add
+    // relief heights to the preview of the frame.
+    const shapes = analysis.matched_shapes.map((item) => item.geometry).filter((geometry) => geometry != null);
+    if (shapes.length > 0) {
+      const { bbox } = analysis;
+      const points = getCoordinates(pointOnSurface(shapes));
+      cache.vector_relief_points = {
+        dtype: "float64", shape: [points.length / 2, 2],
+        data: points.map((value, i) => (value - bbox[i % 2]!) / bbox[2 + (i % 2)]!),
+      };
+    }
     if (dynamicActive) {
       cache.material_dynamic_layer_info = structuredClone(dynamicInfo);
       cache.original_material_dynamic_layer_info = structuredClone(dynamicInfo);
@@ -646,33 +595,10 @@ export function updateBambuBaseLayerCtxForVector(
     colorMode: string; structureMode: string; numLayers: number; thicknessMm: number; layerHeightMm?: number | null;
   },
 ): void {
-  const layerH = resolveLayerHeightMm(layerHeightMm === null ? ctx : { layer_height_mm: layerHeightMm });
-  const backingLayerCount = Math.max(1, rint(Number(thicknessMm) / layerH));
-  const baseHeightMm = backingLayerCount * layerH;
-  let colorHeightMm = Math.max(0, Math.trunc(numLayers)) * layerH;
-  if (truthy(ctx.enable_coating)) colorHeightMm += resolveCoatingHeightMm(ctx.coating_height_mm);
-  const structureText = String(structureMode ?? "");
-  const colorText = String(colorMode ?? "");
-  const isDouble = structureText.includes("双面") || structureText.includes("Double");
-  const isFiveColor = colorText.includes("5-Color Extended");
-  let faceOrientation: string;
-  if (isFiveColor) faceOrientation = "up";
-  else if (isDouble) faceOrientation = "double";
-  else if (truthy(ctx.enable_relief)) faceOrientation = "up";
-  else faceOrientation = "down";
-  ctx.bambu_base_height_mm = baseHeightMm;
-  ctx.bambu_color_height_mm = colorHeightMm;
-  ctx.bambu_face_orientation = faceOrientation;
-  ctx.enable_base_layer_height_modifier = Boolean(ctx.enable_base_layer_height_modifier ?? true)
-    && !truthy(ctx.enable_relief);
-}
-
-/** `_resolve_vector_line_width_mm` */
-export function resolveVectorLineWidthMm(nozzleSize: unknown): string {
-  const normalized = normalizeNozzleSize(nozzleSize) || "0.4";
-  let nozzleMm = Number(normalized);
-  if (!Number.isFinite(nozzleMm)) nozzleMm = 0.4;
-  return (nozzleMm <= 0.25 ? 0.22 : 0.42).toFixed(2);
+  Object.assign(ctx, resolveExportPlan({
+    ...ctx, structure_mode: structureMode, color_mode: colorMode, color_layers: numLayers, spacer_thick: thicknessMm,
+    ...(layerHeightMm === null ? {} : { layer_height_mm: layerHeightMm }),
+  }).meshMetadata());
 }
 
 /** `rgb_to_hex`: lowercase #rrggbb, each channel clipped to 0..255. */
@@ -709,6 +635,13 @@ export function prepareVectorFreeColors(analysis: VectorAnalysis, freeColors: un
   return new VectorAnalysis({ ...analysis, matched_shapes: shapes, slot_names: slots, num_channels: slots.length, preview_colors: colors });
 }
 
+/** Keeps the 2D preview that the pipeline already has as the cover, unless it has no usable picture. */
+function usePreviewAsCover(ctx: PipelineContext, matchedRgb: unknown, maskSolid: unknown): void {
+  const image = truthy(matchedRgb) ? buildPreviewCoverImage(toImage(matchedRgb), maskSolid) : null;
+  if (image === null) return;
+  ctx.svg_raster_preview_bytes = encodePng(image, { optimize: false });
+}
+
 const VECTOR_FAILURE_SUGGESTIONS = "\n\nSuggestions:\n"
   + "- Ensure SVG has filled paths (not just strokes)\n"
   + "- Try opening in Inkscape and re-saving as 'Plain SVG'\n"
@@ -722,7 +655,6 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
   const modelingMode = ctx.modeling_mode as string;
   const targetWidthMm = ctx.target_width_mm as number;
   const spacerThick = ctx.spacer_thick as number;
-  const structureMode = ctx.structure_mode as string;
   const colorReplacements = ctx.color_replacements ?? null;
   const replacementRegions = ctx.replacement_regions ?? null;
   const enableFridgeMagnet = ctx.enable_fridge_magnet ?? false;
@@ -756,14 +688,17 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
   try {
     const { cv, native } = await loadEngines(env);
     const processor = await buildVectorProcessor(cv, ctx, colorMode, env.context);
+    const printPlan = resolveExportPlan({ ...ctx, color_mode: processor.color_mode });
+    const structureMode = printPlan.structure.mode;
+    processor.face_orientation = printPlan.structure.face;
     processor.enable_fridge_magnet = Boolean(enableFridgeMagnet);
     processor.fridge_magnets = [...fridgeMagnets];
     processor.enable_coating = coatingHeightMm > 0;
     processor.coating_height_mm = coatingHeightMm;
     processor.coating_material = ctx.resolved_coating_material ?? null;
-    const enableOutline = Boolean(ctx.enable_outline ?? false);
-    let outlineWidthMm = Number(ctx.outline_width ?? 2.0) || 2.0;
-    if (!Number.isFinite(outlineWidthMm)) outlineWidthMm = 2.0;
+    const [outlineWidthMm, innerWidthMm] = outlineWidths(ctx);
+    const enableOutline = Boolean(outlineWidthMm || innerWidthMm);
+    processor.inner_outline_width_mm = innerWidthMm;
     processor.enable_outline = enableOutline;
     processor.outline_width_mm = outlineWidthMm;
     processor.auto_dynamic_range = Boolean(ctx.auto_dynamic_range ?? false);
@@ -778,6 +713,10 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
         parseClipCacheArtifact = null;
       }
     }
+
+    // The 2D preview is the cover, unless the user chose another one or this run only makes an extra 3MF.
+    const previewIsCover = !truthy(ctx.export_only_3mf_path)
+      && !(truthy(ctx.cover_source_path) && ctx.cover_source_path !== imagePath);
 
     // 1. Unified analysis: parse -> clip -> match
     const meshStarted = performance.now();
@@ -814,6 +753,7 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
           strict: cachedAnalysisRequired,
           preferCachedMaterialState: Boolean(ctx.material_dynamic_layer_count_enabled ?? false)
             && String(ctx.material_source || "lut") === "material_archive",
+          maskSupersample: MASK_SUPERSAMPLE,
         });
         const metrics = analysis.matched_rgb_override_metrics;
         if (metrics !== null && typeof metrics === "object") {
@@ -827,6 +767,9 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
             if (value === null || value === undefined) continue;
             vectorTiming[`matched_rgb_override_${name}`] = type === "int" ? Math.trunc(Number(value)) : Number(value);
           }
+        }
+        if (previewIsCover && !truthy(ctx.svg_raster_preview_bytes)) {
+          usePreviewAsCover(ctx, cachedMatchedRgb, cachedMaskSolid);
         }
         if (rewritten) {
           log.info("Vector matched RGB overrides applied", {
@@ -872,6 +815,8 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
         try {
           applyRecipeOverridesToAnalysis(cv, analysis, {
             recipeOverrides, regionMasks, targetLayers: ctx.color_layers ?? null, baseChannelIdx,
+            recipeChannels: ctx.material_source === "material_archive" && truthy(ctx.selected_materials)
+              ? (ctx.selected_materials as unknown[]).length : null,
             lutRgb: processor.img_processor.lut_rgb, pixelsPerMm: 10.0, sourceGridShape: editProjectionSourceShape,
           });
         } catch (error) {
@@ -885,6 +830,9 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       vectorTiming.recipe_override_s = (performance.now() - recipeOverrideStarted) / 1000;
     }
     analysis = prepareVectorFreeColors(analysis, ctx.free_color_set);
+    if (truthy(ctx.add_loop) || enableOutline) {
+      analysis.structure_plan = resolveStructurePlan(analysis, outlineWidthMm, innerWidthMm);
+    }
 
     processor._merge_backing_into_material = !truthy(separateBacking) && ctx.stop_after_step !== "S08";
     const buildStarted = performance.now();
@@ -896,6 +844,9 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       colorHeightMap: ctx.color_height_map ?? null,
       heightmapPath: ctx.heightmap_path ?? null,
       heightmapMaxHeight: ctx.heightmap_max_height ?? null,
+      separateBacking: truthy(separateBacking),
+      outlineThroughBacking: truthy(ctx.outline_through_backing),
+      splitBacking: printPlan.splitBacking,
       context: env.context,
     });
     vectorTiming.mesh_total_s = (performance.now() - meshStarted) / 1000;
@@ -960,33 +911,13 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
     }
 
     if (truthy(ctx.add_loop)) {
+      await initManifold();
       injectVectorKeychainLoop(ctx, scene, previewColors, [...slotList], vectorKeychainBody(analysis), {
-        xMirrored: shouldMirrorVectorExport(structureMode, vecColorMode, { enableRelief: Boolean(ctx.enable_relief ?? false) }),
+        xMirrored: printPlan.mirrorSingleSided,
       });
     }
-
-    // 1.6 The outline, from the shared structure plan (never the post-match colour partition).
-    if (enableOutline) {
-      const [outlineColor, outlineMaterialName] = resolveVectorOutlineBaseAuxStyle(ctx, previewColors, [...slotList]);
-      log.info("Vector outline generation started", {
-        event: "vector_outline_init", outline_width_mm: outlineWidthMm, shape_count: analysis.matched_shapes?.length ?? 0,
-        material_name: String(outlineMaterialName ?? ""), color_mode: String(vecColorMode),
-      });
-      const outlineMesh = generateVectorOutlineMesh(
-        analysis, outlineWidthMm, outlineColor, outlineMaterialName, ctx, processor.color_mode,
-      );
-      if (outlineMesh !== null) {
-        setSceneGeometry(scene, "Outline", outlineMesh);
-        previewColors.set("Outline", outlineColor);
-        // "Outline" is not added to slotList: it sizes the project's filament arrays.
-        log.info("Vector outline generation completed", {
-          event: "vector_outline_done", outline_width_mm: outlineWidthMm, vertex_count: outlineMesh.vertexCount,
-          face_count: outlineMesh.faceCount, material_name: String(outlineMaterialName ?? ""),
-        });
-      } else {
-        ctx.enable_outline = false;
-      }
-    }
+    // "Outline" is not added to slotList: it sizes the project's filament arrays.
+    styleVectorOutline(scene, ctx, previewColors, [...slotList]);
 
     // need_2d_preview: the converter always sets it to false (the API makes its own GLB preview).
     const need2dPreview = Boolean(ctx.need_2d_preview ?? true);
@@ -1003,16 +934,27 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       return ctx;
     }
     const plan = resolveExportPlan(ctx);
-    const printSettings = plan.layerSettings({ vectorLineWidth: resolveVectorLineWidthMm(ctx.nozzle_size ?? "0.4") });
+    const printSettings = plan.layerSettings({ vectorLineWidth: resolveVectorLineWidthMm(ctx.nozzle_size) });
 
-    // The cover is the source SVG rasterised, not the material preview.
+    // The cover: the 2D preview if there is one, else the source SVG.
+    if (previewIsCover && !truthy(ctx.svg_raster_preview_bytes)) {
+      usePreviewAsCover(ctx, ctx.matched_rgb, ctx.mask_solid);
+      if (!truthy(ctx.svg_raster_preview_bytes) && truthy(ctx.matched_rgb_path)) {
+        try {
+          const load = async (path: unknown) => loadNpy(await readFileBytes(String(path)));
+          usePreviewAsCover(
+            ctx, await load(ctx.matched_rgb_path), truthy(ctx.mask_solid_path) ? await load(ctx.mask_solid_path) : null,
+          );
+        } catch (error) {
+          if (error instanceof MemoryError) throw error;
+          // An unreadable preview is no cover, as upstream's.
+        }
+      }
+    }
     if (!truthy(ctx.svg_raster_preview_bytes)) {
       try {
-        const cover = await rasterizeSvg(imagePath, targetWidthMm, 2.0, {
-          cropToContent: false, _minQualityPx: 1, _maxLongestPx: 512, _cacheResult: false,
-        });
-        await initImageCodec();
-        ctx.svg_raster_preview_bytes = encodePng(Image.fromArray(cover), { optimize: false });
+        const cover = await renderSvgCover(imagePath, svg, targetWidthMm);
+        ctx.svg_raster_preview_bytes = encodePng(cover, { optimize: false });
       } catch (error) {
         if (!isCoordinatorHandledError(error) && !(error instanceof ImportError)) throw error;
         log.warning("Vector cover thumbnail render failed; will fall back to cover_source_path or image_path", {

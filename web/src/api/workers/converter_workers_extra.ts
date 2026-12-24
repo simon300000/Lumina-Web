@@ -61,7 +61,7 @@ import { applyMaterialArchiveBranch } from "../../core/pipeline/input_validation
 import { buildLutMaterialTypes } from "../../core/pipeline/preview_color_utils";
 import { rasterizeSvg } from "../../core/pipeline/processing_ops/svg_rasterizer";
 import {
-  buildVectorProcessor, generateVectorOutlineMesh, resolveVectorLayerHeightMm, resolveVectorOutlineBaseAuxStyle,
+  buildVectorProcessor, resolveVectorLayerHeightMm, styleVectorOutline,
   updateBambuBaseLayerCtxForVector,
 } from "../../core/pipeline/vector_branch";
 import { resolveCoatingHeightMm } from "../../core/print_layers";
@@ -718,16 +718,7 @@ export async function workerGenerateLargeFormatSvgNative(
       const coatingMaterial = workerCtx.resolved_coating_material;
       if (pyBool(coatingMaterial)) previewColors.set(coatingMaterial.name, [...coatingMaterial.rgb, 255]);
       const slotNames = [...tile.analysis.slot_names];
-      if (processor.enable_outline) {
-        const [outlineColor, outlineMaterial] = resolveVectorOutlineBaseAuxStyle(workerCtx, previewColors, slotNames);
-        const outline = generateVectorOutlineMesh(
-          tile.analysis, processor.outline_width_mm, outlineColor, outlineMaterial, workerCtx, processor.color_mode,
-        );
-        if (outline !== null) {
-          scene.addGeometry(outline, "Outline", "Outline");
-          previewColors.set("Outline", outlineColor);
-        }
-      }
+      styleVectorOutline(scene, workerCtx, previewColors, slotNames);
       for (const [materialId, rgba] of [...previewColors]) {
         if (typeof materialId === "number" && Number.isInteger(materialId) && materialId < slotNames.length) {
           previewColors.set(slotNames.at(materialId)!, rgba);
