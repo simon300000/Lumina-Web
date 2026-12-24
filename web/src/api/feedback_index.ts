@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/feedback_index.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/feedback_index.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// Difference: if the ticket contains a web engine log instead of Python logs, `index.md` says so.
+// Differences: if the ticket contains a web engine log instead of Python logs, `index.md` says so. The list of
+// attachments that were too large to upload is not ported, because the site does not upload feedback.
 import { pyBool, pyGet, pyRepr, pyStr, pyStrip } from "../lib/py_builtins";
 import { PyFloat } from "../lib/python_json";
 import { type PyDict, errorMessage, errorName, isDict } from "./feedback_python";
@@ -202,6 +203,7 @@ function reproductionSuggestion(ticketId: string, context: PyDict): string[] {
 const INDEX_TOGGLE_GROUPS = [
   ["relief", "enable_relief"],
   ["outline", "enable_outline"],
+  ["outline", "enable_inner_outline"],
   ["cloisonne", "enable_cloisonne"],
   ["coating", "enable_coating"],
   ["loop", "add_loop"],
@@ -245,7 +247,13 @@ function formatAdvancedParamsSection(context: PyDict): string {
     lines.push(`- ${toggle}: ${value === true ? "enabled" : value === false ? "disabled" : MISSING}`);
   }
 
-  const { coating } = params;
+  const { coating, outline } = params;
+  if (isDict(outline)) {
+    for (const field of ["outline_width", "inner_outline_width"]) {
+      lines.push(`- ${field}: ${safeStr(pyGet(outline, field, MISSING))}`);
+    }
+  }
+
   if (isDict(coating) && pyBool(coating.enable_coating)) {
     lines.push("- coating_material: automatic (source material type; mixed defaults to PLA)");
     const reference = coating.coating_material;
@@ -278,6 +286,7 @@ function guarded(render: () => string, fallback: string, message: string, surfac
 const SUMMARY_TOGGLE_CHECKS = [
   ["relief", "enable_relief", "浮雕"],
   ["outline", "enable_outline", "描边"],
+  ["outline", "enable_inner_outline", "内轮廓"],
   ["cloisonne", "enable_cloisonne", "景泰蓝"],
   ["fridge_magnet", "enable_fridge_magnet", "冰箱贴"],
   ["puzzle", "puzzleEnabled", "拼图"],
