@@ -1079,6 +1079,96 @@
    }
   },
   {
+   "name": "authoritative, cloisonne",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true,
+    "enable_cloisonne": true
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "cloisonne_recipe_mask": {
+     "array": "dc484fe07a58c9f8",
+     "dtype": "bool"
+    }
+   }
+  },
+  {
+   "name": "authoritative with a mask, cloisonne",
+   "with_processor": true,
+   "material": {
+    "array": "c4c8e4730b205ea4",
+    "dtype": "int64"
+   },
+   "edits": {
+    "final_material_matrix_is_authoritative": true,
+    "enable_cloisonne": true,
+    "cloisonne_recipe_mask": {
+     "array": "a8de21d642556dee",
+     "dtype": "bool"
+    }
+   },
+   "files": {
+    "material_matrix_path": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    },
+    "final_material_matrix_authority_mask_path": {
+     "array": "7f504070330c9b64",
+     "dtype": "bool"
+    }
+   },
+   "result": {
+    "matched_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "9c38a373fcc1515e",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "da639c9b8ddfbdb2",
+     "dtype": "uint8"
+    },
+    "material_is_input": false,
+    "input_material_after": {
+     "array": "c4c8e4730b205ea4",
+     "dtype": "int64"
+    },
+    "cloisonne_recipe_mask": {
+     "array": "c139df8316f0f922",
+     "dtype": "bool"
+    }
+   }
+  },
+  {
    "name": "material of 4 layers",
    "with_processor": true,
    "material": {

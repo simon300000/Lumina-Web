@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/editor_commit.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/editor_commit.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // These functions do not use `await`, so each one is already atomic and does not need

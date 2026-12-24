@@ -58,7 +58,12 @@ export async function runKitCheck(): Promise<KitCheckResult> {
         const inner = await openZipFile(new Blob([new Uint8Array(data)]));
         member.members = [];
         for (const item of inner.entries) {
-          const bytes = await inner.read(item.name);
+          let bytes = await inner.read(item.name);
+          // The writer uses the current day. The reference has METADATA_DAY of tools/oracle/threemf_common.py.
+          if (item.name === "3D/3dmodel.model") {
+            bytes = new TextEncoder().encode(new TextDecoder().decode(bytes)
+              .replace(/(<metadata name="(?:Creation|Modification)Date">)\d{4}-\d{2}-\d{2}/g, (_match, tag: string) => `${tag}2026-12-02`));
+          }
           const png = bytes[0] === 0x89 && bytes[1] === 0x50;
           member.members.push({ name: item.name, sha256: png ? null : await sha256(bytes) });
         }

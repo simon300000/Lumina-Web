@@ -4,16 +4,20 @@
  "license": "AGPL-3.0-only",
  "files": {
   "api.json": {
-   "bytes": 151526,
-   "sha256": "de04dde07f52e823be33a006cfdcc888cf6781503acf1cb55787b2225e488642"
+   "bytes": 327547,
+   "sha256": "1bc35e9eb885c3daa8e5f35d7f84b0550cdda56c0ba9210d6c195a882e387362"
   },
   "expected.json.gz": {
-   "bytes": 190963,
-   "sha256": "5ba10ce47e2eab4eeb09d9265690cb9f118fbfbeff7bdea3812a660c6d8f1d48"
+   "bytes": 30468,
+   "sha256": "d51475a9d5b6878cbcc8c3333444aeaded9d9191e375a8e0522d8ee175840816"
   },
   "files/bgra16.png": {
    "bytes": 28454,
    "sha256": "8039be1df0adf1fb35a6c03039e5ac85e7faca97ddbd983c3eed9ae8318be11f"
+  },
+  "files/bgra16_orientation.png": {
+   "bytes": 28492,
+   "sha256": "79c724fd8d6f1520799945ae1dfd1ee4e56528163a2a637442cb057ca2d0d32f"
   },
   "files/broken_profile.jpg": {
    "bytes": 4957,
@@ -79,6 +83,18 @@
    "bytes": 3174,
    "sha256": "5d85e4e9f05513fe2ae7752db6dc5bc24843a64e23c30fbbf7a47cb74412bf7e"
   },
+  "files/interlace_orientation_damaged.png": {
+   "bytes": 3174,
+   "sha256": "8ad4536b163eca0ede64289c3f212f5cf238be6cd29de774f262bcad10d62c0a"
+  },
+  "files/interlace_orientation_trailing.png": {
+   "bytes": 3175,
+   "sha256": "14321e6344f88b74af114b5020116078ddc27ebbf91b18e91702e029f72b52d1"
+  },
+  "files/interlace_orientation_truncated.png": {
+   "bytes": 3154,
+   "sha256": "64f711f3789941fb9a3d0a45eb89194d513b4f91102e709f3b59639ec508c622"
+  },
   "files/one_bit.png": {
    "bytes": 345,
    "sha256": "c6fb89d77558ed5fdcfeff32b34238b7612e52eed0bc693d4aea1d5d86c29ec8"
@@ -115,6 +131,10 @@
    "bytes": 904,
    "sha256": "830e68cf755123fbde2368949cfcbf233879ce969eca355dd5406b1f3cd07e1f"
   },
+  "files/profile_orientation.png": {
+   "bytes": 3401,
+   "sha256": "853d42b9091e2a860d9687bd201451bbb4e9a9ba8110e91a5c194fe1655a7890"
+  },
   "files/rgb.bmp": {
    "bytes": 75654,
    "sha256": "1c61f9f659efb050dbaa19ed4a9df9624149466f28254298b061fa6f7fab01b1"
@@ -138,6 +158,10 @@
   "files/rgb_420_progressive.jfif": {
    "bytes": 3403,
    "sha256": "7af291e4813dfc3c2131a718a94f6dcefbc3b39b4a4c37bf01bfe50a797454d7"
+  },
+  "files/rgb_damaged.png": {
+   "bytes": 3136,
+   "sha256": "134fd2a99c0e998e39650a9b24a4987b51b65bf975880b22adefa74c70f413b3"
   },
   "files/rgb_transparent.png": {
    "bytes": 3154,
@@ -179,6 +203,10 @@
    "bytes": 958,
    "sha256": "b98611bdb4ba8e8bc21ec34d78f6ee86b96d7102adefba4a5839ea474ea476ff"
   },
+  "files/truncated_orientation.jpg": {
+   "bytes": 2357,
+   "sha256": "1c5147e6888c0957300d9f80bebfb7deb4e40b5be9fbcd849c884c07840a9411"
+  },
   "files/webp_named.png": {
    "bytes": 1380,
    "sha256": "b81b9a471ea6d603b760db25e7626d6f24bd19593b3feb89eebf34990caa06cd"
@@ -192,8 +220,8 @@
    "sha256": "26f163b741524a40b5ec85a32d9d3d9bd8052279a405bc35280b7778a1c296a9"
   },
   "web-output.json": {
-   "bytes": 421,
-   "sha256": "638f683d20b8d1aea8474f66a3d1a640114969c7b83f71d11356debdff88ea55"
+   "bytes": 509,
+   "sha256": "2cea9a8b67a3dac6589ed04864db020fd2cb0f9797e9af3a5bdb6e2fa5122809"
   }
  }
 }

@@ -96,3 +96,13 @@ def write_manifest(directory: Path, *, source: str, license: str, extra: dict | 
             for p in files
         },
     })
+
+
+def use_python_vector_mesher() -> None:
+    """Makes build_mesh use its Python meshes, which web/ ports, instead of lumina_svg_core.build_layer_meshes.
+
+    Both build the same solids, but the C++ one cuts them into other triangles. Upstream takes the Python way when
+    the C++ function returns None (core/vector_engine.py _materialize_vector_slabs)."""
+    import core.vector_engine
+
+    core.vector_engine._materialize_native_layer_meshes = lambda *args, **kwargs: None

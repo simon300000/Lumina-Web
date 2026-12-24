@@ -20,28 +20,28 @@ included. This snapshot remains subject to the upstream license below.
 
 One retained complete project at
 `native-project-sources/compatibility-projects/orca-2.2.4-snapmaker-u1-0.4.json`
-records an OrcaSlicer 2.2.4 U1 process. It is compatibility data, not a 2.4.2
+records an OrcaSlicer 2.2.4 U1 process. It is compatibility data, not a 2.5.3
 native profile snapshot. It retains its recorded process provenance and uses
 the included OrcaSlicer AGPL-3.0 license text. The file was retained verbatim;
 its content hash is recorded in the source descriptor.
 
 | Application snapshot | Upstream repository | Included license text |
 | --- | --- | --- |
-| Bambu Studio 02.08.02.61 | [bambulab/BambuStudio](https://github.com/bambulab/BambuStudio) | [AGPL-3.0](licenses/third-party/slicer-profiles/bambu-studio/LICENSE) |
-| OrcaSlicer 2.4.2 | [OrcaSlicer/OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) | [AGPL-3.0](licenses/third-party/slicer-profiles/orcaslicer/LICENSE.txt) |
-| QIDI Studio 02.07.02.60 | [QIDITECH/QIDIStudio](https://github.com/QIDITECH/QIDIStudio) | [upstream license](licenses/third-party/slicer-profiles/qidi-studio/LICENSE) |
-| ElegooSlicer 1.5.3.5 | [ElegooOfficial/ElegooSlicer](https://github.com/ElegooOfficial/ElegooSlicer) | [AGPL-3.0](licenses/third-party/slicer-profiles/elegooslicer/LICENSE.txt) |
-| Anycubic Slicer Next 2.0.0.6 | [ANYCUBIC-3D/AnycubicSlicerNext](https://github.com/ANYCUBIC-3D/AnycubicSlicerNext) | [AGPL-3.0](licenses/third-party/slicer-profiles/anycubic-slicer-next/LICENSE.txt) |
-| Flash Studio 1.7.18 | [FlashForge/Orca-Flashforge](https://github.com/FlashForge/Orca-Flashforge) | [AGPL-3.0](licenses/third-party/slicer-profiles/flash-studio/LICENSE.txt) |
-| Snapmaker Orca 2.4.1, official in-app preset pack 02.03.04.05 | [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer) | [AGPL-3.0](licenses/third-party/slicer-profiles/snapmaker-orca/LICENSE.txt) |
-| PrusaSlicer 3.0.0-alpha12 | [prusa3d/PrusaSlicer](https://github.com/prusa3d/PrusaSlicer) | [AGPL-3.0](licenses/third-party/slicer-profiles/prusaslicer/LICENSE) |
+| Bambu Studio 02.09.02.62 | [bambulab/BambuStudio](https://github.com/bambulab/BambuStudio) | [AGPL-3.0](licenses/third-party/slicer-profiles/bambu-studio/LICENSE) |
+| OrcaSlicer 2.5.3 | [OrcaSlicer/OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) | [AGPL-3.0](licenses/third-party/slicer-profiles/orcaslicer/LICENSE.txt) |
+| QIDI Studio 02.07.02.73 | [QIDITECH/QIDIStudio](https://github.com/QIDITECH/QIDIStudio) | [upstream license](licenses/third-party/slicer-profiles/qidi-studio/LICENSE) |
+| ElegooSlicer 1.5.3.5, installed preset pack 01.05.03.08 | [ElegooOfficial/ElegooSlicer](https://github.com/ElegooOfficial/ElegooSlicer) | [AGPL-3.0](licenses/third-party/slicer-profiles/elegooslicer/LICENSE.txt) |
+| Anycubic Slicer Next 2.0.0.7 | [ANYCUBIC-3D/AnycubicSlicerNext](https://github.com/ANYCUBIC-3D/AnycubicSlicerNext) | [AGPL-3.0](licenses/third-party/slicer-profiles/anycubic-slicer-next/LICENSE.txt) |
+| Flash Studio 1.7.23 | [FlashForge/Orca-Flashforge](https://github.com/FlashForge/Orca-Flashforge) | [AGPL-3.0](licenses/third-party/slicer-profiles/flash-studio/LICENSE.txt) |
+| Snapmaker Orca 2.4.2, bundled preset pack 02.03.09.00 | [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer) | [AGPL-3.0](licenses/third-party/slicer-profiles/snapmaker-orca/LICENSE.txt) |
+| PrusaSlicer 3.0.0-alpha15 | [prusa3d/PrusaSlicer](https://github.com/prusa3d/PrusaSlicer) | [AGPL-3.0](licenses/third-party/slicer-profiles/prusaslicer/LICENSE) |
 
 The QIDI repository's license file is preserved verbatim because its copyright
 and preamble differ from the common AGPL text in the other profile repositories.
-For Anycubic, no repository tag matching application version 2.0.0.6 was found;
+For Anycubic, no repository tag matching application version 2.0.0.7 was found;
 the included license text is from the repository `main` commit recorded in the
 manifest. The snapshot version describes the installed application source used
-for the profiles, not the revision of that license file. Flash Studio 1.7.18 also
+for the profiles, not the revision of that license file. Flash Studio 1.7.23 also
 had no matching public source tag; its included license text is from the recorded
 1.7.15 source revision. Both native snapshots come from the exact official app
 bundles, while these license-source limitations remain explicit.

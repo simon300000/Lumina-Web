@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Part of Lumina-Web, a port of Lumina-Layers (Lumina Studio) @ ec3df716
+// Part of Lumina-Web, a port of Lumina-Layers (Lumina Studio) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**

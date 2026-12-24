@@ -3,7 +3,7 @@
  * Vector + 关闭描边 路径下的配方往返保留属性测试。
  *
  * Spec: SVG vector outline support preservation notes
- * (`progress/svg-vector-outline-preservation-baseline.md`).
+ * (`tests/test_raster_outline_preservation_properties.py`).
  * Task 2.4 — Frontend store 持久化 + recipe round-trip preservation.
  *
  * Property 2 (Preservation, Requirements 3.2): for any input where the bug
@@ -223,7 +223,7 @@ function runRoundTrip(state: ConverterState) {
     LOCAL_LUTS,
   );
 
-  // Merge restored partial state into DEFAULT_STATE so we can re-export.
+  // Merge restored partial state into DEFAULT_STATE so I can re-export.
   // restoreConverterRecipe returns Partial<ConverterState>; the export adapter
   // reads only the fields it cares about, so merging onto DEFAULT_STATE is safe.
   const merged: ConverterState = { ...DEFAULT_STATE, ...restored } as ConverterState;
@@ -239,6 +239,17 @@ function runRoundTrip(state: ConverterState) {
 }
 
 // ========== Tests ==========
+
+it("round-trips inner-only widths and restores legacy paired outlines", () => {
+  const state = buildVectorNoOutlineState(ANCHOR_OVERRIDES);
+  const { recipe1, restored } = runRoundTrip({
+    ...state, enable_inner_outline: true, inner_outline_width: 0.8,
+  });
+  expect(restored).toMatchObject({ enable_outline: false, enable_inner_outline: true, inner_outline_width: 0.8 });
+  recipe1.outline = { enable_outline: true, outline_width: 1.4 };
+  const legacy = restoreConverterRecipe(wrapRecipe(recipe1), LOCAL_LUTS);
+  expect(legacy.state).toMatchObject({ enable_inner_outline: true, inner_outline_width: 1.4 });
+});
 
 describe("recipe round-trip preservation: vector + enable_outline=false", () => {
   it(

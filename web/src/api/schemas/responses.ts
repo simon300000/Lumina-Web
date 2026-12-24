@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/schemas/responses.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/schemas/responses.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Material and registry classes first, then the converter route classes, in the order of the Python module.
 
 import * as t from "../../engine/schema";
-import { RecipeOverrideItem, SelectionDocumentResponse } from "./converter";
+import { RecipeOverrideItem, SelectionDocumentResponse, VirtualMaterial } from "./converter";
 import { DynamicMaterialResultResponse, validateBenefitCaps } from "./dynamic_material";
 import { LutCoverageStatsResponse, LutHullPoint, LutPlotPoint, LutPlotPoint3D, PaletteEntrySchema } from "./lut";
 import { LutCardLayoutResponse } from "./responses_lut";
@@ -94,6 +94,15 @@ export const SavedMaterialVerificationHistoryItemResponse = t.model("SavedMateri
   black_detected_orientation: optionalStr(),
 });
 
+const nonBlank = () => t.str().pattern(/\S/);
+
+/** `core/single_stage/measurement.py: BackingVersion`. */
+export const BackingVersion = t.model("BackingVersion", { id: nonBlank(), revision: nonBlank() });
+
+/** `core/single_stage/measurement.py: BackingRef`: the measured backings that a calibration used. */
+export const BackingRef = t.model("BackingRef", { white: BackingVersion, black: BackingVersion });
+export type BackingRef = t.Infer<typeof BackingRef>;
+
 /** Public library row for a saved Stage A material archive. */
 export const SavedMaterialLibraryItemResponse = t.model("SavedMaterialLibraryItemResponse", {
   material_name: t.str(),
@@ -113,6 +122,7 @@ export const SavedMaterialLibraryItemResponse = t.model("SavedMaterialLibraryIte
   layer_height_mm: t.float().nullable().default(null),
   mean_delta_e: t.float().nullable().default(null),
   verification_count: t.int().default(1),
+  backing_ref: BackingRef.nullable().default(null),
   verification_history: t.list(SavedMaterialVerificationHistoryItemResponse).default(() => []),
   usage_total: t.int().default(0),
   usage_by_color_mode: t.dict(t.int()).default(() => ({})),
@@ -186,6 +196,8 @@ export const MaterialSyncStatusResponse = t.model("MaterialSyncStatusResponse", 
   index_state: t.literal("missing", "ready", "invalid"),
   last_sync_at: optionalStr(),
   registries: anyDict(),
+  // Folders that Windows does not let the server read. Always empty here.
+  restricted_directories: strList(),
   installed_count: t.int().default(0),
   installed: t.list(MaterialSyncInstalledEntryResponse).default(() => []),
   local_overrides_count: t.int().default(0),
@@ -242,6 +254,8 @@ export const MaterialRegistryCatalogEntryResponse = t.model("MaterialRegistryCat
   package_sha256: t.str(),
   package_bytes: t.int(),
   card_metadata: t.dict(t.any()).nullable().default(null),
+  /** Calibrator display name, method and time. */
+  calibration_provenance: t.dict(t.any()).nullable().default(null),
 });
 
 export const MaterialRegistryCatalogResponse = t.model("MaterialRegistryCatalogResponse", {
@@ -320,6 +334,7 @@ export type RecipeOverrideApplyResponse = t.Infer<typeof RecipeOverrideApplyResp
 export const RegionRecipeEntry = t.model("RegionRecipeEntry", {
   region_id: t.str(),
   recipe: t.list(t.int()).default(() => []),
+  virtual_materials: t.list(VirtualMaterial).nullable().default(null),
   color_layers: t.int().default(0),
   layer_height_mm: t.float().default(0.08),
   layer_order: t.str().default("Top2Bottom"),
@@ -358,6 +373,7 @@ export const PreviewResponse = DynamicMaterialResultResponse.extend("PreviewResp
   message: t.str(),
   preview_url: t.str(),
   preview_glb_url: t.str().nullable().default(null),
+  svg_hole_compensation_enabled: t.bool().default(false),
   lut_match_mode: t.str().nullable().default(null),
   lut_match_info: t.dict(t.any()).nullable().default(null),
   palette: t.list(t.dict(t.any())),
@@ -516,6 +532,15 @@ export const ManualFixResponse = t.model("ManualFixResponse", {
   lut_layout: LutCardLayoutResponse.nullable().default(null),
 });
 export type ManualFixResponse = t.Infer<typeof ManualFixResponse>;
+
+/** Custom cloisonné wire map upload response. */
+export const WireMapUploadResponse = t.model("WireMapUploadResponse", {
+  thumbnail_url: t.str(),
+  original_size: t.tuple<[number, number]>(t.int(), t.int()),
+  kind: t.literal("raster", "svg"),
+  warnings: t.list(t.str()),
+});
+export type WireMapUploadResponse = t.Infer<typeof WireMapUploadResponse>;
 
 /** Heightmap upload response. */
 export const HeightmapUploadResponse = t.model("HeightmapUploadResponse", {

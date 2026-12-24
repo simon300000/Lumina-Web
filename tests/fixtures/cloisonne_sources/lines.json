@@ -1,0 +1,236 @@
+[
+ {
+  "kind": "structural",
+  "name": "ramp",
+  "rgb": "$a0",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a2"
+ },
+ {
+  "kind": "structural",
+  "name": "disks",
+  "rgb": "$a3",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a4"
+ },
+ {
+  "kind": "structural",
+  "name": "disks, small pitch",
+  "rgb": "$a3",
+  "solid": "$a1",
+  "pitch": 0.05,
+  "width": 0.4,
+  "lines": "$a5"
+ },
+ {
+  "kind": "structural",
+  "name": "disks, wide",
+  "rgb": "$a3",
+  "solid": "$a1",
+  "pitch": 0.1,
+  "width": 1.2,
+  "lines": "$a6"
+ },
+ {
+  "kind": "structural",
+  "name": "scene",
+  "rgb": "$a7",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a8"
+ },
+ {
+  "kind": "structural",
+  "name": "scene, fine",
+  "rgb": "$a7",
+  "solid": "$a1",
+  "pitch": 0.1,
+  "width": 0.3,
+  "lines": "$a9"
+ },
+ {
+  "kind": "structural",
+  "name": "scene in an oval",
+  "rgb": "$a7",
+  "solid": "$a10",
+  "pitch": 0.15,
+  "width": 0.45,
+  "lines": "$a11"
+ },
+ {
+  "kind": "structural",
+  "name": "flat",
+  "rgb": "$a12",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a2"
+ },
+ {
+  "kind": "structural",
+  "name": "blocks",
+  "rgb": "$a13",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.4,
+  "lines": "$a14"
+ },
+ {
+  "kind": "structural",
+  "name": "blocks in an oval",
+  "rgb": "$a13",
+  "solid": "$a10",
+  "pitch": 0.2,
+  "width": 0.4,
+  "lines": "$a15"
+ },
+ {
+  "kind": "structural",
+  "name": "one row",
+  "rgb": "$a16",
+  "solid": "$a17",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a18"
+ },
+ {
+  "kind": "structural",
+  "name": "odd size",
+  "rgb": "$a19",
+  "solid": "$a20",
+  "pitch": 0.17,
+  "width": 0.7,
+  "lines": "$a21"
+ },
+ {
+  "kind": "lineart",
+  "name": "ink",
+  "rgb": "$a22",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a23"
+ },
+ {
+  "kind": "lineart",
+  "name": "ink, fine",
+  "rgb": "$a22",
+  "solid": "$a1",
+  "pitch": 0.1,
+  "width": 0.3,
+  "lines": "$a24"
+ },
+ {
+  "kind": "lineart",
+  "name": "ink, wide",
+  "rgb": "$a22",
+  "solid": "$a1",
+  "pitch": 0.1,
+  "width": 1.2,
+  "lines": "$a25"
+ },
+ {
+  "kind": "lineart",
+  "name": "ink in an oval",
+  "rgb": "$a22",
+  "solid": "$a10",
+  "pitch": 0.15,
+  "width": 0.45,
+  "lines": "$a26"
+ },
+ {
+  "kind": "lineart",
+  "name": "soft",
+  "rgb": "$a27",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a23"
+ },
+ {
+  "kind": "lineart",
+  "name": "dark paper",
+  "rgb": "$a28",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a23"
+ },
+ {
+  "kind": "lineart",
+  "name": "brush",
+  "rgb": "$a29",
+  "solid": "$a1",
+  "pitch": 0.15,
+  "width": 0.64,
+  "lines": "$a30"
+ },
+ {
+  "kind": "lineart",
+  "name": "hatch",
+  "rgb": "$a31",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.4,
+  "lines": "$a32"
+ },
+ {
+  "kind": "lineart",
+  "name": "speckle",
+  "rgb": "$a33",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.4,
+  "lines": "$a34"
+ },
+ {
+  "kind": "lineart",
+  "name": "scan",
+  "rgb": "$a35",
+  "solid": "$a1",
+  "pitch": 0.1,
+  "width": 0.4,
+  "lines": "$a36"
+ },
+ {
+  "kind": "lineart",
+  "name": "scene",
+  "rgb": "$a7",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a37"
+ },
+ {
+  "kind": "lineart",
+  "name": "flat",
+  "rgb": "$a12",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a2"
+ },
+ {
+  "kind": "lineart",
+  "name": "black",
+  "rgb": "$a38",
+  "solid": "$a1",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a39"
+ },
+ {
+  "kind": "lineart",
+  "name": "one row",
+  "rgb": "$a40",
+  "solid": "$a17",
+  "pitch": 0.2,
+  "width": 0.64,
+  "lines": "$a41"
+ }
+]

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/color_models.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/color_models.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Colours are flat float64 (N, 3) rows. np.linalg.lstsq is lib/lstsq (same minimum-norm problem, not bit-identical).

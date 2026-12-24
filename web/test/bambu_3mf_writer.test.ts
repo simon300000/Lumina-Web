@@ -19,10 +19,10 @@ import { readFile, readFileBytes } from "../src/engine/storage";
 import { pyJsonDumps, pyJsonLoads } from "../src/lib/python_json.ts";
 import { loadFatcat } from "../src/wasm/fatcat.ts";
 import {
-  exportSceneWithSlicerMetadata, readWipeTowerPlacementWarnings,
+  exportSceneWithSlicerMetadata, readExportWarnings, readWipeTowerPlacementWarnings,
 } from "../src/utils/slicer_3mf_writer.ts";
 import { fixtureBytes } from "./support/threemf.ts";
-import { buildScene, describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
+import { METADATA_DATE, buildScene, describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
 
 const text = new TextDecoder().decode(gunzipSync(fixtureBytes("threemf/cases.json.gz")));
 const reference = JSON.parse(text) as { cases: any[] };
@@ -66,13 +66,14 @@ async function runCase(item: any): Promise<any> {
   const uuids = fixedUuids();
   let path: string;
   try {
-    path = await exportSceneWithSlicerMetadata({ ...toArguments(item), uuid4: uuids.next });
+    path = await exportSceneWithSlicerMetadata({ ...toArguments(item), uuid4: uuids.next, metadataDate: METADATA_DATE });
   } catch (error) {
     return { error: describeError(error) };
   }
   return {
     expected: normalizeOuterZip(await describePackage(await readFileBytes(path))),
     warnings: await readWipeTowerPlacementWarnings((await readFile(path))!),
+    export_warnings: await readExportWarnings((await readFile(path))!),
     uuid_count: uuids.count(),
   };
 }
@@ -81,7 +82,7 @@ function expectedResult(item: any): any {
   if (item.error) {
     return { error: { ...item.error, message: item.error.message.replace(/'[^']*\/([0-9a-f]{32}\.json)'/, "'$1'") } };
   }
-  return { expected: normalizeOuterZip(item.expected), warnings: item.warnings, uuid_count: item.uuid_count };
+  return { expected: normalizeOuterZip(item.expected), warnings: item.warnings, export_warnings: item.export_warnings, uuid_count: item.uuid_count };
 }
 
 describe("single-model 3MF export", () => {
@@ -100,7 +101,7 @@ describe("single-model 3MF export", () => {
       let actual: any;
       try {
         const metadata = await importTemplate(
-          payload, entry.metadata?.name ?? "Template", { slicerHint: entry.hint, idFactory: () => entry.id },
+          new Blob([payload]), entry.metadata?.name ?? "Template", { slicerHint: entry.hint, idFactory: () => entry.id },
         );
         actual = { metadata: pyJsonDumps(metadata, { sortKeys: true }), document: await store.read("user", entry.id) };
       } catch (error) {

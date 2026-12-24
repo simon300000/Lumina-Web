@@ -61,7 +61,7 @@ test("3MF templates stay in the browser across a reload, other tabs and the cach
     const response = await fetch("/api/system/3mf-templates", { method: "POST", body: form });
     return [response.status, await response.json()];
   });
-  expect(bad).toEqual([400, {
+  expect(bad).toEqual([422, {
     detail: "Import a project 3MF containing printer and material settings, not a geometry-only 3MF",
   }]);
 

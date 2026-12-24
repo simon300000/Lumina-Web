@@ -117,16 +117,23 @@ def _solver_vector(
     material_label: str,
     field_path: str,
     bounded_unit: bool = False,
+    non_negative: bool = False,
     positive: bool = False,
 ) -> np.ndarray:
-    if not isinstance(raw_value, (list, tuple)):
+    if not isinstance(raw_value, (list, tuple)) or len(raw_value) != 3:
         raise _material_solver_value_error(
             material_label,
             f"{field_path} must contain exactly 3 finite numbers",
         )
+    for item in raw_value:
+        if isinstance(item, bool) or not isinstance(item, (int, float)):
+            raise _material_solver_value_error(
+                material_label,
+                f"{field_path} must contain exactly 3 finite numbers",
+            )
     try:
         vector = np.asarray(raw_value, dtype=np.float64)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise _material_solver_value_error(
             material_label,
             f"{field_path} must contain exactly 3 finite numbers",
@@ -140,6 +147,11 @@ def _solver_vector(
         raise _material_solver_value_error(
             material_label,
             f"{field_path} must contain numbers in [0, 1]",
+        )
+    if non_negative and not np.all(vector >= 0.0):
+        raise _material_solver_value_error(
+            material_label,
+            f"{field_path} must contain non-negative numbers",
         )
     if positive and not np.all(vector > 0.0):
         raise _material_solver_value_error(
@@ -193,7 +205,7 @@ def validate_stage_a_solver_parameters(
         channel0.get("E"),
         material_label=material_label,
         field_path="parameters.channels[0].E",
-        bounded_unit=True,
+        non_negative=True,
     )
     k = _solver_vector(
         channel0.get("k"),
@@ -229,15 +241,26 @@ def validate_stage_a_solver_parameters(
         c0_raw,
         material_label=material_label,
         field_path="white substrate C0",
-        bounded_unit=True,
+        non_negative=True,
     )
     return E, k, C0_white
+
+
+def _sync_metadata(root: Path) -> dict[str, dict[str, Any]]:
+    from core.single_stage import material_sync
+
+    try:
+        return material_sync._material_sync_metadata_by_directory(root)
+    except Exception as exc:
+        _log.warning("Skipping optional material sync metadata: %s", exc)
+        return {}
 
 
 def load_material_params(
     directory_name: str,
     *,
     materials_dir: str | None = None,
+    sync_by_directory: dict[str, dict[str, Any]] | None = None,
 ) -> MaterialParams:
     """Load a saved material archive and extract Beer-Lambert parameters.
     加载保存的耗材档案并提取 Beer-Lambert 参数。
@@ -250,7 +273,7 @@ def load_material_params(
     Returns:
         MaterialParams with E, k, C0_white vectors loaded.
     """
-    from core.single_stage import material_files
+    from core.single_stage import material_files, material_package
 
     root = Path(materials_dir or MATERIALS_DIR)
     try:
@@ -273,20 +296,28 @@ def load_material_params(
     if not archive_path.exists():
         raise FileNotFoundError(f"material.json not found in {directory_name}")
 
-    archive = material_files._load_json_object(
-        archive_path,
-        f"Material '{directory_name}' has an unreadable material.json. Import a complete material archive.",
+    archive_error = (
+        f"Material '{directory_name}' has an unreadable material.json. "
+        "Import a complete material archive."
     )
+    try:
+        archive_bytes = archive_path.read_bytes()
+        archive = json.loads(archive_bytes.decode("utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(archive_error) from exc
+    if not isinstance(archive, dict):
+        raise ValueError(archive_error)
     material_name = str(archive.get("material_name") or directory_name)
 
-    # Load stage_A_parameters.json for E and k
+    # Load stage_A_parameters.json bytes once for both solver validation and content_hash.
     stage_a_path = _resolve_stage_a_params_path(
         material_dir,
         archive,
         material_label=directory_name,
     )
     try:
-        stage_a = json.loads(stage_a_path.read_text(encoding="utf-8"))
+        stage_a_bytes = stage_a_path.read_bytes()
+        stage_a = json.loads(stage_a_bytes.decode("utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise _stage_a_params_file_error(directory_name) from exc
     E, k, C0_white = validate_stage_a_solver_parameters(
@@ -304,6 +335,19 @@ def load_material_params(
     else:
         estimated_rgb = _linear_to_srgb_uint8(E.reshape(1, 3))[0]
 
+    content_hash = material_package._local_material_content_hash(
+        material_dir, archive, archive_bytes=archive_bytes,
+        stage_a_bytes=stage_a_bytes, stage_a_path=stage_a_path,
+    )
+    material_id = archive.get("material_id")
+    revision_id = archive.get("revision_id")
+    if sync_by_directory is None:
+        sync_by_directory = _sync_metadata(root)
+    synced = sync_by_directory.get(material_files._normalize_relative_directory_name(directory_name))
+    if synced and content_hash and synced.get("display_hash") == content_hash:
+        material_id = synced["sync_material_id"]
+        revision_id = synced["sync_revision_id"]
+
     return MaterialParams(
         name=material_name,
         directory_name=directory_name,
@@ -316,7 +360,27 @@ def load_material_params(
             if isinstance(archive.get("material_type"), str)
             else None
         ),
+        material_id=material_id if isinstance(material_id, str) else None,
+        revision_id=revision_id if isinstance(revision_id, str) else None,
+        content_hash=content_hash,
     )
+
+
+def material_output_names(selected: list[str] | None, backing: str | None) -> list[str]:
+    """Order physical slots without changing which materials can form recipes."""
+    names = list(selected or [])
+    if names and backing and backing not in names:
+        names.append(backing)
+    return names
+
+
+def with_independent_backing(materials: list[MaterialParams], backing: str | None) -> list[MaterialParams]:
+    """Mark the extra physical slot without mutating a memoized palette."""
+    from dataclasses import replace
+
+    if backing and materials and materials[-1].directory_name == backing:
+        return [*materials[:-1], replace(materials[-1], backing_only=True)]
+    return materials
 
 
 def load_multiple_materials(
@@ -336,10 +400,11 @@ def load_multiple_materials(
     """
     if not directory_names:
         raise ValueError("At least one material must be selected")
-    materials = []
-    for dir_name in directory_names:
-        materials.append(load_material_params(dir_name, materials_dir=materials_dir))
-    return materials
+    sync_by_directory = _sync_metadata(Path(materials_dir or MATERIALS_DIR))
+    return [
+        load_material_params(name, materials_dir=materials_dir, sync_by_directory=sync_by_directory)
+        for name in directory_names
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -358,6 +423,27 @@ def build_material_slot_names(materials: list[MaterialParams]) -> list[str]:
         List of material names. (耗材名列表)
     """
     return [m.name for m in materials]
+
+
+def capture_locked_material_revisions(materials: list[MaterialParams]) -> list[dict[str, str | None]]:
+    """Identify the actual solver inputs independently of optional registry metadata."""
+    return [
+        {"source_slot_key": material.directory_name, "content_hash": material.content_hash}
+        for material in materials
+    ]
+
+
+def verify_locked_material_revisions(
+    locked_revisions: list[dict[str, Any]] | tuple[dict[str, Any], ...],
+    current_materials: list[MaterialParams],
+) -> str | None:
+    current = capture_locked_material_revisions(current_materials)
+    if len(locked_revisions) != len(current):
+        return "Selected material count changed since preview. Please re-preview."
+    for expected, actual in zip(locked_revisions, current):
+        if not isinstance(expected, dict) or any(expected.get(k) != v for k, v in actual.items()):
+            return f"Material '{actual['source_slot_key']}' changed since preview. Please re-preview."
+    return None
 
 
 def build_material_preview_colors(

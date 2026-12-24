@@ -16,12 +16,11 @@ async function expectNoErrors(page: Page): Promise<void> {
   await expect(page.getByText("服务器发生内部错误")).toHaveCount(0);
 }
 
-/** Close the first-visit dialogs, import the test LUT and open the converter with "经典 LUT". */
+/** Close the announcement, import the test LUT and open the converter with "经典 LUT". */
 async function openConverter(page: Page, site: Parameters<typeof openApp>[1]): Promise<void> {
   await openApp(page, site);
   await page.getByRole("button", { name: "知道了" }).click();
   await expectNoErrors(page);
-  await page.getByRole("button", { name: "跳过", exact: true }).click();
 
   await page.getByRole("button", { name: "LUT管理" }).click();
   await page.locator("input[type=file][accept*='.npy']")

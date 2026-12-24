@@ -12,6 +12,7 @@ import importlib
 import json
 import math
 import os
+import re
 import zipfile
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Mapping, NotRequired, Protocol, Sequence, TypedDict, cast
@@ -20,6 +21,7 @@ import numpy as np
 
 if TYPE_CHECKING:
     import trimesh
+    from core.errors import TemplateLayoutError
 
 
 class MeshMetadataEntry(Protocol):
@@ -235,6 +237,8 @@ class ModelMetadataRequest(TypedDict):
     resource_roles: NotRequired[list[str]]
     source_slice_info_xml: NotRequired[str]
     output_options: NotRequired[dict[str, bool]]
+    transform: NotRequired[list[float]]
+    offset_mm: NotRequired[list[float]]
 
 
 class ComposedBuildItem(TypedDict):
@@ -313,6 +317,17 @@ def external_spool_filament_map(
     if not matches and material not in (source_slot_indices or {}):
         raise ExternalSpoolSelectionError(f"External spool material {material!r} is missing from the exported palette.")
     return [2 if name == material else 1 for name in slot_names]
+
+
+def apply_p3c_hotend_mapping(request: ModelMetadataRequest, project: Mapping[str, Any]) -> None:
+    """Pass saved SwapTek assignments to FatCat in its one-based plate notation."""
+    from core.template_material_mapping import p3c_manual_filament_maps
+
+    if "filament_maps" in request["plate"]:
+        return
+    heads = p3c_manual_filament_maps(project, request["slicer_id"], {})
+    if heads is not None:
+        request["plate"]["filament_maps"] = heads
 
 
 def native_build_plate_uid(build_plate_id: str) -> str:
@@ -606,7 +621,6 @@ def build_builtin_project_settings_request(
         request.pop("build_plate_uid", None)
     request.update({
         "project_source": "fatcat_native",
-        "project_preset_name": LUMINA_PROJECT_PRESET_NAME,
         "hardware_mode": "preserve_source",
         "machine_uid": target.machine_uid,
         "nozzle_uid": target.nozzle_uid,
@@ -630,6 +644,8 @@ def build_builtin_project_settings_request(
     })
     if target.build_plate_uid:
         request["build_plate_uid"] = target.build_plate_uid
+    if target.slicer_id != "BambuStudio":
+        request["project_preset_name"] = LUMINA_PROJECT_PRESET_NAME
     if native_print_profile_name:
         request["native_print_profile_name"] = native_print_profile_name
     if native_filament_profile_names is not None:
@@ -656,6 +672,7 @@ def build_merged_project_settings_request(
     """
 
     from core.machine_process_overlay import LUMINA_PROJECT_PRESET_NAME
+    from core.template_material_mapping import p3c_manual_filament_maps
 
     merge_sources: list[dict[str, Any]] = []
     for source_index, (source_id, project, slots) in enumerate(sources):
@@ -682,6 +699,7 @@ def build_merged_project_settings_request(
                 for slot in slots
             ],
         }
+        p3c_manual_filament_maps(project, target.slicer_id, source)
         if source_index:
             source["project_settings"] = strip_template_metadata(project)
         merge_sources.append(source)
@@ -692,8 +710,9 @@ def build_merged_project_settings_request(
         "material_mode": "preserve_template",
         "enable_prime_tower": "1",
         "merge_sources": merge_sources,
-        "project_preset_name": LUMINA_PROJECT_PRESET_NAME,
     }
+    if target.slicer_id != "BambuStudio":
+        request["project_preset_name"] = LUMINA_PROJECT_PRESET_NAME
     if target.build_plate_uid:
         request["build_plate_uid"] = target.build_plate_uid
     return request
@@ -1003,6 +1022,73 @@ def _project_validation_error(detail: Mapping[str, Any]) -> Exception:
     return NativeMaterialSelectionError(detail)
 
 
+def template_projection_error(
+    project: Mapping[str, Any], request: Mapping[str, Any], exc: Exception, fallback_field: str,
+) -> TemplateLayoutError:
+    """Describe a legacy native failure using the original and requested material axes."""
+    from core.errors import TemplateLayoutError
+
+    reason = str(exc)
+    field = next((token for token in re.findall(r"\b\w+\b", reason) if token in project), fallback_field)
+    source = {key: request[key] for key in ("source_slicer", "source_version") if request.get(key)}
+    details = {
+        **project_source_hints(project), **source, "field": field,
+        "domain": "scoped_differences" if field == "different_settings_to_system" else "project",
+        "source_slots": len(project.get("filament_settings_id") or project.get("filament_colour") or []),
+        "target_slots": len(request.get("source_materials") or []), "reason": reason,
+    }
+    if isinstance(project.get(field), list):
+        details["actual_length"] = len(project[field])
+    return TemplateLayoutError(details)
+
+
+def _machine_difference_index(project: Mapping[str, Any], slicer_id: str | None) -> int | None:
+    scopes = project.get("different_settings_to_system")
+    if slicer_id == "AnycubicSlicerNext":
+        # PresetBundle reads process at 0, one scope per filament colour,
+        # then the printer. Native templates may omit trailing empty scopes.
+        colors = project.get("filament_colour")
+        return len(colors) + 1 if isinstance(colors, list) and colors else None
+    return len(scopes) - 1 if isinstance(scopes, list) and len(scopes) >= 2 else None
+
+
+def has_machine_layer_minimum(project: Mapping[str, Any], *, slicer_id: str) -> bool:
+    index = _machine_difference_index(project, slicer_id)
+    scopes = project.get("different_settings_to_system")
+    if index is None or not isinstance(scopes, list) or index >= len(scopes):
+        return False
+    return isinstance(scopes[index], str) and "min_layer_height" in scopes[index].split(";")
+
+
+def register_machine_layer_minimum(project: dict[str, Any], *, slicer_id: str | None = None) -> None:
+    """Preserve an authored minimum when the slicer reloads its system printer."""
+    index = _machine_difference_index(project, slicer_id)
+    if index is None:
+        return
+    _register_difference(project, index, "min_layer_height")
+
+
+def set_process_setting(project: dict[str, Any], key: str, value: Any, slicer_id: str) -> None:
+    """Keep post-composition edits when Bambu-family slicers reload the system process."""
+    if isinstance(project.get("different_settings_to_system"), list) and project.get(key) != value:
+        _register_difference(project, 0, key)
+    project[key] = value
+
+
+def _register_difference(project: dict[str, Any], index: int, field: str) -> None:
+    scopes = project.get("different_settings_to_system", [])
+    if not isinstance(scopes, list):
+        return
+    scopes = scopes.copy()
+    if index >= len(scopes):
+        scopes.extend([""] * (index + 1 - len(scopes)))
+    if isinstance(scopes[index], str):
+        keys = scopes[index].split(";")
+        if field not in keys:
+            scopes[index] = ";".join([*(key for key in keys if key), field])
+            project["different_settings_to_system"] = scopes
+
+
 def read_project_layout(
     project: Mapping[str, object], *, slicer_id: str,
 ) -> ProjectLayout:
@@ -1018,7 +1104,18 @@ def read_project_layout(
         )
     except sdk.ProjectValidationError as exc:
         raise _project_validation_error(exc.detail) from exc
-    return cast(ProjectLayout, _parse_native_json(raw))
+    layout = cast(ProjectLayout, _parse_native_json(raw))
+    if slicer_id == "QIDIStudio":
+        # QIDI 2.7 defaults to a square rib tower even when the project omits
+        # these keys. Its native filament preset can restore a 45 mm³ purge.
+        rib_wall = str(project.get("prime_tower_rib_wall", "1")).lower() in {"1", "true"}
+        layout["uses_rib_wall"] = layout["tower_square_rib_body"] = rib_wall
+        layout["tower_wall_types"] = ["rib", "rectangle"]
+        layout["tower_rib_width"] = float(project.get("prime_tower_rib_width", 8)) if rib_wall else 0.0
+        if "prime_tower_infill_gap" not in project:
+            layout["tower_infill_spacing_ratio"] = 1.5
+        layout["purge_volume"] = max(45.0, layout["purge_volume"])
+    return layout
 
 
 def read_placement_warnings(payload: str | None) -> list[str]:
@@ -1085,8 +1182,17 @@ def validate_template_hardware(
         )
     except sdk.ProjectValidationError as exc:
         raise _project_validation_error(exc.detail) from exc
-    except RuntimeError as exc:
-        raise ValueError(str(exc)) from exc
+    except (ValueError, RuntimeError) as exc:
+        from core.errors import TemplateHardwareMismatchError
+
+        field = "slicer" if source_slicer != selected_slicer else next((
+            key for key in ("printer_model", "nozzle_diameter") if template.get(key) != expected.get(key)
+        ), "project_settings.config")
+        raise TemplateHardwareMismatchError({
+            "source_slicer": source_slicer, **project_source_hints(template), "domain": "hardware",
+            "field": field, "reason": str(exc),
+            "source_slots": len(template.get("filament_settings_id") or template.get("filament_colour") or []),
+        }) from exc
 
 
 def decode_source_metadata(
@@ -1178,6 +1284,43 @@ def _read_source_metadata_parts(
     return metadata, parts
 
 
+def _orca_process_printers(
+    project: Mapping[str, Any], settings: Mapping[str, Any], request: Mapping[str, Any],
+) -> list[str] | None:
+    """Recover a saved Orca process list only when its parent fits the composed hardware."""
+    from config import format_native_nozzle_size
+
+    printers = project.get("print_compatible_printers")
+    if not isinstance(printers, list) or not all(isinstance(name, str) and name.strip() for name in printers):
+        return None
+    if not printers:
+        return []
+    parents = project.get("inherits_group")
+    parent = parents[-1] if isinstance(parents, list) and parents and parents[-1] else project.get("printer_settings_id")
+    if parent not in printers:
+        return None
+    diameters = settings.get("nozzle_diameter")
+    if not isinstance(diameters, list) or not diameters:
+        return None
+    nozzle = format_native_nozzle_size(diameters[0])
+    if nozzle is None:
+        return None
+    try:
+        preset = _load_fatcat().native_project_source({
+            "slicer_id": "OrcaSlicer", "application_version": request["application_version"],
+            "source_machine_profile_name": parent, "nozzle_uid": f"nozzle:{nozzle}mm",
+        })
+    except ValueError:  # An unknown parent cannot identify the installed machine.
+        return None
+    if any(request.get(key) and request[key] != preset[key] for key in ("machine_uid", "nozzle_uid")):
+        return None
+    hardware = preset["hardware_settings"]
+    if hardware["printer_model"] != settings.get("printer_model"):
+        return None
+    native_diameters = [format_native_nozzle_size(d) for d in hardware["nozzle_diameter"]]
+    return printers if native_diameters == [format_native_nozzle_size(d) for d in diameters] else None
+
+
 def compose_project_settings(
     base_project: Mapping[str, Any],
     request: Mapping[str, Any],
@@ -1191,14 +1334,28 @@ def compose_project_settings(
     project_json = json.dumps(
         strip_template_metadata(base_project), ensure_ascii=False, separators=(",", ":")
     )
-    request_json = json.dumps(
-        _source_request(base_project, request), ensure_ascii=False, separators=(",", ":")
-    )
+    prepared = _source_request(base_project, request)
+    request_json = json.dumps(prepared, ensure_ascii=False, separators=(",", ":"))
     try:
         raw = fatcat.compose_project_settings(project_json, request_json)
     except fatcat.ProjectValidationError as exc:
         raise _project_validation_error(exc.detail) from exc
-    return cast(ProjectComposition, _parse_native_json(raw))
+    except (ValueError, RuntimeError) as exc:
+        # Older 0.1.x readers can report template fields without structured details.
+        if request.get("material_mode") != "preserve_template":
+            raise
+        raise template_projection_error(base_project, request, exc, "project_settings.config") from exc
+    result = cast(ProjectComposition, _parse_native_json(raw))
+    # Batch composition takes the process preset from its first source.
+    source = prepared["merge_sources"][0] if prepared.get("merge_sources") else prepared
+    if (request.get("slicer_id") == source.get("source_slicer") == "OrcaSlicer"
+            and result["effective_settings"].get("hardware_mode") == "preserve_source"):
+        settings = json.loads(result["project_settings_json"])
+        compatible = _orca_process_printers(base_project, settings, prepared)
+        if compatible is not None and compatible != settings.get("print_compatible_printers"):
+            settings["print_compatible_printers"] = compatible
+            result["project_settings_json"] = json.dumps(settings, ensure_ascii=False, separators=(",", ":"))
+    return result
 
 
 def compose_builtin_project_settings(
@@ -1246,7 +1403,10 @@ def compose_model_metadata(
     request_json = json.dumps(
         dict(request), ensure_ascii=False, separators=(",", ":")
     )
-    raw = fatcat.compose_model_metadata(project_json, request_json)
+    try:
+        raw = fatcat.compose_model_metadata(project_json, request_json)
+    except fatcat.ProjectValidationError as exc:
+        raise _project_validation_error(exc.detail) from exc
     return cast(ModelComposition, _parse_native_json(raw))
 
 
@@ -1254,6 +1414,7 @@ def patch_wipe_tower(
     project: Mapping[str, Any],
     settings: Mapping[str, Any],
     dialect: Mapping[str, Any],
+    *, slicer_id: str | None = None,
 ) -> dict[str, Any]:
     """Apply computed tower placement and native style through FatCat's API.
 
@@ -1261,6 +1422,10 @@ def patch_wipe_tower(
     不重新合成整份项目设置。
     """
 
+    if slicer_id == "QIDIStudio" and settings.get("wall_type") and "wall_type" not in dialect:
+        dialect = {**dialect, "wall_type": {
+            "key": "prime_tower_rib_wall", "values": {"rectangle": "0", "rib": "1"},
+        }}
     fatcat = _load_fatcat()
     raw = fatcat.patch_wipe_tower(
         json.dumps(dict(project), ensure_ascii=False, separators=(",", ":")),

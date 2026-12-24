@@ -2,6 +2,7 @@ export interface HealthResponse {
   status: string;
   version: string;
   uptime_seconds: number;
+  feedback_upload_enabled?: boolean;
 }
 
 // ========== Enums ==========
@@ -95,7 +96,10 @@ export type ConvertPreviewRequest = ConvertSourceSelection & {
   enable_smooth_vector_preview?: boolean;
   enable_cleanup: boolean;
   enable_outline?: boolean;
+  outline_through_backing?: boolean;
   outline_width?: number;
+  enable_inner_outline?: boolean;
+  inner_outline_width?: number;
   svg_pixels_per_mm?: number;
   svg_hole_compensation_enabled?: boolean;
   svg_hole_max_area_mm2?: number;
@@ -109,6 +113,7 @@ export type ConvertPreviewRequest = ConvertSourceSelection & {
   material_layer_height_mm?: number;
   material_grid_resolution?: number;
   material_backing_material_index?: number;
+  material_backing_material_dir_name?: string;
   material_dynamic_layer_count_enabled?: boolean;
   material_min_layer_count?: number;
   material_max_layer_count?: number;
@@ -120,9 +125,11 @@ export type ConvertPreviewRequest = ConvertSourceSelection & {
   surface_footprint_json?: string;
   surface_placement_json?: string;
   surface_model_transform_json?: string;
+  workshop_form_plan?: Record<string, unknown> | null;
 };
 
 export interface KeychainAnchorRequest {
+  outline_width?: number;
   session_id: string;
   width: number;
   length: number;
@@ -154,10 +161,23 @@ export interface CoatingMaterialReference {
 
 export type BackingOutput = "same_project" | "separate_project";
 
+export interface WireMapUploadResponse {
+  thumbnail_url: string;
+  original_size: [number, number];
+  kind: "raster" | "svg";
+  warnings: string[];
+}
+
+export type CloisonneWireSource = "structural" | "lineart" | "svg" | "palette" | "custom";
+export type CloisonneFillMode = "printed" | "empty";
+export type CloisonneEnamelMode = "auto" | "optical" | "flat";
+export type CloisonneWireProfile = "bevel" | "flat";
+
 export type ConvertGenerateRequest = ConvertPreviewRequest & {
   project_revision_file_id?: string;
   spacer_thick: number;
   backing_infill_density_percent?: number;
+  face_orientation?: "down" | "up";
   structure_mode: StructureMode;
   separate_backing: boolean;
   backing_output?: BackingOutput;
@@ -176,7 +196,15 @@ export type ConvertGenerateRequest = ConvertPreviewRequest & {
   heightmap_max_height: number;
   enable_outline: boolean;
   outline_width: number;
+  outline_through_backing?: boolean;
+  enable_inner_outline?: boolean;
+  inner_outline_width?: number;
   enable_cloisonne: boolean;
+  cloisonne_wire_map_invert?: boolean;
+  cloisonne_wire_source?: CloisonneWireSource;
+  cloisonne_fill_mode?: CloisonneFillMode;
+  cloisonne_enamel_mode?: CloisonneEnamelMode;
+  cloisonne_wire_profile?: CloisonneWireProfile;
   wire_width_mm: number;
   wire_height_mm: number;
   enable_coating: boolean;
@@ -198,6 +226,7 @@ export type ConvertGenerateRequest = ConvertPreviewRequest & {
   external_spool_material?: string;
   enable_base_layer_height_modifier?: boolean;
   enable_wipe_tower_auto_placement?: boolean;
+  workshop_form_plan?: Record<string, unknown> | null;
   use_cached_matched_rgb?: boolean;
   /** Exact committed visible-content revision used for generation. */
   editor_content_revision?: number;
@@ -218,7 +247,8 @@ export type ExportMaterialIssueCode =
   | "native_material_plate_incompatible"
   | "native_material_unavailable"
   | "native_material_selection_invalid"
-  | "native_material_settings_incompatible";
+  | "native_material_settings_incompatible"
+  | "tool_capacity_exceeded";
 
 export interface ExportMaterialSelection {
   ready: boolean;
@@ -242,10 +272,10 @@ export interface ExportMaterialSelection {
   }>;
   issues: Array<{
     code: ExportMaterialIssueCode;
-    material_index: number | null;
-    material_name: string;
-    material_type: string;
-    build_plate_uid: string;
+    material_index?: number | null;
+    material_name?: string;
+    material_type?: string;
+    build_plate_uid?: string;
     message: string;
   }>;
 }
@@ -369,6 +399,7 @@ export interface RegionRecipeRequest {
 }
 
 export interface RegionRecipeEntry {
+  virtual_materials?: VirtualMaterial[];
   region_id: string;
   recipe: number[];
   color_layers: number;
@@ -399,6 +430,8 @@ export interface ColorReplacementItem {
 
 /** 调色板条目：量化原色、LUT 匹配色、像素统计 */
 export interface PaletteEntry {
+  height_keys?: string[]; // Original relief identities visible in this swatch.
+  height_key_counts?: Record<string, number>; // Actual pixels per original identity.
   quantized_hex: string; // 量化原色
   matched_hex: string; // LUT 匹配色
   pixel_count: number; // 像素数量
@@ -496,6 +529,7 @@ export interface PreviewResponse extends DynamicMaterialResultResponse {
   message: string;
   preview_url: string;
   preview_glb_url: string | null; // GLB 3D 预览 URL
+  svg_hole_compensation_enabled?: boolean;
   lut_match_mode?: string | null;
   lut_match_info?: Record<string, unknown> | null;
   palette: PaletteEntry[];
@@ -555,6 +589,12 @@ export interface GenerateResponse {
   selection_revision?: number | null;
 }
 
+export interface ModelSurfaceCleanupReport {
+  welded_vertices: number;
+  removed_degenerate_faces: number;
+  repaired_winding: boolean;
+}
+
 export interface ModelSurfaceMeshSummary {
   vertex_count: number;
   face_count: number;
@@ -565,6 +605,7 @@ export interface ModelSurfaceMeshSummary {
   is_winding_consistent: boolean;
   body_count: number;
   unit_warning: string | null;
+  cleanup?: ModelSurfaceCleanupReport | null;
 }
 
 export interface ModelSurfaceUploadResponse {
@@ -612,6 +653,14 @@ export interface ModelSurfaceSelectResponse {
   selection: Record<string, unknown>;
   footprint: Record<string, unknown>;
   warnings: string[];
+}
+
+export interface ModelSurfaceCandidatesResponse {
+  status: string;
+  model_file_id: string;
+  angle_tolerance_deg: number;
+  plane_tolerance_mm: number;
+  surface_candidates: ModelSurfaceCandidate[];
 }
 
 export interface LutListResponse {
@@ -1179,6 +1228,7 @@ export interface SavedMaterialVerificationHistoryItem {
 }
 
 export interface SavedMaterialLibraryItem {
+  backing_ref?: import("../workshop/v3/hostApi").BackingRef | null;
   material_name: string;
   display?: Record<string, unknown> | null;
   directory_name: string;
@@ -1283,6 +1333,7 @@ export interface MaterialSyncStatusResponse {
   index_state: "missing" | "ready" | "invalid";
   last_sync_at?: string | null;
   registries: Record<string, unknown>;
+  restricted_directories?: string[];
   installed_count: number;
   installed: MaterialSyncInstalledEntry[];
   local_overrides_count: number;
@@ -1332,6 +1383,17 @@ export interface MaterialRegistryCatalogEntry {
   package_bytes: number;
   /** Public card projection from the Registry; older registries omit it. */
   card_metadata?: MaterialRegistryCardMetadata | null;
+  /** Calibration provenance from the Registry; older registries omit it. */
+  calibration_provenance?: MaterialRegistryCalibrationProvenance | null;
+}
+
+/** Registry calibration provenance metadata; every field is optional. */
+export interface MaterialRegistryCalibrationProvenance {
+  attestation_id?: string | null;
+  calibrator_kind?: string | null;
+  calibrator_display_name?: string | null;
+  calibrated_at?: string | null;
+  method?: string | null;
 }
 
 /** Registry card metadata; every field is optional and may be malformed upstream. */
@@ -2019,16 +2081,46 @@ export interface SlicerDetectResponse {
   slicers: SlicerInfo[];
 }
 
+export interface LibraryDeliverySummary {
+  op_id: string;
+  work_id: string;
+  asset_id: string;
+  location_id: string;
+  generation_id: string;
+  ownership: "managed" | "external";
+  via: string;
+  dispatch_state: string;
+  format: string;
+  sha256: string | null;
+  bytes: number;
+  managed_relpath: string | null;
+  external_path: string | null;
+  thumbnail_relpath: string | null;
+  deduplicated: boolean;
+  summary: Record<string, unknown>;
+}
+
 export interface SlicerLaunchRequest {
   slicer_id: string;
   file_path?: string;
   download_url?: string;
   slicer_path?: string;
+  op_id?: string;
+  title?: string;
+  mode?: string;
+  work_id?: string;
+  task_id?: string;
+  project_id?: string;
+  revision_id?: string;
+  base_revision_id?: string;
+  dirty_draft?: boolean;
+  summary?: Record<string, unknown>;
 }
 
 export interface SlicerLaunchResponse {
   status: string;
   message: string;
+  library_delivery?: LibraryDeliverySummary | null;
 }
 
 export interface SlicerCustomPathRequest {
@@ -2063,6 +2155,8 @@ export interface WarningEntry {
     | "plate-overflow"
     | "preview-limited"
     | "wipe_tower_manual_adjustment_required"
+    | "anycubic_save_copy_fine_layer_notice"
+    | "coating_stepped_roof_alignment_conflict"
     | (string & {});
   /** Server-rendered human-readable text; only used as fallback. */
   message: string;
@@ -2093,9 +2187,20 @@ export interface BatchPreviewItem {
 }
 
 export interface BatchConvertParams {
+  enable_cloisonne?: boolean;
+  cloisonne_wire_width_mm?: number;
+  cloisonne_wire_height_mm?: number;
+  cloisonne_wire_map_invert?: boolean;
+  cloisonne_wire_source?: ConvertGenerateRequest["cloisonne_wire_source"];
+  cloisonne_fill_mode?: ConvertGenerateRequest["cloisonne_fill_mode"];
+  cloisonne_enamel_mode?: ConvertGenerateRequest["cloisonne_enamel_mode"];
+  cloisonne_wire_profile?: ConvertGenerateRequest["cloisonne_wire_profile"];
   project_revision_file_id?: string;
   enable_outline?: boolean;
+  outline_through_backing?: boolean;
   outline_width?: number;
+  enable_inner_outline?: boolean;
+  inner_outline_width?: number;
   backing_output?: BackingOutput;
   svg_hole_compensation_enabled?: boolean;
   svg_hole_max_area_mm2?: number;
@@ -2116,6 +2221,7 @@ export interface BatchConvertParams {
   material_layer_height_mm?: number;
   material_grid_resolution?: number;
   material_backing_material_index?: number;
+  material_backing_material_dir_name?: string;
   material_dynamic_layer_count_enabled?: boolean;
   material_min_layer_count?: number;
   material_max_layer_count?: number;
@@ -2124,6 +2230,7 @@ export interface BatchConvertParams {
   target_width_mm: number;
   spacer_thick: number;
   backing_infill_density_percent?: number;
+  face_orientation?: "down" | "up";
   structure_mode: string;
   color_mode: string;
   modeling_mode: string;
@@ -2155,6 +2262,7 @@ export interface BatchConvertParams {
   external_spool_material?: string;
   enable_base_layer_height_modifier?: boolean;
   enable_wipe_tower_auto_placement?: boolean;
+  workshop_form_plan?: Record<string, unknown> | null;
 }
 
 // ========== Five-Color Query Models ==========
@@ -2259,6 +2367,7 @@ export interface RecipeSwatchRequest {
   block_size_mm?: number;
   gap_mm?: number;
   cols?: number;
+  face_orientation?: "down" | "up";
   structure_mode?: string;
   printer_id?: string;
   slicer?: string;
@@ -2290,6 +2399,7 @@ export interface MaterialRecipeSwatchRequest {
   block_size_mm?: number;
   gap_mm?: number;
   cols?: number;
+  face_orientation?: "down" | "up";
   structure_mode?: string;
   printer_id?: string;
   slicer?: string;
@@ -2555,6 +2665,7 @@ export interface UserSettings {
   enable_witty_loading: boolean;
   enable_completion_notifications: boolean;
   enable_smooth_vector_preview: boolean;
+  enable_print_resolution_preview?: boolean;
   preserve_upload_filename_for_3mf: boolean;
   printer_model: string;
   slicer_software: string;
@@ -2608,36 +2719,15 @@ export interface SlicerListResponse {
 
 // ========== Vectorizer Models ==========
 
+/** Panel controls supported by the server's v0.3 compatibility mapping. */
 export interface VectorizeParams {
-  // Core
   num_colors: number;
   smoothness: number;
   detail_level: number;
-  // Output enhancement
-  svg_enable_stroke: boolean;
-  svg_stroke_width: number;
-  thin_line_max_radius: number;
-  enable_coverage_fix: boolean;
-  min_coverage_ratio: number;
-  // Preprocessing
-  smoothing_spatial: number;
-  smoothing_color: number;
   max_working_pixels: number;
-  // Segmentation
-  slic_region_size: number;
-  edge_sensitivity: number;
-  refine_passes: number;
-  enable_antialias_detect: boolean;
-  aa_tolerance: number;
-  // Curve fitting
   curve_fit_error: number;
   contour_simplify: number;
-  merge_segment_tolerance: number;
-  // Filtering
   min_region_area: number;
-  max_merge_color_dist: number;
-  min_contour_area: number;
-  min_hole_area: number;
 }
 
 export interface VectorizeResponse {

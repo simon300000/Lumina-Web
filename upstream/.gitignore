@@ -107,11 +107,8 @@ ipython_config.py
 #   install all needed dependencies.
 #Pipfile.lock
 
-# UV
-#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#uv.lock
+# uv generates a local lock file for source checkouts.
+/uv.lock
 
 # poetry
 #   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
@@ -350,7 +347,6 @@ lut-preset/_sync/luts/
 /resources/resource-release.json
 
 # Cascade per-round working files (historical prompts / PR bodies / patches)
-# Tracked: progress/governance-roadmap.md, progress/round-17-onwards-master-plan.md
 # Ignored: per-round drafting artifacts, archive directory
 progress/round-*-prompt.md
 progress/round-*-pr-body.md

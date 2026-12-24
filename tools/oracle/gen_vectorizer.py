@@ -1,121 +1,29 @@
-"""Desktop results of neroued_vectorizer 0.2.0 for tests/fixtures/vectorizer.
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Desktop results of neroued_vectorizer 0.3.0 for web/src/wasm/vectorizer.ts: tests/fixtures/vectorizer/.
 
-Every reference runs in a new process, like the macOS desktop worker (one task per child), so
-k-means starts from OpenCV's initial RNG state. Variants show how far the desktop
-program is from itself: Windows and Linux keep a worker for 20 tasks, so k-means can start from a
-later RNG state. ``variants`` has a later run of the same image in one process, if it differs.
+    tools/oracle/run.sh python tools/oracle/gen_vectorizer.py
 
-Options:
-  --repeat  instead run every image with the default parameters, 5 times each with the default, 1, 2,
-            8 and 18 OpenCV threads, and show whether the results stay the same (nothing is written).
-            This only compares results. gen_vectorizer_large.py --measure shows which threads worked.
+``cases`` are arrays with VectorizerConfig fields. APP is what upstream's build_vectorizer_config() makes of the
+default request. ``files`` are the encoded files of gen_vectorizer_files.py, passed to the library as bytes:
+they show how it handles color profiles and orientation. Files that need upstream's Pillow handoff are in that
+script, not here. ``threads_change_output`` lists the cases where one thread gives another SVG than the default.
+
+default-output.svg is not written here. It is an output of version 0.2.0 that tests of the SVG parsers use.
 """
 from __future__ import annotations
 
 import gzip
 import json
-import os
-import subprocess
-import sys
-import tempfile
-from pathlib import Path
-
-OUT_NAME = "vectorizer"
-
-
-def wheel_opencv():
-    """The OpenCV core library that the wheel uses, for cv::setNumThreads. Only for measurements.
-
-    Checks with dyld that exactly one libopencv_core is loaded, that _core loaded it before ctypes did,
-    and that the function ctypes finds is inside that image.
-    """
-    import ctypes
-    import os
-    import neroued_vectorizer as nv
-
-    libc = ctypes.CDLL(None)
-    libc._dyld_get_image_name.restype = ctypes.c_char_p
-    libc._dyld_get_image_header.restype = ctypes.c_void_p
-
-    def loaded() -> list[tuple[str, int]]:
-        images = ((libc._dyld_get_image_name(i), libc._dyld_get_image_header(i))
-                  for i in range(libc._dyld_image_count()))
-        return [(os.path.realpath(name.decode()), base) for name, base in images
-                if name and b"libopencv_core" in name]
-
-    path = os.path.realpath(Path(nv.__file__).parent / ".dylibs" / "libopencv_core.4.13.0.dylib")
-    before = loaded()
-    core = ctypes.CDLL(path)
-    assert len(before) == 1 and before[0][0] == path and loaded() == before, (before, loaded())
-
-    class DlInfo(ctypes.Structure):
-        _fields_ = [("name", ctypes.c_char_p), ("base", ctypes.c_void_p),
-                    ("symbol", ctypes.c_char_p), ("address", ctypes.c_void_p)]
-
-    info = DlInfo()
-    function = ctypes.cast(core._ZN2cv13setNumThreadsEi, ctypes.c_void_p)
-    assert libc.dladdr(function, ctypes.byref(info)) and info.base == before[0][1]
-    return core
-
-
-def set_threads(threads: int | None) -> int:
-    """Sets the thread count of the wheel's OpenCV and returns the count it reports.
-
-    The wheel does not read OPENCV_FOR_THREADS_NUM: OpenCV only uses it after setNumThreads(-1). The
-    reported count is only a setting. gen_vectorizer_large.py measures what the threads really do.
-    """
-    core = wheel_opencv()
-    if threads is not None:
-        core._ZN2cv13setNumThreadsEi(threads)
-    actual = core._ZN2cv13getNumThreadsEv()
-    assert threads is None or actual == threads, (threads, actual)
-    return actual
-
-
-def worker() -> None:
-    """Child process: read a job from stdin, write the results of the requested runs."""
-    import numpy as np
-    import neroued_vectorizer as nv
-
-    job = json.loads(sys.stdin.read())
-    set_threads(job["threads"])
-    image = np.load(job["image"]) if job["image"].endswith(".npy") else job["image"]
-    config = nv.VectorizerConfig()
-    for key, value in job["params"].items():
-        assert hasattr(config, key), key
-        setattr(config, key, value)
-    results = {}
-    for run in range(1, max(job["runs"]) + 1):
-        r = nv.vectorize(image, config)
-        if run in job["runs"]:
-            results[str(run)] = {
-                "svg": r.svg_content, "width": r.width, "height": r.height,
-                "num_shapes": r.num_shapes, "num_colors": r.resolved_num_colors,
-                "palette": ["#%02x%02x%02x" % tuple(c.to_rgb255()) for c in r.palette],
-            }
-    # The wheel logs to stdout.
-    Path(job["out"]).write_text(json.dumps(results), encoding="utf-8")
-
-
-def run(image: str, params: dict, runs=(1,), threads: int | None = None) -> dict:
-    out = Path(image).parent / f"result-{os.getpid()}.json"
-    out.unlink(missing_ok=True)
-    subprocess.run(
-        [sys.executable, __file__, "--worker"], check=True, capture_output=True, text=True,
-        input=json.dumps({"image": image, "params": params, "runs": list(runs), "out": str(out),
-                          "threads": threads}),
-    )
-    return json.loads(out.read_text(encoding="utf-8"))
-
-
-if __name__ == "__main__" and "--worker" in sys.argv:
-    worker()
-    raise SystemExit
 
 import cv2
+import neroued_vectorizer as nv
 import numpy as np
 
-from oracle_common import DATA, FIXTURES, save_json, save_npz, write_manifest
+from oracle_common import FIXTURES, deterministic, save_npz, write_manifest
+
+deterministic()
+OUT = FIXTURES / "vectorizer"
+APP = {"method": "abutting", "seam_strategy": "none", "detect_gradients": False}
 
 AA = cv2.LINE_AA
 
@@ -208,109 +116,66 @@ def images() -> dict[str, np.ndarray]:
         "transparent": transparent,
         "one_pixel": tiny,
         "strip": strip,
-        "large": voronoi(2300, 1500, 24, 7),  # 3.45 MP: above the default working size
+        "large": voronoi(2300, 1500, 24, 7),  # above the working size limit (1280)
     }
 
 
-# Every VectorizeParams field at both limits (upstream/api/schemas/vectorizer.py).
-LIMITS = {
-    "num_colors": (2, 256), "smoothness": (0.0, 1.0), "detail_level": (0.0, 1.0),
-    "svg_enable_stroke": (False,), "svg_stroke_width": (0.0, 20.0),
-    "thin_line_max_radius": (0.5, 10.0), "enable_coverage_fix": (False,),
-    "min_coverage_ratio": (0.0, 1.0), "smoothing_spatial": (0.0, 50.0),
-    "smoothing_color": (0.0, 80.0), "max_working_pixels": (100000, 100000000),
-    "slic_region_size": (5, 100), "edge_sensitivity": (0.0, 1.0), "refine_passes": (0, 20),
-    "enable_antialias_detect": (True,), "aa_tolerance": (1.0, 50.0),
-    "curve_fit_error": (0.1, 5.0), "contour_simplify": (0.0, 2.0),
-    "merge_segment_tolerance": (0.0, 0.5), "min_region_area": (0, 1000000),
-    "max_merge_color_dist": (0.0, 2000.0), "min_contour_area": (0.0, 1000000.0),
-    "min_hole_area": (0.0, 100000.0),
-}
+OPTIONS = [
+    {"palette": "limited", "max_colors": 2}, {"palette": "limited", "max_colors": 6},
+    {"palette": "limited", "max_colors": 256}, {"palette": "full_tone", "color_detail": 30.0},
+    {"path_fidelity": 0.0}, {"path_fidelity": 100.0}, {"corners": 0.0}, {"corners": 100.0},
+    {"noise_min_area": 0}, {"noise_min_area": 400}, {"max_working_dim": 100}, {"max_working_dim": -1},
+    {"method": "overlapping"}, {"seam_strategy": "clipped_seam_strokes"}, {"seam_strategy": "micro_overlap"},
+    {"detect_gradients": True}, {"detect_shapes": True}, {"snap_curves_to_lines": True}, {"create_strokes": True},
+    {"create_strokes": True, "create_fills": False}, {"create_strokes": True, "max_stroke_width": 3.0},
+    {"preserve_alpha": False}, {"ignore_background": True}, {"auto_grouping": False}, {"analytic_polish": False},
+    {"refine_face_colors": False}, {"max_anchors": 50},
+    *({"mode": mode} for mode in (
+        "flat_graphic", "illustration", "photo", "grayscale", "black_and_white", "line_art")),
+    {"mode": "black_and_white", "threshold": 40},
+]
+# Rejected by the library
+INVALID = [{"max_colors": 1}, {"color_detail": 101.0}, {"create_fills": False}, {"max_anchors": 0}]
 
 
-# These do nothing on the clean image above.
-SPECKLE_FIELDS = {
-    "enable_coverage_fix", "min_coverage_ratio", "min_region_area", "max_merge_color_dist",
-    "contour_simplify", "min_hole_area", "min_contour_area",
-}
-
-
-def cases() -> list[dict]:
-    out = [{"name": name, "image": name, "params": {}} for name in images()]
-    for key, values in LIMITS.items():
-        for value in values:
-            params = {key: value}
-            if key == "aa_tolerance":
-                params["enable_antialias_detect"] = True
-            if key == "max_working_pixels" and value == 100000:
-                out.append({"name": f"large-{key}={value}", "image": "large", "params": params})
-                continue
-            out.append({"name": f"alpha-{key}={value}", "image": "alpha", "params": params})
-            if key in SPECKLE_FIELDS:
-                out.append({"name": f"speckles-{key}={value}", "image": "speckles", "params": {
-                    "num_colors": 8, "smoothing_spatial": 0.0, "min_region_area": 4,
-                    "max_merge_color_dist": 2000.0, **params}})
-            if key in ("contour_simplify", "min_hole_area", "min_contour_area"):
-                out.append({"name": f"line_art-{key}={value}", "image": "line_art",
-                            "params": {"num_colors": 2, **params}})
-    for colors in (1, 3, 8):
-        out.append({"name": f"voronoi-num_colors={colors}", "image": "voronoi",
-                    "params": {"num_colors": colors}})
-    out += [
-        {"name": "line_art-2-colors", "image": "line_art", "params": {"num_colors": 2}},
-        {"name": "icon-3-colors", "image": "icon", "params": {"num_colors": 3}},
-        # Fewer superpixels than colors: k-means on every pixel.
-        {"name": "logo-pixel-kmeans", "image": "logo",
-         "params": {"num_colors": 24, "slic_region_size": 100, "smoothing_spatial": 0.0}},
-        {"name": "large-full-size", "image": "large", "params": {"max_working_pixels": 100000000}},
-    ]
-    return out
+def run(source: np.ndarray | bytes, params: dict) -> dict:
+    try:
+        r = nv.vectorize(source, nv.VectorizerConfig(**params))
+    except Exception as exc:  # noqa: BLE001 - recorded as the expected result
+        return {"error": type(exc).__name__, "message": str(exc)}
+    stats = r.to_dict()
+    for name in ("elapsed_ms", "svg_bytes", "quality"):
+        del stats[name]
+    stats["palette_hex"] = stats.pop("palette")
+    return {"svg": r.svg, **stats}
 
 
 def main() -> None:
-    out = FIXTURES / OUT_NAME
     source = images()
-    with tempfile.TemporaryDirectory(dir=DATA) as tmp:
-        paths = {}
-        for name, array in source.items():
-            paths[name] = str(Path(tmp) / f"{name}.npy")
-            np.save(paths[name], array)
-
-        if "--repeat" in sys.argv:
-            for name, path in paths.items():
-                expected = run(path, {})["1"]
-                same = {
-                    threads: all(run(path, {}, threads=threads)["1"] == expected for _ in range(5))
-                    for threads in (None, 1, 2, 8, 18)
-                }
-                print(name, same, flush=True)
-            return
-
-        result = []
-        for case in cases():
-            # The 5th run shows the spread. The large image is slow, so it uses the 2nd.
-            later = 2 if case["image"] == "large" else 5
-            runs = run(paths[case["image"]], case["params"], (1, later))
-            # Identical variants are left out.
-            result.append({**case, "expected": runs["1"],
-                           "variants": [runs[str(later)]] if runs[str(later)] != runs["1"] else []})
-            print(case["name"], runs["1"]["num_shapes"], runs["1"]["num_colors"], flush=True)
-    default = next(c for c in result if c["name"] == "logo")["expected"]["svg"]
-    out.mkdir(parents=True, exist_ok=True)
-    save_npz(out / "images.npz", **source)
-    # Many limits give the same file, so each SVG is stored once: svg is an index into svgs.
-    svgs: dict[str, int] = {}
-    for case in result:
-        for output in (case["expected"], *case["variants"]):
-            output["svg"] = svgs.setdefault(output["svg"], len(svgs))
-    text = json.dumps({"svgs": list(svgs), "cases": result}, ensure_ascii=False, separators=(",", ":"))
-    (out / "cases.json.gz").write_bytes(gzip.compress(text.encode(), 9, mtime=0))
-    # Input for the legacy SVG parser task: the file exactly as the desktop worker returns it.
-    (out / "default-output.svg").write_text(
-        default.replace("<svg", '<svg data-lumina-origin="image-vectorizer"', 1), encoding="utf-8")
-    write_manifest(out, source="generated by this script", license="AGPL-3.0-only")
-    print(sum(p.stat().st_size for p in out.iterdir()), "bytes")
+    cases = [{"name": f"{name} {label}", "image": name, "params": params}
+             for name in source for label, params in (("app", APP), ("native", {}))]
+    for name in ("alpha", "gradient"):
+        cases += [{"name": f"{name} {json.dumps(o)}", "image": name, "params": APP | o} for o in OPTIONS]
+    cases += [{"name": f"invalid {json.dumps(o)}", "image": "icon", "params": o} for o in INVALID]
+    threads = []
+    for case in cases:
+        # OpenCV's channel order; arrays passed to vectorize() are RGB(A) by default.
+        image = source[case["image"]]
+        order = {4: cv2.COLOR_BGRA2RGBA, 3: cv2.COLOR_BGR2RGB}.get(image.shape[2] if image.ndim == 3 else 1)
+        rgb = image if order is None else cv2.cvtColor(image, order)
+        case["expected"] = run(rgb, case["params"])
+        if run(rgb, case["params"] | {"max_threads": 1}) != case["expected"]:
+            threads.append(case["name"])
+        print(case["name"], case["expected"].get("num_shapes", case["expected"].get("error")), flush=True)
+    files = [{"file": path.name, "expected": run(path.read_bytes(), APP)}
+             for path in sorted((FIXTURES / "vectorizer-files" / "files").iterdir())]
+    OUT.mkdir(parents=True, exist_ok=True)
+    text = json.dumps({"threads_change_output": threads, "cases": cases, "files": files}, separators=(",", ":"))
+    (OUT / "cases.json.gz").write_bytes(gzip.compress(text.encode(), 9, mtime=0))
+    save_npz(OUT / "images.npz", **source)
+    write_manifest(OUT, source="generated by this script; default-output.svg by its earlier version (0.2.0)",
+                   license="AGPL-3.0-only")
+    print("threads change the output of:", threads)
 
 
-if __name__ == "__main__":
-    main()
+main()

@@ -55,6 +55,6 @@ it.each(records.map((r) => [r.label, r]))('%s', async (_, record) => {
     const strip = (detail: any[]) => detail.map(({ loc, msg, type }) => ({ loc, msg, type }));
     expect(strip(body.detail)).toEqual(strip(record.body.detail));
   } else {
-    expect(body.detail).toBe(record.body.detail);
+    expect(body.detail).toEqual(record.body.detail);
   }
 });

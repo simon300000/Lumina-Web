@@ -22,7 +22,7 @@ so raster and preview diagnostics remain searchable by their workflow.
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from config import ModelingMode
 from core.material_cache import ALLOWED_GRID_RESOLUTIONS, DEFAULT_GRID_RESOLUTION
@@ -32,6 +32,12 @@ from core.material_lut_synthesis import (
     build_material_slot_names,
     infer_material_archive_base_channel_idx,
 )
+from core.native_svg_adapter import svg_vector_requires_raster_compositing
+
+
+if TYPE_CHECKING:
+    from core.material_color_solver import MaterialParams
+    from core.print_layers import ExportPlan
 
 
 __all__ = [
@@ -49,6 +55,13 @@ VECTOR_NATIVE_REQUIRES_SVG_DETAIL = (
     "• Upload an SVG file, or\n"
     "• Switch to 'High-Fidelity' or 'Pixel Art' mode"
 )
+
+
+def _resolve_svg_pipeline_mode(ctx: dict, modeling_mode: ModelingMode) -> ModelingMode:
+    if svg_vector_requires_raster_compositing(ctx["image_path"], modeling_mode):
+        ctx["svg_hole_compensation_enabled"] = False
+        return ModelingMode.HIGH_FIDELITY
+    return modeling_mode
 
 
 def _validate_vector_svg_input(
@@ -182,10 +195,31 @@ def _apply_material_archive_branch(
         return "error"
 
     try:
-        materials = load_materials(selected_materials, **({"materials_dir": ctx["materials_dir"]} if ctx.get("materials_dir") else {}))
+        from core.material_lut_synthesis import (
+            capture_locked_material_revisions,
+            material_output_names,
+            verify_locked_material_revisions,
+            with_independent_backing,
+        )
+
+        backing = ctx.get("material_backing_material_dir_name")
+        output_names = material_output_names(selected_materials, backing)
+        load_kwargs: dict[str, Any] = {}
+        if ctx.get("materials_dir"):
+            load_kwargs["materials_dir"] = ctx["materials_dir"]
+        materials = load_materials(output_names, **load_kwargs)
     except (FileNotFoundError, ValueError) as exc:
         ctx["error"] = f"[ERROR] Failed to load materials: {exc}"
         return "error"
+
+    ctx["selected_material_revisions_captured"] = capture_locked_material_revisions(materials)
+
+    locked_revisions = ctx.get("selected_material_revisions")
+    if isinstance(locked_revisions, (list, tuple)) and locked_revisions:
+        mismatch_error = verify_locked_material_revisions(locked_revisions, materials)
+        if mismatch_error is not None:
+            ctx["error"] = f"[ERROR] {mismatch_error}"
+            return "error"
 
     slot_names = build_material_slot_names(materials)
     preview_colors = build_material_preview_colors(materials)
@@ -221,6 +255,10 @@ def _apply_material_archive_branch(
     ctx["color_layers"] = material_layer_count
     ctx["layer_height_mm"] = material_layer_height
     ctx["material_base_channel_idx"] = base_channel_idx
+    if len(output_names) > len(selected_materials):
+        ctx["material_base_channel_idx"] = len(selected_materials)
+        materials = (with_independent_backing(materials, backing)
+                     if ctx.get("material_dynamic_layer_count_enabled") else materials[:-1])
     ctx["_material_params"] = materials
     ctx["material_source"] = "material_archive"
 
@@ -262,3 +300,21 @@ def _apply_material_archive_branch(
         },
     )
     return "validated"
+
+
+def planar_materials(
+    ctx: dict[str, Any], plan: ExportPlan, piece_path: str | None = None,
+) -> list[MaterialParams] | None:
+    """Use the selected archives for a single planar project, including unused slots."""
+    mode = ctx.get("modeling_mode")
+    if (
+        not ctx.get("embed_lumina_materials_metadata", True)
+        or ctx.get("material_source") != "material_archive"
+        or ctx.get("is_color_card")
+        or str(getattr(mode, "value", mode)).lower().replace("_", "-") == ModelingMode.COLOR_CARD.value
+        or piece_path or ctx.get("export_only_3mf_path") or ctx.get("batch_preview")
+        or plan.split_backing or ctx.get("separate_backing") or ctx.get("material_backing_material_dir_name")
+        or plan.relief or plan.surface or ctx.get("enable_relief")
+    ):
+        return None
+    return ctx.get("_material_params")

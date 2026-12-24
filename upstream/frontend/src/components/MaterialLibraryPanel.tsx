@@ -1,3 +1,6 @@
+import { nativeFileInput } from "../integrations/electron";
+import MeasurementAction from "./materialWorkbench/MeasurementAction";
+import BackingVersions from "./materialWorkbench/BackingVersions";
 import { LibraryIdentity, LibraryFields, LibraryCardIdentity } from "./ui/LibraryDetails";
 import ResourceDetailsPanel from "./ui/ResourceDetailsPanel";
 import CalibrationThumbnail from "./ui/CalibrationThumbnail";
@@ -27,10 +30,14 @@ import type { SavedMaterialLibraryItem } from "../api/types";
 import { useI18n } from "../i18n/context";
 import { useSingleStageStore } from "../stores/singleStageStore";
 import { useWidgetStore } from "../stores/widgetStore";
+import { useResourceActivity } from "../hooks/useResourceActivity";
+import { useCommunityStore } from "../stores/communityStore";
+import { ResourceActivityActions } from "./ui/ResourceActivity";
 import { useResourceStore } from "../stores/resourceStore";
 
 import { normalizeResourceUrl } from "../utils/resourceUrl";
 import Button from "./ui/Button";
+import ResourceDialog from "./ui/ResourceDialog";
 import ResourceLibraryEmpty from "./ui/ResourceLibraryEmpty";
 import TransientBanner from "./ui/TransientBanner";
 import CloseButton from "./ui/CloseButton";
@@ -178,6 +185,17 @@ export default function MaterialLibraryPanel() {
   const listScrollRef = useRef<HTMLDivElement | null>(null);
   const [listScrolled, setListScrolled] = useState(false);
   const [materials, setMaterials] = useState<SavedMaterialLibraryItem[]>([]);
+  const references = useCommunityStore((state) => state.references.materials);
+  const referenceIds = useMemo(
+    () => materials
+      .map((item) => references[item.directory_name]?.resource_id)
+      .filter((id): id is string => Boolean(id)),
+    [materials, references],
+  );
+  useResourceActivity("materials", referenceIds, referenceIds.length > 0);
+  useEffect(() => {
+    if (materials.length > 0) void useCommunityStore.getState().loadReferences("materials");
+  }, [materials]);
   const identities = useMemo(() => new Map(materials.map((item) =>
     [item.directory_name, savedMaterialIdentity(item, lang, market)])), [materials, lang, market]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -200,6 +218,8 @@ export default function MaterialLibraryPanel() {
   const [isImporting, setIsImporting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [deleteTarget, setDeleteTarget] = useState<SavedMaterialLibraryItem | null>(null);
   const [pendingDeleteDirectoryName, setPendingDeleteDirectoryName] = useState<string | null>(null);
   const [pendingUpdateDirectoryName, setPendingUpdateDirectoryName] = useState<string | null>(null);
   const [historyMaterial, setHistoryMaterial] = useState<SavedMaterialLibraryItem | null>(null);
@@ -399,16 +419,6 @@ export default function MaterialLibraryPanel() {
   );
 
   const handleDeleteMaterial = useCallback(async (item: SavedMaterialLibraryItem) => {
-    const confirmed = window.confirm(
-      tRuntime("mat_gradient_library_delete_confirm", {
-        materialName: item.material_name,
-        directoryName: item.directory_name,
-        updatedAt: formatCreatedAt(item.updated_at || item.created_at),
-      }),
-    );
-    if (!confirmed) {
-      return;
-    }
     setPendingDeleteDirectoryName(item.directory_name);
     setError(null);
     try {
@@ -428,7 +438,7 @@ export default function MaterialLibraryPanel() {
     } finally {
       setPendingDeleteDirectoryName(null);
     }
-  }, [formatCreatedAt, t]);
+  }, [t]);
 
   const toggleMaterialSelection = useCallback((directoryName: string) => {
     setSelectedDirectoryNames((previous) =>
@@ -518,6 +528,18 @@ export default function MaterialLibraryPanel() {
             { label: t("mat_gradient_library_verification_count_label"), value: Math.max(1, Number(item.verification_count ?? 1)) },
           ]} />
         </div>
+        {item.backing_ref && (
+          <div className="grid gap-3 border-t panel-divider pt-3.5">
+            <BackingVersions pair={item.backing_ref} />
+            <MeasurementAction key={item.directory_name} label={t("measure_material")} job={{
+              kind: "material_capture", backing_ref: item.backing_ref,
+              material: {
+                name: item.material_name, directory_name: item.directory_name,
+                brand: item.brand ?? undefined, material_type: item.material_type ?? undefined,
+              },
+            }} />
+          </div>
+        )}
         <div data-testid="material-library-item-usage" className="grid gap-3 border-t panel-divider pt-3.5">
           <LibraryFields rows={[{ label: t("mat_gradient_library_usage_count_label"), value: Number(item.usage_total ?? 0) }]} />
           {item.usage_by_color_mode && <ul className="grid gap-1 text-xs text-slate-500 dark:text-slate-400">{Object.entries(item.usage_by_color_mode).sort((left, right) => right[1] - left[1]).map(([mode, count]) => <li key={mode} className="flex justify-between gap-2"><span>{mode}</span><span>{count}</span></li>)}</ul>}
@@ -535,7 +557,11 @@ export default function MaterialLibraryPanel() {
             <Button label={t("mat_gradient_library_edit_btn")} variant="secondary" onClick={() => handleOpenEditDialog(item)} disabled={busy} />
             <Button label={t("mat_gradient_library_reverify_btn")} variant="secondary" onClick={() => handleStartVerification(item)} disabled={busy} />
             <Button label={t("mat_gradient_library_show_history_btn")} variant="secondary" onClick={() => handleOpenHistoryDialog(item)} disabled={busy} />
-            <Button label={t("mat_gradient_library_delete_btn")} variant="secondary" tone="danger" onClick={() => void handleDeleteMaterial(item)} disabled={busy} loading={pendingDeleteDirectoryName === item.directory_name} />
+            <Button label={t("mat_gradient_library_delete_btn")} variant="secondary" tone="danger" onClick={() => {
+              // ResourceDialog restores focus here even if deletion unmounts the trigger.
+              searchRef.current?.focus({ preventScroll: true });
+              setDeleteTarget(item);
+            }} disabled={busy || pendingDeleteDirectoryName !== null} loading={pendingDeleteDirectoryName === item.directory_name} />
           </div>
           <ResourceContribution kind="materials" resourceKey={item.directory_name}
             initialDisplay={{ brand: item.brand, material_type: item.material_type, ...item.display }} />
@@ -555,6 +581,7 @@ export default function MaterialLibraryPanel() {
       <input
         ref={importInputRef}
         type="file"
+        onClick={nativeFileInput("calibration_material")}
         accept=".zip,application/zip"
         multiple
         className="hidden"
@@ -568,7 +595,7 @@ export default function MaterialLibraryPanel() {
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
           <div className="relative min-w-48 flex-1 xl:max-w-sm">
             <svg aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
-            <input type="search" aria-label={t("mat_gradient_library_search")} placeholder={t("mat_gradient_library_search")}
+            <input ref={searchRef} type="search" aria-label={t("mat_gradient_library_search")} placeholder={t("mat_gradient_library_search")}
               value={searchQuery} onChange={(event) => {
                 setSearchQuery(event.target.value);
                 setSearchCollapsedBrands([]);
@@ -643,6 +670,31 @@ export default function MaterialLibraryPanel() {
       ) : null}
 
       <TransientBanner data-testid="material-library-success" message={success} onDismiss={() => setSuccess(null)} />
+
+      {deleteTarget && (
+        <ResourceDialog
+          title={t("mat_gradient_library_delete_btn")}
+          width="sm"
+          onClose={() => setDeleteTarget(null)}
+          footer={(close) => (
+            <div className="flex justify-end gap-2">
+              <Button label={t("common_cancel")} onClick={close} />
+              <Button label={t("mat_gradient_library_delete_btn")} tone="danger" onClick={() => {
+                close();
+                void handleDeleteMaterial(deleteTarget);
+              }} />
+            </div>
+          )}
+        >
+          <p className="whitespace-pre-line break-words text-sm">
+            {tRuntime("mat_gradient_library_delete_confirm", {
+              materialName: deleteTarget.material_name,
+              directoryName: deleteTarget.directory_name,
+              updatedAt: formatCreatedAt(deleteTarget.updated_at || deleteTarget.created_at),
+            })}
+          </p>
+        </ResourceDialog>
+      )}
 
       {editingMaterial ? (
         <MaterialLibraryEditDialog
@@ -915,45 +967,69 @@ export default function MaterialLibraryPanel() {
                   const sourceTag =
                     item.sync_official || item.sync_channel === "official"
                       ? t("mat_gradient_library_card_official")
-                      : identity.contributor?.trim() ||
-                        (!item.sync_material_id &&
+                      : !identity.contributor &&
+                        !item.sync_material_id &&
                         (Boolean(item.stage_a_params_url) || (item.verification_count ?? 0) > 0)
-                          ? t("mat_gradient_library_card_self_calibrated")
-                          : null);
+                        ? t("mat_gradient_library_card_self_calibrated")
+                        : null;
                   const usageTotal = Number(item.usage_total ?? 0);
                   const usageTag =
                     usageTotal > 0
                       ? tRuntime("mat_gradient_library_card_used_count", { count: usageTotal })
                       : null;
                   const cardMeta = [codeTag, sourceTag, usageTag].filter(Boolean).join(" · ");
+                  const reference = references[item.directory_name];
+                  const isActive = selectionMode ? selected : detailDirectory === item.directory_name;
+                  const handleCardSelect = (trigger: HTMLButtonElement | null) => {
+                    if (selectionMode) {
+                      toggleMaterialSelection(item.directory_name);
+                    } else {
+                      detailTriggerRef.current = trigger;
+                      if (detailDirectory === item.directory_name) closeDetails();
+                      else setDetailDirectory(item.directory_name);
+                    }
+                  };
                   return (
-                    <button
-                      type="button"
+                    <article
                       key={item.directory_name}
-                      data-testid="material-library-item"
-                      aria-pressed={selectionMode ? selected : undefined}
-                      aria-expanded={!selectionMode ? detailDirectory === item.directory_name : undefined}
+                      data-active={isActive ? "true" : undefined}
                       onClick={(event) => {
-                        if (selectionMode) {
-                          toggleMaterialSelection(item.directory_name);
-                        } else {
-                          detailTriggerRef.current = event.currentTarget;
-                          if (detailDirectory === item.directory_name) closeDetails();
-                          else setDetailDirectory(item.directory_name);
+                        if (
+                          !(event.target instanceof Element) ||
+                          event.target.closest("button, a, input, select, textarea, [role=button]")
+                        ) {
+                          return;
                         }
+                        handleCardSelect(
+                          event.currentTarget.querySelector<HTMLButtonElement>("[data-testid='material-library-item']"),
+                        );
                       }}
-                      className={`${cardPadClass} material-library-card relative flex min-w-0 items-start gap-4 text-left transition-colors`}
+                      className={`${cardPadClass} material-library-card relative flex min-w-0 cursor-pointer flex-col transition-colors`}
                     >
-                      {selectionMode && <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border text-xs ${selected ? "border-blue-500 bg-blue-500 text-white" : "border-slate-300 dark:border-slate-600"}`}>{selected && <CheckIcon className="h-3.5 w-3.5" />}</span>}
-                      <CalibrationThumbnail kind="materials" rgb={item.estimated_rgb} display={item.display} />
-                      <span className="min-w-0 flex-1">
-                        <LibraryCardIdentity {...identity}
-                          subtitle={[identity.brand, item.material_type?.trim(), layerHeightLabel].filter(Boolean).join(" · ")}
-                          thumbnail={{ kind: "materials", rgb: item.estimated_rgb, display: item.display }} />
-                        {cardMeta && <span data-testid="material-library-card-meta" className="material-library-card-meta mt-1 block truncate text-xs tabular-nums">{cardMeta}</span>}
-                        {(materialDuplicateCounts.get(getMaterialIdentityKey(item)) ?? 0) > 1 && <span data-testid="material-library-duplicate-badge" className="material-library-card-meta mt-1 block text-[11px] tabular-nums">{formatCreatedAt(item.updated_at || item.created_at)}</span>}
-                      </span>
-                    </button>
+                      <button
+                        type="button"
+                        data-testid="material-library-item"
+                        aria-pressed={selectionMode ? selected : undefined}
+                        aria-expanded={!selectionMode ? detailDirectory === item.directory_name : undefined}
+                        onClick={(event) => handleCardSelect(event.currentTarget)}
+                        className="flex w-full min-w-0 flex-1 items-start gap-4 rounded text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                      >
+                        {selectionMode && <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border text-xs ${selected ? "border-blue-500 bg-blue-500 text-white" : "border-slate-300 dark:border-slate-600"}`}>{selected && <CheckIcon className="h-3.5 w-3.5" />}</span>}
+                        <CalibrationThumbnail kind="materials" rgb={item.estimated_rgb} display={item.display} />
+                        <span className="min-w-0 flex-1">
+                          <LibraryCardIdentity {...identity}
+                            subtitle={[identity.brand, item.material_type?.trim(), layerHeightLabel].filter(Boolean).join(" · ")}
+                            thumbnail={{ kind: "materials", rgb: item.estimated_rgb, display: item.display }} />
+                          {cardMeta && <span data-testid="material-library-card-meta" className="material-library-card-meta mt-1 block truncate text-xs tabular-nums">{cardMeta}</span>}
+                          {(materialDuplicateCounts.get(getMaterialIdentityKey(item)) ?? 0) > 1 && <span data-testid="material-library-duplicate-badge" className="material-library-card-meta mt-1 block text-[11px] tabular-nums">{formatCreatedAt(item.updated_at || item.created_at)}</span>}
+                        </span>
+                      </button>
+                      {reference && (
+                        <div className="mt-auto pt-3">
+                          <ResourceActivityActions kind="materials" resource={reference} />
+                        </div>
+                      )}
+                    </article>
                   );
                 })}
                   </div>

@@ -193,8 +193,8 @@
          0
         ],
         "flags": 0,
-        "size": 2438,
-        "sha256": "fe5983567873b19c6f64275353da31214971db5c6de11841731147570b16c06d"
+        "size": 2586,
+        "sha256": "47aceae318d49e323b334b081770980d0568cd3380bc98ed82655d84a73fbb64"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -208,8 +208,8 @@
          0
         ],
         "flags": 0,
-        "size": 55239,
-        "sha256": "e15f72b42427d23b044e24119e63f9e81f7a292c00d4cc3bd6bfed002311b3ad"
+        "size": 56071,
+        "sha256": "c0591d90ddc69dbc2e3cd7f3c40664eaf6015bf66db1f594454759dbf00f009e"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -224,7 +224,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -283,10 +283,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "c32b2a85e1a707ebdbb99cc2bfdf25629d0fb19d8ea1dd010f9d01bea530e7e7"
         ]
        },
        {
@@ -301,10 +301,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "c32b2a85e1a707ebdbb99cc2bfdf25629d0fb19d8ea1dd010f9d01bea530e7e7"
         ]
        },
        {
@@ -320,9 +320,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "c32b2a85e1a707ebdbb99cc2bfdf25629d0fb19d8ea1dd010f9d01bea530e7e7"
         ]
        },
        {
@@ -338,9 +338,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "45542048889806d876d356b2029c532cce6e57d34dbdb1987bf0c3d48f4fa45f"
         ]
        },
        {
@@ -409,8 +409,8 @@
          0
         ],
         "flags": 0,
-        "size": 1036,
-        "sha256": "bc898d8ef3db2a51cfafb0bd151934fec288da4257c2509a794aa36affbd1c89"
+        "size": 1415,
+        "sha256": "919c46d6e20d61ecafafdb2d40f222a81fbfe28e9ce88469d5f97d75552d4e86"
        },
        {
         "name": "_rels/.rels",
@@ -678,8 +678,8 @@
          0
         ],
         "flags": 0,
-        "size": 2440,
-        "sha256": "0fd7f8951ad5d84ee17ebb13cdf2a62fc004390e0327d946fc2ce244635ba323"
+        "size": 2588,
+        "sha256": "21995d188dca286fc5a567bd91d67b6c47686bd7aa34aa682340f2e244d4ae9c"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -693,8 +693,8 @@
          0
         ],
         "flags": 0,
-        "size": 55239,
-        "sha256": "2d092d5d8d1e18283fdeb9d6637676d982644744c94c0d54d72d3a102ec55c27"
+        "size": 56071,
+        "sha256": "b112e96cc3a861e4015349ba891eac9ffccdfd8d6eb66e2da3681075bbb80cfd"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -709,7 +709,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -768,10 +768,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "ccc772959c1128b4fd97f07ce31d342e8fc19bffda593e81f37e6db2eb6f09b3"
         ]
        },
        {
@@ -786,10 +786,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "ccc772959c1128b4fd97f07ce31d342e8fc19bffda593e81f37e6db2eb6f09b3"
         ]
        },
        {
@@ -805,9 +805,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "ccc772959c1128b4fd97f07ce31d342e8fc19bffda593e81f37e6db2eb6f09b3"
         ]
        },
        {
@@ -823,9 +823,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "6265b2aa410d4f8531b78c14da93833cc7fa3c3a73e67004fc3c1225d398fc48"
         ]
        },
        {
@@ -894,8 +894,8 @@
          0
         ],
         "flags": 0,
-        "size": 1036,
-        "sha256": "8f748f54890f94d2d170dff6756c7fd66f3ca8619774e3a9f22c02fb8d455b48"
+        "size": 1415,
+        "sha256": "e072ae2a7c07890ae762b0414c0f8f4fa671df71cc40f3d645dc5fb146ccb2ef"
        },
        {
         "name": "_rels/.rels",
@@ -1169,8 +1169,8 @@
          0
         ],
         "flags": 0,
-        "size": 2440,
-        "sha256": "a076537c607eb7acbbad560fd353fef645c164f43258d89816699a54f7279685"
+        "size": 2588,
+        "sha256": "67001b975e78fb71e6052f2e7c75fff129f72525365a30cf812fb7083e61cc72"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -1184,8 +1184,8 @@
          0
         ],
         "flags": 0,
-        "size": 42578,
-        "sha256": "222841c17e734f74ae6500c9c4b9e678f5c75eb3f456be565d8f555fc3b28e3e"
+        "size": 43064,
+        "sha256": "83c8169468b3ccc1f455a7dca82f8b53dc2e8418fbee8bd29e6b7722351a282b"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -1200,7 +1200,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -1259,10 +1259,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "b2f72276f4a36330d557179ffd150489602fd73e2e143ce116b127b74aaebdff"
         ]
        },
        {
@@ -1277,10 +1277,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "b2f72276f4a36330d557179ffd150489602fd73e2e143ce116b127b74aaebdff"
         ]
        },
        {
@@ -1296,9 +1296,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "b2f72276f4a36330d557179ffd150489602fd73e2e143ce116b127b74aaebdff"
         ]
        },
        {
@@ -1314,9 +1314,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "b2676e3e3394253801cffc691b06152786433967adbb46d5713b8a23f98b7cf5"
         ]
        },
        {
@@ -1385,8 +1385,8 @@
          0
         ],
         "flags": 0,
-        "size": 1036,
-        "sha256": "2fafdc7780650cae1e4317240194ae674c7f9d1c7a959632698c4128514a1b86"
+        "size": 1415,
+        "sha256": "eb25c854505a5f7b1dbea02860b09c59f3e7c08eb43a7ebd3e367ce3d2367bef"
        },
        {
         "name": "_rels/.rels",
@@ -1723,8 +1723,8 @@
          0
         ],
         "flags": 0,
-        "size": 3962,
-        "sha256": "cd3e1961386dd300bb55c424cabc754aa36d32e2a230ea3121cd262e100aa8fd"
+        "size": 4134,
+        "sha256": "505551c22a3ca98190317b76bce938cc8ca3390177a54840e442fe3454bfe60e"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -1738,8 +1738,8 @@
          0
         ],
         "flags": 0,
-        "size": 58563,
-        "sha256": "65ac97b60043122d3c01bf4878dee8a016edb7f41995df9bc42a2c8f565138f7"
+        "size": 59421,
+        "sha256": "3745bfdf289a1ae2fbb3cbcad82ba00da340947ace4a275117ac31476e623bd5"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -1754,7 +1754,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -1813,10 +1813,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "2cf576b7939686a949c512c64a4c58c7c9eb9c7113ce5734fa33738aec9880bc"
         ]
        },
        {
@@ -1831,10 +1831,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "2cf576b7939686a949c512c64a4c58c7c9eb9c7113ce5734fa33738aec9880bc"
         ]
        },
        {
@@ -1850,9 +1850,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "2cf576b7939686a949c512c64a4c58c7c9eb9c7113ce5734fa33738aec9880bc"
         ]
        },
        {
@@ -1868,9 +1868,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "63c7864347fcf8e0ea95a41dacc87271a70f2493e1318a40acc48ef511db7ed4"
         ]
        },
        {
@@ -1939,8 +1939,8 @@
          0
         ],
         "flags": 0,
-        "size": 1268,
-        "sha256": "4b06d095c39eb4a2aca7b6f656f26269326489967827c74c22f56b40b8277475"
+        "size": 1647,
+        "sha256": "d6095d5df04ba627c0b4426e7ddf04c13227f3326adb203eb1a08674a77f7313"
        },
        {
         "name": "_rels/.rels",
@@ -2277,8 +2277,8 @@
          0
         ],
         "flags": 0,
-        "size": 3969,
-        "sha256": "ab13f15df8e520d6ca49335ea665135d82d37cbe68aa4c8dd789fd1b1e424988"
+        "size": 4141,
+        "sha256": "79e66639ba1d584599d4c4d4f90394cc9812a627b25f98564e4ec5cfe0731a7f"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -2292,8 +2292,8 @@
          0
         ],
         "flags": 0,
-        "size": 58563,
-        "sha256": "32921cbb8838b04572d359c084021a969038987925941a941e7e4cdd532f6105"
+        "size": 59421,
+        "sha256": "ac335186462e0608ebde70fe109e4542fca2912504cffca58cdd57394c3f8611"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -2308,7 +2308,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -2367,10 +2367,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "47067c7f95cdec961a53dbf54fa446e48e25d5dacb26e3e6415925fa50eb63d7"
         ]
        },
        {
@@ -2385,10 +2385,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "47067c7f95cdec961a53dbf54fa446e48e25d5dacb26e3e6415925fa50eb63d7"
         ]
        },
        {
@@ -2404,9 +2404,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "47067c7f95cdec961a53dbf54fa446e48e25d5dacb26e3e6415925fa50eb63d7"
         ]
        },
        {
@@ -2422,9 +2422,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "44de040f33a2820bd80654a0dad3816647beff832a90cf03af60529b9005074a"
         ]
        },
        {
@@ -2493,8 +2493,8 @@
          0
         ],
         "flags": 0,
-        "size": 1268,
-        "sha256": "81c3958ed2d48a1405a5abbb692c3ff831170a66d8c26ce70e4e5624c1c5b8b2"
+        "size": 1647,
+        "sha256": "b77763335d3d8a9883bdd1300719362e90a8acfc2622d98b21d80734981a0045"
        },
        {
         "name": "_rels/.rels",
@@ -2830,8 +2830,8 @@
          0
         ],
         "flags": 0,
-        "size": 3962,
-        "sha256": "ecddc4eefafb6926650bb3845e3887e15c7a8c7e6caba1482df72fd99def30f0"
+        "size": 4134,
+        "sha256": "31e808e69d119446dca783fe8eae9bedfe51f7ff854bb05cb1f8bd1e0c0d7267"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -2845,8 +2845,8 @@
          0
         ],
         "flags": 0,
-        "size": 58563,
-        "sha256": "65ac97b60043122d3c01bf4878dee8a016edb7f41995df9bc42a2c8f565138f7"
+        "size": 59421,
+        "sha256": "3745bfdf289a1ae2fbb3cbcad82ba00da340947ace4a275117ac31476e623bd5"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -2861,7 +2861,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -2920,10 +2920,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "00be06d66eca5cf6efc52f8d6dab42bf023e46f85ae202151e7329eae2fae0d4"
         ]
        },
        {
@@ -2938,10 +2938,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "00be06d66eca5cf6efc52f8d6dab42bf023e46f85ae202151e7329eae2fae0d4"
         ]
        },
        {
@@ -2957,9 +2957,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "00be06d66eca5cf6efc52f8d6dab42bf023e46f85ae202151e7329eae2fae0d4"
         ]
        },
        {
@@ -2975,9 +2975,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "5006a87f3e6476d044f8ec7af910b5026005f4685b9f035a62bcd0ef17161927"
         ]
        },
        {
@@ -3046,8 +3046,8 @@
          0
         ],
         "flags": 0,
-        "size": 1268,
-        "sha256": "b617498cb4511b760e00a8d813ef8af0afa9b6e81b8aa09865dbe9bc40221e6f"
+        "size": 1647,
+        "sha256": "553328c03ad57fd60431300c8a01d2912b30af0dc1b79ebb3455542f55f5a188"
        },
        {
         "name": "_rels/.rels",
@@ -3446,8 +3446,8 @@
          0
         ],
         "flags": 0,
-        "size": 5496,
-        "sha256": "3dbe9b004e96b04f2af18e2ae6ba56975ce0a894f1fb657eac1287ae74933ff5"
+        "size": 5668,
+        "sha256": "c7a7eeb6bec5959be87ad52ad4c9ee5c8291ad154b04b458e8150895ae9f8d3b"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -3461,8 +3461,8 @@
          0
         ],
         "flags": 0,
-        "size": 62016,
-        "sha256": "d6032879bcd30ee5c52cdded5039a14ea65730aa39f7f53421df90a1884bf899"
+        "size": 62900,
+        "sha256": "c148c4fa9659341c167a9269fddb51d9e039a2d746822b6aead0448fafe4250b"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -3477,7 +3477,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -3536,10 +3536,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "dda563e63de5fb30a904aabb554b9e2668f467f42956d4f5770e25575a65a4d9"
         ]
        },
        {
@@ -3554,10 +3554,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "dda563e63de5fb30a904aabb554b9e2668f467f42956d4f5770e25575a65a4d9"
         ]
        },
        {
@@ -3573,9 +3573,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dda563e63de5fb30a904aabb554b9e2668f467f42956d4f5770e25575a65a4d9"
         ]
        },
        {
@@ -3591,9 +3591,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "8dbbf448ff53e2f7a63b539e4ec01e9b363c6bb76bf80e6cb46c7254a557b77a"
         ]
        },
        {
@@ -3662,8 +3662,8 @@
          0
         ],
         "flags": 0,
-        "size": 1500,
-        "sha256": "6201c8ddd8812db6d902e1b32c244aee89042aeeb664400487682c6a527c755c"
+        "size": 1880,
+        "sha256": "138b9e97f30882420cb7e72a7967ae480c2d77bdec91b80e1cd1c06af2cab0a9"
        },
        {
         "name": "_rels/.rels",
@@ -4067,8 +4067,8 @@
          0
         ],
         "flags": 0,
-        "size": 5494,
-        "sha256": "2dd9544b4729d1ed8ab2f1fb7686c3faf52a420af0f8139ad09ac0e640f7c99c"
+        "size": 5666,
+        "sha256": "2f11c77f7b264d89388dd2207dd624bfb62410b6ff8492e43a6d014450dd7215"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -4082,8 +4082,8 @@
          0
         ],
         "flags": 0,
-        "size": 62014,
-        "sha256": "27244b7b608cbcbf308e68aef8816224a91c2d9992560aa3eb6b909dd16e6088"
+        "size": 62898,
+        "sha256": "8e0f3cba724d326ec59864cdf9310d64412d26b6a9c91400a4901821e434cb7b"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -4098,7 +4098,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -4157,10 +4157,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4c37c7f44bace5768b032a3fe9c54e2fa471877a1f1d5a75d2035c0e4cfc0dee"
         ]
        },
        {
@@ -4175,10 +4175,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4c37c7f44bace5768b032a3fe9c54e2fa471877a1f1d5a75d2035c0e4cfc0dee"
         ]
        },
        {
@@ -4194,9 +4194,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4c37c7f44bace5768b032a3fe9c54e2fa471877a1f1d5a75d2035c0e4cfc0dee"
         ]
        },
        {
@@ -4212,9 +4212,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "467ea546dd4ceea79fcc50a2b1beea6fea41a4f163c6f51e68ebc36f62368324"
         ]
        },
        {
@@ -4283,8 +4283,8 @@
          0
         ],
         "flags": 0,
-        "size": 1500,
-        "sha256": "393c36d3baa6a61ec3aa47f7d644075714485343aa43f4d6032a3b61d8015085"
+        "size": 1880,
+        "sha256": "586f7c8ccf22b1329fc8139a44962281dd7b7515940361ff8fdfd3e77ed8da61"
        },
        {
         "name": "_rels/.rels",
@@ -4687,8 +4687,8 @@
          0
         ],
         "flags": 0,
-        "size": 5526,
-        "sha256": "937f26a6264cf627115689e22326e1cfb9c19d75d6bff94b32b15e7ca3dc4987"
+        "size": 5698,
+        "sha256": "8862363d81dea77a5d8914a93a987be68b29ea37035b8a0f578c0513826a899a"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -4702,8 +4702,8 @@
          0
         ],
         "flags": 0,
-        "size": 62015,
-        "sha256": "1741b0ebc733bcb74125a4364872507664c9e14181d1a780634949913c17262c"
+        "size": 62899,
+        "sha256": "d556639b4fe094c0862f995b676981047ce35f3698ac7ca83271998e9e7164d4"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -4718,7 +4718,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -4777,10 +4777,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "1a72a069d8b34455a8e3a0ee2a924042ff3c63d2dcb4c495f57acc3c5626933e"
         ]
        },
        {
@@ -4795,10 +4795,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "1a72a069d8b34455a8e3a0ee2a924042ff3c63d2dcb4c495f57acc3c5626933e"
         ]
        },
        {
@@ -4814,9 +4814,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "1a72a069d8b34455a8e3a0ee2a924042ff3c63d2dcb4c495f57acc3c5626933e"
         ]
        },
        {
@@ -4832,9 +4832,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "f931fc25284fac5d1c4a4852bad89e47843ac11bfb82dcbc6ad5128ac3da497f"
         ]
        },
        {
@@ -4903,8 +4903,8 @@
          0
         ],
         "flags": 0,
-        "size": 1500,
-        "sha256": "719554e88ca33339327c29f72448f428b84af52119aadf586b40afba42c89499"
+        "size": 1885,
+        "sha256": "090e7995392394fd0fb2cde8b39ac49907f78c3f99f182f12003d20a8cc9f20d"
        },
        {
         "name": "_rels/.rels",
@@ -5374,8 +5374,8 @@
          0
         ],
         "flags": 0,
-        "size": 6758,
-        "sha256": "9f53ee341e52c4897cf46767f48e157b6498af0c10957b76ec1ae700b398540b"
+        "size": 6931,
+        "sha256": "fe5637e1a5bd6c1fb4fef596864d13219a67aa97dfa14846b6844dc2abcb3d86"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -5389,8 +5389,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -5405,7 +5405,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -5464,10 +5464,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -5482,10 +5482,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -5501,9 +5501,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -5519,9 +5519,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -5590,8 +5590,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "2603c891115ef99fd74efc2792c55e2ea5d2aea101d6f4bb504285267db769f1"
+        "size": 2071,
+        "sha256": "07522abce971c330307209e46013e6da953acaeeb8426b4a4ee77b2f62c3efb9"
        },
        {
         "name": "_rels/.rels",
@@ -6067,8 +6067,8 @@
          0
         ],
         "flags": 0,
-        "size": 6774,
-        "sha256": "80fbef39a715bed6f759fa8ebae9bcfb994e3464820c8c4509f6c1238d160efe"
+        "size": 6946,
+        "sha256": "7fcf99067341476fb8e49c1d68f7780aa36f45c00cbfaeec660db91fcf420c05"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -6082,8 +6082,8 @@
          0
         ],
         "flags": 0,
-        "size": 65614,
-        "sha256": "0dbd75792f48ae41e056f13c579650b81a59d28ab24898cd9e8c2fe59a9e6f8c"
+        "size": 66524,
+        "sha256": "a49437cb33967bdee56b310fe72c0e967c45c481a61c1cd461840f4153073a90"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -6098,7 +6098,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -6157,10 +6157,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "b8e86ed8f5973ddd355454ae85aff4597a97a5bb9b12ddc92b976b1f08118365"
         ]
        },
        {
@@ -6175,10 +6175,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "b8e86ed8f5973ddd355454ae85aff4597a97a5bb9b12ddc92b976b1f08118365"
         ]
        },
        {
@@ -6194,9 +6194,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "b8e86ed8f5973ddd355454ae85aff4597a97a5bb9b12ddc92b976b1f08118365"
         ]
        },
        {
@@ -6212,9 +6212,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "2d9a9abdbce6efe4a70722d17b1d33ccb80117581409f292307b5882f659ec08"
         ]
        },
        {
@@ -6283,8 +6283,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "c9dc1f29e3bf8cdbee2a2aa86ebbb8f0d5c928856f5a476f400545d010ad5e4d"
+        "size": 2071,
+        "sha256": "79362125bd1a475710eedcdea31dbf50f38301655b341435b78485891b3372d7"
        },
        {
         "name": "_rels/.rels",
@@ -6427,8 +6427,8 @@
          0
         ],
         "flags": 0,
-        "size": 6758,
-        "sha256": "9f53ee341e52c4897cf46767f48e157b6498af0c10957b76ec1ae700b398540b"
+        "size": 6931,
+        "sha256": "fe5637e1a5bd6c1fb4fef596864d13219a67aa97dfa14846b6844dc2abcb3d86"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -6442,8 +6442,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -6458,7 +6458,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -6517,10 +6517,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -6535,10 +6535,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -6554,9 +6554,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -6572,9 +6572,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -6643,8 +6643,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "2603c891115ef99fd74efc2792c55e2ea5d2aea101d6f4bb504285267db769f1"
+        "size": 2071,
+        "sha256": "07522abce971c330307209e46013e6da953acaeeb8426b4a4ee77b2f62c3efb9"
        },
        {
         "name": "_rels/.rels",
@@ -6728,8 +6728,8 @@
          0
         ],
         "flags": 0,
-        "size": 6763,
-        "sha256": "79fd2a7a015caa56df9816241a4b9cfe29f4bf22ac60f82c77f1a3abd05c879b"
+        "size": 6936,
+        "sha256": "2e50fdfbe664b15f1e9b04d790c657117d5ed0abc3ce2bb49739eb473d162bcb"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -6743,8 +6743,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -6759,7 +6759,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -6818,10 +6818,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -6836,10 +6836,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -6855,9 +6855,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -6873,9 +6873,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -6944,8 +6944,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "a35765b875bc24e8651d5819e2257d3f73ac1997af75edfcf7fe9fe37c2767e4"
+        "size": 2071,
+        "sha256": "ce96e0b6c6a088d37278a6a192bdbb9b03de8a1c0c98decf72a6c12151588eda"
        },
        {
         "name": "_rels/.rels",
@@ -7375,8 +7375,8 @@
          0
         ],
         "flags": 0,
-        "size": 6758,
-        "sha256": "9f53ee341e52c4897cf46767f48e157b6498af0c10957b76ec1ae700b398540b"
+        "size": 6931,
+        "sha256": "fe5637e1a5bd6c1fb4fef596864d13219a67aa97dfa14846b6844dc2abcb3d86"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -7390,8 +7390,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -7406,7 +7406,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -7465,10 +7465,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -7483,10 +7483,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -7502,9 +7502,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -7520,9 +7520,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -7591,8 +7591,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "2603c891115ef99fd74efc2792c55e2ea5d2aea101d6f4bb504285267db769f1"
+        "size": 2071,
+        "sha256": "07522abce971c330307209e46013e6da953acaeeb8426b4a4ee77b2f62c3efb9"
        },
        {
         "name": "_rels/.rels",
@@ -8006,8 +8006,8 @@
          0
         ],
         "flags": 0,
-        "size": 6763,
-        "sha256": "79fd2a7a015caa56df9816241a4b9cfe29f4bf22ac60f82c77f1a3abd05c879b"
+        "size": 6936,
+        "sha256": "2e50fdfbe664b15f1e9b04d790c657117d5ed0abc3ce2bb49739eb473d162bcb"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -8021,8 +8021,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -8037,7 +8037,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -8096,10 +8096,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -8114,10 +8114,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -8133,9 +8133,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -8151,9 +8151,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -8222,8 +8222,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "a35765b875bc24e8651d5819e2257d3f73ac1997af75edfcf7fe9fe37c2767e4"
+        "size": 2071,
+        "sha256": "ce96e0b6c6a088d37278a6a192bdbb9b03de8a1c0c98decf72a6c12151588eda"
        },
        {
         "name": "_rels/.rels",
@@ -8371,8 +8371,8 @@
          0
         ],
         "flags": 0,
-        "size": 6762,
-        "sha256": "f59a35bca1297d463b392e189760b580ccd7dc45ad9ad88fe3f4b49d214a08cd"
+        "size": 6935,
+        "sha256": "41b7a54026dc2b7387e718d08596f9f940025665aa4098e634a3288fd3aaf166"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -8386,8 +8386,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -8402,7 +8402,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -8461,10 +8461,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -8479,10 +8479,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -8498,9 +8498,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -8516,9 +8516,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -8587,8 +8587,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "2603c891115ef99fd74efc2792c55e2ea5d2aea101d6f4bb504285267db769f1"
+        "size": 2071,
+        "sha256": "07522abce971c330307209e46013e6da953acaeeb8426b4a4ee77b2f62c3efb9"
        },
        {
         "name": "_rels/.rels",
@@ -8678,8 +8678,8 @@
          0
         ],
         "flags": 0,
-        "size": 6762,
-        "sha256": "a70704a2fe07f818d46ad51080785050b160d4ad71362fc7fac506448e5ad2f7"
+        "size": 6935,
+        "sha256": "c9046ce9c49439e37de99cb3b2f6f09e68fd3b9ee5858a63a3c377675a1ad9f6"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -8693,8 +8693,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -8709,7 +8709,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -8768,10 +8768,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -8786,10 +8786,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -8805,9 +8805,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -8823,9 +8823,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -8894,8 +8894,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "a35765b875bc24e8651d5819e2257d3f73ac1997af75edfcf7fe9fe37c2767e4"
+        "size": 2071,
+        "sha256": "ce96e0b6c6a088d37278a6a192bdbb9b03de8a1c0c98decf72a6c12151588eda"
        },
        {
         "name": "_rels/.rels",
@@ -8985,8 +8985,8 @@
          0
         ],
         "flags": 0,
-        "size": 6762,
-        "sha256": "732bda0d2ab3f4f5326fbe15c9b8fe5e9c302e7ec52b912c2ede2455bbc15cfa"
+        "size": 6935,
+        "sha256": "294953c0913dd953f2efd1903664d9d3b4f6f8ae5ff1acbe3aaa4dfcdf8c38e9"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -9000,8 +9000,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -9016,7 +9016,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -9075,10 +9075,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -9093,10 +9093,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -9112,9 +9112,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -9130,9 +9130,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -9201,8 +9201,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "abc4beee9f2960184c5d2c935ef703e2d00594e4a9d9e6f88927718e440e53d7"
+        "size": 2071,
+        "sha256": "3c40f860b91d88e25eef53cc79be05a62ef16e4a43b884140f669e5d6a3e34ef"
        },
        {
         "name": "_rels/.rels",
@@ -9292,8 +9292,8 @@
          0
         ],
         "flags": 0,
-        "size": 6761,
-        "sha256": "c1f63530abba2a29cb64cfe0149c1a801cd0d8d61f2947b45854982349c34335"
+        "size": 6934,
+        "sha256": "07e6e0b0cf2c47b93654820566993ff5d56009200bea667876b32679bb2bdce9"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -9307,8 +9307,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -9323,7 +9323,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -9382,10 +9382,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -9400,10 +9400,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -9419,9 +9419,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -9437,9 +9437,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -9508,8 +9508,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "74b9542f9997908f46e88c984ff056c9b621b6b83d8f299e761c446c4b62d275"
+        "size": 2071,
+        "sha256": "9f2bd2c48ec68b70c1c7e3dbe6574a9a8ded95abf1a997e94b15c6973dec43dd"
        },
        {
         "name": "_rels/.rels",
@@ -9599,8 +9599,8 @@
          0
         ],
         "flags": 0,
-        "size": 6762,
-        "sha256": "d853549d04f543547a974e2e6307e760bfe23dbfbcdd50b46ba792ce8fdd99fd"
+        "size": 6935,
+        "sha256": "1b23df6c0c37b893f2e6b6e14a9ad19d4f4c1ca22943d7aa6e6f524f3c546122"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -9614,8 +9614,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -9630,7 +9630,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -9689,10 +9689,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -9707,10 +9707,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -9726,9 +9726,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -9744,9 +9744,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -9815,8 +9815,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "1f2dcfa46ef418936e898d8ec2c0d9f697b3f746a32da2d0be80fe0698dcf42f"
+        "size": 2071,
+        "sha256": "24c792aba0602950b9d9ec32ba3bbeeadfffd7402c44350e0cf8d4235ab603e4"
        },
        {
         "name": "_rels/.rels",
@@ -9906,8 +9906,8 @@
          0
         ],
         "flags": 0,
-        "size": 6761,
-        "sha256": "c3b344fd73d460e507aa7b10b7b102fdbc76a130478e13a598a0cde62c10cafa"
+        "size": 6934,
+        "sha256": "480b0e03da5a56421ccd8defe3d7ae5efb42c8e58e11ea2c69928d4b1cbed0c8"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -9921,8 +9921,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -9937,7 +9937,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -9996,10 +9996,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10014,10 +10014,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10033,9 +10033,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10051,9 +10051,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -10122,8 +10122,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "c66fea189bd6562de1ffc160f83b97488848f7dfc60eb3ca8991dc32144981b6"
+        "size": 2071,
+        "sha256": "981f2cf1f99a52078eec238a53ef5ad48cd53e287b8729ffade0f12a779d7949"
        },
        {
         "name": "_rels/.rels",
@@ -10213,8 +10213,8 @@
          0
         ],
         "flags": 0,
-        "size": 6761,
-        "sha256": "ebff18c49d577daa94b6b9787cce78ca99b4307cbcf5c8d03abd8cb831cd654e"
+        "size": 6934,
+        "sha256": "919222e23bbc6cb68bd5ab8bc24de1c20ded8b80522d264f826a0d901f252f0a"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -10228,8 +10228,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -10244,7 +10244,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -10303,10 +10303,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10321,10 +10321,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10340,9 +10340,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10358,9 +10358,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -10429,8 +10429,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "b5b9bf1be10ee0e0e01fea1d812f39778c30845abcede8c40a9a15ce0fe84d38"
+        "size": 2071,
+        "sha256": "fd7924c20fc78ce4bbcfa98285f18df3ee9fca8c4f50b3cdc327e13d19fd254a"
        },
        {
         "name": "_rels/.rels",
@@ -10520,8 +10520,8 @@
          0
         ],
         "flags": 0,
-        "size": 6762,
-        "sha256": "198caf1c81525311e8dec66dd128ca9610ef0c2859df297e0387dccbd5794a37"
+        "size": 6935,
+        "sha256": "2ba257efeabbe017f58523f0cbdc7135d933a999aae6859118e4ff99b314613f"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -10535,8 +10535,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -10551,7 +10551,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -10610,10 +10610,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10628,10 +10628,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10647,9 +10647,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10665,9 +10665,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -10736,8 +10736,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "2496595053e1137474f67eb6f3fd72d5e75629a36a26a0b0fecefa13009f5c70"
+        "size": 2071,
+        "sha256": "43a89f7a5b8f8f314e54831acaeee4e80db1011d345a69f9740e79c9113fd857"
        },
        {
         "name": "_rels/.rels",
@@ -10827,8 +10827,8 @@
          0
         ],
         "flags": 0,
-        "size": 6760,
-        "sha256": "914cb8471147d858b514a7e031bf61abe5e25a181dddfc4cf9c3346769f3b074"
+        "size": 6933,
+        "sha256": "bb0a8252be0048dbcfbe9e6258400fadad55cfff15382cfe83ad36c64aae8b22"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -10842,8 +10842,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -10858,7 +10858,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -10917,10 +10917,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10935,10 +10935,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10954,9 +10954,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -10972,9 +10972,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -11043,8 +11043,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "da1c12596498398f24b69651dec5bb3d32cf8bd7c0a511dcfc7a28006ecd0506"
+        "size": 2071,
+        "sha256": "20a4f01b8aa15d1afdabe6467887ec5f6955af81f2d573d4e4c88bd6f74f16b1"
        },
        {
         "name": "_rels/.rels",
@@ -11134,8 +11134,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "49e56c9db5582099df1d8ee9cc7ec84d3d5c96f8c82a42e548aa5bb96dcfde59"
+        "size": 6942,
+        "sha256": "f656caa151606255989e1fa77802fa520533a6c3a47bdbd27608703d73000628"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -11149,8 +11149,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -11165,7 +11165,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -11224,10 +11224,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -11242,10 +11242,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -11261,9 +11261,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -11279,9 +11279,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -11350,8 +11350,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "36a062281dd31e293a32a5f6034d1612001a8e4fbfe65058f2f7485cc65bb752"
+        "size": 2072,
+        "sha256": "f4efffc2b33fb575b8dd50b10fc846dac6e63c09aec63f23eaa26b8ac3a0cae6"
        },
        {
         "name": "_rels/.rels",
@@ -11441,8 +11441,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "7beb9ea0f494ae2f1fd4ae1e053f7a734c1bdf5386c7d83896b3b53704d7f0b6"
+        "size": 6942,
+        "sha256": "33428c552c6e00e818a3a4b615c29cc22de2d195780a969ead679d51e0e6d2c9"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -11456,8 +11456,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -11472,7 +11472,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -11531,10 +11531,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -11549,10 +11549,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -11568,9 +11568,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -11586,9 +11586,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -11657,8 +11657,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "beb860984a28c32bfd67e8197466e43013400e36495d1ef670a8871ce384bd92"
+        "size": 2072,
+        "sha256": "73495a8bca5f424a0dfec198aa4567e2ee2ae91e9a34b9f5d9ddf6e871eb7a34"
        },
        {
         "name": "_rels/.rels",
@@ -11748,8 +11748,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "bc82e3491dc7442275b9d4f89173aced977dd944d378610f1007ad353807493c"
+        "size": 6942,
+        "sha256": "6fb5dba6b4c31a62a8f6377991b2ced38131c55d2dd547083d5f8e8506dedd54"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -11763,8 +11763,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -11779,7 +11779,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -11838,10 +11838,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -11856,10 +11856,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -11875,9 +11875,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -11893,9 +11893,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -11964,8 +11964,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "1731df1a3700d71703af74d0923698625a776ebfda65254f748a2bdf3c466bfd"
+        "size": 2072,
+        "sha256": "2a69a8f7ae48db0740fc92e40b0a3e03a8a0dc22a5c8eb576497b0109712b622"
        },
        {
         "name": "_rels/.rels",
@@ -12055,8 +12055,8 @@
          0
         ],
         "flags": 0,
-        "size": 6770,
-        "sha256": "ddd380d64a06f06dbf244c12970bca5cd467c5998ff20a10d4c1e6343a8c322a"
+        "size": 6943,
+        "sha256": "6a09c217efb666da3d3290e2a8ad1cd1c1f1fe5b4c7accb285391ddf17b72d9b"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -12070,8 +12070,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -12086,7 +12086,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -12145,10 +12145,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -12163,10 +12163,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -12182,9 +12182,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -12200,9 +12200,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -12271,8 +12271,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "a7110c5d371ebab222a376181289159cab7dd1668908e85b2b18349dfe6c94d3"
+        "size": 2072,
+        "sha256": "f46e5f169e32f9436b249ced194ae1e66b9cf1c58ca9d16267b9ea52b040cdc3"
        },
        {
         "name": "_rels/.rels",
@@ -12362,8 +12362,8 @@
          0
         ],
         "flags": 0,
-        "size": 6770,
-        "sha256": "35ae11e1d0a87a710b474cf484c94eaf92dea62cac02309d4760c8e4627afe77"
+        "size": 6943,
+        "sha256": "b967010025496f5846c34ff6cf127a8425d4c4f0427005faab7e9d65422ae573"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -12377,8 +12377,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -12393,7 +12393,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -12452,10 +12452,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -12470,10 +12470,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -12489,9 +12489,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -12507,9 +12507,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -12578,8 +12578,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "566664b41bd122bad97c68234c371515bccba0237b5600016cecca0ec33ca51a"
+        "size": 2072,
+        "sha256": "3823cc3da8ea6a140ffd05fe0b7947fe3994a0beb17c257982af82fc0b4f7af7"
        },
        {
         "name": "_rels/.rels",
@@ -12669,8 +12669,8 @@
          0
         ],
         "flags": 0,
-        "size": 6770,
-        "sha256": "142a0ecae4ac8f5b6b58f64c8ee57d51415baf443e21dce4978f7fee2aefb743"
+        "size": 6943,
+        "sha256": "cd5ee97277ddb78e84dd949d9ce1b2fd97ae341ed0594d8b57e7993af514463d"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -12684,8 +12684,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -12700,7 +12700,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -12759,10 +12759,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -12777,10 +12777,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -12796,9 +12796,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -12814,9 +12814,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -12885,8 +12885,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "45ad5f991680e6650e59bdecac8587ba6d209cd15f665b0a112586ff4dd98ca2"
+        "size": 2072,
+        "sha256": "25433a81f372d22a28572e5cff91f923dac85617a2b2f0131c1f33318dbbb166"
        },
        {
         "name": "_rels/.rels",
@@ -12976,8 +12976,8 @@
          0
         ],
         "flags": 0,
-        "size": 6770,
-        "sha256": "b34e7aa7e0825fc38ae4347999f4c1677697092403e3ba1c573654504a7c2924"
+        "size": 6943,
+        "sha256": "fe3ba0c1404a2562b5459bf234e558a83e0461381c38fdef4e938d8a7eb2a2df"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -12991,8 +12991,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -13007,7 +13007,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -13066,10 +13066,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -13084,10 +13084,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -13103,9 +13103,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -13121,9 +13121,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -13192,8 +13192,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "7c19ffe3e4c7808f8150577d9971167c3dd30f029bf920904e1f1c39dd770548"
+        "size": 2072,
+        "sha256": "192791b0628854967c5e874020c78c74279e5a77d3e0f56b62ac20eb0e79b205"
        },
        {
         "name": "_rels/.rels",
@@ -13283,8 +13283,8 @@
          0
         ],
         "flags": 0,
-        "size": 6770,
-        "sha256": "cc40d963e0b9511e05b4cc0da121c5d083fe43031fc2057562ef02e00e25b6d9"
+        "size": 6943,
+        "sha256": "1efd1bc072ec642d684b037d3a0facbe3e820386f7cf66528ec9f9ba1e924a1e"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -13298,8 +13298,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -13314,7 +13314,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -13373,10 +13373,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -13391,10 +13391,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -13410,9 +13410,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -13428,9 +13428,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -13499,8 +13499,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "5111694ccb86a82fc655ccf7cae94f324d7c91e4c55c8065c949a0b4896a8bc1"
+        "size": 2072,
+        "sha256": "0534a56d85609a4c38b950b85ab2190f99a0bcca1917634ab31ac1907260abc0"
        },
        {
         "name": "_rels/.rels",
@@ -13590,8 +13590,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "ca6531eb37fe06209a73e395124db93cec2c1b830c42cc99173fd7a7871fc444"
+        "size": 6942,
+        "sha256": "3f2ba42b183b7c9fb9abcbb32bf027c1eadff2aba7580ae319d45976a363ff73"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -13605,8 +13605,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -13621,7 +13621,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -13680,10 +13680,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -13698,10 +13698,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -13717,9 +13717,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -13735,9 +13735,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -13806,8 +13806,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "27b838736a94d6f4e4b53d2a59bba260a3e1582415197a062bdb64604ba17435"
+        "size": 2072,
+        "sha256": "8e712d659347dbc0a25ba8b5de1fb40dacd17313c36ab271746f0bfe46ab9f53"
        },
        {
         "name": "_rels/.rels",
@@ -13897,8 +13897,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "c17c90085fd8c4dcf52627dfda60af162b75f741fa4ae97f35ca483b4e1bf62d"
+        "size": 6942,
+        "sha256": "3f4629c73ee1952eab70f621785847ab529eb13ae22cbd6aa7af19cae4ed2f8e"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -13912,8 +13912,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -13928,7 +13928,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -13987,10 +13987,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14005,10 +14005,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14024,9 +14024,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14042,9 +14042,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -14113,8 +14113,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "b6ef9d212b220bd741ac5cedd43bdaaa3e7762476c0f1215f90c99890ed194a8"
+        "size": 2072,
+        "sha256": "7b29cd382dcd203688ba274d092f6fe2bf154b3bb086ecf222478bd67cad9d47"
        },
        {
         "name": "_rels/.rels",
@@ -14204,8 +14204,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "289f23d4310dab35f484b428ebd027e2a10b0d469a3c883fb63098cd1b3f0078"
+        "size": 6942,
+        "sha256": "c6288af816f9233ddcd7e740ba190908d8acfcd81aa726dd5f64b6a442ac6f2d"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -14219,8 +14219,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -14235,7 +14235,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -14294,10 +14294,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14312,10 +14312,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14331,9 +14331,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14349,9 +14349,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -14420,8 +14420,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "d25589782628b70fab248470cfbbb4255ed969bddd03c67c9b52da022be38d71"
+        "size": 2072,
+        "sha256": "5bfad54003b693258f5962cc9ac16eddb4ce907d0a76cb1d16c3eeb6478b38a5"
        },
        {
         "name": "_rels/.rels",
@@ -14511,8 +14511,8 @@
          0
         ],
         "flags": 0,
-        "size": 6768,
-        "sha256": "c28324bb1bc1ded40e7af004995086898109d50b70ea5df927e0f927235dedc0"
+        "size": 6941,
+        "sha256": "c1d59a584f39f1bb0cf387c14ec6e30b67c248296a711d167dd67d11fcdf1960"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -14526,8 +14526,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -14542,7 +14542,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -14601,10 +14601,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14619,10 +14619,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14638,9 +14638,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14656,9 +14656,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -14727,8 +14727,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "1a8aac67605a72c08a762233b23c20a889afe21a3bc8ac2e7b79660c36724f64"
+        "size": 2072,
+        "sha256": "c2df007d7c9ba4717aaff29d3575f77fdb02b0d5f0b53ffe9111b76005814619"
        },
        {
         "name": "_rels/.rels",
@@ -14818,8 +14818,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "0ab3ee9e6d229706a9ec3cc8752e1035ce5338a823196359892835139a3b6ad2"
+        "size": 6942,
+        "sha256": "26b2e1e9e1f2ccd976f3af48706eb1df510cae1157d7a84f412ddd9f4f3d2610"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -14833,8 +14833,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -14849,7 +14849,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -14908,10 +14908,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14926,10 +14926,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14945,9 +14945,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -14963,9 +14963,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -15034,8 +15034,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "8bba2c1c0e2c5cd3be57b8572b57473e48d0a2aa5eccb03c7751e4181409dcb9"
+        "size": 2072,
+        "sha256": "64e9bfa3d808da37a90cd12e9def39f80a0f85449e337ec0386b83634aa57bc2"
        },
        {
         "name": "_rels/.rels",
@@ -15125,8 +15125,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "3c4bb59496595e7908679508946626626879e5fb114443e169fe708da03d6bea"
+        "size": 6942,
+        "sha256": "a89f8e1fe52e9c9204bec1f4af557ef999daf50653eb41528a396f24aa72d9b1"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -15140,8 +15140,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -15156,7 +15156,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -15215,10 +15215,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -15233,10 +15233,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -15252,9 +15252,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -15270,9 +15270,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -15341,8 +15341,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "74fd75e82f9eb806250c2d39d3875e1a1d7b9dfde9fde7b0fe1c5c1aa976389d"
+        "size": 2072,
+        "sha256": "3a3879e9c15f1e034041718e4c96f1aaa7bef7390d253a40442a76038b042b79"
        },
        {
         "name": "_rels/.rels",
@@ -15432,8 +15432,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "a5b170c604badd53f5e84fa4b4dd12c376b96caa9f2770bfa0e4a95f116f9988"
+        "size": 6942,
+        "sha256": "32925c09c2a91cd1a102ff5fcc959b3487609dffbce45084a2463aff7db7c955"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -15447,8 +15447,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -15463,7 +15463,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -15522,10 +15522,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -15540,10 +15540,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -15559,9 +15559,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -15577,9 +15577,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -15648,8 +15648,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "2a0f4c0a2952a77dec1e929eac5d3e8a1d432421b0d3ed3fe63a29c4c23e8e4c"
+        "size": 2072,
+        "sha256": "4edd20247e27bf9eaa693e0db4b680dd9952e6931fcdb53ad9a4bec075713b1a"
        },
        {
         "name": "_rels/.rels",
@@ -16073,8 +16073,8 @@
          0
         ],
         "flags": 0,
-        "size": 6762,
-        "sha256": "f59a35bca1297d463b392e189760b580ccd7dc45ad9ad88fe3f4b49d214a08cd"
+        "size": 6935,
+        "sha256": "41b7a54026dc2b7387e718d08596f9f940025665aa4098e634a3288fd3aaf166"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -16088,8 +16088,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -16104,7 +16104,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -16163,10 +16163,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -16181,10 +16181,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -16200,9 +16200,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -16218,9 +16218,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -16289,8 +16289,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "2603c891115ef99fd74efc2792c55e2ea5d2aea101d6f4bb504285267db769f1"
+        "size": 2071,
+        "sha256": "07522abce971c330307209e46013e6da953acaeeb8426b4a4ee77b2f62c3efb9"
        },
        {
         "name": "_rels/.rels",
@@ -16704,8 +16704,8 @@
          0
         ],
         "flags": 0,
-        "size": 6762,
-        "sha256": "a70704a2fe07f818d46ad51080785050b160d4ad71362fc7fac506448e5ad2f7"
+        "size": 6935,
+        "sha256": "c9046ce9c49439e37de99cb3b2f6f09e68fd3b9ee5858a63a3c377675a1ad9f6"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -16719,8 +16719,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -16735,7 +16735,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -16794,10 +16794,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -16812,10 +16812,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -16831,9 +16831,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -16849,9 +16849,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -16920,8 +16920,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "a35765b875bc24e8651d5819e2257d3f73ac1997af75edfcf7fe9fe37c2767e4"
+        "size": 2071,
+        "sha256": "ce96e0b6c6a088d37278a6a192bdbb9b03de8a1c0c98decf72a6c12151588eda"
        },
        {
         "name": "_rels/.rels",
@@ -17335,8 +17335,8 @@
          0
         ],
         "flags": 0,
-        "size": 6762,
-        "sha256": "732bda0d2ab3f4f5326fbe15c9b8fe5e9c302e7ec52b912c2ede2455bbc15cfa"
+        "size": 6935,
+        "sha256": "294953c0913dd953f2efd1903664d9d3b4f6f8ae5ff1acbe3aaa4dfcdf8c38e9"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -17350,8 +17350,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -17366,7 +17366,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -17425,10 +17425,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -17443,10 +17443,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -17462,9 +17462,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -17480,9 +17480,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -17551,8 +17551,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "abc4beee9f2960184c5d2c935ef703e2d00594e4a9d9e6f88927718e440e53d7"
+        "size": 2071,
+        "sha256": "3c40f860b91d88e25eef53cc79be05a62ef16e4a43b884140f669e5d6a3e34ef"
        },
        {
         "name": "_rels/.rels",
@@ -17966,8 +17966,8 @@
          0
         ],
         "flags": 0,
-        "size": 6761,
-        "sha256": "c1f63530abba2a29cb64cfe0149c1a801cd0d8d61f2947b45854982349c34335"
+        "size": 6934,
+        "sha256": "07e6e0b0cf2c47b93654820566993ff5d56009200bea667876b32679bb2bdce9"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -17981,8 +17981,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -17997,7 +17997,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -18056,10 +18056,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -18074,10 +18074,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -18093,9 +18093,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -18111,9 +18111,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -18182,8 +18182,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "74b9542f9997908f46e88c984ff056c9b621b6b83d8f299e761c446c4b62d275"
+        "size": 2071,
+        "sha256": "9f2bd2c48ec68b70c1c7e3dbe6574a9a8ded95abf1a997e94b15c6973dec43dd"
        },
        {
         "name": "_rels/.rels",
@@ -18597,8 +18597,8 @@
          0
         ],
         "flags": 0,
-        "size": 6762,
-        "sha256": "d853549d04f543547a974e2e6307e760bfe23dbfbcdd50b46ba792ce8fdd99fd"
+        "size": 6935,
+        "sha256": "1b23df6c0c37b893f2e6b6e14a9ad19d4f4c1ca22943d7aa6e6f524f3c546122"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -18612,8 +18612,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -18628,7 +18628,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -18687,10 +18687,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -18705,10 +18705,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -18724,9 +18724,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -18742,9 +18742,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -18813,8 +18813,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "1f2dcfa46ef418936e898d8ec2c0d9f697b3f746a32da2d0be80fe0698dcf42f"
+        "size": 2071,
+        "sha256": "24c792aba0602950b9d9ec32ba3bbeeadfffd7402c44350e0cf8d4235ab603e4"
        },
        {
         "name": "_rels/.rels",
@@ -19228,8 +19228,8 @@
          0
         ],
         "flags": 0,
-        "size": 6761,
-        "sha256": "c3b344fd73d460e507aa7b10b7b102fdbc76a130478e13a598a0cde62c10cafa"
+        "size": 6934,
+        "sha256": "480b0e03da5a56421ccd8defe3d7ae5efb42c8e58e11ea2c69928d4b1cbed0c8"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -19243,8 +19243,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -19259,7 +19259,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -19318,10 +19318,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -19336,10 +19336,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -19355,9 +19355,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -19373,9 +19373,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -19444,8 +19444,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "c66fea189bd6562de1ffc160f83b97488848f7dfc60eb3ca8991dc32144981b6"
+        "size": 2071,
+        "sha256": "981f2cf1f99a52078eec238a53ef5ad48cd53e287b8729ffade0f12a779d7949"
        },
        {
         "name": "_rels/.rels",
@@ -19859,8 +19859,8 @@
          0
         ],
         "flags": 0,
-        "size": 6761,
-        "sha256": "ebff18c49d577daa94b6b9787cce78ca99b4307cbcf5c8d03abd8cb831cd654e"
+        "size": 6934,
+        "sha256": "919222e23bbc6cb68bd5ab8bc24de1c20ded8b80522d264f826a0d901f252f0a"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -19874,8 +19874,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -19890,7 +19890,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -19949,10 +19949,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -19967,10 +19967,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -19986,9 +19986,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -20004,9 +20004,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -20075,8 +20075,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "b5b9bf1be10ee0e0e01fea1d812f39778c30845abcede8c40a9a15ce0fe84d38"
+        "size": 2071,
+        "sha256": "fd7924c20fc78ce4bbcfa98285f18df3ee9fca8c4f50b3cdc327e13d19fd254a"
        },
        {
         "name": "_rels/.rels",
@@ -20490,8 +20490,8 @@
          0
         ],
         "flags": 0,
-        "size": 6762,
-        "sha256": "198caf1c81525311e8dec66dd128ca9610ef0c2859df297e0387dccbd5794a37"
+        "size": 6935,
+        "sha256": "2ba257efeabbe017f58523f0cbdc7135d933a999aae6859118e4ff99b314613f"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -20505,8 +20505,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -20521,7 +20521,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -20580,10 +20580,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -20598,10 +20598,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -20617,9 +20617,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -20635,9 +20635,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -20706,8 +20706,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "2496595053e1137474f67eb6f3fd72d5e75629a36a26a0b0fecefa13009f5c70"
+        "size": 2071,
+        "sha256": "43a89f7a5b8f8f314e54831acaeee4e80db1011d345a69f9740e79c9113fd857"
        },
        {
         "name": "_rels/.rels",
@@ -21121,8 +21121,8 @@
          0
         ],
         "flags": 0,
-        "size": 6760,
-        "sha256": "914cb8471147d858b514a7e031bf61abe5e25a181dddfc4cf9c3346769f3b074"
+        "size": 6933,
+        "sha256": "bb0a8252be0048dbcfbe9e6258400fadad55cfff15382cfe83ad36c64aae8b22"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -21136,8 +21136,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -21152,7 +21152,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -21211,10 +21211,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -21229,10 +21229,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -21248,9 +21248,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -21266,9 +21266,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -21337,8 +21337,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "da1c12596498398f24b69651dec5bb3d32cf8bd7c0a511dcfc7a28006ecd0506"
+        "size": 2071,
+        "sha256": "20a4f01b8aa15d1afdabe6467887ec5f6955af81f2d573d4e4c88bd6f74f16b1"
        },
        {
         "name": "_rels/.rels",
@@ -21752,8 +21752,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "49e56c9db5582099df1d8ee9cc7ec84d3d5c96f8c82a42e548aa5bb96dcfde59"
+        "size": 6942,
+        "sha256": "f656caa151606255989e1fa77802fa520533a6c3a47bdbd27608703d73000628"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -21767,8 +21767,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -21783,7 +21783,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -21842,10 +21842,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -21860,10 +21860,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -21879,9 +21879,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -21897,9 +21897,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -21968,8 +21968,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "36a062281dd31e293a32a5f6034d1612001a8e4fbfe65058f2f7485cc65bb752"
+        "size": 2072,
+        "sha256": "f4efffc2b33fb575b8dd50b10fc846dac6e63c09aec63f23eaa26b8ac3a0cae6"
        },
        {
         "name": "_rels/.rels",
@@ -22383,8 +22383,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "7beb9ea0f494ae2f1fd4ae1e053f7a734c1bdf5386c7d83896b3b53704d7f0b6"
+        "size": 6942,
+        "sha256": "33428c552c6e00e818a3a4b615c29cc22de2d195780a969ead679d51e0e6d2c9"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -22398,8 +22398,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -22414,7 +22414,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -22473,10 +22473,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -22491,10 +22491,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -22510,9 +22510,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -22528,9 +22528,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -22599,8 +22599,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "beb860984a28c32bfd67e8197466e43013400e36495d1ef670a8871ce384bd92"
+        "size": 2072,
+        "sha256": "73495a8bca5f424a0dfec198aa4567e2ee2ae91e9a34b9f5d9ddf6e871eb7a34"
        },
        {
         "name": "_rels/.rels",
@@ -23014,8 +23014,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "bc82e3491dc7442275b9d4f89173aced977dd944d378610f1007ad353807493c"
+        "size": 6942,
+        "sha256": "6fb5dba6b4c31a62a8f6377991b2ced38131c55d2dd547083d5f8e8506dedd54"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -23029,8 +23029,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -23045,7 +23045,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -23104,10 +23104,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -23122,10 +23122,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -23141,9 +23141,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -23159,9 +23159,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -23230,8 +23230,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "1731df1a3700d71703af74d0923698625a776ebfda65254f748a2bdf3c466bfd"
+        "size": 2072,
+        "sha256": "2a69a8f7ae48db0740fc92e40b0a3e03a8a0dc22a5c8eb576497b0109712b622"
        },
        {
         "name": "_rels/.rels",
@@ -23645,8 +23645,8 @@
          0
         ],
         "flags": 0,
-        "size": 6770,
-        "sha256": "ddd380d64a06f06dbf244c12970bca5cd467c5998ff20a10d4c1e6343a8c322a"
+        "size": 6943,
+        "sha256": "6a09c217efb666da3d3290e2a8ad1cd1c1f1fe5b4c7accb285391ddf17b72d9b"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -23660,8 +23660,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -23676,7 +23676,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -23735,10 +23735,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -23753,10 +23753,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -23772,9 +23772,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -23790,9 +23790,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -23861,8 +23861,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "a7110c5d371ebab222a376181289159cab7dd1668908e85b2b18349dfe6c94d3"
+        "size": 2072,
+        "sha256": "f46e5f169e32f9436b249ced194ae1e66b9cf1c58ca9d16267b9ea52b040cdc3"
        },
        {
         "name": "_rels/.rels",
@@ -24276,8 +24276,8 @@
          0
         ],
         "flags": 0,
-        "size": 6770,
-        "sha256": "35ae11e1d0a87a710b474cf484c94eaf92dea62cac02309d4760c8e4627afe77"
+        "size": 6943,
+        "sha256": "b967010025496f5846c34ff6cf127a8425d4c4f0427005faab7e9d65422ae573"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -24291,8 +24291,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -24307,7 +24307,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -24366,10 +24366,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -24384,10 +24384,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -24403,9 +24403,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -24421,9 +24421,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -24492,8 +24492,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "566664b41bd122bad97c68234c371515bccba0237b5600016cecca0ec33ca51a"
+        "size": 2072,
+        "sha256": "3823cc3da8ea6a140ffd05fe0b7947fe3994a0beb17c257982af82fc0b4f7af7"
        },
        {
         "name": "_rels/.rels",
@@ -24907,8 +24907,8 @@
          0
         ],
         "flags": 0,
-        "size": 6770,
-        "sha256": "142a0ecae4ac8f5b6b58f64c8ee57d51415baf443e21dce4978f7fee2aefb743"
+        "size": 6943,
+        "sha256": "cd5ee97277ddb78e84dd949d9ce1b2fd97ae341ed0594d8b57e7993af514463d"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -24922,8 +24922,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -24938,7 +24938,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -24997,10 +24997,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -25015,10 +25015,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -25034,9 +25034,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -25052,9 +25052,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -25123,8 +25123,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "45ad5f991680e6650e59bdecac8587ba6d209cd15f665b0a112586ff4dd98ca2"
+        "size": 2072,
+        "sha256": "25433a81f372d22a28572e5cff91f923dac85617a2b2f0131c1f33318dbbb166"
        },
        {
         "name": "_rels/.rels",
@@ -25538,8 +25538,8 @@
          0
         ],
         "flags": 0,
-        "size": 6770,
-        "sha256": "b34e7aa7e0825fc38ae4347999f4c1677697092403e3ba1c573654504a7c2924"
+        "size": 6943,
+        "sha256": "fe3ba0c1404a2562b5459bf234e558a83e0461381c38fdef4e938d8a7eb2a2df"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -25553,8 +25553,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -25569,7 +25569,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -25628,10 +25628,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -25646,10 +25646,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -25665,9 +25665,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -25683,9 +25683,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -25754,8 +25754,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "7c19ffe3e4c7808f8150577d9971167c3dd30f029bf920904e1f1c39dd770548"
+        "size": 2072,
+        "sha256": "192791b0628854967c5e874020c78c74279e5a77d3e0f56b62ac20eb0e79b205"
        },
        {
         "name": "_rels/.rels",
@@ -26169,8 +26169,8 @@
          0
         ],
         "flags": 0,
-        "size": 6770,
-        "sha256": "cc40d963e0b9511e05b4cc0da121c5d083fe43031fc2057562ef02e00e25b6d9"
+        "size": 6943,
+        "sha256": "1efd1bc072ec642d684b037d3a0facbe3e820386f7cf66528ec9f9ba1e924a1e"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -26184,8 +26184,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -26200,7 +26200,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -26259,10 +26259,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -26277,10 +26277,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -26296,9 +26296,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -26314,9 +26314,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -26385,8 +26385,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "5111694ccb86a82fc655ccf7cae94f324d7c91e4c55c8065c949a0b4896a8bc1"
+        "size": 2072,
+        "sha256": "0534a56d85609a4c38b950b85ab2190f99a0bcca1917634ab31ac1907260abc0"
        },
        {
         "name": "_rels/.rels",
@@ -26800,8 +26800,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "ca6531eb37fe06209a73e395124db93cec2c1b830c42cc99173fd7a7871fc444"
+        "size": 6942,
+        "sha256": "3f2ba42b183b7c9fb9abcbb32bf027c1eadff2aba7580ae319d45976a363ff73"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -26815,8 +26815,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -26831,7 +26831,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -26890,10 +26890,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -26908,10 +26908,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -26927,9 +26927,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -26945,9 +26945,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -27016,8 +27016,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "27b838736a94d6f4e4b53d2a59bba260a3e1582415197a062bdb64604ba17435"
+        "size": 2072,
+        "sha256": "8e712d659347dbc0a25ba8b5de1fb40dacd17313c36ab271746f0bfe46ab9f53"
        },
        {
         "name": "_rels/.rels",
@@ -27431,8 +27431,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "c17c90085fd8c4dcf52627dfda60af162b75f741fa4ae97f35ca483b4e1bf62d"
+        "size": 6942,
+        "sha256": "3f4629c73ee1952eab70f621785847ab529eb13ae22cbd6aa7af19cae4ed2f8e"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -27446,8 +27446,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -27462,7 +27462,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -27521,10 +27521,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -27539,10 +27539,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -27558,9 +27558,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -27576,9 +27576,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -27647,8 +27647,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "b6ef9d212b220bd741ac5cedd43bdaaa3e7762476c0f1215f90c99890ed194a8"
+        "size": 2072,
+        "sha256": "7b29cd382dcd203688ba274d092f6fe2bf154b3bb086ecf222478bd67cad9d47"
        },
        {
         "name": "_rels/.rels",
@@ -28062,8 +28062,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "289f23d4310dab35f484b428ebd027e2a10b0d469a3c883fb63098cd1b3f0078"
+        "size": 6942,
+        "sha256": "c6288af816f9233ddcd7e740ba190908d8acfcd81aa726dd5f64b6a442ac6f2d"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -28077,8 +28077,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -28093,7 +28093,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -28152,10 +28152,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -28170,10 +28170,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -28189,9 +28189,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -28207,9 +28207,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -28278,8 +28278,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "d25589782628b70fab248470cfbbb4255ed969bddd03c67c9b52da022be38d71"
+        "size": 2072,
+        "sha256": "5bfad54003b693258f5962cc9ac16eddb4ce907d0a76cb1d16c3eeb6478b38a5"
        },
        {
         "name": "_rels/.rels",
@@ -28693,8 +28693,8 @@
          0
         ],
         "flags": 0,
-        "size": 6768,
-        "sha256": "c28324bb1bc1ded40e7af004995086898109d50b70ea5df927e0f927235dedc0"
+        "size": 6941,
+        "sha256": "c1d59a584f39f1bb0cf387c14ec6e30b67c248296a711d167dd67d11fcdf1960"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -28708,8 +28708,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -28724,7 +28724,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -28783,10 +28783,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -28801,10 +28801,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -28820,9 +28820,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -28838,9 +28838,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -28909,8 +28909,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "1a8aac67605a72c08a762233b23c20a889afe21a3bc8ac2e7b79660c36724f64"
+        "size": 2072,
+        "sha256": "c2df007d7c9ba4717aaff29d3575f77fdb02b0d5f0b53ffe9111b76005814619"
        },
        {
         "name": "_rels/.rels",
@@ -29324,8 +29324,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "0ab3ee9e6d229706a9ec3cc8752e1035ce5338a823196359892835139a3b6ad2"
+        "size": 6942,
+        "sha256": "26b2e1e9e1f2ccd976f3af48706eb1df510cae1157d7a84f412ddd9f4f3d2610"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -29339,8 +29339,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -29355,7 +29355,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -29414,10 +29414,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -29432,10 +29432,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -29451,9 +29451,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -29469,9 +29469,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -29540,8 +29540,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "8bba2c1c0e2c5cd3be57b8572b57473e48d0a2aa5eccb03c7751e4181409dcb9"
+        "size": 2072,
+        "sha256": "64e9bfa3d808da37a90cd12e9def39f80a0f85449e337ec0386b83634aa57bc2"
        },
        {
         "name": "_rels/.rels",
@@ -29955,8 +29955,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "3c4bb59496595e7908679508946626626879e5fb114443e169fe708da03d6bea"
+        "size": 6942,
+        "sha256": "a89f8e1fe52e9c9204bec1f4af557ef999daf50653eb41528a396f24aa72d9b1"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -29970,8 +29970,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -29986,7 +29986,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -30045,10 +30045,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -30063,10 +30063,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -30082,9 +30082,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -30100,9 +30100,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -30171,8 +30171,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "74fd75e82f9eb806250c2d39d3875e1a1d7b9dfde9fde7b0fe1c5c1aa976389d"
+        "size": 2072,
+        "sha256": "3a3879e9c15f1e034041718e4c96f1aaa7bef7390d253a40442a76038b042b79"
        },
        {
         "name": "_rels/.rels",
@@ -30586,8 +30586,8 @@
          0
         ],
         "flags": 0,
-        "size": 6769,
-        "sha256": "a5b170c604badd53f5e84fa4b4dd12c376b96caa9f2770bfa0e4a95f116f9988"
+        "size": 6942,
+        "sha256": "32925c09c2a91cd1a102ff5fcc959b3487609dffbce45084a2463aff7db7c955"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -30601,8 +30601,8 @@
          0
         ],
         "flags": 0,
-        "size": 65595,
-        "sha256": "4a0fad46d3301ab44478eb67aec5a03ba1ba4aa768be0cc566c6a80f72887576"
+        "size": 66505,
+        "sha256": "dc1bd5102fcf5b3d80f9dba592be4172aef1814c0fd6e28b400c504919618bed"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -30617,7 +30617,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -30676,10 +30676,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -30694,10 +30694,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -30713,9 +30713,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "4a27b06dd69ef77dcf1374d7467fa2361ca56a8544c508993c50609b31fa723b"
         ]
        },
        {
@@ -30731,9 +30731,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "dcd1752456a2913dc5545a1d191f166fdb8cb38a5fd1d0f41be49e3ca67abc9b"
         ]
        },
        {
@@ -30802,8 +30802,8 @@
          0
         ],
         "flags": 0,
-        "size": 1734,
-        "sha256": "2a0f4c0a2952a77dec1e929eac5d3e8a1d432421b0d3ed3fe63a29c4c23e8e4c"
+        "size": 2072,
+        "sha256": "4edd20247e27bf9eaa693e0db4b680dd9952e6931fcdb53ad9a4bec075713b1a"
        },
        {
         "name": "_rels/.rels",
@@ -31269,8 +31269,8 @@
          0
         ],
         "flags": 0,
-        "size": 3952,
-        "sha256": "0e22b19cbbbea859effc551c2208f5a0de4944390b8237667302891895f4d4e0"
+        "size": 4124,
+        "sha256": "c18c33c16ef5ec5f48f1a9eaa908c64f8eb8c5148a8264de3c233ab276879837"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -31284,8 +31284,8 @@
          0
         ],
         "flags": 0,
-        "size": 58581,
-        "sha256": "3495e4717bca87aecbfb482ed1f4f43a25c4a22026eb632c4d0fb5e7557149cd"
+        "size": 59439,
+        "sha256": "577c79a4c90b27b0af6b5fad4f6795693380c44ba6a2679465acbc576f49b466"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -31300,7 +31300,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -31359,10 +31359,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "b10f05f5b5ece3e9fc57a7c1570f05191c421a88687efae21a16619483bfb87f"
         ]
        },
        {
@@ -31377,10 +31377,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "b10f05f5b5ece3e9fc57a7c1570f05191c421a88687efae21a16619483bfb87f"
         ]
        },
        {
@@ -31396,9 +31396,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "b10f05f5b5ece3e9fc57a7c1570f05191c421a88687efae21a16619483bfb87f"
         ]
        },
        {
@@ -31414,9 +31414,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "46fe1d216a175ce3e799f08c4ebc79168af808b6b865f4c86c818cba3736a8e6"
         ]
        },
        {
@@ -31485,8 +31485,8 @@
          0
         ],
         "flags": 0,
-        "size": 1268,
-        "sha256": "77c213a476cebda31f40e9399b2b3bde3e11d3a2447b65c7946db3427c3130a9"
+        "size": 1644,
+        "sha256": "c7ac6dd23d16e760f604bac9ee9b1e2b8ddb01500659ffe0d029130c8a9bc83c"
        },
        {
         "name": "_rels/.rels",
@@ -31862,8 +31862,8 @@
          0
         ],
         "flags": 0,
-        "size": 4719,
-        "sha256": "4badf3f3e757fd39036fc563851b5aa108e210d21ff77d4e667ea735f7491d77"
+        "size": 4881,
+        "sha256": "f54b2697066b421bd547f9607a699cbb7d8aff62445074e609162c11fb39d464"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -31877,8 +31877,8 @@
          0
         ],
         "flags": 0,
-        "size": 60274,
-        "sha256": "981429d804d0efdd2ad7fc8c56cc7ed5115185859337e63e6a3664225be21050"
+        "size": 61145,
+        "sha256": "c0eb3c8f1019002a65f1eb3a14ceb216efe8c2355a17f0fb08621f92faa7b3f2"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -31893,7 +31893,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -31952,10 +31952,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "75511395b94bd168fb5e711ac825403b5f3ecf19538028ef2fe86d0e58c6dbd5"
         ]
        },
        {
@@ -31970,10 +31970,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "75511395b94bd168fb5e711ac825403b5f3ecf19538028ef2fe86d0e58c6dbd5"
         ]
        },
        {
@@ -31989,9 +31989,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "75511395b94bd168fb5e711ac825403b5f3ecf19538028ef2fe86d0e58c6dbd5"
         ]
        },
        {
@@ -32007,9 +32007,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "95a9ed7e45a868bbad1269c8fe0d2de7259c563d94c9555d68073dfa63bebb49"
         ]
        },
        {
@@ -32078,8 +32078,8 @@
          0
         ],
         "flags": 0,
-        "size": 1384,
-        "sha256": "570d8aa1e050d88bc2c45f2c9e43e1d2edea79e9628b2c20f3bb778422e33485"
+        "size": 1760,
+        "sha256": "fc4bfbdfaf2a90bcd54a251ba65df836efd93189c1275e25dfcbb2bf8d21b908"
        },
        {
         "name": "_rels/.rels",
@@ -32216,8 +32216,8 @@
          0
         ],
         "flags": 0,
-        "size": 3950,
-        "sha256": "6dc76143901f880030006b71c58e27c9201d19b9e7532dbd18d1de3ea1fec79c"
+        "size": 4122,
+        "sha256": "42afb313e36424c750be3abd4908957142032245c8f8e9f2c40308aa998c29d8"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -32231,8 +32231,8 @@
          0
         ],
         "flags": 0,
-        "size": 58563,
-        "sha256": "65ac97b60043122d3c01bf4878dee8a016edb7f41995df9bc42a2c8f565138f7"
+        "size": 59421,
+        "sha256": "3745bfdf289a1ae2fbb3cbcad82ba00da340947ace4a275117ac31476e623bd5"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -32247,7 +32247,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -32306,10 +32306,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "6958b4ee7d0ccc71d80ae9aac48af42163919ee3d87cf022626ee4796f76b739"
         ]
        },
        {
@@ -32324,10 +32324,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "6958b4ee7d0ccc71d80ae9aac48af42163919ee3d87cf022626ee4796f76b739"
         ]
        },
        {
@@ -32343,9 +32343,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "6958b4ee7d0ccc71d80ae9aac48af42163919ee3d87cf022626ee4796f76b739"
         ]
        },
        {
@@ -32361,9 +32361,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "200d28dc925a997b770ed803dce337810f6e15cd13ca8efb434e66ab9c88eba8"
         ]
        },
        {
@@ -32432,8 +32432,8 @@
          0
         ],
         "flags": 0,
-        "size": 1268,
-        "sha256": "0cb8cc0b188b9a2bc21ba8d18521693d47a4f27730cc72a7e7791e255fc2daf0"
+        "size": 1644,
+        "sha256": "38c347444b1e8f90f5fc37973dabf5d10d69546d051e8c8ff600836b39d4feb4"
        },
        {
         "name": "_rels/.rels",
@@ -32517,8 +32517,8 @@
          0
         ],
         "flags": 0,
-        "size": 4719,
-        "sha256": "4badf3f3e757fd39036fc563851b5aa108e210d21ff77d4e667ea735f7491d77"
+        "size": 4881,
+        "sha256": "f54b2697066b421bd547f9607a699cbb7d8aff62445074e609162c11fb39d464"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -32532,8 +32532,8 @@
          0
         ],
         "flags": 0,
-        "size": 60274,
-        "sha256": "981429d804d0efdd2ad7fc8c56cc7ed5115185859337e63e6a3664225be21050"
+        "size": 61145,
+        "sha256": "c0eb3c8f1019002a65f1eb3a14ceb216efe8c2355a17f0fb08621f92faa7b3f2"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -32548,7 +32548,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -32607,10 +32607,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "75511395b94bd168fb5e711ac825403b5f3ecf19538028ef2fe86d0e58c6dbd5"
         ]
        },
        {
@@ -32625,10 +32625,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "75511395b94bd168fb5e711ac825403b5f3ecf19538028ef2fe86d0e58c6dbd5"
         ]
        },
        {
@@ -32644,9 +32644,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "75511395b94bd168fb5e711ac825403b5f3ecf19538028ef2fe86d0e58c6dbd5"
         ]
        },
        {
@@ -32662,9 +32662,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "95a9ed7e45a868bbad1269c8fe0d2de7259c563d94c9555d68073dfa63bebb49"
         ]
        },
        {
@@ -32733,8 +32733,8 @@
          0
         ],
         "flags": 0,
-        "size": 1384,
-        "sha256": "16f33212c3612a67ff3273d272058b2d6f4011f79db7625614becb379ad7e951"
+        "size": 1760,
+        "sha256": "a79ed0bd2a33af56731fe7296a14bb93ad54e1a901e70bfcee551e276d6bf4bd"
        },
        {
         "name": "_rels/.rels",
@@ -33029,8 +33029,8 @@
          0
         ],
         "flags": 0,
-        "size": 3950,
-        "sha256": "6dc76143901f880030006b71c58e27c9201d19b9e7532dbd18d1de3ea1fec79c"
+        "size": 4122,
+        "sha256": "42afb313e36424c750be3abd4908957142032245c8f8e9f2c40308aa998c29d8"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -33044,8 +33044,8 @@
          0
         ],
         "flags": 0,
-        "size": 58563,
-        "sha256": "65ac97b60043122d3c01bf4878dee8a016edb7f41995df9bc42a2c8f565138f7"
+        "size": 59421,
+        "sha256": "3745bfdf289a1ae2fbb3cbcad82ba00da340947ace4a275117ac31476e623bd5"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -33060,7 +33060,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -33119,10 +33119,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "6958b4ee7d0ccc71d80ae9aac48af42163919ee3d87cf022626ee4796f76b739"
         ]
        },
        {
@@ -33137,10 +33137,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "6958b4ee7d0ccc71d80ae9aac48af42163919ee3d87cf022626ee4796f76b739"
         ]
        },
        {
@@ -33156,9 +33156,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "6958b4ee7d0ccc71d80ae9aac48af42163919ee3d87cf022626ee4796f76b739"
         ]
        },
        {
@@ -33174,9 +33174,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "200d28dc925a997b770ed803dce337810f6e15cd13ca8efb434e66ab9c88eba8"
         ]
        },
        {
@@ -33245,8 +33245,8 @@
          0
         ],
         "flags": 0,
-        "size": 1268,
-        "sha256": "0cb8cc0b188b9a2bc21ba8d18521693d47a4f27730cc72a7e7791e255fc2daf0"
+        "size": 1644,
+        "sha256": "38c347444b1e8f90f5fc37973dabf5d10d69546d051e8c8ff600836b39d4feb4"
        },
        {
         "name": "_rels/.rels",
@@ -33558,8 +33558,8 @@
          0
         ],
         "flags": 0,
-        "size": 4719,
-        "sha256": "4badf3f3e757fd39036fc563851b5aa108e210d21ff77d4e667ea735f7491d77"
+        "size": 4881,
+        "sha256": "f54b2697066b421bd547f9607a699cbb7d8aff62445074e609162c11fb39d464"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -33573,8 +33573,8 @@
          0
         ],
         "flags": 0,
-        "size": 60274,
-        "sha256": "981429d804d0efdd2ad7fc8c56cc7ed5115185859337e63e6a3664225be21050"
+        "size": 61145,
+        "sha256": "c0eb3c8f1019002a65f1eb3a14ceb216efe8c2355a17f0fb08621f92faa7b3f2"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -33589,7 +33589,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -33648,10 +33648,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "75511395b94bd168fb5e711ac825403b5f3ecf19538028ef2fe86d0e58c6dbd5"
         ]
        },
        {
@@ -33666,10 +33666,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "75511395b94bd168fb5e711ac825403b5f3ecf19538028ef2fe86d0e58c6dbd5"
         ]
        },
        {
@@ -33685,9 +33685,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "75511395b94bd168fb5e711ac825403b5f3ecf19538028ef2fe86d0e58c6dbd5"
         ]
        },
        {
@@ -33703,9 +33703,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "95a9ed7e45a868bbad1269c8fe0d2de7259c563d94c9555d68073dfa63bebb49"
         ]
        },
        {
@@ -33774,8 +33774,8 @@
          0
         ],
         "flags": 0,
-        "size": 1384,
-        "sha256": "16f33212c3612a67ff3273d272058b2d6f4011f79db7625614becb379ad7e951"
+        "size": 1760,
+        "sha256": "a79ed0bd2a33af56731fe7296a14bb93ad54e1a901e70bfcee551e276d6bf4bd"
        },
        {
         "name": "_rels/.rels",
@@ -34062,8 +34062,8 @@
          0
         ],
         "flags": 0,
-        "size": 3950,
-        "sha256": "6dc76143901f880030006b71c58e27c9201d19b9e7532dbd18d1de3ea1fec79c"
+        "size": 4122,
+        "sha256": "42afb313e36424c750be3abd4908957142032245c8f8e9f2c40308aa998c29d8"
        },
        {
         "name": "Metadata/project_settings.config",
@@ -34077,8 +34077,8 @@
          0
         ],
         "flags": 0,
-        "size": 58563,
-        "sha256": "65ac97b60043122d3c01bf4878dee8a016edb7f41995df9bc42a2c8f565138f7"
+        "size": 59421,
+        "sha256": "3745bfdf289a1ae2fbb3cbcad82ba00da340947ace4a275117ac31476e623bd5"
        },
        {
         "name": "Metadata/slice_info.config",
@@ -34093,7 +34093,7 @@
         ],
         "flags": 0,
         "size": 217,
-        "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+        "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
        },
        {
         "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -34152,10 +34152,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "6958b4ee7d0ccc71d80ae9aac48af42163919ee3d87cf022626ee4796f76b739"
         ]
        },
        {
@@ -34170,10 +34170,10 @@
         ],
         "flags": 0,
         "png": [
-         "RGB",
+         "RGBA",
          512,
          512,
-         "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+         "6958b4ee7d0ccc71d80ae9aac48af42163919ee3d87cf022626ee4796f76b739"
         ]
        },
        {
@@ -34189,9 +34189,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "6958b4ee7d0ccc71d80ae9aac48af42163919ee3d87cf022626ee4796f76b739"
         ]
        },
        {
@@ -34207,9 +34207,9 @@
         "flags": 0,
         "png": [
          "RGBA",
-         2,
-         2,
-         "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+         512,
+         512,
+         "200d28dc925a997b770ed803dce337810f6e15cd13ca8efb434e66ab9c88eba8"
         ]
        },
        {
@@ -34278,8 +34278,8 @@
          0
         ],
         "flags": 0,
-        "size": 1268,
-        "sha256": "8eaac2b8b2ee211fd6c509b0639f4e2fb19dfa2019de5e15ad42ece7ba830d0b"
+        "size": 1644,
+        "sha256": "c3ba9ede4d06677dc9c1396cd62fdf48ff0292924bd9d20b8b07bd56856a9e2f"
        },
        {
         "name": "_rels/.rels",

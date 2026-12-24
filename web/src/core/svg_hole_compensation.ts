@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/svg_hole_compensation.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/svg_hole_compensation.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** Optional hole compensation after SVG parsing and before material mapping. */
@@ -10,6 +10,7 @@ import {
   type Geometry, GeometryCollection, MultiPolygon, Polygon, withSTRtree,
 } from "../wasm/geos";
 import type { NativePolygon, NativeRing } from "../wasm/svg_core";
+import { CloisonneHoleCompensationError } from "./errors";
 import type { PrintGridKernel, SvgCoordinateDomain } from "./svg_coordinate_domain";
 
 /** A parsed paint region. Keys keep their Python names. */
@@ -58,9 +59,10 @@ function pathSuffix(path: string): string {
 
 /** Require an SVG input in vector mode only when compensation is enabled. */
 export function validateSvgCompensationScope(
-  options: { enabled: boolean; imagePath: string; modelingMode: unknown },
+  options: { enabled: boolean; imagePath: string; modelingMode: unknown; enableCloisonne?: boolean },
 ): void {
   if (!options.enabled) return;
+  if (options.enableCloisonne) throw new CloisonneHoleCompensationError();
   if (pathSuffix(options.imagePath) !== ".svg" || options.modelingMode !== "vector") {
     throw new ValueError(
       "SVG hole compensation requires an SVG in vector mode / " +

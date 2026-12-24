@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/workers/material_workbench_workers.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/workers/material_workbench_workers.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Material-workbench compute tasks ("material_workbench.*" in engine/tasks.ts): inputs are material directory

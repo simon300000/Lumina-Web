@@ -10,35 +10,32 @@ Validates:
 from __future__ import annotations
 
 import numpy as np
+import pytest
 from fastapi.testclient import TestClient
 
 from api.app import app
 from api.dependencies import get_session_store, get_file_registry
 from api.file_registry import FileRegistry
 from api.session_store import SessionStore
+from tests.structured_error_assertions import expired_preview_message
 
 # Isolated store/registry per test module
 _test_store: SessionStore = SessionStore(ttl=1800)
 _test_registry: FileRegistry = FileRegistry()
 
-def setup_module(module):
-    """Re-apply dependency overrides before this module's tests run.
-    在本模块测试运行前重新设置依赖覆盖，确保跨文件测试隔离。
-    """
+
+@pytest.fixture(autouse=True, scope="module")
+def _app_dependency_overrides():
+    """Install this module's dependencies and restore the shared app afterwards."""
+    original = dict(app.dependency_overrides)
     app.dependency_overrides[get_session_store] = lambda: _test_store
     app.dependency_overrides[get_file_registry] = lambda: _test_registry
+    try:
+        yield
+    finally:
+        app.dependency_overrides.clear()
+        app.dependency_overrides.update(original)
 
-
-def teardown_module(module):
-    """Remove this module's dependency overrides after all tests complete.
-    本模块所有测试完成后移除依赖覆盖。
-    """
-    app.dependency_overrides.pop(get_session_store, None)
-    app.dependency_overrides.pop(get_file_registry, None)
-
-
-# Apply overrides immediately for module-level client creation
-setup_module(None)
 
 client: TestClient = TestClient(app)
 
@@ -63,9 +60,9 @@ def _create_session_with_preview() -> str:
 
 
 class TestSessionNotFound:
-    """Verify unknown session_id returns HTTP 404."""
+    """An unknown session requires a new preview."""
 
-    def test_replace_color_unknown_session_returns_404(self) -> None:
+    def test_replace_color_unknown_session_requires_preview(self) -> None:
         response = client.post(
             "/api/convert/replace-color",
             json={
@@ -74,7 +71,8 @@ class TestSessionNotFound:
                 "replacement_color": "#0000ff",
             },
         )
-        assert response.status_code == 404
+        assert response.status_code == 409
+        assert expired_preview_message(response.json()["detail"])
 
 
 # =========================================================================
@@ -97,7 +95,7 @@ class TestNoPreviewCacheReturns409:
             },
         )
         assert response.status_code == 409
-        assert "preview" in response.json()["detail"].lower()
+        assert "preview" in expired_preview_message(response.json()["detail"]).lower()
 
     def test_replace_color_known_precommit_failure_is_confirmed_failed(self) -> None:
         sid = _test_store.create()

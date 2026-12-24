@@ -92,11 +92,11 @@ def _submit(ticket_dir: Path, payload: dict[str, Any], server: FakeServer,
         ticket_dir, payload, transport=httpx.MockTransport(server)))
 
 
-def test_server_url_defaults_to_official_service_and_can_be_disabled(
+def test_server_url_requires_an_explicit_endpoint(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.delenv("LUMINA_FEEDBACK_SERVER_URL", raising=False)
-    assert feedback_hosted.feedback_server_url() == feedback_hosted.DEFAULT_FEEDBACK_SERVER_URL
+    assert feedback_hosted.feedback_server_url() is None
     monkeypatch.setenv("LUMINA_FEEDBACK_SERVER_URL", "http://127.0.0.1:8766/")
     assert feedback_hosted.feedback_server_url() == "http://127.0.0.1:8766"
     monkeypatch.setenv("LUMINA_FEEDBACK_SERVER_URL", "off")
@@ -188,9 +188,15 @@ def test_unreachable_server_fails_gracefully(tmp_path: Path, monkeypatch: pytest
     assert section["error_type"] == "ConnectError"
 
 
-def test_disabled_uploads_do_not_touch_network(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("value", [None, "", "  ", "off", "Disabled", "FALSE", "0", "none", "/"])
+def test_disabled_uploads_do_not_touch_network(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, value: str | None,
+) -> None:
     ticket_dir, payload = _ticket_dir(tmp_path)
-    monkeypatch.setenv("LUMINA_FEEDBACK_SERVER_URL", "off")
+    if value is None:
+        monkeypatch.delenv("LUMINA_FEEDBACK_SERVER_URL", raising=False)
+    else:
+        monkeypatch.setenv("LUMINA_FEEDBACK_SERVER_URL", value)
 
     def _fail(request: httpx.Request) -> httpx.Response:
         raise AssertionError("network must not be used")
@@ -231,12 +237,9 @@ def test_complete_ticket_with_32_luts_uploads_every_attachment(
     assert len(server.bundles[0]["report"]["attachments"]) == 36
 
 
-def test_former_request_budget_does_not_filter_files(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_former_request_budget_does_not_filter_files(tmp_path: Path) -> None:
     ticket_dir, payload = _ticket_dir(tmp_path)
     (ticket_dir / "final.3mf").write_bytes(b"PK" + b"0" * 30)
-    monkeypatch.setattr(feedback_hosted, "MAX_UPLOAD_BUNDLE_FILE_BYTES", len(PNG) + 6, raising=False)
 
     bundle = feedback_hosted.build_ticket_bundle(ticket_dir, payload)
 
@@ -245,9 +248,8 @@ def test_former_request_budget_does_not_filter_files(
     assert "final.3mf" in [item.name for item in bundle.files]
 
 
-def test_former_attachment_count_limit_does_not_filter_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_former_attachment_count_limit_does_not_filter_files(tmp_path: Path) -> None:
     ticket_dir, payload = _ticket_dir(tmp_path)
-    monkeypatch.setattr(feedback_hosted, "MAX_UPLOAD_ATTACHMENTS", 1, raising=False)
 
     bundle = feedback_hosted.build_ticket_bundle(ticket_dir, payload)
 
@@ -342,4 +344,81 @@ def test_upload_timeout_408_retries_with_fresh_challenge(
 
     assert section["status"] == "submitted"
     assert server.challenges == 2
+
+
+def test_oversized_3mf_and_session_cache_are_skipped_while_logs_upload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    ticket_dir, payload = _ticket_dir(tmp_path)
+    (ticket_dir / "final.glb").unlink()
+    (ticket_dir / "backend-logs.zip").write_bytes(b"PK" + b"L" * 400)
+    (ticket_dir / "screenshot.png").write_bytes(PNG)
+    (ticket_dir / "final.3mf").write_bytes(b"PK" + b"M" * 2000)
+    (ticket_dir / "session-data.zip").write_bytes(b"PK" + b"S" * 900)
+    monkeypatch.setattr(feedback_hosted, "MAX_SINGLE_NONCORE_ATTACHMENT_BYTES", 1024)
+    monkeypatch.setattr(feedback_hosted, "MAX_TOTAL_UPLOAD_BYTES", 1024)
+    server = FakeServer()
+
+    section = _submit(ticket_dir, payload, server, monkeypatch)
+
+    assert section["status"] == "submitted"
+    uploaded_names = set(section["uploaded_attachments"])
+    assert {"backend-logs.zip", "screenshot.png", "lut_1.npy", "original.png"} <= uploaded_names
+    assert "final.3mf" not in uploaded_names
+    assert "session-data.zip" not in uploaded_names
+    assert section["held_back_attachments"] == [
+        {"name": "final.3mf", "size_bytes": 2002, "reason": "too_large"},
+        {"name": "session-data.zip", "size_bytes": 902, "reason": "too_large"},
+    ]
+    assert set(server.bundles[0]["files"]) == uploaded_names
+
+
+def test_finalize_records_skipped_oversized_attachments_in_index_and_summary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from api import feedback_assembler
+
+    ticket_dir, payload = _ticket_dir(tmp_path)
+    (ticket_dir / "final.glb").unlink()
+    (ticket_dir / "backend-logs.zip").write_bytes(b"PK" + b"L" * 200)
+    (ticket_dir / "final.3mf").write_bytes(b"PK" + b"M" * 2048)
+    payload["assembly_status"] = "in_progress"
+    payload["attachments"] = {
+        "final_artifact": {
+            "status": "attached",
+            "filename": "final.3mf",
+            "size_bytes": 2050,
+            "artifact_type": "3mf",
+        },
+        "backend_logs": {
+            "status": "attached",
+            "filename": "backend-logs.zip",
+            "size_bytes": 202,
+        },
+    }
+    (ticket_dir / "ticket.json").write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(feedback_hosted, "MAX_SINGLE_NONCORE_ATTACHMENT_BYTES", 1024)
+    monkeypatch.setattr(feedback_hosted, "MAX_TOTAL_UPLOAD_BYTES", 4096)
+    monkeypatch.setenv("LUMINA_FEEDBACK_SERVER_URL", "https://feedback.example.test")
+    monkeypatch.setattr(feedback_hosted, "_RETRY_DELAY_S", 0)
+    server = FakeServer()
+
+    async def _submit_with_mock(dir_path: Path, doc: dict[str, Any]) -> dict[str, Any]:
+        return await feedback_hosted.submit_ticket_directory(
+            dir_path, doc, transport=httpx.MockTransport(server),
+        )
+
+    monkeypatch.setattr(feedback_assembler, "submit_ticket_directory", _submit_with_mock)
+    asyncio.run(feedback_assembler.finalize_ticket_async(ticket_dir, None))
+
+    index_md = (ticket_dir / "index.md").read_text(encoding="utf-8")
+    summary_txt = (ticket_dir / "summary.txt").read_text(encoding="utf-8")
+    assert "final.3mf" in index_md and "2,050 bytes" in index_md and "too_large" in index_md
+    assert "final.3mf" in summary_txt and "2,050 bytes" in summary_txt and "too_large" in summary_txt
+    assert len(server.bundles) == 1
+    assert "backend-logs.zip" in server.bundles[0]["files"]
+    assert "final.3mf" not in server.bundles[0]["files"]
+    assert "2,050 bytes" in server.bundles[0]["report"]["index_md"]
+    assert "2,050 bytes" in server.bundles[0]["report"]["summary_txt"]
+
 

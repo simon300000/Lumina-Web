@@ -1,22 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/native_svg_adapter.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/native_svg_adapter.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** Thin, fail-closed adapter for the native SVG geometry engine. */
 
-import { ValueError } from "../engine/errors";
+import { OSError, ParseError, ValueError } from "../engine/errors";
+import { readFileBytes } from "../engine/storage";
+import { type Element, fromstring, initElementTree } from "../lib/element_tree";
 import { isclose } from "../lib/np_math";
 import { addReduceat, sum } from "../lib/np_reduce";
+import { rint } from "../lib/np_round";
 import {
   type Bounds, type Geometry, type MultiPolygon, type Polygon,
-  box, geosVersionString, multipolygonsFromRaggedArray, setPrecision,
+  box, geosVersionString, multipolygonsFromRaggedArray, setPrecision, translate, unionAll,
 } from "../wasm/geos";
 import * as svgCore from "../wasm/svg_core";
-import type { NativeGeometryCollection, NativeResult, NativeUnprintableFragments } from "../wasm/svg_core";
-import { NativeSvgInternalError, NativeSvgInvalidError } from "./errors";
-import { SvgCoordinateDomain } from "./svg_coordinate_domain";
+import type {
+  NativeGeometryCollection, NativeResult, NativeUnprintableFragments, RecorderResult,
+} from "../wasm/svg_core";
+import { CloisonneBudgetError, NativeSvgInternalError, NativeSvgInvalidError } from "./errors";
+import { SvgCoordinateDomain, areaGeometry } from "./svg_coordinate_domain";
 
 export const NATIVE_RESULT_SCHEMA_VERSION = 4;
+const VISIBLE_OPACITY_THRESHOLD = 0.01;
 const SOURCE_KIND_FILL = 0;
 const SOURCE_KIND_STROKE = 1;
 const SOURCE_KIND_COMPOSITE = 3;
@@ -41,8 +47,216 @@ export interface NativeSvgModule {
  * "unsupported" result selects the legacy parser.
  */
 export async function loadNativeModule(threads: number): Promise<NativeSvgModule> {
+  // expat removes the metadata of SVG editors (see stripNonRenderingAuthoringElements).
   await svgCore.initSvgCore({ threads });
+  await initElementTree();
   return svgCore;
+}
+
+// ---- metadata of SVG editors ----
+
+const NON_RENDERING_AUTHORING_NAMESPACES: ReadonlySet<string> = new Set([
+  "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd",
+  "http://www.inkscape.org/namespaces/inkscape",
+  "http://ns.adobe.com/AdobeIllustrator/10.0/",
+  "http://ns.adobe.com/Extensibility/1.0/",
+  "http://ns.adobe.com/Variables/1.0/",
+  "http://ns.adobe.com/SaveForWeb/1.0/",
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "http://creativecommons.org/ns#",
+  "http://purl.org/dc/elements/1.1/",
+]);
+const SVG_NS = "http://www.w3.org/2000/svg";
+const XLINK_NS = "http://www.w3.org/1999/xlink";
+const XML_NS = "http://www.w3.org/XML/1998/namespace";
+
+/** Whether a well-formed document has a document type. Only one is allowed, before the root element. */
+function hasDocumentType(raw: Uint8Array): boolean {
+  const wide = raw[0] === 0 || raw[1] === 0 || raw[0] === 0xfe || raw[0] === 0xff;
+  const encoding = !wide ? "latin1" : raw[0] === 0xfe || raw[0] === 0 ? "utf-16be" : "utf-16le";
+  const text = new TextDecoder(encoding).decode(raw);
+  for (let position = text.indexOf("<"); position >= 0; position = text.indexOf("<", position)) {
+    let end: string;
+    if (text.startsWith("<?", position)) end = "?>";
+    else if (text.startsWith("<!--", position)) end = "-->";
+    else return text.startsWith("<!DOCTYPE", position);
+    position = text.indexOf(end, position + end.length) + end.length;
+  }
+  return false;
+}
+
+/** `_parse_svg_without_dtd`: null for a damaged document and for one that declares a DTD or entities. */
+function parseSvgWithoutDtd(raw: Uint8Array): Element | null {
+  try {
+    const root = fromstring(raw);
+    return hasDocumentType(raw) ? null : root;
+  } catch (error) {
+    if (error instanceof ParseError) return null;
+    throw error;
+  }
+}
+
+const TEXT_ESCAPES: Readonly<Record<string, string>> = {
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", "\n": "&#10;", "\r": "&#13;", "\t": "&#9;",
+};
+/** `xml.sax.saxutils.escape` */
+const xmlEscape = (text: string): string => text.replace(/[&<>]/g, (char) => TEXT_ESCAPES[char]!);
+/** `xml.sax.saxutils.quoteattr` */
+function xmlQuoteAttribute(value: string): string {
+  const text = value.replace(/[&<>\n\r\t]/g, (char) => TEXT_ESCAPES[char]!);
+  if (!text.includes('"')) return `"${text}"`;
+  return text.includes("'") ? `"${text.replaceAll('"', "&quot;")}"` : `'${text}'`;
+}
+
+/**
+ * `_serialize_svg_without_global_namespaces`: SVG is the default namespace, and the prefixes registered in
+ * element_tree.ts are neither used nor changed.
+ */
+function serializeSvg(root: Element): string {
+  const prefixes = new Map([[SVG_NS, ""], [XLINK_NS, "xlink"], [XML_NS, "xml"]]);
+  const attributePrefixes = new Map<string, string>();
+  const used = new Set<string>();
+  const ensureNamespace = (namespace: string, isAttribute: boolean): string => {
+    if (namespace === XML_NS) return "xml";
+    const known = isAttribute && namespace === SVG_NS ? attributePrefixes : prefixes;
+    if (!known.has(namespace)) known.set(namespace, `ns${prefixes.size + attributePrefixes.size}`);
+    if (known === prefixes) used.add(namespace);
+    return known.get(namespace)!;
+  };
+  const qualified = (name: string, isAttribute: boolean): string => {
+    if (!name.startsWith("{")) return name;
+    const end = name.indexOf("}");
+    const prefix = ensureNamespace(name.slice(1, end), isAttribute);
+    return prefix ? `${prefix}:${name.slice(end + 1)}` : name.slice(end + 1);
+  };
+  for (const element of root.iter()) {
+    qualified(element.tag, false);
+    for (const name of element.attrib.keys()) qualified(name, true);
+  }
+
+  const parts = ['<?xml version="1.0" encoding="utf-8"?>'];
+  const open: { element: Element; tag: string; children: Iterator<Element> }[] = [];
+  const start = (element: Element): void => {
+    const tag = qualified(element.tag, false);
+    let text = `<${tag}`;
+    if (open.length === 0) {
+      for (const namespace of used) {
+        const prefix = prefixes.get(namespace)!;
+        text += ` ${prefix ? `xmlns:${prefix}` : "xmlns"}=${xmlQuoteAttribute(namespace)}`;
+      }
+      for (const [namespace, prefix] of attributePrefixes) text += ` xmlns:${prefix}=${xmlQuoteAttribute(namespace)}`;
+    }
+    for (const [name, value] of element.attrib) text += ` ${qualified(name, true)}=${xmlQuoteAttribute(value)}`;
+    if (element.length === 0 && !element.text) {
+      parts.push(`${text}/>`, xmlEscape(element.tail ?? ""));
+      return;
+    }
+    parts.push(`${text}>`, xmlEscape(element.text ?? ""));
+    open.push({ element, tag, children: element[Symbol.iterator]() });
+  };
+  start(root);
+  while (open.length > 0) {
+    const { element, tag, children } = open.at(-1)!;
+    const next = children.next();
+    if (!next.done) {
+      start(next.value);
+      continue;
+    }
+    open.pop();
+    parts.push(`</${tag}>`, xmlEscape(element.tail ?? ""));
+  }
+  return parts.join("");
+}
+
+/**
+ * `_strip_non_rendering_authoring_elements`: a copy of the SVG without the elements that drawing programs add for
+ * themselves (such as sodipodi:namedview), or null when there are none or the document cannot be read safely.
+ * Attributes, unknown namespaces and the original file stay as they are. Requires `initElementTree()`.
+ */
+export function stripNonRenderingAuthoringElements(svg: Uint8Array): string | null {
+  const root = parseSvgWithoutDtd(svg);
+  if (root === null) return null;
+  let removed = 0;
+  const pending = [root];
+  while (pending.length > 0) {
+    const parent = pending.pop()!;
+    for (const child of [...parent]) {
+      const { tag } = child;
+      if (tag.startsWith("{") && NON_RENDERING_AUTHORING_NAMESPACES.has(tag.slice(1, tag.indexOf("}")))) {
+        parent.remove(child);
+        removed += 1;
+      } else pending.push(child);
+    }
+  }
+  return removed === 0 ? null : serializeSvg(root);
+}
+
+// ---- the choice between the vector engine and the SVG rasterizer ----
+
+// As for bytes in Python: \s is ASCII only. \w and \b are ASCII only in JavaScript too.
+const RASTER_PAINT_TAG = /<(?:[\w.-]+:)?(?:linearGradient|radialGradient|pattern|filter|mask)\b/;
+const RASTER_PAINT_HINT = new RegExp(
+  `${RASTER_PAINT_TAG.source}|url[ \\t-\\r]*\\(`
+  + "|(?<![\\w-])(?:filter|mix-blend-mode|isolation|stop-opacity)[ \\t-\\r]*[:=]",
+  "i",
+);
+const RASTER_PAINT_REASONS: ReadonlySet<string> = new Set([
+  "unsupported_paint_server", "unsupported_partial_alpha",
+  "unsupported_filter", "unsupported_mask", "unsupported_blend_mode",
+]);
+
+/** The functions of `wasm/svg_core.ts` that `svgVectorRequiresRasterCompositing` uses. */
+export interface PaintRecorder {
+  recordPaintCommands(svg: Uint8Array): Pick<RecorderResult, "status" | "reasonCode">;
+  recordPaintCommandsSvg(svg: string): Pick<RecorderResult, "status" | "reasonCode">;
+}
+
+/**
+ * `svg_vector_requires_raster_compositing`: whether a file in vector mode has paint effects that the native
+ * recorder cannot composite (gradients, patterns, filters, masks, blend modes), so that the SVG rasterizer must
+ * draw it. Solid translucent colours stay in the vector engine. False for other files and modes and for a file
+ * that cannot be read.
+ *
+ * Most files are decided by a text search. Only the others load svg-core: pass the `threads` of the task, because
+ * a later load with another number starts a new instance.
+ */
+export async function svgVectorRequiresRasterCompositing(
+  imagePath: unknown, modelingMode: unknown,
+  { threads = 1, loadRecorder = async () => (await loadNativeModule(threads), svgCore) }: {
+    threads?: number; loadRecorder?: () => Promise<PaintRecorder>;
+  } = {},
+): Promise<boolean> {
+  if (modelingMode !== "vector" || typeof imagePath !== "string" || !/[^/]\.svg$/i.test(imagePath)) return false;
+  let source: Uint8Array;
+  try {
+    source = await readFileBytes(imagePath);
+  } catch (error) {
+    if (error instanceof OSError || error instanceof ValueError) return false;
+    throw error;
+  }
+  const isUtf16 = (source[0] === 0xff && source[1] === 0xfe) || (source[0] === 0xfe && source[1] === 0xff);
+  const decoded = isUtf16
+    ? new TextDecoder(source[0] === 0xff ? "utf-16le" : "utf-16be").decode(source.subarray(0, source.length & ~1))
+    : null;
+  const text = decoded ?? new TextDecoder("latin1").decode(source);
+  if (!RASTER_PAINT_HINT.test(text)) return false;
+  const hasEffectElement = RASTER_PAINT_TAG.test(text);
+
+  const recorder = await loadRecorder();
+  let recorded = recorder.recordPaintCommands(source);
+  if (
+    decoded !== null && recorded.status === "unsupported" && !RASTER_PAINT_REASONS.has(recorded.reasonCode)
+    && !hasEffectElement
+  ) {
+    recorded = recorder.recordPaintCommandsSvg(decoded);
+  }
+  if (recorded.status === "unsupported" && recorded.reasonCode === "unsupported_namespace") {
+    await initElementTree();
+    const sanitized = stripNonRenderingAuthoringElements(source);
+    if (sanitized !== null) recorded = recorder.recordPaintCommandsSvg(sanitized);
+  }
+  // Some effect elements (for example filter primitives) have a generic unsupported reason.
+  return recorded.status === "unsupported" && (hasEffectElement || RASTER_PAINT_REASONS.has(recorded.reasonCode));
 }
 
 /** Request one whole-document execution of Lumina's legacy SVG path. */
@@ -556,6 +770,91 @@ function visibleShapes(metadata: CollectionPaintMetadata, geometries: readonly G
   return items;
 }
 
+function translateOnGrid(geometry: Geometry, dxWork: number, dyWork: number, gridSize: number): Geometry {
+  if (dxWork === 0 && dyWork === 0) return geometry;
+  return setPrecision(translate(geometry, -dxWork, -dyWork), gridSize, "pointwise");
+}
+
+interface VisibleGeometry {
+  shapeData: NativeShapeRecord[];
+  clippedShapes: NativeVisibleRecord[];
+  silhouette: Geometry;
+  domain: SvgCoordinateDomain;
+  /** The number of visible paints that are left. */
+  paintCount: number;
+}
+
+/**
+ * `_filter_near_transparent_native_geometry`: drops regions with an effective opacity below 0.01, and rebuilds the
+ * silhouette and the canvas bounds. Nothing changes for a file without such regions.
+ */
+function filterNearTransparent(
+  { shapeData, clippedShapes, silhouette, domain, paintCount }: VisibleGeometry,
+  targetWidthMm: number, visibleRgba: Float64Array,
+): VisibleGeometry {
+  let keptPaintCount = 0;
+  for (let i = 3; i < visibleRgba.length; i += 4) if (visibleRgba[i]! >= VISIBLE_OPACITY_THRESHOLD) keptPaintCount += 1;
+  if (keptPaintCount === visibleRgba.length / 4) return { shapeData, clippedShapes, silhouette, domain, paintCount };
+
+  let keptClipped = clippedShapes
+    .filter((item) => item.rgba_f64[3] >= VISIBLE_OPACITY_THRESHOLD)
+    .map((item, index) => ({ ...item, draw_order: index }));
+  if (keptClipped.length === 0) invalidResult("empty_geometry");
+  const referenced = new Set(
+    keptClipped.flatMap((item) => item.native_paint_contributors.map((contributor) => contributor.native_draw_order)));
+  let keptRaw = shapeData.filter((item) =>
+    item.rgba_f64[3] >= VISIBLE_OPACITY_THRESHOLD || referenced.has(item.native_draw_order));
+  if (keptRaw.length === 0) invalidResult("empty_geometry");
+
+  const { gridSize } = domain;
+  let rebuilt = setPrecision(
+    areaGeometry(unionAll(keptClipped.map((item) => item.geometry), gridSize)), gridSize, "pointwise") as Geometry;
+  if (rebuilt.isEmpty) invalidResult("empty_geometry");
+
+  const factor = domain.sourceUnitsPerUnit;
+  let [x0, y0, x1, y1] = rebuilt.bounds.map((value) => value * factor) as [number, number, number, number];
+  const bounds = domain.sourceViewportBounds;
+  const viewport = bounds !== null && bounds.length === 4 && bounds.every(Number.isFinite) && bounds[2] > 0 && bounds[3] > 0
+    ? bounds : null;
+  if (viewport !== null) {
+    const [vx, vy, vw, vh] = viewport;
+    [x0, y0, x1, y1] = [Math.min(x0, vx), Math.min(y0, vy), Math.max(x1, vx + vw), Math.max(y1, vy + vh)];
+  }
+  const width = x1 - x0;
+  const height = y1 - y0;
+  if (!(Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0)) invalidResult("empty_geometry");
+
+  const [sourceX, sourceY, sourceWidth, sourceHeight] = domain.sourceBbox;
+  const tolerance = 1e-9 * Math.max(1, sourceWidth, sourceHeight);
+  if ([x0, y0, width - sourceWidth, height - sourceHeight].every((change) => Math.abs(change) <= tolerance)) {
+    return { shapeData: keptRaw, clippedShapes: keptClipped, silhouette: rebuilt, domain, paintCount: keptPaintCount };
+  }
+
+  const dxWork = rint(x0 / factor / gridSize) * gridSize;
+  const dyWork = rint(y0 / factor / gridSize) * gridSize;
+  const move = (geometry: Geometry): Geometry => translateOnGrid(geometry, dxWork, dyWork, gridSize);
+  if (dxWork !== 0 || dyWork !== 0) {
+    keptRaw = keptRaw.map((item) => ({ ...item, poly: move(item.poly) }));
+    keptClipped = keptClipped.map((item) => ({ ...item, geometry: move(item.geometry) }));
+    rebuilt = move(rebuilt);
+  }
+  const dxSource = dxWork * factor;
+  const dySource = dyWork * factor;
+  return {
+    shapeData: keptRaw,
+    clippedShapes: keptClipped,
+    silhouette: rebuilt,
+    domain: new SvgCoordinateDomain({
+      sourceGridSize: domain.sourceGridSize,
+      sourceMmPerUnit: targetWidthMm / width,
+      sourceBbox: [sourceX + dxSource, sourceY + dySource, width, height],
+      sourceViewportBounds: viewport === null
+        ? null : [viewport[0] - dxSource, viewport[1] - dySource, viewport[2], viewport[3]],
+    }),
+    paintCount: keptPaintCount,
+  };
+}
+
 function invalidResult(reasonCode: string): never {
   if (reasonCode === "empty_geometry") {
     // Preserve VectorProcessor's established public error contract even when the native
@@ -580,6 +879,8 @@ export interface AnalyzeNativeSvgOptions {
    * in the legacy fill-only path; if true, unsupported stroke semantics fail closed.
    */
   expandStrokeToFill?: boolean;
+  /** A limit for the coordinates of all geometry together. Cloisonné wires use it. */
+  maxCoordinates?: number | null;
 }
 
 /**
@@ -591,12 +892,13 @@ export interface AnalyzeNativeSvgOptions {
  * Returns geometry on success, or a whole-document fallback request only for explicitly unsupported
  * semantics or when svg-core is unavailable. Invalid documents (`ValueError`), numeric limits
  * (`NativeSvgInvalidError`) and ABI, schema or processing failures (`NativeSvgInternalError`) throw
- * and must never select the legacy parser. Requires `initGeos()`.
+ * and must never select the legacy parser. Requires `initGeos()` and `initElementTree()`
+ * (`loadNativeModule()` does the latter).
  */
 export function analyzeNativeSvg(
   svg: Uint8Array, targetWidthMm: number, toleranceMm: number, options: AnalyzeNativeSvgOptions,
 ): NativeSvgGeometry | NativeSvgFallback {
-  const { native, expandStrokeToFill = false } = options;
+  const { native, expandStrokeToFill = false, maxCoordinates = null } = options;
   if (native === null) {
     return new NativeSvgFallback({
       reasonCode: "native_dependency_unavailable",
@@ -605,7 +907,18 @@ export function analyzeNativeSvg(
   }
   const nativeVersion = native.SVG_CORE_VERSION;
   const callStarted = performance.now();
-  const result = native.analyzeSvg(svg, targetWidthMm, toleranceMm, expandStrokeToFill);
+  let result = native.analyzeSvg(svg, targetWidthMm, toleranceMm, expandStrokeToFill);
+  if (result.status === "unsupported" && result.reasonCode === "unsupported_namespace") {
+    const sanitized = stripNonRenderingAuthoringElements(svg);
+    if (sanitized !== null) {
+      const retried = native.analyzeSvg(
+        new TextEncoder().encode(sanitized), targetWidthMm, toleranceMm, expandStrokeToFill);
+      if (
+        retried.status === "supported"
+        || (retried.status === "unsupported" && !["", "unsupported_namespace"].includes(retried.reasonCode))
+      ) result = retried;
+    }
+  }
   const nativeCallSeconds = (performance.now() - callStarted) / 1000;
 
   if (result.status === "unsupported") {
@@ -634,13 +947,19 @@ export function analyzeNativeSvg(
     throw internalError("The native SVG result returned an invalid coordinate domain.", "invalid_coordinate_domain");
   }
   const viewport = result.viewportBounds;
-  const domain = new SvgCoordinateDomain({
+  let domain = new SvgCoordinateDomain({
     sourceGridSize: gridToSourceUnit,
     sourceMmPerUnit: scaleFactor,
     sourceBbox: bbox as unknown as Bounds,
     sourceViewportBounds:
       viewport.length === 4 && viewport.every(Number.isFinite) ? viewport as unknown as Bounds : null,
   });
+  if (maxCoordinates !== null) {
+    const values = result.raw.coordinates.length + result.visible.coordinates.length + result.silhouette.coordinates.length;
+    if (values / 2 > maxCoordinates) {
+      throw new CloisonneBudgetError("Simplify the clipped SVG boundaries before generating wire.");
+    }
+  }
   const [rawGeometries, visibleGeometries, silhouetteGeometries] =
     [result.raw, result.visible, result.silhouette]
       .map((collection) => collectionGeometries(collection, domain.gridSize))
@@ -663,22 +982,26 @@ export function analyzeNativeSvg(
     // has no area-bearing shape to analyze.
     invalidResult("empty_geometry");
   }
-  const silhouette = silhouetteGeometries[0];
+  let silhouette = silhouetteGeometries[0];
   if (silhouetteGeometries.length !== 1 || silhouette === undefined || silhouette.isEmpty) {
     throw internalError("The native SVG result returned an invalid silhouette.", "invalid_silhouette_schema");
   }
   const rawMetadata = collectionPaintMetadata(result.raw, { allowComposite: false });
   const visibleMetadata = collectionPaintMetadata(result.visible, { allowComposite: true });
   validateVisibleProvenance(rawMetadata, visibleMetadata);
-  const shapeData = shapeRecords(rawMetadata, rawGeometries);
-  const clippedShapes = visibleShapes(visibleMetadata, visibleGeometries);
+  let shapeData = shapeRecords(rawMetadata, rawGeometries);
+  let clippedShapes = visibleShapes(visibleMetadata, visibleGeometries);
   if (shapeData.length === 0 || clippedShapes.length === 0) invalidResult("empty_geometry");
+  let paintCount = result.visible.geometryCount;
+  ({ shapeData, clippedShapes, silhouette, domain, paintCount } = filterNearTransparent(
+    { shapeData, clippedShapes, silhouette, domain, paintCount }, targetWidthMm, visibleMetadata.rgbaF64));
   const adapterSeconds = (performance.now() - adapterStarted) / 1000;
 
   let imageVectorizerBounds: Polygon | null = null;
   if (result.imageVectorizerOrigin) {
-    const [x, y, width, height] = viewport as [number, number, number, number];
-    if (viewport.every(Number.isFinite) && width > 0 && height > 0) {
+    const imageBounds = domain.sourceViewportBounds ?? viewport;
+    const [x, y, width, height] = imageBounds as [number, number, number, number];
+    if (imageBounds.every(Number.isFinite) && width > 0 && height > 0) {
       const factor = domain.sourceUnitsPerUnit;
       imageVectorizerBounds = box(x / factor, y / factor, (x + width) / factor, (y + height) / factor);
     }
@@ -720,9 +1043,9 @@ export function analyzeNativeSvg(
       geos_version: geosVersionString(),
       native_fallback_reason: "",
       native_input_paint_count: result.inputPaintCount,
-      native_raw_paint_count: result.raw.geometryCount,
-      native_output_paint_count: result.visible.geometryCount,
-      native_component_count: result.visible.componentCount,
+      native_raw_paint_count: shapeData.length,
+      native_output_paint_count: paintCount,
+      native_component_count: clippedShapes.length,
       native_hole_count: result.visible.holeCount,
       native_unprintable_fragment_count: fragments.length,
       native_unprintable_reasons: reasonCounts,

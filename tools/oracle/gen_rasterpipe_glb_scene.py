@@ -3,8 +3,7 @@
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_glb_scene.py
 
-Runs the unchanged run() of upstream ec3df716 with synthetic input, as a standard installation without
-rasterio does (see gen_rasterpipe_glb.py: the import fails as if the package was not installed). The
+Runs the unchanged run() of upstream e31d78c8 with synthetic input and the default (v2) mesh kernel. The
 export records the scene, and the bytes that trimesh's own export gives with the same arguments, instead
 of writing a file. Writes tests/fixtures/rasterpipe/glb_scene/:
   cases.json  "cases": for each case the context, whether a GLB is exported, the warnings, color_contours,
@@ -17,7 +16,6 @@ from __future__ import annotations
 
 import hashlib
 import os
-import sys
 from typing import Any
 from unittest import mock
 
@@ -40,16 +38,6 @@ def ref(a: np.ndarray) -> dict[str, Any]:
     key = array_digest(stored)[:16]
     arrays.setdefault(key, np.array(stored))
     return {"array": key, "dtype": a.dtype.str}
-
-
-class WithoutRasterio:
-    """An import finder that hides rasterio from another finder."""
-
-    def __init__(self, finder: Any) -> None:
-        self.finder = finder
-
-    def find_spec(self, name: str, path: Any = None, target: Any = None) -> Any:
-        return None if name.split(".")[0] == "rasterio" else self.finder.find_spec(name, path, target)
 
 
 def visual(mesh: trimesh.Trimesh) -> dict[str, Any]:
@@ -160,11 +148,6 @@ def postprocessor_cases() -> list[dict[str, Any]]:
 
 
 def main() -> None:
-    glb._V2_IMPORT_OK = glb._V2_IMPORT_ERROR = None
-    glb._V2_REQUESTED_UNAVAILABLE_LOGGED = False
-    glb._get_v2_mesh_kernel_modules.cache_clear()
-    modules = {k: v for k, v in sys.modules.items() if k.split(".")[0] != "rasterio"}
-    finders = [WithoutRasterio(finder) for finder in sys.meta_path]
     environment = {k: v for k, v in os.environ.items() if k != "LUMINA_GLB_KERNEL"}
 
     warnings: list[dict[str, Any]] = []
@@ -184,7 +167,6 @@ def main() -> None:
 
     cases = []
     with mock.patch.dict(os.environ, environment, clear=True), \
-         mock.patch.dict(sys.modules, modules, clear=True), mock.patch.object(sys, "meta_path", finders), \
          mock.patch.object(trimesh.Scene, "export", export), mock.patch.object(glb._log, "warning", warning):
         for name, ctx in inputs():
             warnings.clear()
@@ -226,7 +208,7 @@ def main() -> None:
 
     save_npz(OUT / "arrays.npz", **arrays)
     save_json(OUT / "cases.json", {"cases": cases, "postprocessor": postprocessor_cases()})
-    write_manifest(OUT, source="Upstream ec3df716 results for synthetic input (formulas and a fixed seed)",
+    write_manifest(OUT, source="Upstream e31d78c8 results for synthetic input (formulas and a fixed seed)",
                    license="AGPL-3.0-only")
     for case in cases:
         print(case["name"], "exported:", case["exported"], "geometry:", len(case.get("geometry", [])),

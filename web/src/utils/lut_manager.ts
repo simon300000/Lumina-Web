@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) utils/lut_manager.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) utils/lut_manager.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // LUT discovery and loading. The library is in `engine/user_files.ts` with the original layout: `lut-preset/`,
@@ -536,7 +536,21 @@ export class LUTManager {
       }
     }
     if (extension === ".json") return this.inferColorModeFromJson(filePath);
-    return this.inferColorModeByName(displayName, filePath);
+    const mode = this.inferColorModeByName(displayName, filePath);
+    if (extension !== ".npy" || !mode.startsWith("4-Color")) return mode;
+    try {
+      const samples = npLoad(await readNativeFile(filePath));
+      return samples instanceof NpzFile ? mode : this.colorModeOfNpySamples(mode, sizeOf(samples));
+    } catch (error) {
+      rethrowSiteErrors(error);
+      return mode; // Missing or unreadable file.
+    }
+  }
+
+  /** A .npy file named like a 4-colour LUT but with 1296 colours is a 6-colour LUT. */
+  private static colorModeOfNpySamples(mode: string, size: number): string {
+    if (!mode.startsWith("4-Color") || size !== 1296 * 3) return mode;
+    return mode.includes("RYBW") ? "6-Color (RYBWGK 1296)" : "6-Color (CMYWGK 1296)";
   }
 
   private static async inferColorModeFromJson(filePath: string): Promise<string> {
@@ -616,8 +630,8 @@ export class LUTManager {
   }
 
   /**
-   * `infer_color_mode()` without reading a file. infer_default_metadata() is synchronous upstream and reads JSON
-   * files, so it cannot be used for them here; those calls pass the colour mode or come from .npy and .npz paths.
+   * `infer_color_mode()` without reading a file. infer_default_metadata() is synchronous upstream and reads .json
+   * and .npy files. Here those calls pass the colour mode or use inferDefaultMetadataAsync().
    */
   private static inferColorModeByNameSync(displayName: string, filePath: string): string {
     const extension = extensionOf(filePath).toLowerCase();
@@ -1678,7 +1692,8 @@ export class LUTManager {
               rgb = { ...rgb, shape: [size / 3, 3] } as NpyArray;
             }
             const count = lengthOf(rgb);
-            const metadata = this.inferDefaultMetadata(finalName, uploadedFile.name, count);
+            const mode = this.colorModeOfNpySamples(this.inferColorModeByName(finalName, uploadedFile.name), sizeOf(rgb));
+            const metadata = this.inferDefaultMetadata(finalName, uploadedFile.name, count, mode);
             const stacks: NpyArray = { dtype: "int32", shape: [count, 0], data: new Int32Array(0) };
             await this.saveKeyedJson(destPath, rgb, stacks, metadata);
           } catch (error) {

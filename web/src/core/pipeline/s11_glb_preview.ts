@@ -1,27 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s11_glb_preview.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s11_glb_preview.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// The segmented GLB, as a standard installation builds it: without rasterio, every mesh uses the Shapely v1
-// kernel. The GLB is written to temporary storage; `glb_path` is its storage path.
+// The GLB of the finished cloisonné parts, or the segmented GLB. Its meshes come from the v2 kernel (trace_mask of
+// lumina-kernels, here lib/trace_mask.ts, and the Manifold WASM); a colour that fails there uses the Shapely v1 kernel.
+// The GLB is written to temporary storage; `glb_path` is its storage path.
 // The material-archive branch of generate_segmented_glb (material_matrix) is used by the preview cache of the
-// converter routes; run() never passes one. Not ported: generate_realtime_glb with _create_preview_mesh, the v2
-// kernel (rasterio and manifold3d), and the timings that upstream writes to the cache.
+// converter routes; run() never passes one. Not ported: generate_realtime_glb with _create_preview_mesh, the
+// workshop forms, and the timings that upstream writes to the cache.
 
 import { getLogger } from "../../api/structured_logging";
 import { PrinterConfig } from "../../config/printer_config";
 import {
-  AttributeError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
+  AttributeError, KeyError, MemoryError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
 } from "../../engine/errors";
 import { pyFloatValue, pyIntNumber } from "../../lib/py_builtins";
 import { argsort, negative, unique } from "../../lib/np_sort";
 import { writeFile, fileExists } from "../../engine/storage";
 import { basenameWithoutExtension } from "../../lib/python_path";
+import { Image } from "../../lib/pillow_image";
 import { PBRMaterial, Scene, TextureVisuals, Trimesh } from "../../lib/trimesh";
 import { type GltfBufferItems, type GltfTree, exportSceneGlb } from "../../lib/trimesh_gltf";
 import {
-  applyTransform, concatenate, extrudePolygon, removeUnreferencedVertices, updateFaces,
+  applyTransform, concatenate, extrudePolygon, faceNormals, removeUnreferencedVertices, updateFaces,
 } from "../../lib/trimesh_ops";
+import { traceMask } from "../../lib/trace_mask";
 import type { ImageArray } from "../../lib/types";
 import { initEarcut } from "../../wasm/earcut";
 import { initImageCodec } from "../../wasm/imagecodec";
@@ -29,6 +32,9 @@ import { type Geometry, MultiPolygon, Polygon, box, initGeos, unionAll } from ".
 import {
   CHAIN_APPROX_SIMPLE, INTER_NEAREST, RETR_EXTERNAL, type OpenCV, loadOpenCV,
 } from "../../wasm/opencv";
+import { CrossSection, type Manifold, extrudeContours, initManifold } from "../../wasm/manifold";
+import type { CloisonneDesign } from "../cloisonne";
+import { paintPoly } from "../cloisonne_geometry";
 import { generatePreviewFilename } from "../naming";
 import { resolveLayerHeightMm } from "../print_layers";
 import { checkTaskCancelled } from "../task_cancellation";
@@ -201,48 +207,143 @@ export function mergeLowFrequencyColors(
   return merged;
 }
 
-/**
- * The kernel that is requested, which is part of cache keys. It is not the one that is used: a standard
- * installation has no rasterio and uses shapely_v1. The browser has no LUMINA_GLB_KERNEL setting.
- */
-export function resolveKernelChoice(): "rasterio_manifold3d" {
-  return "rasterio_manifold3d";
+/** The requested kernel, which is part of cache keys. The browser has no LUMINA_GLB_KERNEL setting. */
+export function resolveKernelChoice(): "native_v2" {
+  return "native_v2";
 }
 
 // ---------------------------------------------------------------- meshes
 
-/** Upstream logs these once per process, at the first mesh, when rasterio cannot be imported. */
-let kernelWarningsLogged = false;
+/** Loads what the mesh kernels need: Manifold for v2, GEOS and earcut for v1. A stopped Manifold is loaded again. */
+const initGlbKernels = () => Promise.all([initGeos(), initEarcut(), initManifold()]);
 
-function logKernelFallback(): void {
-  if (kernelWarningsLogged) return;
-  kernelWarningsLogged = true;
-  log.warning("GLB kernel v2 unavailable, will fall back to shapely_v1", {
-    event: "glb_kernel_v2_unavailable",
-    error_type: "ModuleNotFoundError",
-    error_message: "No module named 'rasterio'",
+const isError = (error: unknown): error is Error => error instanceof Error;
+
+/** The mesh of a solid, with float64 vertices. */
+function solidMesh(solid: Manifold): { vertices: Float64Array; faces: Uint32Array } {
+  const { vertProperties, numProp, triVerts } = solid.toMesh();
+  if (numProp === 3) return { vertices: Float64Array.from(vertProperties), faces: triVerts };
+  const vertices = new Float64Array((vertProperties.length / numProp) * 3);
+  for (let i = 0; i < vertices.length; i++) vertices[i] = vertProperties[Math.floor(i / 3) * numProp + (i % 3)]!;
+  return { vertices, faces: triVerts };
+}
+
+/** The regions as one solid: CrossSection.compose of their EvenOdd sections, extruded. Null when it is empty. */
+function extrudeTogether(components: readonly Float64Array[][], height: number) {
+  const sections: CrossSection[] = [];
+  let solid: Manifold | null = null;
+  try {
+    for (const contours of components) sections.push(new CrossSection(contours, "EvenOdd"));
+    if (sections.length > 1) sections.push(CrossSection.compose(sections));
+    solid = sections.at(-1)!.extrude(height);
+    return solid.isEmpty() ? null : solidMesh(solid);
+  } finally {
+    solid?.delete();
+    for (const section of sections) section.delete();
+  }
+}
+
+/**
+ * `_build_color_extruded_mesh_v2` without face colours: the 4-connected regions of the nonzero pixels, extruded from 0 to
+ * `totalLayers` with Manifold, vertices sorted by x, y, z. Null for an empty mask, and when a region fails, so that the
+ * caller can build the whole colour with another kernel. Call initManifold() first. Upstream's
+ * component_compose_chunk_size is not ported: its caller extrudes one polygon, which is one region.
+ */
+export function buildColorExtrudedMeshV2(
+  mask: ArrayLike<number>, width: number, height: number, totalLayers: number,
+): Trimesh | null {
+  // A section closes each ring itself, so the repeated last point is left out.
+  const components = traceMask(mask, width, height, true).map((rings) => rings.map((ring) => ring.subarray(0, -2)));
+  if (components.length === 0) return null;
+  let data: { vertices: Float64Array; faces: Uint32Array } | null = null;
+  let failure: Error | null = null;
+  try {
+    data = extrudeTogether(components, totalLayers);
+  } catch (error) {
+    if (!isError(error)) throw error;
+    failure = error;
+  }
+  if (data === null) {
+    const fail = (message: string, index: number, type: string, text: string): null => {
+      log.warning(message, {
+        event: "glb_kernel_v2_no_manifolds", components: components.length, failed_component_index: index,
+        error_type: type, error_message: text.slice(0, 200), fallback_kernel: "shapely_v1",
+      });
+      return null;
+    };
+    const vertices: number[] = [];
+    const faces: number[] = [];
+    for (const [index, contours] of components.entries()) {
+      let solid: Manifold | null = null;
+      try {
+        // After a failed allocation Manifold has stopped (see wasm/manifold.ts), also for the other colours of this GLB,
+        // which v1 then builds. This keeps the reason for the log.
+        if (failure instanceof MemoryError) throw failure;
+        solid = extrudeContours(contours, "EvenOdd", totalLayers);
+        if (solid.isEmpty()) {
+          return fail("v2 kernel produced empty manifold for non-empty component", index, "EmptyManifold",
+            "CrossSection.extrude returned an empty Manifold");
+        }
+        // Manifold.compose: the solids side by side, without a boolean.
+        const part = solidMesh(solid);
+        const offset = vertices.length / 3;
+        for (const value of part.vertices) vertices.push(value);
+        for (const value of part.faces) faces.push(value + offset);
+      } catch (error) {
+        if (!isError(error)) throw error;
+        return fail("v2 kernel per-component extrude failed, aborting color", index, error.name, error.message);
+      } finally {
+        solid?.delete();
+      }
+    }
+    data = { vertices: Float64Array.from(vertices), faces: Uint32Array.from(faces) };
+  }
+  if (data.vertices.length === 0 || data.faces.length === 0) return null;
+  return sortMeshVerticesSpatially(data.vertices, data.faces);
+}
+
+/** `_sort_mesh_vertices_spatially_for_gzip`: vertices in np.lexsort((z, y, x)) order (stable), faces renumbered. */
+function sortMeshVerticesSpatially(vertices: Float64Array, faces: Uint32Array): Trimesh {
+  const order = Uint32Array.from({ length: vertices.length / 3 }, (_, i) => i).sort((a, b) =>
+    vertices[3 * a]! - vertices[3 * b]! || vertices[3 * a + 1]! - vertices[3 * b + 1]!
+    || vertices[3 * a + 2]! - vertices[3 * b + 2]! || a - b);
+  const inverse = new Uint32Array(order.length);
+  const sorted = new Float64Array(vertices.length);
+  order.forEach((from, to) => {
+    inverse[from] = to;
+    sorted.set(vertices.subarray(3 * from, 3 * from + 3), 3 * to);
   });
-  log.warning("LUMINA_GLB_KERNEL=v2 requested but unavailable, using shapely_v1", {
-    event: "glb_kernel_v2_requested_unavailable",
-    import_error: "ModuleNotFoundError: No module named 'rasterio'",
-    error_type: "ImportError",
-    fallback_kernel: "shapely_v1",
-  });
+  return new Trimesh(sorted, faces.map((index) => inverse[index]!));
 }
 
 const isExtrusionError = (error: unknown): boolean =>
   !(error instanceof NotPortedError) && [ValueError, PyTypeError, RuntimeError, AttributeError].some((type) => error instanceof type);
 
 /**
- * `_build_color_extruded_mesh` of a standard installation (the Shapely v1 kernel): the pixel polygons of the
- * nonzero pixels, extruded from 0 to `totalLayers`, with one colour on every face. Null for an empty mask.
- * `height` is the image height; Y points up. Call initGeos() and initEarcut() first.
+ * `_build_color_extruded_mesh`: the nonzero pixels extruded from 0 to `totalLayers`, with one colour on every face, by the
+ * v2 kernel or, when that fails, by v1. Null for an empty mask. `height` is the image height; Y points up. Call initGeos(),
+ * initEarcut() and initManifold() first.
  */
 export function buildColorExtrudedMesh(
   mask: ImageArray, height: number, totalLayers: number, rgba: readonly number[],
 ): Trimesh | null {
-  logKernelFallback();
   if (!mask.data.some((value) => value !== 0)) return null;
+  const mesh = buildColorExtrudedMeshV2(mask.data, mask.width, mask.height, totalLayers);
+  if (mesh !== null) {
+    mesh.visual.faceColors = [...rgba];
+    return mesh;
+  }
+  log.warning("GLB kernel v2 returned None on non-empty mask, falling back to shapely_v1", {
+    event: "glb_kernel_v2_runtime_fallback", mask_pixels: mask.data.reduce((n: number, v: number) => n + (v ? 1 : 0), 0),
+    mask_shape: [mask.height, mask.width], fallback_kernel: "shapely_v1",
+  });
+  return buildColorExtrudedMeshShapelyV1(mask, height, totalLayers, rgba);
+}
+
+/** `_build_color_extruded_mesh_shapely_v1`: the pixel polygons, extruded one by one with earcut. */
+export function buildColorExtrudedMeshShapelyV1(
+  mask: ImageArray, height: number, totalLayers: number, rgba: readonly number[],
+): Trimesh | null {
   const polygons = colorRegionPolygons(mask, height);
   if (polygons.length === 0) return null;
   const meshes: Trimesh[] = [];
@@ -648,19 +749,26 @@ function uniqueCodes(values: Uint32Array): { codes: number[]; inverse: Uint32Arr
   return { codes: [...codes], inverse, counts };
 }
 
+export interface SegmentedGlbOptions {
+  maxMeshes?: number;
+  /** The outline of a batch preview, in preview coordinates. */
+  outlineMesh?: Trimesh | null;
+  /** The real backing of a batch preview, in place of a plate from the mask. */
+  backingPart?: Trimesh | null;
+  totalLayers?: number;
+}
+
 /**
  * `generate_segmented_glb` up to the export: one mesh per colour (rare colours merged first), the backing
  * plate, the outline of a batch preview, and an invisible rectangle of the canvas. Writes
  * `cache.color_contours`. Null where upstream returns None without exporting. A material-archive cache with a
  * material matrix gets one appearance mesh (by relief identity) and one mesh per lower physical layer instead of
- * the colour meshes. Call initGeos() and initEarcut() first.
+ * the colour meshes. Call initGeos(), initEarcut() and initManifold() first.
  */
 export function buildSegmentedGlbScene(
   cv: OpenCV,
   cache: SegmentedGlbCache,
-  { maxMeshes = 128, outlineMesh = null, totalLayers = 25 }: {
-    maxMeshes?: number; outlineMesh?: Trimesh | null; totalLayers?: number;
-  } = {},
+  { maxMeshes = 128, outlineMesh = null, backingPart = null, totalLayers = 25 }: SegmentedGlbOptions = {},
 ): SegmentedGlbScene | null {
   checkTaskCancelled();
   // Either array form (see toImage): S02 hands mask_solid on as { dtype, shape, data }, P03 as an ImageArray.
@@ -810,14 +918,17 @@ export function buildSegmentedGlbScene(
 
     // 4.5 The backing plate.
     checkTaskCancelled();
-    const backingSource = backing ?? solid;
-    const plate = buildColorExtrudedMesh(backingSource, height, 1, [245, 245, 245, 255]);
-    if (plate === null) {
-      log.warning("Backing plate skipped: mask extrusion returned no mesh");
+    if (backingPart !== null) {
+      scene.addGeometry(backingPart, null, "backing_plate");
     } else {
-      const mesh = applyTransform(plate, scale);
-      mesh.visual.faceColors = [245, 245, 245, 255];
-      scene.addGeometry(mesh, null, "backing_plate");
+      const plate = buildColorExtrudedMesh(backing ?? solid, height, 1, [245, 245, 245, 255]);
+      if (plate === null) {
+        log.warning("Backing plate skipped: mask extrusion returned no mesh");
+      } else {
+        const mesh = applyTransform(plate, scale);
+        mesh.visual.faceColors = [245, 245, 245, 255];
+        scene.addGeometry(mesh, null, "backing_plate");
+      }
     }
     if (outlineMesh !== null) scene.addGeometry(outlineMesh, "Outline", "Outline");
 
@@ -842,15 +953,14 @@ export function buildSegmentedGlbScene(
 export async function generateSegmentedGlb(
   cv: OpenCV,
   cache: SegmentedGlbCache,
-  options: { maxMeshes?: number; outlineMesh?: Trimesh | null; totalLayers?: number } = {},
+  options: SegmentedGlbOptions = {},
 ): Promise<string | null> {
+  await initGlbKernels();
   const built = buildSegmentedGlbScene(cv, cache, options);
   if (built === null) return null;
   const { scene } = built;
   try {
     checkTaskCancelled();
-    // Upstream passes the postprocessor for the requested kernels "rasterio_manifold3d" and "auto", which
-    // is always the case here (see resolveKernelChoice).
     const data = exportSceneGlb(scene, { bufferPostprocessor: sortTriangleIndexBuffersForGzip });
     checkTaskCancelled();
     const path = await writeFile(data, ".glb");
@@ -911,6 +1021,162 @@ export async function generateEmptyBedGlb(
   }
 }
 
+// ---------------------------------------------------------------- cloisonné
+
+/** The keys of the pipeline context that the preview of the cloisonné parts reads. */
+export interface CloisonnePreviewContext {
+  scene: Scene;
+  cloisonne_design?: CloisonneDesign | null;
+  cloisonne_fill_mode?: string;
+  /** Row-major 4x4 matrix from the print bed to the artwork, from S09. */
+  cloisonne_bed_to_artwork?: readonly number[];
+  matched_rgb?: ImageArray;
+  pixel_scale?: number;
+}
+
+/** The unlit side of the artwork texture: a white texel, which leaves the colour of the filament. */
+const ENAMEL_SIDE_U = 0.5;
+
+/** `_apply_enamel_preview`: the matched enamel on the printed faces, and the filament on their edges. */
+function enamelPreview(cv: OpenCV, ctx: CloisonnePreviewContext): Map<string, Trimesh> {
+  const replacements = new Map<string, Trimesh>();
+  const { cloisonne_design: design, matched_rgb: matched, pixel_scale: pitch } = ctx;
+  if (!design || !matched || matched.channels !== 3 || matched.data.length === 0) return replacements;
+  if (pitch === undefined || !Number.isFinite(pitch) || pitch <= 0) return replacements;
+  const enamel = [...ctx.scene.geometry].filter(([, mesh]) => mesh.metadata.lumina_print_role === "optical_enamel");
+  if (enamel.length === 0) return replacements;
+
+  const { height, width } = matched;
+  // One shared texture. The last white texel multiplies the original filament colour on sidewalls and
+  // undersides. The artwork is padded at the seam.
+  const rows = height + 3;
+  const atlas = new Uint8Array(rows * width * 3).fill(255);
+  atlas.set(matched.data);
+  if (!design.pixelRecipes) {
+    const labels = { data: new Int32Array(height * width), height, width };
+    design.fills.forEach((cell, index) => paintPoly(cv, cell.footprint, labels, index + 1, [0, height * pitch], pitch));
+    labels.data.forEach((label, index) => {
+      if (label > 0) atlas.set(design.fills[label - 1].rgb, index * 3);
+    });
+  }
+  atlas.copyWithin(height * width * 3, (height - 1) * width * 3, height * width * 3);
+  const material = new PBRMaterial({
+    name: "Enamel", baseColorTexture: Image.fromArray({ data: atlas, height: rows, width, channels: 3 }),
+    metallicFactor: 0, roughnessFactor: 0.65,
+  });
+  const m = ctx.cloisonne_bed_to_artwork ?? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  for (const [name, mesh] of enamel) {
+    const normals = faceNormals(mesh);
+    const isTop = Uint8Array.from({ length: mesh.faceCount }, (_, face) => (normals[face * 3 + 2] > 0.9999 ? 1 : 0));
+    if (!isTop.includes(1)) continue;
+    // Split vertex UVs at the top/side seam without moving a triangle.
+    const { faces, vertexIds, mapped } = splitVertices(mesh, isTop);
+    const count = vertexIds.length;
+    const vertices = new Float64Array(count * 3);
+    const uv = new Float64Array(count * 2);
+    const colors = new Uint8Array(count * 4);
+    const filament = mesh.visual.vertexColors;
+    for (let index = 0; index < count; index++) {
+      const from = vertexIds[index];
+      const [x, y, z] = [mesh.vertices[from * 3], mesh.vertices[from * 3 + 1], mesh.vertices[from * 3 + 2]];
+      vertices.set([x, y, z], index * 3);
+      if (mapped[index]) {
+        uv[index * 2] = (m[0] * x + m[1] * y + m[2] * z + m[3]) / (pitch * width);
+        uv[index * 2 + 1] = ((m[4] * x + m[5] * y + m[6] * z + m[7]) / pitch + rows - height) / rows;
+        colors.fill(255, index * 4, index * 4 + 4);
+      } else {
+        uv[index * 2] = ENAMEL_SIDE_U;
+        uv[index * 2 + 1] = 1 / rows;
+        colors.set(filament.subarray(from * 4, from * 4 + 4), index * 4);
+      }
+    }
+    const preview = new Trimesh(vertices, faces, mesh.metadata);
+    preview.visual = new TextureVisuals(material, uv, colors);
+    replacements.set(name, preview);
+  }
+  return replacements;
+}
+
+/**
+ * `trimesh.visual.texture.unmerge_faces()` with one flag for each face: a vertex of faces with both flags becomes two.
+ * Gives the new faces, and the old vertex and the flag of each new vertex.
+ */
+function splitVertices(mesh: Trimesh, flags: Uint8Array): {
+  faces: Uint32Array; vertexIds: Int32Array; mapped: Uint8Array;
+} {
+  const { faces, vertexCount } = mesh;
+  // np.unique sorts the pairs by flag, then by vertex.
+  const position = new Int32Array(vertexCount * 2).fill(-1);
+  for (let corner = 0; corner < faces.length; corner++) {
+    position[flags[Math.floor(corner / 3)] * vertexCount + faces[corner]] = 0;
+  }
+  const pairs: number[] = [];
+  position.forEach((used, pair) => {
+    if (used === 0) position[pair] = pairs.push(pair) - 1;
+  });
+  // Upstream's argsort is not stable, which decides the order of the two vertices at a seam.
+  const order = argsort(Int32Array.from(pairs, (pair) => pair % vertexCount));
+  const remap = new Int32Array(order.length);
+  order.forEach((pair, index) => {
+    remap[pair] = index;
+  });
+  return {
+    faces: Uint32Array.from(faces, (vertex, corner) =>
+      remap[position[flags[Math.floor(corner / 3)] * vertexCount + vertex]]),
+    vertexIds: Int32Array.from(order, (pair) => pairs[pair] % vertexCount),
+    mapped: Uint8Array.from(order, (pair) => (pairs[pair] >= vertexCount ? 1 : 0)),
+  };
+}
+
+const WIRE_ROLES: readonly unknown[] = ["wire", "empty_lineart_wire", "custom_empty_wire", "custom_flat_wire"];
+
+/**
+ * `_cloisonne_preview_scene`: the parts of the print with materials for the 3D preview. The scene of the context stays
+ * as it is. The frontend finds the wire by the name of its material (utils/cloisonneWireMaterial.ts).
+ */
+export function cloisonnePreviewScene(cv: OpenCV, ctx: CloisonnePreviewContext): Scene {
+  const { scene } = ctx;
+  const replacements = (ctx.cloisonne_fill_mode ?? "printed") === "printed"
+    ? enamelPreview(cv, ctx) : new Map<string, Trimesh>();
+  for (const [name, mesh] of scene.geometry) {
+    const role = mesh.metadata.lumina_print_role;
+    if (role === "flat_enamel" && mesh.faces.length > 0) {
+      const flat = mesh.copy();
+      flat.visual = new TextureVisuals(new PBRMaterial({
+        name: "FlatEnamel", baseColorFactor: mesh.visual.faceColors.subarray(0, 4), metallicFactor: 0,
+        roughnessFactor: 0.65,
+      }));
+      replacements.set(name, flat);
+    } else if (WIRE_ROLES.includes(role)) {
+      // Independent face corners keep the crown, shoulder and sidewall normals distinct.
+      const { faces, vertices } = mesh;
+      const corners = new Float64Array(faces.length * 3);
+      const normals = new Float64Array(faces.length * 3);
+      const ofFaces = faceNormals(mesh);
+      for (let corner = 0; corner < faces.length; corner++) {
+        const face = Math.floor(corner / 3);
+        for (let axis = 0; axis < 3; axis++) {
+          corners[corner * 3 + axis] = vertices[faces[corner] * 3 + axis];
+          normals[corner * 3 + axis] = ofFaces[face * 3 + axis];
+        }
+      }
+      const wire = new Trimesh(corners, Uint32Array.from(faces, (_, corner) => corner), { ...mesh.metadata });
+      wire.vertexNormals = normals;
+      wire.visual = new TextureVisuals(new PBRMaterial({
+        name: "CloisonneWireGold", baseColorFactor: [0.91, 0.74, 0.35, 1.0], metallicFactor: 0.88,
+        roughnessFactor: 0.25,
+      }));
+      replacements.set(name, wire);
+    }
+  }
+  if (replacements.size === 0) return scene;
+  const preview = new Scene();
+  Object.assign(preview.metadata, scene.metadata);
+  for (const [name, mesh] of scene.geometry) preview.geometry.set(name, replacements.get(name) ?? mesh);
+  for (const [node, name] of scene.nodes) preview.nodes.set(node, name);
+  return preview;
+}
+
 // ---------------------------------------------------------------- stage
 
 /** The S11 keys of the pipeline context. */
@@ -929,23 +1195,38 @@ export interface GlbPreviewContext extends Record<string, unknown> {
   quantize_colors?: unknown;
   batch_preview?: boolean;
   preview_outline_mesh?: Trimesh | null;
+  /** The separate backing that belongs to the outline, from S08. */
+  preview_backing_mesh?: Trimesh | null;
   progress?: ((fraction: number, message: string) => void) | null;
+  /** From S07: the keys of CloisonnePreviewContext are also read. */
+  cloisonne_parts_built?: boolean;
   // Results
   /** The storage path of the GLB, or null. */
   glb_path?: string | null;
-  /** Web only: the name that upstream gives the file of `glb_path`, `{image name}_Preview_{time}.glb`. */
+  /**
+   * Web only: the name that upstream gives the file of `glb_path`: `{image name}_Preview_{time}.glb` or
+   * `cloisonne_{id}.glb`.
+   */
   glb_filename?: string;
   _hifi_timings?: Record<string, unknown>;
 }
 
 /**
- * S11: the segmented GLB preview. An existing `preview_glb_path` in temporary storage is reused. Otherwise
+ * S11: the preview of the finished cloisonné parts, or the segmented GLB preview. An existing `preview_glb_path` in temporary storage is reused. Otherwise
  * the GLB is built and written to temporary storage, and `glb_path` is its path; it is null where upstream
  * returns None (no solid pixels, no meshes, or a handled error).
  */
 export async function run(ctx: GlbPreviewContext, { cv }: { cv?: OpenCV } = {}): Promise<GlbPreviewContext> {
   const start = performance.now();
   const timings = (): Record<string, unknown> => (ctx._hifi_timings ??= {});
+  if (ctx.cloisonne_parts_built) {
+    const [opencv] = await Promise.all([cv ?? loadOpenCV(), initImageCodec()]);
+    const scene = cloisonnePreviewScene(opencv, ctx as unknown as CloisonnePreviewContext);
+    ctx.glb_path = await writeFile(exportSceneGlb(scene), ".glb");
+    ctx.glb_filename = `cloisonne_${crypto.randomUUID().replaceAll("-", "")}.glb`;
+    timings().glb_preview_s = (performance.now() - start) / 1000;
+    return ctx;
+  }
   const reusable = ctx.preview_glb_path;
   if (typeof reusable === "string" && await fileExists(reusable)) {
     ctx.progress?.(0.90, "复用 3D 预览中... | Reusing 3D preview...");
@@ -955,7 +1236,7 @@ export async function run(ctx: GlbPreviewContext, { cv }: { cv?: OpenCV } = {}):
     log.debug(`glb_preview reused: ${seconds.toFixed(3)}s`);
     return ctx;
   }
-  const { cache, options } = await previewCache(ctx);
+  const { cache, options } = previewCache(ctx);
   const filename = generatePreviewFilename(basenameWithoutExtension(ctx.image_path));
   const path = await generateSegmentedGlb(cv ?? await loadOpenCV(), cache, options);
   ctx.glb_path = path;
@@ -968,14 +1249,15 @@ export async function run(ctx: GlbPreviewContext, { cv }: { cv?: OpenCV } = {}):
 
 /** What run() does before the export: the preview cache of the context, and its scene. */
 export async function buildGlbPreviewScene(ctx: GlbPreviewContext, cv?: OpenCV): Promise<SegmentedGlbScene | null> {
-  const { cache, options } = await previewCache(ctx);
+  const { cache, options } = previewCache(ctx);
+  await initGlbKernels();
   return buildSegmentedGlbScene(cv ?? await loadOpenCV(), cache, options);
 }
 
-/** The cache and options that run() passes to generate_segmented_glb. Loads GEOS and earcut. */
-async function previewCache(ctx: GlbPreviewContext): Promise<{
-  cache: SegmentedGlbCache & Record<string, unknown>; options: { outlineMesh?: Trimesh | null; totalLayers?: number };
-}> {
+/** The cache and options that run() passes to generate_segmented_glb. */
+function previewCache(ctx: GlbPreviewContext): {
+  cache: SegmentedGlbCache & Record<string, unknown>; options: SegmentedGlbOptions;
+} {
   for (const key of ["matched_rgb", "mask_solid", "pixel_scale", "image_path"]) {
     if (!(key in ctx)) throw new KeyError(key);
   }
@@ -1000,11 +1282,13 @@ async function previewCache(ctx: GlbPreviewContext): Promise<{
     }
     if (budget > 128) cache.glb_max_meshes = budget;
   }
-  let options: { outlineMesh?: Trimesh | null; totalLayers?: number } = {};
+  let options: SegmentedGlbOptions = {};
   if (ctx.batch_preview) {
     if (!("total_layers" in ctx)) throw new KeyError("total_layers");
-    options = { outlineMesh: ctx.preview_outline_mesh ?? null, totalLayers: ctx.total_layers };
+    options = {
+      outlineMesh: ctx.preview_outline_mesh ?? null, backingPart: ctx.preview_backing_mesh ?? null,
+      totalLayers: ctx.total_layers,
+    };
   }
-  await Promise.all([initGeos(), initEarcut()]);
   return { cache, options };
 }

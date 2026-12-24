@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// How the vectorizer worker opens TIFF and WebP files, and which errors it handles
+// How the vectorizer worker opens TIFF, WebP and JPEG files, and which errors it handles
 // (_transcode_for_native_loader in upstream/api/workers/vectorizer_workers.py).
 //
 // The original opens these files by path, so Pillow first uses the plugin for the file extension, and its worker
@@ -12,9 +12,11 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { fileExtension, uploadToTempfile } from "../../src/api/file_bridge";
 import { transcodeForNativeLoader } from "../../src/api/workers/vectorizer_workers";
 import {
-  DecompressionBombError, MemoryError, OSError, PySyntaxError, RuntimeError, UnidentifiedImageError, ValueError,
+  DecompressionBombError, MemoryError, OSError, PySyntaxError, PyTypeError, RuntimeError, StructError,
+  UnidentifiedImageError, ValueError,
 } from "../../src/engine/errors";
 import { initImageCodec, openImageAsync } from "../../src/lib/pillow_open";
+import { jpegPlugin } from "../../src/lib/pillow_jpeg";
 import { tiffPlugin } from "../../src/lib/pillow_tiff";
 
 interface Plugins { plugins: string[]; pillow_heif: boolean }
@@ -38,7 +40,7 @@ afterEach(() => {
 
 describe("files", () => {
   test("the original worker starts without plugins and without HEIF, and uses the extension first", () => {
-    expect(Object.keys(files)).toHaveLength(30);
+    expect(Object.keys(files)).toHaveLength(40);
     for (const [name, file] of Object.entries(files)) {
       expect(file.plugins_at_start, name).toEqual({ plugins: [], pillow_heif: false });
       expect(file.plugins_with_worker_module, name).toEqual({ plugins: [], pillow_heif: false });
@@ -56,6 +58,12 @@ describe("files", () => {
       return;
     }
     await initImageCodec();
+    if (content === "JPEG") {
+      // Opened to read the orientation. This one has none, so the native loader gets the file.
+      expect(png).toBeNull();
+      expect((await openImageAsync(input(content), { extension: fileExtension(name), heif: false })).format).toBe("JPEG");
+      return;
+    }
     expect(opened_by.split(" ")[1]).toBe((await openImageAsync(input(content), { extension: fileExtension(name), heif: false })).format);
     const image = await openImageAsync(png!);
     expect([image.format, image.width, image.height]).toEqual(["PNG", 5, 4]);
@@ -91,6 +99,7 @@ describe("errors", () => {
     await expect(transcodeForNativeLoader(input("TIFF"), ".tif")).rejects.toBe(error);
   });
 
+  // Upstream e31d78c8 also catches SyntaxError here.
   async function failingLoad(error: Error) {
     await initImageCodec();
     const image = await openImageAsync(input("TIFF"));
@@ -99,13 +108,36 @@ describe("errors", () => {
     return transcodeForNativeLoader(input("TIFF"), ".tif");
   }
 
-  test.each(fallback)("decoding: %s uses the original file", async (error) => {
+  test.each([...fallback, new PySyntaxError("syntax")])("decoding: %s uses the original file", async (error) => {
     expect(await failingLoad(error)).toBeNull();
   });
 
-  test.each([...thrown, new PySyntaxError("syntax")])("decoding: %s is not handled", async (error) => {
+  test.each(thrown)("decoding: %s is not handled", async (error) => {
     await expect(failingLoad(error)).rejects.toBe(error);
   });
+
+  test.each([
+    new StructError("s"), new ValueError("v"), new PyTypeError("t"), new PySyntaxError("s"), new OSError("o"),
+    new DecompressionBombError("bomb"),
+  ])("reading the orientation of a JPEG: %s uses the original file", async (error) => {
+    const image = await orientedJpeg();
+    vi.spyOn(image, "getOrientation").mockImplementation(() => { throw error; });
+    expect(await transcodeForNativeLoader(input("JPEG"), ".jpg")).toBeNull();
+  });
+
+  test("reading the orientation of a JPEG: other errors are not handled", async () => {
+    const image = await orientedJpeg();
+    const error = new RuntimeError("runtime");
+    vi.spyOn(image, "getOrientation").mockImplementation(() => { throw error; });
+    await expect(transcodeForNativeLoader(input("JPEG"), ".jpg")).rejects.toBe(error);
+  });
+
+  async function orientedJpeg() {
+    await initImageCodec();
+    const image = await openImageAsync(input("JPEG"));
+    vi.spyOn(jpegPlugin, "open").mockReturnValue(image);
+    return image;
+  }
 
   test("errors after decoding are not handled", async () => {
     await initImageCodec();

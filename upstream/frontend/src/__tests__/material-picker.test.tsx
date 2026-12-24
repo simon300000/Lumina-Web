@@ -15,6 +15,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { SavedMaterialLibraryItem } from "../api/types";
 import MaterialPickerDialog from "../components/ui/MaterialPickerDialog";
+import {
+  loadMaterialSelectionPresets,
+  snapshotMaterialSelection,
+  writeMaterialSelectionPresets,
+} from "../utils/materialSelectionPresets";
 import { useConverterStore } from "../stores/converter";
 import * as communityApi from "../api/community";
 import * as communityAccounts from "../api/contributions";
@@ -123,6 +128,98 @@ function renderPicker(
 
 // Selected names also appear in the pinned strip; look for cards in the grid.
 const cardGrid = () => screen.getByTestId("material-picker-card-grid");
+
+describe("saved material selections", () => {
+  beforeEach(() => localStorage.clear());
+  afterEach(() => localStorage.clear());
+
+  function openPresets() {
+    fireEvent.click(screen.getByRole("button", { name: "耗材组合预设" }));
+  }
+
+  function saveSelection(name: string) {
+    fireEvent.change(screen.getByRole("textbox", { name: "预设名称" }), { target: { value: name } });
+    fireEvent.click(screen.getByRole("button", { name: "保存当前组合" }));
+  }
+
+  it("saves an ordered selection, restores it after remount, and waits for Done to apply it", () => {
+    const selection = [SINGLE_TYPE_MATERIALS[2].directory_name, SINGLE_TYPE_MATERIALS[0].directory_name];
+    const initial = renderPicker({ initialSelected: selection });
+    openPresets();
+    saveSelection("  My palette  ");
+    expect(screen.getByRole("status")).toHaveTextContent("耗材组合已保存");
+    saveSelection("ＭＹ palette");
+    expect(screen.getByRole("alert")).toHaveTextContent("已有同名预设");
+    expect(initial.props.onConfirm).not.toHaveBeenCalled();
+    initial.unmount();
+
+    const { props } = renderPicker();
+    openPresets();
+    expect(screen.getByText("My palette")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "应用预设" }));
+    expect(props.onConfirm).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "完成" }));
+    expect(props.onConfirm).toHaveBeenCalledWith(selection);
+  });
+
+  it("follows a moved profile ID and blocks missing profiles instead of applying a partial selection", () => {
+    const [red, yellow] = SINGLE_TYPE_MATERIALS;
+    const original = new Map([red, yellow].map((item) => [item.directory_name, item]));
+    writeMaterialSelectionPresets([{ name: "Two profiles", materials: snapshotMaterialSelection([...original.keys()], original)! }]);
+    const moved = { ...red, directory_name: "moved-red" };
+    const { props, rerender } = renderPicker({ materials: [moved] });
+    openPresets();
+    expect(screen.getByText(/有 1 个档案不可用/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "应用预设" })).toBeDisabled();
+    expect(props.onConfirm).not.toHaveBeenCalled();
+    rerender(<MaterialPickerDialog {...props} materials={[moved, yellow]} />);
+    fireEvent.click(screen.getByRole("button", { name: "应用预设" }));
+    fireEvent.click(screen.getByRole("button", { name: "完成" }));
+    expect(props.onConfirm).toHaveBeenCalledWith(["moved-red", yellow.directory_name]);
+  });
+
+  it("blocks a moved preset profile that now shares a product with another selected profile", () => {
+    const [red, yellow] = SINGLE_TYPE_MATERIALS;
+    const original = new Map([red, yellow].map((item) => [item.directory_name, item]));
+    writeMaterialSelectionPresets([{ name: "Regrouped profiles", materials: snapshotMaterialSelection([...original.keys()], original)! }]);
+    const yellowGrouped = { ...yellow, material_product_id: "shared-product" };
+    const redMoved = { ...red, directory_name: "moved-red", material_product_id: " shared-product " };
+    const { props, rerender } = renderPicker({ materials: [redMoved, yellowGrouped] });
+    openPresets();
+    expect(screen.getByText(/有 1 个档案不可用/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "应用预设" })).toBeDisabled();
+    expect(props.onConfirm).not.toHaveBeenCalled();
+    rerender(<MaterialPickerDialog {...props} materials={[{ ...redMoved, material_product_id: "other-product" }, yellowGrouped]} />);
+    fireEvent.click(screen.getByRole("button", { name: "应用预设" }));
+    fireEvent.click(screen.getByRole("button", { name: "完成" }));
+    expect(props.onConfirm).toHaveBeenCalledWith(["moved-red", yellow.directory_name]);
+  });
+
+  it("confirms deletion, keeps stored presets on write failure, and does not change the current selection", () => {
+    const dir = SINGLE_TYPE_MATERIALS[0].directory_name;
+    const { props } = renderPicker({ initialSelected: [dir] });
+    openPresets();
+    saveSelection("Keep or remove");
+    fireEvent.click(screen.getByRole("button", { name: "删除预设" }));
+    fireEvent.click(screen.getByRole("button", { name: "保留预设" }));
+    expect(loadMaterialSelectionPresets()).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "删除预设" }));
+    const storage = vi.spyOn(localStorage, "setItem").mockImplementation(() => { throw new Error("quota"); });
+    try {
+      fireEvent.click(screen.getByRole("button", { name: "确认删除预设" }));
+      expect(screen.getByRole("alert")).toHaveTextContent("预设没有更改");
+      expect(loadMaterialSelectionPresets()).toHaveLength(1);
+    } finally {
+      storage.mockRestore();
+    }
+    fireEvent.click(screen.getByRole("button", { name: "确认删除预设" }));
+    expect(loadMaterialSelectionPresets()).toEqual([]);
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(props.onCancel).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "完成" }));
+    expect(props.onConfirm).toHaveBeenCalledWith([dir]);
+  });
+});
 
 describe("MaterialPickerDialog", () => {
   it("sorts through the shared menu and Escape closes only the menu", () => {
@@ -234,12 +331,6 @@ describe("MaterialPickerDialog", () => {
     expect(
       screen.getByTestId("material-picker-brand-sidebar"),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("material-picker-card-grid")).toHaveClass(
-      "md:grid-cols-2",
-    );
-    expect(screen.getByTestId("material-picker-dialog")).toHaveClass(
-      "w-[min(68rem,calc(100vw-3rem))]",
-    );
     expect(screen.getByText("Red PLA")).toBeInTheDocument();
     expect(screen.getByText("Yellow PLA")).toBeInTheDocument();
     expect(screen.getByText("Blue PLA")).toBeInTheDocument();
@@ -369,7 +460,7 @@ describe("MaterialPickerDialog", () => {
     expect(profileChoice).toHaveClass("focus-visible:ring-2");
   });
 
-  it("gives a selected material a subtle whole-card treatment", () => {
+  it("marks an initially selected material card as pressed and distinct", () => {
     renderPicker({
       initialSelected: ["JAYO/red-pla"],
     });
@@ -381,17 +472,13 @@ describe("MaterialPickerDialog", () => {
       .getByText("Yellow PLA")
       .closest('[data-testid="material-picker-product-card"]');
 
-    expect(selectedCard).toHaveClass(
-      "border-blue-300/80",
-      "bg-blue-50/50",
-      "drop-shadow-[0_1px_2px_var(--focus-ring)]",
-    );
-    expect(selectedCard).not.toHaveClass("bg-white/60");
-    expect(unselectedCard).not.toHaveClass(
-      "bg-blue-50/50",
-      "drop-shadow-[0_1px_2px_var(--focus-ring)]",
-    );
-    expect(unselectedCard).toHaveClass("bg-white/60");
+    expect(
+      within(selectedCard as HTMLElement).getByRole("button", { name: "取消选择 Red PLA" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(
+      within(unselectedCard as HTMLElement).getByRole("button", { name: "选择 Yellow PLA" }),
+    ).toHaveAttribute("aria-pressed", "false");
+    expect(selectedCard!.className).not.toBe(unselectedCard!.className);
     expect(selectedCard).not.toHaveClass(
       "material-picker-card-select-effect",
     );
@@ -419,7 +506,7 @@ describe("MaterialPickerDialog", () => {
     expect(card).not.toHaveClass("material-picker-card-select-effect");
   });
 
-  it("uses the same whole-card treatment for a selected author profile", () => {
+  it("marks an initially selected author profile as checked and distinct", () => {
     renderPicker({
       materials: PROFILE_MATERIALS,
       initialSelected: ["JAYO/pla-red-alice"],
@@ -432,17 +519,17 @@ describe("MaterialPickerDialog", () => {
       .getByText("Black PETG")
       .closest('[data-testid="material-picker-product-card"]');
 
-    expect(selectedCard).toHaveClass(
-      "border-blue-300/80",
-      "bg-blue-50/50",
-      "drop-shadow-[0_1px_2px_var(--focus-ring)]",
+    fireEvent.click(
+      within(selectedCard as HTMLElement).getByRole("button", {
+        name: "展开 PLA Basic Red 的档案",
+      }),
     );
-    expect(selectedCard).not.toHaveClass("bg-white/60");
-    expect(unselectedCard).not.toHaveClass(
-      "bg-blue-50/50",
-      "drop-shadow-[0_1px_2px_var(--focus-ring)]",
-    );
-    expect(unselectedCard).toHaveClass("bg-white/60");
+    expect(
+      within(selectedCard as HTMLElement).getByRole("radio", {
+        name: "选择 PLA Basic Red（Alice）档案",
+      }),
+    ).toHaveAttribute("aria-checked", "true");
+    expect(selectedCard!.className).not.toBe(unselectedCard!.className);
     expect(selectedCard).not.toHaveClass(
       "material-picker-card-select-effect",
     );
@@ -497,15 +584,6 @@ describe("MaterialPickerDialog", () => {
       ]),
     );
     expect(screen.queryByText("更多品牌")).not.toBeInTheDocument();
-  });
-
-  it("leaves visible spacing between adjacent brand states", () => {
-    renderPicker();
-
-    const [firstBrandOption] = screen.getAllByTestId(
-      "material-picker-brand-option",
-    );
-    expect(firstBrandOption.parentElement).toHaveClass("space-y-1");
   });
 
   it("keeps brand focus feedback inside the row and keyboard-only", () => {
@@ -865,6 +943,60 @@ describe("MaterialPickerDialog", () => {
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "重试" }));
     expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  it("hides anonymous contributor placeholders and renders real contributors without native title", () => {
+    renderPicker({
+      materials: [
+        {
+          directory_name: "bambu/palette-white-anon",
+          material_name: "调色盘 白色",
+          brand: "Bambu Lab",
+          material_type: "PLA",
+          material_product_id: "bambu-pla-palette-white",
+          contributor_name: "原作者未留署名",
+          display: {
+            brand: "Bambu Lab",
+            material_name: "调色盘 白色",
+            material_type: "PLA",
+            series: "Palette",
+            color_code: "18100",
+            contributor_name: "Lumina 用户",
+            author: "Anonymous",
+          },
+          estimated_rgb: [182, 193, 204],
+          layer_height_mm: 0.08,
+          material_file_url: null,
+        },
+        {
+          directory_name: "bambu/palette-cyan-real",
+          material_name: "调色盘 青色",
+          brand: "Bambu Lab",
+          material_type: "PLA",
+          material_product_id: "bambu-pla-palette-cyan",
+          contributor_name: "w27***44",
+          display: {
+            brand: "Bambu Lab",
+            material_name: "调色盘 青色",
+            material_type: "PLA",
+            series: "Palette",
+            color_code: "18600",
+            contributor_name: "w27***44",
+          },
+          estimated_rgb: [9, 112, 208],
+          layer_height_mm: 0.08,
+          material_file_url: null,
+        },
+      ],
+    });
+
+    expect(screen.queryByText("原作者未留署名")).not.toBeInTheDocument();
+    expect(screen.queryByText("Lumina 用户")).not.toBeInTheDocument();
+    expect(screen.queryByText("Anonymous")).not.toBeInTheDocument();
+
+    const realContributor = screen.getByText("w27***44");
+    expect(realContributor).toBeInTheDocument();
+    expect(realContributor).not.toHaveAttribute("title");
   });
 });
 

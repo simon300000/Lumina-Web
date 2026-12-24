@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/schemas/system.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/schemas/system.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import * as t from "../../engine/schema";
@@ -86,6 +86,7 @@ export const UserSettings = t.model("UserSettings", {
   enable_witty_loading: t.bool().strict().default(true),
   enable_completion_notifications: t.bool().strict().default(false),
   enable_smooth_vector_preview: t.bool().strict().default(true),
+  enable_print_resolution_preview: t.bool().strict().default(true),
   preserve_upload_filename_for_3mf: t.bool().strict().default(false),
   printer_model: t.str().default("bambu-h2d"),
   slicer_software: t.str().default("BambuStudio"),

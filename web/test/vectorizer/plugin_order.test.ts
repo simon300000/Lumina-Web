@@ -11,7 +11,7 @@ import { expect, test } from "vitest";
 type Call = [plugin: string, step: "accept" | "open", result: boolean | string];
 interface State { plugins: string[]; pillow_heif: boolean }
 interface FileResult {
-  content: "TIFF" | "WEBP" | "PNG";
+  content: "TIFF" | "WEBP" | "JPEG" | "PNG";
   extension: string;
   at_start: State;
   with_worker_module: State;
@@ -31,11 +31,11 @@ const BY_EXTENSION: Record<string, string[]> = {
 };
 const PREINIT = ["BMP", "DIB", "GIF", "JPEG", "PPM", "PNG"];
 
-test("there are 30 files from Pillow 13.0.0: 3 contents with 10 extensions", () => {
+test("there are 40 files from Pillow 13.0.0: 4 contents with 10 extensions", () => {
   expect(pillow).toBe("13.0.0");
   const names = Object.values(files).map((file) => `${file.content}${file.extension}`);
-  expect(names).toHaveLength(30);
-  expect(new Set(names).size).toBe(30);
+  expect(names).toHaveLength(40);
+  expect(new Set(names).size).toBe(40);
 });
 
 // All formats in the order of init(), from a file that needed every step

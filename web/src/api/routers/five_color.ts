@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/five_color.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/five_color.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Five-Color Query: base colours of a LUT, five-color combination lookups, matching a target colour, and recipe
@@ -17,7 +17,7 @@ import { buildLutMaterialTypes } from "../../core/pipeline/preview_color_utils";
 import { type RecipeSwatchItem, generateRecipeSwatch } from "../../core/recipe_swatch";
 import type { LUTMetadata } from "../../config/lut_metadata";
 import { AttributeError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
-import { HTTPException } from "../../engine/http";
+import { HTTPException, withCause } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { removeFile } from "../../engine/storage";
@@ -206,7 +206,7 @@ async function loadEngine(lutName: string, projectContext: string | null = null)
     return [engine, lutName];
   } catch (error) {
     if (error instanceof HTTPException) throw error;
-    if (isHandledError(error)) throw new HTTPException(500, LUT_LOAD_FAILED_DETAIL);
+    if (isHandledError(error)) throw withCause(new HTTPException(500, LUT_LOAD_FAILED_DETAIL), error);
     throw error;
   }
 }
@@ -407,7 +407,7 @@ router.post("/generate-swatch", {
       event: "five_color_generate_swatch_registration_failed", status_code: 500, ...errorFields(error),
       lut_name: request.lut_name, recipe_count: items.length, registration_stage: "download",
     });
-    throw new HTTPException(500, SWATCH_DOWNLOAD_REGISTRATION_FAILED_DETAIL);
+    throw withCause(new HTTPException(500, SWATCH_DOWNLOAD_REGISTRATION_FAILED_DETAIL), error);
   }
 
   if (legendImg !== null) {

@@ -425,3 +425,11 @@ def test_scope_requires_svg_vector_only_when_enabled(
             validate(
                 enabled=enabled, image_path=image_path, modeling_mode=modeling_mode
             )
+
+
+def test_translucent_svg_accepts_compensation_before_preview(tmp_path):
+    from api.routers.converter.common import _validate_svg_hole_compensation
+
+    svg = tmp_path / "sample.svg"
+    svg.write_text('<svg xmlns="http://www.w3.org/2000/svg"><rect width="8" height="8" style="opacity:.5"/></svg>')
+    _validate_svg_hole_compensation(enabled=True, image_path=str(svg), modeling_mode="vector")

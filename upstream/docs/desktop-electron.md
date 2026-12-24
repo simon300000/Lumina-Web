@@ -17,14 +17,14 @@ PATH 中的 Python。更新依赖时应使用实际启动后端的解释器，�
 ## 2. 原生 3MF 依赖
 
 本分支支持普通 64 位 CPython 3.12～3.14：Windows x64、Linux x86-64
-（glibc 2.28+）和 Apple Silicon macOS 14+。Intel Mac、Linux ARM、Alpine、
+（glibc 2.28+）和 Apple Silicon macOS 15+。Intel Mac、Linux ARM、Alpine、
 Windows ARM、32 位或 free-threaded Python 尚无完整应用所需的 wheel 组合。
 
 3MF 导出链路使用两个独立依赖：
 
-- 元数据 SDK：`fatcat-metadata==0.1.11`，Python 导入名为 `fatcat_metadata`。
-  包含 11 月原生切片配置、Bambu H3C 和不同长度的耗材参数组支持，
-  并保留 Windows 长路径和精确机型查询修复。Prusa 使用 3.0.0-alpha13 预览版。
+- 元数据 SDK：`fatcat-metadata==0.1.13`，Python 导入名为 `fatcat_metadata`。
+  包含八款切片器快照、Bambu P3C 四种喷嘴口径与七热端库存、Orca 2.5.1 模板槽位投影，
+  并保留 Windows 长路径和精确机型查询修复。Prusa 使用 3.0.0-alpha15 预览版。
 - 写包库：`neroued-3mf==0.4.2`，使用原作者正式发布的 PyPI wheel。
   通用 Production 接口和 Windows 中文/长路径修复已分别在上游
   [PR #17](https://github.com/Neroued/neroued_3mf/pull/17) 和
@@ -45,7 +45,7 @@ python -m pip install -r requirements.txt
 ```
 
 两个依赖均从 PyPI 获取匹配平台的 wheel，无需在应用机器上安装 C++ 编译器。
-`requirements.txt` 对四个原生核心包要求二进制 wheel；平台或 Python 不匹配时会
+`requirements.txt` 对五个原生核心包要求二进制 wheel；平台或 Python 不匹配时会
 在安装阶段失败。安装不依赖 GitHub 登录或有时限的 Actions artifact。
 已有实验环境含旧版 `lumina-3mf-metadata-cpp` 或本地同版本构建时，建议重新创建
 虚拟环境，避免共享包文件或旧依赖混入；这不是首次安装步骤。
@@ -55,8 +55,8 @@ python -m pip install -r requirements.txt
 来源提交、仓库和版本由 `scripts/fatcat_packaging_contract.py`
 统一维护。FatCat 来自公开仓库
 [`MOVIBALE/fatcat-metadata`](https://github.com/MOVIBALE/fatcat-metadata)，固定
-完整提交 `08cf5302a73326df0748c15ae265127a4d295798`。构建脚本从其根目录
-的 `pyproject.toml` 构建 `0.1.11` wheel，无需进入 `cpp/`，不会修改 SDK 源码。
+完整提交 `e00faee5d5813b5a50d5f905d5f27a11f56d66e8`。构建脚本从其根目录
+的 `pyproject.toml` 构建 `0.1.13` wheel，无需进入 `cpp/`，不会修改 SDK 源码。
 以下供维护者复现源码构建；普通用户使用上方 PyPI 安装即可。
 它需要 Git、CMake 和 C++20 编译器（FatCat 本身使用 C++17）。
 源码提交和版本必须与下方固定值一致。
@@ -68,7 +68,7 @@ writer 固定在上游 v0.4.2 提交 `656f87c55caf742cef2e958a7fc5199cdba2c6f0`�
 
 ```powershell
 git clone https://github.com/MOVIBALE/fatcat-metadata.git ..\fatcat-metadata
-git -C ..\fatcat-metadata checkout 08cf5302a73326df0748c15ae265127a4d295798
+git -C ..\fatcat-metadata checkout e00faee5d5813b5a50d5f905d5f27a11f56d66e8
 git clone https://github.com/Neroued/neroued_3mf.git ..\neroued-3mf
 git -C ..\neroued-3mf checkout 656f87c55caf742cef2e958a7fc5199cdba2c6f0
 
@@ -87,11 +87,15 @@ python scripts/build_3mf_native_wheels.py `
 生成目录仅受控更新原生 wheel，其他文件保留。完成后再安装
 `requirements.txt` 中的其余应用依赖。
 
-SVG 运行时固定使用独立项目发布的 `lumina-svg-core==0.3.5`（AGPLv3）。
+SVG 运行时固定使用独立项目发布的 `lumina-svg-core==0.3.6`（AGPLv3）。
 `requirements.txt` 会从公开 PyPI 选择匹配 Python、系统和架构的安装包。
 支持 Python 3.12～3.14；Linux x86-64 要求 glibc 2.28+，Mac 的 Python 3.12/3.13
-安装包要求 macOS 12+，3.14 要求 macOS 14+。完整 Lumina 应用仍要求 macOS 14+，
-由全部原生依赖的支持交集决定。已有开发环境也按下面的统一依赖安装命令更新。
+安装包要求 macOS 12+，3.14 要求 macOS 14+。完整应用的位图矢量化依赖
+`neroued-vectorizer>=0.3.0` 在 Mac 上需要 Apple Silicon 和 macOS 15+。已有开发环境也按下面的统一依赖安装命令更新。
+
+分层网格、动态层数精确求色、GLB 预览和 3MF 盘面投影固定使用独立项目发布的 `lumina-kernels==0.1.1`
+（AGPL-3.0-only，源码仓库 [`MOVIBALE/lumina-kernels`](https://github.com/MOVIBALE/lumina-kernels)）。
+`requirements.txt` 从公开 PyPI 安装匹配当前 Python 与平台的 wheel。
 
 ## 3. 环境准备
 
@@ -115,13 +119,13 @@ pnpm --dir electron install --frozen-lockfile
 
 上述命令直接安装上一节指定的两个正式依赖。
 
-动态层数求色使用释放 GIL 的 Numba 内核，由 Lumina 按 CPU 容量和当前任务负载分配线程。
+动态层数求色使用释放 GIL 的原生内核，由 Lumina 按 CPU 容量和当前任务负载分配线程。
 可用 `LUMINA_MATERIAL_PARALLELISM` 设置线程上限；`1` 表示串行，未设置时自动分配。
 该设置只影响执行并发，候选搜索、色差计算和配方结果保持一致。
 
 运行测试时另外安装 `requirements-dev.txt`；仅在明确启用 PostgreSQL 后端时安装 `api/requirements-postgres.txt`，配置方法见 [server-mode-scaffold.md](server-mode-scaffold.md)。
 
-`frontend/` 和 `electron/` 分别安装依赖；pnpm 版本由各目录的 `packageManager` 固定。Electron 安装时会下载当前平台的运行时，其安装脚本已在 `onlyBuiltDependencies` 中允许。`core/requirements-glb-v2.txt` 是可选光栅预览依赖。
+`frontend/` 和 `electron/` 分别安装依赖；pnpm 版本由各目录的 `packageManager` 固定。Electron 安装时会下载当前平台的运行时，其安装脚本已在 `onlyBuiltDependencies` 中允许。`core/requirements-glb-v2.txt` 仅为兼容打包脚本保留，GLB V2 所需依赖已包含在常规安装中。
 
 ## 4. 启动与退出
 

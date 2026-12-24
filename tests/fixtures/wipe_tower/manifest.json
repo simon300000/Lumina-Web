@@ -1,6 +1,6 @@
 {
  "generator": "gen_wipe_tower.py",
- "source": "Synthetic layouts; expected values from Lumina-Layers ec3df716",
+ "source": "Synthetic layouts; expected values from Lumina-Layers e31d78c8",
  "license": "AGPL-3.0-only",
  "files": {
   "depths.json": {
@@ -12,8 +12,8 @@
    "sha256": "efb420e9eb9c5cad8b9fb4e9b3b4397d80d43b9334b028966cdce01bd2f9bf28"
   },
   "layouts.json": {
-   "bytes": 1044670,
-   "sha256": "9c697feeeb5b1a46009494c78112b0e67f49ff3957aab45d84b0d2ddad7a3582"
+   "bytes": 1444504,
+   "sha256": "96f0118102fc26623a99f8faff97f36261e1399d8c1cdbe389cdfe58b514e9ba"
   }
  }
 }

@@ -1,16 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // core/export_materials against the references of tools/oracle/gen_export_materials.py: Unicode slot
-// numbers, NumPy colours, and every shape of the pipeline context of configure_coating_material.
+// numbers, NumPy colours, and every shape of the pipeline context of configure_coating_material,
+// the wire names, and the process settings that an export writes into a template.
 // The error type and text must be the same.
 import { readFileSync } from "node:fs";
-import { describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
+import { templateExportProcessSettings } from "../src/core/custom_3mf_templates.ts";
 import {
   type CoatingMaterialContext,
   type ExportMaterial,
+  cloisonneWireMaterialName,
   coercePreviewRgb,
   configureCoatingMaterial,
   resolvePreviewColorForSlot,
 } from "../src/core/export_materials.ts";
+import { writeFile } from "../src/engine/storage";
+import { loadFatcat } from "../src/wasm/fatcat.ts";
 
 const data = JSON.parse(readFileSync(
   new URL("../../tests/fixtures/export_materials/cases.json", import.meta.url), "utf8")) as any;
@@ -75,5 +80,35 @@ describe("export_materials references", () => {
       .filter(([key]) => key !== "resolved_coating_material")
       .map(([key, value]) => [key, value instanceof Map ? [...value] : value]));
     expect(after, JSON.stringify(item.ctx)).toEqual(item.after);
+  });
+});
+
+test.each(data.wires as any[])("wire name beside $names", ({ names, expected }) => {
+  expect(outcome(() => cloisonneWireMaterialName(names))).toEqual(expected);
+});
+
+describe("process settings for templates", () => {
+  const paths = new Map<string, string>();
+  beforeAll(async () => {
+    await loadFatcat();
+    for (const [name, svg] of Object.entries<string>(data.svgs)) {
+      paths.set(name, await writeFile(new TextEncoder().encode(svg), ".svg"));
+    }
+  });
+
+  test(`are the same (${data.process.length})`, async () => {
+    expect(data.process.length).toBe(144);
+    for (const { params, image, slicer, backing_height_mm: backingHeightMm, expected } of data.process) {
+      let actual: unknown;
+      try {
+        const output = await templateExportProcessSettings(
+          { ...params, image_path: paths.get(image) }, { slicer, backingHeightMm },
+        );
+        actual = { output: JSON.parse(JSON.stringify(output, (_, value) => value?.valueOf?.() ?? value)) };
+      } catch (error) {
+        actual = outcome(() => { throw error; });
+      }
+      expect({ params, image, slicer, backingHeightMm, actual }).toEqual({ params, image, slicer, backingHeightMm, actual: expected });
+    }
   });
 });

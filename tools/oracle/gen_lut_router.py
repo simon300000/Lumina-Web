@@ -41,10 +41,10 @@ os.environ.pop("LUMINA_CUSTOM_LUT_DIR", None)
 os.environ.pop("LUMINA_CLOUD_LUT_DIR", None)
 
 import msgpack  # noqa: E402
-from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 import config  # noqa: E402
+from api.app import create_app  # noqa: E402
 from api.dependencies import get_session_store  # noqa: E402
 from api.routers import lut as lut_router  # noqa: E402
 from core import material_lut_synthesis  # noqa: E402
@@ -152,9 +152,7 @@ lut_router.installed_lut_displays = lambda: {
 lut_router.installed_lut_versions = lambda: {
     str((WORK / key).resolve()): value for key, value in INSTALLED_VERSIONS.items()}
 
-app = FastAPI()
-app.include_router(lut_router.router)
-client = TestClient(app, base_url="http://127.0.0.1:8000")
+client = TestClient(create_app(), base_url="http://127.0.0.1:8000")
 store = get_session_store()
 
 

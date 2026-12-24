@@ -135,7 +135,7 @@ for slicer in SLICERS:
         }), ref(project, "wipe_tower_dialect"))
         step("extract_source_material_slots", settings, "<config/>", dumps(identity))
         slots = len(materials)
-        step("compose_model_metadata", ref(patched), dumps({
+        model_request = {
             **identity, "assembly_id": 100, "slice_uuid": "0123456789abcdef0123456789abcdef", "instance_id": "0",
             "identify_id": json.loads(results[project])["metadata_defaults"]["identify_id"],
             "source_file": "模型 a&b.3mf", "active_material_count": slots,
@@ -154,7 +154,25 @@ for slicer in SLICERS:
                     {"min_z": 1.2, "max_z": 1.6000000000000001, "infill_density_percent": 100},
                 ]},
             },
-        }))
+        }
+        model = step("compose_model_metadata", ref(patched), dumps(model_request))
+        # New in 0.1.13: a single assembly placement and physical heads. An uninstalled head is a
+        # ProjectValidationError with details (P3C).
+        placement = {"transform": [1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1 / 3, 0], "offset_mm": [0.5, -1e-7, 0]}
+        if number % 5 == 0 or "p3c" in source["machine_uid"]:
+            step("compose_model_metadata", ref(patched), dumps({**model_request, **placement}))
+            step("compose_model_metadata", ref(patched), dumps({**model_request, "transform": placement["transform"]}))
+            for head in (1, 2, 7, 8):
+                plate = {**model_request["plate"], "filament_maps": [head] * slots}
+                step("compose_model_metadata", ref(patched), dumps({**model_request, "plate": plate}))
+        if "p3c" in source["machine_uid"]:
+            two = json.loads(results[patched])
+            diameter = two["nozzle_diameter"][0]
+            two.update(extruder_nozzle_count=["2"], extruder_nozzle_slot=["0", "6"],
+                       extruder_nozzle_volume_type=["Standard"] * 2, extruder_nozzle_diameter=[diameter] * 2)
+            for head in (7, 2):
+                plate = {**model_request["plate"], "filament_maps": [head] * slots}
+                step("compose_model_metadata", dumps(two), dumps({**model_request, "plate": plate}))
         if number % 5 == 0:
             # A user's project: no bundled source, explicit plate and colours.
             user = {**identity, "hardware_mode": "preserve_source", "material_mode": "preserve_template",
@@ -177,7 +195,7 @@ for slicer in SLICERS:
                          for name in ("a", "b")]}
             step("compose_project_settings", settings, dumps(merge))
             model_settings = next(
-                (part["content"] for part in json.loads(results[project + 4] or "{}").get("parts", [])
+                (part["content"] for part in json.loads(results[model] or "{}").get("parts", [])
                  if part["path"].endswith("model_settings.config")), "<config/>")
             step("extract_source_material_slots", settings, model_settings, dumps(identity))
             step("read_source_metadata", settings, model_settings, dumps(identity), None, None, None)
@@ -203,7 +221,7 @@ step("metadata_resource_specs", "")
 step("native_project_source_catalog", "Unknown")
 step("list_native_fields", "BambuStudio", "0.0")
 step("native_project_source", "{}")
-step("native_project_source", dumps({"slicer_id": "BambuStudio", "application_version": "02.09.01.70",
+step("native_project_source", dumps({"slicer_id": "BambuStudio", "application_version": "02.09.02.62",
                                      "machine_uid": "nope", "nozzle_uid": "nozzle:0.4mm"}))
 for request in ("", "{}", "[]", BAMBU, '{"slicer_id":1}', '{"project_source":"fatcat_native"}'):
     step("compose_project_settings", None, request)
@@ -254,3 +272,4 @@ by_name: dict[str, list[int]] = {}
 for name, _, outcome in steps:
     by_name.setdefault(name, [0, 0])["error" in outcome] += 1
 print(by_name)
+assert any(item[0] == "compose_model_metadata" and item[2].get("error") == "ProjectValidationError" for item in steps)

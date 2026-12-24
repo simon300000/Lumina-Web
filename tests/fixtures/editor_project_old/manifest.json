@@ -1,0 +1,160 @@
+{
+ "generator": "gen_editor_project.py",
+ "source": "Lumina-Layers ec3df716 api/editor_project.py",
+ "license": "AGPL-3.0-only (all images and values are made by the generator)",
+ "note": "Version 1 files of older releases. Do not generate them again. web/ was written by web/src/api/editor_project.ts of Lumina-Web 768a468b.",
+ "files": {
+  "cases.json": {
+   "bytes": 120660,
+   "sha256": "bf88e25a9d958f8b58a1014d348a9983fa4d91c268f7610c50d37cc8702b05c1"
+  },
+  "source.png": {
+   "bytes": 77,
+   "sha256": "47110ce688af34d750a95c82ccc85abd166ed94ae52f31746afc4f08031bebac"
+  },
+  "source.svg": {
+   "bytes": 105,
+   "sha256": "0c119d216e7d5903707e25298187e21748e7c606ec9bebfc2b17e176016ac974"
+  },
+  "upstream/backing_dynamic.gz": {
+   "bytes": 864,
+   "sha256": "1110ea1178f91e405f6dc8c08d0802aa04710c06910d81352d03a05dd70a2674"
+  },
+  "upstream/backing_plain.gz": {
+   "bytes": 691,
+   "sha256": "fd58c23515d2487a9cfac4f726fe580cd9538b6aa6b738fc269ac0909407d2c6"
+  },
+  "upstream/backing_recipe.gz": {
+   "bytes": 763,
+   "sha256": "68ce9106dda4a3b58ba9bb94c37c78576c8b1e748c34c7404391883983a1dcf6"
+  },
+  "upstream/backing_resized.gz": {
+   "bytes": 691,
+   "sha256": "fd58c23515d2487a9cfac4f726fe580cd9538b6aa6b738fc269ac0909407d2c6"
+  },
+  "upstream/backing_virtual.gz": {
+   "bytes": 788,
+   "sha256": "0d91622eddc661c48aff71ce1c565ad33eceb915b8eb90cd6c6ea6eea3eec57a"
+  },
+  "upstream/material.gz": {
+   "bytes": 763,
+   "sha256": "68ce9106dda4a3b58ba9bb94c37c78576c8b1e748c34c7404391883983a1dcf6"
+  },
+  "upstream/material_dynamic.gz": {
+   "bytes": 864,
+   "sha256": "1110ea1178f91e405f6dc8c08d0802aa04710c06910d81352d03a05dd70a2674"
+  },
+  "upstream/material_other_backing.gz": {
+   "bytes": 759,
+   "sha256": "8b9c2cbf79380d593c4b27a80b9e82ec6d94b3df7ce8a3a95190c2ed8913f0c8"
+  },
+  "upstream/material_virtual.gz": {
+   "bytes": 792,
+   "sha256": "f3ac386a1a48bda469aa24845e246520e7b80d61b994046e3a5a2f5e1eb39044"
+  },
+  "upstream/raster.gz": {
+   "bytes": 1008,
+   "sha256": "2603b47edeec209a21a8d37eb9f73f66fe3e8e5ef80f34f391a67267dba47b97"
+  },
+  "upstream/raster_int32.gz": {
+   "bytes": 1028,
+   "sha256": "8594ae5a2803c84e0fc859b469f0763cdd7d977b5de507c5f2c26d51993737b6"
+  },
+  "upstream/raster_other_material.gz": {
+   "bytes": 1008,
+   "sha256": "2603b47edeec209a21a8d37eb9f73f66fe3e8e5ef80f34f391a67267dba47b97"
+  },
+  "upstream/raster_other_source.gz": {
+   "bytes": 1008,
+   "sha256": "2603b47edeec209a21a8d37eb9f73f66fe3e8e5ef80f34f391a67267dba47b97"
+  },
+  "upstream/raster_resized.gz": {
+   "bytes": 1008,
+   "sha256": "2603b47edeec209a21a8d37eb9f73f66fe3e8e5ef80f34f391a67267dba47b97"
+  },
+  "upstream/raster_without_scale.gz": {
+   "bytes": 1011,
+   "sha256": "cc18e781a81bffaa4d597c2bdccd35e98602850fc7529bddc9439e6a279f592c"
+  },
+  "upstream/svg_density.gz": {
+   "bytes": 1006,
+   "sha256": "055ab98b2874a00e4bbbb012cf57a719e98576db0e9191d3ce803ef78a624c1c"
+  },
+  "upstream/vector.gz": {
+   "bytes": 979,
+   "sha256": "300dc8cf17ac55de805142624fc1003bf9beb1f511380a109328e43c4f04f334"
+  },
+  "web/backing_dynamic.gz": {
+   "bytes": 875,
+   "sha256": "1ec01b448b550270b5b0c17617d74b0ed397993d5b58e66a04e0279ba6915c06"
+  },
+  "web/backing_plain.gz": {
+   "bytes": 699,
+   "sha256": "3af78de67f2bbd38be7e8a50ba1d1e3c6f9db816c4b2a6a09298bd82650179d1"
+  },
+  "web/backing_recipe.gz": {
+   "bytes": 776,
+   "sha256": "b9e4053a2f5154341b81193a1450b8dafdfa44f0b0b80705368b8efa5cde3ef8"
+  },
+  "web/backing_resized.gz": {
+   "bytes": 699,
+   "sha256": "3af78de67f2bbd38be7e8a50ba1d1e3c6f9db816c4b2a6a09298bd82650179d1"
+  },
+  "web/backing_virtual.gz": {
+   "bytes": 804,
+   "sha256": "0daa5d2b53628affa376a515186258f3eb840ec2f3e6fcd62d6eb7bcf62b4b13"
+  },
+  "web/material.gz": {
+   "bytes": 776,
+   "sha256": "b9e4053a2f5154341b81193a1450b8dafdfa44f0b0b80705368b8efa5cde3ef8"
+  },
+  "web/material_dynamic.gz": {
+   "bytes": 875,
+   "sha256": "1ec01b448b550270b5b0c17617d74b0ed397993d5b58e66a04e0279ba6915c06"
+  },
+  "web/material_other_backing.gz": {
+   "bytes": 771,
+   "sha256": "6a25feb08662cd576034c28a37c82e1744c2f1b6b20a313cc6a20c85d6f86bda"
+  },
+  "web/material_project.lum": {
+   "bytes": 4309,
+   "sha256": "06cfb7497fb2525a325b1be85fa2f8b418ab53ddb046eefd91802f9fbec8b22c"
+  },
+  "web/material_virtual.gz": {
+   "bytes": 806,
+   "sha256": "387d531a843e786c297c1ee5651be184e636e5c8806a93df92d2f0fb0613a351"
+  },
+  "web/raster.gz": {
+   "bytes": 1032,
+   "sha256": "a7dcabfc5baede5fac295470890793f6217fd0254bd0860cf31342633fa475e8"
+  },
+  "web/raster_int32.gz": {
+   "bytes": 1054,
+   "sha256": "e257a6cd4ca78c7e4651f3dd21eae169860696c71786adf838e0b2bfe8b2637a"
+  },
+  "web/raster_other_material.gz": {
+   "bytes": 1032,
+   "sha256": "a7dcabfc5baede5fac295470890793f6217fd0254bd0860cf31342633fa475e8"
+  },
+  "web/raster_other_source.gz": {
+   "bytes": 1032,
+   "sha256": "a7dcabfc5baede5fac295470890793f6217fd0254bd0860cf31342633fa475e8"
+  },
+  "web/raster_resized.gz": {
+   "bytes": 1032,
+   "sha256": "a7dcabfc5baede5fac295470890793f6217fd0254bd0860cf31342633fa475e8"
+  },
+  "web/raster_without_scale.gz": {
+   "bytes": 1036,
+   "sha256": "de46cbe704234477a11d088b8d705fca03629717829678745e0f094eba99bb61"
+  },
+  "web/svg_density.gz": {
+   "bytes": 1031,
+   "sha256": "98c7d3261013ad38d733559dac9e194a587755270e6284edd7e3c1ac744e3206"
+  },
+  "web/vector.gz": {
+   "bytes": 1001,
+   "sha256": "54e608c32e5ff59a02595f63cdc7765423775787d7bc7f5618ca1cfeb9a7b81a"
+  }
+ }
+}

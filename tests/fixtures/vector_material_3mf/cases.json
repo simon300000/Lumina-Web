@@ -30,6 +30,7 @@
      "Auxiliaries/.thumbnails/thumbnail_small.png",
      "Metadata/cut_information.xml",
      "Metadata/filament_sequence.json",
+     "Metadata/lumina_materials.json",
      "Metadata/lumina_wipe_tower_placement.json",
      "Metadata/model_settings.config",
      "Metadata/pick_1.png",
@@ -53,17 +54,17 @@
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "2",
-          "UUID": "a18e9e66-567e-45de-82fa-e2fce9d81e6a"
+          "UUID": "482ca5ad-712f-4261-8767-a6a2af2a3196"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "3",
-          "UUID": "85a0ed9f-1908-4f91-ad06-cc6381f52cb4"
+          "UUID": "122ddef6-ec0b-4f5c-8eb8-f3bdf282f8d2"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "4",
-          "UUID": "1b952202-92ff-4152-8e8c-0a083ed27d8d"
+          "UUID": "b25446ce-cf5e-4f98-b451-09c3c757ed7b"
          }
         ]
        }
@@ -72,7 +73,7 @@
        {
         "objectid": "5",
         "transform": "1 0 0 0 1 0 0 0 1 145 179.017517 -0",
-        "UUID": "01b70da2-e696-4002-995b-a28cc2a3ab6d",
+        "UUID": "6f6ae252-2d0f-4eea-8645-52b9e9dc469b",
         "printable": "1"
        }
       ]
@@ -98,7 +99,7 @@
            1.84000003
           ]
          ],
-         "volume": 1079.1052968834738,
+         "volume": 1079.1052968834758,
          "painted_triangles": 0
         },
         "components": []
@@ -122,7 +123,7 @@
            2.0
           ]
          ],
-         "volume": 147.07787063319242,
+         "volume": 147.0778706331926,
          "painted_triangles": 0
         },
         "components": []
@@ -146,7 +147,7 @@
            2.0
           ]
          ],
-         "volume": 402.8263646212249,
+         "volume": 402.8263646212311,
          "painted_triangles": 0
         },
         "components": []
@@ -313,7 +314,7 @@
      ],
      "printer_model": "Bambu Lab H2D",
      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
-     "print_settings_id": "Lumina",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
      "filament_settings_id": [
       "Bambu PLA Basic @BBL H2D",
       "Bambu PLA Basic @BBL H2D",
@@ -322,7 +323,7 @@
      "wall_loops": "1",
      "sparse_infill_density": "100%",
      "different_settings_to_system": [
-      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;top_surface_pattern;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
@@ -352,6 +353,7 @@
      "Auxiliaries/.thumbnails/thumbnail_small.png",
      "Metadata/cut_information.xml",
      "Metadata/filament_sequence.json",
+     "Metadata/lumina_materials.json",
      "Metadata/lumina_wipe_tower_placement.json",
      "Metadata/model_settings.config",
      "Metadata/pick_1.png",
@@ -375,17 +377,17 @@
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "2",
-          "UUID": "cdc0b855-72b1-43a7-9e12-5697849376b9"
+          "UUID": "14c57d70-280e-4d32-83b2-e59c9718cacf"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "3",
-          "UUID": "c01b66ad-963d-474f-a426-ba9bcd972127"
+          "UUID": "942f6d46-a56c-4eb5-9438-bfe551af7a43"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "4",
-          "UUID": "197d1f36-16f8-4e0a-9151-5a7f379dd217"
+          "UUID": "1b3f9318-a25f-45d2-bbae-a00595db8239"
          }
         ]
        }
@@ -394,7 +396,7 @@
        {
         "objectid": "5",
         "transform": "1 0 0 0 1 0 0 0 1 145 179.017517 -0",
-        "UUID": "031e28f5-2512-44cd-a97d-a1016728af2f",
+        "UUID": "9aa68a39-f339-4e19-b010-356f803c332f",
         "printable": "1"
        }
       ]
@@ -420,7 +422,7 @@
            1.84000003
           ]
          ],
-         "volume": 1079.1052968834738,
+         "volume": 1079.1052968834758,
          "painted_triangles": 0
         },
         "components": []
@@ -444,7 +446,7 @@
            2.0
           ]
          ],
-         "volume": 147.07787063319242,
+         "volume": 147.0778706331926,
          "painted_triangles": 0
         },
         "components": []
@@ -468,7 +470,7 @@
            2.0
           ]
          ],
-         "volume": 402.8263646212249,
+         "volume": 402.8263646212311,
          "painted_triangles": 0
         },
         "components": []
@@ -635,7 +637,7 @@
      ],
      "printer_model": "Bambu Lab H2D",
      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
-     "print_settings_id": "Lumina",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
      "filament_settings_id": [
       "Bambu PLA Basic @BBL H2D",
       "Bambu PLA Basic @BBL H2D",
@@ -644,7 +646,7 @@
      "wall_loops": "1",
      "sparse_infill_density": "100%",
      "different_settings_to_system": [
-      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;top_surface_pattern;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",

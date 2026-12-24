@@ -34,7 +34,7 @@ import {
   UnpackException,
 } from '../../src/lib/msgpack.ts';
 import { fixtureJson } from './fixtures.ts';
-import { F, floats, fromHex, fromTyped, hex, toTyped, type Typed } from './msgpack_typed.ts';
+import { F, floats, fromHex, fromTyped, hex, toTyped, typedText, type Typed } from './msgpack_typed.ts';
 
 interface Case {
   h?: string;
@@ -118,6 +118,7 @@ describe('unpackb', () => {
       }
       const result = unpackb(bytes, { floats });
       const text = JSON.stringify(toTyped(result));
+      expect(typedText(result), what).toBe(text); // the browser test uses this form
       if (c.ok) expect(text, what).toBe(JSON.stringify(c.ok));
       else expect(sha(text), what).toBe(c.sha);
       if (c.repack !== undefined) expect(hex(packb(result, { floats })), what).toBe(c.repack);

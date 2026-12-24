@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import pickle
 import time
-from typing import NoReturn
+from typing import Any, Mapping, NoReturn, TypeVar
 
 import cv2
 import numpy as np
@@ -13,7 +13,7 @@ from fastapi import HTTPException
 from fastapi.params import Form as FormParameter
 from PIL import Image
 
-from api.errors import to_http_exception
+from api.errors import preview_session_expired, resource_error, to_http_exception
 from api.dynamic_material_settings import normalize_dynamic_material_settings
 from api.file_bridge import ndarray_to_png_bytes, pil_to_png_bytes
 from api.gradient_group_payload import compute_gradient_group_payload
@@ -22,18 +22,25 @@ from api.preview_cache_artifacts import (
     is_preview_cache_artifact_ref,
 )
 from api.selection_state import RECIPE_OVERRIDE_APPLIED_MASKS_KEY
+from api.schemas.converter import ConvertGenerateRequest, ModelingMode
 from api.session_store import SessionStore
 from api.structured_logging import bind_session_id, get_logger
-from config import PrinterConfig
-from core.material_lut_synthesis import infer_material_archive_base_channel_idx
+from core.print_layers import resolve_layer_height_mm
+from core.material_lut_synthesis import infer_material_archive_base_channel_idx, material_output_names
 from core.model_surface.types import MODEL_SURFACE_ARTWORK_NO_OVERLAP
 from core.model_surface.validation import (
+    MODEL_SURFACE_AREA_TOO_SMALL,
     MODEL_SURFACE_BOOLEAN_FAILED,
+    MODEL_SURFACE_CONCAVITY_UNSUPPORTED,
     MODEL_SURFACE_EMPTY_GEOMETRY,
     MODEL_SURFACE_INSUFFICIENT_THICKNESS,
+    MODEL_SURFACE_INVALID_FACE_INDEX,
     MODEL_SURFACE_INVALID_FILE,
     MODEL_SURFACE_MESH_NOT_VOLUME,
     MODEL_SURFACE_MESH_NOT_WATERTIGHT,
+    MODEL_SURFACE_MULTI_ISLAND_UNSUPPORTED,
+    MODEL_SURFACE_NO_PLANAR_REGION,
+    MODEL_SURFACE_SELECTION_TOO_COMPLEX,
     MODEL_SURFACE_THICKNESS_UNKNOWN,
 )
 from core.pipeline._input_validation_common import (
@@ -86,6 +93,30 @@ MODEL_SURFACE_PUBLIC_ERROR_MESSAGES: dict[str, str] = {
         "The artwork does not cover the selected model surface. "
         "Move it onto the surface and preview again."
     ),
+    MODEL_SURFACE_NO_PLANAR_REGION: (
+        "No flat or gently curved patch could be formed at this click point. "
+        "Try increasing the angle/flatness tolerance or clicking an adjacent flatter face."
+    ),
+    MODEL_SURFACE_AREA_TOO_SMALL: (
+        "The selected patch is too small for surface overlay. "
+        "Increase the tolerance or select a larger face."
+    ),
+    MODEL_SURFACE_INVALID_FACE_INDEX: (
+        "The clicked face index is out of range for this model. "
+        "Reload the model and click a visible surface again."
+    ),
+    MODEL_SURFACE_MULTI_ISLAND_UNSUPPORTED: (
+        "Disconnected multi-island surface selection is not supported in single-surface mode. "
+        "Select one connected surface at a time."
+    ),
+    MODEL_SURFACE_CONCAVITY_UNSUPPORTED: (
+        "The selected surface is too concave for the pattern to embed securely without floating. "
+        "Reduce the angle/flatness tolerance or select a flatter surface."
+    ),
+    MODEL_SURFACE_SELECTION_TOO_COMPLEX: (
+        "The selected surface or model exceeds the processing complexity budget. "
+        "Reduce the selection area, tighten the tolerance, or simplify the mesh."
+    ),
 }
 PREVIEW_CACHE_UNAVAILABLE_DETAIL = (
     "Preview data is unavailable. Re-run preview and try again."
@@ -125,15 +156,38 @@ MATERIAL_SOLVER_CACHE_UNAVAILABLE_DETAIL = (
 )
 log = get_logger(__name__)
 
+_GenerateRequest = TypeVar("_GenerateRequest", bound=ConvertGenerateRequest)
 
-def _validate_svg_hole_compensation(*, enabled, image_path, modeling_mode) -> None:
+
+def _apply_svg_preview_raster_mode(
+    request: _GenerateRequest, session: dict, cache: dict,
+) -> _GenerateRequest:
+    if (
+        request.modeling_mode == ModelingMode.VECTOR
+        and session.get("modeling_mode") == ModelingMode.VECTOR
+        and cache.get("modeling_mode") == ModelingMode.HIGH_FIDELITY
+        and str(session.get("image_path", "")).lower().endswith(".svg")
+    ):
+        return request.model_copy(update={
+            "modeling_mode": ModelingMode.HIGH_FIDELITY,
+            "svg_hole_compensation_enabled": False,
+        })
+    return request
+
+
+def _validate_svg_hole_compensation(
+    *, enabled: bool, image_path: str, modeling_mode: object,
+) -> None:
     """Map unsupported SVG compensation scope to an actionable request error."""
+    from core.errors import CoreValidationError
     from core.svg_hole_compensation import validate_svg_compensation_scope
 
     try:
         validate_svg_compensation_scope(
             enabled=enabled, image_path=image_path, modeling_mode=modeling_mode,
         )
+    except CoreValidationError as exc:
+        raise to_http_exception(exc, "SVG hole compensation") from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
@@ -453,7 +507,9 @@ def _resolve_session_dynamic_material_settings(
         and session_values["material_dynamic_layer_count_enabled"]
         and "material_backing_material_index" in fields_set
     ):
-        selected_materials = session_data.get("selected_materials") or []
+        selected_materials = material_output_names(
+            session_data.get("selected_materials"), session_data.get("material_backing_material_dir_name"),
+        )
         session_backing_index = _resolve_material_backing_index(
             selected_materials,
             session_data.get("material_backing_material_index"),
@@ -469,6 +525,7 @@ def _resolve_session_dynamic_material_settings(
             status_code=409,
             detail={
                 "code": "dynamic_material_preview_mismatch",
+                "action": "rerun_preview", "recoverable": True,
                 "message": (
                     "Dynamic material settings differ from the preview. "
                     "Re-run preview before generating."
@@ -567,7 +624,8 @@ def _resolve_material_archive_optical_layer_count(
         dynamic_maximum = _positive_int(
             session_data.get("material_max_layer_count", 10)
         )
-        return dynamic_maximum if dynamic_maximum is not None else 10
+        # Ignore the dormant fixed-layer setting but retain any longer custom recipe.
+        return max(dynamic_maximum or 10, _recipe_override_layer_count(recipe_overrides) or 0)
 
     candidates: list[int] = []
 
@@ -612,6 +670,7 @@ def _validate_material_archive_relief_minimum_height(
     cache: dict | None = None,
     cache_ref: dict | None = None,
     material_layer_count: object | None = None,
+    layer_height_mm: float | None = None,
     requested_color_layers: object | None = None,
     recipe_overrides: list[dict[str, object]] | None = None,
 ) -> None:
@@ -631,7 +690,14 @@ def _validate_material_archive_relief_minimum_height(
     if optical_layers is None:
         return
 
-    min_height_mm = optical_layers * float(PrinterConfig.LAYER_HEIGHT)
+    metadata = (cache_ref or {}).get("metadata") or {}
+    stored = {**metadata, **(cache or {}), **(session_data or {})}
+    layer_height = resolve_layer_height_mm({
+        "material_source": material_source,
+        "layer_height_mm": layer_height_mm or stored.get("layer_height_mm"),
+        "material_layer_height_mm": stored.get("material_layer_height_mm"),
+    })
+    min_height_mm = (optical_layers + 1) * layer_height
     mode = height_mode or "color"
     if mode == "heightmap":
         requested = float(heightmap_max_height or 0.0)
@@ -640,7 +706,7 @@ def _validate_material_archive_relief_minimum_height(
                 status_code=422,
                 detail=(
                     "Material-archive relief heightmap_max_height must be at least "
-                    f"{_format_mm(min_height_mm)} for {optical_layers} optical layers; "
+                    f"{_format_mm(min_height_mm)} for {optical_layers} optical layers and one backing layer; "
                     f"received {_format_mm(requested)}."
                 ),
             )
@@ -658,7 +724,7 @@ def _validate_material_archive_relief_minimum_height(
             status_code=422,
             detail=(
                 "Material-archive relief color heights must be at least "
-                f"{_format_mm(min_height_mm)} for {optical_layers} optical layers; "
+                f"{_format_mm(min_height_mm)} for {optical_layers} optical layers and one backing layer; "
                 f"received minimum {_format_mm(min_color_height)}."
             ),
         )
@@ -686,7 +752,7 @@ def _require_session(store: SessionStore, session_id: str) -> dict:
     bind_session_id(session_id)
     data = store.get(session_id)
     if data is None:
-        raise HTTPException(status_code=404, detail=f"Session {session_id} not found")
+        raise preview_session_expired()
     return data
 
 
@@ -792,11 +858,13 @@ def _require_preview_cache(
     """
     cache = session_data.get("preview_cache")
     if cache is None:
-        raise HTTPException(status_code=409, detail=PREVIEW_CACHE_UNAVAILABLE_DETAIL)
+        raise preview_session_expired(PREVIEW_CACHE_UNAVAILABLE_DETAIL)
     if is_preview_cache_artifact_ref(cache):
         try:
             return hydrate_preview_cache(cache, fields=None if fields is None else set(fields))
-        except (OSError, EOFError, ValueError) as exc:
+        except (OSError, EOFError, ValueError, MemoryError) as exc:
+            if mapped := resource_error(exc, "preview"):
+                raise mapped from exc
             log.warning(
                 "Preview cache artifact unavailable",
                 extra={
@@ -806,8 +874,33 @@ def _require_preview_cache(
                     "error_message": str(exc),
                 },
             )
-            raise HTTPException(status_code=409, detail=PREVIEW_CACHE_UNAVAILABLE_DETAIL) from exc
+            raise preview_session_expired(PREVIEW_CACHE_UNAVAILABLE_DETAIL) from exc
     return cache
+
+
+def _resolve_session_material_backing_index(
+    session_data: Mapping[str, Any],
+    request: ConvertGenerateRequest,
+) -> int:
+    selected_materials = session_data.get("selected_materials") or []
+    requested_index = (
+        request.material_backing_material_index
+        if request.material_backing_material_index is not None
+        else session_data.get("material_backing_material_index")
+    )
+    independent = session_data.get("material_backing_material_dir_name")
+    if getattr(request, "material_backing_material_dir_name", None) not in (None, independent):
+        raise HTTPException(409, "Backing material changed. Refresh preview.")
+    return _resolve_material_backing(selected_materials, requested_index, independent)[0]
+
+
+def _resolve_material_backing(names: list[str], index: int | None, name: str | None) -> tuple[int, str | None]:
+    if not name:
+        return _resolve_material_backing_index(names, index), None
+    slots = material_output_names(names, name)
+    if not names or (index is not None and index != slots.index(name)):
+        raise HTTPException(422, "Backing material does not match the requested slot.")
+    return slots.index(name), name if name not in names else None
 
 
 def _resolve_material_backing_index(

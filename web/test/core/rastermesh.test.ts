@@ -23,7 +23,8 @@
 //   two faces of one export range are the same.
 // Integers. Segment keys are below 3 * base**4 (the largest is 3 * base**4 - 1), and are uint64 keys in
 //   upstream. Float64Array is exact while 3 * base**4 <= 2**53 (base <= 7402); above that, keys use
-//   BigUint64Array. The limit of base is 49796, decided with exact integers. Layer boundaries up to
+//   BigUint64Array. The limit of base is 49796, decided with exact integers. Upstream e31d78c8 has no such
+//   limit: larger grids use WideGridKeys, which gives the same order (strip_24898). Layer boundaries up to
 //   2**62 - 1 are exact. int32 reduceat and sum give int64; int64 prod wraps around.
 // Errors. The Python class and the message must be equal. Errors that S06 catches end up in ctx.error;
 //   OverflowError is not caught. S07 tries every material, reports the failed ones, returns no partial
@@ -82,7 +83,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { ReservedArrays } from "../../src/lib/reserve.ts";
 import {
-  GridKeys, LatticeFloat32Audit, buildLabeledSurfaceMesh, countSourceContacts, groupIdenticalMaterialLayers,
+  GridKeys, LatticeFloat32Audit, WideGridKeys, buildLabeledSurfaceMesh, countSourceContacts, groupIdenticalMaterialLayers,
   indexedFaceEdgesArePaired, mergeBooleanRectangles, rectangleRingTriangleOffsets, splitPatchEdges,
   validateComponentArrays, weightedExposedFaceCount,
 } from "../../src/core/layered_meshing.ts";
@@ -173,6 +174,33 @@ describe("kernels", () => {
       keys.set(0, 2, base - 1, base - 1, base - 1, base - 1);
       expect(BigInt(keys.values[0])).toBe(BigInt(largest));
     }
+  });
+
+  it("keeps the order of the keys for larger grids", () => {
+    const sizes: [number, number, number] = [7, 6, 5];
+    const fields: [number, number, number, number, number][] = [];
+    for (const [axis, first, second] of [[0, 1, 2], [1, 0, 2], [2, 0, 1]] as const) {
+      for (let a = 0; a < sizes[first]; a++) {
+        for (let b = 0; b < sizes[second]; b++) {
+          for (let low = 0; low < sizes[axis]; low++) {
+            for (let high = low; high < sizes[axis]; high++) fields.push([axis, a, b, low, high]);
+          }
+        }
+      }
+    }
+    const keys = new GridKeys(7, fields.length);
+    const wide = new WideGridKeys(sizes, fields.length);
+    fields.forEach((field, index) => {
+      keys.set(index, ...field);
+      wide.set(index, ...field);
+    });
+    const sorted = (values: Float64Array | BigUint64Array) => values.every((value, i) => i === 0 || values[i - 1]! < value);
+    expect([sorted(keys.values), sorted(wide.values)]).toEqual([true, true]);
+
+    const large = new WideGridKeys([280_001, 280_001, 401], 1);
+    large.set(0, 2, 280_000, 280_000, 399, 400);
+    expect(large.values[0]).toBe(280_001n ** 2n * 401n * 560_403n - 402n);
+    expect(() => new WideGridKeys([2 ** 17, 2 ** 17, 2 ** 17], 1)).toThrow("grid is too large");
   });
 
   it("sorts equal keys like upstream", () => {
@@ -366,11 +394,13 @@ describe("surfaces", () => {
 describe("validateOutput", () => {
   it.each(Object.keys(validation.index.cases))("builds %s", (name) => {
     const source = meshes.index.cases[name];
-    const entry = validation.index.cases[name];
+    // validation.json is from ec3df716, which had a size limit. e31d78c8 gives the mesh of mesh.json here, too.
+    const isAboveOldLimit = name === "strip_24898";
+    const entry = isAboveOldLimit ? { mesh: source.mesh } : validation.index.cases[name];
     const tracker = new MemoryTracker();
     expectResult(entry, () => buildLabeledSurfaceMesh(meshes.array(source.volume),
       { ...surfaceOptions(source), validateOutput: true, reserve: tracker.reserve }), (mesh) => {
-      validation.expectMesh(mesh, entry.mesh);
+      (isAboveOldLimit ? meshes : validation).expectMesh(mesh, entry.mesh);
       expect(tracker.used).toBe(mesh === null ? 0
         : mesh.vertices.byteLength + mesh.faces.byteLength + mesh.exportPartRanges.byteLength);
     });

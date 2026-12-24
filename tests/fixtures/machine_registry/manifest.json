@@ -1,35 +1,39 @@
 {
  "generator": "gen_machine_registry.py",
- "source": "upstream @ ec3df716 (Lumina-Layers), machine_registry/*, config.py, utils/slicer_3mf_support.py",
+ "source": "upstream @ e31d78c8 (Lumina-Layers), machine_registry/*, config.py, utils/slicer_3mf_support.py",
  "license": "AGPL-3.0-only (reference output)",
  "files": {
   "config_cases.json": {
-   "bytes": 78466,
-   "sha256": "a6b3bd722846a2d54607c1661b9891b5b3ce5e6c5a03c4e1a95518d3c3a76664"
+   "bytes": 79922,
+   "sha256": "75b16d2b905963b6108b6cdf1dfb27c851238fa98b602aedeaa5b1730571d63b"
+  },
+  "p3c_filament_map_cases.json": {
+   "bytes": 29997,
+   "sha256": "d89111711c9048fcaa75cc84e6625fc5d4962d990b330e1a3ad4db53d89b23c5"
   },
   "process_overlay_cases.json": {
-   "bytes": 181965,
-   "sha256": "64c022c6384fbf2e46c02583a8d3838feea04119073bb35a12b0706fe2d8b782"
+   "bytes": 286435,
+   "sha256": "29c4924df6e4c46fc8371c0c34ef5ddc39e01396fc0194ed7e7126be8383710f"
   },
   "prusa_catalog.json": {
    "bytes": 31197,
-   "sha256": "b40ea8ef11fb00ec8b43a347557e024fd9567db255bd2a6535790cdaae6da84e"
+   "sha256": "31ec2a915fcd3c018e01071daba46c3f02795d99f35d152313c56fba0c1a81ed"
   },
   "prusa_picker_assets.json": {
    "bytes": 3017,
-   "sha256": "1a92122b1f8b74dea2b34566cade323dfc855300315700c68b3a2326e6a61db8"
+   "sha256": "6d47d41d70302dfb2119170ac6e67fb008f79c8c7c4fbd6cde831f17c9685b65"
   },
   "registry_cases.json": {
-   "bytes": 1090750,
-   "sha256": "7b800d44fed30950cc7a0dff50ca324f5a656164583ff853dbc5cdbd4444f4d6"
+   "bytes": 1088204,
+   "sha256": "9bdcee44b2d30b4f5c850c375550460fb7adc3c48f4f4e8831b37a0af911cc54"
   },
   "registry_devices.json": {
-   "bytes": 510381,
-   "sha256": "8954e9466e303f46f4ebbd82cba8ca599ca1e42d93802a4a565485855084fd27"
+   "bytes": 546417,
+   "sha256": "6307bd1f28ebe37ab4fd15b796b3a4d76fffb71cc342b95c6f5d0b03659f497a"
   },
   "slicer_3mf_support_cases.json": {
-   "bytes": 980907,
-   "sha256": "97a513ce9a81754796870ed88edbd5c313b99b02cfa51aa960088f6df1b02d2c"
+   "bytes": 1102883,
+   "sha256": "7c4353914c01837c036cd68daaf5d1ec72aab617e1c02565c79a2e633668339c"
   },
   "template_material_mapping_cases.json": {
    "bytes": 36680,

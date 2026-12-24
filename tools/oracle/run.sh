@@ -11,7 +11,7 @@
 # build/oracle (generators may also write tests/fixtures and tests/local-data), only loopback
 # network is reachable, and the user's home, /Applications and Spotlight cannot be read.
 #
-#   ORACLE_REV   Git tree-ish whose root is upstream (default: the imported ec3df716 commit;
+#   ORACLE_REV   Git tree-ish whose root is upstream (default: the imported e31d78c8 commit;
 #                use e.g. HEAD:upstream for a local copy)
 #   ORACLE_DATA  name of the data directory below build/oracle/data (default: mode name);
 #                one name made of letters, digits, "_", "-" and "."
@@ -35,12 +35,13 @@ caller="$PWD"
 cd "$(dirname "$0")/../.."
 root="$(pwd -P)"
 . tools/env.sh
+. tools/oracle/env_path.sh
 tools="$(cd "$LUMINA_TOOLCHAIN_DIR" && pwd -P)"
-venv="$tools/oracle"; variant=""
+venv="$tools/$ORACLE_ENV_NAME"; variant=""
 if [ -n "${ORACLE_VENV:-}" ]; then
   venv="$(cd "$ORACLE_VENV" && pwd -P)"
   case "$venv/" in
-    "$tools/oracle/"*) ;;  # the reference environment
+    "$tools/$ORACLE_ENV_NAME/"*) ;;  # the reference environment
     "$root/build/oracle/"*) echo "ORACLE_VENV must not be inside build/oracle (writable)" >&2; exit 1 ;;
     "$root/"*|"$tools/"*) variant="-$(basename "$venv")" ;;
     *) echo "ORACLE_VENV must be inside $root or $tools" >&2; exit 1 ;;
@@ -50,7 +51,7 @@ python="$venv/bin/python"
 [ -x "$python" ] || { echo "run tools/oracle/setup.sh first" >&2; exit 1; }
 
 mode="${1:-}"; [ $# -gt 0 ] && shift
-rev="${ORACLE_REV:-ec3df7165375732f968dbab79165ea6fe76992be}"
+rev="${ORACLE_REV:-e31d78c8deeef9f653ac6110115b9e731701f9ad}"
 tree="$(git rev-parse "$rev^{tree}")"
 build="$root/build/oracle"
 data="$build/data/${ORACLE_DATA:-$mode}$variant"

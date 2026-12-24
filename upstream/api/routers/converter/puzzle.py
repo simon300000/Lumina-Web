@@ -24,15 +24,15 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from anyio import CancelScope
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from PIL import Image
 from shapely.geometry import Polygon
+from shapely.geometry.base import BaseGeometry
 
+from api.errors import internal_processing_error, preview_session_expired, to_http_exception
 from api.project_export import revision_bytes
 from api.dependencies import get_file_registry, get_session_store, get_worker_pool
-from api.errors import to_http_exception
 from api.export_device_validation import validate_export_device_selection
 from api.file_registry import FileRegistry
 from api.preview_cache_artifacts import (
@@ -56,8 +56,9 @@ from api.workers.converter_workers import (
     _submit_puzzle_worker,
 )
 from config import ModelingMode as CoreModelingMode
-from config import LUTMetadata, MIN_PRINTABLE_ALPHA, TEMP_DIR, get_source_kind
-from core.mesh_generators import rasterize_boundary_geometry
+from config import LUTMetadata, MIN_PRINTABLE_ALPHA, TEMP_DIR, get_printer_profile, get_source_kind
+from core.errors import CloisonneSolidError
+from core.outline_geometry import outline_pixels, outline_widths
 from core.preview_analysis_cache import REQUIRED_PREVIEW_ANALYSIS_REUSE
 from core.projects.export import embed_project_in_generated_file
 from .export_materials import require_material_selection
@@ -67,6 +68,8 @@ from core.puzzle import (
     PuzzlePiece,
     build_puzzle_layout,
     export_piece_boundary_geometry,
+    puzzle_frame_mask,
+    puzzle_source_outline,
     rasterize_piece_mask,
     render_assembly_overview,
     render_puzzle_overlay,
@@ -80,10 +83,13 @@ from core.material_dynamic_solver import (
     DynamicMaterialCandidateError,
     DynamicMaterialSolverError,
 )
-from utils.bambu_3mf_writer import read_wipe_tower_placement_warnings
+from utils.puzzle_plates import MAX_NATIVE_PLATES, puzzle_plate_limit_error
+from utils.bambu_3mf_writer import read_export_warnings
 from utils.fatcat_metadata import select_metadata_target
 from utils.merged_bambu_3mf_writer import MaterialSlot as WriterMaterialSlot, MergedWriteError
-from .generation_params import build_common_generation_params
+from .export_inputs import ExportInputs, await_input_consumer
+from .wire_map_assets import pin_session_wire_map
+from .generation_params import build_common_generation_params, validate_tiled_wire_source
 
 from .common import (
     BATCH_DOWNLOAD_TTL_SECONDS,
@@ -93,6 +99,7 @@ from .common import (
     RECIPE_OVERRIDE_APPLIED_MASKS_KEY,
     ROUTER_HANDLED_ERRORS,
     SOURCE_IMAGE_UNAVAILABLE_DETAIL,
+    _apply_svg_preview_raster_mode,
     _handle_core_error,
     _require_session,
     _resolve_session_dynamic_material_settings,
@@ -103,6 +110,7 @@ from .common import (
 from .generate import (
     _EXPORT_INPUT_ERRORS,
     _assert_editor_snapshot_current,
+    _can_reuse_preview_analysis,
     _capture_generation_snapshot,
     _preview_analysis_params_match,
     _resolve_effective_cached_layer_settings,
@@ -118,10 +126,6 @@ _PUZZLE_BOUNDARY_INSET_MM = _PUZZLE_TOTAL_CUT_CLEARANCE_MM / 2.0
 _PUZZLE_ASSEMBLY_FAILED_DETAIL = (
     "Puzzle 3MF assembly failed. The generated pieces could not be "
     "combined into a downloadable file. Try generating the puzzle again."
-)
-_PUZZLE_PIECE_GENERATION_FAILED_DETAIL = (
-    "Puzzle generation failed for one or more pieces. Re-run preview and "
-    "try generating the puzzle again."
 )
 _MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL = (
     "Material puzzle preview analysis is incomplete or inconsistent. "
@@ -146,6 +150,8 @@ class PuzzlePieceWorkerAssets:
     matched_rgb: np.ndarray
     boundary_payload: dict[str, Any]
     has_printable_cells: bool
+    pixel_scale: float = 1.0 / _PUZZLE_WORKER_PIXELS_PER_MM
+    boundary_cells: np.ndarray | None = None
     mask_solid: np.ndarray | None = None
     quantized_image: np.ndarray | None = None
     material_matrix: np.ndarray | None = None
@@ -191,15 +197,9 @@ def _require_puzzle_cache(
     """
     cache = session_data.get("preview_cache")
     if cache is None:
-        raise HTTPException(
-            status_code=409,
-            detail=PREVIEW_CACHE_UNAVAILABLE_DETAIL,
-        )
+        raise preview_session_expired(PREVIEW_CACHE_UNAVAILABLE_DETAIL)
     if not isinstance(cache, dict):
-        raise HTTPException(
-            status_code=409,
-            detail=PREVIEW_CACHE_INVALID_DETAIL,
-        )
+        raise preview_session_expired(PREVIEW_CACHE_INVALID_DETAIL)
     if not is_preview_cache_artifact_ref(cache):
         return cache
 
@@ -213,13 +213,7 @@ def _require_puzzle_cache(
             )
         )
     except (OSError, ValueError, TypeError, KeyError, EOFError) as exc:
-        raise HTTPException(
-            status_code=409,
-            detail=(
-                "Puzzle preview cache is unavailable. "
-                "Re-run preview before using puzzle mode."
-            ),
-        ) from exc
+        raise preview_session_expired('Puzzle preview cache is unavailable. Re-run preview before using puzzle mode.') from exc
     return loaded
 
 
@@ -248,16 +242,13 @@ def _require_material_puzzle_analysis(
         isinstance(value, np.ndarray)
         for value in (matched_rgb, mask_solid, quantized_image, material_matrix)
     ):
-        raise HTTPException(
-            status_code=409,
-            detail=_MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL,
-        )
+        raise preview_session_expired(_MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL)
     if (
         matched_rgb.dtype != np.uint8
         or matched_rgb.ndim != 3
         or matched_rgb.shape[2] != 3
     ):
-        raise HTTPException(status_code=409, detail=_MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL)
+        raise preview_session_expired(_MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL)
     image_shape = matched_rgb.shape[:2]
     if (
         mask_solid.dtype != np.bool_
@@ -270,7 +261,7 @@ def _require_material_puzzle_analysis(
         or material_matrix.shape[2] <= 0
         or (layer_count is not None and material_matrix.shape[2] != layer_count)
     ):
-        raise HTTPException(status_code=409, detail=_MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL)
+        raise preview_session_expired(_MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL)
     return matched_rgb, mask_solid, quantized_image, material_matrix
 
 
@@ -450,6 +441,33 @@ def _resolve_layout(
     return layout, layout_cache_key
 
 
+def _check_opaque_puzzle_plate_limit(
+    layout: PuzzleLayout,
+    source_rgba: np.ndarray,
+    printer: str,
+    *,
+    pixel_scale: float = 1.0 / _PUZZLE_WORKER_PIXELS_PER_MM,
+) -> None:
+    if layout.actual_piece_count <= MAX_NATIVE_PLATES or not np.all(source_rgba[..., 3] == 255):
+        return
+    bed = get_printer_profile(printer)
+    sx, sy = layout.total_width_mm / layout.width_px, layout.total_height_mm / layout.height_px
+    # Keep only opaque interiors past the cutter clearance and a pixel
+    # diagonal on both grids. Their sum is a lower bound on occupied area.
+    inset = (_PUZZLE_BOUNDARY_INSET_MM + np.sqrt(2) * pixel_scale) / min(sx, sy) + np.sqrt(2)
+    area = 0.
+    for piece in layout.pieces:
+        x0, y0, x1, y1 = piece.bbox_mm
+        if x1 - x0 > bed.bed_width or y1 - y0 > bed.bed_depth:
+            return  # The exact final footprint can report an oversized individual piece.
+        interior = Polygon(piece.polygon_px, piece.holes_px).buffer(-inset)
+        if interior.is_empty:
+            return  # This piece might be skipped during printable-cell extraction.
+        area += interior.area * sx * sy
+    if area > bed.bed_width * bed.bed_depth:
+        raise to_http_exception(puzzle_plate_limit_error(layout.actual_piece_count), "puzzle layout")
+
+
 def _crop_piece_arrays(
     source_rgba: np.ndarray,
     matched_rgb: np.ndarray,
@@ -466,26 +484,22 @@ def _crop_piece_arrays(
     return rgba, colors
 
 
-def _resolve_piece_worker_raster_size(piece: PuzzlePiece) -> tuple[int, int]:
-    """Resolve the exact raster size the worker will rebuild for one piece.
-    解析 worker 最终会为单个拼图块重建的精确光栅尺寸。
-
-    The downstream worker always rasterizes high-fidelity puzzle pieces at
-    ``10 px/mm`` based on the physical bbox dimensions. Puzzle-mode helper
-    assets must match that raster grid exactly, otherwise ``matched_rgb`` and
-    polygon boundaries drift out of sync for SVG/vector preview caches.
-    下游 worker 会基于物理包围盒尺寸按 ``10 px/mm`` 重新光栅化高保真拼图块。
-    若辅助资产不与该栅格完全一致，则 ``matched_rgb`` 和 polygon 边界会在
-    SVG/矢量预览缓存下发生错位。
+def _resolve_piece_worker_raster_size(
+    piece: PuzzlePiece,
+    modeling_mode: CoreModelingMode = CoreModelingMode.HIGH_FIDELITY,
+    *,
+    material_source: str | None = None,
+) -> tuple[int, int, float]:
+    """Resolve the exact raster size and pixel spacing the worker will rebuild for one piece.
+    解析 worker 最终会为单个拼图块重建的精确光栅尺寸与像素间距。
     """
+    from core.puzzle import resolve_puzzle_piece_raster_grid
 
-    width_mm = max(0.0, float(piece.bbox_mm[2] - piece.bbox_mm[0]))
-    height_mm = max(0.0, float(piece.bbox_mm[3] - piece.bbox_mm[1]))
-    # Mirror the worker's rounded 10 px/mm rebuild rule so preview-cropped
-    # helper assets stay aligned for SVG-derived piece dimensions.
-    target_w = max(1, int(round(width_mm * _PUZZLE_WORKER_PIXELS_PER_MM)))
-    target_h = max(1, int(round(height_mm * _PUZZLE_WORKER_PIXELS_PER_MM)))
-    return target_w, target_h
+    return resolve_puzzle_piece_raster_grid(
+        piece,
+        modeling_mode,
+        material_source=material_source,
+    )
 
 
 def _resize_piece_array_nearest(array: np.ndarray, target_size: tuple[int, int]) -> np.ndarray:
@@ -514,6 +528,7 @@ def _prepare_piece_worker_assets(
     piece: PuzzlePiece,
     *,
     modeling_mode: CoreModelingMode = CoreModelingMode.HIGH_FIDELITY,
+    material_source: str | None = None,
     backing_mask: np.ndarray | None = None,
     mask_solid: np.ndarray | None = None,
     quantized_image: np.ndarray | None = None,
@@ -528,7 +543,12 @@ def _prepare_piece_worker_assets(
     x0, y0, x1, y1 = bbox_px
     crop = np.s_[y0:y1, x0:x1]
     inside = local_mask.astype(bool, copy=False)
-    target_size = _resolve_piece_worker_raster_size(piece)
+    target_w, target_h, pixel_scale = _resolve_piece_worker_raster_size(
+        piece,
+        modeling_mode,
+        material_source=material_source,
+    )
+    target_size = (target_w, target_h)
     analysis_assets = (mask_solid, quantized_image, material_matrix)
     if any(asset is not None for asset in analysis_assets) and not all(
         asset is not None for asset in analysis_assets
@@ -556,8 +576,8 @@ def _prepare_piece_worker_assets(
     footprint = piece_mask if piece_mask is not None else piece_rgba[..., 3] >= MIN_PRINTABLE_ALPHA
     if piece_backing is not None:
         footprint = footprint | piece_backing
-    boundary_payload, has_printable_cells = _resolve_piece_worker_boundary(
-        piece, target_size, footprint, modeling_mode,
+    boundary_payload, has_printable_cells, boundary_cells = _resolve_piece_worker_boundary(
+        piece, target_size, footprint, modeling_mode, pixel_scale=pixel_scale,
     )
     return PuzzlePieceWorkerAssets(
         bbox_px=bbox_px,
@@ -565,6 +585,8 @@ def _prepare_piece_worker_assets(
         matched_rgb=_resize_piece_array_nearest(piece_matched, target_size),
         boundary_payload=boundary_payload,
         has_printable_cells=has_printable_cells,
+        pixel_scale=pixel_scale,
+        boundary_cells=boundary_cells,
         backing_mask=piece_backing,
         mask_solid=piece_mask,
         quantized_image=(
@@ -580,33 +602,107 @@ def _prepare_piece_worker_assets(
     )
 
 
+def _lut_piece_analysis(
+    assets: PuzzlePieceWorkerAssets,
+    matrix: np.ndarray,
+    keys: np.ndarray,
+    recipes: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray] | None:
+    """Reuse a crop only if every printable pixel maps to its cached recipe."""
+    from core.pipeline.processing_ops.color_histogram import RGB_LOOKUP_BLOCK_PIXELS, pack_rgb24
+
+    solid = assets.rgba[..., 3] >= MIN_PRINTABLE_ALPHA
+    x0, y0, x1, y1 = assets.bbox_px
+    h, w = solid.shape
+    stacks = _resize_piece_array_nearest(matrix[y0:y1, x0:x1], (w, h))
+    stacks[~solid] = -1
+    block_height = max(1, RGB_LOOKUP_BLOCK_PIXELS // w)
+    for y in range(0, h, block_height):
+        rows = slice(y, y + block_height)
+        visible = solid[rows]
+        pixels = pack_rgb24(assets.matched_rgb[rows][visible])
+        indices = np.searchsorted(keys, pixels)
+        if np.any(indices == len(keys)) or not np.array_equal(keys[indices], pixels):
+            return None
+        if not np.array_equal(recipes[indices], stacks[rows][visible]):
+            return None
+    return solid, stacks
+
+
+def _piece_frame_schedule(
+    assets: PuzzlePieceWorkerAssets, cache: dict, request: ConvertGenerateRequest,
+    grayscale: np.ndarray | None, params: dict,
+) -> tuple[int, list[tuple[int, int]]] | None:
+    """Measure only columns retained by the worker's final cut, including its inset fallback."""
+    from core.mesh_generators import rasterize_boundary_geometry
+    from core.print_layers import resolve_layer_height_mm
+    from .relief import tiled_frame_schedule
+
+    h, w = assets.rgba.shape[:2]
+    cells = assets.boundary_cells
+    if cells is None:
+        boundary = assets.boundary_payload
+        cells = rasterize_boundary_geometry(
+            Polygon(boundary["polygon_px"], boundary["holes_px"]), width_px=w, height_px=h,
+        )
+    matrix = assets.material_matrix
+    solid = assets.mask_solid
+    if matrix is None:
+        if cache.get("material_matrix") is None:
+            raise preview_session_expired("Puzzle recipes are missing. Re-run preview before generating.")
+        x0, y0, x1, y1 = assets.bbox_px
+        matrix = _resize_piece_array_nearest(cache["material_matrix"][y0:y1, x0:x1], (w, h))
+        solid = assets.rgba[..., 3] >= MIN_PRINTABLE_ALPHA
+    grid = {
+        "material_matrix": matrix, "matched_rgb": assets.matched_rgb,
+        "mask_solid": solid & cells, "material_source": params.get("material_source"),
+        "backing_mask": None if assets.backing_mask is None else assets.backing_mask & cells,
+    }
+    return tiled_frame_schedule(
+        grid, request, grayscale, resolve_layer_height_mm(params),
+        global_max_height=params.get("relief_global_max_height"),
+    )
+
+
 def _resolve_piece_worker_boundary(
     piece: PuzzlePiece,
     raster_size: tuple[int, int],
     footprint: np.ndarray,
     modeling_mode: CoreModelingMode,
-) -> tuple[dict[str, Any], bool]:
+    *,
+    pixel_scale: float = 1.0 / _PUZZLE_WORKER_PIXELS_PER_MM,
+) -> tuple[dict[str, Any], bool, np.ndarray | None]:
     """Keep the cut clearance unless it removes every occupied mesh cell."""
+    # On discrete voxel grids coarser than the 0.1 mm high-fidelity lattice
+    # (such as 0.42 mm pixel mode), reserve half a cell diagonal along shared
+    # cuts so adjacent square voxel cells never intrude across the seam.
+    inset_px = max(
+        _PUZZLE_BOUNDARY_INSET_MM / pixel_scale,
+        float(np.hypot(0.5, 0.5)) if modeling_mode == CoreModelingMode.PIXEL else 0.0,
+    )
     boundary = export_piece_boundary_geometry(
         piece,
         raster_size=raster_size,
-        inset_px=_PUZZLE_BOUNDARY_INSET_MM * _PUZZLE_WORKER_PIXELS_PER_MM,
+        inset_px=inset_px,
     )
     has_footprint = bool(footprint.any())
-    if not has_footprint or modeling_mode != CoreModelingMode.HIGH_FIDELITY:
-        return boundary, has_footprint
+    if not has_footprint:
+        return boundary, False, None
 
-    def overlaps_footprint(payload: dict[str, Any]) -> bool:
+    def rasterize(payload: dict[str, Any]) -> np.ndarray:
+        from core.mesh_generators import rasterize_boundary_geometry
+
         geometry = Polygon(payload["polygon_px"], payload["holes_px"])
-        cells = rasterize_boundary_geometry(
+        return rasterize_boundary_geometry(
             geometry, width_px=raster_size[0], height_px=raster_size[1],
         )
-        return bool((footprint & cells).any())
 
-    if overlaps_footprint(boundary):
-        return boundary, True
+    cells = rasterize(boundary)
+    if (footprint & cells).any():
+        return boundary, True, cells
     original = export_piece_boundary_geometry(piece, raster_size=raster_size)
-    return original, overlaps_footprint(original)
+    cells = rasterize(original)
+    return original, bool((footprint & cells).any()), cells
 
 
 def _prepare_piece_recipe_override_masks(
@@ -679,22 +775,9 @@ def _snapshot_puzzle_lut(
     lut_metadata: LUTMetadata | dict | None,
 ) -> str:
     """Detach editable lookup files and project-owned dependencies from the session."""
-    source = Path(lut_path).resolve()
-    owned_paths = [Path(path).resolve() for path in session_paths]
-    if not any(source.is_relative_to(path) for path in owned_paths):
-        if get_source_kind(lut_metadata) != "legacy_lookup":
-            return lut_path
-    target = work_dir / "lut"
-    if (
-        (source.parent / "dependencies").is_dir()
-        and any(source.parent.is_relative_to(path) for path in owned_paths)
-    ):
-        from core.projects.dependencies import pack_lut_source, unpack_lut_source
-
-        return unpack_lut_source(pack_lut_source(lut_path), target)
-    target.mkdir()
-    # Some classic LUT variants infer their metadata from the filename.
-    return str(shutil.copyfile(source, target / Path(lut_path).name))
+    return ExportInputs(work_dir, session_paths).pin(
+        lut_path, lut=True, editable=get_source_kind(lut_metadata) == "legacy_lookup",
+    )
 
 
 def _remove_temp_path(path: str | None) -> None:
@@ -745,24 +828,14 @@ async def _iter_puzzle_piece_results(
     batch_size = max(1, int(pool.max_workers))
     for start in range(0, len(jobs), batch_size):
         batch_jobs = jobs[start : start + batch_size]
-        pending = asyncio.gather(
-            *(
-                pool.submit(_submit_puzzle_worker, job.image_path, job.lut_path, job.params)
-                for job in batch_jobs
-            ),
-            return_exceptions=True,
-        )
-        try:
-            results = await asyncio.shield(pending)
-        except asyncio.CancelledError:
-            # Workers can still be writing after the client's request has left.
-            with CancelScope(shield=True):
-                while not pending.done():
-                    try:
-                        await asyncio.shield(pending)
-                    except asyncio.CancelledError:
-                        continue
-            raise
+
+        async def run_batch() -> list[dict[str, Any] | BaseException]:
+            return await asyncio.gather(
+                *(pool.submit(_submit_puzzle_worker, job.image_path, job.lut_path, job.params) for job in batch_jobs),
+                return_exceptions=True,
+            )
+
+        results = await await_input_consumer(run_batch())
 
         # gather keeps input order even when workers finish out of order.
         for job, result in zip(batch_jobs, results):
@@ -824,6 +897,8 @@ async def puzzle_layout_preview(
             overlay_id = registry.register_bytes(body.session_id, overlay_buffer.getvalue(), "puzzle_overlay.png")
             store.put(body.session_id, "puzzle_overlay_cache_key", overlay_cache_key)
             store.put(body.session_id, "puzzle_overlay_file_id", overlay_id)
+    except _EXPORT_INPUT_ERRORS as exc:
+        raise to_http_exception(exc, "Puzzle layout preview") from exc
     except ROUTER_HANDLED_ERRORS as exc:
         _handle_core_error(exc, "Puzzle layout preview")
 
@@ -893,6 +968,7 @@ async def _generate_puzzle_in_workspace(
 ) -> PuzzleGenerateResponse:
     request = body.params
     generate_params = request.params
+    validate_tiled_wire_source(generate_params)
     project_revision = revision_bytes(generate_params.project_revision_file_id, registry)
     (
         session_data,
@@ -909,6 +985,7 @@ async def _generate_puzzle_in_workspace(
             "refresh the editor state and try again."
         ),
     )
+    custom_wire_params = pin_session_wire_map(generate_params, store, body.session_id, directory=work_dir)
     preview_cache_ref = session_data.get("preview_cache")
     material_selection = require_material_selection(generate_params, session_data)
     validate_export_device_selection(
@@ -952,10 +1029,18 @@ async def _generate_puzzle_in_workspace(
             session_data.get("selected_materials") or []
         )
 
+    widths = outline_widths(generate_params.model_dump())
     cache_fields = {"matched_rgb", "mask_solid", "backing_mask", "preview_rgba"}
+    plan_relief_frame = (
+        any(widths) and generate_params.enable_relief
+        and (generate_params.height_mode == "heightmap" or bool(generate_params.color_height_map))
+    )
+    if plan_relief_frame:
+        cache_fields.add("material_matrix")
     if session_material_source == "material_archive":
         cache_fields.update({"quantized_image", "material_matrix"})
     cache = _require_puzzle_cache(session_data, fields=cache_fields)
+    generate_params = _apply_svg_preview_raster_mode(generate_params, session_data, cache)
     height_mode = generate_params.height_mode or "color"
     _validate_material_archive_relief_minimum_height(
         enable_relief=generate_params.enable_relief,
@@ -963,6 +1048,7 @@ async def _generate_puzzle_in_workspace(
         height_mode=height_mode,
         color_height_map=generate_params.color_height_map,
         heightmap_max_height=generate_params.heightmap_max_height,
+        layer_height_mm=generate_params.layer_height_mm,
         session_data=session_data,
         cache=cache,
         cache_ref=preview_cache_ref if isinstance(preview_cache_ref, dict) else None,
@@ -985,14 +1071,7 @@ async def _generate_puzzle_in_workspace(
             compare_target_width=compensation_active,
         )
         if not matches:
-            raise HTTPException(
-                status_code=409,
-                detail=(
-                    "SVG hole compensation settings changed. Re-run preview before generating the puzzle."
-                    if compensation_active else
-                    "Puzzle image-analysis settings changed. Re-run preview before generating the puzzle."
-                ),
-            )
+            raise preview_session_expired('SVG hole compensation settings changed. Re-run preview before generating the puzzle.' if compensation_active else 'Puzzle image-analysis settings changed. Re-run preview before generating the puzzle.')
     material_puzzle_analysis: tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray] | None = None
     material_recipe_overrides: list[dict[str, object]] | None = None
     if session_material_source == "material_archive":
@@ -1013,11 +1092,11 @@ async def _generate_puzzle_in_workspace(
     image_path: str | None = session_data.get("image_path")
     lut_path: str | None = session_data.get("lut_path")
     if not image_path or not os.path.exists(image_path):
-        raise HTTPException(status_code=409, detail=SOURCE_IMAGE_UNAVAILABLE_DETAIL)
+        raise preview_session_expired(SOURCE_IMAGE_UNAVAILABLE_DETAIL)
     if session_material_source == "material_archive":
         lut_path = "__material_archive__"
     elif not lut_path or not os.path.exists(lut_path):
-        raise HTTPException(status_code=409, detail=LUT_DATA_UNAVAILABLE_DETAIL)
+        raise preview_session_expired(LUT_DATA_UNAVAILABLE_DETAIL)
 
     try:
         layout, _layout_cache_key = _resolve_layout(
@@ -1031,6 +1110,8 @@ async def _generate_puzzle_in_workspace(
         matched_rgb = cache.get("matched_rgb")
         if matched_rgb is None:
             raise ValueError("Preview cache missing matched_rgb for puzzle generation.")
+    except _EXPORT_INPUT_ERRORS as exc:
+        raise to_http_exception(exc, "Puzzle generation setup") from exc
     except ROUTER_HANDLED_ERRORS as exc:
         _handle_core_error(exc, "Puzzle generation setup")
 
@@ -1038,14 +1119,30 @@ async def _generate_puzzle_in_workspace(
         material_puzzle_analysis is not None
         and source_rgba.shape[:2] != material_puzzle_analysis[0].shape[:2]
     ):
-        raise HTTPException(
-            status_code=409,
-            detail=_MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL,
+        raise preview_session_expired(_MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL)
+
+    core_modeling_mode = (
+        CoreModelingMode.HIGH_FIDELITY
+        if generate_params.modeling_mode == ModelingMode.VECTOR
+        else CoreModelingMode(generate_params.modeling_mode.value)
+    )
+    if custom_wire_params and material_puzzle_analysis is None and metadata_target.slicer_id in {"BambuStudio", "OrcaSlicer"}:
+        from core.puzzle import puzzle_piece_pixel_scale
+
+        _check_opaque_puzzle_plate_limit(
+            layout,
+            source_rgba,
+            generate_params.printer_id,
+            pixel_scale=puzzle_piece_pixel_scale(
+                core_modeling_mode,
+                material_source=str(session_material_source or "lut"),
+            ),
         )
 
     free_color_set = _resolve_free_color_set(session_data, generate_params)
     relief_global_max_height = _resolve_relief_global_max_height(session_data, generate_params)
     common_worker_params = build_common_generation_params(generate_params)
+    source_frames: dict[tuple[int, int, float], BaseGeometry] = {}
     if material_puzzle_analysis is None:
         color_layers, layer_height_mm = _resolve_effective_cached_layer_settings(
             cache=cache,
@@ -1055,12 +1152,9 @@ async def _generate_puzzle_in_workspace(
         )
         common_worker_params.update(color_layers=color_layers, layer_height_mm=layer_height_mm)
 
-    core_modeling_mode = (
-        CoreModelingMode.HIGH_FIDELITY
-        if generate_params.modeling_mode == ModelingMode.VECTOR
-        else CoreModelingMode(generate_params.modeling_mode.value)
-    )
     heightmap_grayscale = session_data.get("heightmap_grayscale")
+    frame_top = 0
+    frame_faces: set[tuple[int, int]] = set()
 
     warnings = list(layout.warnings)
 
@@ -1098,10 +1192,44 @@ async def _generate_puzzle_in_workspace(
                 "error_message": str(exc),
             },
         )
-        raise HTTPException(
-            status_code=409,
-            detail="Puzzle color resources are unavailable. Re-run preview before generating.",
-        ) from exc
+        raise preview_session_expired("Puzzle color resources are unavailable. Re-run preview before generating.") from exc
+
+    lut_analysis = None
+    can_reuse, _ = _can_reuse_preview_analysis(
+        cache=cache,
+        cache_ref=preview_cache_ref if is_preview_cache_artifact_ref(preview_cache_ref) else None,
+        request=generate_params,
+        core_modeling_mode=core_modeling_mode,
+        session_material_source=session_material_source,
+        replacement_regions=generate_params.replacement_regions or session_data.get("replacement_regions"),
+        recipe_overrides=generate_params.recipe_overrides or session_data.get("recipe_overrides"),
+        free_color_set=free_color_set,
+        preview_color_layers=cache.get("color_layers"),
+        preview_layer_height_mm=cache.get("layer_height_mm"),
+    )
+    if can_reuse and not (generate_params.model_enable or generate_params.model_only):
+        from core.pipeline.processing_ops.color_histogram import pack_rgb24
+        from core.pipeline.processing_ops.lut_loader import load_lut
+
+        matrix = _require_puzzle_cache(session_data, fields={"material_matrix"})["material_matrix"]
+        if (
+            isinstance(matrix, np.ndarray) and matrix.ndim == 3
+            and np.issubdtype(matrix.dtype, np.signedinteger)
+            and matrix.shape[:2] == matched_rgb.shape[:2] == source_rgba.shape[:2]
+            and np.array_equal(cache["mask_solid"], source_rgba[..., 3] >= MIN_PRINTABLE_ALPHA)
+        ):
+            lut = load_lut(
+                lut_path, generate_params.color_mode.value,
+                color_layers=color_layers, layer_height_mm=layer_height_mm,
+            )
+            # S02 breaks Lab ties by RGB and row order, S03 uses the raw
+            # KDTree result. Exclude ambiguous colours before cropping tiles.
+            _, first, counts = np.unique(lut["lut_lab"], axis=0, return_index=True, return_counts=True)
+            unique_rows = first[counts == 1]
+            keys = pack_rgb24(lut["lut_rgb"][unique_rows])
+            order = np.argsort(keys)
+            lut_analysis = matrix, keys[order], lut["ref_stacks"][unique_rows[order]]
+
     piece_jobs: list[_PuzzlePieceJob] = []
     skipped_transparent_count = 0
     skipped_cells_count = 0
@@ -1138,6 +1266,7 @@ async def _generate_puzzle_in_workspace(
             matched_rgb,
             piece,
             modeling_mode=core_modeling_mode,
+            material_source=str(session_material_source or "lut"),
             backing_mask=cache.get("backing_mask"),
             **analysis_asset_kwargs,
         )
@@ -1186,10 +1315,35 @@ async def _generate_puzzle_in_workspace(
             "material_max_layer_count": dynamic_material_settings[2],
             "material_delta_e00_tolerance": dynamic_material_settings[3],
         }
+        if any(widths):
+            h, w = assets.rgba.shape[:2]
+            outer, inner = (outline_pixels(width, assets.pixel_scale) for width in widths)
+            key = (outer, inner, assets.pixel_scale)
+            if key not in source_frames:
+                source_frames[key] = puzzle_source_outline(
+                    layout, outer * assets.pixel_scale, inner * assets.pixel_scale,
+                )
+            ring = puzzle_frame_mask(
+                layout, piece, (w, h), max(outer, inner), source_outline=source_frames[key],
+            )
+            worker_params["frame_crop"] = {
+                "label": piece.label,
+                "path": _save_npy_array(work_dir / f"{piece_prefix}frame.npy", ring),
+            }
         if assets.backing_mask is not None:
             worker_params["backing_mask_path"] = _save_npy_array(
                 work_dir / f"{piece_prefix}backing.npy", assets.backing_mask,
             )
+        if lut_analysis is not None:
+            analysis = _lut_piece_analysis(assets, *lut_analysis)
+            if analysis is not None:
+                solid, stacks = analysis
+                worker_params.update(
+                    mask_solid_path=_save_npy_array(work_dir / f"{piece_prefix}solid.npy", solid),
+                    material_matrix_path=_save_npy_array(work_dir / f"{piece_prefix}materials.npy", stacks),
+                    reuse_preview_analysis=REQUIRED_PREVIEW_ANALYSIS_REUSE,
+                    cached_raster_pixel_scale=assets.pixel_scale,
+                )
         if material_puzzle_analysis is not None:
             if (
                 assets.mask_solid is None
@@ -1209,6 +1363,7 @@ async def _generate_puzzle_in_workspace(
                         work_dir / f"{piece_prefix}materials.npy", assets.material_matrix,
                     ),
                     "reuse_preview_analysis": REQUIRED_PREVIEW_ANALYSIS_REUSE,
+                    "cached_raster_pixel_scale": assets.pixel_scale,
                 }
             )
             if material_recipe_overrides:
@@ -1278,13 +1433,8 @@ async def _generate_puzzle_in_workspace(
                         piece_solid_mask=assets.mask_solid,
                     )
                 except (TypeError, ValueError) as exc:
-                    raise HTTPException(
-                        status_code=409,
-                        detail=(
-                            "Material puzzle recipe-override analysis is incomplete. "
-                            "Re-run preview before generating puzzle pieces."
-                        ),
-                    ) from exc
+                    raise preview_session_expired("Material puzzle recipe-override analysis is incomplete. "
+                            "Re-run preview before generating puzzle pieces.") from exc
                 worker_params["recipe_overrides"] = [
                     _serialize_recipe_override_for_worker(item)
                     for item in material_recipe_overrides
@@ -1298,24 +1448,14 @@ async def _generate_puzzle_in_workspace(
                     assets.material_matrix[np.asarray(assets.mask_solid, dtype=bool)]
                     >= len(selected_materials)
                 ):
-                    raise HTTPException(
-                        status_code=409,
-                        detail=(
-                            "Material puzzle virtual-material metadata is incomplete. "
-                            "Re-run preview before generating puzzle pieces."
-                        ),
-                    )
+                    raise preview_session_expired("Material puzzle virtual-material metadata is incomplete. "
+                            "Re-run preview before generating puzzle pieces.")
             elif np.any(
                 assets.material_matrix[np.asarray(assets.mask_solid, dtype=bool)]
                 >= len(selected_materials)
             ):
-                raise HTTPException(
-                    status_code=409,
-                    detail=(
-                        "Material puzzle virtual-material metadata is unavailable. "
-                        "Re-run preview before generating puzzle pieces."
-                    ),
-                )
+                raise preview_session_expired("Material puzzle virtual-material metadata is unavailable. "
+                        "Re-run preview before generating puzzle pieces.")
         if session_material_source == "material_archive":
             worker_params["materials_dir"] = materials_dir
             worker_params["material_source"] = "material_archive"
@@ -1345,6 +1485,12 @@ async def _generate_puzzle_in_workspace(
             },
         )
 
+        if custom_wire_params:
+            x0, y0, x1, y1 = assets.bbox_px
+            h, w = source_rgba.shape[:2]
+            worker_params.update(custom_wire_params, cloisonne_tiled_export=True, cloisonne_wire_map_box=(x0/w, y0/h, x1/w, y1/h))
+
+        piece_heightmap = None
         if generate_params.enable_relief and height_mode == "heightmap":
             if heightmap_grayscale is None:
                 raise HTTPException(status_code=409, detail="Heightmap missing. Upload heightmap before puzzle generation.")
@@ -1358,6 +1504,13 @@ async def _generate_puzzle_in_workspace(
                 work_dir / f"{piece_prefix}heightmap.png", piece_heightmap,
             )
 
+        if plan_relief_frame:
+            schedule = _piece_frame_schedule(assets, cache, generate_params, piece_heightmap, worker_params)
+            if schedule is not None:
+                top, intervals = schedule
+                frame_top = max(frame_top, top)
+                frame_faces.update(intervals)
+
         # All worker arguments are paths, scalars, and per-piece dicts. Copy
         # the dict before enqueueing so a later session edit cannot mutate an
         # already-bound puzzle piece request.
@@ -1369,6 +1522,12 @@ async def _generate_puzzle_in_workspace(
                 params=deepcopy(worker_params),
             )
         )
+
+    if frame_top:
+        # Every exported piece shares the same bands, even if the peak lies on a neighbour.
+        schedule = (frame_top, sorted(frame_faces))
+        for job in piece_jobs:
+            job.params["frame_crop"]["schedule"] = schedule
 
     if skipped_transparent_count:
         warnings.append(
@@ -1414,6 +1573,10 @@ async def _generate_puzzle_in_workspace(
             errors.append(f"{piece.label}: {exc or type(exc).__name__}")
         except (DynamicMaterialCandidateError, DynamicMaterialSolverError) as exc:
             _handle_core_error(exc, "puzzle piece generation")
+        except CloisonneSolidError as exc:
+            error = to_http_exception(exc, "puzzle piece geometry")
+            error.detail.update(piece=piece.label, message=f"拼块 / Piece {piece.label} · {exc.detail}")
+            raise error from exc
         except _EXPORT_INPUT_ERRORS as exc:
             raise to_http_exception(exc, "puzzle piece layout") from exc
         except BrokenProcessPool as exc:
@@ -1428,10 +1591,7 @@ async def _generate_puzzle_in_workspace(
                     "error_message": str(exc),
                 },
             )
-            raise HTTPException(
-                status_code=503,
-                detail=_PUZZLE_PIECE_GENERATION_FAILED_DETAIL,
-            ) from exc
+            raise to_http_exception(exc, "puzzle") from exc
         except ROUTER_HANDLED_ERRORS as exc:
             errors.append(f"{piece.label}: {exc}")
 
@@ -1446,10 +1606,7 @@ async def _generate_puzzle_in_workspace(
                 "error_message": "; ".join(errors[:5]),
             },
         )
-        raise HTTPException(
-            status_code=500,
-            detail=_PUZZLE_PIECE_GENERATION_FAILED_DETAIL,
-        )
+        raise internal_processing_error("puzzle")
 
     if not successful_entries:
         raise HTTPException(
@@ -1527,6 +1684,7 @@ async def _generate_puzzle_in_workspace(
             metadata_target=metadata_target,
             material_types={material["name"]: material["material_type"]
                             for material in material_selection["materials"]},
+            **({"separate_print_positions": True} if custom_wire_params else {}),
             external_spool_material=generate_params.external_spool_material,
             native_filament_profiles={material["name"]: material["selected_profile_name"]
                                       for material in material_selection["materials"]
@@ -1542,7 +1700,7 @@ async def _generate_puzzle_in_workspace(
             expected_selection_revision=committed_selection_revision,
             allow_missing_session=True,
         )
-        for warning_code in read_wipe_tower_placement_warnings(
+        for warning_code in read_export_warnings(
             combined_3mf_path
         ):
             if warning_code not in warnings:
@@ -1573,7 +1731,7 @@ async def _generate_puzzle_in_workspace(
                 "error_message": _PUZZLE_ASSEMBLY_FAILED_DETAIL,
             },
         )
-        raise HTTPException(status_code=500, detail=_PUZZLE_ASSEMBLY_FAILED_DETAIL)
+        raise internal_processing_error("puzzle")
     finally:
         if not combined_registered:
             _remove_temp_path(download_path)

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Reference: tools/oracle/gen_registry.py, which runs core/public_catalog.py and core/registry_catalog_cache.py of
-// upstream ec3df716 with httpx.MockTransport. Each scenario runs the same steps here with a mocked `fetch`.
+// upstream e31d78c8 with httpx.MockTransport. Each scenario runs the same steps here with a mocked `fetch`.
 //
 // Tolerance (set before any web result was seen): none. After every step, the result (with the int or float type of
 // every number) or the error type and text, the cached flag, the saved time, all requests and the wait before a

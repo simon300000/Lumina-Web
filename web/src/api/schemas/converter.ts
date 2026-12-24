@@ -1,16 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/schemas/converter.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/schemas/converter.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // ConvertPreviewRequest, ConvertGenerateRequest and LargeFormatConvertGenerateRequest inherit LutSourceSelection
-// (api/schemas/lut.py, ported by lutcore). It is not in main yet, so these three and LargeFormatGenerateRequest,
-// PuzzleGenerateRequest and ConvertBatchRequest (which contain them) are made by `createLutSourceRequests` once it is.
-// Until then this file has their own fields (`convertPreviewFields`, `convertGenerateFields`) and validators.
+// (api/schemas/lut.ts). `createLutSourceRequests` makes them and the classes that contain them.
 
 import { ValueError } from "../../engine/errors";
 import * as t from "../../engine/schema";
+import { cloisonneWireWidthLimits } from "../../config/printer_config";
+import { isFiveColorExtendedMode } from "../../core/color_modes";
+import {
+  FRIDGE_MAGNET_SHELL_THICKNESS_MM, MAX_COATING_HEIGHT_MM, MIN_COATING_HEIGHT_MM, minimumMagnetBackingMm,
+  resolveLayerHeightMm,
+} from "../../core/print_layers";
 import { LutSourceSelection, validateSourceSelection } from "./lut";
-import { pyRound, pyStrip } from "../../lib/py_builtins";
+import { pyFloatFromString, pyLower, pyStrip } from "../../lib/py_builtins";
+import { floatRepr } from "../../lib/python_json";
 import { normalizeDynamicMaterialSettings } from "../dynamic_material_settings";
 import { DynamicMaterialResultResponse, validateBenefitCaps } from "./dynamic_material";
 
@@ -50,7 +55,6 @@ export function normalizeSvgPixelsPerMm(value: number | null): number {
 // ========== Constants ==========
 
 export const MAX_BACKING_THICKNESS_MM = PrinterConfig.MAX_BACKING_THICKNESS_MM;
-export const FRIDGE_MAGNET_SHELL_THICKNESS_MM = 0.4;
 export const MAX_FRIDGE_MAGNET_THICKNESS_MM = MAX_BACKING_THICKNESS_MM - FRIDGE_MAGNET_SHELL_THICKNESS_MM;
 export const MAX_FRIDGE_MAGNETS = 20;
 /** Longest recipe accepted by recipe override, predict and generate requests. */
@@ -76,6 +80,7 @@ export const ColorMode = {
 export type ColorMode = (typeof ColorMode)[keyof typeof ColorMode];
 
 function normalizeColorModeAlias(value: unknown): unknown {
+  if (typeof value === "string" && isFiveColorExtendedMode(value)) return ColorMode.FIVE_COLOR_EXT;
   if (typeof value === "string" && pyStrip(value) === "8-Color") return ColorMode.EIGHT_COLOR;
   return value;
 }
@@ -230,10 +235,14 @@ export const convertPreviewFields = {
   quantize_colors: t.int().ge(8).le(8192).default(48),
   enable_cleanup: t.bool().default(true),
   enable_outline: t.bool().default(false),
+  outline_through_backing: t.bool().default(false),
   outline_width: t.float().ge(0.5).le(10.0).default(2.0),
+  enable_inner_outline: t.bool().nullable().default(null),
+  inner_outline_width: t.float().ge(0.5).le(10.0).finite().default(2.0),
   svg_pixels_per_mm: svgPixelsPerMm(),
   hue_weight: t.float().ge(0.0).le(1.0).default(0.0),
   chroma_gate: t.float().ge(0.0).le(50.0).default(15.0),
+  material_backing_material_dir_name: t.str().nullable().default(null),
   material_backing_material_index: t.int().ge(0).nullable().default(null),
   material_dynamic_layer_count_enabled: t.bool().default(false),
   material_min_layer_count: t.int().ge(5).le(30).default(5),
@@ -270,20 +279,55 @@ export const CoatingMaterialReference = t.model("CoatingMaterialReference", {
 }, { extra: "forbid" });
 export type CoatingMaterialReference = t.Infer<typeof CoatingMaterialReference>;
 
-/** The fields of ConvertGenerateRequest that are not in SvgHoleCompensationOptions or LutSourceSelection. */
+/** With cloisonné on, the nozzle must be a diameter that can print the wire; the value becomes that number. */
+function validateCloisonneNozzle(value: string, data: Record<string, unknown>): string {
+  if (!data.enable_cloisonne) return value;
+  const message = "Cloisonné nozzle_size must be a finite positive diameter in mm";
+  let diameter: number;
+  try {
+    diameter = pyFloatFromString(pyLower(pyStrip(value)).replace(/mm$/, ""));
+  } catch (error) {
+    if (error instanceof ValueError) throw new ValueError(message);
+    throw error;
+  }
+  if (!Number.isFinite(diameter) || diameter <= 0) throw new ValueError(message);
+  if ("wire_width_mm" in data) cloisonneWireWidthLimits(data.wire_width_mm as number, diameter);
+  return floatRepr(diameter);
+}
+
+const cloisonneFields = {
+  enable_cloisonne: t.bool().default(false),
+  cloisonne_fill_mode: t.literal("printed", "empty").default("printed"),
+  cloisonne_wire_source: t.literal("palette", "structural", "lineart", "svg", "custom").default("palette"),
+  cloisonne_wire_map_invert: t.bool().default(false),
+  cloisonne_enamel_mode: t.literal("auto", "optical", "flat").default("auto"),
+  cloisonne_wire_profile: t.literal("bevel", "flat").default("bevel"),
+  wire_width_mm: t.float().ge(0.2).le(1.2).default(0.4),
+  wire_height_mm: t.float().ge(0.04).le(1.0).default(0.4),
+  nozzle_size: t.str().default("0.4").afterFields(validateCloisonneNozzle),
+};
+
+/** Cloisonné settings, shared by the generate and batch requests. */
+export const CloisonneOptions = SvgHoleCompensationOptions.extend("CloisonneOptions", cloisonneFields);
+export type CloisonneOptions = t.Infer<typeof CloisonneOptions>;
+
+/** The fields of ConvertGenerateRequest that are not in CloisonneOptions or LutSourceSelection. */
 export const convertGenerateFields = {
   project_revision_file_id: t.str().maxLength(128).nullable().default(null),
+  workshop_form_plan: t.dict(t.any()).nullable().default(null),
   target_width_mm: t.float().ge(MIN_TARGET_WIDTH_MM).le(9999).default(60.0),
   spacer_thick: t.float().ge(0.2).le(MAX_BACKING_THICKNESS_MM).default(1.2),
   backing_infill_density_percent: t.int()
     .ge(PrinterConfig.BACKING_INFILL_DENSITY_MIN_PERCENT)
     .le(PrinterConfig.BACKING_INFILL_DENSITY_MAX_PERCENT)
     .default(PrinterConfig.BACKING_INFILL_DENSITY_DEFAULT_PERCENT),
+  face_orientation: t.literal("down", "up").nullable().default(null),
   structure_mode: structureMode().default(StructureMode.DOUBLE_SIDED),
   color_mode: colorMode().default(ColorMode.FOUR_COLOR_RYBW),
   modeling_mode: modelingMode().default(ModelingMode.HIGH_FIDELITY),
   color_layers: t.int().ge(1).le(30).nullable().default(null),
-  layer_height_mm: t.float().gt(0).le(1).nullable().default(null),
+  layer_height_mm: t.float().gt(0).le(1).nullable().default(null)
+    .alias("layer_height_mm", "material_layer_height_mm"),
   model_enable: t.bool().default(false),
   model_only: t.bool().default(false),
   model_threshold: t.float().nullable().default(null),
@@ -293,6 +337,7 @@ export const convertGenerateFields = {
   svg_pixels_per_mm: svgPixelsPerMm(),
   hue_weight: t.float().ge(0.0).le(1.0).default(0.0),
   chroma_gate: t.float().ge(0.0).le(50.0).default(15.0),
+  material_backing_material_dir_name: t.str().nullable().default(null),
   material_backing_material_index: t.int().ge(0).nullable().default(null),
   material_dynamic_layer_count_enabled: t.bool().default(false),
   material_min_layer_count: t.int().ge(5).le(30).default(5),
@@ -321,12 +366,12 @@ export const convertGenerateFields = {
   color_height_map: t.dict(t.float()).nullable().default(null),
   heightmap_max_height: t.float().ge(0.08).le(MAX_RELIEF_TOTAL_HEIGHT_MM).default(5.0),
   enable_outline: t.bool().default(false),
+  outline_through_backing: t.bool().default(false),
   outline_width: t.float().ge(0.5).le(10.0).default(2.0),
-  enable_cloisonne: t.bool().default(false),
-  wire_width_mm: t.float().ge(0.2).le(1.2).default(0.4),
-  wire_height_mm: t.float().ge(0.04).le(1.0).default(0.4),
+  enable_inner_outline: t.bool().nullable().default(null),
+  inner_outline_width: t.float().ge(0.5).le(10.0).finite().default(2.0),
   enable_coating: t.bool().default(false),
-  coating_height_mm: t.float().ge(0.04).le(0.12).default(0.08),
+  coating_height_mm: t.float().ge(MIN_COATING_HEIGHT_MM).le(MAX_COATING_HEIGHT_MM).default(0.08),
   coating_material: CoatingMaterialReference.nullable().default(null),
   replacement_regions: t.list(ColorReplacementItem).nullable().default(null),
   free_color_set: t.set(t.str()).nullable().default(null),
@@ -335,7 +380,6 @@ export const convertGenerateFields = {
   custom_3mf_template_id: t.str().nullable().default(null),
   external_spool_material: t.str().minLength(1).nullable().default(null),
   native_filament_profiles: t.dict(t.str()).default(() => ({})),
-  nozzle_size: t.str().default("0.4"),
   device_profile_id: t.str().nullable().default(null),
   build_plate_id: t.str().nullable().default(null),
   enable_base_layer_height_modifier: t.bool().default(true),
@@ -343,9 +387,14 @@ export const convertGenerateFields = {
   use_cached_matched_rgb: t.bool().default(false),
   editor_content_revision: t.int().ge(0).nullable().default(null),
   selection_revision: t.int().ge(0).nullable().default(null),
+  material_source: t.literal("lut", "material_archive").default("lut"),
 };
 
 interface SparseBackingFields {
+  outline_through_backing: boolean;
+  lut_name?: string | null;
+  material_source: string;
+  layer_height_mm: number | null;
   backing_output: string;
   separate_backing: boolean;
   structure_mode: string;
@@ -359,12 +408,26 @@ interface SparseBackingFields {
 
 /**
  * ConvertGenerateRequest.validate_sparse_backing_contract: reject geometry whose variable surface cannot use one
- * safe Z range, and raise `spacer_thick` to hold the deepest magnet cavity (a setattr: it joins `model_fields_set`).
+ * safe Z range. Fridge magnets make the model single-sided and raise `spacer_thick` to hold the deepest cavity (both
+ * are a setattr: they join `model_fields_set`).
  */
 export function validateSparseBackingContract<T extends SparseBackingFields>(self: T): T {
+  // model_fields_set is a real Set (see engine/schema.ts); Pydantic's __setattr__ adds the field to it.
+  const fieldsSet = t.modelFieldsSet(self) as Set<string>;
+  if (self.enable_fridge_magnet) {
+    self.structure_mode = StructureMode.SINGLE_SIDED;
+    fieldsSet.add("structure_mode");
+  }
+  if (self.backing_output === "separate_project" && self.outline_through_backing) {
+    throw new ValueError(
+      "外轮廓贯穿底板需要同一工程。请切换到同一工程或关闭贯穿。 " +
+      "Use the same project or disable Extend Outline Through Backing.",
+    );
+  }
+  const colorSource = self.lut_name === "__material_archive__" ? "material_archive" : self.material_source;
   if (self.backing_output === "separate_project" && (
     !self.separate_backing || self.structure_mode !== StructureMode.SINGLE_SIDED ||
-    self.enable_relief || self.color_mode === ColorMode.FIVE_COLOR_EXT
+    self.enable_relief || isFiveColorExtendedMode(self.color_mode, colorSource)
   )) {
     throw new ValueError(
       "Independent backing projects require a single-sided model with separated backing and no relief or " +
@@ -375,15 +438,9 @@ export function validateSparseBackingContract<T extends SparseBackingFields>(sel
     throw new ValueError("Sparse backing infill is not supported with relief mode; use 100% backing infill.");
   }
   if (self.enable_fridge_magnet && self.fridge_magnets.length > 0) {
-    const deepestCavityMm = Math.max(...self.fridge_magnets.map((magnet) => magnet.thickness_mm));
-    const requiredBackingMm = pyRound(
-      Math.ceil((deepestCavityMm + FRIDGE_MAGNET_SHELL_THICKNESS_MM) / PrinterConfig.LAYER_HEIGHT - 1e-9) *
-        PrinterConfig.LAYER_HEIGHT,
-      10,
-    );
-    self.spacer_thick = Math.max(self.spacer_thick, requiredBackingMm);
-    // model_fields_set is a real Set (see engine/schema.ts); Pydantic's __setattr__ adds the field to it.
-    (t.modelFieldsSet(self) as Set<string>).add("spacer_thick");
+    const layerHeightMm = resolveLayerHeightMm({ layer_height_mm: self.layer_height_mm });
+    self.spacer_thick = Math.max(self.spacer_thick, minimumMagnetBackingMm(self.fridge_magnets, { layerHeightMm }));
+    fieldsSet.add("spacer_thick");
   }
   return self;
 }
@@ -438,8 +495,8 @@ type AnyValidator = (value: any) => any;
 
 /**
  * The six classes that are or contain `LutSourceSelection`. Class order follows Pydantic: the fields of
- * SvgHoleCompensationOptions, then LutSourceSelection, then the class's own; the validators of the parents run
- * first, in the order they are defined.
+ * SvgHoleCompensationOptions (and CloisonneOptions), then LutSourceSelection, then the class's own; the validators of
+ * the parents run first, in the order they are defined.
  */
 export function createLutSourceRequests<F extends Record<string, t.Schema<any>>>(lut: LutSourceParts<F>) {
   const ConvertPreviewRequest = t.model("ConvertPreviewRequest", {
@@ -449,7 +506,7 @@ export function createLutSourceRequests<F extends Record<string, t.Schema<any>>>
     .after(validateDynamicMaterialSettings as AnyValidator);
 
   const ConvertGenerateRequest = t.model("ConvertGenerateRequest", {
-    ...SvgHoleCompensationOptions.fields, ...lut.fields, ...convertGenerateFields,
+    ...CloisonneOptions.fields, ...lut.fields, ...convertGenerateFields,
   }, { extra: "ignore" })
     .after(lut.validate)
     .after(validateSparseBackingContract as AnyValidator)
@@ -457,7 +514,7 @@ export function createLutSourceRequests<F extends Record<string, t.Schema<any>>>
 
   /** Large-format generate params where the target width may be derived. */
   const LargeFormatConvertGenerateRequest = t.model("LargeFormatConvertGenerateRequest", {
-    ...SvgHoleCompensationOptions.fields, ...lut.fields, ...convertGenerateFields,
+    ...CloisonneOptions.fields, ...lut.fields, ...convertGenerateFields,
     target_width_mm: t.float().ge(MIN_TARGET_WIDTH_MM).finite().nullable().default(null),
   }, { extra: "ignore" })
     .after(lut.validate)
@@ -865,6 +922,7 @@ export type CleanupSessionFilesResponse = t.Infer<typeof CleanupSessionFilesResp
 /** Resolve a preview attachment against the active session's print geometry. */
 export const KeychainAnchorRequest = t.model("KeychainAnchorRequest", {
   session_id: t.str().minLength(1),
+  outline_width: t.float().ge(0).le(10).default(0),
   width: t.float().ge(2).le(10),
   length: t.float().ge(4).le(15),
   hole: t.float().ge(1).le(5),
@@ -902,6 +960,25 @@ export const VectorPreviewRendererResponse = t.model("VectorPreviewRendererRespo
   error: t.str().nullable().default(null),
 });
 export type VectorPreviewRendererResponse = t.Infer<typeof VectorPreviewRendererResponse>;
+
+/** The settings of the outline shown over the current preview. */
+export const OutlineFrameRequest = t.model("OutlineFrameRequest", {
+  editor_content_revision: t.int().ge(0),
+  width: t.float().ge(0.5).le(10),
+  enable_outline: t.bool().default(true),
+  enable_inner_outline: t.bool().nullable().default(null),
+  inner_outline_width: t.float().ge(0.5).le(10).finite().default(2.0),
+  pitch: t.float().gt(0).le(1),
+  backing: t.float().ge(0).le(500),
+  optical: t.float().gt(0).le(500),
+  face: t.literal("down", "up", "double"),
+  scale_x: t.float().gt(0).le(1000),
+  scale_y: t.float().gt(0).le(1000),
+  heights: t.dict(t.float()).nullable().default(null),
+  heightmap_max: t.float().gt(0).le(500).nullable().default(null),
+  wire: t.float().gt(0).le(500).nullable().default(null),
+});
+export type OutlineFrameRequest = t.Infer<typeof OutlineFrameRequest>;
 
 /** A single printer bed size option. */
 export const BedSizeItem = t.model("BedSizeItem", {

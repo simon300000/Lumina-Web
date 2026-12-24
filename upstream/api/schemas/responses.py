@@ -9,8 +9,9 @@ from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator
 
+from core.single_stage.measurement import BackingRef
 from api.schemas.dynamic_material import DynamicMaterialResultResponse
-from api.schemas.converter import RecipeOverrideItem, SelectionDocumentResponse
+from api.schemas.converter import RecipeOverrideItem, SelectionDocumentResponse, VirtualMaterial
 from api.schemas.lut import (
     LutCoverageStatsResponse,
     LutHullPoint,
@@ -361,6 +362,7 @@ class SavedMaterialLibraryItemResponse(BaseModel):
     layer_height_mm: float | None = None
     mean_delta_e: float | None = None
     verification_count: int = 1
+    backing_ref: BackingRef | None = None
     verification_history: list[SavedMaterialVerificationHistoryItemResponse] = Field(default_factory=list)
     # Material usage statistics (sidecar-backed, best-effort).
     # 耗材使用次数（边车文件支撑，缺失时回退为 0）。
@@ -440,6 +442,7 @@ class MaterialSyncStatusResponse(BaseModel):
     index_state: Literal["missing", "ready", "invalid"]
     last_sync_at: str | None = None
     registries: dict[str, Any] = Field(default_factory=dict)
+    restricted_directories: list[str] = Field(default_factory=list)
     installed_count: int = 0
     installed: list[MaterialSyncInstalledEntryResponse] = Field(default_factory=list)
     local_overrides_count: int = 0
@@ -520,6 +523,13 @@ class MaterialRegistryCatalogEntryResponse(BaseModel):
         description=(
             "Public card projection from the Registry (fit error, layer height, "
             "verification count). Registry 公开卡片元数据（拟合误差、层高、验证次数）。"
+        ),
+    )
+    calibration_provenance: dict[str, Any] | None = Field(
+        default=None,
+        description=(
+            "Calibration provenance metadata from the Registry (calibrator display name, "
+            "method, timestamp). Registry 校准来源元数据（校准者显示名、方式、时间）。"
         ),
     )
 
@@ -1066,6 +1076,7 @@ class RegionRecipeEntry(BaseModel):
 
     region_id: str
     recipe: list[int] = Field(default_factory=list)
+    virtual_materials: list[VirtualMaterial] | None = None
     color_layers: int = 0
     layer_height_mm: float = 0.08
     layer_order: str = "Top2Bottom"
@@ -1115,6 +1126,7 @@ class PreviewResponse(DynamicMaterialResultResponse):
     message: str
     preview_url: str
     preview_glb_url: Optional[str] = None
+    svg_hole_compensation_enabled: bool = False
     lut_match_mode: Optional[str] = None
     lut_match_info: Optional[dict[str, Any]] = None
     palette: list[dict]
@@ -1308,6 +1320,7 @@ class HealthResponse(BaseModel):
     status: str
     service: str = "lumina-studio"
     desktop_instance_id: Optional[str] = None
+    feedback_upload_enabled: bool = False
     version: str
     uptime_seconds: float
     worker_pool: WorkerPoolStatus
@@ -1337,6 +1350,13 @@ class ManualFixResponse(BaseModel):
     message: str
     lut_preview_url: str
     lut_layout: Optional["LutCardLayoutResponse"] = None
+
+
+class WireMapUploadResponse(BaseModel):
+    thumbnail_url: str
+    original_size: tuple[int, int]
+    kind: Literal["raster", "svg"]
+    warnings: list[str]
 
 
 class HeightmapUploadResponse(BaseModel):

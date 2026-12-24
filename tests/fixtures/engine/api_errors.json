@@ -1,0 +1,2052 @@
+{
+ "core": [
+  {
+   "class": "CoreError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "CoreError",
+   "message": "x",
+   "error_type": "core_error",
+   "fields": {
+    "detail": "x",
+    "error_type": "core_error"
+   },
+   "bases": [
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 500,
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "export",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
+   }
+  },
+  {
+   "class": "CoreError",
+   "args": [
+    "x",
+    "custom_type"
+   ],
+   "kwargs": {},
+   "name": "CoreError",
+   "message": "x",
+   "error_type": "custom_type",
+   "fields": {
+    "detail": "x",
+    "error_type": "custom_type"
+   },
+   "bases": [
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 500,
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "export",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
+   }
+  },
+  {
+   "class": "ExportStorageError",
+   "args": [
+    "export_insufficient_storage",
+    "/out/a.3mf",
+    "write",
+    "disk",
+    1024,
+    28,
+    null
+   ],
+   "kwargs": {},
+   "name": "ExportStorageError",
+   "message": "Could not save the 3MF on disk (write).",
+   "error_type": "export_insufficient_storage",
+   "fields": {
+    "detail": "Could not save the 3MF on disk (write).",
+    "error_type": "export_insufficient_storage",
+    "output_path": "/out/a.3mf",
+    "stage": "write",
+    "volume": "disk",
+    "available_bytes": 1024,
+    "errno": 28,
+    "winerror": null
+   },
+   "bases": [
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 507,
+    "detail": {
+     "code": "export_insufficient_storage",
+     "message": "Could not save the 3MF on disk (write).",
+     "volume": "disk",
+     "stage": "write",
+     "available_bytes": 1024,
+     "errno": 28,
+     "winerror": null,
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "ExportStorageError",
+   "args": [
+    "export_permission_denied",
+    "/out/a.3mf",
+    "write",
+    "disk",
+    null,
+    13,
+    null
+   ],
+   "kwargs": {},
+   "name": "ExportStorageError",
+   "message": "Could not save the 3MF on disk (write).",
+   "error_type": "export_permission_denied",
+   "fields": {
+    "detail": "Could not save the 3MF on disk (write).",
+    "error_type": "export_permission_denied",
+    "output_path": "/out/a.3mf",
+    "stage": "write",
+    "volume": "disk",
+    "available_bytes": null,
+    "errno": 13,
+    "winerror": null
+   },
+   "bases": [
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 403,
+    "detail": {
+     "code": "export_permission_denied",
+     "message": "Could not save the 3MF on disk (write).",
+     "volume": "disk",
+     "stage": "write",
+     "available_bytes": null,
+     "errno": 13,
+     "winerror": null,
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "ExportStorageError",
+   "args": [
+    "export_file_in_use",
+    "/out/a.3mf",
+    "write",
+    "disk",
+    null,
+    16,
+    null
+   ],
+   "kwargs": {},
+   "name": "ExportStorageError",
+   "message": "Could not save the 3MF on disk (write).",
+   "error_type": "export_file_in_use",
+   "fields": {
+    "detail": "Could not save the 3MF on disk (write).",
+    "error_type": "export_file_in_use",
+    "output_path": "/out/a.3mf",
+    "stage": "write",
+    "volume": "disk",
+    "available_bytes": null,
+    "errno": 16,
+    "winerror": null
+   },
+   "bases": [
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 409,
+    "detail": {
+     "code": "export_file_in_use",
+     "message": "Could not save the 3MF on disk (write).",
+     "volume": "disk",
+     "stage": "write",
+     "available_bytes": null,
+     "errno": 16,
+     "winerror": null,
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "ExportStorageError",
+   "args": [
+    "export_write_failed",
+    "/out/a.3mf",
+    "write",
+    "disk",
+    null,
+    5,
+    null
+   ],
+   "kwargs": {},
+   "name": "ExportStorageError",
+   "message": "Could not save the 3MF on disk (write).",
+   "error_type": "export_write_failed",
+   "fields": {
+    "detail": "Could not save the 3MF on disk (write).",
+    "error_type": "export_write_failed",
+    "output_path": "/out/a.3mf",
+    "stage": "write",
+    "volume": "disk",
+    "available_bytes": null,
+    "errno": 5,
+    "winerror": null
+   },
+   "bases": [
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 500,
+    "detail": {
+     "code": "export_write_failed",
+     "message": "Could not save the 3MF on disk (write).",
+     "volume": "disk",
+     "stage": "write",
+     "available_bytes": null,
+     "errno": 5,
+     "winerror": null,
+     "recoverable": false
+    }
+   }
+  },
+  {
+   "class": "CoreValidationError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "CoreValidationError",
+   "message": "x",
+   "error_type": "core_validation_error",
+   "fields": {
+    "detail": "x",
+    "error_type": "core_validation_error"
+   },
+   "bases": [
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "core_validation_error",
+     "message": "x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "SourceImageTooLargeError",
+   "args": [],
+   "kwargs": {},
+   "name": "SourceImageTooLargeError",
+   "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again.",
+   "error_type": "source_image_too_large",
+   "fields": {
+    "detail": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again.",
+    "error_type": "source_image_too_large"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "ValueError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   }
+  },
+  {
+   "class": "SourceImageTooLargeError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "SourceImageTooLargeError",
+   "message": "x",
+   "error_type": "source_image_too_large",
+   "fields": {
+    "detail": "x",
+    "error_type": "source_image_too_large"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "ValueError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "x"
+    }
+   }
+  },
+  {
+   "class": "CloisonneChamberError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "CloisonneChamberError",
+   "message": "x",
+   "error_type": "cloisonne_no_printable_chamber",
+   "fields": {
+    "detail": "x",
+    "error_type": "cloisonne_no_printable_chamber"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "ValueError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "cloisonne_no_printable_chamber",
+     "message": "请增大画幅、减小丝宽或选择含可见图形的原图。 / x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "CloisonneSolidError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "CloisonneSolidError",
+   "message": "x",
+   "error_type": "cloisonne_invalid_solid",
+   "fields": {
+    "detail": "x",
+    "error_type": "cloisonne_invalid_solid"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "cloisonne_invalid_solid",
+     "message": "x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "CloisonneBudgetError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "CloisonneBudgetError",
+   "message": "x",
+   "error_type": "cloisonne_geometry_budget_exceeded",
+   "fields": {
+    "detail": "x",
+    "error_type": "cloisonne_geometry_budget_exceeded"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "cloisonne_geometry_budget_exceeded",
+     "message": "请缩小画幅、降低采样密度或简化 SVG 路径。 / x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "InvalidWireMapError",
+   "args": [],
+   "kwargs": {},
+   "name": "InvalidWireMapError",
+   "message": "请选择有效的 PNG、JPEG、WebP、BMP 或独立矢量 SVG 掐丝图。 / Choose a valid PNG, JPEG, WebP, BMP or self-contained vector SVG wire map.",
+   "error_type": "cloisonne_invalid_wire_map",
+   "fields": {
+    "detail": "请选择有效的 PNG、JPEG、WebP、BMP 或独立矢量 SVG 掐丝图。 / Choose a valid PNG, JPEG, WebP, BMP or self-contained vector SVG wire map.",
+    "error_type": "cloisonne_invalid_wire_map"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "cloisonne_invalid_wire_map",
+     "message": "请选择有效的 PNG、JPEG、WebP、BMP 或独立矢量 SVG 掐丝图。 / Choose a valid PNG, JPEG, WebP, BMP or self-contained vector SVG wire map.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "WireMapRequiredError",
+   "args": [],
+   "kwargs": {},
+   "name": "WireMapRequiredError",
+   "message": "请先上传自定义掐丝图，再生成模型。 / Upload a custom wire map before generating.",
+   "error_type": "cloisonne_wire_map_required",
+   "fields": {
+    "detail": "请先上传自定义掐丝图，再生成模型。 / Upload a custom wire map before generating.",
+    "error_type": "cloisonne_wire_map_required"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "cloisonne_wire_map_required",
+     "message": "请先上传自定义掐丝图，再生成模型。 / Upload a custom wire map before generating.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "CloisonneHoleCompensationError",
+   "args": [],
+   "kwargs": {},
+   "name": "CloisonneHoleCompensationError",
+   "message": "掐丝生成请关闭 SVG 小洞补偿，或关闭掐丝以使用补偿。 / Disable SVG hole compensation to generate cloisonné, or disable cloisonné to compensate holes.",
+   "error_type": "cloisonne_svg_hole_compensation_conflict",
+   "fields": {
+    "detail": "掐丝生成请关闭 SVG 小洞补偿，或关闭掐丝以使用补偿。 / Disable SVG hole compensation to generate cloisonné, or disable cloisonné to compensate holes.",
+    "error_type": "cloisonne_svg_hole_compensation_conflict"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "cloisonne_svg_hole_compensation_conflict",
+     "message": "掐丝生成请关闭 SVG 小洞补偿，或关闭掐丝以使用补偿。 / Disable SVG hole compensation to generate cloisonné, or disable cloisonné to compensate holes.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "InvalidSavedTemplateError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "InvalidSavedTemplateError",
+   "message": "x",
+   "error_type": "core_validation_error",
+   "fields": {
+    "detail": "x",
+    "error_type": "core_validation_error"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "ValueError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "core_validation_error",
+     "message": "x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "MaterialSyncBusyError",
+   "args": [],
+   "kwargs": {},
+   "name": "MaterialSyncBusyError",
+   "message": "耗材库正在入库，请稍候重试。 / The material library is busy; please retry shortly.",
+   "error_type": "material_sync_busy",
+   "fields": {
+    "detail": "耗材库正在入库，请稍候重试。 / The material library is busy; please retry shortly.",
+    "error_type": "material_sync_busy"
+   },
+   "bases": [
+    "CoreError",
+    "RuntimeError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 409,
+    "detail": {
+     "code": "material_sync_busy",
+     "message": "耗材库正在入库，请稍候重试。 / The material library is busy; please retry shortly.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "MaterialRegistryNetworkError",
+   "args": [],
+   "kwargs": {},
+   "name": "MaterialRegistryNetworkError",
+   "message": "耗材下载连接失败，请检查网络后重试。 / Material download failed; check your network and retry.",
+   "error_type": "material_registry_network",
+   "fields": {
+    "detail": "耗材下载连接失败，请检查网络后重试。 / Material download failed; check your network and retry.",
+    "error_type": "material_registry_network"
+   },
+   "bases": [
+    "CoreError",
+    "RuntimeError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 502,
+    "detail": {
+     "code": "material_registry_network",
+     "message": "耗材下载连接失败，请检查网络后重试。 / Material download failed; check your network and retry.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "MaterialRegistryProxyError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "MaterialRegistryProxyError",
+   "message": "x",
+   "error_type": "material_registry_proxy",
+   "fields": {
+    "detail": "x",
+    "error_type": "material_registry_proxy"
+   },
+   "bases": [
+    "MaterialRegistryNetworkError",
+    "CoreError",
+    "RuntimeError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 502,
+    "detail": {
+     "code": "material_registry_proxy",
+     "message": "x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "MaterialRegistryTimeoutError",
+   "args": [],
+   "kwargs": {},
+   "name": "MaterialRegistryTimeoutError",
+   "message": "耗材下载连接超时，请检查网络后重试。 / Material download timed out; check your network and retry.",
+   "error_type": "material_registry_timeout",
+   "fields": {
+    "detail": "耗材下载连接超时，请检查网络后重试。 / Material download timed out; check your network and retry.",
+    "error_type": "material_registry_timeout"
+   },
+   "bases": [
+    "MaterialRegistryNetworkError",
+    "CoreError",
+    "RuntimeError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 504,
+    "detail": {
+     "code": "material_registry_timeout",
+     "message": "耗材下载连接超时，请检查网络后重试。 / Material download timed out; check your network and retry.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "MaterialRegistryPackageError",
+   "args": [],
+   "kwargs": {},
+   "name": "MaterialRegistryPackageError",
+   "message": "耗材包完整性校验失败，请重新下载。 / Material package validation failed; download it again.",
+   "error_type": "material_registry_package_invalid",
+   "fields": {
+    "detail": "耗材包完整性校验失败，请重新下载。 / Material package validation failed; download it again.",
+    "error_type": "material_registry_package_invalid"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "ValueError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "material_registry_package_invalid",
+     "message": "耗材包完整性校验失败，请重新下载。 / Material package validation failed; download it again.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "CoatingLayerHeightError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "CoatingLayerHeightError",
+   "message": "x",
+   "error_type": "core_validation_error",
+   "fields": {
+    "detail": "x",
+    "error_type": "core_validation_error"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "core_validation_error",
+     "message": "x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "LoopMaterialError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "LoopMaterialError",
+   "message": "x",
+   "error_type": "core_validation_error",
+   "fields": {
+    "detail": "x",
+    "error_type": "core_validation_error"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "ValueError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "core_validation_error",
+     "message": "x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "LoopMaterialError.unresolved",
+   "args": [
+    3,
+    "loop_color_missing"
+   ],
+   "kwargs": {},
+   "name": "LoopMaterialError",
+   "message": "Loop material identity or preview color is unavailable for slot 3. Check the material palette and run preview again.",
+   "error_type": "loop_color_missing",
+   "fields": {
+    "detail": "Loop material identity or preview color is unavailable for slot 3. Check the material palette and run preview again.",
+    "error_type": "loop_color_missing"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "ValueError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "loop_color_missing",
+     "message": "Loop material identity or preview color is unavailable for slot 3. Check the material palette and run preview again.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "KeychainPlacementError.detached",
+   "args": [],
+   "kwargs": {},
+   "name": "KeychainPlacementError",
+   "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets.",
+   "error_type": "core_validation_error",
+   "fields": {
+    "detail": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets.",
+    "error_type": "core_validation_error"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "core_validation_error",
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "KeychainPlacementError.blocked",
+   "args": [],
+   "kwargs": {},
+   "name": "KeychainPlacementError",
+   "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets.",
+   "error_type": "core_validation_error",
+   "fields": {
+    "detail": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets.",
+    "error_type": "core_validation_error"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "core_validation_error",
+     "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "MaterialArchiveUnavailableError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "MaterialArchiveUnavailableError",
+   "message": "x",
+   "error_type": "material_archive_unavailable",
+   "fields": {
+    "detail": "x",
+    "error_type": "material_archive_unavailable"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "material_archive_unavailable",
+     "message": "x"
+    }
+   }
+  },
+  {
+   "class": "TemplateSlotCapacityError",
+   "args": [
+    5,
+    4
+   ],
+   "kwargs": {},
+   "name": "TemplateSlotCapacityError",
+   "message": "This model needs 5 material slots, but the selected 3MF template has 4. Choose a template with at least 5 slots or use fewer materials.",
+   "error_type": "template_slot_capacity",
+   "fields": {
+    "source": {},
+    "required_slots": 5,
+    "available_slots": 4,
+    "detail": "This model needs 5 material slots, but the selected 3MF template has 4. Choose a template with at least 5 slots or use fewer materials.",
+    "error_type": "template_slot_capacity"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "template_slot_capacity",
+     "message": "This model needs 5 material slots, but the selected 3MF template has 4. Choose a template with at least 5 slots or use fewer materials.",
+     "required_slots": 5,
+     "available_slots": 4,
+     "source_slots": 4,
+     "target_slots": 5,
+     "field": "filament_settings_id"
+    }
+   }
+  },
+  {
+   "class": "TemplateSlotCapacityError",
+   "args": [
+    5,
+    4,
+    {
+     "source_slicer": "BambuStudio",
+     "source_version": "2.4"
+    }
+   ],
+   "kwargs": {},
+   "name": "TemplateSlotCapacityError",
+   "message": "This model needs 5 material slots, but the selected 3MF template has 4. Choose a template with at least 5 slots or use fewer materials.",
+   "error_type": "template_slot_capacity",
+   "fields": {
+    "source": {
+     "source_slicer": "BambuStudio",
+     "source_version": "2.4"
+    },
+    "required_slots": 5,
+    "available_slots": 4,
+    "detail": "This model needs 5 material slots, but the selected 3MF template has 4. Choose a template with at least 5 slots or use fewer materials.",
+    "error_type": "template_slot_capacity"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "template_slot_capacity",
+     "message": "This model needs 5 material slots, but the selected 3MF template has 4. Choose a template with at least 5 slots or use fewer materials.",
+     "required_slots": 5,
+     "available_slots": 4,
+     "source_slots": 4,
+     "target_slots": 5,
+     "field": "filament_settings_id",
+     "source_slicer": "BambuStudio",
+     "source_version": "2.4"
+    }
+   }
+  },
+  {
+   "class": "TemplateMaterialMappingError",
+   "args": [
+    "filament_map",
+    4,
+    2,
+    "Manual"
+   ],
+   "kwargs": {},
+   "name": "TemplateMaterialMappingError",
+   "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 4 materials) in Manual mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+   "error_type": "template_material_mapping",
+   "fields": {
+    "projection": {},
+    "field": "filament_map",
+    "material_count": 4,
+    "value_count": 2,
+    "mapping_mode": "Manual",
+    "detail": "The selected 3MF template has incomplete nozzle assignments (2 entries for 4 materials) in Manual mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+    "error_type": "template_material_mapping"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "template_material_mapping",
+     "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 4 materials) in Manual mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+     "field": "filament_map",
+     "material_count": 4,
+     "value_count": 2,
+     "mapping_mode": "Manual",
+     "source_slots": 4
+    }
+   }
+  },
+  {
+   "class": "TemplateMaterialMappingError",
+   "args": [
+    "filament_map",
+    4,
+    2,
+    "Manual",
+    {
+     "target_slots": 6
+    }
+   ],
+   "kwargs": {},
+   "name": "TemplateMaterialMappingError",
+   "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 4 materials) in Manual mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+   "error_type": "template_material_mapping",
+   "fields": {
+    "projection": {
+     "target_slots": 6
+    },
+    "field": "filament_map",
+    "material_count": 4,
+    "value_count": 2,
+    "mapping_mode": "Manual",
+    "detail": "The selected 3MF template has incomplete nozzle assignments (2 entries for 4 materials) in Manual mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+    "error_type": "template_material_mapping"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "template_material_mapping",
+     "message": "The selected 3MF template has incomplete nozzle assignments (2 entries for 4 materials) in Manual mode. Open it in Bambu Studio, assign every material to a nozzle, then save and import the project again. Alternatively, select automatic material grouping in Bambu Studio before saving and importing the template.",
+     "field": "filament_map",
+     "material_count": 4,
+     "value_count": 2,
+     "mapping_mode": "Manual",
+     "source_slots": 4,
+     "target_slots": 6
+    }
+   }
+  },
+  {
+   "class": "TemplateLayoutError",
+   "args": [
+    {
+     "field": "f",
+     "other": 1
+    }
+   ],
+   "kwargs": {},
+   "name": "TemplateLayoutError",
+   "message": "自定义 3MF 模板的 f 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field f cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+   "error_type": "template_layout_error",
+   "fields": {
+    "layout": {
+     "field": "f"
+    },
+    "detail": "自定义 3MF 模板的 f 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field f cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "template_layout_error",
+     "message": "自定义 3MF 模板的 f 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field f cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+     "field": "f"
+    }
+   }
+  },
+  {
+   "class": "TemplateLayoutError",
+   "args": [
+    {}
+   ],
+   "kwargs": {},
+   "name": "TemplateLayoutError",
+   "message": "自定义 3MF 模板的 settings 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field settings cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+   "error_type": "template_layout_error",
+   "fields": {
+    "layout": {},
+    "detail": "自定义 3MF 模板的 settings 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field settings cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "error_type": "template_layout_error"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "template_layout_error",
+     "message": "自定义 3MF 模板的 settings 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field settings cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again."
+    }
+   }
+  },
+  {
+   "class": "TemplateLayoutError",
+   "args": [
+    {
+     "field": "f",
+     "domain": "hardware",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.3"
+    }
+   ],
+   "kwargs": {},
+   "name": "TemplateLayoutError",
+   "message": "模板 OrcaSlicer 2.3 的 f 与所选设备不匹配。请选择对应的切片软件、打印机或喷嘴。 / Template OrcaSlicer 2.3 has incompatible f. Select its slicer, printer and nozzle.",
+   "error_type": "template_hardware_mismatch",
+   "fields": {
+    "layout": {
+     "field": "f",
+     "domain": "hardware",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.3"
+    },
+    "detail": "模板 OrcaSlicer 2.3 的 f 与所选设备不匹配。请选择对应的切片软件、打印机或喷嘴。 / Template OrcaSlicer 2.3 has incompatible f. Select its slicer, printer and nozzle.",
+    "error_type": "template_hardware_mismatch"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "template_hardware_mismatch",
+     "message": "模板 OrcaSlicer 2.3 的 f 与所选设备不匹配。请选择对应的切片软件、打印机或喷嘴。 / Template OrcaSlicer 2.3 has incompatible f. Select its slicer, printer and nozzle.",
+     "field": "f",
+     "domain": "hardware",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.3"
+    }
+   }
+  },
+  {
+   "class": "TemplateLayoutError",
+   "args": [
+    {
+     "field": "f",
+     "material_position": 2,
+     "source_slicer": "OrcaSlicer"
+    }
+   ],
+   "kwargs": {},
+   "name": "TemplateLayoutError",
+   "message": "模板 OrcaSlicer 的 f 在第 2 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer has an invalid nozzle index for material 2 in f.",
+   "error_type": "template_layout_error",
+   "fields": {
+    "layout": {
+     "field": "f",
+     "source_slicer": "OrcaSlicer",
+     "material_position": 2
+    },
+    "detail": "模板 OrcaSlicer 的 f 在第 2 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer has an invalid nozzle index for material 2 in f.",
+    "error_type": "template_layout_error"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "template_layout_error",
+     "message": "模板 OrcaSlicer 的 f 在第 2 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer has an invalid nozzle index for material 2 in f.",
+     "field": "f",
+     "source_slicer": "OrcaSlicer",
+     "material_position": 2
+    }
+   }
+  },
+  {
+   "class": "TemplateHardwareMismatchError",
+   "args": [
+    {
+     "field": "f",
+     "domain": "hardware"
+    }
+   ],
+   "kwargs": {},
+   "name": "TemplateHardwareMismatchError",
+   "message": "模板  的 f 与所选设备不匹配。请选择对应的切片软件、打印机或喷嘴。 / Template  has incompatible f. Select its slicer, printer and nozzle.",
+   "error_type": "template_hardware_mismatch",
+   "fields": {
+    "layout": {
+     "field": "f",
+     "domain": "hardware"
+    },
+    "detail": "模板  的 f 与所选设备不匹配。请选择对应的切片软件、打印机或喷嘴。 / Template  has incompatible f. Select its slicer, printer and nozzle.",
+    "error_type": "template_hardware_mismatch"
+   },
+   "bases": [
+    "TemplateLayoutError",
+    "CoreValidationError",
+    "CoreError",
+    "ValueError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "template_hardware_mismatch",
+     "message": "模板  的 f 与所选设备不匹配。请选择对应的切片软件、打印机或喷嘴。 / Template  has incompatible f. Select its slicer, printer and nozzle.",
+     "field": "f",
+     "domain": "hardware"
+    }
+   }
+  },
+  {
+   "class": "NativeMaterialSelectionError",
+   "args": [
+    {
+     "device_profile_id": "BambuStudio:x",
+     "issues": [
+      {
+       "message": "Choose a plate."
+      }
+     ]
+    }
+   ],
+   "kwargs": {},
+   "name": "NativeMaterialSelectionError",
+   "message": "Choose a plate.",
+   "error_type": "native_material_selection_required",
+   "fields": {
+    "material_selection": {
+     "device_profile_id": "BambuStudio:x",
+     "issues": [
+      {
+       "message": "Choose a plate."
+      }
+     ]
+    },
+    "detail": "Choose a plate.",
+    "error_type": "native_material_selection_required"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "error": "native_material_selection_required",
+     "message": "Choose a plate.",
+     "material_selection": {
+      "device_profile_id": "BambuStudio:x",
+      "issues": [
+       {
+        "message": "Choose a plate."
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "class": "ExternalSpoolSelectionError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "ExternalSpoolSelectionError",
+   "message": "x",
+   "error_type": "core_validation_error",
+   "fields": {
+    "detail": "x",
+    "error_type": "core_validation_error"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "core_validation_error",
+     "message": "x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "WipeTowerLayoutError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "WipeTowerLayoutError",
+   "message": "x",
+   "error_type": "wipe_tower_layout_unavailable",
+   "fields": {
+    "detail": "x",
+    "error_type": "wipe_tower_layout_unavailable"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "wipe_tower_layout_unavailable",
+     "message": "x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "PuzzleLayoutError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "PuzzleLayoutError",
+   "message": "x",
+   "error_type": "wipe_tower_layout_unavailable",
+   "fields": {
+    "detail": "x",
+    "error_type": "wipe_tower_layout_unavailable",
+    "reason": "",
+    "measurements": {}
+   },
+   "bases": [
+    "WipeTowerLayoutError",
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "wipe_tower_layout_unavailable",
+     "reason": "",
+     "message": "x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "PuzzleLayoutError",
+   "args": [
+    "x",
+    "too_many_plates"
+   ],
+   "kwargs": {
+    "plates": 40,
+    "limit": 36
+   },
+   "name": "PuzzleLayoutError",
+   "message": "x",
+   "error_type": "wipe_tower_layout_unavailable",
+   "fields": {
+    "detail": "x",
+    "error_type": "wipe_tower_layout_unavailable",
+    "reason": "too_many_plates",
+    "measurements": {
+     "plates": 40,
+     "limit": 36
+    }
+   },
+   "bases": [
+    "WipeTowerLayoutError",
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "wipe_tower_layout_unavailable",
+     "reason": "too_many_plates",
+     "message": "x",
+     "recoverable": true,
+     "plates": 40,
+     "limit": 36
+    }
+   }
+  },
+  {
+   "class": "CoreDependencyError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "CoreDependencyError",
+   "message": "x",
+   "error_type": "core_dependency_error",
+   "fields": {
+    "detail": "x",
+    "error_type": "core_dependency_error"
+   },
+   "bases": [
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 502,
+    "detail": {
+     "code": "core_dependency_error",
+     "recoverable": true,
+     "message": "A required processing component is unavailable. Restart the application and retry, or repair the installation."
+    }
+   }
+  },
+  {
+   "class": "CoreProcessingError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "CoreProcessingError",
+   "message": "x",
+   "error_type": "core_processing_error",
+   "fields": {
+    "detail": "x",
+    "error_type": "core_processing_error"
+   },
+   "bases": [
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 500,
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "export",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
+   }
+  },
+  {
+   "class": "PreviewCacheStorageError",
+   "args": [
+    "mask",
+    10,
+    5
+   ],
+   "kwargs": {},
+   "name": "PreviewCacheStorageError",
+   "message": "预览缓存所在磁盘空间不足。请在该磁盘释放空间后重试。 / There is not enough disk space for the preview cache. Free up space on the drive that stores temporary files and try again.",
+   "error_type": "preview_cache_insufficient_storage",
+   "fields": {
+    "field": "mask",
+    "requested_bytes": 10,
+    "free_bytes": 5,
+    "detail": "预览缓存所在磁盘空间不足。请在该磁盘释放空间后重试。 / There is not enough disk space for the preview cache. Free up space on the drive that stores temporary files and try again.",
+    "error_type": "preview_cache_insufficient_storage"
+   },
+   "bases": [
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 507,
+    "detail": {
+     "code": "preview_cache_insufficient_storage",
+     "message": "预览缓存所在磁盘空间不足。请在该磁盘释放空间后重试。 / There is not enough disk space for the preview cache. Free up space on the drive that stores temporary files and try again.",
+     "field": "mask",
+     "requested_bytes": 10,
+     "recoverable": true,
+     "free_bytes": 5
+    }
+   }
+  },
+  {
+   "class": "PreviewCacheShortWriteError",
+   "args": [
+    "mask",
+    10,
+    null
+   ],
+   "kwargs": {},
+   "name": "PreviewCacheShortWriteError",
+   "message": "预览缓存未能写完。请检查临时目录所在磁盘的可用空间、配额及目录的写入权限，然后重试。 / The preview cache could not be written in full. Check free space, disk quota, and write access to the temporary directory, then try again.",
+   "error_type": "preview_cache_short_write",
+   "fields": {
+    "field": "mask",
+    "requested_bytes": 10,
+    "free_bytes": null,
+    "detail": "预览缓存未能写完。请检查临时目录所在磁盘的可用空间、配额及目录的写入权限，然后重试。 / The preview cache could not be written in full. Check free space, disk quota, and write access to the temporary directory, then try again.",
+    "error_type": "preview_cache_short_write"
+   },
+   "bases": [
+    "PreviewCacheStorageError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 507,
+    "detail": {
+     "code": "preview_cache_short_write",
+     "message": "预览缓存未能写完。请检查临时目录所在磁盘的可用空间、配额及目录的写入权限，然后重试。 / The preview cache could not be written in full. Check free space, disk quota, and write access to the temporary directory, then try again.",
+     "field": "mask",
+     "requested_bytes": 10,
+     "recoverable": true,
+     "free_bytes": null
+    }
+   }
+  },
+  {
+   "class": "NativeSvgInvalidError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {
+    "reason_code": "r"
+   },
+   "name": "NativeSvgInvalidError",
+   "message": "x",
+   "error_type": "core_validation_error",
+   "fields": {
+    "reason_code": "r",
+    "detail": "x",
+    "error_type": "core_validation_error"
+   },
+   "bases": [
+    "CoreValidationError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 422,
+    "detail": {
+     "code": "core_validation_error",
+     "message": "x",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "class": "NativeSvgInternalError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {
+    "reason_code": "r"
+   },
+   "name": "NativeSvgInternalError",
+   "message": "x",
+   "error_type": "core_processing_error",
+   "fields": {
+    "reason_code": "r",
+    "detail": "x",
+    "error_type": "core_processing_error"
+   },
+   "bases": [
+    "CoreProcessingError",
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 500,
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "export",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
+   }
+  },
+  {
+   "class": "CachedPreviewAnalysisError",
+   "args": [
+    "x"
+   ],
+   "kwargs": {},
+   "name": "CachedPreviewAnalysisError",
+   "message": "x",
+   "error_type": "cached_preview_analysis_error",
+   "fields": {
+    "detail": "x",
+    "error_type": "cached_preview_analysis_error"
+   },
+   "bases": [
+    "CoreError",
+    "Exception",
+    "BaseException"
+   ],
+   "http": {
+    "context": "export",
+    "status": 409,
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data has expired. Run preview again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
+   }
+  }
+ ],
+ "other": [
+  {
+   "case": "MemoryError",
+   "context": "export",
+   "status": 507,
+   "detail": {
+    "code": "processing_out_of_memory",
+    "stage": "export",
+    "recoverable": true,
+    "message": "Reduce the target size or pixel density, or close other programs and retry."
+   }
+  },
+  {
+   "case": "ENOMEM",
+   "context": "export",
+   "status": 507,
+   "detail": {
+    "code": "processing_out_of_memory",
+    "stage": "export",
+    "recoverable": true,
+    "message": "Reduce the target size or pixel density, or close other programs and retry."
+   }
+  },
+  {
+   "case": "ENOSPC",
+   "context": "export",
+   "status": 507,
+   "detail": {
+    "code": "insufficient_storage",
+    "stage": "export",
+    "message": "Free up space on the destination drive and retry.",
+    "recoverable": true
+   }
+  },
+  {
+   "case": "ENOSPC",
+   "context": "material_sync",
+   "status": 507,
+   "detail": {
+    "code": "insufficient_storage",
+    "stage": "material_sync",
+    "message": "Free up space on the destination drive and retry.",
+    "recoverable": true
+   }
+  },
+  {
+   "case": "EBUSY",
+   "context": "project",
+   "status": 409,
+   "detail": {
+    "code": "file_in_use",
+    "stage": "project",
+    "message": "Close the program using the file and retry.",
+    "recoverable": true
+   }
+  },
+  {
+   "case": "PermissionError",
+   "context": "project",
+   "status": 403,
+   "detail": {
+    "code": "file_permission_denied",
+    "stage": "project",
+    "message": "Check write access to the destination folder.",
+    "recoverable": true
+   }
+  },
+  {
+   "case": "PermissionErrorText",
+   "context": "project",
+   "status": 403,
+   "detail": {
+    "code": "file_permission_denied",
+    "stage": "project",
+    "message": "Check write access to the destination folder.",
+    "recoverable": true
+   }
+  },
+  {
+   "case": "OSError",
+   "context": "project",
+   "status": 500,
+   "detail": {
+    "code": "internal_processing_error",
+    "stage": "project",
+    "message": "Processing failed. Use the request ID to locate the error.",
+    "recoverable": false
+   }
+  },
+  {
+   "case": "FileNotFoundError",
+   "context": "project",
+   "status": 500,
+   "detail": {
+    "code": "internal_processing_error",
+    "stage": "project",
+    "message": "Processing failed. Use the request ID to locate the error.",
+    "recoverable": false
+   }
+  },
+  {
+   "case": "TimeoutError",
+   "context": "export",
+   "status": 504,
+   "detail": {
+    "code": "processing_timeout",
+    "stage": "export",
+    "recoverable": true,
+    "message": "Processing timed out. Retry with a smaller input."
+   }
+  },
+  {
+   "case": "TimeoutError",
+   "context": "material_sync",
+   "status": 504,
+   "detail": {
+    "code": "material_registry_timeout",
+    "message": "耗材下载连接超时，请检查网络后重试。 / Material download timed out; check your network and retry.",
+    "recoverable": true
+   }
+  },
+  {
+   "case": "ConnectionError",
+   "context": "export",
+   "status": 500,
+   "detail": {
+    "code": "internal_processing_error",
+    "stage": "export",
+    "message": "Processing failed. Use the request ID to locate the error.",
+    "recoverable": false
+   }
+  },
+  {
+   "case": "ConnectionError",
+   "context": "material_sync",
+   "status": 502,
+   "detail": {
+    "code": "material_registry_network",
+    "message": "耗材下载连接失败，请检查网络后重试。 / Material download failed; check your network and retry.",
+    "recoverable": true
+   }
+  },
+  {
+   "case": "BrokenProcessPool",
+   "context": "preview",
+   "status": 503,
+   "detail": {
+    "code": "preview_worker_crashed",
+    "stage": "preview",
+    "recoverable": true,
+    "message": "The preview process stopped unexpectedly. Complex paths or a large image may have exhausted memory. Your image and settings are intact. Simplify the paths or lower the image resolution and retry."
+   }
+  },
+  {
+   "case": "BrokenProcessPool",
+   "context": "export",
+   "status": 503,
+   "detail": {
+    "code": "processing_worker_unavailable",
+    "stage": "export",
+    "recoverable": true,
+    "message": "The processing worker stopped. Retry the operation."
+   }
+  },
+  {
+   "case": "CalledProcessError",
+   "context": "preview",
+   "status": 503,
+   "detail": {
+    "code": "preview_worker_crashed",
+    "stage": "preview",
+    "recoverable": true,
+    "message": "The preview process stopped unexpectedly. Complex paths or a large image may have exhausted memory. Your image and settings are intact. Simplify the paths or lower the image resolution and retry."
+   }
+  },
+  {
+   "case": "CalledProcessError",
+   "context": "export",
+   "status": 500,
+   "detail": {
+    "code": "internal_processing_error",
+    "stage": "export",
+    "message": "Processing failed. Use the request ID to locate the error.",
+    "recoverable": false
+   }
+  },
+  {
+   "case": "ValueError",
+   "context": "export",
+   "status": 500,
+   "detail": {
+    "code": "internal_processing_error",
+    "stage": "export",
+    "message": "Processing failed. Use the request ID to locate the error.",
+    "recoverable": false
+   }
+  },
+  {
+   "case": "ValueError",
+   "context": "api",
+   "status": 500,
+   "detail": {
+    "code": "internal_processing_error",
+    "stage": "api",
+    "message": "Processing failed. Use the request ID to locate the error.",
+    "recoverable": false
+   }
+  },
+  {
+   "case": "ZipBudgetError",
+   "context": "export",
+   "status": 413,
+   "detail": {
+    "code": "zip_archive_too_large",
+    "message": "too large",
+    "recoverable": true
+   }
+  },
+  {
+   "case": "WorkshopNotFound",
+   "context": "workshop",
+   "status": 404,
+   "detail": {
+    "code": "task-not-found",
+    "message": "x"
+   }
+  },
+  {
+   "case": "WorkshopOther",
+   "context": "workshop",
+   "status": 422,
+   "detail": {
+    "code": "other",
+    "message": "x"
+   }
+  },
+  {
+   "case": "DynamicMaterialSolverError",
+   "context": "preview",
+   "status": 503,
+   "detail": {
+    "code": "dynamic_material_solver_unavailable",
+    "message": "The exact dynamic material solver is temporarily unavailable.",
+    "target_srgb": null,
+    "recoverable": true,
+    "layer_count": null,
+    "stage": "exact_search_engine"
+   }
+  },
+  {
+   "case": "DynamicNoCandidate",
+   "context": "preview",
+   "status": 409,
+   "detail": {
+    "code": "dynamic_material_no_candidate",
+    "message": "No exact dynamic material candidate is available for this target.",
+    "recoverable": true,
+    "target_srgb": [
+     1,
+     2,
+     3
+    ],
+    "layer_count": 3,
+    "stage": "exact_search"
+   }
+  },
+  {
+   "case": "DynamicUnavailable",
+   "context": "preview",
+   "status": 503,
+   "detail": {
+    "code": "dynamic_material_solver_unavailable",
+    "message": "The exact dynamic material solver is temporarily unavailable.",
+    "recoverable": true,
+    "target_srgb": null,
+    "layer_count": 3,
+    "stage": "catalog"
+   }
+  }
+ ],
+ "expired_messages": [
+  "^3D\\ preview\\ cache\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ before\\ updating\\ the\\ 3D\\ preview\\.$",
+  "^An\\ export\\ input\\ expired\\.\\ Re\\-run\\ preview\\ and\\ generate\\ again\\.$",
+  "^Cached\\ gradient\\ group\\ payload\\ is\\ corrupted$",
+  "^Cached\\ preview\\ data\\ is\\ unavailable\\ or\\ invalid\\.\\ Re\\-run\\ preview\\ and\\ try\\ again\\.$",
+  "^Color\\ lookup\\ data\\ is\\ unavailable\\.\\ Re\\-select\\ the\\ LUT\\ or\\ materials,\\ run\\ preview,\\ and\\ try\\ again\\.$",
+  "^Dynamic\\ actual\\ recipe\\ metadata\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\.$",
+  "^Dynamic\\ material\\ matrix\\ width\\ does\\ not\\ match\\ the\\ preview\\ maximum\\.\\ Re\\-run\\ preview\\.$",
+  "^Dynamic\\ printable\\ mask\\ is\\ inconsistent\\.\\ Re\\-run\\ preview\\.$",
+  "^Dynamic\\ region\\ print\\ recipe\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\.$",
+  "^Dynamic\\ target\\ RGB\\ map\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\.$",
+  "^Generation\\ inputs\\ could\\ not\\ be\\ snapshotted\\ safely;\\ refresh\\ preview\\ and\\ try\\ again\\.$",
+  "^Global\\ replacement\\ base\\ shape\\ does\\ not\\ match\\ matched_rgb;\\ re\\-run\\ preview\\ before\\ replacing\\ colours\\.$",
+  "^Global\\ replacement\\ material\\ base\\ shape\\ does\\ not\\ match\\ material_matrix;\\ re\\-run\\ preview\\ before\\ replacing\\ colours\\.$",
+  "^Gradient\\ region\\ data\\ is\\ unavailable:\\ gradient_region_id_map\\ is\\ missing\\.\\ Re\\-run\\ preview\\ and\\ try\\ again\\.$",
+  "^Gradient\\ region\\ data\\ no\\ longer\\ matches\\ the\\ preview\\.\\ Re\\-run\\ preview\\ and\\ try\\ again\\.$",
+  "^Invalid\\ preview\\ cache$",
+  "^LUT/source\\ file\\ missing\\.\\ Preview\\ again\\ first\\.$",
+  "^Large\\-format\\ cached\\ preview\\ data\\ is\\ unavailable\\ or\\ invalid\\.\\ Re\\-run\\ preview\\ and\\ try\\ again\\.$",
+  "^Large\\-format\\ recipe\\ override\\ data\\ could\\ not\\ be\\ loaded\\.\\ Re\\-run\\ preview\\ and\\ try\\ again\\.$",
+  "^Large\\-format\\ recipe\\ override\\ matrix\\ must\\ be\\ 3\\-dimensional$",
+  "^Layer\\ image\\ preview\\ cache\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ before\\ viewing\\ layer\\ images\\.$",
+  "^Material\\ puzzle\\ preview\\ analysis\\ is\\ incomplete\\ or\\ inconsistent\\.\\ Re\\-run\\ preview\\ before\\ generating\\ puzzle\\ pieces\\.$",
+  "^Material\\ puzzle\\ recipe\\-override\\ analysis\\ is\\ incomplete\\.\\ Re\\-run\\ preview\\ before\\ generating\\ puzzle\\ pieces\\.$",
+  "^Material\\ puzzle\\ virtual\\-material\\ metadata\\ is\\ incomplete\\.\\ Re\\-run\\ preview\\ before\\ generating\\ puzzle\\ pieces\\.$",
+  "^Material\\ puzzle\\ virtual\\-material\\ metadata\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ before\\ generating\\ puzzle\\ pieces\\.$",
+  "^Material\\ solver\\ data\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ and\\ try\\ again\\.$",
+  "^Material\\-archive\\ session\\ missing\\ selected_materials\\.\\ Preview\\ again\\ first\\.$",
+  "^Preview\\ cache\\ .+\\ artifact\\ is\\ unavailable\\ or\\ unreadable\\.\\ Re\\-run\\ preview\\ before\\ generating\\ material\\-archive\\ models\\.$",
+  "^Preview\\ cache\\ .+\\ artifact\\ is\\ unavailable\\ or\\ unreadable\\.\\ Re\\-run\\ preview\\ before\\ generating\\ with\\ recipe\\ overrides\\.$",
+  "^Preview\\ cache\\ dimensions\\ are\\ inconsistent\\.$",
+  "^Preview\\ cache\\ is\\ missing\\ valid\\ aspect\\ ratio\\ data\\.$",
+  "^Preview\\ cache\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ before\\ changing\\ replacement\\ colors\\.$",
+  "^Preview\\ cache\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ before\\ uploading\\ a\\ heightmap\\.$",
+  "^Preview\\ cache\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ before\\ using\\ replacement\\ tools\\.$",
+  "^Preview\\ cache\\ matched_rgb\\ has\\ invalid\\ shape\\.$",
+  "^Preview\\ cache\\ missing\\ .+\\.\\ Re\\-run\\ preview\\ before\\ generating\\ material\\-archive\\ models\\.$",
+  "^Preview\\ cache\\ missing\\ mask_solid;\\ re\\-run\\ preview\\ before\\ applying\\ recipe\\ override\\.$",
+  "^Preview\\ cache\\ missing\\ mask_solid;\\ re\\-run\\ preview\\ before\\ generating\\ with\\ recipe\\ overrides\\.$",
+  "^Preview\\ cache\\ missing\\ matched_rgb,\\ quantized_image,\\ or\\ mask_solid\\.$",
+  "^Preview\\ cache\\ missing\\ matched_rgb\\ or\\ mask_solid\\.$",
+  "^Preview\\ cache\\ missing\\ matched_rgb\\ or\\ material_matrix\\.$",
+  "^Preview\\ cache\\ missing\\ matched_rgb\\.$",
+  "^Preview\\ cache\\ missing\\ material_matrix$",
+  "^Preview\\ cache\\ missing\\ material_matrix\\.\\ Preview\\ again\\ first\\.$",
+  "^Preview\\ cache\\ missing\\ required\\ data$",
+  "^Preview\\ color\\ palette\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ and\\ try\\ again\\.$",
+  "^Preview\\ data\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ and\\ try\\ again\\.$",
+  "^Preview\\ data\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ before\\ trying\\ again\\.$",
+  "^Preview\\ matched\\ colors\\ are\\ unavailable\\.\\ Re\\-run\\ preview\\ and\\ try\\ again\\.$",
+  "^Preview\\ quantized\\ image\\ cache\\ has\\ invalid\\ shape\\.$",
+  "^Preview\\ resource\\ not\\ found\\ or\\ expired$",
+  "^Preview\\ source\\ matched\\ RGB\\ cache\\ has\\ invalid\\ shape\\.$",
+  "^Puzzle\\ color\\ resources\\ are\\ unavailable\\.\\ Re\\-run\\ preview\\ before\\ generating\\.$",
+  "^Puzzle\\ image\\-analysis\\ settings\\ changed\\.\\ Re\\-run\\ preview\\ before\\ generating\\ the\\ puzzle\\.$",
+  "^Puzzle\\ preview\\ cache\\ is\\ unavailable\\.\\ Re\\-run\\ preview\\ before\\ using\\ puzzle\\ mode\\.$",
+  "^Puzzle\\ recipes\\ are\\ missing\\.\\ Re\\-run\\ preview\\ before\\ generating\\.$",
+  "^SVG\\ hole\\ compensation\\ settings\\ changed\\.\\ Re\\-run\\ preview\\ before\\ generating\\ the\\ puzzle\\.$",
+  "^Session\\ has\\ no\\ original\\ image_path\\ on\\ disk;\\ re\\-upload\\.$",
+  "^Session\\ has\\ no\\ selected\\ materials\\ for\\ material\\-archive\\ mode\\.$",
+  "^Session\\ not\\ found$",
+  "^Source\\ image\\ is\\ unavailable\\.\\ Re\\-upload\\ the\\ image,\\ run\\ preview,\\ and\\ try\\ again\\.$",
+  "^Surface\\ model\\ is\\ unavailable\\.\\ Re\\-upload\\ the\\ model,\\ run\\ preview,\\ and\\ try\\ again\\.$",
+  "^Surface\\ overlay\\ configuration\\ is\\ unavailable\\.\\ Select\\ a\\ model\\ surface,\\ run\\ preview,\\ and\\ try\\ again\\.$",
+  "^The\\ LUT\\ for\\ this\\ session\\ could\\ not\\ be\\ loaded\\.\\ Re\\-run\\ preview\\ and\\ try\\ again\\.$",
+  "^color_palette\\ contains\\ no\\ hex\\ entries\\.$",
+  "^color_palette\\ has\\ no\\ hex\\ entries\\.$",
+  "^mask_solid\\ shape\\ does\\ not\\ match\\ material_matrix;\\ re\\-run\\ preview\\ before\\ applying\\ recipe\\ override\\.$",
+  "^mask_solid\\ shape\\ does\\ not\\ match\\ material_matrix;\\ re\\-run\\ preview\\ before\\ generating\\ with\\ recipe\\ overrides\\.$",
+  "^请先预览主图。\\ /\\ Preview\\ the\\ artwork\\ before\\ uploading\\ a\\ wire\\ map\\.$",
+  "^请重新预览后上传掐丝图。\\ /\\ Re\\-run\\ preview\\ before\\ uploading\\ a\\ wire\\ map\\.$"
+ ],
+ "stages": {
+  "/api/convert/preview": "preview",
+  "/api/convert/generate": "export",
+  "/api/convert/generate-large-format": "large_format",
+  "/api/convert/generate-puzzle": "puzzle",
+  "/api/convert/puzzle-layout-preview": "puzzle",
+  "/api/convert/crop": "crop",
+  "/api/convert/bed-preview": "bed_preview",
+  "/api/convert/batch": "batch",
+  "/api/convert/glb-status/abc": "preview_3d",
+  "/api/convert/layer-images/abc": "layer_images",
+  "/api/convert/export-materials": "preflight",
+  "/api/convert/project-export-materials": "preflight",
+  "/api/convert/color-card": "export",
+  "/api/convert/model-surface/upload": "model_surface",
+  "/api/convert/model-surface-x": "model_surface",
+  "/api/convert/replace-color": "preview",
+  "/api/convert": "preview",
+  "/api/convert/": "preview",
+  "/api/system/settings": "settings",
+  "/api/system/user-settings": "settings",
+  "/api/system/bed-model-preview": "preview",
+  "/api/system/clear-cache": "system",
+  "/api/material-sync/catalog": "material_sync",
+  "/api/preview-resources/x": "preview",
+  "/api/extractor/extract": "extractor",
+  "/api/calibration/generate": "calibration",
+  "/api/lut/list": "lut",
+  "/api/vectorize": "vectorizer",
+  "/api/vectorizer/x": "vectorizer",
+  "/api/workshop/v1/modules": "workshop",
+  "/api/five-color/query": "five_color",
+  "/api/slicer/detect": "slicer",
+  "/api/feedback": "feedback",
+  "/api/projects/open": "project",
+  "/api/single-stage/x": "calibration",
+  "/api/health": "api",
+  "/api": "api",
+  "/": "api",
+  "": "api"
+ },
+ "preview_session_expired": {
+  "status": 409,
+  "detail": {
+   "code": "preview_session_expired",
+   "message": "Preview data has expired. Run preview again.",
+   "recoverable": true,
+   "action": "rerun_preview"
+  }
+ },
+ "preview_session_expired_message": {
+  "status": 409,
+  "detail": {
+   "code": "preview_session_expired",
+   "message": "m",
+   "recoverable": true,
+   "action": "rerun_preview"
+  }
+ },
+ "internal_processing_error": {
+  "status": 500,
+  "detail": {
+   "code": "internal_processing_error",
+   "stage": "export",
+   "message": "Processing failed. Use the request ID to locate the error.",
+   "recoverable": false
+  }
+ },
+ "editor_project_error": [
+  {
+   "status": 422,
+   "detail": {
+    "code": "editor_project_invalid",
+    "message": "bad",
+    "recoverable": false,
+    "stage": "project"
+   }
+  },
+  {
+   "status": 422,
+   "detail": {
+    "code": "editor_project_export_failed",
+    "message": "bad",
+    "recoverable": false,
+    "stage": "project"
+   }
+  },
+  {
+   "status": 507,
+   "detail": {
+    "code": "insufficient_storage",
+    "stage": "project",
+    "message": "Free up space on the destination drive and retry.",
+    "recoverable": true
+   }
+  }
+ ]
+}

@@ -14,8 +14,8 @@ from pathlib import Path
 
 EXPECTED = {
     "opencv-python": "5.1.0.95", "numpy": "2.5.5", "scipy": "1.18.1", "shapely": "2.2.0",
-    "lumina-svg-core": "0.3.5", "neroued-vectorizer": "0.2.0", "neroued-3mf": "0.4.2",
-    "fatcat-metadata": "0.1.11", "svgelements": "1.9.6", "resvg-py": "0.5.0", "manifold3d": "3.5.5",
+    "lumina-svg-core": "0.3.6", "neroued-vectorizer": "0.3.0", "neroued-3mf": "0.4.2",
+    "fatcat-metadata": "0.1.13", "lumina-kernels": "0.1.1", "svgelements": "1.9.6", "resvg-py": "0.5.0", "manifold3d": "3.5.5",
 }
 EXPECTED_GEOS = "3.14.1"
 # Artifact prefixes that must never appear in this environment.

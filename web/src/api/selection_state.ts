@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/selection_state.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/selection_state.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Python dicts keyed by region ID are Maps, because the IDs can come from requests and project files:

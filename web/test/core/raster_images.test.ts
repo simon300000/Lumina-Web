@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // The wire mask and height maps against upstream. The rules are in rastermesh.test.ts.
-// These tests need build/wasm/opencv and build/wasm/imagecodec.
+// These tests need build/wasm/opencv, build/wasm/geos and build/wasm/imagecodec.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { checkAspectRatio, loadAndProcess, loadAndValidate } from "../../src/core/heightmap_loader.ts";
@@ -57,14 +57,15 @@ async function expectHeights(
 }
 
 describe("images", () => {
-  it("extracts wire masks", async () => {
-    for (const entry of images.index.wireframe) {
+  // Each mask is a whole cloisonné design; number 9 takes upstream 12 s, too.
+  it.each((images.index.wireframe as Json[]).map((entry, index) => [index, entry] as const))(
+    "extracts wire mask %i", { timeout: 180_000 }, async (_index, entry) => {
       const { data, shape: [height, width, channels] } = images.array(entry.rgb);
       const rgb = { data: data as Uint8Array, height, width, channels };
       const mask = await extractWireframeMask(rgb, entry.pixel_scale, entry.wire_width_mm, cv);
       images.expectArray(mask, [height, width], entry.result, "bool");
-    }
-  });
+    },
+  );
 
   it.each(images.index.heightmaps as Json[])("loads the height map $file", async (entry) => {
     const path = await store("heightmaps", entry.file);
@@ -101,5 +102,14 @@ describe("images", () => {
       if (error) expect(() => checkAspectRatio(a, b, c, d)).toThrow(expect.objectContaining({ name: error, message }));
       else expect(checkAspectRatio(a, b, c, d)).toBe(result);
     }
+  });
+
+  it("checks aspect ratios against a given limit", () => {
+    // Upstream uses 5% for an uploaded wire map. Exactly 5% gives no warning.
+    expect(checkAspectRatio(105, 100, 100, 100, { maxDeviation: 0.05 })).toBeNull();
+    expect(checkAspectRatio(95, 100, 100, 100, { maxDeviation: 0.05 })).toBeNull();
+    expect(checkAspectRatio(106, 100, 100, 100, { maxDeviation: 0.05 })).toContain("deviation is 6%");
+    expect(checkAspectRatio(106, 100, 100, 100)).toBeNull();
+    expect(checkAspectRatio(1, 0, 1, 1, { maxDeviation: 0.05 })).toContain("height cannot be zero");
   });
 });

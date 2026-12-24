@@ -12,7 +12,7 @@ from io import BytesIO
 import json
 import math
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 import zlib
 
 import numpy as np
@@ -20,13 +20,14 @@ import numpy as np
 from api.preview_cache_artifacts import hydrate_preview_cache_for_worker
 from api.replacement_history import (
     REPLACEMENT_CACHE_METADATA_FIELDS, REPLACEMENT_SESSION_FIELDS,
-    snapshot_replacement_state,
 )
 from api.selection_state import pack_applied_region_mask, resolve_recipe_override_masks
-from api.session_value_codec import decode_session_value, encode_session_value
+from api.session_value_codec import decode_session_value
+from api.editor_snapshot_archive import read_snapshot, write_snapshot
 from core.edit_projection import EditProjectionGrid
+from core.native_svg_adapter import svg_vector_requires_raster_compositing
 from config import normalize_svg_pixels_per_mm
-from core.material_lut_synthesis import infer_material_archive_base_channel_idx
+from core.material_lut_synthesis import infer_material_archive_base_channel_idx, material_output_names
 from utils.lut_manager import LUTManager
 
 EDITOR_PROJECT_MAX_BYTES = 512 * 1024 * 1024
@@ -43,7 +44,7 @@ def _cache(session: dict[str, Any]) -> dict[str, Any]:
     cache = session.get("preview_cache")
     if not isinstance(cache, dict):
         raise ValueError("Preview data is unavailable; run preview before saving project edits")
-    return hydrate_preview_cache_for_worker(cache, mmap=False)
+    return hydrate_preview_cache_for_worker(cache, mmap=True)
 
 
 def _source_sha256(session: dict[str, Any]) -> str:
@@ -72,7 +73,8 @@ def _binding(session: dict[str, Any], cache: dict[str, Any]) -> dict[str, Any]:
     if session.get("material_source") == "material_archive":
         # Recipe editing adds LUTMetadata to material caches. Bind both the
         # fresh preview and edited checkpoint to the original material channels.
-        slot_names = list(cache.get("slot_names") or selected_materials)[:len(selected_materials)]
+        outputs = material_output_names(selected_materials, session.get("material_backing_material_dir_name"))
+        slot_names = list(cache.get("slot_names") or outputs)[:len(outputs)]
         base_index = session.get("material_backing_material_index")
         if base_index is None:
             base_index = infer_material_archive_base_channel_idx(
@@ -81,7 +83,7 @@ def _binding(session: dict[str, Any], cache: dict[str, Any]) -> dict[str, Any]:
         metadata = {
             "palette": {
                 str(slot): {"material": str(material)}
-                for slot, material in zip(slot_names, selected_materials, strict=True)
+                for slot, material in zip(slot_names, outputs, strict=True)
             },
             "base_channel_idx": int(base_index),
             "layer_order": "Top2Bottom",
@@ -156,37 +158,24 @@ def _validate_checkpoint(checkpoint: dict[str, Any], shape: tuple[int, int]) -> 
     }
 
 
-def build_editor_project(session: dict[str, Any]) -> bytes:
-    """Encode current editable pixels, materials and spatial masks without paths.
-
-    使用既有快照与编解码机制保存可编辑像素、材料和空间掩码，不保存会话路径。
-
-    Args:
-        session: Authoritative editor session. 权威编辑会话。
-
-    Returns:
-        Compressed, path-free checkpoint data. 不含路径的压缩快照数据。
-    """
+def write_editor_project(session: dict[str, Any], stream: BinaryIO) -> None:
+    """Stream a portable checkpoint while the caller holds the editor lock."""
     cache = _cache(session)
-    checkpoint = snapshot_replacement_state(session, label="project", include_preview_cache=False)
+    # Export does not mutate the live session; only the outer field map changes
+    # during validation. Retain array views instead of cloning the full matrix.
     checkpoint = {
-        "session_fields": checkpoint["session_fields"],
-        "preview_cache_arrays": {
-            key: value for key, value in cache.items()
-            if key in _ARRAY_FIELDS | _METADATA_FIELDS
-        },
+        "session_fields": {key: session[key] for key in REPLACEMENT_SESSION_FIELDS if key in session},
+        "preview_cache_arrays": {key: value for key, value in cache.items() if key in _ARRAY_FIELDS | _METADATA_FIELDS},
     }
     _validate_checkpoint(checkpoint, np.asarray(cache["mask_solid"]).shape)
-    encoded = encode_session_value(checkpoint)
-    _validate_codec(encoded)
-    document = {
-        "format": "lumina-editor-checkpoint", "version": 1,
-        "binding": _binding(session, cache), "checkpoint": encoded,
-    }
-    raw = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    if len(raw) > EDITOR_PROJECT_MAX_BYTES:
-        raise ValueError("Project edit data exceeds the 512 MiB asset limit")
-    return gzip.compress(raw, mtime=0)
+    write_snapshot(stream, _binding(session, cache), checkpoint)
+
+
+def build_editor_project(session: dict[str, Any]) -> bytes:
+    """Return a binary checkpoint for in-process callers; HTTP uses streaming IO."""
+    stream = BytesIO()
+    write_editor_project(session, stream)
+    return stream.getvalue()
 
 
 def _binding_shape(binding: dict[str, Any]) -> tuple[int, int]:
@@ -199,16 +188,22 @@ def _binding_shape(binding: dict[str, Any]) -> tuple[int, int]:
             # Their physical grid is defined by width_mm / pixel width.
             binding[name] = binding["target_width_mm"] / binding["width"]
         value = binding[name]
-        if not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+        if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
             raise ValueError("Project edit grid scale is invalid")
     return shape
 
 
-def _read_document(payload: bytes) -> dict[str, Any]:
+def _read_document(payload: bytes | BinaryIO) -> dict[str, Any]:
     try:
-        if len(payload) > EDITOR_PROJECT_MAX_BYTES:
-            raise ValueError("Project edit asset is too large")
-        with gzip.GzipFile(fileobj=BytesIO(payload)) as compressed:
+        stream = BytesIO(payload) if isinstance(payload, bytes) else payload
+        stream.seek(0)
+        signature = stream.read(4)
+        stream.seek(0)
+        if signature.startswith(b"PK"):
+            document = read_snapshot(stream, load_arrays=False)
+            _binding_shape(document["binding"])
+            return document
+        with gzip.GzipFile(fileobj=stream, mode="rb") as compressed:
             raw = compressed.read(EDITOR_PROJECT_MAX_BYTES + 1)
         if len(raw) > EDITOR_PROJECT_MAX_BYTES:
             raise ValueError("Project edit asset expands beyond the size limit")
@@ -223,7 +218,7 @@ def _read_document(payload: bytes) -> dict[str, Any]:
 
 
 def editor_project_preview_params(
-    payload: bytes, *, image_path: str, modeling_mode: str,
+    payload: bytes | BinaryIO, *, image_path: str, modeling_mode: str,
 ) -> dict[str, float]:
     """Keep the saved editing grid while document/print dimensions change.
 
@@ -232,11 +227,18 @@ def editor_project_preview_params(
     Source/material/footprint validation still runs when the checkpoint restores.
     """
     binding = _read_document(payload)["binding"]
+    # Recipes retain the requested mode; checkpoints bind to the actual renderer.
+    # Resolve from the incoming source and settings, never from archive claims.
+    effective_mode = (
+        "high-fidelity"
+        if svg_vector_requires_raster_compositing(image_path, modeling_mode)
+        else modeling_mode
+    )
     if (binding.get("source_sha256") != _source_sha256({"image_path": image_path})
-            or binding.get("modeling_mode") != modeling_mode):
+            or binding.get("modeling_mode") != effective_mode):
         raise ValueError("Project edit source or mode does not match the current preview")
     params = {"target_width_mm": float(binding["target_width_mm"])}
-    if image_path.lower().endswith(".svg") and modeling_mode == "high-fidelity" and binding.get("svg_pixels_per_mm") is not None:
+    if image_path.lower().endswith(".svg") and effective_mode == "high-fidelity" and binding.get("svg_pixels_per_mm") is not None:
         # Alpha cropping changes pixel_scale; it cannot recover the rasterizer
         # density. Older assets use the recipe's density supplied by the caller.
         params["svg_pixels_per_mm"] = normalize_svg_pixels_per_mm(binding["svg_pixels_per_mm"])
@@ -308,8 +310,116 @@ def _project_checkpoint(
     return {"session_fields": fields, "preview_cache_arrays": arrays}
 
 
+def _legacy_backing_binding(saved: dict, fresh: dict, cache: dict) -> bool:
+    """Accept only the old main-only palette or a verifiable virtual collision."""
+    if fresh["material_source"] != "material_archive":
+        return False
+    selected = fresh["selected_materials"]
+    count = len(selected)
+    palette = list(fresh["palette"].items())
+    if (not count or len(palette) != count + 1 or fresh["base_channel_idx"] != count
+            or type(saved.get("base_channel_idx")) is not int
+            or not isinstance(saved.get("palette"), dict)):
+        return False
+    # Migration never doubles as resize. Check the complete image and grid.
+    if (saved.keys() != fresh.keys() or isinstance(saved["svg_pixels_per_mm"], bool)
+            or {**saved, "palette": fresh["palette"], "base_channel_idx": count} != fresh):
+        return False
+    entries = list(saved["palette"].items())
+    if entries[:count] != palette[:count]:
+        return False
+    if len(entries) == count:
+        return saved["base_channel_idx"] == infer_material_archive_base_channel_idx(
+            selected, list(fresh["palette"])[:count], cache.get("preview_colors") or {},
+        )
+    # Affected fixed-layer builds paired the first virtual label with
+    # the real backing directory. Its declaration and pixels are checked below.
+    return (len(entries) == count + 1 and saved["base_channel_idx"] == count
+            and entries[-1][1] == palette[-1][1] and entries[-1][0] != palette[-1][0])
+
+
+def _repad_dynamic_materials(arrays: dict, count: int, collision: bool) -> None:
+    from core.recipe_order import pad_recipe_to_layer_count
+
+    solid = arrays["mask_solid"]
+    # Dynamic checkpoints record the optical depth for each target. Never
+    # infer it from a trailing run of the former base (also a real colour).
+    for prefix in ("", "original_"):
+        info = arrays.get(prefix + "material_dynamic_layer_info")
+        if not info:
+            continue
+        if not isinstance(info, dict) or collision:
+            raise ValueError("Invalid legacy dynamic material metadata")
+        target = arrays[prefix + "quantized_image"]
+        layers = arrays[prefix + "material_matrix"]
+        for color in info.get("colors", []):
+            for option in [color, *color.get("layer_cap_options", [])]:
+                actual = option["actual_recipe_top_to_bottom"]
+                if (not isinstance(actual, list) or not 0 < len(actual) <= layers.shape[2]
+                        or any(type(ch) is not int or not 0 <= ch < count for ch in actual)):
+                    raise ValueError("Invalid legacy dynamic material recipe")
+                option["print_recipe_top_to_bottom"] = pad_recipe_to_layer_count(actual, layers.shape[2], count)
+            mask = solid & np.all(target == color["target_srgb"], axis=-1)
+            layers[mask, len(color["actual_recipe_top_to_bottom"]):] = count
+
+
+def _restore_material_palette(checkpoint: dict, binding: dict, legacy: dict | None) -> None:
+    from core.recipe_order import convert_recipe_between_orders, pad_recipe_to_layer_count
+    from core.recipe_virtual_materials import build_virtual_material_registry, extend_virtual_palette
+
+    arrays = checkpoint["preview_cache_arrays"]
+    fields = checkpoint["session_fields"]
+    overrides = fields.get("recipe_overrides") or []
+    count = len(binding["selected_materials"])
+    slots = len(binding["palette"])
+    registry, mappings = build_virtual_material_registry(overrides, slots, recipe_channels=count)
+    extend_virtual_palette(arrays, slots, registry)
+    if legacy is None:
+        return
+
+    collision = len(legacy["palette"]) == slots
+    if collision and (not registry or next(reversed(legacy["palette"])) != registry[0]["name"]):
+        raise ValueError("Project virtual material does not match the saved backing slot")
+    solid = arrays["mask_solid"]
+    matrix = arrays["material_matrix"]
+    masks = resolve_recipe_override_masks(fields, overrides, solid.shape)
+    _repad_dynamic_materials(arrays, count, collision)
+    original = arrays.get("original_material_matrix")
+    if original is not None:
+        for layers in (matrix, fields.get("global_replacement_base_material_matrix")):
+            if layers is None:
+                continue
+            if not isinstance(layers, np.ndarray) or layers.ndim != 3 or layers.shape[:2] != solid.shape:
+                raise ValueError("Invalid legacy material matrix")
+            if layers.shape[2] > original.shape[2]:
+                layers[solid, original.shape[2]:] = count
+    # Rebuild only explicit recipe footprints and substrate-side padding.
+    # Main channels (including channel zero) remain valid colour layers.
+    verified_collision = False
+    for item in overrides:
+        recipe = item["recipe"]
+        mapping = mappings[item["region_id"]]
+        if (not isinstance(recipe, list) or not 0 < len(recipe) <= matrix.shape[2]
+                or item["layer_order"] not in ("Top2Bottom", "Bottom2Top")
+                or any(type(ch) is not int or (not 0 <= ch < count and ch not in mapping) for ch in recipe)):
+            raise ValueError("Invalid legacy material recipe")
+        ordered = convert_recipe_between_orders(recipe, item["layer_order"], "Top2Bottom")
+        mask = masks[item["region_id"]] & solid
+        if collision and count in ordered:
+            if not np.any(mask) or not np.all(matrix[mask, :len(ordered)] == ordered):
+                raise ValueError("Project virtual material does not match the saved pixels")
+            verified_collision = True
+        physical = [mapping.get(channel, channel) for channel in ordered]
+        padded = pad_recipe_to_layer_count(physical, matrix.shape[2], count)
+        matrix[mask] = padded
+        if "print_recipe_top_to_bottom" in item:
+            item["print_recipe_top_to_bottom"] = padded
+    if collision and not verified_collision:
+        raise ValueError("Project backing mismatch has no matching virtual recipe")
+
+
 def decode_editor_project(
-    payload: bytes, session: dict[str, Any], *, allow_resize: bool = False,
+    payload: bytes | BinaryIO, session: dict[str, Any], *, allow_resize: bool = False,
 ) -> dict[str, Any]:
     """Validate a portable checkpoint and bind it to a fresh source preview.
 
@@ -329,17 +439,22 @@ def decode_editor_project(
         cache = _cache(session)
         saved_binding, fresh_binding = document["binding"], _binding(session, cache)
         saved_binding.setdefault("svg_pixels_per_mm", fresh_binding["svg_pixels_per_mm"])
-        if not saved_binding.get("palette") and not cache.get("lut_metadata"):
+        if type(saved_binding.get("base_channel_idx")) is not int:
+            raise ValueError("Invalid project base channel")
+        if (fresh_binding["material_source"] == "lut" and not saved_binding.get("palette")
+                and not cache.get("lut_metadata")):
             # Early v1 vector checkpoints had no palette before the first
             # recipe edit. Retain their original, weaker palette binding.
             fresh_binding["palette"] = {}
-        resized = saved_binding != fresh_binding
+        migrate = saved_binding != fresh_binding and _legacy_backing_binding(saved_binding, fresh_binding, cache)
+        resized = saved_binding != fresh_binding and not migrate
         compatible = isinstance(saved_binding, dict) and saved_binding.keys() == fresh_binding.keys() and all(
             saved_binding[key] == value for key, value in fresh_binding.items() if key not in _GRID_BINDING_FIELDS
         )
         if resized and not (allow_resize and compatible):
             raise ValueError("Project edit source or coordinates do not match the current preview")
-        checkpoint = decode_session_value(document["checkpoint"])
+        checkpoint = (read_snapshot(payload)["checkpoint"] if document["version"] == 2
+                      else decode_session_value(document["checkpoint"]))
         shape = np.asarray(cache["mask_solid"]).shape
         if _binding_shape(fresh_binding) != shape:
             raise ValueError("Project edit coordinates do not match the current preview")
@@ -348,13 +463,16 @@ def decode_editor_project(
             checkpoint = _project_checkpoint(checkpoint, cache, saved_binding)
         elif not np.array_equal(checkpoint["preview_cache_arrays"]["mask_solid"], cache["mask_solid"]):
             raise ValueError("Project edit image footprint does not match the current preview")
-    except (OSError, EOFError, zlib.error, UnicodeError, json.JSONDecodeError, KeyError, TypeError, RecursionError) as exc:
+        if not resized:
+            arrays = checkpoint["preview_cache_arrays"]
+            arrays.update({key: deepcopy(value) for key, value in cache.items() if key not in arrays})
+        if fresh_binding["material_source"] == "material_archive":
+            _restore_material_palette(checkpoint, fresh_binding, saved_binding if migrate else None)
+    except (OSError, EOFError, zlib.error, UnicodeError, json.JSONDecodeError, KeyError, TypeError,
+            AttributeError, OverflowError, RecursionError) as exc:
         raise ValueError("Project edit asset is damaged or unsupported") from exc
     return {
         "label": "project", "kind": "content",
         "session_fields": checkpoint["session_fields"],
-        "preview_cache_arrays": (
-            checkpoint["preview_cache_arrays"] if resized
-            else {**deepcopy(cache), **checkpoint["preview_cache_arrays"]}
-        ),
+        "preview_cache_arrays": checkpoint["preview_cache_arrays"],
     }

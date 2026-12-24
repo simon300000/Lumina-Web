@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/recipe_override_resolution.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/recipe_override_resolution.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Resolve effective recipe declarations for preflight and generation; the cache only backfills missing
 // material declarations. Request items are plain objects here, so Python's model and dict cases are one.
 import { PyTypeError, ValueError } from "../engine/errors";
+import { physicalPaletteLength } from "../core/recipe_virtual_materials";
 import { pyBool, pyIntNumber, pyStr } from "../lib/py_builtins";
 import { deepCopy, getPreviewCacheMetadata, isDict } from "./preview_cache_artifacts";
 import type { SessionData } from "./session_store";
@@ -91,15 +92,14 @@ export function rgbaToHex(value: unknown): string | null {
   return `#${hex(values[0])}${hex(values[1])}${hex(values[2])}`;
 }
 
-/** The native channel count before preview-cache virtuals. */
+/** The width of the editor's recipes: channels from here on are virtual, also if the cache has more physical slots. */
 export function nativePaletteLengthForVirtualRecovery(sessionData: SessionData, cache: Record<string, any>): number {
-  const nativePalette = cache.lut_metadata?.palette ?? null;
-  if (pyBool(nativePalette)) return nativePalette.length;
   if (pyStr(sessionData.material_source || "lut") === "material_archive") {
     const selectedMaterials = sessionData.selected_materials || [];
     if (Array.isArray(selectedMaterials) && selectedMaterials.length) return selectedMaterials.length;
   }
-  return 0;
+  const nativePalette = cache.lut_metadata?.palette ?? null;
+  return pyBool(nativePalette) ? nativePalette.length : 0;
 }
 
 /** Recover missing virtual material declarations from the preview cache. */
@@ -127,9 +127,10 @@ export function recoverVirtualMaterialsFromPreviewCache(
     previewColors = dictGet(cache.color_conf || {}, "preview") || {};
   }
 
+  const physicalCount = physicalPaletteLength(sessionData, nativeCount);
   const recovered: { name: string; hex: string }[] = [];
   for (let offset = 0; offset <= maxOffset; offset++) {
-    const globalIndex = nativeCount + offset;
+    const globalIndex = physicalCount + offset;
     const name = globalIndex < slotNames.length && pyBool(slotNames[globalIndex])
       ? pyStr(slotNames[globalIndex])
       : `Virtual_${offset}`;

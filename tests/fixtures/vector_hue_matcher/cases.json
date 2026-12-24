@@ -2044,7 +2044,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -2052,7 +2052,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -2181,7 +2181,8 @@
        }
       ]
      ]
-    }
+    },
+    "flat_tile_layers": null
    },
    "plain_lut_idx": [
     345,
@@ -4293,7 +4294,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -4301,7 +4302,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -4430,7 +4431,8 @@
        }
       ]
      ]
-    }
+    },
+    "flat_tile_layers": null
    },
    "plain_lut_idx": [
     509,
@@ -5040,7 +5042,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_cache_hit",
@@ -5056,7 +5058,8 @@
     "material_dynamic_layer_info": null,
     "material_solver_info": null,
     "coordinate_domain": null,
-    "svg_coordinate_domain": null
+    "svg_coordinate_domain": null,
+    "flat_tile_layers": null
    },
    "plain_lut_idx": [
     345,
@@ -5674,7 +5677,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_cache_hit",
@@ -5690,7 +5693,8 @@
     "material_dynamic_layer_info": null,
     "material_solver_info": null,
     "coordinate_domain": null,
-    "svg_coordinate_domain": null
+    "svg_coordinate_domain": null,
+    "flat_tile_layers": null
    },
    "plain_lut_idx": [
     345,
@@ -6298,7 +6302,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_cache_hit",
@@ -6314,7 +6318,8 @@
     "material_dynamic_layer_info": null,
     "material_solver_info": null,
     "coordinate_domain": null,
-    "svg_coordinate_domain": null
+    "svg_coordinate_domain": null,
+    "flat_tile_layers": null
    },
    "plain_lut_idx": [
     345,
@@ -6335,8 +6340,8 @@
  ],
  "generate": [
   {
-   "name": "3mf_hue050/gradient",
-   "svg": "gradient",
+   "name": "3mf_hue050/occlusion",
+   "svg": "occlusion",
    "hue_weight": 0.5,
    "chroma_gate": 15.0,
    "status": "Vector conversion complete! Objects merged by material.",
@@ -6374,22 +6379,22 @@
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "2",
-          "UUID": "c0d24eb9-4649-4f5b-ab1b-f2be4d4aba30"
+          "UUID": "c2cb4cec-725c-4c4a-b558-a231f431550a"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "3",
-          "UUID": "586b7658-ac33-4e79-9ee8-72b1fcf4bc2c"
+          "UUID": "e1bd8a45-967d-4efe-bd56-194bea5bf803"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "4",
-          "UUID": "bb57ede7-638d-43d9-959e-d47f46d0c539"
+          "UUID": "d0397b2b-9781-4ba1-9f44-f47b32f51137"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "5",
-          "UUID": "d168c612-120a-44a2-a297-e6a6ae4d0abb"
+          "UUID": "a28903dd-8006-4eb8-b329-a9a778a3ffbd"
          }
         ]
        }
@@ -6397,8 +6402,8 @@
       "build": [
        {
         "objectid": "6",
-        "transform": "1 0 0 0 1 0 0 0 1 145.075012 189.924988 -0",
-        "UUID": "90011511-43cc-42c8-bd97-ee641f61c3bb",
+        "transform": "1 0 0 0 1 0 0 0 1 145 190 -0",
+        "UUID": "f24f2fd9-6716-4e10-98c6-4d19b07a4dd8",
         "printable": "1"
        }
       ]
@@ -6410,21 +6415,21 @@
         "type": "model",
         "name": "White",
         "mesh": {
-         "vertices": 92,
-         "triangles": 176,
+         "vertices": 696,
+         "triangles": 1388,
          "bbox": [
           [
            2.77502441,
-           -57.0749512,
-           0.405000001
+           -57.2249756,
+           0.159999996
           ],
           [
-           57.0749512,
+           57.2249756,
            -2.77502441,
-           1.60500002
+           1.84000003
           ]
          ],
-         "volume": 2290.0061548941935,
+         "volume": 3977.33081680083,
          "painted_triangles": 0
         },
         "components": []
@@ -6434,21 +6439,21 @@
         "type": "model",
         "name": "Red",
         "mesh": {
-         "vertices": 64,
-         "triangles": 96,
+         "vertices": 1920,
+         "triangles": 3816,
          "bbox": [
           [
            3.0,
-           -26.8499756,
+           -57.0,
            0.0
           ],
           [
-           56.8499756,
+           57.0,
            -3.0,
            2.0
           ]
          ],
-         "volume": 614.7562963684987,
+         "volume": 779.3889424444184,
          "painted_triangles": 0
         },
         "components": []
@@ -6458,21 +6463,21 @@
         "type": "model",
         "name": "Yellow",
         "mesh": {
-         "vertices": 184,
-         "triangles": 352,
+         "vertices": 2256,
+         "triangles": 4472,
          "bbox": [
           [
            3.0,
-           -56.8499756,
-           0.0799999982
+           -57.0,
+           0.0
           ],
           [
-           43.3499756,
+           57.0,
            -3.0,
-           1.91999996
+           2.0
           ]
          ],
-         "volume": 467.0224694310613,
+         "volume": 728.6273730627651,
          "painted_triangles": 0
         },
         "components": []
@@ -6482,21 +6487,21 @@
         "type": "model",
         "name": "Blue",
         "mesh": {
-         "vertices": 200,
-         "triangles": 376,
+         "vertices": 1392,
+         "triangles": 2752,
          "bbox": [
           [
-           16.5,
-           -56.8499756,
+           15.0,
+           -54.0,
            0.0
           ],
           [
-           56.8499756,
-           -3.0,
+           54.0,
+           -15.0,
            2.0
           ]
          ],
-         "volume": 398.51906992359756,
+         "volume": 405.2095047111931,
          "painted_triangles": 0
         },
         "components": []
@@ -6525,11 +6530,11 @@
          ],
          [
           "matrix",
-          "1 0 0 57.074951171875 0 1 0 -2.7750244140625 0 0 1 1.605 0 0 0 1"
+          "1 0 0 57.2249755859375 0 1 0 -2.7750244140625 0 0 1 1.84 0 0 0 1"
          ],
          [
           "source_file",
-          "gradient_Lumina_Vector_4C_<timestamp>.3mf"
+          "occlusion_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -6541,15 +6546,15 @@
          ],
          [
           "source_offset_x",
-          "29.9249877929688"
+          "30"
          ],
          [
           "source_offset_y",
-          "-29.9249877929688"
+          "-30"
          ],
          [
           "source_offset_z",
-          "1.005"
+          "1"
          ],
          [
           "extruder",
@@ -6567,11 +6572,11 @@
          ],
          [
           "matrix",
-          "1 0 0 56.8499755859375 0 1 0 -3 0 0 1 2 0 0 0 1"
+          "1 0 0 57 0 1 0 -3 0 0 1 2 0 0 0 1"
          ],
          [
           "source_file",
-          "gradient_Lumina_Vector_4C_<timestamp>.3mf"
+          "occlusion_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -6583,11 +6588,11 @@
          ],
          [
           "source_offset_x",
-          "29.9249877929688"
+          "30"
          ],
          [
           "source_offset_y",
-          "-14.9249877929688"
+          "-30"
          ],
          [
           "source_offset_z",
@@ -6609,11 +6614,11 @@
          ],
          [
           "matrix",
-          "1 0 0 43.3499755859375 0 1 0 -3 0 0 1 1.92 0 0 0 1"
+          "1 0 0 57 0 1 0 -3 0 0 1 2 0 0 0 1"
          ],
          [
           "source_file",
-          "gradient_Lumina_Vector_4C_<timestamp>.3mf"
+          "occlusion_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -6625,11 +6630,11 @@
          ],
          [
           "source_offset_x",
-          "23.1749877929688"
+          "30"
          ],
          [
           "source_offset_y",
-          "-29.9249877929688"
+          "-30"
          ],
          [
           "source_offset_z",
@@ -6651,11 +6656,11 @@
          ],
          [
           "matrix",
-          "1 0 0 56.8499755859375 0 1 0 -3 0 0 1 2 0 0 0 1"
+          "1 0 0 54 0 1 0 -15 0 0 1 2 0 0 0 1"
          ],
          [
           "source_file",
-          "gradient_Lumina_Vector_4C_<timestamp>.3mf"
+          "occlusion_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -6667,11 +6672,11 @@
          ],
          [
           "source_offset_x",
-          "36.6749877929688"
+          "34.5"
          ],
          [
           "source_offset_y",
-          "-29.9249877929688"
+          "-34.5"
          ],
          [
           "source_offset_z",
@@ -6707,7 +6712,7 @@
      ],
      "printer_model": "Bambu Lab H2D",
      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
-     "print_settings_id": "Lumina",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
      "filament_settings_id": [
       "Bambu PLA Basic @BBL H2D",
       "Bambu PLA Basic @BBL H2D",
@@ -6717,7 +6722,7 @@
      "wall_loops": "1",
      "sparse_infill_density": "100%",
      "different_settings_to_system": [
-      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;top_surface_pattern;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",

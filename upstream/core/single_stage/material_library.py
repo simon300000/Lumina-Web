@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import tempfile
 import uuid
@@ -10,12 +11,15 @@ import zipfile
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from functools import wraps
 from pathlib import Path
-from typing import Any, Iterator, Sequence
+from typing import Any, Callable, Iterator, ParamSpec, Sequence, TypeVar
 
 from api.structured_logging import get_logger
+from core.errors import MaterialSyncBusyError
 from core.filament_display import filament_display
 from . import (
+    material_access,
     material_files,
     material_package,
     material_registry_client,
@@ -24,6 +28,39 @@ from . import (
 )
 
 _log = get_logger(__name__)
+_MaterialArgs = ParamSpec("_MaterialArgs")
+_MaterialResult = TypeVar("_MaterialResult")
+
+
+def material_library_lock(materials_dir: str | Path | None = None) -> material_sync._MaterialSyncRefreshFileLock:
+    """Serialize publication, rollback, and export on the same library lock as sync."""
+    return material_sync._MaterialSyncRefreshFileLock(Path(materials_dir or material_files.MATERIALS_DIR))
+
+
+def _lock_material_mutation(
+    operation: Callable[_MaterialArgs, _MaterialResult],
+) -> Callable[_MaterialArgs, _MaterialResult]:
+    @wraps(operation)
+    def locked(*args: _MaterialArgs.args, **kwargs: _MaterialArgs.kwargs) -> _MaterialResult:
+        # Core writers expose the library root as a keyword-only override.
+        with material_library_lock(kwargs.get("materials_dir")):
+            return operation(*args, **kwargs)
+
+    return locked
+
+
+def _write_material_json(path: Path, payload: dict[str, Any]) -> None:
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False) as temporary:
+            temporary_path = Path(temporary.name)
+            json.dump(payload, temporary, ensure_ascii=False, indent=2)
+            temporary.flush()
+            os.fsync(temporary.fileno())
+        temporary_path.replace(path)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
 
 
 @dataclass(frozen=True)
@@ -100,6 +137,17 @@ class MaterialArchiveImportResult:
     """
 
     imported_materials: list[dict[str, Any]]
+
+
+def _valid_backing_ref(raw: Any) -> dict[str, Any] | None:
+    if raw is None:
+        return None
+    from pydantic import ValidationError
+    from .measurement import BackingRef
+    try:
+        return BackingRef.model_validate(raw).model_dump()
+    except (ValidationError, TypeError, ValueError):
+        return None
 
 
 def _material_summary_from_saved_archive(
@@ -244,6 +292,7 @@ def _saved_material_library_item_from_archive(
         "mean_delta_e": overall_validation.get("mean_delta_e"),
         "verification_count": verification_count,
         "verification_history": verification_history,
+        "backing_ref": _valid_backing_ref(archive_payload.get("backing_ref")),
         # Usage statistics (sidecar file, never gates main flow):
         # 使用次数（边车文件，缺失/损坏时回退为 0，不阻塞主流程）
         "usage_total": int(usage_payload.get("total") or 0),
@@ -253,6 +302,7 @@ def _saved_material_library_item_from_archive(
     }
 
 
+@_lock_material_mutation
 def save_stage_a_material_archive(
     *,
     material_name: str,
@@ -297,6 +347,7 @@ def save_stage_a_material_archive(
     final_brand: str | None = None
     picker_metadata: dict[str, str] = {}
     verification_runs: list[dict[str, Any]] = []
+    existing_archive_payload: dict[str, Any] = {}
     if existing_directory_name:
         material_dir = material_files._resolve_material_dir(target_root, existing_directory_name)
         archive_path = material_dir / "material.json"
@@ -405,10 +456,6 @@ def save_stage_a_material_archive(
     )
 
     stage_a_params_path = material_dir / "stage_A_parameters.json"
-    stage_a_params_path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
 
     updated_at = material_files._now_iso()
     archive_aggregation_method = str(
@@ -431,6 +478,8 @@ def save_stage_a_material_archive(
         # 正常流程不会触发；保留真实状态便于审计而非偷偷择一。
         image_source_label = "mixed"
     archive_payload = {
+        # Keep optional measurement evidence and device extensions across refits.
+        **existing_archive_payload,
         "schema_version": "1.1",
         "kind": "lumina_stage_a_material",
         "material_name": final_material_name,
@@ -451,10 +500,8 @@ def save_stage_a_material_archive(
             "selection": archive_selection,
         },
     }
-    archive_path.write_text(
-        json.dumps(archive_payload, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    _write_material_json(stage_a_params_path, payload)
+    _write_material_json(archive_path, archive_payload)
 
     result_summary = _material_summary_from_saved_archive(
         target_root,
@@ -506,6 +553,7 @@ def _validate_estimated_rgb_override(value: Sequence[int]) -> list[int]:
     return normalized
 
 
+@_lock_material_mutation
 def update_saved_stage_a_material_archive_metadata(
     *,
     directory_name: str,
@@ -576,19 +624,12 @@ def update_saved_stage_a_material_archive_metadata(
     fit_summary = archive_payload.get("fit_summary")
     if isinstance(fit_summary, dict):
         fit_summary["colors"] = [cleaned_material_name]
-    archive_path.write_text(
-        json.dumps(archive_payload, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-
     updated_stage_a_payload = material_runs._update_stage_a_payload_material_name(
         stage_a_payload,
         cleaned_material_name,
     )
-    stage_a_params_path.write_text(
-        json.dumps(updated_stage_a_payload, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    _write_material_json(archive_path, archive_payload)
+    _write_material_json(stage_a_params_path, updated_stage_a_payload)
 
     material_files._invalidate_material_library_cache(target_root)
     return MaterialArchiveUpdateResult(
@@ -602,6 +643,7 @@ def update_saved_stage_a_material_archive_metadata(
     )
 
 
+@_lock_material_mutation
 def delete_saved_stage_a_material_archive(
     *,
     directory_name: str,
@@ -659,7 +701,6 @@ def export_saved_stage_a_material_archives(
     """
     normalized_names = material_files._normalize_material_directory_names(directory_names)
     target_root = Path(materials_dir or material_files.MATERIALS_DIR)
-    installed_identities = material_sync._installed_package_identities(target_root)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     download_filename = f"lumina_materials_{len(normalized_names)}_{timestamp}.zip"
     zip_output_path = (
@@ -683,11 +724,12 @@ def export_saved_stage_a_material_archives(
         "packages": [],
     }
     try:
-        with zipfile.ZipFile(
+        with material_library_lock(target_root), zipfile.ZipFile(
             zip_output_path,
             "w",
             compression=zipfile.ZIP_DEFLATED,
         ) as archive:
+            installed_identities = material_sync._installed_package_identities(target_root)
             archive.writestr(
                 material_package._MATERIAL_EXPORT_MANIFEST_FILENAME,
                 json.dumps(manifest, ensure_ascii=False, indent=2),
@@ -699,14 +741,11 @@ def export_saved_stage_a_material_archives(
                     raise FileNotFoundError(
                         f"Saved material archive not found: {directory_name}"
                     )
-                relative_directory_name = material_files._relative_directory_name(
-                    target_root,
-                    material_dir,
-                )
-                package_manifest, files_to_write = (
+                package_manifest, _ = (
                     material_package._build_material_bundle_package_manifest(
                         target_root=target_root,
                         material_dir=material_dir,
+                        archive=archive,
                     )
                 )
                 signature = material_sync._material_sync_signature(package_manifest)
@@ -717,12 +756,13 @@ def export_saved_stage_a_material_archives(
                     if catalog_source is not None:
                         package_manifest["catalog_source"] = catalog_source
                 bundle_manifest["packages"].append(package_manifest)
-                for file_path, zip_path in files_to_write:
-                    archive.write(file_path, zip_path)
             archive.writestr(
                 material_package._MATERIAL_BUNDLE_MANIFEST_FILENAME,
                 json.dumps(bundle_manifest, ensure_ascii=False, indent=2),
             )
+    except MaterialSyncBusyError:
+        # Lock acquisition failed before opening the output path.
+        raise
     except Exception:
         try:
             zip_output_path.unlink()
@@ -745,6 +785,7 @@ class PreparedMaterialArchive:
     package_by_directory: dict[str, dict[str, Any]]
     selected_material_id: str
 
+    @_lock_material_mutation
     def install(
         self, *, materials_dir: str | None = None,
         selected_display: dict[str, Any] | None = None,
@@ -760,6 +801,7 @@ class PreparedMaterialArchive:
         selected_material_id = self.selected_material_id
         imported_materials: list[dict[str, Any]] = []
         created_material_dirs: list[Path] = []
+        created_backing_files: list[Path] = []
         installed_packages: list[tuple[dict[str, Any], Path]] = []
         try:
             for staged_material_dir, publication_dir in zip(staged_material_dirs, self.publication_dirs, strict=True):
@@ -793,6 +835,7 @@ class PreparedMaterialArchive:
                     material_archive_path,
                     "Saved material archive is not valid UTF-8 JSON",
                 )
+                material_package._validate_archive_explicit_ids(archive_payload)
                 stage_a_params_path = material_files._resolve_stage_a_params_path(
                     staged_material_dir,
                     archive_payload,
@@ -822,10 +865,16 @@ class PreparedMaterialArchive:
                     target_root,
                     destination_name,
                 )
+                if "backing_snapshot" in archive_payload:
+                    from .measurement_store import import_backings
+                    created_backing_files.extend(import_backings(target_root, archive_payload))
+                elif archive_payload.get("backing_ref") is not None:
+                    from .measurement import BackingRef
+                    BackingRef.model_validate(archive_payload["backing_ref"])
                 destination_dir.parent.mkdir(parents=True, exist_ok=True)
                 # Prepared on this same filesystem, so readers see either no
                 # directory or the complete validated material, never half a copy.
-                publication_dir.replace(destination_dir)
+                material_access.publish_material(publication_dir, destination_dir)
                 created_material_dirs.append(destination_dir)
                 if package is not None:
                     if selected_material_id:
@@ -847,11 +896,19 @@ class PreparedMaterialArchive:
                 source="catalog" if selected_material_id else "package",
             )
             material_files._invalidate_material_library_cache(target_root)
-        except Exception:
+        except Exception as exc:
+            leftover: list[str] = []
+            for created_backing in reversed(created_backing_files):
+                try:
+                    created_backing.unlink(missing_ok=True)
+                except OSError:
+                    leftover.append(str(created_backing))
             for created_dir in reversed(created_material_dirs):
                 parent_dir = created_dir.parent
                 shutil.rmtree(created_dir, ignore_errors=True)
                 material_files._prune_empty_parents(parent_dir, target_root)
+            if leftover and hasattr(exc, "add_note"):
+                exc.add_note(f"Import rollback left backing files: {', '.join(leftover)}")
             raise
 
         return MaterialArchiveImportResult(imported_materials=imported_materials)
@@ -904,11 +961,13 @@ def prepare_material_archive(
             for raw_package in raw_packages:
                 if not isinstance(raw_package, dict):
                     raise ValueError("Material bundle manifest contains invalid package")
-                raw_material_id = str(raw_package.get("material_id") or "").strip()
-                raw_revision_id = str(raw_package.get("revision_id") or "").strip()
+                raw_material_id = raw_package.get("material_id")
+                raw_revision_id = raw_package.get("revision_id")
                 if selected_material_id:
                     if (
-                        raw_material_id != selected_material_id
+                        not isinstance(raw_material_id, str)
+                        or not isinstance(raw_revision_id, str)
+                        or raw_material_id != selected_material_id
                         or raw_revision_id != selected_revision_id
                     ):
                         continue
@@ -995,11 +1054,26 @@ def import_saved_stage_a_material_archives(
         archive_path, selected_material_id=selected_material_id,
         selected_revision_id=selected_revision_id, materials_dir=str(target_root),
     ) as prepared:
-        with material_sync._MaterialSyncRefreshFileLock(target_root):
-            return prepared.install(
-                materials_dir=materials_dir, selected_display=selected_display,
-                selected_channel=selected_channel, preserve_internal_paths=preserve_internal_paths,
-            )
+        return prepared.install(
+            materials_dir=str(target_root), selected_display=selected_display,
+            selected_channel=selected_channel, preserve_internal_paths=preserve_internal_paths,
+        )
+
+
+@contextmanager
+def material_import_transaction(imported_directory_names: list[str]) -> Iterator[None]:
+    """Keep a bulk import and its rollback isolated from other index writers."""
+    target_root = Path(material_files.MATERIALS_DIR)
+    with (
+        material_library_lock(target_root),
+        material_sync._restore_material_sync_index_on_error(target_root),
+    ):
+        try:
+            yield
+        except BaseException:
+            for name in reversed(imported_directory_names):
+                delete_saved_stage_a_material_archive(directory_name=name, materials_dir=str(target_root))
+            raise
 
 
 def list_saved_stage_a_material_archives(
@@ -1028,8 +1102,13 @@ def list_saved_stage_a_material_archives(
     snapshot = material_files._MaterialLibrarySnapshot()
     sync_metadata_by_directory = material_sync._material_sync_metadata_by_directory(target_root)
 
+    restricted: set[Path] = set()
+    directories = material_files.accessible_material_dirs(
+        target_root, indexed={Path(name) for name in sync_metadata_by_directory},
+        restricted=restricted, snapshot=snapshot,
+    )
     for material_dir in sorted(
-        material_files._discover_saved_material_dirs(target_root, snapshot=snapshot),
+        directories,
         key=lambda path: (snapshot.path_states.get(path) or (0,))[0],
         reverse=True,
     ):
@@ -1045,7 +1124,11 @@ def list_saved_stage_a_material_archives(
             )
             stage_path = material_dir / stage_name
             snapshot.path_states[stage_path] = material_files._material_library_path_state(stage_path)
-            load_material_params(directory_name, materials_dir=str(target_root))
+            load_material_params(
+                directory_name,
+                materials_dir=str(target_root),
+                sync_by_directory=sync_metadata_by_directory,
+            )
             item = _saved_material_library_item_from_archive(
                 target_root,
                 material_dir,
@@ -1062,6 +1145,24 @@ def list_saved_stage_a_material_archives(
         content_hash = material_package._local_material_content_hash(material_dir, archive_payload)
         if content_hash:
             item["content_hash"] = content_hash
+        local_display_raw = item.get("display")
+        if isinstance(local_display_raw, dict):
+            cleaned_local_display = dict(local_display_raw)
+            local_contributor = material_files.clean_contributor_name(
+                cleaned_local_display.get("contributor_name")
+            )
+            if local_contributor is None:
+                cleaned_local_display.pop("contributor_name", None)
+            else:
+                cleaned_local_display["contributor_name"] = local_contributor
+            local_author = material_files.clean_contributor_name(
+                cleaned_local_display.get("author")
+            )
+            if local_author is None:
+                cleaned_local_display.pop("author", None)
+            else:
+                cleaned_local_display["author"] = local_author
+            item["display"] = cleaned_local_display
         metadata = sync_metadata_by_directory.get(item["directory_name"])
         if metadata:
             indexed = dict(metadata)
@@ -1070,12 +1171,36 @@ def list_saved_stage_a_material_archives(
             item.update(indexed)
             # A locally renamed or recalibrated archive keeps its own display information.
             if display and content_hash and display_hash == content_hash:
-                local_display = item.get("display") or {}
-                item["display"] = {**local_display, **display}
+                local_display = dict(item.get("display") or {})
+                merged_display = {**local_display, **display}
+                sync_contributor = (
+                    material_files.clean_contributor_name(display.get("contributor_name"))
+                    or material_files.clean_contributor_name(display.get("author"))
+                    or material_files.clean_contributor_name(local_display.get("contributor_name"))
+                    or material_files.clean_contributor_name(local_display.get("author"))
+                )
+                if sync_contributor:
+                    merged_display["contributor_name"] = sync_contributor
+                else:
+                    merged_display.pop("contributor_name", None)
+                merged_author = (
+                    material_files.clean_contributor_name(display.get("author"))
+                    or material_files.clean_contributor_name(local_display.get("author"))
+                )
+                if merged_author is None:
+                    merged_display.pop("author", None)
+                else:
+                    merged_display["author"] = merged_author
                 local_swatches = local_display.get("preview_swatches")
                 if isinstance(local_swatches, dict) and local_swatches.get("source") == "measured":
-                    item["display"]["preview_swatches"] = local_swatches
+                    merged_display["preview_swatches"] = local_swatches
+                item["display"] = merged_display
+                if material_files.clean_contributor_name(item.get("contributor_name")) is None:
+                    item["contributor_name"] = sync_contributor
         items.append(item)
     material_registry_client._apply_official_registry_metadata(items)
-    material_files._store_material_library_cache(target_root, items, snapshot=snapshot)
+    if restricted:
+        material_sync._invalidate_material_sync_status_cache(target_root)
+    else:
+        material_files._store_material_library_cache(target_root, items, snapshot=snapshot)
     return items

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/generate.py (lines 2898-4438, 4529) @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/generate.py (large-format tiles) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// POST /generate-large-format and the private helpers it uses. Helpers defined before line 2898 are in
+// POST /generate-large-format and the private helpers it uses. The helpers it shares with /generate are in
 // generate.ts. Differences:
 // - Storage has no directories: tile PNGs, heightmap tiles and .npy tiles are storage files (`writeFile`) instead
 //   of mkstemp files in TEMP_DIR. The ZIP is written by `writeTileZip` and registered with a mkstemp-style name
@@ -13,10 +13,17 @@
 // - Tiles of the raster path are compute tasks (`converter.model`) that also stop when the client cancels its
 //   request. As in Python, where `pool.submit` is a coroutine, a tile starts only when it is awaited (tiles run
 //   one after another), so after a fatal failure the later tiles never start (`_discard_pending_awaitables`).
-import { CachedPreviewAnalysisError } from "../../../core/errors";
+import { CachedPreviewAnalysisError, CoreValidationError } from "../../../core/errors";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
 import { nativeFileExists } from "../../../core/native_reference";
-import { rasterizeSvg, parseSvgLengthToPx } from "../../../core/pipeline/processing_ops/svg_rasterizer";
+import { type NdArray, isNdArray } from "../../../core/ndarray";
+import { rasterizeCloisonneSvg } from "../../../core/cloisonne";
+import { type RasterMask, outlineWidths, rasterOutlineHoles } from "../../../core/outline_geometry";
+import {
+  SvgRasterBudgetError, parseSvgLengthToPx, rasterizeSvg,
+} from "../../../core/pipeline/processing_ops/svg_rasterizer";
+import { resolveLayerHeightMm } from "../../../core/print_layers";
+import type { FrameCrop, FrameSchedule } from "../../../core/raster_frame";
 import { loadRecipeOverrideMasks } from "../../../core/recipe_override_masks";
 import { TaskCancelled } from "../../../core/task_cancellation";
 import {
@@ -29,7 +36,7 @@ import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
   BadZipFile, EOFError, MemoryError, OSError, PyTypeError, RuntimeError, ValueError, isMemoryError,
 } from "../../../engine/errors";
-import { HTTPException } from "../../../engine/http";
+import { HTTPException, withCause } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import { fileExists, readFileBytes, writeFile } from "../../../engine/storage";
@@ -39,12 +46,14 @@ import { Image } from "../../../lib/pillow_image";
 import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
 import { encodePng } from "../../../lib/pillow_png";
 import { formatGeneral, pyBool, pyFloatValue, pyIntNumber, pyRound, pyRoundInt, pySplit, pyStr } from "../../../lib/py_builtins";
-import { readWipeTowerPlacementWarnings } from "../../../utils/bambu_3mf_writer";
+import type { ImageArray } from "../../../lib/types";
+import { readExportWarnings } from "../../../utils/bambu_3mf_writer";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
-import { toHttpException } from "../../errors";
+import { internalProcessingError, previewSessionExpired, toHttpException } from "../../errors";
 import { validateExportDeviceSelection } from "../../export_device_validation";
 import type { FileRegistry } from "../../file_registry";
-import { embedGeneratedProject, revisionBytes } from "../../project_export";
+import { getPreviewCacheFieldPath, isDict, isPreviewCacheArtifactRef } from "../../preview_cache_artifacts";
+import { embedProjectRevision, revisionBytes } from "../../project_export";
 import { type RecipeOverride, resolveRecipeOverrides } from "../../recipe_override_resolution";
 import {
   type ConvertGenerateRequest, LargeFormatGenerateRequest, ModelingMode, SVG_PIXELS_PER_MM_DEFAULT,
@@ -56,21 +65,26 @@ import { getLogger } from "../../structured_logging";
 import type { ModelWorkerResult } from "../../workers/converter_workers";
 import { type LargeFormatSvgNativeResult, mkstempName, writeTileZip } from "../../workers/converter_workers_extra";
 import {
-  BATCH_DOWNLOAD_TTL_SECONDS, LUT_DATA_UNAVAILABLE_DETAIL, SOURCE_IMAGE_UNAVAILABLE_DETAIL, handleCoreError,
-  imageToPngBytes, isRouterHandledError, resolveSessionDynamicMaterialSettings,
+  BATCH_DOWNLOAD_TTL_SECONDS, LUT_DATA_UNAVAILABLE_DETAIL, SOURCE_IMAGE_UNAVAILABLE_DETAIL,
+  applySvgPreviewRasterMode, handleCoreError, imageToPngBytes, isRouterHandledError,
+  resolveSessionDynamicMaterialSettings, resolveSessionMaterialBackingIndex,
   validateMaterialArchiveReliefMinimumHeight, validateSvgHoleCompensation, validateUniqueDynamicMaterialSelection,
 } from "./common";
+import { holdExportInputs } from "./export_inputs";
 import { requireMaterialSelection } from "./export_materials";
 import {
-  EXPORT_INPUT_ERRORS, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL, LARGE_FORMAT_GENERATION_FAILED_DETAIL,
+  EXPORT_INPUT_ERRORS, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL,
   LARGE_FORMAT_MODEL_SURFACE_UNSUPPORTED_DETAIL, LARGE_FORMAT_RECIPE_OVERRIDE_LOAD_FAILED_DETAIL,
-  assertEditorSnapshotCurrent, captureGenerationSnapshot, hasRequestedFridgeMagnetCavities, removeTempPath,
+  assertEditorSnapshotCurrent, captureGenerationSnapshot, failureLogMessage, hasRequestedFridgeMagnetCavities, removeTempPath,
   removeTempPaths, recordMaterialArchiveUsageSafe, requireHeightmapForRelief, requireLargeFormatCachedAnalysisSemantics,
-  requirePreviewCacheForGenerate, resolveEffectiveCachedLayerSettings, resolveSessionMaterialBackingIndex,
+  requirePreviewCacheForGenerate, resolveEffectiveCachedLayerSettings,
   resolveValidatedLargeFormatCachedAnalysisPaths, safeLog, serializeRecipeOverrideForWorker,
   shouldUseModelSurfaceOverlay, validateNativeVectorReliefCompatibility, prepareRecipeOverrideWorkerInputs,
+  withoutNulls,
 } from "./generate";
-import { buildGenerationWorkerParams } from "./generation_params";
+import { buildGenerationWorkerParams, sessionWireMapParams, validateTiledWireSource } from "./generation_params";
+import { tiledFrameSchedule } from "./relief";
+import { pinSessionWireMap } from "./wire_map_assets";
 
 export const router = new APIRouter();
 const log = getLogger("api.routers.converter.generate");
@@ -84,6 +98,12 @@ type LargeFormatResult = Record<string, unknown> & {
 };
 
 const DEFAULT_DYNAMIC_SETTINGS: DynamicSettings = [false, 5, 10, 0.5];
+/** config.MIN_PRINTABLE_ALPHA */
+const MIN_PRINTABLE_ALPHA = 10;
+/** Cap the one-time topology RGBA buffer at 64 MiB, before render scratch space. */
+const MAX_SVG_FALLBACK_TOPOLOGY_PIXELS = 16 * 1024 * 1024;
+
+const isExportInputError = (error: unknown) => EXPORT_INPUT_ERRORS.some((cls) => error instanceof cls);
 
 /** Wrapper combining session_id with large-format parameters. */
 export const LargeFormatBody = t.model("_LargeFormatBody", {
@@ -171,7 +191,7 @@ export function resolveLargeFormatDimensions(
   const ratioW = pyBool(cache.target_w) ? pyFloatValue(cache.target_w) : 0.0;
   const ratioH = pyBool(cache.target_h) ? pyFloatValue(cache.target_h) : 0.0;
   if (!Number.isFinite(ratioW) || !Number.isFinite(ratioH) || ratioW <= 0 || ratioH <= 0) {
-    throw new HTTPException(409, "Preview cache is missing valid aspect ratio data.");
+    throw previewSessionExpired("Preview cache is missing valid aspect ratio data.");
   }
   const aspectRatio = ratioW / ratioH;
   let requestedWidth = request.target_width_mm;
@@ -234,9 +254,7 @@ export function resolveLargeFormatSharedParams(
 ): Record<string, unknown> {
   let replacementRegions: unknown = pyBool(sessionData.replacement_regions) ? sessionData.replacement_regions : null;
   if (request.replacement_regions !== null) {
-    replacementRegions = request.replacement_regions.map((r) => ({
-      quantized_hex: r.quantized_hex, matched_hex: r.matched_hex, replacement_hex: r.replacement_hex,
-    }));
+    replacementRegions = request.replacement_regions.map(withoutNulls);
   }
   if (cachedAnalysisIsFinal) replacementRegions = null;
   let freeColorSet: unknown = pyBool(sessionData.free_color_set) ? sessionData.free_color_set : null;
@@ -265,6 +283,7 @@ export function resolveLargeFormatSharedParams(
   if (pyStr(sessionData.material_source || "lut") === "material_archive") {
     params.materials_dir = sessionData.project_materials_dir ?? null;
     params.material_source = "material_archive";
+    params.material_backing_material_dir_name = sessionData.material_backing_material_dir_name ?? null;
     params.selected_materials = sessionData.selected_materials || [];
     params.material_layer_count = sessionData.material_layer_count ?? null;
     params.material_layer_height_mm = sessionData.material_layer_height_mm ?? null;
@@ -281,24 +300,43 @@ export function resolveLargeFormatSourceBasename(sessionData: SessionData, image
   return normalizeLargeFormatSourceBasename(splitextStem(imagePath));
 }
 
-/** `_validated_large_format_axis_boundaries`: project every physical tile boundary onto source and cache grids. */
-export function validatedLargeFormatAxisBoundaries(
-  { totalMm, tileMm, sourcePixels, cachePixels }: {
-    totalMm: number; tileMm: number; sourcePixels: number; cachePixels: number;
-  },
-): [number[], number[]] {
-  const tileCount = resolveLargeFormatAxisCount(totalMm, tileMm);
-  const physicalBoundariesMm = Array.from({ length: tileCount + 1 }, (_, index) => Math.min(index * tileMm, totalMm));
-  const project = (pixelExtent: number) =>
-    physicalBoundariesMm.map((boundaryMm) => Math.min(pyRoundInt((boundaryMm * pixelExtent) / totalMm), pixelExtent));
-  const sourceBoundaries = project(sourcePixels);
-  const cacheBoundaries = project(cachePixels);
-  for (const boundaries of [sourceBoundaries, cacheBoundaries]) {
-    for (let i = 1; i < boundaries.length; i += 1) {
-      if (boundaries[i]! <= boundaries[i - 1]!) throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+/** The span of one tile on an axis, in mm and in pixels of the source image. */
+export type RasterTileSpan = readonly [startMm: number, endMm: number, startPx: number, endPx: number];
+
+/**
+ * `_raster_tile_axis`: physical spans and disjoint pixel intervals of the tiles. A tile without a pixel joins the next
+ * one. With 0 pixels (each tile is rendered on its own) the intervals are empty.
+ */
+export function rasterTileAxis(totalMm: number, tileMm: number, pixels: number): RasterTileSpan[] {
+  const count = resolveLargeFormatAxisCount(totalMm, tileMm);
+  const tiles: RasterTileSpan[] = [];
+  let startMm = 0.0;
+  let startPx = 0;
+  for (let index = 0; index < count; index += 1) {
+    let endMm = Math.min((index + 1) * tileMm, totalMm);
+    let endPx = pyRoundInt((endMm / totalMm) * pixels);
+    if (pixels && endPx === startPx) continue;
+    if (index + 1 === count || (pixels && endPx === pixels)) {
+      endMm = totalMm;
+      endPx = pixels;
+    }
+    tiles.push([startMm, endMm, startPx, endPx]);
+    startMm = endMm;
+    startPx = endPx;
+    if (endMm === totalMm) break;
+  }
+  return tiles;
+}
+
+/** `_cache_axis_boundaries`: the tile boundaries on the grid of the preview cache. */
+export function cacheAxisBoundaries(tiles: readonly RasterTileSpan[], totalMm: number, pixels: number): number[] {
+  const boundaries = [0, ...tiles.map(([, end]) => pyRoundInt((end / totalMm) * pixels))];
+  for (let index = 1; index < boundaries.length; index += 1) {
+    if (boundaries[index]! <= boundaries[index - 1]!) {
+      throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
     }
   }
-  return [sourceBoundaries, cacheBoundaries];
+  return boundaries;
 }
 
 // ---------------------------------------------------------------- native SVG
@@ -317,6 +355,7 @@ interface GenerateCommon {
   tileHeightMm: number;
   request: LargeFormatRequest;
   sessionData: SessionData;
+  projectRevision: Blob | null;
   sid: string;
   store: SessionStore;
   registry: FileRegistry;
@@ -327,13 +366,13 @@ interface GenerateCommon {
 
 /** Embed the project revision and register the ZIP; on failure, the ZIP is removed (as Python's callers do). */
 async function registerZip(
-  zipPath: string, request: LargeFormatRequest, registry: FileRegistry, sid: string,
+  zipPath: string, projectRevision: Blob | null, registry: FileRegistry, sid: string,
 ): Promise<string> {
   let path = zipPath;
   let registered = false;
   try {
     try {
-      path = await embedGeneratedProject(path, request.project_revision_file_id, registry);
+      path = await embedProjectRevision(path, projectRevision);
       const downloadId = await registry.registerPath(crypto.randomUUID(), path, mkstempName(".zip"), {
         ttlSeconds: BATCH_DOWNLOAD_TTL_SECONDS,
       });
@@ -345,7 +384,7 @@ async function registerZip(
         sessionId: sid, failureKind: "zip_registration", errorType: errorName(error), errorMessage: errorMessage(error),
         artifactRole: "download_zip", path,
       });
-      throw new HTTPException(500, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+      throw withCause(toHttpException(error, "large_format"), error);
     }
   } finally {
     if (!registered) await removeTempPath(path);
@@ -358,7 +397,7 @@ async function generateLargeFormatSvgNative(
 ): Promise<LargeFormatResult> {
   const {
     lutPath, sourceBasename, recipeOverrides, recipeOverrideMasksPath, materialMatrixPath, matchedRgbPath = null,
-    maskSolidPath = null, totalWidthMm, totalHeightMm, tileWidthMm, tileHeightMm, request, sessionData, sid,
+    maskSolidPath = null, totalWidthMm, totalHeightMm, tileWidthMm, tileHeightMm, request, sessionData, projectRevision, sid,
     registry, signal, dynamicMaterialSettings = DEFAULT_DYNAMIC_SETTINGS, warnings = null,
   } = common;
   const sharedParams = resolveLargeFormatSharedParams(
@@ -397,12 +436,12 @@ async function generateLargeFormatSvgNative(
       await removeTempPath(nativeHeightmapPath);
     }
   } catch (error) {
-    if (EXPORT_INPUT_ERRORS.some((cls) => error instanceof cls)) throw toHttpException(error, "large-format 3MF inputs");
+    if (isExportInputError(error)) throw toHttpException(error, "large-format 3MF inputs");
     if (error instanceof CachedPreviewAnalysisError) {
       logLargeFormatFailure({
         sessionId: sid, failureKind: "cached_analysis", errorType: errorName(error), errorMessage: errorMessage(error),
       });
-      throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+      throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
     }
     if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
       handleCoreError(error, "large-format SVG generation");
@@ -412,17 +451,17 @@ async function generateLargeFormatSvgNative(
         sessionId: sid, failureKind: "svg_native_worker_pool_broken", errorType: errorName(error),
         errorMessage: errorMessage(error),
       });
-      throw new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+      throw withCause(toHttpException(error, "large_format"), error);
     }
     if (isRouterHandledError(error)) {
       logLargeFormatFailure({
         sessionId: sid, failureKind: "svg_native_worker", errorType: errorName(error), errorMessage: errorMessage(error),
       });
-      throw new HTTPException(500, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+      throw withCause(internalProcessingError("large_format"), error);
     }
     throw error;
   }
-  const downloadId = await registerZip(result.zip_path, request, registry, sid);
+  const downloadId = await registerZip(result.zip_path, projectRevision, registry, sid);
   return {
     status: "ok",
     message: `Generated ${result.tile_count}/${result.grid_cols * result.grid_rows} tiles ` +
@@ -440,18 +479,27 @@ async function generateLargeFormatSvgNative(
 /** `f"{value:.12g}"` */
 const g12 = (value: number): string => formatGeneral(value, 12);
 
+export interface SvgFallbackWindow {
+  svgPath: string;
+  totalWidthMm: number;
+  totalHeightMm: number;
+  x0Mm: number;
+  y0Mm: number;
+  x1Mm: number;
+  y1Mm: number;
+  pixelsPerMm: number;
+}
+
 /**
- * `_rasterize_svg_fallback_tile`: rasterize one SVG fallback tile without allocating a full canvas. The original
+ * `_rasterize_svg_fallback_window`: render a window of the SVG canvas without cropping it to its content. The original
  * document stays a nested viewport (keeping its viewBox and percentage layout); the outer viewport only clips the
- * output window. Returns the storage path of the tile PNG.
+ * output window. With `maxTotalPixels`, a larger window throws SvgRasterBudgetError.
  */
-export async function rasterizeSvgFallbackTile(
-  { svgPath, totalWidthMm, totalHeightMm, x0Mm, y0Mm, x1Mm, y1Mm, pixelsPerMm }: {
-    svgPath: string; totalWidthMm: number; totalHeightMm: number; x0Mm: number; y0Mm: number; x1Mm: number;
-    y1Mm: number; pixelsPerMm: number;
-  },
-): Promise<string> {
-  await Promise.all([initElementTree(), initImageCodec()]);
+export async function rasterizeSvgFallbackWindow(
+  { svgPath, totalWidthMm, totalHeightMm, x0Mm, y0Mm, x1Mm, y1Mm, pixelsPerMm }: SvgFallbackWindow,
+  { maxTotalPixels = null }: { maxTotalPixels?: number | null } = {},
+): Promise<ImageArray> {
+  await initElementTree();
   const sourceRoot = parseElementTree(await readFileBytes(svgPath));
 
   let viewportWidth = parseSvgLengthToPx(sourceRoot.attrib.get("width"));
@@ -504,12 +552,49 @@ export async function rasterizeSvgFallbackTile(
 
   const tileSvgPath = await writeFile(writeElementTree(outerRoot, 3), ".svg");
   try {
-    const rgba = await rasterizeSvg(tileSvgPath, Math.max(x1Mm - x0Mm, 1e-9), pixelsPerMm, {
-      cropToContent: false, _minQualityPx: 1, _cacheResult: false,
+    return await rasterizeSvg(tileSvgPath, Math.max(x1Mm - x0Mm, 1e-9), pixelsPerMm, {
+      cropToContent: false, antiAlias: false, _minQualityPx: 1, _cacheResult: false,
+      _maxTotalPixels: maxTotalPixels, _strictTargetBudget: maxTotalPixels !== null,
     });
-    return await writeFile(encodePng(Image.fromArray(rgba)), ".png");
   } finally {
     await removeTempPath(tileSvgPath);
+  }
+}
+
+/** `_rasterize_svg_fallback_tile`: one tile as a PNG file, without allocating the full canvas. */
+export async function rasterizeSvgFallbackTile(window: SvgFallbackWindow): Promise<string> {
+  await initImageCodec();
+  return writeFile(encodePng(Image.fromArray(await rasterizeSvgFallbackWindow(window))), ".png");
+}
+
+/** The printable pixels of an RGBA image. */
+function printableMask({ data, width, height }: ImageArray): RasterMask {
+  const mask = new Uint8Array(width * height);
+  for (let pixel = 0; pixel < mask.length; pixel += 1) mask[pixel] = data[4 * pixel + 3]! >= MIN_PRINTABLE_ALPHA ? 1 : 0;
+  return { data: mask, height, width };
+}
+
+const maskArray = ({ data, height, width }: RasterMask): NpyArray =>
+  ({ dtype: "bool", shape: [height, width], data }) as NpyArray;
+
+/** A boolean array as a mask of 0 and 1. */
+const rasterMaskOf = (array: NpyArray): RasterMask =>
+  ({ data: asBoolMask(array), height: array.shape[0]!, width: array.shape[1]! });
+
+/** The full SVG fallback canvas, on which the enclosed background is found. */
+async function rasterizeSvgTopology(window: SvgFallbackWindow): Promise<ImageArray> {
+  try {
+    return await rasterizeSvgFallbackWindow(window, { maxTotalPixels: MAX_SVG_FALLBACK_TOPOLOGY_PIXELS });
+  } catch (error) {
+    if (!(error instanceof SvgRasterBudgetError)) throw error;
+    throw withCause(new HTTPException(422, {
+      code: "svg_fallback_outline_canvas_too_large",
+      message: "SVG 位图回退的整幅画布过大，无法保留描边拓扑。" +
+        "请降低 SVG 像素密度或关闭内外描边。 / " +
+        "The full SVG fallback canvas is too large to preserve outline topology. " +
+        "Lower the SVG pixel density or disable outlines.",
+      recoverable: true,
+    }), error);
   }
 }
 
@@ -525,7 +610,7 @@ async function generateLargeFormatRaster(
 ): Promise<LargeFormatResult> {
   const {
     lutPath, sourceBasename, recipeOverrides, recipeOverrideMasksPath, materialMatrixPath, matchedRgbPath = null,
-    maskSolidPath = null, totalWidthMm, totalHeightMm, tileWidthMm, tileHeightMm, request, sessionData, sid,
+    maskSolidPath = null, totalWidthMm, totalHeightMm, tileWidthMm, tileHeightMm, request, sessionData, projectRevision, sid,
     registry, signal, dynamicMaterialSettings = DEFAULT_DYNAMIC_SETTINGS, warnings = null,
   } = common;
   await initImageCodec();
@@ -537,8 +622,18 @@ async function generateLargeFormatRaster(
       // Match the transparency-cropped canvas used by the raster preview.
       let density = SVG_PIXELS_PER_MM_DEFAULT;
       if (request.modeling_mode === ModelingMode.HIGH_FIDELITY) density = normalizeSvgPixelsPerMm(request.svg_pixels_per_mm);
-      const rgba = await rasterizeSvg(imagePath, totalWidthMm, density, { _cacheResult: false });
-      fullImg = Image.fromArray(rgba);
+      if (request.enable_cloisonne) {
+        try {
+          fullImg = Image.fromArray(await rasterizeCloisonneSvg(imagePath, totalWidthMm, density));
+        } catch (error) {
+          if (error instanceof CoreValidationError) throw toHttpException(error, "large-format SVG");
+          throw error;
+        }
+      } else {
+        fullImg = Image.fromArray(await rasterizeSvg(imagePath, totalWidthMm, density, {
+          antiAlias: false, _cacheResult: false,
+        }));
+      }
     } else {
       fullImg = (await openImageAsync(await readFileBytes(imagePath))).copy();
     }
@@ -565,10 +660,10 @@ async function generateLargeFormatRaster(
   const cachedAnalysisRequested = matchedRgbPath !== null || maskSolidPath !== null || quantizedImagePath !== null;
   const dynamicCachedAnalysisRequested = cachedAnalysisRequested && dynamicMaterialSettings[0];
   if (cachedAnalysisRequested && !(matchedRgbPath !== null && maskSolidPath !== null && materialMatrixPath !== null)) {
-    throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+    throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
   }
   if (dynamicCachedAnalysisRequested && quantizedImagePath === null) {
-    throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+    throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
   }
 
   if (materialMatrixPath !== null) {
@@ -603,8 +698,7 @@ async function generateLargeFormatRaster(
         sessionId: sid, failureKind: cachedAnalysisRequested ? "cached_analysis" : "recipe_override_matrix",
         errorType: errorName(error), errorMessage: errorMessage(error), artifactRole: loadingRole, path: loadingPath,
       });
-      throw new HTTPException(
-        cachedAnalysisRequested ? 409 : 500,
+      throw previewSessionExpired(
         cachedAnalysisRequested ? LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL : LARGE_FORMAT_RECIPE_OVERRIDE_LOAD_FAILED_DETAIL,
       );
     }
@@ -629,9 +723,9 @@ async function generateLargeFormatRaster(
         (!dynamicCachedAnalysisRequested || (
           material.dtype === "int32" && material.shape[2] === dynamicMaterialSettings[2]
         ));
-      if (!cachedAnalysisValid) throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+      if (!cachedAnalysisValid) throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
     } else if (material === null || material.shape.length !== 3) {
-      throw new HTTPException(500, "Large-format recipe override matrix must be 3-dimensional");
+      throw previewSessionExpired("Large-format recipe override matrix must be 3-dimensional");
     }
     fullMatchedRgb = matchedRgb;
     fullMaskSolid = maskSolid;
@@ -669,25 +763,10 @@ async function generateLargeFormatRaster(
         sessionId: sid, failureKind: "recipe_override_masks", errorType: errorName(error),
         errorMessage: errorMessage(error), artifactRole: "recipe_override_masks", path: recipeOverrideMasksPath,
       });
-      throw new HTTPException(500, LARGE_FORMAT_RECIPE_OVERRIDE_LOAD_FAILED_DETAIL);
+      throw previewSessionExpired(LARGE_FORMAT_RECIPE_OVERRIDE_LOAD_FAILED_DETAIL);
     }
   }
 
-  const pxPerMmX = pxW ? pxW / totalWidthMm : 0.0;
-  const pxPerMmY = pxH ? pxH / totalHeightMm : 0.0;
-  const [cols, rows] = resolveLargeFormatGridShape({ totalWidthMm, totalHeightMm, tileWidthMm, tileHeightMm });
-  let sourceXBoundaries: number[] | null = null;
-  let sourceYBoundaries: number[] | null = null;
-  let cacheXBoundaries: number[] | null = null;
-  let cacheYBoundaries: number[] | null = null;
-  if (cachedAnalysisRequested) {
-    [sourceXBoundaries, cacheXBoundaries] = validatedLargeFormatAxisBoundaries({
-      totalMm: totalWidthMm, tileMm: tileWidthMm, sourcePixels: pxW, cachePixels: spatialTargetW,
-    });
-    [sourceYBoundaries, cacheYBoundaries] = validatedLargeFormatAxisBoundaries({
-      totalMm: totalHeightMm, tileMm: tileHeightMm, sourcePixels: pxH, cachePixels: spatialTargetH,
-    });
-  }
   const sharedParams = resolveLargeFormatSharedParams(
     sessionData, request, resolveReliefGlobalMaxHeight(sessionData, request), {
       dynamicMaterialSettings, recipeOverrides, recipeOverrideMasksPath: null, matchedRgbPath: null,
@@ -698,12 +777,25 @@ async function generateLargeFormatRaster(
     },
   );
   sharedParams.reuse_preview_analysis = false;
+  if (request.enable_cloisonne) {
+    // Keep a named floor on every tile, including flat palette enamel.
+    if (!request.separate_backing) sharedParams.outline_through_backing = true;
+    sharedParams.separate_backing = true;
+  }
   if (
-    (svgFallbackPath !== null || (imagePath !== null && imagePath.toLowerCase().endsWith(".png"))) &&
+    (request.enable_cloisonne || svgFallbackPath !== null || (imagePath !== null && imagePath.toLowerCase().endsWith(".png"))) &&
     sharedParams.modeling_mode === ModelingMode.VECTOR
   ) {
     sharedParams.modeling_mode = ModelingMode.HIGH_FIDELITY;
   }
+  const [outerWidth, innerWidth] = outlineWidths(sharedParams);
+  // Outlines of equal width need only the neighbours of a tile, not the enclosed background of the whole image.
+  const useSvgOutlineHalos = svgFallbackPath !== null && outerWidth > 0 && outerWidth === innerWidth;
+  const customWireParams = await sessionWireMapParams(request, sessionData);
+  const svgWindow = {
+    svgPath: svgFallbackPath ?? "", totalWidthMm, totalHeightMm,
+    pixelsPerMm: pyFloatValue(request.svg_pixels_per_mm ?? SVG_PIXELS_PER_MM_DEFAULT),
+  };
   const hmGray: NpyArray | null =
     request.enable_relief && (request.height_mode || "color") === "heightmap"
       ? (sessionData.heightmap_grayscale ?? null) : null;
@@ -714,97 +806,131 @@ async function generateLargeFormatRaster(
     return path;
   };
   try {
+    let topologyImage: Image | null = null;
+    let frameSource: string | null = null;
+    let holesPath: string | null = null;
+    let frameSchedule: FrameSchedule | null = null;
+    if (outerWidth || innerWidth) {
+      const cache: Cache = isDict(sessionData.preview_cache) ? sessionData.preview_cache : {};
+      frameSchedule = await tiledFrameSchedule(cache, request, hmGray as NdArray | null, resolveLayerHeightMm(sharedParams));
+      let frameMask: RasterMask | null = null;
+      if (svgFallbackPath !== null) {
+        if (!useSvgOutlineHalos) {
+          // The tiles and the enclosed background must come from the same pixels.
+          const rgba = await rasterizeSvgTopology({ ...svgWindow, x0Mm: 0.0, y0Mm: 0.0, x1Mm: totalWidthMm, y1Mm: totalHeightMm });
+          frameMask = printableMask(rgba);
+          topologyImage = Image.fromArray(rgba);
+          [pxW, pxH] = topologyImage.size;
+        }
+      } else {
+        frameSource = maskSolidPath ??
+          (isPreviewCacheArtifactRef(cache) ? getPreviewCacheFieldPath(cache, "mask_solid") : null);
+        if (frameSource !== null) {
+          if (outerWidth !== innerWidth) {
+            const loaded = npLoad(await readFileBytes(frameSource));
+            if (loaded instanceof NpzFile) throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+            frameMask = rasterMaskOf(loaded);
+          }
+        } else if (isNdArray(cache.mask_solid)) {
+          frameMask = rasterMaskOf(cache.mask_solid as NpyArray);
+        } else {
+          frameMask = printableMask((fullImg!.mode === "RGBA" ? fullImg! : fullImg!.convert("RGBA")).toUint8Array());
+        }
+      }
+      if (frameMask !== null) {
+        frameSource ??= await savedNpy(maskArray(frameMask));
+        if (outerWidth !== innerWidth) {
+          holesPath = await savedNpy(maskArray({ ...frameMask, data: rasterOutlineHoles(frameMask) }));
+        }
+      }
+    }
+    const xTiles = rasterTileAxis(totalWidthMm, tileWidthMm, pxW);
+    const yTiles = rasterTileAxis(totalHeightMm, tileHeightMm, pxH);
+    const [cols, rows] = [xTiles.length, yTiles.length];
+    let cacheXBoundaries: number[] = [];
+    let cacheYBoundaries: number[] = [];
+    if (fullMaterialMatrix !== null) {
+      cacheXBoundaries = cacheAxisBoundaries(xTiles, totalWidthMm, spatialTargetW);
+      cacheYBoundaries = cacheAxisBoundaries(yTiles, totalHeightMm, spatialTargetH);
+    }
+
     // `pool.submit(...)` is a coroutine in Python: a tile is queued only when it is awaited, so tiles run one
     // after another and `_discard_pending_awaitables` closes the ones never started. Each entry starts its task.
     const futures: (() => Promise<ModelWorkerResult>)[] = [];
     const tileLabels: string[] = [];
     const tileIds: string[] = [];
     {
-      for (let r = 0; r < rows; r += 1) {
-        for (let c = 0; c < cols; c += 1) {
-          const x0Mm = c * tileWidthMm;
-          const y0Mm = r * tileHeightMm;
-          const x1Mm = Math.min(x0Mm + tileWidthMm, totalWidthMm);
-          const y1Mm = Math.min(y0Mm + tileHeightMm, totalHeightMm);
-          const curTileW = x1Mm - x0Mm;
-
+      for (const [r, [y0Mm, y1Mm, sourcePxY0, sourcePxY1]] of yTiles.entries()) {
+        for (const [c, [x0Mm, x1Mm, sourcePxX0, sourcePxX1]] of xTiles.entries()) {
           let tilePath: string;
-          let sourcePxX0 = 0;
-          let sourcePxX1 = 0;
-          let sourcePxY0 = 0;
-          let sourcePxY1 = 0;
-          if (svgFallbackPath !== null) {
-            tilePath = await rasterizeSvgFallbackTile({
-              svgPath: svgFallbackPath, totalWidthMm, totalHeightMm, x0Mm, y0Mm, x1Mm, y1Mm,
-              pixelsPerMm: pyFloatValue(request.svg_pixels_per_mm ?? SVG_PIXELS_PER_MM_DEFAULT),
-            });
-            routeLocalCleanupPaths.add(tilePath);
-          } else if (sourceXBoundaries !== null) {
-            sourcePxX0 = sourceXBoundaries[c]!;
-            sourcePxX1 = sourceXBoundaries[c + 1]!;
+          const sourceImg = topologyImage ?? fullImg;
+          if (sourceImg !== null) {
+            const tileImg = sourceImg.crop([sourcePxX0, sourcePxY0, sourcePxX1, sourcePxY1]);
+            tilePath = await writeFile(encodePng(tileImg), ".png");
           } else {
-            sourcePxX0 = pyRoundInt(x0Mm * pxPerMmX);
-            sourcePxX1 = Math.min(pyRoundInt(x1Mm * pxPerMmX), pxW);
+            tilePath = await rasterizeSvgFallbackTile({ ...svgWindow, x0Mm, y0Mm, x1Mm, y1Mm });
           }
-          if (sourceYBoundaries !== null) {
-            sourcePxY0 = sourceYBoundaries[r]!;
-            sourcePxY1 = sourceYBoundaries[r + 1]!;
-          } else {
-            sourcePxY0 = pyRoundInt(y0Mm * pxPerMmY);
-            sourcePxY1 = Math.min(pyRoundInt(y1Mm * pxPerMmY), pxH);
-          }
+          routeLocalCleanupPaths.add(tilePath);
 
-          let heightmapPxX0 = 0;
-          let heightmapPxX1 = 0;
-          let heightmapPxY0 = 0;
-          let heightmapPxY1 = 0;
+          const tileParams: Record<string, unknown> = {
+            ...sharedParams, target_width_mm: x1Mm - x0Mm, target_height_mm: y1Mm - y0Mm,
+          };
+          const bounds: [number, number, number, number] = [
+            x0Mm / totalWidthMm, y0Mm / totalHeightMm, x1Mm / totalWidthMm, y1Mm / totalHeightMm,
+          ];
+          if (frameSource !== null || useSvgOutlineHalos) {
+            let framePath = frameSource;
+            let frameBounds = bounds;
+            if (useSvgOutlineHalos) {
+              const margin = outerWidth + 1;
+              const [left, top] = [Math.max(0.0, x0Mm - margin), Math.max(0.0, y0Mm - margin)];
+              const right = Math.min(totalWidthMm, x1Mm + margin);
+              const bottom = Math.min(totalHeightMm, y1Mm + margin);
+              framePath = await savedNpy(maskArray(printableMask(await rasterizeSvgFallbackWindow({
+                ...svgWindow, x0Mm: left, y0Mm: top, x1Mm: right, y1Mm: bottom,
+              }))));
+              frameBounds = [
+                (x0Mm - left) / (right - left), (y0Mm - top) / (bottom - top),
+                (x1Mm - left) / (right - left), (y1Mm - top) / (bottom - top),
+              ];
+            }
+            tileParams.frame_crop = {
+              path: framePath!,
+              holes_path: holesPath,
+              bounds: frameBounds,
+              label: `R${r + 1}C${c + 1}`,
+              schedule: frameSchedule,
+              exterior: [c === 0, r === 0, c + 1 === cols, r + 1 === rows],
+              ...(topologyImage !== null
+                ? { pixel_bounds: [sourcePxX0, sourcePxY0, sourcePxX1, sourcePxY1] as const } : {}),
+            } satisfies FrameCrop;
+          }
+          if (customWireParams.cloisonne_wire_map_path !== undefined) {
+            Object.assign(tileParams, customWireParams, { cloisonne_tiled_export: true, cloisonne_wire_map_box: bounds });
+          }
           if (hmGray !== null) {
             const [hmHeight, hmWidth] = hmGray.shape as [number, number];
-            heightmapPxX0 = Math.max(0, Math.min(hmWidth, pyRoundInt((x0Mm * hmWidth) / totalWidthMm)));
-            heightmapPxX1 = Math.max(heightmapPxX0, Math.min(hmWidth, pyRoundInt((x1Mm * hmWidth) / totalWidthMm)));
-            heightmapPxY0 = Math.max(0, Math.min(hmHeight, pyRoundInt((y0Mm * hmHeight) / totalHeightMm)));
-            heightmapPxY1 = Math.max(heightmapPxY0, Math.min(hmHeight, pyRoundInt((y1Mm * hmHeight) / totalHeightMm)));
-          }
-
-          if (svgFallbackPath === null) {
-            if (fullImg === null) throw new RuntimeError("Large-format raster source image is unavailable");
-            const tileImg = fullImg.crop([sourcePxX0, sourcePxY0, sourcePxX1, sourcePxY1]);
-            tilePath = await writeFile(encodePng(tileImg), ".png");
-            routeLocalCleanupPaths.add(tilePath);
-          }
-
-          const tileParams: Record<string, unknown> = { ...sharedParams, target_width_mm: curTileW };
-          if (hmGray !== null) {
-            const hmTile = sliceRows(hmGray, heightmapPxY0, heightmapPxY1, heightmapPxX0, heightmapPxX1);
-            const hmTilePath = await writeFile(await imageToPngBytes(hmTile), ".png");
+            // A tile always has at least one pixel of the height map.
+            const interval = (startMm: number, endMm: number, totalMm: number, pixels: number): [number, number] => {
+              const start = Math.max(0, Math.min(pixels - 1, pyRoundInt((startMm * pixels) / totalMm)));
+              return [start, Math.max(start + 1, Math.min(pixels, pyRoundInt((endMm * pixels) / totalMm)))];
+            };
+            const [hmX0, hmX1] = interval(x0Mm, x1Mm, totalWidthMm, hmWidth);
+            const [hmY0, hmY1] = interval(y0Mm, y1Mm, totalHeightMm, hmHeight);
+            const hmTilePath = await writeFile(await imageToPngBytes(sliceRows(hmGray, hmY0, hmY1, hmX0, hmX1)), ".png");
             routeLocalCleanupPaths.add(hmTilePath);
             tileParams.heightmap_path = hmTilePath;
           }
-          if (fullMaterialMatrix !== null && spatialTargetW > 0 && spatialTargetH > 0) {
-            let spatialX0: number;
-            let spatialX1: number;
-            let spatialY0: number;
-            let spatialY1: number;
-            if (cacheXBoundaries !== null) {
-              spatialX0 = cacheXBoundaries[c]!;
-              spatialX1 = cacheXBoundaries[c + 1]!;
-            } else {
-              spatialX0 = pyRoundInt(x0Mm * (spatialTargetW / totalWidthMm));
-              spatialX1 = Math.min(pyRoundInt(x1Mm * (spatialTargetW / totalWidthMm)), spatialTargetW);
-            }
-            if (cacheYBoundaries !== null) {
-              spatialY0 = cacheYBoundaries[r]!;
-              spatialY1 = cacheYBoundaries[r + 1]!;
-            } else {
-              spatialY0 = pyRoundInt(y0Mm * (spatialTargetH / totalHeightMm));
-              spatialY1 = Math.min(pyRoundInt(y1Mm * (spatialTargetH / totalHeightMm)), spatialTargetH);
-            }
+          if (fullMaterialMatrix !== null) {
+            const [spatialX0, spatialX1] = [cacheXBoundaries[c]!, cacheXBoundaries[c + 1]!];
+            const [spatialY0, spatialY1] = [cacheYBoundaries[r]!, cacheYBoundaries[r + 1]!];
             const crop = <T extends NpyArray>(array: T) => sliceRows(array, spatialY0, spatialY1, spatialX0, spatialX1);
             tileParams.material_matrix_path = await savedNpy(crop(fullMaterialMatrix));
             tileParams.recipe_override_masks_path = null;
             if (finalMaterialMatrixIsAuthoritative && !cachedAnalysisRequested && fullAuthoritativeMaterialMask !== null) {
-              const mask = { dtype: "bool", shape: [spatialTargetH, spatialTargetW], data: fullAuthoritativeMaterialMask };
-              tileParams.final_material_matrix_authority_mask_path = await savedNpy(crop(mask as NpyArray));
+              tileParams.final_material_matrix_authority_mask_path = await savedNpy(crop(maskArray({
+                data: fullAuthoritativeMaterialMask, height: spatialTargetH, width: spatialTargetW,
+              })));
             }
             if (fullMatchedRgb !== null && fullMaskSolid !== null) {
               tileParams.matched_rgb_path = await savedNpy(crop(fullMatchedRgb));
@@ -817,7 +943,7 @@ async function generateLargeFormatRaster(
           const tileId = `R${r + 1}C${c + 1}`;
           tileLabels.push(formatLargeFormatTileLabel({ sourceBasename, tileLabel: tileId }));
           tileIds.push(tileId);
-          const payload = { image_path: tilePath!, lut_path: lutPath, params: tileParams };
+          const payload = { image_path: tilePath, lut_path: lutPath, params: tileParams };
           futures.push(() => workerPool.submit("converter.model", payload, { signal }));
         }
       }
@@ -833,7 +959,7 @@ async function generateLargeFormatRaster(
         if (tp && (await pathExists(tp))) {
           successfulPaths.push([label, tp]);
           cleanupPaths.add(tp);
-          for (const warningCode of await readWipeTowerPlacementWarnings(tp)) {
+          for (const warningCode of await readExportWarnings(tp)) {
             if (!tileWarnings.includes(warningCode)) tileWarnings.push(warningCode);
           }
         } else {
@@ -843,13 +969,11 @@ async function generateLargeFormatRaster(
       } catch (error) {
         // A fatal error leaves the later tiles unstarted (_discard_pending_awaitables).
         if (error instanceof MemoryError || isMemoryError(error)) throw error;
-        if (error instanceof BrokenProcessPool) throw new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+        if (error instanceof BrokenProcessPool) throw withCause(toHttpException(error, "large_format"), error);
         if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
           handleCoreError(error, "large-format tile generation");
         }
-        if (EXPORT_INPUT_ERRORS.some((cls) => error instanceof cls)) {
-          throw toHttpException(error, "large-format tile inputs");
-        }
+        if (isExportInputError(error)) throw toHttpException(error, "large-format tile inputs");
         if (isRouterHandledError(error)) {
           failedTiles.push(tileIds[futureIndex]!);
           errors.push(`${label}: ${error.message}`);
@@ -867,13 +991,13 @@ async function generateLargeFormatRaster(
           });
         }
       }
-      throw new HTTPException(500, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+      throw internalProcessingError("large_format");
     }
 
     zipPath = await writeTileZip(successfulPaths);
     const writtenZip = zipPath;
     zipPath = null; // registerZip removes the ZIP when registration fails.
-    const downloadId = await registerZip(writtenZip, request, registry, sid);
+    const downloadId = await registerZip(writtenZip, projectRevision, registry, sid);
     zipReady = true;
 
     let msg = `Generated ${successfulPaths.length}/${cols * rows} tiles (${cols}×${rows})`;
@@ -905,22 +1029,31 @@ const DYNAMIC_NATIVE_REQUIRED_DETAIL =
 /** Split image into tiles, generate a 3MF per tile, and package into ZIP. */
 router.post(
   "/generate-large-format", { body: LargeFormatBody, response: LargeFormatGenerateResponse },
-  async ({ body, request: httpRequest }) => convertGenerateLargeFormat(body, httpRequest.signal),
+  async ({ body, request: httpRequest }) => {
+    const releases: (() => void)[] = [];
+    try {
+      return await convertGenerateLargeFormat(body, httpRequest.signal, releases);
+    } finally {
+      for (const release of releases) release();
+    }
+  },
 );
 
+/** `releases` gets the functions that end the protection of the input files. */
 async function convertGenerateLargeFormat(
-  body: t.Infer<typeof LargeFormatBody>, signal: AbortSignal,
+  body: t.Infer<typeof LargeFormatBody>, signal: AbortSignal, releases: (() => void)[],
 ): Promise<LargeFormatGenerateResponse> {
   const store = sessionStore;
   const registry = fileRegistry;
   const lf = body.params;
   let request = lf.params as LargeFormatRequest;
+  validateTiledWireSource(request);
   if (request.add_loop) {
     throw new HTTPException(422,
       "大画幅分块模式下不支持挂件环。请关闭挂件环后再生成。 / " +
       "Large-format tiling does not support keychain loops. Turn off the keychain loop and generate again.");
   }
-  await revisionBytes(request.project_revision_file_id, registry);
+  const projectRevision = await revisionBytes(request.project_revision_file_id, registry);
   // 1. Session validation and immutable input snapshot.
   const [sessionData, committedContentRevision, committedSelectionRevision] = await captureGenerationSnapshot(
     store, body.session_id, {
@@ -931,17 +1064,21 @@ async function convertGenerateLargeFormat(
         "refresh the editor state and try again.",
     },
   );
+  const wireMap = await pinSessionWireMap(request, store, body.session_id);
+  releases.push(wireMap.release);
+  Object.assign(sessionData, wireMap.params);
   if (shouldUseModelSurfaceOverlay(sessionData)) {
     // Tiles are cut from flat artwork, so the uploaded model would be lost.
     throw new HTTPException(422, LARGE_FORMAT_MODEL_SURFACE_UNSUPPORTED_DETAIL);
   }
   const [cache, cacheRef] = requirePreviewCacheForGenerate(sessionData);
+  request = applySvgPreviewRasterMode(request, sessionData, cache);
   await validateExportDeviceSelection({
     printerId: request.printer_id, slicer: request.slicer, nozzleSize: request.nozzle_size,
     deviceProfileId: request.device_profile_id, buildPlateId: request.build_plate_id,
     custom3mfTemplateId: request.custom_3mf_template_id, supportsCustomTemplate: true,
   });
-  validateNativeVectorReliefCompatibility(request);
+  validateNativeVectorReliefCompatibility(request, sessionData.material_source ?? "lut");
   await requireMaterialSelection(request, sessionData);
 
   if (hasRequestedFridgeMagnetCavities(request)) {
@@ -951,13 +1088,13 @@ async function convertGenerateLargeFormat(
   const imagePath: string | null = sessionData.image_path ?? null;
   let lutPath: string | null = sessionData.lut_path ?? null;
   const sessionMaterialSource: string = sessionData.material_source ?? "lut";
-  if (!imagePath || !(await pathExists(imagePath))) throw new HTTPException(409, SOURCE_IMAGE_UNAVAILABLE_DETAIL);
+  if (!imagePath || !(await pathExists(imagePath))) throw previewSessionExpired(SOURCE_IMAGE_UNAVAILABLE_DETAIL);
   if (sessionMaterialSource === "material_archive") {
     lutPath = "__material_archive__";
   } else if (!lutPath || !(await nativeFileExists(lutPath))) {
-    throw new HTTPException(409, LUT_DATA_UNAVAILABLE_DETAIL);
+    throw previewSessionExpired(LUT_DATA_UNAVAILABLE_DETAIL);
   }
-  const isSvgVector = imagePath.toLowerCase().endsWith(".svg") && request.modeling_mode === ModelingMode.VECTOR;
+  const isSvgVector = !request.enable_cloisonne && imagePath.toLowerCase().endsWith(".svg") && request.modeling_mode === ModelingMode.VECTOR;
   validateSvgHoleCompensation({
     enabled: request.svg_hole_compensation_enabled, imagePath, modelingMode: request.modeling_mode,
   });
@@ -979,6 +1116,7 @@ async function convertGenerateLargeFormat(
     heightMode: request.height_mode || "color",
     colorHeightMap: request.color_height_map,
     heightmapMaxHeight: request.heightmap_max_height,
+    layerHeightMm: request.layer_height_mm,
     sessionData,
     cache,
     cacheRef,
@@ -1040,6 +1178,13 @@ async function convertGenerateLargeFormat(
 
   // The helpers below may spend substantial time materialising tile inputs; the session object is already
   // detached, so this check only decides whether that snapshot is still current before any worker is submitted.
+  const hasOutline = request.enable_outline || pyBool(request.enable_inner_outline);
+  releases.push(await holdExportInputs(
+    imagePath, lutPath, matchedRgbPath, maskSolidPath, materialMatrixPath, quantizedImagePath, recipeOverrideMasksPath,
+    sessionData.project_materials_dir,
+    hasOutline && cacheRef !== null ? getPreviewCacheFieldPath(cacheRef, "mask_solid") : null,
+    projectRevision === null ? null : (await registry.getEntry(request.project_revision_file_id!))?.path,
+  ));
   await assertEditorSnapshotCurrent(store, body.session_id, committedContentRevision, {
     expectedSelectionRevision: committedSelectionRevision,
   });
@@ -1047,7 +1192,8 @@ async function convertGenerateLargeFormat(
   const common: GenerateCommon = {
     lutPath: lutPath!, sourceBasename, recipeOverrides, recipeOverrideMasksPath, matchedRgbPath, maskSolidPath,
     materialMatrixPath, totalWidthMm: totalWMm, totalHeightMm: totalHMm, tileWidthMm: tileWMm,
-    tileHeightMm: tileHMm, request, sessionData, sid, store, registry, signal, dynamicMaterialSettings,
+    tileHeightMm: tileHMm, request, sessionData, projectRevision, sid, store, registry, signal,
+    dynamicMaterialSettings,
   };
   const warnings: string[] = [];
   let fallbackReason: string | null = null;
@@ -1089,15 +1235,17 @@ async function convertGenerateLargeFormat(
       } catch (error) {
         // Starting a second, rasterized build after an allocator failure only increases pressure.
         if (error instanceof MemoryError || isMemoryError(error) || error instanceof TaskCancelled) throw error;
-        if (error instanceof BrokenProcessPool) throw new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+        if (error instanceof BrokenProcessPool) throw withCause(toHttpException(error, "large_format"), error);
         if (error instanceof HTTPException) {
           if (error.status_code !== 500 && error.status_code !== 504) throw error;
           if (dynamicMaterialSettings[0]) throw new HTTPException(422, DYNAMIC_NATIVE_REQUIRED_DETAIL);
           nativeFallbackError = error;
           nativeFallbackCause = error;
+        } else if (isExportInputError(error)) {
+          throw toHttpException(error, "large-format native 3MF inputs");
         } else {
           if (dynamicMaterialSettings[0]) throw new HTTPException(422, DYNAMIC_NATIVE_REQUIRED_DETAIL);
-          nativeFallbackError = new HTTPException(500, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+          nativeFallbackError = withCause(internalProcessingError("large_format"), error);
           nativeFallbackCause = error;
         }
       }
@@ -1106,13 +1254,12 @@ async function convertGenerateLargeFormat(
         fallbackReason = SVG_LARGE_FORMAT_FALLBACK_NATIVE_FAILURE;
         warnings.push(SVG_LARGE_FORMAT_NATIVE_FAILURE_FALLBACK_WARNING);
         const fallbackCause = nativeFallbackCause ?? nativeFallbackError;
-        const message = fallbackCause instanceof HTTPException ? pyStr(fallbackCause.detail) : errorMessage(fallbackCause);
         log.warning("Native large-format SVG generation failed; using raster fallback", {
           event: "converter_large_format_svg_fallback",
           session_id: sid,
           fallback_reason: fallbackReason,
           error_type: errorName(fallbackCause),
-          error_message: message.slice(0, 2048),
+          error_message: failureLogMessage(fallbackCause).slice(0, 2048),
         });
       }
     } else {
@@ -1142,19 +1289,18 @@ async function convertGenerateLargeFormat(
           throw fallbackError;
         }
         if (fallbackError instanceof BrokenProcessPool) {
-          throw new HTTPException(503, LARGE_FORMAT_GENERATION_FAILED_DETAIL);
+          throw withCause(toHttpException(fallbackError, "large_format"), fallbackError);
         }
+        if (isExportInputError(fallbackError)) throw toHttpException(fallbackError, "large-format fallback 3MF inputs");
         if (
           nativeFallbackError === null ||
           (fallbackError instanceof HTTPException && fallbackError.status_code >= 400 && fallbackError.status_code < 500)
         ) {
           throw fallbackError;
         }
-        const fallbackMessage = fallbackError instanceof HTTPException
-          ? pyStr(fallbackError.detail) : errorMessage(fallbackError);
         logLargeFormatFailure({
           sessionId: sid, failureKind: "raster_fallback_failed", errorType: errorName(fallbackError),
-          errorMessage: fallbackMessage.slice(0, 2048),
+          errorMessage: failureLogMessage(fallbackError).slice(0, 2048),
         });
         throw nativeFallbackError;
       }
@@ -1179,7 +1325,7 @@ async function convertGenerateLargeFormat(
     warning_count: (result.warnings ?? []).length,
   });
 
-  if (pyStr(sessionData.material_source || "lut") === "material_archive") {
+  if (pyStr(sessionData.material_source || "lut") === "material_archive" && !sessionData.project_materials_dir) {
     await recordMaterialArchiveUsageSafe({
       selectedMaterials: sessionData.selected_materials, colorMode: request.color_mode,
     });

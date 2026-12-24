@@ -5,19 +5,20 @@ import type { EditorCommitStatusResponse, PreviewResponse, SelectionDocumentResp
 vi.mock("../api/converter", async () => ({
   ...await vi.importActual<typeof import("../api/converter")>("../api/converter"),
   convertPreview: vi.fn(), exportEditorProject: vi.fn(), restoreEditorProject: vi.fn(), getEditorSelection: vi.fn(),
-  uploadModelSurface: vi.fn(), selectModelSurface: vi.fn(), rebuildVectorPreviewRenderer: vi.fn(),
+  uploadModelSurface: vi.fn(), uploadCloisonneWireMap: vi.fn(), selectModelSurface: vi.fn(), rebuildVectorPreviewRenderer: vi.fn(),
   replaceColorsBatch: vi.fn(), mutateEditorSelection: vi.fn(),
 }));
 vi.mock("../api/session", () => ({ closeSession: vi.fn().mockResolvedValue(undefined) }));
-vi.mock("../project/resources", () => ({ captureConverterResources: vi.fn(), captureProjectTemplate: vi.fn().mockResolvedValue(null), restoreProjectTemplate: vi.fn() }));
+vi.mock("../project/resources", () => ({ captureConverterResources: vi.fn(), validateProjectMaterials: vi.fn(), captureProjectTemplate: vi.fn().mockResolvedValue(null), restoreProjectTemplate: vi.fn() }));
 
 import { convertPreview, exportEditorProject, getEditorSelection, rebuildVectorPreviewRenderer, restoreEditorProject, selectModelSurface, uploadModelSurface, replaceColorsBatch, mutateEditorSelection } from "../api/converter";
 import { closeSession } from "../api/session";
+import { uploadCloisonneWireMap } from "../api/converter";
 import { createConverterProjectAdapter } from "../project/adapters/converterAdapter";
 import { ProjectAdapterRegistry } from "../project/adapters/registry";
 import { parseProject, serializeProject } from "../project/archive";
 import { createProjectSnapshot } from "../project/identity";
-import { captureConverterResources } from "../project/resources";
+import { captureConverterResources, validateProjectMaterials } from "../project/resources";
 import { DEFAULT_STATE, useConverterStore } from "../stores/converter";
 import { captureProjectSettings } from "../stores/converter/project";
 import { externalSpoolPaletteKey } from "../stores/converter/nativeMaterialSelection";
@@ -63,6 +64,43 @@ beforeEach(() => {
 });
 
 describe("Layers converter project adapter", () => {
+  it("preserves the vector material recipe and opaque checkpoint through portable reopen", async () => {
+    const editor = new File(["effective high-fidelity checkpoint"], "editor.zip", { type: "application/zip" });
+    useConverterStore.setState({
+      imageFile: new File(['<svg xmlns="http://www.w3.org/2000/svg"><rect opacity="0.5"/></svg>'], "opacity.svg", { type: "image/svg+xml" }),
+      modeling_mode: ModelingMode.VECTOR, source_version: "material",
+      selectedMaterialDirNames: ["white", "red"], materialDynamicLayerCountEnabled: true,
+      materialMinLayerCount: 5, materialMaxLayerCount: 30, materialLayerHeightMm: 0.04,
+    });
+    vi.mocked(captureConverterResources).mockResolvedValue({ lut: null, materials: new File(["materials"], "materials.zip") });
+    vi.mocked(exportEditorProject).mockResolvedValue(editor);
+    const project = await snapshot();
+    useConverterStore.setState({ ...DEFAULT_STATE });
+    await registry.restore(project, { projectId: "opacity", revisionId: "r", runtimeEpoch: 1 });
+    expect(useConverterStore.getState().modeling_mode).toBe(ModelingMode.VECTOR);
+    expect(vi.mocked(convertPreview).mock.calls[0][1].modeling_mode).toBe(ModelingMode.VECTOR);
+    expect(vi.mocked(convertPreview).mock.calls[0][1].material_source).toBe("material_archive");
+    expect(useConverterStore.getState().materialMaxLayerCount).toBe(30);
+    const restoredFile = vi.mocked(restoreEditorProject).mock.calls[0][1];
+    expect(await restoredFile.text()).toBe(await editor.text());
+    expect(useConverterStore.getState().selectionDocument?.selected_pixel_count).toBe(2);
+  });
+
+  it("reopens the embedded custom wire map in a fresh backend session", async () => {
+    useConverterStore.setState({ enable_cloisonne: true, cloisonne_wire_source: "custom", cloisonne_wire_map_invert: true,
+      cloisonneWireMapFile: new File(["ink"], "ink.png", { type: "image/png" }) });
+    vi.mocked(uploadCloisonneWireMap).mockResolvedValue({
+      thumbnail_url: "/api/files/fresh-map", kind: "raster", original_size: [32, 32], warnings: [],
+    });
+    const project = await snapshot();
+    await registry.restore(project, { projectId: "ink", revisionId: "r", runtimeEpoch: 1 });
+    const state = useConverterStore.getState();
+    expect(state.cloisonneWireMapFile?.name).toBe("ink.png");
+    expect(uploadCloisonneWireMap).toHaveBeenCalledWith(state.cloisonneWireMapFile, "fresh");
+    expect(state).toMatchObject({ cloisonne_wire_map_invert: true, cloisonneWireMapSessionId: "fresh",
+      cloisonneWireMapThumbnailUrl: "/api/files/fresh-map" });
+  });
+
   it("applies the latest renderer preference to the preview committed by a project open", async () => {
     useConverterStore.setState({
       imageFile: new File(['<svg xmlns="http://www.w3.org/2000/svg" width="6" height="4"/>'], "art.svg", { type: "image/svg+xml" }),
@@ -235,16 +273,21 @@ describe("Layers converter project adapter", () => {
   it("prepares a model-only draft using a fresh model and face selection", async () => {
     useConverterStore.setState({ imageFile: null, sessionId: null, regionReplacementCount: 0, selectionDocument: null,
       modelSurfaceEnabled: true, modelSurfaceFile: new File(["mesh"], "model.stl"),
-      modelSurfaceModelFileId: "old-model-id", modelSurfaceSelection: { face_indices: [7] },
+      modelSurfaceModelFileId: "old-model-id", modelSurfaceSelection: { face_indices: [7], seed_face_index: 7, face_count: 1 },
       modelSurfaceModelRotation: { x_deg: 10, y_deg: 20, z_deg: 30 },
       modelSurfacePlacement: { ...DEFAULT_STATE.modelSurfacePlacement, scale: 2 },
     });
     const project = await snapshot();
     expect(JSON.stringify(project.documents)).not.toContain("old-model-id");
     vi.mocked(uploadModelSurface).mockResolvedValue({ status: "ok", model_file_id: "fresh-model", summary: {} as never, surface_candidates: [], warnings: [] });
-    vi.mocked(selectModelSurface).mockResolvedValue({ status: "ok", selection_id: "fresh-face", selection: { face_indices: [7] }, footprint: {}, warnings: [] });
+    vi.mocked(selectModelSurface).mockResolvedValue({ status: "ok", selection_id: "fresh-face", selection: { face_indices: [7], face_count: 1 }, footprint: {}, warnings: [] });
     await registry.restore(project, { projectId: "p", revisionId: "r", runtimeEpoch: 1 });
-    expect(selectModelSurface).toHaveBeenCalledWith("fresh-model", { face_index: 7, model_transform: { rotation_deg: { x: 10, y: 20, z: 30 } } });
+    expect(selectModelSurface).toHaveBeenCalledWith("fresh-model", {
+      face_index: 7,
+      angle_tolerance_deg: DEFAULT_STATE.modelSurfaceAngleToleranceDeg,
+      plane_tolerance_mm: DEFAULT_STATE.modelSurfacePlaneToleranceMm,
+      model_transform: { rotation_deg: { x: 10, y: 20, z: 30 } },
+    });
     expect(useConverterStore.getState().modelSurfaceSelectionId).toBe("fresh-face");
     expect(useConverterStore.getState().modelSurfacePlacement.scale).toBe(2);
     expect(useConverterStore.getState().imageFile).toBeNull();
@@ -259,4 +302,34 @@ describe("Layers converter project adapter", () => {
     expect(useConverterStore.getState().sessionId).toBe("source");
     expect(closeSession).toHaveBeenCalledWith("fresh");
   });
+});
+
+it.each([[null, 0], ["Brand/Red", 0], ["Blue", 1], ["Backing/White", 2]] as const)(
+  "restores backing %s without changing the recipe palette", async (backing, index) => {
+    const names = ["Brand/Red", "Blue"];
+    useConverterStore.setState({ source_version: "material", selectedMaterialDirNames: names,
+      materialBackingMaterialDirName: backing, materialDynamicLayerCountEnabled: true });
+    vi.mocked(captureConverterResources).mockResolvedValue({ lut: null, materials: new File(["data"], "materials.zip") });
+    const project = await snapshot();
+    useConverterStore.setState({ ...DEFAULT_STATE });
+    await registry.restore(project, { projectId: "materials", revisionId: "r", runtimeEpoch: 1 });
+    const state = useConverterStore.getState();
+    const [, params, , files] = vi.mocked(convertPreview).mock.calls[0];
+    expect(files?.materials).toBe(state.projectMaterialArchiveFile);
+    for (const request of [params, buildGenerateParams(state, useSettingsStore.getState(),
+      buildConversionSourceParams(state)!, undefined, undefined)]) {
+      expect(request).toMatchObject({ selected_materials: names, material_backing_material_index: index });
+      if (index === 2) expect(request).toMatchObject({ material_backing_material_dir_name: backing });
+    }
+  },
+);
+
+it("validates independent backing when a draft has no preview to reopen", async () => {
+  useConverterStore.setState({ sessionId: null, source_version: "material", selectedMaterialDirNames: ["Red"],
+    materialBackingMaterialDirName: "Backing/White", selectionDocument: null, regionReplacementCount: 0 });
+  vi.mocked(captureConverterResources).mockResolvedValue({ lut: null, materials: new File(["data"], "materials.zip") });
+  const project = await snapshot();
+  await registry.restore(project, { projectId: "draft", revisionId: "r", runtimeEpoch: 1 });
+  expect(validateProjectMaterials).toHaveBeenCalledWith(expect.any(File), ["Red", "Backing/White"]);
+  expect(convertPreview).not.toHaveBeenCalled();
 });

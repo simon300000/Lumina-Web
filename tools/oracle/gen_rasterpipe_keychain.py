@@ -3,7 +3,7 @@
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_keychain.py
 
-Runs upstream ec3df716 with synthetic sizes. Writes tests/fixtures/rasterpipe/keychain/:
+Runs upstream e31d78c8 with synthetic sizes. Writes tests/fixtures/rasterpipe/keychain/:
   footprint.json  one entry per call: the arguments, and either the first value and number of points of
                   each ring (the exterior first) or the error
   arrays.npz      "points": all rings after each other as x, y rows, in float64
@@ -58,7 +58,7 @@ def main() -> None:
     assert geometry_utils.KEYCHAIN_JOINT_INSET_MM == 0.4
     save_npz(OUT / "arrays.npz", points=np.concatenate(points))
     save_json(OUT / "footprint.json", {"joint_inset_mm": geometry_utils.KEYCHAIN_JOINT_INSET_MM, "cases": cases})
-    write_manifest(OUT, source="Upstream ec3df716 results for synthetic sizes", license="AGPL-3.0-only")
+    write_manifest(OUT, source="Upstream e31d78c8 results for synthetic sizes", license="AGPL-3.0-only")
     errors = {f"{c['error']['type']}: {c['error']['message']}" for c in cases if "error" in c}
     print(len(cases), "cases,", used, "points,", sum("error" in c for c in cases), "errors", sorted(errors),
           "invalid:", [c["args"] for c in cases if c.get("valid") is False])

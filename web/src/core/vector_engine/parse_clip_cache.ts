@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (_serialize_vector_parse_clip_cache,
 // _vector_parse_clip_cache_provenance, _read_vector_parse_clip_cache_artifact,
-// _load_vector_parse_clip_cache_artifact, _load_vector_parse_clip_cache_artifact_by_provenance) @ ec3df716
+// _load_vector_parse_clip_cache_artifact, _load_vector_parse_clip_cache_artifact_by_provenance) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The session's parse/clip cache file. Known difference (main's decision): it is UTF-8 JSON that only the Web reads

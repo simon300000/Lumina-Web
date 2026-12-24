@@ -18,7 +18,7 @@
 
 ``tree`` holds every file of the library (path relative to the data root, base64). Paths in messages are made
 relative to the data root. Run: ``tools/oracle/run.sh python tools/oracle/gen_services_regdeps2.py``. Output:
-``tests/fixtures/services/regdeps/library.json``. Only loopback is used.
+``tests/fixtures/services/regdeps/library.json``. Only loopback is used. The reference is from upstream e31d78c8.
 
 Comparison rules (web/test/services_regdeps2.test.ts, fixed before any web result): everything exact. Errors:
 type and message (ContributionError also its status). Prepared contributions: fingerprint, files (bytes), resource

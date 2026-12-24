@@ -1,3 +1,4 @@
+import { nativeFileInput } from "../integrations/electron";
 import CloseButton from "./ui/CloseButton";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -16,8 +17,9 @@ import {
   type ColorcheckerReferenceSelection,
   type ColorcheckerReferenceSummary,
 } from "../api/extractor";
-import { apiErrorToVisibleMessage } from "../api/client";
+import { apiErrorToVisibleMessage, extractApiErrorMeta } from "../api/client";
 import { useI18n } from "../i18n/context";
+import { useTopModalEscape } from "../hooks/useTopModalEscape";
 import { tRuntime } from "../i18n/runtime";
 import { useColorcheckerArtifactLease } from "../hooks/useColorcheckerArtifactLease";
 import { useExtractorStore } from "../stores/extractorStore";
@@ -518,6 +520,10 @@ function resolveStageErrorMessage(
 ): string {
   if (isRequestTimeoutError(error)) {
     return timeoutMessage;
+  }
+  const meta = extractApiErrorMeta(error);
+  if (meta.statusCode === 413 || meta.code === "source_image_too_large") {
+    return apiErrorToVisibleMessage(error, fallbackMessage);
   }
   return fallbackMessage;
 }
@@ -1449,6 +1455,7 @@ export function ColorcheckerConfirmDialogInner({
                   <input
                     ref={referenceInputRef}
                     type="file"
+                    onClick={nativeFileInput("calibration_material")}
                     accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                     className="hidden"
                     onChange={handleReferenceFileChange}
@@ -1721,17 +1728,7 @@ export function ColorcheckerModalShell({
   children: React.ReactNode;
 }) {
   const { t } = useI18n();
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  useTopModalEscape(open, onClose);
 
   if (!open) return null;
 

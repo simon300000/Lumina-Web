@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/file_registry.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/file_registry.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Entries are stored in IndexedDB and file contents in OPFS, so the service worker can serve `/api/files/<id>`
 // and kept downloads stay available after their tab closes. All methods are therefore asynchronous.
-import { type Transaction, transaction } from "../engine/db";
+// Several entries can have the same path. The file is deleted with the last one. File names are random and never
+// used again, so the identity checks (inodes, content hashes) and the private trash directory are not needed. Use
+// `holdFile` of engine/storage instead of `read_lease`.
+import { transaction } from "../engine/db";
 import { type FileData, fileExists, getEngineId, removeFile, runningEngineIds, writeFile } from "../engine/storage";
 
 export interface FileEntry {
@@ -96,11 +99,11 @@ export class FileRegistry {
     if (entry === null) return null;
     const now = Date.now() / 1000;
     if (entry.expires_at !== null && now >= entry.expires_at) {
-      if (await removeFile(entry.path)) await this.removeEntry(entry);
+      await this.cleanupEntries([entry], { expiredOnly: true });
       return null;
     }
     if (!(await fileExists(entry.path))) {
-      await this.removeEntry(entry);
+      await this.releaseEntry(entry, { always: true });
       return null;
     }
     const renewed = await updateEntry(fileId, (current) => {
@@ -157,7 +160,7 @@ export class FileRegistry {
     return this.cleanupEntries(entries.filter((entry) =>
       (entry.expires_at !== null && now >= entry.expires_at) ||
       (entry.lifecycle === "session_bound" && !running.has(entry.engine_id)),
-    ));
+    ), { expiredOnly: true });
   }
 
   async cleanupSession(sessionId: string): Promise<number> {
@@ -167,12 +170,14 @@ export class FileRegistry {
   /** Delete a session's files except those in `keepFileIds`. */
   async cleanupSessionExcept(sessionId: string, keepFileIds?: ReadonlySet<string> | null): Promise<number> {
     const entries = await this.getSessionEntries(sessionId);
-    return this.cleanupEntries([...entries.values()].filter((entry) => !keepFileIds?.has(entry.file_id)), true);
+    return this.cleanupEntries([...entries.values()].filter((entry) => !keepFileIds?.has(entry.file_id)), {
+      expireFailedSessionBound: true,
+    });
   }
 
   async cleanupFile(fileId: string): Promise<number> {
     const entry = await this.getEntry(fileId);
-    return entry === null ? 0 : this.cleanupEntries([entry], true);
+    return entry === null ? 0 : this.cleanupEntries([entry], { expireFailedSessionBound: true });
   }
 
   /**
@@ -184,34 +189,52 @@ export class FileRegistry {
     const entries = await this.allEntries();
     const running = await runningEngineIds();
     running.delete(getEngineId());
-    return this.cleanupEntries(entries.filter((entry) => !running.has(entry.engine_id)), false, remove);
+    return this.cleanupEntries(entries.filter((entry) => !running.has(entry.engine_id)), { remove });
   }
 
   private allEntries(): Promise<FileEntry[]> {
     return this.run("files", "readonly", (tx) => tx.getAll<FileEntry>("files"));
   }
 
-  private removeEntry(entry: FileEntry): Promise<boolean> {
-    return this.run("files", "readwrite", (tx) => this.removeUnchanged(tx, entry));
+  /**
+   * Delete a session's file, unless an entry still has its path: then the last entry deletes it. Returns false
+   * if the file is in use and still exists.
+   */
+  async unlinkIfUnreferenced(path: string, remove: typeof removeFile = removeFile): Promise<boolean> {
+    const references = await this.run("files", "readonly", (tx) =>
+      tx.getAllKeys("files", IDBKeyRange.only(path), "path"));
+    return references.length > 0 || remove(path);
   }
 
-  private async removeUnchanged(tx: Transaction, entry: FileEntry): Promise<boolean> {
-    const current = await tx.get<FileEntry>("files", entry.file_id);
-    if (current?.path !== entry.path) return false;
-    await tx.delete("files", entry.file_id);
-    return true;
+  /**
+   * Remove an entry if another one has the same path, or if `always` is set. "last" means that the entry is
+   * still there and its file has to be deleted first. "changed" means that the entry is not the listed one any
+   * more: it was removed, or with `expiredOnly` its expiry was renewed.
+   */
+  private releaseEntry(
+    entry: FileEntry, { always = false, expiredOnly = false } = {},
+  ): Promise<"removed" | "last" | "changed"> {
+    return this.run("files", "readwrite", async (tx) => {
+      const current = await tx.get<FileEntry>("files", entry.file_id);
+      if (current?.path !== entry.path || (expiredOnly && current.expires_at !== entry.expires_at)) return "changed";
+      if (!always && (await tx.getAllKeys("files", IDBKeyRange.only(entry.path), "path")).length <= 1) return "last";
+      await tx.delete("files", entry.file_id);
+      return "removed";
+    });
   }
 
   private async cleanupEntries(
     entries: FileEntry[],
-    expireFailedSessionBound = false,
-    remove: typeof removeFile = removeFile,
+    { expireFailedSessionBound = false, expiredOnly = false, remove = removeFile }: {
+      expireFailedSessionBound?: boolean; expiredOnly?: boolean; remove?: typeof removeFile;
+    } = {},
   ): Promise<number> {
     let removed = 0;
     for (const entry of entries) {
-      if (await remove(entry.path)) {
-        if (await this.removeEntry(entry)) removed += 1;
-      } else if (expireFailedSessionBound) {
+      let state = await this.releaseEntry(entry, { expiredOnly });
+      if (state === "last" && (await remove(entry.path))) state = await this.releaseEntry(entry, { always: true });
+      if (state === "removed") removed += 1;
+      else if (state === "last" && expireFailedSessionBound) {
         await updateEntry(entry.file_id, (current) =>
           current.path === entry.path && current.lifecycle === "session_bound"
             ? { ...current, expires_at: Date.now() / 1000 }

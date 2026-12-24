@@ -5,7 +5,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import {
-  GCODE_PATH, MAIN_SETTINGS, type SavedProject, compareInputWithSliced, compareReopened, compareSlicedProjects,
+  GCODE_PATH, MAIN_SETTINGS, type SavedProject, compareInputWithSliced, compareReopened, compareResults,
+  compareSlicedProjects,
   normalizeResult, readSavedProject,
 } from "./support/sliced_3mf.ts";
 
@@ -157,5 +158,23 @@ describe("saved projects", () => {
     expect(result(first)).toBe(result(first.replace("4.5", "9.5").replace(":9}", ":8}").replace(":1}", ":2}")));
     expect(result(first)).not.toBe(result(first.replace("filament_change_times\":10", "filament_change_times\":11")));
     expect(result(first)).not.toBe(result(first.replace('"return_code":0', '"return_code":0.0')));
+  });
+
+  it("allows a slightly different estimated time only for another order of the patches", async () => {
+    const info = (prediction: number, weight = "1.5") => open((p) => p.files.set("Metadata/slice_info.config",
+      encode(`<metadata key="prediction" value="${prediction}"/><metadata key="weight" value="${weight}"/>`)));
+    const first = await info(6039);
+    expect(compareSlicedProjects(first, await info(6040), true)).toEqual([]);
+    expect(compareSlicedProjects(first, await info(6040))).toEqual(["different content: Metadata/slice_info.config"]);
+    expect(compareSlicedProjects(first, await info(6100), true)).not.toEqual([]);
+    expect(compareSlicedProjects(first, await info(6040, "1.6"), true)).not.toEqual([]);
+
+    const result = (travel: number, wall = 206.4): string =>
+      normalizeResult(`{"sliced_plates":[{"feature_type_times":{"Travel":${travel},"Outer wall":${wall}}}]}`);
+    expect(compareResults(result(803.4), result(803.4))).toEqual([]);
+    expect(compareResults(result(803.4), result(804.0), true)).toEqual([]);
+    expect(compareResults(result(803.4), result(804.0))).toEqual(["/sliced_plates/0/feature_type_times/Travel: 803.4 and 804"]);
+    expect(compareResults(result(803.4), result(806.0), true)).not.toEqual([]);
+    expect(compareResults(result(803.4), result(803.4, 206.5), true)).not.toEqual([]);
   });
 });

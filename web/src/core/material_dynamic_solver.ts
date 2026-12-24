@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/material_dynamic_solver.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/material_dynamic_solver.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Exact dynamic-layer material candidate search: a catalog of every candidate recipe of each allowed layer count
@@ -8,11 +8,11 @@
 //
 // Arrays are flat and row-major like NumPy's C order. Functions that need OpenCV (rgb_to_lab) take it first.
 //
-// Search engines: upstream has a Numba kernel (production, "numba") and a chunked NumPy path ("numpy"). Both find
-// the lowest (ΔE, catalog index) per layer cap; they differ only in how `x ** 7` is computed (Numba multiplies,
-// NumPy calls pow). Here one kernel does both: searchDynamicCatalogExact() uses Numba's arithmetic and reports
-// "numba", or with `preferNumba: false` the NumPy arithmetic and "numpy". The match cache therefore keeps upstream's
-// "numba-then-numpy" policy, so its files and upstream's are interchangeable.
+// Search engines: upstream has a compiled kernel (lumina-kernels, production, "native") and a chunked NumPy path
+// ("numpy"). Both find the lowest (ΔE, catalog index) per layer cap; they differ only in how `x ** 7` is computed
+// (the kernel multiplies, NumPy calls pow). Here one kernel does both: searchDynamicCatalogExact() multiplies and reports
+// "native", or with `preferNative: false` the NumPy arithmetic and "numpy". The match cache therefore keeps upstream's
+// "native-then-numpy" policy, so its files and upstream's are interchangeable.
 //
 // Differences: report_worker_stage (worker diagnostics) is not ported. Upstream splits the targets over threads
 // with its task-parallelism plan; here a TaskContext with more than one thread splits them over helper Workers
@@ -226,7 +226,9 @@ export class ExactDynamicSearchResult {
       throw new ValueError("cumulative Delta-E00 values must match candidate indices");
     }
     if (init.fixed_max_delta_e00.length !== targets) throw new ValueError("fixed_max_delta_e00 must have shape (T,)");
-    if (init.engine !== "numba" && init.engine !== "numpy") throw new ValueError("engine must be 'numba' or 'numpy'");
+    if (init.engine !== "native" && init.engine !== "numpy") {
+      throw new ValueError("engine must be 'native', 'numba' or 'numpy'");
+    };
     this.cumulative_best_candidate_indices = init.cumulative_best_candidate_indices;
     this.cumulative_best_delta_e00 = init.cumulative_best_delta_e00;
     this.fixed_max_delta_e00 = init.fixed_max_delta_e00;
@@ -257,8 +259,8 @@ export class ExactDynamicSearchResult {
 
 const POW_25_7 = 25.0 ** 7; // 6103515625, exact
 
-/** `x ** 7` as Numba compiles it for a literal exponent: repeated squaring, rounded after each product. */
-function numbaPow7(x: number): number {
+/** `x ** 7` in the compiled kernel: repeated squaring, rounded after each product. */
+function nativePow7(x: number): number {
   const square = x * x;
   return (x * square) * (square * square);
 }
@@ -322,11 +324,11 @@ function deltaE00Components(
   );
 }
 
-/** `_delta_e00_scalar_components()` as compiled by Numba (`_delta_e00_numba_components`), the production kernel. */
+/** The colour difference in `kernels.search_exact()`, the production kernel. */
 export function deltaE00ScalarComponents(
   lightness1: number, a1: number, b1: number, lightness2: number, a2: number, b2: number,
 ): number {
-  return deltaE00Components(lightness1, a1, b1, lightness2, a2, b2, numbaPow7);
+  return deltaE00Components(lightness1, a1, b1, lightness2, a2, b2, nativePow7);
 }
 
 /** One block of target rows for the exact search (also the "material.dynamic_search" task). */
@@ -339,7 +341,7 @@ export interface ExactSearchBlockPayload {
   maxLayerReachable: Uint8Array;
   minLayerCount: number;
   maxLayerCount: number;
-  engine: "numba" | "numpy";
+  engine: "native" | "numpy";
 }
 
 export interface ExactSearchBlock {
@@ -350,7 +352,7 @@ export interface ExactSearchBlock {
 }
 
 /**
- * `_search_exact_numba_kernel()` / `_search_exact_numpy()`: for every target and cap, the lowest (ΔE, index) among
+ * `kernels.search_exact()` / `_search_exact_numpy()`: for every target and cap, the lowest (ΔE, index) among
  * the candidates whose shortest recipe fits the cap; the fixed-maximum baseline is the lowest ΔE among the
  * max-reachable candidates. The best of each layer count is found first, then the caps take the running best.
  */
@@ -358,7 +360,7 @@ export function searchExactBlockTask(payload: ExactSearchBlockPayload, context?:
   const { targetLab, candidateLab, minimumActualLayerCounts: counts, maxLayerReachable: reachable } = payload;
   const minimum = payload.minLayerCount;
   const capCount = payload.maxLayerCount - minimum + 1;
-  const seventh = payload.engine === "numba" ? numbaPow7 : pow7;
+  const seventh = payload.engine === "native" ? nativePow7 : pow7;
   const targetCount = targetLab.length / 3;
   const candidateCount = candidateLab.length / 3;
   const indices = new Int32Array(targetCount * capCount).fill(-1);
@@ -521,7 +523,7 @@ function arraySplitBounds(count: number, parts: number): [number, number][] {
  */
 export async function searchDynamicCatalogExact(
   cv: OpenCV, targetSrgb: ShapedArray, catalog: DynamicCandidateCatalog, minLayerCount: number, maxLayerCount: number,
-  { preferNumba = true, context }: { preferNumba?: boolean; context?: TaskContext } = {},
+  { preferNative = true, context }: { preferNative?: boolean; context?: TaskContext } = {},
 ): Promise<ExactDynamicSearchResult> {
   const normalizedMin = validateLayerBound(minLayerCount, "min_layer_count");
   const normalizedMax = validateLayerBound(maxLayerCount, "max_layer_count");
@@ -536,7 +538,7 @@ export async function searchDynamicCatalogExact(
   const targets = coerceTargets(targetSrgb);
   const targetCount = targets.length / 3;
   const targetLab = targetCount === 0 ? new Float64Array(0) : rgbToLab(cv, targets);
-  const engine = preferNumba ? "numba" : "numpy";
+  const engine = preferNative ? "native" : "numpy";
   const capCount = normalizedMax - normalizedMin + 1;
 
   const payload = (lab: Float64Array): ExactSearchBlockPayload => ({
@@ -554,9 +556,9 @@ export async function searchDynamicCatalogExact(
     }
   } catch (error) {
     if (isTaskFailure(error)) throw error;
-    // Upstream tries Numba first and then NumPy; one kernel here stands for both.
-    const failure = new DynamicMaterialSolverError(preferNumba
-      ? "exact dynamic search failed in both numba and numpy engines"
+    // Upstream tries the compiled kernel first and then NumPy; one kernel here stands for both.
+    const failure = new DynamicMaterialSolverError(preferNative
+      ? "exact dynamic search failed in both native and numpy engines"
       : "exact dynamic search failed in the numpy engine");
     failure.cause = error;
     throw failure;
@@ -735,8 +737,12 @@ export async function buildDynamicCandidateCatalogFromRuntimes(
   cv: OpenCV, materials: readonly MaterialParams[], backingIndex: number, layerHeightMm: number, substrate: string,
   config: DynamicMaterialSolveConfig, runtimeLoader: MaterialRuntimeLoader,
 ): Promise<[DynamicCandidateCatalog, number, number[]]> {
-  const canonicalToUser = Int32Array.from(await canonicalPaletteOrder(materials));
-  if (canonicalToUser.length !== materials.length) throw new ValueError("canonical palette mapping has an invalid shape");
+  // The canonical order can move the backing anywhere. Only the paint slots are enumerated; their recipes are mapped
+  // back before the padding is simulated.
+  const slots = [...materials.keys()].filter((index) => !materials[index]!.backing_only);
+  const candidates = slots.map((index) => materials[index]!);
+  const canonicalToUser = Int32Array.from(await canonicalPaletteOrder(candidates), (index) => slots[index]!);
+  if (canonicalToUser.length !== candidates.length) throw new ValueError("canonical palette mapping has an invalid shape");
   const substrateLinear = substrate === "white" ? [1, 1, 1] : [0, 0, 0];
   const maximum = config.max_layer_count;
   const layerCounts: number[] = [];
@@ -755,7 +761,7 @@ export async function buildDynamicCandidateCatalogFromRuntimes(
   for (const layerCount of layerCounts) {
     let loaded: unknown;
     try {
-      loaded = await runtimeLoader(materials, layerCount, layerHeightMm, substrate);
+      loaded = await runtimeLoader(candidates, layerCount, layerHeightMm, substrate);
     } catch (error) {
       if (isTaskFailure(error)) throw error;
       throw candidateFailure(errorText(error), { layerCount, phase: "runtime_load", cause: error });
@@ -767,7 +773,7 @@ export async function buildDynamicCandidateCatalogFromRuntimes(
     if (runtime === null || runtime === undefined) {
       throw candidateFailure("runtime loader returned no runtime", { layerCount, phase: "runtime_load" });
     }
-    const table = runtimeRecipesCanonical(runtime, layerCount, materials.length);
+    const table = runtimeRecipesCanonical(runtime, layerCount, candidates.length);
     const padding = maximum - layerCount;
     for (let start = 0; start < table.rows; start += CATALOG_BUILD_BLOCK_ROWS) {
       const rows = Math.min(CATALOG_BUILD_BLOCK_ROWS, table.rows - start);
@@ -1022,7 +1028,7 @@ export async function solveDynamicMaterialColors(
       substrate: normalizedSubstrate, config, candidateBudget,
       searcher: (missing) => searchDynamicCatalogExact(
         cv, targetShape(missing), catalog, config.min_layer_count, config.max_layer_count, { context }),
-      searchEnginePolicy: "numba-then-numpy", cacheRoot: catalogCacheRoot,
+      searchEnginePolicy: "native-then-numpy", cacheRoot: catalogCacheRoot,
     });
   }
   const matches = buildDynamicColorMatches(targets, catalog, search, layerCounts, config.delta_e00_tolerance);

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (apply_matched_rgb_overrides_to_analysis,
 // _apply_matched_rgb_overrides_to_analysis_impl, _material_stack_rows_for_legacy_vote,
-// _unique_material_stacks_exact) @ ec3df716
+// _unique_material_stacks_exact) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Region edits of the colour workstation (the preview cache's matched_rgb / material_matrix, changed by
@@ -33,6 +33,8 @@ export interface MatchedRgbOverrideOptions {
   sourceGridShape?: readonly unknown[] | null;
   strict?: boolean;
   preferCachedMaterialState?: boolean;
+  /** Default 1. Generation passes MASK_SUPERSAMPLE of preview_cache.ts. */
+  maskSupersample?: number;
 }
 
 /** NumPy's `str(shape)`: `(2, 3)`, `(5,)`, `()`. */
@@ -132,6 +134,35 @@ function dominantRgb(codes: Uint32Array): Rgb {
   return [(best >> 16) & 0xff, (best >> 8) & 0xff, best & 0xff];
 }
 
+/**
+ * `np.unique(column_stack(colour, identity, stack), axis=0)` and argmax of the counts: the index of a pixel with the
+ * most frequent combination, the smallest of equally frequent ones.
+ */
+function dominantCombination(
+  colors: Uint32Array, identities: Uint32Array | null, matrix: NpyArray | null, pixels: readonly number[],
+): number {
+  const depth = matrix?.shape[2] ?? 0;
+  const rowOf = (i: number): number[] => {
+    const row = [colors[i]!, identities?.[i] ?? 0];
+    for (let c = 0; c < depth; c += 1) row.push(numberAt(matrix!.data, pixels[i]! * depth + c));
+    return row;
+  };
+  const counts = new Map<string, { index: number; row: number[]; count: number }>();
+  for (let i = 0; i < pixels.length; i += 1) {
+    const row = rowOf(i);
+    const key = row.join(",");
+    const entry = counts.get(key);
+    if (entry === undefined) counts.set(key, { index: i, row, count: 1 });
+    else entry.count += 1;
+  }
+  let best: { index: number; row: number[]; count: number } | null = null;
+  for (const entry of counts.values()) {
+    if (best === null || entry.count > best.count
+      || (entry.count === best.count && compareRows(entry.row, best.row) < 0)) best = entry;
+  }
+  return best!.index;
+}
+
 /** `tuple(int(c) for c in rgb)`, or null where Python raises TypeError / ValueError. */
 function intTuple(value: unknown): number[] | null {
   if (value === null || value === undefined || typeof value !== "object" || !("length" in value)) return null;
@@ -179,7 +210,7 @@ function applyImpl(
   const {
     matchedRgb, originalMatchedRgb = null, heightIdentityRgb = null, materialMatrix = null,
     originalMaterialMatrix = null, maskSolid, imgProcessor, pixelsPerMm = 10.0, maxWidthPx = 1600,
-    sourceGridShape = null, strict = false, preferCachedMaterialState = false,
+    sourceGridShape = null, strict = false, preferCachedMaterialState = false, maskSupersample = 1,
   } = options;
   for (const key of Object.keys(metrics)) delete metrics[key];
   Object.assign(metrics, {
@@ -436,14 +467,14 @@ function applyImpl(
   const projectComponent = (shape: MatchedShape, geometry: Geometry): Projection | null => {
     counter("component_count", 1);
     counter("full_canvas_pixel_work", hPx * wPx);
-    const roi = rasterizeGeometryRoiMask(cv, geometry, hPx, wPx, coordScale);
+    const roi = rasterizeGeometryRoiMask(cv, geometry, hPx, wPx, coordScale, maskSupersample);
     if (roi === null) return null;
     const [rw, rh] = [roi.x1 - roi.x0, roi.y1 - roi.y0];
     const rasterPixelWork = roi.mask.length;
     counter("roi_pixel_work", rasterPixelWork);
     metrics.max_roi_pixels = Math.max(metrics.max_roi_pixels as number, rasterPixelWork);
     // The canvas indices of the effective pixels, in row-major order of the ROI.
-    const pixels: number[] = [];
+    let pixels: number[] = [];
     for (let y = 0; y < rh; y += 1) {
       for (let x = 0; x < rw; x += 1) {
         if (!roi.mask[y * rw + x]) continue;
@@ -458,6 +489,14 @@ function applyImpl(
 
     const codesOf = (image: Uint8Array) =>
       Uint32Array.from(pixels, (p) => image[3 * p]! * 65536 + image[3 * p + 1]! * 256 + image[3 * p + 2]!);
+    // The colour, height identity and stack of a component come from one observed combination of the pixels.
+    const colorCodes = codesOf(matched);
+    const identityCodes = identity !== null ? codesOf(identity) : null;
+    if (colorCodes.some((v) => v !== colorCodes[0]) || identityCodes?.some((v) => v !== identityCodes[0])) {
+      const winner = dominantCombination(colorCodes, identityCodes, matrix, pixels);
+      pixels = pixels.filter((_, i) =>
+        colorCodes[i] === colorCodes[winner] && identityCodes?.[i] === identityCodes?.[winner]);
+    }
     const dominant = dominantRgb(codesOf(matched));
     let dominantHeightIdentity: Rgb;
     if (identity !== null) {

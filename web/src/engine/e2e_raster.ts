@@ -5,7 +5,8 @@ import { type HeightmapResult, loadAndProcess } from "../core/heightmap_loader";
 import type { LabelData, VoxelContext } from "../core/pipeline/s06_voxel_building";
 import { run as runVoxels } from "../core/pipeline/s06_voxel_building";
 import { rasterizeBoundaryGeometry } from "../core/mesh_generators";
-import { type MeshContext, loadBoundaryGeometry, run as runMeshes } from "../core/pipeline/s07_mesh_generation";
+import { loadPieceBoundary } from "../core/pipeline/piece_boundary";
+import { type MeshContext, run as runMeshes } from "../core/pipeline/s07_mesh_generation";
 import type { NumberArray } from "../lib/types";
 import { removeFile, writeFile } from "./storage";
 import type { TaskContext } from "./tasks";
@@ -110,7 +111,7 @@ export async function runRaster(payload: RasterPayload, context: TaskContext): P
         const { boundary: _, ...rest } = payload;
         return await runRaster({ ...rest, meshes: { ...payload.meshes, piece_boundary_geometry_path: path } }, context);
       }
-      result.mask = Array.from(rasterizeBoundaryGeometry(await loadBoundaryGeometry(path), { heightPx: 20, widthPx: 24 }));
+      result.mask = Array.from(rasterizeBoundaryGeometry(await loadPieceBoundary(path), { heightPx: 20, widthPx: 24 }));
       return result;
     } finally {
       await removeFile(path);
@@ -123,6 +124,8 @@ export async function runRaster(payload: RasterPayload, context: TaskContext): P
   if (payload.failure === "memory") {
     // The helper Workers cannot create the 2**50 bytes for the mask of selected voxels.
     volume = { data: new Int8Array(100_000), shape: [1, 2 ** 25, 2 ** 25], dtype: "int8" } as typeof volume;
+    // The height is checked before the mask is created, as upstream.
+    payload = { ...payload, meshes: { ...payload.meshes, target_h: 2 ** 25 } };
   } else if (payload.failure === "crash") {
     taskContext.map = (async () => context.map("e2e.crash", [undefined, undefined])) as unknown as TaskContext["map"];
   }

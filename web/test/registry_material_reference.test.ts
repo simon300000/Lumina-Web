@@ -4,7 +4,8 @@
 // Limits (level E), written before any Web result was seen:
 // - Results must be equal in every field and type, where 1 and 1.0 are different. HTTP bodies must be equal
 //   as JSON, where 1 and 1.0 are the same. The status codes must be equal.
-// - Errors must have the same Python type and message.
+// - Errors must have the same Python type and message. Upstream checks backings with pydantic, whose messages the
+//   app does not copy ("<pydantic>"). There, the type must be ValueError.
 // - After each step, the library must have the same files, with the same bytes. This includes JSON spaces
 //   and key order.
 // - An exported ZIP file must have the same entries, in the same order, with the same modes, compression
@@ -16,6 +17,8 @@ import * as materialFiles from "../src/core/single_stage/material_files";
 import * as library from "../src/core/single_stage/material_library";
 import * as materialPackage from "../src/core/single_stage/material_package";
 import * as registryClient from "../src/core/single_stage/material_registry_client";
+import { containsLocalPath, parseBackingRef, publicBackingFields } from "../src/core/single_stage/measurement";
+import { publicCalibration } from "../src/core/resource_contribution";
 import * as materialSync from "../src/core/single_stage/material_sync";
 import { type Dict, pyJsonLoads, toPlainJson } from "../src/core/single_stage/python_support";
 import type { RequestBody } from "../src/engine/http";
@@ -115,6 +118,9 @@ async function outcome(run: () => unknown): Promise<Dict> {
   }
 }
 
+const withoutPydanticText = (expected: Dict, actual: Dict): Dict =>
+  expected.message === "<pydantic>" && "error" in actual ? { ...actual, message: "<pydantic>" } : actual;
+
 async function callApi(step: Step): Promise<Dict> {
   const [path, query] = step.path!.split("?");
   const headers = new Headers();
@@ -167,7 +173,7 @@ describe("material library references", () => {
           expect(canonical(toPlainJson(await callApi(step))), label).toBe(canonical(toPlainJson(step.expected)));
         } else {
           const expected = { ...step.expected };
-          const actual = await outcome(() => OPERATIONS[step.op!](camelCase(step.args ?? {})));
+          const actual = withoutPydanticText(expected, await outcome(() => OPERATIONS[step.op!](camelCase(step.args ?? {}))));
           expect(canonical(actual), label).toBe(canonical(expected));
         }
         expect(canonical(await readLibrary()), `${label}: files`).toBe(canonical(step.files));
@@ -188,6 +194,10 @@ describe("material function references", () => {
     material_type: (value) => materialFiles.resolvePickerMaterialType({}, value, "x"),
     rgb: materialFiles.safeRgbTriplet,
     catalog_source: materialSync.catalogMaterialSource,
+    local_path: containsLocalPath,
+    public_calibration: publicCalibration,
+    backing_ref: parseBackingRef,
+    backing_fields: publicBackingFields,
     channels: registryClient.normalizeMaterialRegistryChannels,
   };
   const references = fixture("functions.json") as Record<string, [value: unknown, expected: unknown][]>;
@@ -199,7 +209,9 @@ describe("material function references", () => {
   for (const [name, rows] of Object.entries(references)) {
     it(name, async () => {
       const actual = [];
-      for (const [value] of rows) actual.push([value, await outcome(() => functions[name](value as never))]);
+      for (const [value, expected] of rows) {
+        actual.push([value, withoutPydanticText(expected as Dict, await outcome(() => functions[name](value as never)))]);
+      }
       expect(canonical(actual)).toBe(canonical(rows));
     });
   }

@@ -229,6 +229,18 @@ export class ZipReader {
    * 1 GiB is decompressed, even if the declared size is smaller.
    */
   read(entryOrName: ZipEntry | string): Uint8Array {
+    return this.#read(entryOrName, null);
+  }
+
+  /**
+   * Decompress an entry without its declared size (see `core/zip_budget.ts`). At most `maxBytes` + 1 bytes are
+   * returned. The CRC is only checked if the data is not longer than `maxBytes`.
+   */
+  readActual(entry: ZipEntry, maxBytes: number): Uint8Array {
+    return this.#read(entry, maxBytes);
+  }
+
+  #read(entryOrName: ZipEntry | string, maxBytes: number | null): Uint8Array {
     const entry = typeof entryOrName === 'string' ? this.get(entryOrName) : entryOrName;
     if (!entry) throw new KeyError('There is no item named ' + repr(String(entryOrName)) + ' in the archive');
     const v = this.#view;
@@ -264,18 +276,20 @@ export class ZipReader {
     const raw = this.bytes.subarray(start, start + entry.compressedSize);
     // As in Python, this is an error even if the declared size is 0.
     if (raw.length === 0 && entry.compressedSize > 0) throw new EOFError();
+    const size = maxBytes === null ? entry.size : maxBytes + 1;
     let out: Uint8Array;
     let finished: boolean;
     if (entry.method === 0) {
-      out = raw.subarray(0, entry.size);
-      finished = raw.length >= Math.min(entry.compressedSize, entry.size);
+      out = raw.subarray(0, size);
+      finished = raw.length >= Math.min(entry.compressedSize, size);
     } else {
       const decompress = entry.method === 8 ? inflateRaw : entry.method === 12 ? decompressBzip2 : decompressZipLzma;
-      const result = decompress(raw, entry.size);
+      const result = decompress(raw, size);
       out = result.data;
-      finished = result.finished || out.length >= entry.size || raw.length === entry.compressedSize;
+      finished = result.finished || out.length >= size || raw.length === entry.compressedSize;
     }
     if (!finished) throw new EOFError();
+    if (maxBytes !== null && out.length > maxBytes) return out;
     if (crc32(out) !== entry.crc) throw new BadZipFile('Bad CRC-32 for file ' + repr(entry.name));
     return out;
   }

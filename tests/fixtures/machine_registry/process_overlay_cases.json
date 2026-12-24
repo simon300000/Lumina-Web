@@ -6660,5 +6660,5446 @@
     "initial_layer_height": "0.1"
    }
   }
+ ],
+ "strip": [
+  {
+   "settings": {},
+   "output": [
+    {},
+    {}
+   ]
+  },
+  {
+   "settings": null,
+   "output": [
+    {},
+    {}
+   ]
+  },
+  {
+   "settings": {
+    "layer_height": "0.08",
+    "infill_direction": "0"
+   },
+   "output": [
+    {
+     "layer_height": "0.08"
+    },
+    {
+     "infill_direction": "0"
+    }
+   ]
+  },
+  {
+   "settings": {
+    "infill_direction": 0,
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": 0.0,
+    "top_shell_thickness": null
+   },
+   "output": [
+    {
+     "top_shell_thickness": null
+    },
+    {
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0.0"
+    }
+   ]
+  },
+  {
+   "settings": {
+    "infill_direction": "45.7",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "output": [
+    {},
+    {
+     "infill_direction": "45.7",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0"
+    }
+   ]
+  },
+  {
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "output": [
+    {},
+    {
+     "top_shell_thickness": "0.6"
+    }
+   ]
+  }
+ ],
+ "apply": [
+  {
+   "project": {},
+   "settings": {},
+   "slicer": "BambuStudio",
+   "output": {}
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {},
+   "settings": {},
+   "slicer": "OrcaSlicer",
+   "output": {}
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {},
+   "settings": {},
+   "slicer": "SnapmakerOrca",
+   "output": {}
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {},
+   "settings": {},
+   "slicer": "ElegooSlicer",
+   "output": {}
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {},
+   "settings": {},
+   "slicer": "AnycubicSlicerNext",
+   "output": {}
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {},
+   "settings": {},
+   "slicer": "FlashStudio",
+   "output": {}
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {},
+   "settings": {},
+   "slicer": "QIDIStudio",
+   "output": {}
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {},
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {},
+   "settings": {},
+   "slicer": "PrusaSlicer",
+   "output": {}
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {}
+  },
+  {
+   "project": {},
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {}
+  },
+  {
+   "project": {},
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {}
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {},
+   "slicer": "BambuStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "infill_direction;internal_solid_infill_pattern;bottom_shell_thickness;top_shell_thickness",
+     "",
+     ""
+    ],
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "infill_direction",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "top_shell_thickness",
+     "",
+     ""
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {},
+   "slicer": "OrcaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "infill_direction;internal_solid_infill_pattern;bottom_shell_thickness;top_shell_thickness;solid_infill_direction",
+     "",
+     ""
+    ],
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "infill_direction;solid_infill_direction",
+     "",
+     ""
+    ],
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "top_shell_thickness",
+     "",
+     ""
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {},
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "infill_direction;internal_solid_infill_pattern;bottom_shell_thickness;top_shell_thickness;solid_infill_direction",
+     "",
+     ""
+    ],
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "infill_direction;solid_infill_direction",
+     "",
+     ""
+    ],
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "top_shell_thickness",
+     "",
+     ""
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {},
+   "slicer": "ElegooSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "infill_direction;internal_solid_infill_pattern;bottom_shell_thickness;top_shell_thickness;solid_infill_direction",
+     "",
+     ""
+    ],
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "infill_direction;solid_infill_direction",
+     "",
+     ""
+    ],
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "top_shell_thickness",
+     "",
+     ""
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {},
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "infill_direction;internal_solid_infill_pattern;bottom_shell_thickness;top_shell_thickness;solid_infill_direction",
+     "",
+     ""
+    ],
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "infill_direction;solid_infill_direction",
+     "",
+     ""
+    ],
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "top_shell_thickness",
+     "",
+     ""
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {},
+   "slicer": "FlashStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "infill_direction;internal_solid_infill_pattern;bottom_shell_thickness;top_shell_thickness;solid_infill_direction",
+     "",
+     ""
+    ],
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "infill_direction;solid_infill_direction",
+     "",
+     ""
+    ],
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "top_shell_thickness",
+     "",
+     ""
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {},
+   "slicer": "QIDIStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "infill_direction;internal_solid_infill_pattern;bottom_shell_thickness;top_shell_thickness",
+     "",
+     ""
+    ],
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "infill_direction",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "top_shell_thickness",
+     "",
+     ""
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {},
+   "slicer": "PrusaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {},
+   "slicer": "BambuStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;internal_solid_infill_pattern;top_shell_thickness",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "top_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;top_shell_thickness",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {},
+   "slicer": "OrcaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;internal_solid_infill_pattern;top_shell_thickness;solid_infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;solid_infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;top_shell_thickness",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {},
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;internal_solid_infill_pattern;top_shell_thickness;solid_infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;solid_infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;top_shell_thickness",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {},
+   "slicer": "ElegooSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;internal_solid_infill_pattern;top_shell_thickness;solid_infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;solid_infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;top_shell_thickness",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {},
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;internal_solid_infill_pattern;top_shell_thickness;solid_infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;solid_infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;top_shell_thickness",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {},
+   "slicer": "FlashStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;internal_solid_infill_pattern;top_shell_thickness;solid_infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;solid_infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;top_shell_thickness",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {},
+   "slicer": "QIDIStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "infill_direction": "0",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction;internal_solid_infill_pattern;top_shell_thickness",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "top_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "infill_direction": "45.7",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;infill_direction",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops;top_shell_thickness",
+     "x"
+    ],
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {},
+   "slicer": "PrusaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "infill_direction": "45",
+    "different_settings_to_system": [
+     "layer_height;wall_loops",
+     "x"
+    ],
+    "bottom_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "slicer": "BambuStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "slicer": "OrcaSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "slicer": "ElegooSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "slicer": "FlashStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "slicer": "QIDIStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "slicer": "PrusaSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 0,
+        "bottom_solid_min_thickness": 0.0,
+        "top_solid_min_thickness": 0.0
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7
+       }
+      }
+     }
+    ]
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "config_containers": [
+     {
+      "configuration": {
+       "print_settings": {
+        "fill_angle": 45,
+        "bottom_solid_min_thickness": 0.7,
+        "top_solid_min_thickness": 0.6
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {},
+   "slicer": "BambuStudio",
+   "output": {
+    "config_containers": []
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "config_containers": [],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {},
+   "slicer": "OrcaSlicer",
+   "output": {
+    "config_containers": []
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "config_containers": [],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {},
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "config_containers": []
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "SnapmakerOrca",
+   "output": {
+    "config_containers": [],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {},
+   "slicer": "ElegooSlicer",
+   "output": {
+    "config_containers": []
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "ElegooSlicer",
+   "output": {
+    "config_containers": [],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {},
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "config_containers": []
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "AnycubicSlicerNext",
+   "output": {
+    "config_containers": [],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {},
+   "slicer": "FlashStudio",
+   "output": {
+    "config_containers": []
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0",
+    "solid_infill_direction": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "45.7",
+    "solid_infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "FlashStudio",
+   "output": {
+    "config_containers": [],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {},
+   "slicer": "QIDIStudio",
+   "output": {
+    "config_containers": []
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "config_containers": [],
+    "infill_direction": "45.7"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "QIDIStudio",
+   "output": {
+    "config_containers": [],
+    "top_shell_thickness": "0.6"
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {},
+   "slicer": "PrusaSlicer",
+   "output": {
+    "config_containers": []
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "0",
+    "internal_solid_infill_pattern": "monotonic",
+    "bottom_shell_thickness": "0",
+    "top_shell_thickness": "0"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "config_containers": []
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "infill_direction": "45.7"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "config_containers": []
+   }
+  },
+  {
+   "project": {
+    "config_containers": []
+   },
+   "settings": {
+    "top_shell_thickness": "0.6"
+   },
+   "slicer": "PrusaSlicer",
+   "output": {
+    "config_containers": []
+   }
+  }
+ ],
+ "alignInfillWidth": [
+  {
+   "project": {},
+   "nozzle": "0.2",
+   "slicer": "BambuStudio",
+   "output": {}
+  },
+  {
+   "project": {},
+   "nozzle": "0.2",
+   "slicer": "OrcaSlicer",
+   "output": {}
+  },
+  {
+   "project": {},
+   "nozzle": "0.4",
+   "slicer": "BambuStudio",
+   "output": {}
+  },
+  {
+   "project": {},
+   "nozzle": "0.4",
+   "slicer": "OrcaSlicer",
+   "output": {}
+  },
+  {
+   "project": {},
+   "nozzle": "0.6",
+   "slicer": "BambuStudio",
+   "output": {}
+  },
+  {
+   "project": {},
+   "nozzle": "0.6",
+   "slicer": "OrcaSlicer",
+   "output": {}
+  },
+  {
+   "project": {},
+   "nozzle": "0.8",
+   "slicer": "BambuStudio",
+   "output": {}
+  },
+  {
+   "project": {},
+   "nozzle": "0.8",
+   "slicer": "OrcaSlicer",
+   "output": {}
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.5"
+   },
+   "nozzle": "0.2",
+   "slicer": "BambuStudio",
+   "output": {
+    "initial_layer_infill_line_width": "0.25"
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.5"
+   },
+   "nozzle": "0.2",
+   "slicer": "OrcaSlicer",
+   "output": {
+    "initial_layer_infill_line_width": "0.25"
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.5"
+   },
+   "nozzle": "0.4",
+   "slicer": "BambuStudio",
+   "output": {
+    "initial_layer_infill_line_width": "0.42"
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.5"
+   },
+   "nozzle": "0.4",
+   "slicer": "OrcaSlicer",
+   "output": {
+    "initial_layer_infill_line_width": "0.42"
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.5"
+   },
+   "nozzle": "0.6",
+   "slicer": "BambuStudio",
+   "output": {
+    "initial_layer_infill_line_width": "0.5"
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.5"
+   },
+   "nozzle": "0.6",
+   "slicer": "OrcaSlicer",
+   "output": {
+    "initial_layer_infill_line_width": "0.5"
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.5"
+   },
+   "nozzle": "0.8",
+   "slicer": "BambuStudio",
+   "output": {
+    "initial_layer_infill_line_width": "0.5"
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.5"
+   },
+   "nozzle": "0.8",
+   "slicer": "OrcaSlicer",
+   "output": {
+    "initial_layer_infill_line_width": "0.5"
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "nozzle": "0.2",
+   "slicer": "BambuStudio",
+   "output": {
+    "initial_layer_infill_line_width": "0.25",
+    "different_settings_to_system": [
+     "initial_layer_infill_line_width",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "nozzle": "0.2",
+   "slicer": "OrcaSlicer",
+   "output": {
+    "initial_layer_infill_line_width": "0.25",
+    "different_settings_to_system": [
+     "initial_layer_infill_line_width",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "nozzle": "0.4",
+   "slicer": "BambuStudio",
+   "output": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "nozzle": "0.4",
+   "slicer": "OrcaSlicer",
+   "output": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "nozzle": "0.6",
+   "slicer": "BambuStudio",
+   "output": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "nozzle": "0.6",
+   "slicer": "OrcaSlicer",
+   "output": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "nozzle": "0.8",
+   "slicer": "BambuStudio",
+   "output": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "nozzle": "0.8",
+   "slicer": "OrcaSlicer",
+   "output": {
+    "initial_layer_infill_line_width": "0.42",
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  }
+ ],
+ "mixedSublayer": [
+  {
+   "project": {},
+   "slicer": "BambuStudio",
+   "output": {}
+  },
+  {
+   "project": {},
+   "slicer": "OrcaSlicer",
+   "output": {}
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "enable_mixed_color_sublayer": "1"
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "enable_mixed_color_sublayer": 0
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "enable_mixed_color_sublayer": 0
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "enable_mixed_color_sublayer": 1
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "enable_mixed_color_sublayer": false
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "enable_mixed_color_sublayer": false
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "enable_mixed_color_sublayer": true
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "enable_mixed_color_sublayer": null
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "enable_mixed_color_sublayer": null
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "enable_mixed_color_sublayer": ""
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ]
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ]
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "1"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": 0
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": 0
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": 1
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": false
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": false
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": true
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": null
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": null
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H2D",
+    "nozzle_diameter": [
+     "0.4",
+     "0.4"
+    ],
+    "enable_mixed_color_sublayer": ""
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "enable_mixed_color_sublayer",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "enable_mixed_color_sublayer",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "enable_mixed_color_sublayer",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "1"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "enable_mixed_color_sublayer",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": 0
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "enable_mixed_color_sublayer",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": 1
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "enable_mixed_color_sublayer",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": false
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "enable_mixed_color_sublayer",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": true
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "enable_mixed_color_sublayer",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": null
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "enable_mixed_color_sublayer",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.4"
+    ],
+    "different_settings_to_system": [
+     "",
+     "",
+     ""
+    ],
+    "enable_mixed_color_sublayer": ""
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ]
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ]
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ]
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ]
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "1"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": 0
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": 0
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": 1
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": false
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": false
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": true
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": null
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": null
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab P3C",
+    "nozzle_diameter": [
+     "0.2"
+    ],
+    "enable_mixed_color_sublayer": ""
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "1"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": 0
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": 1
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": false
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": true
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": null
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": [],
+    "printer_variant": "0.4",
+    "enable_mixed_color_sublayer": ""
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "1"
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "1"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": 0
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": 0
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": 1
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": 1
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": false
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": false
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": true
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": true
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": null
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": null
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "BambuStudio",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": "0"
+   }
+  },
+  {
+   "project": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": ""
+   },
+   "slicer": "OrcaSlicer",
+   "output": {
+    "printer_model": "Bambu Lab H3C",
+    "nozzle_diameter": "0.4",
+    "enable_mixed_color_sublayer": ""
+   }
+  }
  ]
 }

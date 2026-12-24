@@ -261,7 +261,7 @@
      },
      {
       "name": "Custom - uint16",
-      "color_mode": "4-Color (CMYW)",
+      "color_mode": "6-Color (CMYWGK 1296)",
       "path": "lut-preset/Custom/uint16.npy"
      },
      {

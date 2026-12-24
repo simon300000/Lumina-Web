@@ -1,3 +1,4 @@
+import { nativeFileInput } from "../integrations/electron";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   ArrowPathIcon,
@@ -34,6 +35,7 @@ import { useI18n } from "../i18n/context";
 import { filamentIdentity } from "../utils/filamentIdentity";
 import { prepareFeedbackImage } from "../utils/feedbackImages";
 import { resourceColorMode } from "../utils/resourcePresentation";
+import { openCommunityLink } from "../integrations/communityLink";
 import Button from "./ui/Button";
 import { CommunityConnection } from "./CommunityAccount";
 import ContributionQueue from "./ContributionQueue";
@@ -170,14 +172,29 @@ export default function ResourceContribution({
   resourceKey,
   initialDisplay,
   queueId,
+  autoOpen = false,
+  onAutoOpenHandled,
+  initialPrintImages,
 }: {
   kind: ResourceKind;
   resourceKey?: string;
   initialDisplay?: Record<string, unknown>;
   queueId?: string;
+  autoOpen?: boolean;
+  onAutoOpenHandled?: () => void;
+  initialPrintImages?: Partial<Record<PrintImageRole, File | null>>;
 }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  const onAutoOpenHandledRef = useRef(onAutoOpenHandled);
+  onAutoOpenHandledRef.current = onAutoOpenHandled;
+  useEffect(() => {
+    if (!autoOpen) {
+      return;
+    }
+    setOpen(true);
+    onAutoOpenHandledRef.current?.();
+  }, [autoOpen]);
   return (
     <>
       <Button
@@ -191,6 +208,7 @@ export default function ResourceContribution({
           resourceKey={resourceKey}
           initialDisplay={initialDisplay}
           queueId={queueId}
+          initialPrintImages={initialPrintImages}
           onClose={() => setOpen(false)}
         />
       )}
@@ -784,6 +802,7 @@ function ContributionFormDialog({
   onClose,
   queueId,
   revision,
+  initialPrintImages,
 }: {
   kind: ResourceKind;
   resourceKey: string;
@@ -791,6 +810,7 @@ function ContributionFormDialog({
   onClose: () => void;
   queueId?: string;
   revision?: OwnedRevision;
+  initialPrintImages?: Partial<Record<PrintImageRole, File | null>>;
 }) {
   const { t, lang } = useI18n();
   const descriptionId = useId();
@@ -817,6 +837,7 @@ function ContributionFormDialog({
     { key: string; role: PrintImageRole; data: string }[]
   >([]);
   const [error, setError] = useState("");
+  const [linkError, setLinkError] = useState(false);
   const [receipt, setReceipt] = useState<ContributionReceipt | null>(null);
   const [profileSelections, setProfileSelections] = useState<Record<number, string>>({});
   const [updatesResourceId, setUpdatesResourceId] = useState("");
@@ -964,6 +985,37 @@ function ContributionFormDialog({
     setPrintImages([]);
     setPreparingSlot(null);
   }, [connection?.subject]);
+
+  useEffect(() => {
+    if (kind !== "materials" || !initialPrintImages) {
+      return undefined;
+    }
+    let cancelled = false;
+    const epoch = accountEpochRef.current;
+    void (async () => {
+      for (const role of ["white_card", "black_card"] as const) {
+        const file = initialPrintImages[role];
+        if (!file) {
+          continue;
+        }
+        try {
+          const data = await prepareFeedbackImage(file);
+          if (!cancelled && mountedRef.current && epoch === accountEpochRef.current) {
+            setPrintImages((previous) =>
+              previous.some((item) => item.role === role)
+                ? previous
+                : [...previous, { key: nextPrintPhotoKey(), role, data }],
+            );
+          }
+        } catch {
+          // Prefill is optional; the user can still attach or replace photos.
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [kind, initialPrintImages, connection?.subject]);
 
   useEffect(() => {
     setOwnSource(null);
@@ -1119,6 +1171,7 @@ function ContributionFormDialog({
                 href={`${connection.web_url}/#/${kind === "luts" ? "luts" : "submissions"}`}
                 target="_blank"
                 rel="noreferrer"
+                onClick={(event) => openCommunityLink(event, setLinkError)}
                 className={`${actionLinkClass} ghost-control -ml-2.5 min-h-8 px-2.5 py-1 text-xs`}
               >
                 <ArrowTopRightOnSquareIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -1148,6 +1201,7 @@ function ContributionFormDialog({
       }
     >
       <CommunityConnection disabled={busy} compact />
+      {linkError && <StatusBanner tone="error" role="alert">{t("contribution_browser_error")}</StatusBanner>}
 
       {error && (
         <StatusBanner tone="error" role="alert">
@@ -1576,6 +1630,7 @@ function ContributionFormDialog({
                         id={slotInputId}
                         name={`print_images_${slot.role}`}
                         type="file"
+                        onClick={nativeFileInput("import_image")}
                         accept="image/jpeg,image/png,image/webp"
                         multiple={slot.max > 1}
                         aria-describedby={`${slotHintId} ${printPhotoPrivacyId}`}
@@ -1696,6 +1751,7 @@ export function ContributionDialog({
   onClose,
   queueId,
   revision,
+  initialPrintImages,
 }: {
   kind: ResourceKind;
   resourceKey?: string;
@@ -1703,6 +1759,7 @@ export function ContributionDialog({
   onClose: () => void;
   queueId?: string;
   revision?: OwnedRevision;
+  initialPrintImages?: Partial<Record<PrintImageRole, File | null>>;
 }) {
   if (!resourceKey) {
     return <ContributionHistoryDialog onClose={onClose} />;
@@ -1715,6 +1772,7 @@ export function ContributionDialog({
       onClose={onClose}
       queueId={queueId}
       revision={revision}
+      initialPrintImages={initialPrintImages}
     />
   );
 }

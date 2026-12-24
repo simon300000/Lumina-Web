@@ -11,7 +11,8 @@
 // * the download: same TTL, lifecycle and public flag; the filename is a mkstemp name on both sides
 //   ("tmp" + 8 random characters + ".zip" → "<mkstemp>.zip"); the same ZIP entries in the same order; each entry
 //   is a 3MF package with the same entries in the same order, PNG entries by decoded pixels, every other entry as
-//   text after masking. Masked: UUIDs (→ <uuidN> in order of first appearance in each package), the ZIP
+//   text after masking. Masked: the `source_file` names in Metadata/model_settings.config (random temporary names
+//   and the local time on both sides; slicers only show them), the Title (that name again) and dates of a model, UUIDs (→ <uuidN> in order of first appearance in each package), the ZIP
 //   date/time fields (not compared) and the download filename above. Geometry is thus equal value by value;
 // * planning functions (axis counts, grid shapes, tile specs, axis boundaries, basename normalisation): values
 //   equal; errors by type and message. No numeric tolerance anywhere.
@@ -24,7 +25,7 @@ import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
 import { fileRegistry, sessionStore, workerPool } from "../src/api/dependencies";
 import { externalizePreviewCacheToArtifacts } from "../src/api/preview_cache_artifacts";
-import { validatedLargeFormatAxisBoundaries } from "../src/api/routers/converter/large_format";
+import { cacheAxisBoundaries, rasterTileAxis } from "../src/api/routers/converter/large_format";
 import { CachedPreviewAnalysisError } from "../src/core/errors";
 import type { NdArray } from "../src/core/ndarray";
 import {
@@ -41,12 +42,12 @@ import { Image } from "../src/lib/pillow_image";
 import { initImageCodec } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
 import { ZipFileWriter, openZipFile } from "../src/lib/zip_file";
+import { withoutWorkshopForm } from "./support/generation";
 import { installMachineRegistry } from "./support/threemf_package";
 
 type Json = any;
-const cases = JSON.parse(
-  readFileSync(new URL("../../tests/fixtures/converter-large-format/cases.json", import.meta.url), "utf8"),
-);
+const cases = withoutWorkshopForm(JSON.parse(
+  readFileSync(new URL("../../tests/fixtures/converter-large-format/cases.json", import.meta.url), "utf8")));
 const lutBytes = new Uint8Array(readFileSync(new URL(`../../tests/fixtures/${cases.inputs.lut}`, import.meta.url)));
 const tiny3mf = Uint8Array.from(atob(cases.inputs.tiny_3mf), (c) => c.charCodeAt(0));
 const MISSING_SESSION = "00000000-0000-0000-0000-000000000000";
@@ -94,9 +95,17 @@ async function makeSession(session: Json = {}): Promise<string> {
     sessionStore.put(sid, "preview_cache", structuredClone(cacheMode));
   }
   for (const [key, value] of Object.entries(session.extra ?? {})) {
-    const item = value as Json;
-    sessionStore.put(sid, key, item !== null && typeof item === "object" && "$array" in item
-      ? decode(cases.inputs.arrays[item.$array]) : structuredClone(item));
+    let item = value as Json;
+    if (item !== null && typeof item === "object" && "$array" in item) {
+      item = decode(cases.inputs.arrays[item.$array]);
+    } else if (item !== null && typeof item === "object" && "$png" in item) {
+      const array = decode(cases.inputs.arrays[item.$png]);
+      const [height, width] = array.shape as [number, number];
+      item = await writeFile(
+        encodePng(Image.fromArray({ data: array.data as Uint8Array, height, width, channels: 4 })), ".png");
+      sessionStore.registerTempFile(sid, item);
+    }
+    sessionStore.put(sid, key, structuredClone(item));
   }
   return sid;
 }
@@ -122,7 +131,11 @@ async function describeFile(path: string): Promise<Json> {
   return null;
 }
 
-async function describeFiles(params: Record<string, unknown>): Promise<Record<string, unknown>> {
+async function describeFiles(all: Record<string, unknown>): Promise<Record<string, unknown>> {
+  const crop = (all.frame_crop ?? {}) as Record<string, unknown>;
+  const params: Record<string, unknown> = {
+    ...all, "frame_crop.path": crop.path, "frame_crop.holes_path": crop.holes_path,
+  };
   const files: Record<string, unknown> = {};
   for (const key of Object.keys(params).sort()) {
     const value = params[key];
@@ -213,7 +226,8 @@ function norm(value: unknown, aliases: Aliases): unknown {
   if (Array.isArray(value)) return value.map((v) => norm(v, aliases));
   if (value !== null && typeof value === "object") {
     const object = value as Record<string, unknown>;
-    return Object.fromEntries(Object.keys(object).sort().map((k) => [k, norm(object[k], aliases)]));
+    return Object.fromEntries(
+      Object.keys(object).sort().map((k) => [k, norm(object[k], aliases)]));
   }
   return value;
 }
@@ -242,6 +256,8 @@ function stripValidation(body: Json): Json {
   return body;
 }
 
+const TITLE_RE = /(<metadata name="(?:Title|CreationDate|ModificationDate)">)[^<]*/g;
+const SOURCE_RE = /(key="source_file" value=")[^"]*"/g;
 const UUID_RE = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g;
 const isPngBytes = (content: Uint8Array) =>
   content[0] === 0x89 && content[1] === 0x50 && content[2] === 0x4e && content[3] === 0x47;
@@ -256,7 +272,7 @@ async function describePackage(data: Uint8Array): Promise<Json[]> {
       entries.push({ name: info.name, png: describePng(content) });
       continue;
     }
-    const text = new TextDecoder("utf-8", { fatal: true }).decode(content).replace(UUID_RE, (found) => {
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(content).replace(TITLE_RE, "$1<masked>").replace(SOURCE_RE, "$1<source>\"").replace(UUID_RE, (found) => {
       const lower = found.toLowerCase();
       if (!uuids.has(lower)) uuids.set(lower, `<uuid${uuids.size}>`);
       return uuids.get(lower)!;
@@ -333,9 +349,10 @@ const PLANNING: Record<string, (input: Json) => Json> = {
     row: s.row, col: s.col, label: s.label, x0_mm: s.x0Mm, y0_mm: s.y0Mm, x1_mm: s.x1Mm, y1_mm: s.y1Mm,
     width_mm: s.widthMm, height_mm: s.heightMm,
   }))),
-  boundaries: (input) => outcome(() => validatedLargeFormatAxisBoundaries({
-    totalMm: input[0], tileMm: input[1], sourcePixels: input[2], cachePixels: input[3],
-  })),
+  boundaries: (input) => outcome(() => {
+    const tiles = rasterTileAxis(input[0], input[1], input[2]);
+    return [tiles, cacheAxisBoundaries(tiles, input[0], input[3])];
+  }),
   basenames: (input) => outcome(() => [
     normalizeLargeFormatSourceBasename(input), formatLargeFormatTileLabel({ sourceBasename: input, tileLabel: "R1C2" }),
   ]),
@@ -351,16 +368,8 @@ afterEach(() => {
 
 // ---------------------------------------------------------------- comparison
 
-/**
- * Cases whose strict test is skipped because the Web differs.
- * - raster_real, svg_native_real: the `source_file` metadata of each part in Metadata/model_settings.config is the
- *   name of the temporary 3MF. Python names it after its random mkstemp tile image and the local time
- *   (`<stem>_Lumina_HiFi_4C_<YYYYMMDD_HHMMSS>.3mf`) or a random mkstemp name (`tmpXXXXXXXX.3mf`); the Web's tile
- *   image is a storage file named by a UUID, and the time differs. Because the Web's UUID is counted by the UUID
- *   mask, the later <uuidN> numbers shift by one. Slicers only show this name; printing is not affected.
- *   Checked once with the value replaced by the same placeholder on both sides: both cases were then equal.
- */
-const KNOWN_DIFFERENCES = new Set<string>(["raster_real", "svg_native_real"]);
+/** Cases whose strict test is skipped because the Web differs. None at present. */
+const KNOWN_DIFFERENCES = new Set<string>([]);
 
 const same = (actual: unknown, expected: unknown) => isDeepStrictEqual(JSON.parse(JSON.stringify(actual)), expected);
 const GENERATE_KEYS = ["status", "response", "file", "worker_calls"];

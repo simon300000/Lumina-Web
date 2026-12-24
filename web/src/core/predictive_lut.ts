@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/predictive_lut.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/predictive_lut.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Predictive LUT runtimes: candidate recipes with their predicted OpenCV Lab colours. They come, in this order,

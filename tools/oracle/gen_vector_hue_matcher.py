@@ -16,16 +16,15 @@ which cases the hue matcher changes):
   hue100/gradient: hue_weight 1.0, chroma_gate 15.
   hue050_gate0/gradient: hue_weight 0.5, chroma_gate 0.
   kdtree_none: hue_weight 0, then img_processor.kdtree = None (the error is recorded as [type, message]).
-3MF case: generate_final_model (vector, Double-sided, spacer 1.2, quantize 48, no loop) of gradient.svg with
+3MF case: generate_final_model (vector, Double-sided, spacer 1.2, quantize 48, no loop) of occlusion.svg with
 hue_weight 0.5 and chroma_gate 15, summarised as gen_vector_branch.py does.
 """
 from __future__ import annotations
 
-import dataclasses
 import os
 from pathlib import Path
 
-from gen_vector_analysis import enc, non_timing
+from gen_vector_analysis import analysis_fields, enc, non_timing
 from gen_vector_branch import summarise_3mf
 from oracle_common import DATA, FIXTURES, ROOT, deterministic, save_json, write_manifest
 
@@ -62,7 +61,7 @@ def case(name: str, svg: str, hue_weight: float, chroma_gate: float, no_kdtree: 
         deterministic()
         processor, analysis = analyse(svg, hue_weight, chroma_gate, no_kdtree)
         fields = {}
-        for field in dataclasses.fields(analysis):
+        for field in analysis_fields(analysis):
             value = getattr(analysis, field.name)
             if field.name == "stage_timings":
                 value = non_timing(value)
@@ -84,10 +83,10 @@ def main() -> None:
     cases = [case(*spec) for spec in CASES]
     cases.append(case("kdtree_none", "basic_shapes", 0.0, 15.0, no_kdtree=True))
     deterministic()
-    generate = {"name": "3mf_hue050/gradient", "svg": "gradient", "hue_weight": 0.5, "chroma_gate": 15.0}
+    generate = {"name": "3mf_hue050/occlusion", "svg": "occlusion", "hue_weight": 0.5, "chroma_gate": 15.0}
     try:
         result = generate_final_model(
-            str(SVG / "gradient.svg"), str(LUT), 60.0, 1.2, "Double-sided", COLOR_MODE, False, 4.0, 8.0, 2.5, None,
+            str(SVG / "occlusion.svg"), str(LUT), 60.0, 1.2, "Double-sided", COLOR_MODE, False, 4.0, 8.0, 2.5, None,
             modeling_mode=ModelingMode.VECTOR, quantize_colors=48, hue_weight=0.5, chroma_gate=15.0,
         )
         threemf, _glb, _preview, status, _recipe = result

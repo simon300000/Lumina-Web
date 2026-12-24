@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s12_result_assembly.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s12_result_assembly.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
+//
+// Not ported: the GLB of the print library (`managed_download`, core/pipeline/library_preview.py).
 
 import { getLogger } from "../../api/structured_logging";
 import { KeyError, PyTypeError, ValueError } from "../../engine/errors";
@@ -83,7 +85,7 @@ export async function run(ctx: PipelineContext): Promise<PipelineContext> {
       ` (avg ${formatFixed(heightmapStats.avg_mm, 1)}mm)`;
   }
   if (loopAdded && loopInfo) msg += ` | Loop: ${loopMaterialLabel(loopInfo, slotNames)}`;
-  if (glbPath && targetW * targetH > 500_000) msg += " | 3D preview simplified";
+  if (glbPath && targetW * targetH > 500_000 && !ctx.cloisonne_parts_built) msg += " | 3D preview simplified";
 
   ctx.result_tuple = [outPath, glbPath, previewImg, msg, colorRecipePath];
   return ctx;

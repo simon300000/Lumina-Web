@@ -17,8 +17,11 @@ from api.schemas.converter import (
     CleanupSessionFilesRequest,
     CleanupSessionFilesResponse,
 )
-from api.session_store import SessionStore
+from api.session_store import SessionStore, session_asset_lock
 from api.structured_logging import get_logger
+
+from .async_glb import resolve_registered_preview_glb
+from .wire_map_assets import wire_map_thumbnail_id
 
 router = APIRouter()
 log = get_logger(__name__)
@@ -49,7 +52,7 @@ def _collect_regeneration_input_paths(session_data: dict | None) -> set[str]:
     if not session_data:
         return set()
     keep_paths: set[str] = _collect_preview_cache_artifact_paths(session_data)
-    for key in ("image_path", "lut_path"):
+    for key in ("image_path", "lut_path", "cloisonne_wire_map_path"):
         path = session_data.get(key)
         if not isinstance(path, str) or not path:
             continue
@@ -69,12 +72,27 @@ def cleanup_session_files(
     """Delete intermediate files for a session, preserving specified file IDs.
     删除 session 的中间文件（预览 PNG、GLB 等），保留指定的文件 ID（如已下载的 3MF）。
     """
+    with session_asset_lock(body.session_id):
+        return _cleanup_session_files(body, registry, store)
+
+
+def _cleanup_session_files(body: CleanupSessionFilesRequest, registry: FileRegistry,
+                           store: SessionStore) -> CleanupSessionFilesResponse:
+    session = store.get(body.session_id) or {}
     keep_file_ids = set(body.keep_file_ids) if body.keep_file_ids else set()
+    if thumbnail_id := wire_map_thumbnail_id(session):
+        keep_file_ids.add(thumbnail_id)
+    # A download can precede the browser's first poll for this publication.
+    cache = session.get("preview_cache")
+    if isinstance(cache, dict):
+        active = resolve_registered_preview_glb(
+            cache=cache, sid=body.session_id, registry=registry, include_previous=True,
+        )
+        if active:
+            keep_file_ids.add(active.file_id)
     session_entries = registry.get_session_entries(body.session_id)
     valid_keep_file_ids: set[str] = set()
-    keep_paths: set[str] = _collect_regeneration_input_paths(
-        store.get(body.session_id)
-    )
+    keep_paths = _collect_regeneration_input_paths(session)
     for file_id in keep_file_ids:
         entry = session_entries.get(file_id)
         if entry is None:
@@ -99,11 +117,11 @@ def cleanup_session_files(
     }
     existing_paths = {path for path in candidate_paths if os.path.exists(path)}
 
-    store.cleanup_temp_files_except(body.session_id, keep_paths=keep_paths or None)
     registry.cleanup_session_except(
         body.session_id,
         keep_file_ids=valid_keep_file_ids or None,
     )
+    store.cleanup_temp_files_except(body.session_id, keep_paths=keep_paths, registry=registry)
     cleaned = sum(1 for path in existing_paths if not os.path.exists(path))
     log.info(
         "Session files cleaned",

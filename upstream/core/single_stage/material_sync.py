@@ -6,13 +6,15 @@ import errno
 import math
 import weakref
 import json
+import logging
 import os
 import re
 import threading
 import time
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Iterator, Sequence
 
 from core.filament_display import filament_display
 from core.errors import MaterialSyncBusyError
@@ -51,6 +53,38 @@ _MATERIAL_SYNC_STATUS_CACHE_LOCK = threading.RLock()
 _MATERIAL_SYNC_STATUS_CACHE: dict[str, dict[str, Any]] = {}
 
 
+def _clean_contributor_name(value: Any) -> str | None:
+    """Return a trimmed contributor name, ignoring empty or no-attribution placeholders.
+    返回去除首尾空白的贡献者名称，忽略空值与明确无署名占位标记。
+    """
+    return material_files.clean_contributor_name(value)
+
+
+def _resolve_sync_display(
+    display: Any,
+    calibration_provenance: Any = None,
+) -> dict[str, Any]:
+    """Normalize sync display metadata and fall back to calibration provenance contributor.
+    规范化同步展示元数据；若缺少贡献者署名，则回退读取校准来源中的校准者名称。
+    """
+    normalized = filament_display(display)
+    contributor = (
+        _clean_contributor_name(normalized.get("contributor_name"))
+        or _clean_contributor_name(normalized.get("author"))
+    )
+    if contributor is None and isinstance(calibration_provenance, dict):
+        contributor = _clean_contributor_name(
+            calibration_provenance.get("calibrator_display_name")
+        )
+    if contributor is not None:
+        normalized["contributor_name"] = contributor
+    else:
+        normalized.pop("contributor_name", None)
+    if _clean_contributor_name(normalized.get("author")) is None:
+        normalized.pop("author", None)
+    return normalized
+
+
 def _empty_material_sync_index() -> dict[str, Any]:
     return {
         "schema_version": _MATERIAL_SYNC_INDEX_SCHEMA_VERSION,
@@ -63,27 +97,64 @@ def _empty_material_sync_index() -> dict[str, Any]:
     }
 
 
-def _load_material_sync_index_with_state(target_root: Path) -> tuple[dict[str, Any], str]:
-    index_path = target_root / "_sync" / "index.json"
-    if not index_path.is_file():
+def _strict_json_object_pairs_hook(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"Duplicate JSON object key in sync index: {key!r}")
+        obj[key] = value
+    return obj
+
+
+def _parse_material_sync_index_bytes(raw_bytes: bytes | None) -> tuple[dict[str, Any], str]:
+    if raw_bytes is None:
         return _empty_material_sync_index(), "missing"
     try:
-        index = json.loads(index_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        index = json.loads(
+            raw_bytes.decode("utf-8"),
+            object_pairs_hook=_strict_json_object_pairs_hook,
+        )
+    except (ValueError, RecursionError):
         return _empty_material_sync_index(), "invalid"
     if not isinstance(index, dict):
         return _empty_material_sync_index(), "invalid"
+    for mapping_key in ("registries", "installed", "revisions", "local_overrides", "catalog_validators"):
+        if mapping_key in index and not isinstance(index[mapping_key], dict):
+            return _empty_material_sync_index(), "invalid"
+    installed_map = index.get("installed")
+    if isinstance(installed_map, dict):
+        for installed_entry in installed_map.values():
+            if not isinstance(installed_entry, dict):
+                return _empty_material_sync_index(), "invalid"
+    revisions_map = index.get("revisions")
+    if isinstance(revisions_map, dict):
+        for material_revisions in revisions_map.values():
+            if not isinstance(material_revisions, dict):
+                return _empty_material_sync_index(), "invalid"
+            for revision_entry in material_revisions.values():
+                if not isinstance(revision_entry, dict):
+                    return _empty_material_sync_index(), "invalid"
     index.setdefault("schema_version", _MATERIAL_SYNC_INDEX_SCHEMA_VERSION)
-    index.setdefault("registries", {})
-    index.setdefault("installed", {})
-    index.setdefault("revisions", {})
-    index.setdefault("local_overrides", {})
-    index.setdefault("catalog_validators", {})
+    for mapping_key in ("registries", "installed", "revisions", "local_overrides", "catalog_validators"):
+        if mapping_key not in index:
+            index[mapping_key] = {}
     return index, "ready"
 
 
-def _load_material_sync_index(target_root: Path) -> dict[str, Any]:
-    index, _index_state = _load_material_sync_index_with_state(target_root)
+def _load_material_sync_index_with_state(target_root: Path) -> tuple[dict[str, Any], str]:
+    try:
+        raw = (target_root / "_sync" / "index.json").read_bytes()
+    except FileNotFoundError:
+        return _empty_material_sync_index(), "missing"
+    except OSError:
+        return _empty_material_sync_index(), "invalid"
+    return _parse_material_sync_index_bytes(raw)
+
+
+def _load_material_sync_index(target_root: Path, *, for_update: bool = False) -> dict[str, Any]:
+    index, state = _load_material_sync_index_with_state(target_root)
+    if for_update and state == "invalid":
+        raise ValueError("Cannot overwrite a damaged material sync index")
     return index
 
 
@@ -138,12 +209,14 @@ def _installed_package_identities(target_root: Path) -> dict[tuple[str, str], tu
     }
 
 
-def _local_material_sync_entries(target_root: Path) -> list[dict[str, Any]]:
+def _local_material_sync_entries(target_root: Path, directories: list[Path] | None = None) -> list[dict[str, Any]]:
     entries: list[dict[str, Any]] = []
     if not target_root.exists():
         return entries
     root_resolved = target_root.resolve()
-    for material_dir in material_files._discover_saved_material_dirs(target_root):
+    if directories is None:
+        directories = material_files._discover_saved_material_dirs(target_root)
+    for material_dir in directories:
         try:
             package_manifest, _files_to_write = material_package._build_material_bundle_package_manifest(
                 target_root=target_root,
@@ -420,6 +493,12 @@ def get_material_sync_status(*, materials_dir: str | None = None) -> dict[str, A
     revision_map = raw_revisions if isinstance(raw_revisions, dict) else {}
     installed_entries: list[dict[str, Any]] = []
     seen_signatures: set[tuple[str, str]] = set()
+    restricted: set[Path] = set()
+    indexed = {
+        Path(name) for entry in installed_map.values()
+        if isinstance(entry, dict) and isinstance(name := entry.get("local_directory"), str)
+    }
+    directories = material_files.accessible_material_dirs(target_root, indexed=indexed, restricted=restricted)
     for raw_material_id, raw_entry in installed_map.items():
         if not isinstance(raw_entry, dict):
             continue
@@ -435,7 +514,9 @@ def get_material_sync_status(*, materials_dir: str | None = None) -> dict[str, A
                 material_dir = (target_root / Path(local_directory)).resolve()
                 material_dir.relative_to(root_resolved)
                 local_exists = material_dir.is_dir()
-                material_file_exists = (material_dir / "material.json").is_file()
+                material_file_exists = (material_dir / "material.json").is_file() and not any(
+                    (target_root / local_directory).is_relative_to(path) for path in restricted
+                )
             except (OSError, ValueError):
                 local_exists = False
                 material_file_exists = False
@@ -478,7 +559,7 @@ def get_material_sync_status(*, materials_dir: str | None = None) -> dict[str, A
             seen_signatures.add(signature)
         installed_entries.append(entry)
 
-    for local_entry in _local_material_sync_entries(target_root):
+    for local_entry in _local_material_sync_entries(target_root, directories):
         signature = _material_sync_signature(local_entry)
         if signature is not None and signature in seen_signatures:
             continue
@@ -502,6 +583,7 @@ def get_material_sync_status(*, materials_dir: str | None = None) -> dict[str, A
     status_payload = {
         "schema_version": str(index.get("schema_version") or _MATERIAL_SYNC_INDEX_SCHEMA_VERSION),
         "index_state": index_state,
+        "restricted_directories": sorted(path.relative_to(target_root).as_posix() for path in restricted),
         "last_sync_at": index.get("last_sync_at"),
         "registries": registries,
         "installed_count": sum(
@@ -512,12 +594,15 @@ def get_material_sync_status(*, materials_dir: str | None = None) -> dict[str, A
         "installed": installed_entries,
         "local_overrides_count": len(local_overrides),
     }
-    _store_material_sync_status_cache(target_root, index_marker, status_payload)
+    if not restricted:
+        _store_material_sync_status_cache(target_root, index_marker, status_payload)
     return material_files._json_clone(status_payload)
 
 
 def _material_sync_metadata_by_directory(target_root: Path) -> dict[str, dict[str, Any]]:
-    index = _load_material_sync_index(target_root)
+    index, state = _load_material_sync_index_with_state(target_root)
+    if state == "invalid":
+        logging.getLogger(__name__).warning("Skipping invalid material sync index in %s", target_root)
     installed = index.get("installed")
     if not isinstance(installed, dict):
         return {}
@@ -538,24 +623,46 @@ def _material_sync_metadata_by_directory(target_root: Path) -> dict[str, dict[st
             "sync_revision_id": str(raw_entry.get("revision_id") or ""),
             "sync_channel": channel,
             "sync_official": channel == "official",
+            "display_hash": raw_entry.get("content_hash"),
         }
         if display := filament_display(raw_entry.get("display")):
-            metadata[local_directory].update(display=display, display_hash=raw_entry.get("content_hash"))
+            metadata[local_directory]["display"] = display
     return metadata
 
 
 def _write_material_sync_index(target_root: Path, index: dict[str, Any]) -> None:
+    _replace_material_sync_index(target_root, json.dumps(index, ensure_ascii=False, indent=2).encode("utf-8"))
+
+
+def _replace_material_sync_index(target_root: Path, contents: bytes | None) -> None:
     sync_dir = target_root / "_sync"
-    sync_dir.mkdir(parents=True, exist_ok=True)
     index_path = sync_dir / "index.json"
-    tmp_path = sync_dir / f"index.json.tmp-{os.getpid()}-{uuid.uuid4().hex}"
-    tmp_path.write_text(
-        json.dumps(index, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    tmp_path.replace(index_path)
+    if contents is None:
+        index_path.unlink(missing_ok=True)
+    else:
+        sync_dir.mkdir(parents=True, exist_ok=True)
+        tmp_path = sync_dir / f"index.json.tmp-{os.getpid()}-{uuid.uuid4().hex}"
+        try:
+            tmp_path.write_bytes(contents)
+            tmp_path.replace(index_path)
+        finally:
+            tmp_path.unlink(missing_ok=True)
     _invalidate_material_sync_status_cache(target_root)
     material_files._invalidate_material_library_cache(target_root)
+
+
+@contextmanager
+def _restore_material_sync_index_on_error(target_root: Path) -> Iterator[None]:
+    """Restore the exact pre-import index while the caller holds the library file lock."""
+    try:
+        original = (target_root / "_sync" / "index.json").read_bytes()
+    except FileNotFoundError:
+        original = None
+    try:
+        yield
+    except BaseException:
+        _replace_material_sync_index(target_root, original)
+        raise
 
 
 def _record_material_sync_entries(
@@ -567,7 +674,7 @@ def _record_material_sync_entries(
     if not installed_packages:
         return
     now = material_files._now_iso()
-    index = _load_material_sync_index(target_root)
+    index = _load_material_sync_index(target_root, for_update=True)
     installed = index.setdefault("installed", {})
     if not isinstance(installed, dict):
         installed = {}
@@ -579,6 +686,10 @@ def _record_material_sync_entries(
     for package, destination_dir in installed_packages:
         material_id = str(package["material_id"])
         display = package.get("display") if isinstance(package.get("display"), dict) else {}
+        resolved_display = _resolve_sync_display(
+            display,
+            package.get("calibration_provenance"),
+        )
         material_revisions = revisions.setdefault(material_id, {})
         if not isinstance(material_revisions, dict):
             material_revisions = {}
@@ -602,7 +713,7 @@ def _record_material_sync_entries(
             "local_directory": material_files._relative_directory_name(target_root, destination_dir),
             "display_brand": str(display.get("brand") or ""),
             "display_name": str(display.get("material_name") or destination_dir.name),
-            "display": filament_display(display),
+            "display": resolved_display,
             "installed_at": now,
             "updated_at": now,
         }
@@ -764,7 +875,7 @@ def _record_material_registry_refresh(
     catalog_validator: dict[str, Any] | None,
 ) -> None:
     now = material_files._now_iso()
-    index = _load_material_sync_index(target_root)
+    index = _load_material_sync_index(target_root, for_update=True)
     registries = index.setdefault("registries", {})
     if not isinstance(registries, dict):
         registries = {}
@@ -879,7 +990,7 @@ def _link_existing_catalog_revisions(
     """Link active legacy entries after confirming their on-disk revisions."""
     if not matches:
         return
-    index = _load_material_sync_index(target_root)
+    index = _load_material_sync_index(target_root, for_update=True)
     installed = index.get("installed")
     if not isinstance(installed, dict):
         return
@@ -1039,7 +1150,7 @@ def rollback_material_sync_revision(
         raise ValueError("material_id and revision_id are required")
     target_root = Path(materials_dir or material_files.MATERIALS_DIR)
     with _MaterialSyncRefreshFileLock(target_root):
-        index = _load_material_sync_index(target_root)
+        index = _load_material_sync_index(target_root, for_update=True)
         installed = index.setdefault("installed", {})
         revisions = index.setdefault("revisions", {})
         if not isinstance(installed, dict) or not isinstance(revisions, dict):

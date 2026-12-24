@@ -86,6 +86,14 @@ if sys.platform in {"darwin", "linux"}:
     import resource
 
     def peak_rss():
+        if sys.platform == "linux":
+            try:
+                with open("/proc/self/status", encoding="utf-8") as status:
+                    for line in status:
+                        if line.startswith("VmHWM:"):
+                            return int(line.split()[1]) * 1024
+            except OSError:
+                pass
         rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         return rss if sys.platform == "darwin" else rss * 1024
 

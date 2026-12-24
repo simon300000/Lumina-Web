@@ -61,6 +61,8 @@ export const RETR_TREE = 3;
 export const CHAIN_APPROX_SIMPLE = 2;
 export const ROTATE_90_CLOCKWISE = 0;
 export const ROTATE_90_COUNTERCLOCKWISE = 2;
+export const DIST_L2 = 2;
+export const DIST_MASK_PRECISE = 0;
 export const LINE_8 = 8;
 export const LINE_AA = 16;
 export const MARKER_CROSS = 0;
@@ -414,6 +416,27 @@ export class OpenCV {
     return this.transform((s, m, dst) => m._lcv_dilate!(s.input(src), dst, s.input(kernel), iterations));
   }
 
+  erode<T extends NumberArray>(src: ImageArray<T> | Mat, kernel: Image, iterations = 1): ImageArray<T> {
+    return this.transform((s, m, dst) => m._lcv_erode!(s.input(src), dst, s.input(kernel), iterations));
+  }
+
+  /** `ddepth` -1 keeps the depth of `src`. */
+  Sobel<T extends NumberArray>(
+    src: ImageArray<T> | Mat, ddepth: number, dx: number, dy: number, ksize = 3,
+  ): ImageArray<T> {
+    return this.transform((s, m, dst) => m._lcv_Sobel!(s.input(src), dst, ddepth, dx, dy, ksize));
+  }
+
+  distanceTransform(src: ImageArray | Mat, distanceType: number, maskSize: number): ImageArray<Float32Array> {
+    return this.transform((s, m, dst) => m._lcv_distanceTransform!(s.input(src), dst, distanceType, maskSize));
+  }
+
+  /** Changes and returns `markers`, like cv2. `image` has 3 channels of uint8. */
+  watershed(image: ImageArray | Mat, markers: ImageArray<Int32Array>): ImageArray<Int32Array> {
+    this.modify(markers, (s, m, pointer) => m._lcv_watershed!(s.input(image), pointer));
+    return markers;
+  }
+
   morphologyEx<T extends NumberArray>(
     src: ImageArray<T> | Mat, op: number, kernel: Image, iterations = 1,
   ): ImageArray<T> {
@@ -501,8 +524,10 @@ export class OpenCV {
     });
   }
 
-  fillPoly(img: Image, pts: readonly Int32Array[], value: Scalar): void {
-    this.modify(img, (s, m, pointer) => m._lcv_fillPoly!(pointer, ...s.contours(pts), ...color(value)));
+  /** `shift` is the number of fractional bits of `pts` and `offset`. */
+  fillPoly(img: Image, pts: readonly Int32Array[], value: Scalar, shift = 0, offset: Point = [0, 0]): void {
+    this.modify(img, (s, m, pointer) =>
+      m._lcv_fillPoly!(pointer, ...s.contours(pts), ...color(value), shift, ...offset));
   }
 
   drawContours(

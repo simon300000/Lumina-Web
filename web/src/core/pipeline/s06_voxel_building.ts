@@ -1,23 +1,36 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s06_voxel_building.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s06_voxel_building.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-/** S06 — Voxel matrix building (5 modes). */
+/**
+ * S06 — Voxel matrix building (5 modes).
+ *
+ * In cloisonné mode, S07 takes the enamel and the wire from the vector design. The voxels only give it the backing.
+ */
 
 import { getLogger } from "../../api/structured_logging.ts";
 import {
-  ImportError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
+  ImportError, KeyError, MemoryError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
 } from "../../engine/errors.ts";
-import { rint, roundDecimals } from "../../lib/np_round.ts";
 import { searchsorted, union1d } from "../../lib/np_sort.ts";
-import { pyInt, pyRound } from "../../lib/py_builtins.ts";
-import type { ImageArray, TypedArray } from "../../lib/types.ts";
+import { pyFloatValue, pyInt, pyRoundInt } from "../../lib/py_builtins.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
+import type { ImageArray, NumberArray, TypedArray } from "../../lib/types.ts";
+import { type Geometry, affineTransform } from "../../wasm/geos.ts";
+import { loadOpenCV } from "../../wasm/opencv.ts";
+import type { CloisonneDesign, EnamelMode, WireSource } from "../cloisonne.ts";
 import type { HeightmapStats } from "../heightmap_loader.ts";
+import { parseHexColor } from "../color_similarity.ts";
+import { CloisonneChamberError } from "../errors.ts";
 import { MeshArrays, type NdArray, type PyInt, equalMasks } from "../layered_meshing.ts";
-import { DEFAULT_LAYER_HEIGHT, resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
+import type { RasterMask } from "../outline_geometry.ts";
+import {
+  DEFAULT_LAYER_HEIGHT, backingLayers, magnetLayerCounts, reliefLayerCounts, resolveExportPlan,
+} from "../print_layers.ts";
 import { checkTaskCancelled } from "../task_cancellation.ts";
-import { toShaped } from "./pipeline_context.ts";
+import { loadPieceBoundary } from "./piece_boundary.ts";
+import { toImage, toShaped } from "./pipeline_context.ts";
+import { hexToRgbTuple } from "./pipeline_utils.ts";
 
 const log = getLogger("core.pipeline.s06_voxel_building");
 
@@ -64,15 +77,10 @@ export interface LutSource {
   base_channel_idx?: number | null;
 }
 
-interface WireProcessor {
-  extractWireframeMask?(
-    rgb: ImageArray, targetW: number, pixelScale: number, wireWidthMm: number,
-  ): Uint8Array | Promise<Uint8Array>;
-}
-
 export interface VoxelContext {
   material_matrix: NdArray;
-  mask_solid: Mask;
+  /** Either array form (toShaped). Cloisonné mode removes the parts that are too small to print. */
+  mask_solid: Mask | ImageArray;
   matched_rgb: ImageArray;
   pixel_scale: number;
   spacer_thick: number;
@@ -86,7 +94,21 @@ export interface VoxelContext {
   enable_cloisonne?: boolean;
   wire_width_mm?: number;
   wire_height_mm?: number;
-  processor?: WireProcessor | null;
+  nozzle_size?: string | number | null;
+  quantize_colors?: number;
+  cloisonne_wire_source?: string | null;
+  cloisonne_enamel_mode?: string | null;
+  cloisonne_fill_mode?: string;
+  cloisonne_recipe_mask?: RasterMask | null;
+  /** The artwork, which guides the wire. */
+  image_path?: string | null;
+  modeling_mode?: string | null;
+  svg_pixels_per_mm?: number | null;
+  target_width_mm?: number;
+  cloisonne_wire_map_path?: string | null;
+  cloisonne_wire_map_box?: readonly [number, number, number, number] | null;
+  cloisonne_wire_map_invert?: boolean | null;
+  piece_boundary_geometry_path?: string | null;
   target_w?: number;
   target_h?: number;
   enable_relief?: boolean;
@@ -101,8 +123,18 @@ export interface VoxelContext {
   lut_metadata?: LutSource | null;
   enable_coating?: boolean;
   coating_height_mm?: unknown;
+  /** Colours that get their own material, as `#rrggbb`. */
+  free_color_set?: ReadonlySet<string> | readonly string[] | null;
+  /** Read and extended when a flat face-up stack has free colours. */
+  slot_names?: readonly string[];
+  preview_colors?: ReadonlyMap<number | string, unknown> | Record<string, unknown>;
   // Results
+  /** The free colours already have their own labels in the volume, so S08 adds no meshes for them. */
+  free_colors_in_optical_stack?: boolean;
   error?: string | null;
+  /** Cloisonné mode only. */
+  cloisonne_design?: CloisonneDesign;
+  boundary_geometry?: Geometry | null;
   full_matrix?: LabelVolume;
   voxel_z_edges?: BigInt64Array | null;
   backing_metadata?: BackingMetadata;
@@ -117,19 +149,9 @@ export interface VoxelContext {
 
 // ---------------------------------------------------------------- numbers and arrays
 
-/** `int(value)` of a float. */
-function toInt(value: number): number {
-  if (Number.isNaN(value)) throw new ValueError("cannot convert float NaN to integer");
-  if (!Number.isFinite(value)) throw new OverflowError("cannot convert float infinity to integer");
-  const integer = Math.trunc(value);
-  if (!Number.isSafeInteger(integer)) throw new Error("More than 2**53 - 1 layers are not supported");
-  return integer;
-}
-
-/** `max(1, int(round(thickness / layer height)))`. */
-function layerCount(thicknessMm: number, layerHeightMm: number): number {
-  return Math.max(1, toInt(rint(thicknessMm / layerHeightMm)));
-}
+/** Layers of the raised wire: `max(1, int(round(thickness / layer height)))`. */
+const wireLayerCount = (thicknessMm: number, layerHeightMm: number): number =>
+  Math.max(1, pyRoundInt(thicknessMm / layerHeightMm));
 
 const pyTuple = (shape: readonly number[]): string => `(${shape.join(", ")}${shape.length === 1 ? "," : ""})`;
 
@@ -206,14 +228,10 @@ function updateBambuBaseLayerCtxFromVoxels(
     faceOrientationOverride: "up" | null;
   },
 ): void {
-  const layerHeight = resolveLayerHeightMm(ctx);
-  let colorHeight = Math.max(0, options.numLayers) * layerHeight;
-  if (ctx.enable_coating) colorHeight += resolveCoatingHeightMm(ctx.coating_height_mm);
-  ctx.bambu_base_height_mm = layerCount(options.thicknessMm, layerHeight) * layerHeight;
-  ctx.bambu_color_height_mm = colorHeight;
-  ctx.bambu_face_orientation = options.faceOrientationOverride ??
-    (isDoubleSided(options.structureMode) ? "double" : options.colorMode.includes("5-Color Extended") ? "up" : "down");
-  ctx.enable_base_layer_height_modifier = (ctx.enable_base_layer_height_modifier ?? true) && !ctx.enable_relief;
+  Object.assign(ctx, resolveExportPlan({
+    ...ctx, structure_mode: options.structureMode, color_mode: options.colorMode, color_layers: options.numLayers,
+    spacer_thick: options.thicknessMm, bambu_face_orientation: options.faceOrientationOverride,
+  }).meshMetadata());
 }
 
 const isDoubleSided = (mode: string): boolean => mode.includes("双面") || mode.includes("Double");
@@ -302,23 +320,11 @@ export function resolveFridgeCavityZRange(
   [backingStart, backingEnd]: readonly [number, number], shellLayers: number, cavityLayers: number,
 ): [start: number, end: number] | null {
   if (cavityLayers <= 0 || shellLayers <= 0) return null;
-  const backingLayers = backingEnd - backingStart + 1;
-  if (backingLayers <= 0 || shellLayers + cavityLayers > backingLayers) return null;
+  const available = backingEnd - backingStart + 1;
+  if (available <= 0 || shellLayers + cavityLayers > available) return null;
   const start = backingStart === 0 ? backingStart + shellLayers : backingEnd - shellLayers - cavityLayers + 1;
   const end = start + cavityLayers - 1;
   return start < backingStart || end > backingEnd ? null : [start, end];
-}
-
-/** Return the minimum backing thickness required after layer quantization. */
-function resolveMinFridgeSpacerThick(magnets: readonly FridgeMagnet[], layerHeightMm: number): number {
-  const shellLayers = layerCount(0.4, layerHeightMm);
-  let requiredLayers = shellLayers;
-  for (const magnet of magnets) {
-    const thickness = magnet.thickness_mm ?? 0;
-    if (thickness <= 0) continue;
-    requiredLayers = Math.max(requiredLayers, shellLayers + layerCount(thickness, layerHeightMm));
-  }
-  return requiredLayers * layerHeightMm;
 }
 
 /** Copy the given planes into a new volume. */
@@ -340,11 +346,10 @@ function carveFridgeMagnetCavities(
   volume: LabelVolume, mask: Mask, pixelScale: number, metadata: BackingMetadata, magnets: readonly FridgeMagnet[],
   layerHeightMm: number, allocations: MeshArrays,
 ): LabelVolume {
-  const shellLayers = layerCount(0.4, layerHeightMm);
   const { backing_z_min_map: minMap, backing_z_max_map: maxMap } = metadata;
   const cuts: { start: number; stop: number; magnet: FridgeMagnet }[] = [];
   for (const magnet of magnets) {
-    const cavityLayers = layerCount(magnet.thickness_mm ?? 0, layerHeightMm);
+    const [shellLayers, cavityLayers] = magnetLayerCounts(magnet.thickness_mm ?? 0, layerHeightMm);
     const range = resolveFridgeCavityZRange(metadata.backing_z_range, shellLayers, cavityLayers);
     if (range !== null) cuts.push({ start: range[0], stop: range[1] + 1, magnet });
   }
@@ -504,7 +509,7 @@ export function buildVoxelMatrix(
   }
   const [height, width, opticalLayers] = checkGrid(material, [solid]);
   const footprint = resolveBackingMask(options.backingMask, solid, allocations);
-  const spacerLayers = layerCount(spacerThick, layerHeightMm);
+  const spacerLayers = backingLayers(spacerThick, layerHeightMm);
   const storedSpacer = compactBacking ? 1 : spacerLayers;
   const isDouble = isDoubleSided(structureMode);
   const volume = createVolume(
@@ -529,11 +534,10 @@ export function buildVoxelMatrix(
 }
 
 /**
- * Face-up voxel matrix for 5-Color Extended mode: the backing is at the bottom (print-bed side) and the
- * viewing surface at the top.
+ * Flat face-up voxel matrix: the backing is at the bottom (print-bed side) and the viewing surface at the top.
  *
- * Layer 0 of the material matrix is the viewing surface. For base 1024 stacks it is -1 (air padding), so
- * their viewing surface is 1 Z below the extended stacks, and each Z has at most 4 materials.
+ * Layer 0 of the material matrix is the viewing surface. For base 1024 stacks of 5-Color Extended mode it is -1
+ * (air padding), so their viewing surface is 1 Z below the extended stacks, and each Z has at most 4 materials.
  */
 export function buildVoxelMatrixFaceup(
   material: NdArray, solid: Mask, spacerThick: number, backingColorId = 0, options: BuildOptions = {},
@@ -541,7 +545,7 @@ export function buildVoxelMatrixFaceup(
   const { compactBacking = false, layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new MeshArrays() } = options;
   const [height, width, opticalLayers] = checkGrid(material, [solid]);
   const footprint = resolveBackingMask(options.backingMask, solid, allocations);
-  const spacerLayers = layerCount(spacerThick, layerHeightMm);
+  const spacerLayers = backingLayers(spacerThick, layerHeightMm);
   const storedSpacer = compactBacking ? 1 : spacerLayers;
   const volume = createVolume(
     material, [backingColorId], [storedSpacer + opticalLayers, height, width],
@@ -574,19 +578,28 @@ export interface ReliefOptions {
   /** Source colors, used only to look up heights. Replacements must never change them. */
   heightIdentityRgb?: ImageArray | null;
   backingMask?: NdArray | null;
+  /** Backing layers that every painted column keeps below its recipe. */
+  minimumBackingLayers?: number;
   layerHeightMm?: number;
   allocations?: MeshArrays;
 }
 
-/**
- * Build a 2.5D relief voxel matrix with heights by color or by pixel.
- *
- * The optical layers are at the top of each column. Below them is the backing. Where there is backing
- * but no artwork, only backing fills the configured thickness or height.
- */
-export function buildReliefVoxelMatrix(options: ReliefOptions): VoxelResult {
+export interface ReliefColumns {
+  /** The first optical layer of each column. */
+  opticalStart: Int32Array | Float64Array;
+  /** First and last backing layer of each column, or -1. */
+  backingZMin: Int32Array | Float64Array;
+  backingZMax: Int32Array | Float64Array;
+  maxZLayers: number;
+  maxHeightMm: number;
+  /** maxHeightMm is an np.float32 upstream. */
+  isFloat32: boolean;
+}
+
+/** Quantize the column heights once, without a three-dimensional volume. The caller releases the maps. */
+export function reliefColumns(options: Omit<ReliefOptions, "backingColorId">): ReliefColumns {
   const {
-    matchedRgb, material, solid, defaultHeight, backingColorId, heightMatrix = null, globalMaxHeight = null,
+    matchedRgb, material, solid, defaultHeight, heightMatrix = null, globalMaxHeight = null, minimumBackingLayers = 0,
     layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new MeshArrays(),
   } = options;
   const colorHeightMap = normalizeColorHeightMap(options.colorHeightMap);
@@ -625,8 +638,7 @@ export function buildReliefVoxelMatrix(options: ReliefOptions): VoxelResult {
     }
   }
 
-  // Step 2: the number of layers. The largest array value is float32 and keeps NumPy's float32
-  // rounding. A given maximum is a Python float, which is rounded as a decimal.
+  // Step 2: the number of layers. The largest array value is float32, and is divided in float32.
   const hasBackingMask = Boolean(options.backingMask);
   let maxHeightMm = globalMaxHeight ?? defaultHeight;
   let isFloat32 = false;
@@ -637,30 +649,34 @@ export function buildReliefVoxelMatrix(options: ReliefOptions): VoxelResult {
       isFloat32 = true;
     }
   }
-  const layerHeight32 = Math.fround(layerHeightMm);
-  const maxLayers = isFloat32
-    ? roundDecimals(Float32Array.of(maxHeightMm / layerHeight32), 12)[0]
-    : pyRound(maxHeightMm / layerHeightMm, 12);
-  let maxZLayers = Math.max(opticalLayers + 1, toInt(Math.ceil(maxLayers)));
+  const MAX_LAYERS = 2 ** 31 - 1;
+  if (maxHeightMm / layerHeightMm > MAX_LAYERS) {
+    // NumPy would have to create this int64 array. It refuses sizes from 2**63 bytes, and cannot allocate smaller ones.
+    const bytes = (maxHeightMm / layerHeightMm) * size * 8;
+    if (bytes < 2 ** 63) throw new MemoryError("The relief has too many layers for the available memory");
+    throw new ValueError("array is too big; `arr.size * arr.dtype.itemsize` is larger than the maximum possible size.");
+  }
+  let maxZLayers = Math.max(
+    opticalLayers + 1, reliefLayerCounts(isFloat32 ? Float32Array.of(maxHeightMm) : [maxHeightMm], layerHeightMm)[0],
+  );
 
   // Painted columns reserve space for the optical recipe above their backing. A backing-only column has
-  // no recipe to subtract from its physical height.
+  // no recipe to subtract from its physical height. Heights above the maximum are clipped below.
+  const highest = (maxZLayers + 1) * layerHeightMm;
   for (let index = 0; index < size; index++) {
-    heights[index] = Math.fround(Math.max(layerHeight32, heights[index])) / layerHeight32;
+    heights[index] = Math.min(Math.max(Math.fround(layerHeightMm), heights[index]), highest);
   }
-  const requested = allocations.track(roundDecimals(heights, 12));
+  const requested = allocations.track(reliefLayerCounts(heights, layerHeightMm));
   allocations.release(heights);
-  const bareLayers = hasBackingMask && heightMatrix === null ? layerCount(defaultHeight, layerHeightMm) : 0;
+  const bareLayers = hasBackingMask && heightMatrix === null ? backingLayers(defaultHeight, layerHeightMm) : 0;
   const largestZ = Math.max(maxZLayers, bareLayers);
   const opticalStart = createIntegers(largestZ, size, allocations);
   const maxMap = createIntegers(largestZ, size, allocations);
   const minMap = createIntegers(largestZ, size, allocations);
   let lastBackingZ = -1;
   for (let index = 0; index < size; index++) {
-    // As on arm64, NaN becomes 0 and a large value becomes the largest int64, which is clipped here.
-    const value = requested[index];
-    const layers = Number.isNaN(value) ? 0 : Math.min(Math.ceil(value), maxZLayers);
-    opticalStart[index] = Math.max(layers, opticalLayers) - opticalLayers;
+    const layers = Math.min(requested[index], maxZLayers);
+    opticalStart[index] = Math.max(layers, opticalLayers + minimumBackingLayers) - opticalLayers;
     let top = footprint.data[index] !== 0 ? opticalStart[index] - 1 : -1;
     if (hasBackingMask && footprint.data[index] !== 0 && solid.data[index] === 0) {
       top = (heightMatrix === null ? bareLayers : layers) - 1;
@@ -672,6 +688,25 @@ export function buildReliefVoxelMatrix(options: ReliefOptions): VoxelResult {
   allocations.release(requested);
   if (footprint !== solid) allocations.release(footprint.data);
   maxZLayers = Math.max(maxZLayers, lastBackingZ + 1);
+  return { opticalStart, backingZMin: minMap, backingZMax: maxMap, maxZLayers, maxHeightMm, isFloat32 };
+}
+
+/**
+ * Build a 2.5D relief voxel matrix with heights by color or by pixel.
+ *
+ * The optical layers are at the top of each column. Below them is the backing. Where there is backing
+ * but no artwork, only backing fills the configured thickness or height.
+ */
+export function buildReliefVoxelMatrix(options: ReliefOptions): VoxelResult {
+  const {
+    material, solid, backingColorId, layerHeightMm = DEFAULT_LAYER_HEIGHT, allocations = new MeshArrays(),
+  } = options;
+  const { opticalStart, backingZMin: minMap, backingZMax: maxMap, maxZLayers, maxHeightMm, isFloat32 } =
+    reliefColumns({ ...options, allocations });
+  const [height, width, opticalLayers] = material.shape;
+  const size = height * width;
+  let lastBackingZ = -1;
+  for (let index = 0; index < size; index++) lastBackingZ = Math.max(lastBackingZ, maxMap[index]);
 
   const volume = createVolume(material, [backingColorId], [maxZLayers, height, width], "int64", allocations);
   for (let z = 0, offset = 0; z <= lastBackingZ; z++, offset += size) {
@@ -717,8 +752,8 @@ export function buildCloisonneVoxelMatrix(
   const [height, width, opticalLayers] = checkGrid(material, [solid]);
   if (wireframe.length !== height * width) throw new Error("S06 arrays have different sizes");
   const footprint = resolveBackingMask(options.backingMask, solid, allocations);
-  const spacerLayers = layerCount(spacerThick, layerHeightMm);
-  const wireLayers = layerCount(wireHeightMm, layerHeightMm);
+  const spacerLayers = backingLayers(spacerThick, layerHeightMm);
+  const wireLayers = wireLayerCount(wireHeightMm, layerHeightMm);
   const storedSpacer = compactBacking ? 1 : spacerLayers;
   const wireStart = storedSpacer + opticalLayers;
   const volume = createVolume(
@@ -774,77 +809,188 @@ async function loadHeightmap(
   }
 }
 
-/** Extract the wire mask from the matched colours. */
-async function wireframeMask(ctx: VoxelContext): Promise<Uint8Array> {
-  const { matched_rgb: rgb, pixel_scale: pixelScale, wire_width_mm: wireWidth = 0.4, processor } = ctx;
-  if (processor?.extractWireframeMask) {
-    return processor.extractWireframeMask(rgb, ctx.target_w ?? rgb.width, pixelScale, wireWidth);
+/** The material matrix without its layers. */
+const withoutLayers = ({ shape: [height, width], dtype }: NdArray): NdArray =>
+  ({ data: new Int32Array(0), shape: [height, width, 0], dtype });
+
+/** `printable_silhouette()`, for a mask in either array form. */
+async function silhouette(ctx: VoxelContext, mask: NdArray | ImageArray, nozzle: number): Promise<Mask> {
+  const { printableSilhouette } = await import("../cloisonne.ts");
+  const { data, shape } = toShaped<NdArray>(mask, { mask: true });
+  const [height, width] = shape;
+  const binary = Uint8Array.from(data as ArrayLike<number>, (value) => (value ? 1 : 0));
+  const result = printableSilhouette({ data: binary, height, width }, ctx.pixel_scale, nozzle, await loadOpenCV());
+  return { data: result.data, shape: [height, width], dtype: "bool" };
+}
+
+/** Pixels whose recipes the design must not merge: those of the colour replacements, and the free colours. */
+function recipeMaskOf(ctx: VoxelContext): RasterMask | null {
+  const given = ctx.cloisonne_recipe_mask ?? null;
+  const freeColors = [...(ctx.free_color_set ?? [])];
+  if (freeColors.length === 0) return given;
+  const { data: rgb, height, width } = ctx.matched_rgb;
+  const free = new Set(freeColors.map((color) => {
+    const [r, g, b] = hexToRgbTuple(color);
+    return r * 65536 + g * 256 + b;
+  }));
+  const data = new Uint8Array(height * width);
+  for (let index = 0, at = 0; index < data.length; index++, at += 3) {
+    const isFree = free.has(rgb[at] * 65536 + rgb[at + 1] * 256 + rgb[at + 2]);
+    data[index] = isFree || (given !== null && given.data[index] !== 0) ? 1 : 0;
   }
-  const { extractWireframeMask } = await import("./processing_ops/wireframe_extractor.ts");
-  return extractWireframeMask(rgb, pixelScale, wireWidth);
+  return { data, height, width };
+}
+
+/** The vector design of cloisonné mode. Also puts it and the boundary of the piece in the context. */
+async function buildCloisonneDesign(
+  ctx: VoxelContext, material: NdArray, solid: Mask, nozzle: number, threads: number | undefined,
+): Promise<CloisonneDesign> {
+  const { buildDesign, sourceGuide } = await import("../cloisonne.ts");
+  const [height, width] = solid.shape;
+  const pitch = ctx.pixel_scale;
+  const boundary = await loadPieceBoundary(ctx.piece_boundary_geometry_path);
+  ctx.boundary_geometry = boundary;
+  const stacks = toImage(material) as ImageArray<NumberArray>;
+  const { data } = material;
+  if (data instanceof BigInt64Array || data instanceof BigUint64Array) stacks.data = Int32Array.from(data, Number);
+  const design = await buildDesign({
+    rgb: ctx.matched_rgb,
+    solid: { data: solid.data, height, width },
+    stacks,
+    pitch,
+    requestedWidth: ctx.wire_width_mm ?? 0.4,
+    nozzle,
+    colors: ctx.quantize_colors ?? 24,
+    clip: boundary && affineTransform(boundary, [pitch, 0, 0, -pitch, 0, height * pitch]),
+    recipeMask: recipeMaskOf(ctx),
+    sourceRgb: await sourceGuide(ctx, height, width, { threads }),
+    wireSource: (ctx.cloisonne_wire_source ?? "palette") as WireSource,
+    enamelMode: (ctx.cloisonne_enamel_mode ?? "auto") as EnamelMode,
+    svgPath: ctx.image_path,
+    sampledBacking: ctx.backing_mask != null || Boolean(ctx.enable_fridge_magnet && ctx.fridge_magnets?.length),
+    printedFill: (ctx.cloisonne_fill_mode ?? "printed") === "printed",
+  }, { threads });
+  ctx.cloisonne_design = design;
+  return design;
+}
+
+/**
+ * Give the optical voxels of each free colour their own slot, before the backing is added. Returns the material
+ * matrix unchanged if there are no free colours; otherwise a copy that `allocations` holds.
+ */
+function separateFreeColors(ctx: VoxelContext, material: NdArray, solid: Mask, allocations: MeshArrays): NdArray {
+  const values = [...(ctx.free_color_set ?? [])];
+  if (values.length === 0) return material;
+  const { data: rgb } = ctx.matched_rgb;
+  const [height, width, layers] = material.shape;
+  const read = labelReader(material);
+  const labels = allocations.create(Int32Array, material.data.length);
+  for (let index = 0; index < labels.length; index++) labels[index] = read(index);
+  const slots = [...ctx.slot_names!];
+  const previewColors = ctx.preview_colors!;
+  const colors = new Map<number | string, unknown>(
+    previewColors instanceof Map ? previewColors
+      : Object.entries(previewColors).map(([key, value]) => [/^-?\d+$/.test(key) ? Number(key) : key, value]),
+  );
+  const wanted = new Map(values.map((value) => {
+    const [r, g, b] = parseHexColor(value);
+    return [r * 65536 + g * 256 + b, [r, g, b]] as const;
+  }));
+  for (const code of [...wanted.keys()].sort((a, b) => a - b)) {
+    checkTaskCancelled();
+    const slot = slots.length;
+    let isUsed = false;
+    for (let index = 0; index < height * width; index++) {
+      const at = index * 3;
+      if (solid.data[index] === 0 || rgb[at] * 65536 + rgb[at + 1] * 256 + rgb[at + 2] !== code) continue;
+      isUsed = true;
+      for (let layer = index * layers; layer < (index + 1) * layers; layer++) if (labels[layer] >= 0) labels[layer] = slot;
+    }
+    if (!isUsed) continue;
+    slots.push(`Free_${code.toString(16).padStart(6, "0")}`);
+    colors.set(slot, [...wanted.get(code)!, 255]);
+  }
+  ctx.slot_names = slots;
+  ctx.preview_colors = colors;
+  ctx.free_colors_in_optical_stack = true;
+  return { data: labels, shape: material.shape, dtype: "int32" };
 }
 
 /**
  * Build the voxel matrix for the selected mode (standard, 5-color, cloisonné or relief) and add it to
  * the context, or set `ctx.error`. The caller releases `full_matrix` and both backing maps.
  */
-export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory } = {}): Promise<VoxelContext> {
+export async function run(
+  ctx: VoxelContext,
+  options: {
+    reserve?: ReserveMemory;
+    /** For the rasterizer of SVG files. This never changes the result. */
+    threads?: number;
+  } = {},
+): Promise<VoxelContext> {
   const start = performance.now();
   const allocations = new MeshArrays(options.reserve);
   const {
     material_matrix: material, mask_solid: rawSolid, color_mode: colorMode = "4-Color", pixel_scale: pixelScale,
-    enable_cloisonne: enableCloisonne = false, enable_relief: enableRelief = false,
+    enable_cloisonne: enableCloisonne = false,
     color_height_map: colorHeightMap, height_mode: heightMode = "color", heightmap_path: heightmapPath = null,
     enable_fridge_magnet: enableFridgeMagnet = false,
   } = ctx;
   // Either array form (toShaped): S02 gives { dtype, shape, data }, the vector branch ImageArrays.
-  const solid = toShaped<Mask>(rawSolid, { mask: true });
-  let { spacer_thick: spacerThick, structure_mode: structureMode = "单面" } = ctx;
-  const layerHeightMm = resolveLayerHeightMm(ctx);
+  let solid = toShaped<Mask>(rawSolid, { mask: true });
+  const plan = resolveExportPlan(ctx);
+  const { spacerThicknessMm: spacerThick, layerHeightMm, relief: enableRelief } = plan;
+  let structureMode = plan.structure.mode;
   ctx.layer_height_mm = layerHeightMm;
   const magnets = ctx.fridge_magnets ?? [];
   const backingColorId = resolveGenerationBackingColorId(ctx.backing_color_id ?? 0, ctx.lut_metadata);
-  if (enableFridgeMagnet && magnets.length > 0) {
-    const minimum = resolveMinFridgeSpacerThick(magnets, layerHeightMm);
-    if (spacerThick + 1e-9 < minimum) {
-      log.debug(
-        `Raising spacer_thick from ${spacerThick.toFixed(3)}mm to ${minimum.toFixed(3)}mm so fridge cavity fits ` +
-          "after layer quantization",
-      );
-      spacerThick = minimum;
-    }
-  }
 
   let heightmapStats: HeightmapStats | null = null;
+  const hasEmptyFields = enableCloisonne && ctx.cloisonne_fill_mode === "empty";
+  let isBackingOnly = false;
   let volume: LabelVolume;
   let metadata: BackingMetadata;
   try {
     checkTaskCancelled();
+    const nozzle = enableCloisonne ? pyFloatValue(ctx.nozzle_size || 0.4) : 0.4;
+    if (enableCloisonne) {
+      ctx.mask_solid = solid = await silhouette(ctx, solid, nozzle);
+      if (ctx.backing_mask != null) {
+        const backing = await silhouette(ctx, ctx.backing_mask, nozzle);
+        ctx.backing_mask = backing;
+        isBackingOnly = !solid.data.includes(1) && backing.data.includes(1);
+      }
+      structureMode = "单面";
+    }
     const build = {
       backingMask: ctx.backing_mask == null ? ctx.backing_mask : toShaped<NdArray>(ctx.backing_mask),
       layerHeightMm, allocations,
     };
+    const hasColors = colorHeightMap instanceof Map
+      ? colorHeightMap.size > 0 : Object.keys(colorHeightMap ?? {}).length > 0;
     let result: VoxelResult;
-    if (colorMode.includes("5-Color Extended")) {
-      // Always single-sided and face-up. Relief is not compatible.
-      structureMode = "单面";
+    if (isBackingOnly) {
+      // A cropped piece can contain just the explicitly selected backing.
       result = buildVoxelMatrixFaceup(
-        material, solid, spacerThick, backingColorId, { ...build, compactBacking: true },
+        withoutLayers(material), solid, spacerThick, backingColorId, { ...build, compactBacking: true },
       );
     } else if (enableCloisonne) {
-      structureMode = "单面";
+      const design = await buildCloisonneDesign(ctx, material, solid, nozzle, options.threads);
+      const [height, width] = solid.shape;
       result = buildCloisonneVoxelMatrix(
-        material, solid, await wireframeMask(ctx), spacerThick, ctx.wire_height_mm ?? 0.4, backingColorId,
-        { ...build, compactBacking: enableFridgeMagnet },
+        hasEmptyFields ? withoutLayers(material) : material, solid, design.wireMask(height, width, pixelScale).data,
+        spacerThick, ctx.wire_height_mm ?? 0.4, backingColorId, { ...build, compactBacking: true },
       );
+    } else if (plan.fiveColor || plan.flatFaceUp || (enableRelief && heightMode === "color" && !hasColors)) {
+      const optical = plan.flatFaceUp ? separateFreeColors(ctx, material, solid, allocations) : material;
+      result = buildVoxelMatrixFaceup(optical, solid, spacerThick, backingColorId, { ...build, compactBacking: true });
+      if (optical !== material) allocations.release(optical.data);
     } else {
       let heightMatrix: Float32Array | null = null;
       if (enableRelief && heightMode === "heightmap") {
         if (heightmapPath === null) throw new RuntimeError("Heightmap mode selected but no heightmap provided");
         ({ heights: heightMatrix, stats: heightmapStats } = await loadHeightmap(ctx, heightmapPath, spacerThick));
       }
-      const hasColors = colorHeightMap instanceof Map
-        ? colorHeightMap.size > 0 : Object.keys(colorHeightMap ?? {}).length > 0;
       if (heightMatrix !== null || (enableRelief && heightMode === "color" && hasColors)) {
         result = buildReliefVoxelMatrix({
           ...build,
@@ -857,6 +1003,7 @@ export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory 
           heightMatrix,
           globalMaxHeight: ctx.relief_global_max_height,
           heightIdentityRgb: ctx.height_identity_rgb,
+          minimumBackingLayers: ctx.material_source === "material_archive" ? 1 : 0,
         });
       } else {
         result = buildVoxelMatrix(
@@ -873,6 +1020,7 @@ export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory 
     }
     allocations.keep(volume.data, metadata.backing_z_min_map.data, metadata.backing_z_max_map.data);
   } catch (error) {
+    if (error instanceof CloisonneChamberError) throw error;
     const isExpected = [ValueError, PyTypeError, KeyError, RuntimeError, OSError]
       .some((type) => error instanceof type);
     if (!isExpected) throw error;
@@ -893,15 +1041,15 @@ export async function run(ctx: VoxelContext, options: { reserve?: ReserveMemory 
   ctx.backing_metadata = metadata;
   ctx.total_layers = zEdges === null ? volume.shape[0] : Number(zEdges[zEdges.length - 1]);
   ctx.heightmap_stats = heightmapStats;
-  // The structure mode can be forced.
+  // The plan can force the structure mode and raise the backing for magnets.
   ctx.structure_mode = structureMode;
   ctx.spacer_thick = spacerThick;
   updateBambuBaseLayerCtxFromVoxels(ctx, {
     colorMode,
     structureMode,
-    numLayers: material.shape[2],
+    numLayers: isBackingOnly || hasEmptyFields ? 0 : material.shape[2],
     thicknessMm: spacerThick,
-    faceOrientationOverride: metadata.is_relief || metadata.is_cloisonne ? "up" : null,
+    faceOrientationOverride: metadata.is_relief || enableCloisonne ? "up" : null,
   });
   const elapsed = (performance.now() - start) / 1000;
   log.debug(`voxel_build done: ${elapsed.toFixed(3)}s`);

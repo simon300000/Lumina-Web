@@ -30,6 +30,7 @@ export interface ProjectFileEntry {
 }
 export interface NativeProjectOpen {
   requestId?: string;
+  workId?: string;
   state: string;
   error?: string;
   result?: { bytes: Uint8Array; path: string };
@@ -49,7 +50,7 @@ interface NativeProjects {
   onOpen(listener: (value: NativeProjectOpen) => void): () => void;
 }
 export const nativeProjects = (window as unknown as { electronAPI?: { projects?: NativeProjects } }).electronAPI?.projects;
-export interface OpenedProjectFile { bytes: Uint8Array; entry?: ProjectFileEntry; requestId?: string; handle?: ProjectFileHandle }
+export interface OpenedProjectFile { bytes: Uint8Array; entry?: ProjectFileEntry; requestId?: string; workId?: string; handle?: ProjectFileHandle }
 
 async function database(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -82,14 +83,28 @@ export async function updateProjectFile(entry: ProjectFileEntry, change: "pin" |
 export function nativeOpenedFile(value: NativeProjectOpen): OpenedProjectFile | null {
   if (value.state === "cancelled") return null;
   if (value.state !== "opening" || !value.result?.bytes) throw new Error(value.error || "Project file could not be opened");
-  return { bytes: new Uint8Array(value.result.bytes), requestId: value.requestId };
+  return {
+    bytes: new Uint8Array(value.result.bytes),
+    requestId: value.requestId,
+    ...(typeof value.workId === "string" && value.workId.trim() ? { workId: value.workId.trim() } : {}),
+  };
+}
+async function projectPicker<T>(picker: (options: unknown) => Promise<T>, options: object) {
+  try {
+    return await picker({ ...options, id: "lumina-project" });
+  } catch (error) {
+    if (error instanceof TypeError || (error instanceof DOMException && error.name === "NotSupportedError")) {
+      return picker(options);
+    }
+    throw error;
+  }
 }
 export async function pickProject(): Promise<OpenedProjectFile | null> {
   if (nativeProjects) return nativeOpenedFile(await nativeProjects.open(newProjectIdentity()));
   const picker = (window as unknown as { showOpenFilePicker?: (options: unknown) => Promise<ProjectFileHandle[]> }).showOpenFilePicker;
   if (picker) {
     try {
-      const [handle] = await picker({ multiple: false, types: [{ description: "Lumina project", accept: { "application/zip": [".lum"] } }] });
+      const [handle] = await projectPicker(picker, { multiple: false, types: [{ description: "Lumina project", accept: { "application/zip": [".lum"] } }] });
       if (!handle) return null;
       const file = await handle.getFile();
       let entry: ProjectFileEntry | undefined;
@@ -154,17 +169,23 @@ export async function prepareProjectSave(entry: ProjectFileEntry | null, saveAs:
   let handle = saveAs ? undefined : entry?.handle;
   const picker = (window as unknown as { showSaveFilePicker?: (options: unknown) => Promise<ProjectFileHandle> }).showSaveFilePicker;
   if (!handle && picker) {
-    try { handle = await picker({ suggestedName: `${name.replace(/[\\/:*?"<>|]/g, "-") || "Untitled"}.lum`, types: [{ description: "Lumina project", accept: { "application/zip": [".lum"] } }] }); }
+    try { handle = await projectPicker(picker, { suggestedName: `${name.replace(/[\\/:*?"<>|]/g, "-") || "Untitled"}.lum`, types: [{ description: "Lumina project", accept: { "application/zip": [".lum"] } }] }); }
     catch (error) { if (error instanceof DOMException && error.name === "AbortError") return null; throw error; }
   }
   if (handle && await handle.requestPermission({ mode: "readwrite" }) !== "granted") throw new Error("Write access to this project file was denied");
   return handle;
 }
-export async function saveProjectFile(snapshot: ProjectSnapshot, entry: ProjectFileEntry | null, saveAs: boolean, handle?: ProjectFileHandle): Promise<{ persisted: boolean; entry: ProjectFileEntry } | null> {
+export async function saveProjectFile(snapshot: ProjectSnapshot, entry: ProjectFileEntry | null, saveAs: boolean, handle?: ProjectFileHandle, workId?: string | null): Promise<{ persisted: boolean; entry: ProjectFileEntry } | null> {
   const bytes = await serializeProject(snapshot);
   const suggestedName = `${snapshot.manifest.name.replace(/[\\/:*?"<>|]/g, "-") || "Untitled"}.lum`;
   if (nativeProjects) {
-    const result = await nativeProjects.save({ bytes, fileEntryId: saveAs ? undefined : entry?.fileEntryId, suggestedName, metadata: await metadata(snapshot) });
+    const meta = await metadata(snapshot);
+    const result = await nativeProjects.save({
+      bytes,
+      fileEntryId: saveAs ? undefined : entry?.fileEntryId,
+      suggestedName,
+      metadata: workId ? { ...meta, workId } : meta,
+    });
     if (result.state === "cancelled") return null;
     if (result.state !== "saved" || !result.entry) throw new Error("Project could not be saved");
     return { persisted: true, entry: result.entry };

@@ -15,6 +15,7 @@ import numpy as np
 from api.structured_logging import get_logger
 from config import SVG_PIXELS_PER_MM_DEFAULT, ModelingMode
 from core.errors import CachedPreviewAnalysisError
+from core.errors import CloisonneBudgetError
 from core.image_processing import LuminaImageProcessor
 from core.preview_analysis_cache import preview_analysis_reuse_is_required
 
@@ -312,15 +313,19 @@ def run(ctx: dict) -> dict:
             svg_pixels_per_mm=svg_pixels_per_mm,
         )
         processor.enable_cleanup = enable_cleanup
+        processor.enable_cloisonne = ctx.get("enable_cloisonne", False)
 
         result = processor.process_image(
             image_path=image_path,
             target_width_mm=target_width_mm,
+            target_height_mm=ctx.get("target_height_mm"),
             modeling_mode=modeling_mode,
             quantize_colors=quantize_colors,
             blur_kernel=blur_kernel,
             smooth_sigma=smooth_sigma
         )
+    except CloisonneBudgetError:
+        raise
     except Exception as e:
         ctx['error'] = f"[ERROR] Image processing failed: {e}"
         return ctx

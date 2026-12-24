@@ -99,8 +99,7 @@ test("uploads HEIC files and reports damaged ones", async ({ page }) => {
       { name, status: 422, detail: json("heif_upload.json").cases[name].detail },
     );
   }
-  // Upstream does not catch the size limit, so it is a server error.
-  expect((await upload(page, join(FIXTURES, "heif/bad_claims_30000x30000.heic"))).status).toBe(500);
+  expect((await upload(page, join(FIXTURES, "heif/bad_claims_30000x30000.heic"))).status).toBe(413);
   expect((await upload(page, join(FIXTURES, "heif/rgb.heic"))).status).toBe(200);
 });
 

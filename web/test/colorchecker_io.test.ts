@@ -11,8 +11,10 @@ import {
   RAW_EXTENSIONS, STANDARD_IMAGE_EXTENSIONS, encodeJpegBytes, imageToUint8Display, looksLikeRawInput,
 } from "../src/core/colorchecker/image_io";
 import type { NdArray } from "../src/core/ndarray";
+import { SourceImageTooLargeError } from "../src/core/errors";
 import { RuntimeError } from "../src/engine/errors";
 import { writeFile } from "../src/engine/storage";
+import { crc32 } from "../src/lib/crc32";
 import { initImageCodec } from "../src/lib/pillow_open";
 import { loadNpz } from "../src/lib/npy";
 import { describeArray } from "./heicraw/helpers";
@@ -59,6 +61,28 @@ describe("decode_colorchecker_file", () => {
       expect(result).toEqual(item.result);
     });
   }
+});
+
+/** A PNG file that only has a header of this size. */
+function pngHeader(width: number, height: number): Uint8Array {
+  const file = new Uint8Array(8 + 25 + 12);
+  file.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]);
+  const view = new DataView(file.buffer);
+  view.setUint32(16, width);
+  view.setUint32(20, height);
+  file.set([8, 2, 0, 0, 0], 24);
+  view.setUint32(29, crc32(file.subarray(12, 29)));
+  file.set([0x49, 0x44, 0x41, 0x54], 37);
+  view.setUint32(41, crc32(file.subarray(37, 41)));
+  return file;
+}
+
+// Pillow warns from 89478486 pixels on and fails from twice as many on; upstream turns both into this error.
+test.each([[10000, 9000], [20000, 20000]])("a photo of %d x %d pixels is refused with a clear error", async (width, height) => {
+  const path = await writeFile(pngHeader(width, height), ".png");
+  const failure = decodeColorcheckerFile(path, { file_name: "a.png", mime_type: "image/png" });
+  await expect(failure).rejects.toBeInstanceOf(SourceImageTooLargeError);
+  await expect(failure).rejects.toMatchObject({ error_type: "source_image_too_large" });
 });
 
 const DTYPES: Record<string, (values: number[]) => NdArray> = {

@@ -15,6 +15,7 @@ import numpy as np
 from fastapi import HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
 
+from api.errors import preview_session_expired, to_http_exception
 from api.colorchecker_artifacts import (
     COLORCHECKER_FULL_PENDING_PURPOSE,
     COLORCHECKER_FULL_PURPOSE,
@@ -23,6 +24,7 @@ from api.colorchecker_artifacts import (
 )
 from api.file_registry import FileRegistry
 from api.structured_logging import get_logger
+from core.errors import SourceImageTooLargeError
 from core.preview_sizing import preview_dimensions as _preview_dimensions
 from config import (
     COLORCHECKER_TEMP_TTL_SECONDS,
@@ -73,9 +75,6 @@ _COLORCHECKER_PREVIEW_GENERATION_FAILED_DETAIL = (
 _COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL = (
     "ColorChecker preview service is unavailable. "
     "Check the server ColorChecker dependencies and try again."
-)
-_COLORCHECKER_PREVIEW_PREPARATION_FAILED_DETAIL = (
-    "ColorChecker preview could not be prepared. Please try again."
 )
 _PREVIEW_ARTIFACT_UNREADABLE_DETAIL = (
     "Preview artifact is unavailable or unreadable. "
@@ -327,10 +326,15 @@ async def register_preview_resource_upload(
             source_type=str(decoded.source_type),
         )
     except ColorCheckerUnavailableError as exc:
-        raise HTTPException(
-            status_code=500,
-            detail=_COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL,
-        ) from exc
+        raise HTTPException(503, detail={"code": "colorchecker_unavailable", "message": _COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL, "recoverable": True}) from exc
+    except SourceImageTooLargeError as exc:
+        if resource_id:
+            with suppress(OSError, RuntimeError, ValueError):
+                registry.cleanup_file(resource_id)
+        if preview_id:
+            with suppress(OSError, RuntimeError, ValueError):
+                registry.cleanup_file(preview_id)
+        raise to_http_exception(exc, "preview") from exc
     except ColorCheckerCalibrationError as exc:
         raise HTTPException(
             status_code=422,
@@ -352,10 +356,7 @@ async def register_preview_resource_upload(
                 "error_message": str(exc),
             },
         )
-        raise HTTPException(
-            status_code=500,
-            detail=_COLORCHECKER_PREVIEW_PREPARATION_FAILED_DETAIL,
-        ) from exc
+        raise to_http_exception(exc, "preview") from exc
     finally:
         if source_path is not None:
             try:
@@ -380,7 +381,7 @@ def register_preview_for_artifact(
         raise HTTPException(status_code=422, detail=f"Unsupported preview context: {context}")
     entry = registry.get_entry(resource_id)
     if entry is None:
-        raise HTTPException(status_code=404, detail="Preview resource not found or expired")
+        raise preview_session_expired("Preview resource not found or expired")
     purpose = entry.get("purpose")
     if purpose == COLORCHECKER_SOURCE_PURPOSE:
         from core.colorchecker_adapter import (
@@ -397,10 +398,9 @@ def register_preview_for_artifact(
                 mime_type="application/octet-stream",
             )
         except ColorCheckerUnavailableError as exc:
-            raise HTTPException(
-                status_code=500,
-                detail=_COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL,
-            ) from exc
+            raise HTTPException(503, detail={"code": "colorchecker_unavailable", "message": _COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL, "recoverable": True}) from exc
+        except SourceImageTooLargeError as exc:
+            raise to_http_exception(exc, "preview") from exc
         except ColorCheckerCalibrationError as exc:
             raise HTTPException(
                 status_code=422,
@@ -416,10 +416,10 @@ def register_preview_for_artifact(
 
     if purpose in {COLORCHECKER_FULL_PENDING_PURPOSE, COLORCHECKER_FULL_PURPOSE}:
         if entry.get("is_public") is not False:
-            raise HTTPException(status_code=404, detail="Preview resource not found or expired")
+            raise preview_session_expired("Preview resource not found or expired")
         resolved = registry.resolve(resource_id)
         if resolved is None:
-            raise HTTPException(status_code=404, detail="Preview resource not found or expired")
+            raise preview_session_expired("Preview resource not found or expired")
         path, _filename = resolved
         try:
             with Image.open(path) as image:
@@ -435,7 +435,7 @@ def register_preview_for_artifact(
             preview_role="artifact",
         )
 
-    raise HTTPException(status_code=404, detail="Preview resource not found or expired")
+    raise preview_session_expired("Preview resource not found or expired")
 
 
 def validate_public_preview_file(

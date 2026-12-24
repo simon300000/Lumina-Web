@@ -1,118 +1,431 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/model_surface/footprint.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/model_surface/footprint.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// Needs `await initGeos()` first.
+// Needs `await initGeos()` and `await initManifold()` first.
 
-import { cross, mean, norm, rowDots } from "../../lib/np_reduce.ts";
-import type { Trimesh } from "../../lib/trimesh.ts";
-import { faceNormals } from "../../lib/trimesh_ops.ts";
-import { type Geometry, MultiPolygon, Polygon, unionAll } from "../../wasm/geos.ts";
-import { ModelSurfaceError, type PlaneFrame, type SurfaceFootprint, type Vec2, type Vec3 } from "./types.ts";
+import { RuntimeError } from "../../engine/errors.ts";
+import { cross, dot, matmul, norm, pairwiseSum } from "../../lib/np_reduce.ts";
+import { cos, radians } from "../../lib/py_math.ts";
+import type { FaceArray, Trimesh, VertexArray } from "../../lib/trimesh.ts";
+import {
+  type Coordinate, type Geometry, GeometryCollection, MultiPolygon, Polygon, affineTransform, makeValid,
+  makeValidIfNeeded, unionAll, withSTRtree,
+} from "../../wasm/geos.ts";
+import { analyzeClosedShells, anyNeedsUnion } from "./cleanup.ts";
+import { LocalTriangles } from "./local_triangles.ts";
+import {
+  type UnitNormals, cachedFor, meshAreaFaces, meshUnitNormals, meshWatertight, rowsTimesVector, takeFaces,
+} from "./mesh_data.ts";
+import {
+  ModelSurfaceError, type PlaneFrame, type SurfaceCandidate, type SurfaceFootprint, type Vec2, type Vec3,
+} from "./types.ts";
+import {
+  MODEL_SURFACE_MULTI_ISLAND_UNSUPPORTED, MODEL_SURFACE_NO_PLANAR_REGION, getPreparedBooleanMesh,
+} from "./validation.ts";
 
-/** Project selected mesh faces into a 2D footprint with holes. */
+const MICRO_GAP_CLOSE_MM = 1e-4;
+const MIN_PHYSICAL_ISLAND_AREA_MM2 = 1e-6;
+const MIN_NUMERICAL_HOLE_AREA_MM2 = 1e-9;
+const LOCAL_SURFACE_MATCH_TOL_MM = 2e-4;
+const LOCAL_NORMAL_MATCH_MIN_DOT = cos(radians(0.5));
+
+/** What the footprint of a mesh with unioned shells needs to know. */
+export interface FootprintBooleanContext {
+  prepared: Trimesh;
+  /** Face of the mesh → face of `prepared`, -1 for a face of a unioned group. */
+  faceMap: Int32Array;
+  faceToShell: Int32Array;
+  /** Shell → faces of the union that it belongs to. */
+  rebuiltGroupRanges: ReadonlyMap<number, readonly [number, number]>;
+}
+
+function booleanContextOf(mesh: Trimesh): FootprintBooleanContext | null {
+  if (mesh.faceCount === 0 || !meshWatertight(mesh).isWatertight) return null;
+  const analysis = analyzeClosedShells(mesh);
+  if (analysis.status !== "ok" || !anyNeedsUnion(analysis)) return null;
+  const { mesh: prepared, faceMap, rebuiltGroupRanges } = getPreparedBooleanMesh(mesh);
+  if (faceMap === null) return null;
+  const faceToShell = new Int32Array(mesh.faceCount).fill(-1);
+  analysis.components.forEach((faces, shell) => {
+    for (const face of faces) faceToShell[face] = shell;
+  });
+  return { prepared, faceMap, faceToShell, rebuiltGroupRanges };
+}
+
+/** The context for clipping footprints, or null if no shells of the mesh intersect. It is cached. */
+export const prepareFootprintBooleanContext = (mesh: Trimesh): FootprintBooleanContext | null =>
+  cachedFor(mesh, booleanContextOf);
+
+/** Keep printable faces, including both lobes of a self-crossing ring. */
+export function validPolygonalArea(geometry: Geometry | null): Polygon | MultiPolygon | null {
+  if (geometry === null || geometry.isEmpty) return null;
+  // A self-crossing ring can have zero signed area before repair.
+  const valid = makeValidIfNeeded(geometry);
+  if (valid instanceof Polygon || valid instanceof MultiPolygon) return valid.area > 0 ? valid : null;
+  // Repairs can return nested collections containing collapsed lines or points.
+  const polygons = polygonComponents(valid);
+  if (polygons.length === 0) return null;
+  return polygons.length === 1 ? polygons[0]! : unionAll(polygons) as Polygon | MultiPolygon;
+}
+
+export function polygonComponents(geometry: Geometry | null): Polygon[] {
+  if (geometry === null || geometry.isEmpty) return [];
+  if (geometry instanceof Polygon) return geometry.area > 0.0 ? [geometry] : [];
+  if (geometry instanceof MultiPolygon || geometry instanceof GeometryCollection) {
+    return (geometry.geoms as readonly Geometry[]).flatMap(polygonComponents);
+  }
+  return [];
+}
+
+/** Project selected mesh faces into a 2D footprint with one outer ring and its true holes. */
 export function buildSurfaceFootprint(mesh: Trimesh, faceIndices: readonly number[]): SurfaceFootprint {
   if (faceIndices.length === 0) throw new ModelSurfaceError("Surface selection is empty.");
-
   const frame = frameFromFaces(mesh, faceIndices);
-  const points = selectedPoints(mesh, faceIndices);
-  const projected = project(frame, points);
+  const selectedFaces = takeFaces(mesh.faces, faceIndices);
 
-  const polygons: Polygon[] = [];
-  for (let triangle = 0; triangle < projected.length / 6; triangle += 1) {
-    const coordinates: [number, number][] = [0, 1, 2].map((corner) =>
-      [projected[6 * triangle + 2 * corner]!, projected[6 * triangle + 2 * corner + 1]!]);
-    const polygon = new Polygon(coordinates);
-    if (polygon.area > 1e-9) polygons.push(polygon);
+  // Real holes are exact boundary loops of the patch, however small. Shared edges give no loops.
+  const loops = extractProjectedBoundaryLoops(mesh.vertices, selectedFaces, frame);
+  if (loops !== null && loops.outer.length > 1 &&
+    loops.outer.filter((loop) => new Polygon(loop).area > MIN_PHYSICAL_ISLAND_AREA_MM2).length > 1) {
+    throw new ModelSurfaceError(MODEL_SURFACE_MULTI_ISLAND_UNSUPPORTED);
   }
-  if (polygons.length === 0) throw new ModelSurfaceError("Selected surface footprint is empty.");
+  let polygon: Polygon | null = null;
+  if (loops?.outer.length === 1) {
+    const candidate = new Polygon(loops.outer[0], loops.holes);
+    if (candidate.isValid && candidate.area > 0.0) polygon = candidate;
+  }
+  polygon ??= footprintViaUnion(mesh.vertices, selectedFaces, frame, loops === null || loops.holes.length > 0);
+  return polygonFootprint(...clipToExposedSurface(mesh, faceIndices, frame, polygon), faceIndices);
+}
 
-  let merged: Geometry = unionAll(polygons);
-  if (!merged.isValid) merged = merged.buffer(0);
-  if (merged instanceof MultiPolygon) {
-    // max(..., key=area) keeps the first of equal areas.
-    let best = merged.geoms[0]!;
-    for (const geometry of merged.geoms.slice(1)) if (geometry.area > best.area) best = geometry;
-    merged = best;
-  }
-  if (!(merged instanceof Polygon) || !(merged.area > 0.0)) {
-    throw new ModelSurfaceError("Selected surface footprint is invalid.");
-  }
+const toVec2 = (coordinates: readonly Coordinate[]): Vec2[] => coordinates.map(([x, y]) => [x, y]);
 
-  const [minx, miny, maxx, maxy] = merged.bounds;
-  const interiors = merged.interiors;
+function polygonFootprint(frame: PlaneFrame, polygon: Polygon, faceIndices: readonly number[]): SurfaceFootprint {
+  const [minx, miny, maxx, maxy] = polygon.bounds;
+  const interiors = polygon.interiors;
   return {
     frame,
-    outer: merged.exterior.coords.map(([x, y]) => [x, y] as Vec2),
-    holes: interiors.map((ring) => ring.coords.map(([x, y]) => [x, y] as Vec2)),
+    outer: toVec2(polygon.exterior.coords),
+    holes: interiors.map((ring) => toVec2(ring.coords)),
     bounds_min: [minx, miny],
     bounds_max: [maxx, maxy],
     bounds_width_mm: maxx - minx,
     bounds_height_mm: maxy - miny,
-    area_mm2: merged.area,
+    area_mm2: polygon.area,
     hole_count: interiors.length,
-    face_indices: faceIndices.map((index) => Math.trunc(index)),
+    face_indices: [...faceIndices],
   };
 }
 
-/** `vertices[faces[list(face_indices)].reshape(-1)]`, rows of three. */
-function selectedPoints(mesh: Trimesh, faceIndices: readonly number[]): Float64Array {
-  const out = new Float64Array(faceIndices.length * 9);
-  faceIndices.forEach((face, index) => {
-    const row = face < 0 ? face + mesh.faceCount : face;
-    for (let corner = 0; corner < 3; corner += 1) {
-      const vertex = mesh.faces[3 * row + corner]!;
-      out.set(mesh.vertices.subarray(3 * vertex, 3 * vertex + 3), 9 * index + 3 * corner);
+/** Join only connected, exposed patches of the same boolean union, for grouped selection. */
+export function groupedSurfaceCandidate(
+  seed: SurfaceCandidate, candidates: readonly SurfaceCandidate[],
+): SurfaceCandidate {
+  if (seed.union_group === null) return seed;
+  const { frame } = seed.footprint;
+  const axes = Float64Array.of(...frame.u_axis, ...frame.v_axis);
+  const patches: { candidate: SurfaceCandidate; polygon: Polygon }[] = [];
+  for (const candidate of candidates) {
+    if (candidate.union_group?.[0] !== seed.union_group[0] || candidate.union_group[1] !== seed.union_group[1] ||
+      dot(Float64Array.from(candidate.normal), Float64Array.from(seed.normal)) < 1 - 1e-9) continue;
+    const { footprint } = candidate;
+    const delta = Float64Array.from(footprint.frame.origin, (value, axis) => value - frame.origin[axis]!);
+    if (Math.abs(dot(delta, Float64Array.from(frame.normal))) > LOCAL_SURFACE_MATCH_TOL_MM) continue;
+    // Project the already clipped patch, keeping its holes and the face numbers.
+    const { u_axis: u, v_axis: v } = footprint.frame;
+    const [a, b, d, e] = matmul(axes, Float64Array.of(u[0], v[0], u[1], v[1], u[2], v[2]), 3);
+    const [x, y] = rowsTimesVector(axes, delta);
+    patches.push({ candidate, polygon: affineTransform(footprintPolygon(footprint), [a!, b!, d!, e!, x!, y!]) });
+  }
+  if (patches.length < 2) return seed;
+  const anchor = footprintPolygon(seed.footprint).representativePoint();
+  const region = polygonComponents(unionAll(patches.map(({ polygon }) => polygon))).find((part) => part.covers(anchor));
+  if (region === undefined) throw new RuntimeError("The selected surface is not part of its union.");
+  const indices = patches.filter(({ polygon }) => region.covers(polygon.representativePoint()))
+    .flatMap(({ candidate }) => candidate.face_indices).sort((a, b) => a - b);
+  if (indices.length === seed.face_count) return seed;
+  const [centeredFrame, centered] = centerPolygon(frame, region);
+  return {
+    ...seed,
+    footprint: polygonFootprint(centeredFrame, centered, indices),
+    plane_origin: centeredFrame.origin,
+    face_indices: indices,
+    face_count: indices.length,
+    area_mm2: region.area,
+  };
+}
+
+const footprintPolygon = ({ outer, holes }: SurfaceFootprint): Polygon => new Polygon(outer, holes);
+
+/** Trace the directed boundary loops of the patch, or null if they are not simple rings. */
+function extractProjectedBoundaryLoops(
+  vertices: VertexArray, faces: FaceArray, frame: PlaneFrame,
+): { outer: Coordinate[][]; holes: Coordinate[][] } | null {
+  // A directed edge as one number. Maps keep the order of the edges, which decides where a loop starts.
+  const keyBase = 2 ** 26;
+  const counts = new Map<number, number>();
+  for (let index = 0; index < faces.length; index += 3) {
+    const a = faces[index]!;
+    const b = faces[index + 1]!;
+    const c = faces[index + 2]!;
+    if (a === b || b === c || c === a) continue;
+    for (const key of [a * keyBase + b, b * keyBase + c, c * keyBase + a]) counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const nextVertex = new Map<number, number>();
+  let isPinched = false;
+  for (const [key, count] of counts) {
+    const to = key % keyBase;
+    const from = (key - to) / keyBase;
+    const net = count - (counts.get(to * keyBase + from) ?? 0);
+    if (net <= 0) continue;
+    if (net > 1) return null;
+    if (nextVertex.has(from)) isPinched = true;
+    nextVertex.set(from, to);
+  }
+  if (nextVertex.size === 0 || isPinched) return null;
+
+  const visited = new Set<number>();
+  const outer: Coordinate[][] = [];
+  const holes: Coordinate[][] = [];
+  for (const first of nextVertex.keys()) {
+    if (visited.has(first)) continue;
+    const loop: number[] = [];
+    let current = first;
+    while (!visited.has(current)) {
+      visited.add(current);
+      loop.push(current);
+      const next = nextVertex.get(current);
+      if (next === undefined) return null;
+      current = next;
     }
+    if (current !== first || loop.length < 3) return null;
+    const ring = projectVertices(frame, vertices, loop);
+    const area = signedPolygonArea(ring);
+    if (Math.abs(area) <= MIN_NUMERICAL_HOLE_AREA_MM2) continue;
+    ring.push(ring[0]!);
+    (area > 0.0 ? outer : holes).push(ring);
+  }
+  return outer.length === 0 ? null : { outer, holes };
+}
+
+function signedPolygonArea(points: readonly Coordinate[]): number {
+  let forward = 0;
+  let backward = 0;
+  points.forEach(([x, y], index) => {
+    const [nextX, nextY] = points[(index + 1) % points.length]!;
+    forward += x * nextY;
+    backward += y * nextX;
   });
-  return out;
+  return 0.5 * (forward - backward);
+}
+
+function footprintViaUnion(
+  vertices: VertexArray, faces: FaceArray, frame: PlaneFrame, hasTopologicalHoles: boolean,
+): Polygon {
+  const projected = projectVertices(frame, vertices, faces);
+  const polygons: Polygon[] = [];
+  for (let index = 0; index < projected.length; index += 3) {
+    const polygon = new Polygon(projected.slice(index, index + 3));
+    if (polygon.area > 1e-9) polygons.push(polygon);
+  }
+  if (polygons.length === 0) throw new ModelSurfaceError("Selected surface footprint is empty.");
+  let merged: Geometry = makeValidIfNeeded(unionAll(polygons));
+
+  // Close microscopic cracks only when the patch has no real holes, so that small holes stay.
+  if (!hasTopologicalHoles && (merged instanceof MultiPolygon || merged instanceof GeometryCollection ||
+    (merged instanceof Polygon && merged.interiors.length > 0))) {
+    const closed = makeValidIfNeeded(
+      merged.buffer(MICRO_GAP_CLOSE_MM, { joinStyle: "mitre" }).buffer(-MICRO_GAP_CLOSE_MM, { joinStyle: "mitre" }),
+    );
+    if (!closed.isEmpty) merged = closed;
+  }
+
+  const chosen = onlyPhysicalPolygon(merged, "Selected surface footprint is invalid.");
+  if (!hasTopologicalHoles && chosen.interiors.length > 0) {
+    const holes = chosen.interiors.filter((ring) => new Polygon(ring).area > MIN_PHYSICAL_ISLAND_AREA_MM2);
+    const candidate = new Polygon(chosen.exterior, holes);
+    if (candidate.isValid && candidate.area > 0.0) return candidate;
+  }
+  return chosen;
+}
+
+/** The single polygon with a physical area. No such polygon gives the error `missing`. */
+function onlyPhysicalPolygon(geometry: Geometry, missing: string): Polygon {
+  const polygons = extractPhysicalPolygons(geometry);
+  if (polygons.length === 0) throw new ModelSurfaceError(missing);
+  if (polygons.length > 1) throw new ModelSurfaceError(MODEL_SURFACE_MULTI_ISLAND_UNSUPPORTED);
+  return polygons[0]!;
+}
+
+function extractPhysicalPolygons(geometry: Geometry): Polygon[] {
+  const parts: readonly Geometry[] = geometry instanceof Polygon ? [geometry]
+    : geometry instanceof MultiPolygon || geometry instanceof GeometryCollection ? geometry.geoms : [];
+  return parts.filter((part): part is Polygon => part instanceof Polygon && part.area > MIN_PHYSICAL_ISLAND_AREA_MM2);
 }
 
 const tuple3 = (values: ArrayLike<number>): Vec3 => [values[0]!, values[1]!, values[2]!];
 
 function frameFromFaces(mesh: Trimesh, faceIndices: readonly number[]): PlaneFrame {
-  const points = selectedPoints(mesh, faceIndices);
-  const origin = mean({ data: points, shape: [points.length / 3, 3] }, 0) as Float64Array;
-
-  const normals = faceNormals(mesh);
-  const selected = new Float64Array(faceIndices.length * 3);
+  const { vertices, faces } = mesh;
+  const areas = meshAreaFaces(mesh);
+  const units = meshUnitNormals(mesh).normals;
+  const weights = Float64Array.from(faceIndices, (face) => Math.max(areas[face]!, 1e-9));
+  const originSum = new Float64Array(3);
+  const normalSum = new Float64Array(3);
   faceIndices.forEach((face, index) => {
-    const row = face < 0 ? face + mesh.faceCount : face;
-    selected.set(normals.subarray(3 * row, 3 * row + 3), 3 * index);
+    for (let axis = 0; axis < 3; axis += 1) {
+      const centroid = ((vertices[3 * faces[3 * face]! + axis]! + vertices[3 * faces[3 * face + 1]! + axis]!) +
+        vertices[3 * faces[3 * face + 2]! + axis]!) / 3;
+      originSum[axis]! += centroid * weights[index]!;
+      normalSum[axis]! += units[3 * face + axis]! * weights[index]!;
+    }
   });
-  let normal = mean({ data: selected, shape: [faceIndices.length, 3] }, 0) as Float64Array;
-  const normalLength = norm(normal);
-  if (!(normalLength > 0.0)) throw new ModelSurfaceError("Selected surface has invalid normal.");
-  normal = normal.map((value) => value / normalLength);
+  const total = pairwiseSum(weights);
+  const normalLength = norm(normalSum);
+  if (normalLength <= 0.0) throw new ModelSurfaceError("Selected surface has invalid normal.");
+  const normal = normalSum.map((value) => value / normalLength);
 
-  let uAxis = projectAxisOntoPlane(Float64Array.of(1.0, 0.0, 0.0), normal);
-  if (uAxis === null) uAxis = projectAxisOntoPlane(Float64Array.of(0.0, 1.0, 0.0), normal);
+  const uAxis = projectAxisOntoPlane(Float64Array.of(1.0, 0.0, 0.0), normal) ??
+    projectAxisOntoPlane(Float64Array.of(0.0, 1.0, 0.0), normal);
   if (uAxis === null) throw new ModelSurfaceError("Selected surface frame is invalid.");
-  let vAxis = cross(normal, uAxis) as Float64Array;
+  const vAxis = cross(normal, uAxis) as Float64Array;
   const vLength = norm(vAxis);
-  vAxis = vAxis.map((value) => value / vLength);
-
-  return { origin: tuple3(origin), normal: tuple3(normal), u_axis: tuple3(uAxis), v_axis: tuple3(vAxis) };
+  return {
+    origin: tuple3(originSum.map((value) => value / total)),
+    normal: tuple3(normal),
+    u_axis: tuple3(uAxis),
+    v_axis: tuple3(vAxis.map((value) => value / vLength)),
+  };
 }
 
 function projectAxisOntoPlane(axis: Float64Array, normal: Float64Array): Float64Array | null {
-  const along = axis[0]! * normal[0]! + axis[1]! * normal[1]! + axis[2]! * normal[2]!;
+  const along = dot(axis, normal);
   const projected = axis.map((value, index) => value - along * normal[index]!);
   const length = norm(projected);
-  if (length <= 1e-9) return null;
-  return projected.map((value) => value / length);
+  return length <= 1e-9 ? null : projected.map((value) => value / length);
 }
 
-/** `_project`: rows of (u, v) for rows of three. */
-export function project(frame: PlaneFrame, points: Float64Array): Float64Array {
-  const relative = new Float64Array(points.length);
-  for (let index = 0; index < points.length; index += 1) relative[index] = points[index]! - frame.origin[index % 3]!;
-  const u = rowDots(relative, Float64Array.from(frame.u_axis), 3);
-  const v = rowDots(relative, Float64Array.from(frame.v_axis), 3);
-  const out = new Float64Array((points.length / 3) * 2);
-  for (let row = 0; row < u.length; row += 1) {
-    out[2 * row] = u[row]!;
-    out[2 * row + 1] = v[row]!;
+const normalDot = (a: UnitNormals, faceA: number, b: UnitNormals, faceB: number): number =>
+  (a.normals[3 * faceA]! * b.normals[3 * faceB]! + a.normals[3 * faceA + 1]! * b.normals[3 * faceB + 1]!) +
+  a.normals[3 * faceA + 2]! * b.normals[3 * faceB + 2]!;
+
+/**
+ * The overlaps of rebuilt exterior faces with the selected faces where both have the same height and nearly
+ * the same normal. Faces of other shells above or below the selection are left out.
+ */
+function exposedPolygons(
+  mesh: Trimesh, faceIndices: readonly number[], prepared: Trimesh, rebuiltFaces: readonly number[], frame: PlaneFrame,
+): Polygon[] {
+  const sourceNormals = meshUnitNormals(mesh);
+  const rebuiltNormals = meshUnitNormals(prepared);
+  const source = LocalTriangles.fromFaces(frame, mesh.vertices, takeFaces(mesh.faces, faceIndices));
+  const sources: { face: number; row: number; polygon: Polygon }[] = [];
+  faceIndices.forEach((face, row) => {
+    if (sourceNormals.valid[face] !== 1 || !source.hasProjection(row)) return;
+    const polygon = source.polygon(row);
+    if (!polygon.isEmpty && polygon.area > 1e-10) sources.push({ face, row, polygon });
+  });
+  if (sources.length === 0) return [];
+
+  const rebuilt = LocalTriangles.fromFaces(frame, prepared.vertices, takeFaces(prepared.faces, rebuiltFaces));
+  return withSTRtree(sources.map(({ polygon }) => polygon), (tree) => rebuiltFaces.flatMap((face, row) => {
+    if (!rebuilt.hasProjection(row)) return [];
+    const polygon = rebuilt.polygon(row);
+    if (polygon.isEmpty || polygon.area <= 1e-9) return [];
+    return Array.from(tree.query(polygon, "intersects")).flatMap((index) => {
+      const other = sources[index]!;
+      if (normalDot(sourceNormals, other.face, rebuiltNormals, face) < LOCAL_NORMAL_MATCH_MIN_DOT) return [];
+      return extractPhysicalPolygons(polygon.intersection(other.polygon)).filter((part) => {
+        const inner = part.representativePoint();
+        return [...part.exterior.coords, [inner.x, inner.y] as const].every(([u, v]) =>
+          Math.abs(rebuilt.heightAt(row, u, v) - source.heightAt(other.row, u, v)) <= LOCAL_SURFACE_MATCH_TOL_MM);
+      });
+    });
+  }));
+}
+
+/**
+ * Clip the footprint of faces in a unioned group to the part that is still outside. Faces of other groups
+ * keep their exact footprint.
+ */
+function clipToExposedSurface(
+  mesh: Trimesh, faceIndices: readonly number[], frame: PlaneFrame, polygon: Polygon,
+): [PlaneFrame, Polygon] {
+  const context = prepareFootprintBooleanContext(mesh);
+  if (context === null || faceIndices.every((face) => context.faceMap[face]! >= 0)) return [frame, polygon];
+  const { prepared } = context;
+
+  const ranges = new Set<readonly [number, number]>();
+  for (const face of faceIndices) {
+    const range = context.rebuiltGroupRanges.get(context.faceToShell[face]!);
+    if (range !== undefined) ranges.add(range);
   }
-  return out;
+
+  // A fast filter by distance and direction; the exact comparison is in exposedPolygons.
+  // It runs for every face of the union and every candidate, so it creates no arrays.
+  const [nx, ny, nz] = frame.normal;
+  const [ox, oy, oz] = frame.origin;
+  const normals = meshUnitNormals(mesh);
+  const planeDistance = ({ vertices, faces }: Trimesh, face: number): number => {
+    let largest = 0;
+    for (let corner = 0; corner < 3; corner += 1) {
+      const vertex = 3 * faces[3 * face + corner]!;
+      const along = ((vertices[vertex]! - ox) * nx + (vertices[vertex + 1]! - oy) * ny) + (vertices[vertex + 2]! - oz) * nz;
+      largest = Math.max(largest, Math.abs(along));
+    }
+    return largest;
+  };
+  const alignment = ({ normals: units }: UnitNormals, face: number): number =>
+    (units[3 * face]! * nx + units[3 * face + 1]! * ny) + units[3 * face + 2]! * nz;
+  let residual = 0;
+  let minAlignment = Infinity;
+  for (const face of faceIndices) {
+    residual = Math.max(residual, planeDistance(mesh, face));
+    if (normals.valid[face] === 1) minAlignment = Math.min(minAlignment, alignment(normals, face));
+  }
+  const band = Math.max(0.02, residual + 1e-3);
+  const minDot = Math.min(cos(radians(5.0)), (minAlignment === Infinity ? 1.0 : minAlignment) - 1e-3);
+
+  const preparedNormals = meshUnitNormals(prepared);
+  const preparedAreas = meshAreaFaces(prepared);
+  const rebuiltFaces: number[] = [];
+  for (const [start, end] of [...ranges].sort((a, b) => a[0] - b[0])) {
+    for (let face = start; face < end; face += 1) {
+      const area = preparedAreas[face]!;
+      if (preparedNormals.valid[face] === 1 && alignment(preparedNormals, face) >= minDot &&
+        planeDistance(prepared, face) <= band && Number.isFinite(area) && area > 1e-10) rebuiltFaces.push(face);
+    }
+  }
+  const exposed = rebuiltFaces.length === 0 ? [] : exposedPolygons(mesh, faceIndices, prepared, rebuiltFaces, frame);
+  if (exposed.length === 0) throw new ModelSurfaceError(MODEL_SURFACE_NO_PLANAR_REGION);
+  const clipped = makeValidIfNeeded(polygon.intersection(makeValidIfNeeded(unionAll(exposed))));
+  return centerPolygon(frame, onlyPhysicalPolygon(clipped, MODEL_SURFACE_NO_PLANAR_REGION));
+}
+
+/** Move the origin of the frame to the middle of the polygon. */
+function centerPolygon(frame: PlaneFrame, polygon: Polygon): [PlaneFrame, Polygon] {
+  let anchor = polygon.centroid;
+  if (!polygon.contains(anchor)) anchor = polygon.representativePoint();
+  const { x: dx, y: dy } = anchor;
+  const origin = tuple3([0, 1, 2].map((axis) => frame.origin[axis]! + frame.u_axis[axis]! * dx + frame.v_axis[axis]! * dy));
+  const shift = (coordinates: readonly Coordinate[]): Coordinate[] => coordinates.map(([x, y]) => [x - dx, y - dy]);
+  const shifted = new Polygon(shift(polygon.exterior.coords), polygon.interiors.map((ring) => shift(ring.coords)));
+  return [
+    { ...frame, origin },
+    shifted.isValid ? shifted : onlyPhysicalPolygon(makeValid(shifted), MODEL_SURFACE_NO_PLANAR_REGION),
+  ];
+}
+
+/** `_project` for the given vertices. */
+function projectVertices(frame: PlaneFrame, vertices: VertexArray, indices: ArrayLike<number>): Coordinate[] {
+  const relative = new Float64Array(indices.length * 3);
+  for (let index = 0; index < indices.length; index += 1) {
+    for (let axis = 0; axis < 3; axis += 1) {
+      relative[3 * index + axis] = vertices[3 * indices[index]! + axis]! - frame.origin[axis]!;
+    }
+  }
+  const u = rowsTimesVector(relative, frame.u_axis);
+  const v = rowsTimesVector(relative, frame.v_axis);
+  return Array.from(u, (value, index): Coordinate => [value, v[index]!]);
 }

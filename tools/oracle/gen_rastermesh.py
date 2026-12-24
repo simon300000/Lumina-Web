@@ -9,6 +9,11 @@ Each group records single functions with their own inputs. Arrays are written as
     tools/oracle/run.sh python tools/oracle/gen_rastermesh.py --check    compare without writing
 Before anything is written, all meshes are also built with the equal segment keys in a random
 order, and the output must not change ("tie_order" in mesh.json).
+
+layered_meshing.ts still ports the Python kernels of upstream ec3df716, so two groups are only written with that
+version: "kernels" (functions that e31d78c8 moved to Rust) and "validation" (it no longer fails for meshes without
+export parts). "mesh" is written with e31d78c8 and "--only meshes", and keeps the "tie_order" of ec3df716. The two
+versions give the same meshes, except that a grid of 24898 cells is no longer too large.
 """
 from __future__ import annotations
 
@@ -17,8 +22,11 @@ import itertools
 import json
 import os
 import sys
+from collections.abc import Iterator
 from io import BytesIO
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+from typing import Any
 from unittest import mock
 
 from oracle_common import DATA, FIXTURES, array_digest, deterministic, save_json, save_npz, write_manifest
@@ -31,12 +39,15 @@ from PIL import Image
 from config import LUTMetadata, ModelingMode
 from core import layered_meshing as lm
 from core import layered_z, mesh_generators as mg, print_layers
+from core import cloisonne
+from core.pipeline.pipeline_utils import load_piece_boundary
 from core.heightmap_loader import HeightmapLoader
 from core.mesh_export_parts import get_mesh_export_part_ranges, mesh_export_parts_are_conditional
 from core.pipeline import s06_voxel_building as s06, s07_mesh_generation as s07, s08_auxiliary_meshes as s08
 from core.pipeline.processing_ops.wireframe_extractor import extract_wireframe_mask
 
 OUT = FIXTURES / "rastermesh"
+HAS_PYTHON_KERNELS = hasattr(lm, "_rank_packed_keys")
 KEEP = 600  # output elements stored in full, so a failing test can show the difference
 
 
@@ -370,12 +381,12 @@ def signature_limit_cases() -> list[tuple[str, np.ndarray, dict]]:
     return result
 
 
-def mesh_entry(g: Group, mesh) -> dict | None:
+def mesh_entry(g: Group, mesh, keep: bool = False) -> dict | None:
     if mesh is None:
         return None
     ranges = get_mesh_export_part_ranges(mesh)
     return {
-        "vertices": g.out(np.asarray(mesh.vertices)), "faces": g.out(np.asarray(mesh.faces)),
+        "vertices": g.put(np.asarray(mesh.vertices), keep), "faces": g.out(np.asarray(mesh.faces)),
         "metadata": g.out({k: v for k, v in mesh.metadata.items()}),
         "ranges": g.out(np.array([[r.vertex_start, r.vertex_stop, r.face_start, r.face_stop] for r in ranges], np.int64)),
         "conditional": mesh_export_parts_are_conditional(mesh),
@@ -449,7 +460,7 @@ def meshes() -> Group:
         kwargs = with_height(volume, kwargs)
         result = build(g, volume, kwargs)
         scratch = Group("scratch")
-        for seed in range(3):
+        for seed in range(3 if HAS_PYTHON_KERNELS else 0):
             with shuffled_ranks(seed):
                 assert build(scratch, volume, kwargs) == result, name
             checked += 1
@@ -477,7 +488,9 @@ def meshes() -> Group:
         return {"volumes": g.put(stacked), "results": rows}
     g.index["all_2x2x2"] = many([np.array(bits, np.int8).reshape(2, 2, 2) for bits in itertools.product((0, 1), repeat=8)])
     g.index["random_3x4x4"] = many([(rng(1000 + i).random((3, 4, 4)) < 0.3 + 0.1 * (i % 6)).astype(np.int8) for i in range(240)])
-    g.index["tie_order"] = {"shuffled_builds": checked, "changed": 0, "groups": tie_groups()}
+    g.index["tie_order"] = (
+        {"shuffled_builds": checked, "changed": 0, "groups": tie_groups()} if HAS_PYTHON_KERNELS
+        else json.loads((OUT / "mesh.json").read_text(encoding="utf-8"))["tie_order"])
     return g
 
 
@@ -494,16 +507,6 @@ def s06_inputs(seed=0, layers=5, dtype=np.int64, shape=(20, 24), materials=4):
     palette = np.array([[255, 0, 0], [17, 34, 51], [0, 0, 255], [250, 251, 252]], np.uint8)
     return {"material_matrix": material, "mask_solid": solid, "matched_rgb": palette[r.integers(0, 4, shape)],
             "pixel_scale": 0.1, "spacer_thick": 1.2, "structure_mode": "双面", "backing_color_id": 0, "color_mode": "4-Color (RYBW)"}
-
-
-class WireProcessor:
-    """Returns a fixed mask, so that S06 is tested without the OpenCV wire extraction."""
-
-    def __init__(self, mask) -> None:
-        self.mask = mask
-
-    def _extract_wireframe_mask(self, *_args):
-        return self.mask
 
 
 ROUND = {"shape": "round", "diameter_mm": 0.8, "thickness_mm": 0.3, "center_x_mm": 0.1, "center_y_mm": -0.3}
@@ -525,6 +528,32 @@ def s06_cases() -> dict[str, dict]:
     for mode in ("双面", "单面", "Double-sided", "Single-sided", "", None):
         if mode is not None:
             add(f"structure_{mode or 'empty'}", structure_mode=mode)
+    palette = {"slot_names": ["White", "Red", "Yellow", "Blue"], "preview_colors": {i: [10 * i, 20, 30, 255] for i in range(4)}}
+    for name, extra in {
+        "plain": {}, "double": {"structure_mode": "双面"}, "backing_mask": {"backing_mask": backing},
+        "separate": {"backing_color_id": -2}, "coating": {"enable_coating": True}, "modifier_off": {"enable_base_layer_height_modifier": False},
+        "magnet": {"enable_fridge_magnet": True, "fridge_magnets": [ROUND, RECT], "spacer_thick": 0.4},
+        "free": {"free_color_set": ["#FF0000", "112233", "#123456"]}, "free_none": {"free_color_set": ["#123456"]},
+        "free_bad": {"free_color_set": ["#12345"]}, "relief": RELIEF, "five": {"color_mode": "5-Color Extended"},
+    }.items():
+        add(f"face_up_{name}", **{"structure_mode": "单面", "face_orientation": "up", **palette, **extra})
+        add(f"face_down_{name}", **{"structure_mode": "单面", "face_orientation": "down", **palette, **extra})
+    add("magnet_separate", enable_fridge_magnet=True, fridge_magnets=[ROUND, RECT], backing_color_id=-2)
+    add("magnet_double", enable_fridge_magnet=True, fridge_magnets=[ROUND])
+    for thickness in (0.2, 0.41, 0.8, 1.0, 1.01):
+        for layer in (0.08, 0.1, 0.06):
+            add(f"magnet_depth_{thickness}_{layer}", enable_fridge_magnet=True, layer_height_mm=layer, spacer_thick=0.5,
+                fridge_magnets=[{**RECT, "thickness_mm": thickness}])
+    for maximum in (None, 0.3):
+        add(f"relief_archive_{maximum}", material_source="material_archive", relief_global_max_height=maximum, **RELIEF)
+    add("relief_archive_backing", material_source="material_archive", backing_mask=backing, **RELIEF)
+    add("relief_archive_five", material_source="material_archive", color_mode="5-Color Extended", **RELIEF)
+    add("archive_five", material_source="material_archive", color_mode="5-Color Extended")
+    add("cloisonne_five", enable_cloisonne=True, wire=hole, color_mode="5-Color Extended")
+    for density in (0, 15):
+        add(f"density_{density}", backing_infill_density_percent=density)
+        add(f"density_{density}_relief", backing_infill_density_percent=density, **RELIEF)
+    add("separate_project", backing_output="separate_project", backing_color_id=-2)
     for i, mode in enumerate(("4-Color", "4-Color (CMYW)", "5-Color Extended", "6-Color (CMYWGK 1296)", "6-Color (RYBWGK 1296)",
                               "8-Color Max", "BW (Black & White)", "Merged", "")):
         add(f"color_mode_{i}", s06_inputs(i, materials=8), color_mode=mode)
@@ -616,13 +645,13 @@ def s06_cases() -> dict[str, dict]:
 
 S06_KEYS = ("error", "full_matrix", "voxel_z_edges", "backing_metadata", "total_layers", "heightmap_stats", "structure_mode",
             "spacer_thick", "layer_height_mm", "bambu_base_height_mm", "bambu_color_height_mm", "bambu_face_orientation",
-            "enable_base_layer_height_modifier")
+            "enable_base_layer_height_modifier", "slot_names", "preview_colors", "free_colors_in_optical_stack")
 
 
 def run_s06(values: dict) -> dict:
     ctx = {k: v.copy() if isinstance(v, np.ndarray) else v for k, v in values.items()}
-    if "wire" in ctx:
-        ctx["processor"] = WireProcessor(ctx.pop("wire"))
+    # The wire of a case, in place of the design of core/cloisonne.py, which the Web does not have yet.
+    wire = ctx.pop("wire", None)
     if isinstance(ctx.get("heightmap_path"), str):
         ctx["heightmap_path"] = ctx["heightmap_path"].replace("<data>", str(DATA))
     if ctx.get("lut_metadata") is not None:
@@ -631,7 +660,12 @@ def run_s06(values: dict) -> dict:
         metadata = LUTMetadata(extensions={"source_kind": kind} if kind else {})
         metadata.base_channel_idx = spec["base_channel_idx"]
         ctx["lut_metadata"] = metadata
-    return s06.run(ctx)
+    with mock.patch.object(cloisonne, "printable_silhouette", lambda mask, *_args: mask), \
+            mock.patch.object(cloisonne, "source_guide", lambda *_args: None), \
+            mock.patch.object(cloisonne, "build_design", lambda *_a, **_k: SimpleNamespace(wire_mask=lambda *_args: wire)):
+        ctx = s06.run(ctx)
+    ctx.pop("cloisonne_design", None)
+    return ctx
 
 
 def voxels() -> Group:
@@ -662,7 +696,7 @@ def voxels() -> Group:
                 kwargs = dict(matched_rgb=source["matched_rgb"], material_matrix=source["material_matrix"],
                               mask_solid=source["mask_solid"], color_height_map={}, default_height=1.2, structure_mode="单面",
                               backing_color_id=0, pixel_scale=0.1, height_matrix=heights, backing_mask=mask,
-                              global_max_height=maximum, layer_height_mm=layer)
+                              global_max_height=maximum, layer_height_mm=layer, minimum_backing_layers=seed % 3)
                 inputs = {k: g.put(v) for k, v in kwargs.items()}
                 heightmaps.append({"input": inputs, **g.call(s06._build_relief_voxel_matrix, **kwargs)})
     g.index["relief_heights"] = heightmaps
@@ -735,7 +769,7 @@ def generators() -> Group:
     def polygon(spec):
         path = DATA / "boundary.json"
         path.write_text(json.dumps(spec), encoding="utf-8")
-        return s07._load_boundary_geometry(str(path))
+        return load_piece_boundary(str(path))
 
     boundaries, usable = {}, {}
     for name, spec in polygon_cases().items():
@@ -1166,7 +1200,7 @@ def boundary() -> Group:
         entry = {"name": name, "bytes": list(data)}
         loaded = None
         try:
-            loaded = s07._load_boundary_geometry(str(path))
+            loaded = load_piece_boundary(str(path))
             entry["type"] = loaded.geom_type
             entry["mask"] = g.call(mg.rasterize_boundary_geometry, loaded, **size)
         except Exception as error:  # noqa: BLE001
@@ -1206,7 +1240,8 @@ def scales() -> Group:
                 entry["input"] = g.put({"full_matrix": ctx["full_matrix"], "voxel_z_edges": ctx.get("voxel_z_edges"),
                                         "backing_metadata": dict(ctx["backing_metadata"]), "total_layers": ctx["total_layers"],
                                         "layer_height_mm": ctx["layer_height_mm"], "structure_mode": ctx.get("structure_mode"),
-                                        "bambu_face_orientation": ctx.get("bambu_face_orientation")})
+                                        "bambu_face_orientation": ctx.get("bambu_face_orientation"),
+                                        "slot_names": ctx["slot_names"]})
                 entry["s07"] = scene_entry(g, ctx)
                 before = list(ctx["scene"].geometry)
                 ctx |= {"separate_backing": True, "enable_coating": True, "bambu_face_orientation": "double",
@@ -1265,18 +1300,21 @@ def auxiliary() -> Group:
                                  [1, 2], None, "abc", [1, "x", 3], [300, -1, 2])]
     base = s06_inputs()
     masks = [base["mask_solid"], np.ones((3, 4), bool), np.zeros((5, 6), bool), np.eye(6, dtype=bool)]
-    g.index["dilate"] = [{"mask": g.put(m), "width": w, **g.call(s08._dilate_mask_with_outline_padding, m, w)}
-                         for m in masks for w in (1, 2, 5)]
     g.index["outline"] = []
     for mask in masks:
-        for scale, width, thickness, layer in ((0.1, 0.35, 1.0, 0.08), (0.42, 2.0, 0.12, 0.12), (0.1, 0.01, 0.0, 0.08)):
-            def make(mask=mask, scale=scale, width=width, thickness=thickness, layer=layer):
+        for scale, width, thickness, layer, inner in (
+                (0.1, 0.35, 1.0, 0.08, None), (0.42, 2.0, 0.12, 0.12, None), (0.1, 0.01, 0.0, 0.08, None),
+                (0.1, 0.35, 1.0, 0.08, 0.0), (0.1, 0.1, 0.2, 0.08, 0.3), (0.1, 0.0, 0.2, 0.08, 0.2), (0.1, 0.25, 0.2, 0.08, 0.15)):
+            def make(mask=mask, scale=scale, width=width, thickness=thickness, layer=layer, inner=inner):
                 return mesh_entry(g, s08._generate_outline_mesh(mask, scale, width, thickness, mask.shape[0],
-                                                                layer_height_mm=layer))
-            g.index["outline"].append({"mask": g.put(mask), "args": [scale, width, thickness, layer], **g.call(make)})
+                                                                layer_height_mm=layer, inner_width_mm=inner))
+            g.index["outline"].append({"mask": g.put(mask), "args": [scale, width, thickness, layer, inner], **g.call(make)})
 
     sources = {"double": "structure_双面", "single": "structure_单面", "relief": "layers_5_relief",
-               "separate": "backing_separate_flat", "wire": "cloisonne_bool", "archive": "archive_height"}
+               "separate": "backing_separate_flat", "wire": "cloisonne_bool", "archive": "archive_height",
+               "up": "face_up_plain", "up_separate": "face_up_separate", "up_free": "face_up_free", "five": "color_mode_2",
+               "relief_separate": "backing_separate_relief", "wider_backing": "backing_mask_flat",
+               "wider_relief": "backing_mask_relief", "magnet_separate": "magnet_separate"}
     loop = {"width_mm": 2.0, "length_mm": 3.0, "hole_dia_mm": 0.8, "attach_x_mm": 1.2, "attach_y_mm": 0.4, "angle_deg": 30.0,
             "color_id": 1}
     coat = SimpleNamespace(rgb=(12, 34, 56), name="Clear Coat")
@@ -1294,45 +1332,79 @@ def auxiliary() -> Group:
         "boundary_outline": {"boundary": True, "enable_outline": True, "outline_width": 0.3, "enable_coating": True},
         "boundary_up": {"boundary": True, "enable_outline": True, "enable_coating": True, "bambu_face_orientation": "up"},
     }
+    beside = {**loop, "attach_x_mm": 1.2, "attach_y_mm": 2.2, "angle_deg": 10.0}
+    both = {"separate_backing": True, "enable_outline": True, "outline_width": 0.3}
+    plate = {**both, "backing_output": "separate_project", "add_loop": True, "loop_info": beside}
+    options |= {
+        "inner_only": {"enable_outline": False, "enable_inner_outline": True, "inner_outline_width": 0.1},
+        "outer_only": {"enable_outline": True, "outline_width": 0.3, "enable_inner_outline": False},
+        "two_widths": {"enable_outline": True, "outline_width": 0.3, "enable_inner_outline": True, "inner_outline_width": 0.1},
+        "both": both, "both_through": {**both, "outline_through_backing": True}, "both_batch": {**both, "batch_preview": True},
+        "both_up": {**both, "bambu_face_orientation": "up", "batch_preview": True, "enable_coating": True},
+        "both_boundary": {**both, "boundary": True}, "both_dilated": {**both, "disable_material_dilation": False},
+        "both_pixel": {**both, "modeling_mode": "pixel", "boundary": True}, "pixel_backing": {"modeling_mode": "pixel", "separate_backing": True},
+        "loop_blocked": {"add_loop": True, "loop_info": loop, "enable_outline": True},
+        "loop_outline": {"add_loop": True, "loop_info": beside, "enable_outline": True, "outline_width": 0.3},
+        "loop_outline_coating": {"add_loop": True, "loop_info": beside, "enable_outline": True, "outline_width": 0.3, "enable_coating": True},
+        "loop_coating": {"add_loop": True, "loop_info": loop, "enable_coating": True},
+        "plate": plate, "plate_no_outline": {**plate, "enable_outline": False},
+        "loop_unknown": {"add_loop": True, "loop_info": {**loop, "color_id": 9}},
+        "loop_wide_hole": {"add_loop": True, "loop_info": {**loop, "hole_dia_mm": 5.0}},
+        "coating_bad": {"enable_coating": True, "resolved_coating_material": None},
+        "ring": {"enable_outline": True, "outline_width": 0.3, "add_loop": True, "loop_info": beside, "outline_ring": True},
+    }
+    g.index["sources"] = sources
+    # Sets become lists. "boundary" and "outline_ring" stand for a file and an array.
+    g.index["options"] = json.loads(json.dumps(options, default=sorted))
+    small = ("plain", "backing", "wire", "coating_up", "outline", "both", "both_batch", "both_up", "loop_outline")
     runs = []
     for source_name, case in sources.items():
         cases = s06_cases()
         s06_ctx = run_s06(cases[case])
         for option_name, extra in options.items():
-            if source_name not in ("double", "single") and option_name not in ("plain", "backing", "wire", "coating_up", "outline"):
+            if source_name not in ("double", "single") and option_name not in small:
                 continue
             extra = json.loads(json.dumps(extra, default=list))
             if "free_color_set" in extra:
                 extra["free_color_set"] = set(extra["free_color_set"])
             boundary = extra.pop("boundary", False)
+            if "modeling_mode" in extra:
+                extra["modeling_mode"] = ModelingMode(extra["modeling_mode"])
+            if extra.pop("outline_ring", False):  # not the ring of this outline, to see that it is used
+                ring = np.zeros((28, 32), bool)
+                ring[1:27, 1:31] = True
+                extra["outline_ring"] = ring & ~np.pad(s06_ctx["mask_solid"], 4)
             ctx = {k: v for k, v in s06_ctx.items()}
-            ctx |= {"slot_names": ["White", "Red", "Yellow", "Blue"], "modeling_mode": ModelingMode.HIGH_FIDELITY,
-                    "preview_colors": {i: [10 * i, 20, 30, 255] for i in range(4)}, "target_h": 20, "target_w": 24,
+            slots = ctx.get("slot_names", ["White", "Red", "Yellow", "Blue"])
+            ctx |= {"slot_names": slots, "modeling_mode": ModelingMode.HIGH_FIDELITY,
+                    "preview_colors": {i: [10 * i, 20, 30, 255] for i in range(len(slots))}, "target_h": 20, "target_w": 24,
                     "resolved_coating_material": coat, "color_conf": {}}
             if boundary:
                 path = DATA / "s08_boundary.json"
                 path.write_text(json.dumps(polygon_cases()["hole"]), encoding="utf-8")
                 ctx["piece_boundary_geometry_path"] = str(path)
             entry = {"source": source_name, "option": option_name}
+            ctx |= extra
             try:
                 ctx = s07.run(ctx)
                 before = list(ctx["scene"].geometry)
                 inputs = {"full_matrix": ctx["full_matrix"], "voxel_z_edges": ctx.get("voxel_z_edges"),
                           "backing_metadata": {k: v for k, v in ctx["backing_metadata"].items()},
                           "total_layers": ctx["total_layers"], "layer_height_mm": ctx["layer_height_mm"],
-                          "bambu_face_orientation": ctx.get("bambu_face_orientation"), "structure_mode": ctx.get("structure_mode")}
+                          "bambu_face_orientation": ctx.get("bambu_face_orientation"), "structure_mode": ctx.get("structure_mode"),
+                          "slot_names": slots, "free_colors_in_optical_stack": ctx.get("free_colors_in_optical_stack")}
                 entry["input"] = g.put(inputs)
-                ctx |= extra
                 ctx = s08.run(ctx)
                 added = [name for name in ctx["scene"].geometry if name not in before]
                 entry["result"] = {
-                    "added": [{"name": n, "mesh": mesh_entry(g, ctx["scene"].geometry[n]),
+                    "added": [{"name": n, "mesh": mesh_entry(g, ctx["scene"].geometry[n], n == "Keychain_Loop"),
                                "face_color": np.asarray(ctx["scene"].geometry[n].visual.face_colors)[0].tolist()} for n in added],
                     "valid_slot_names": ctx["valid_slot_names"],
                     "preview_colors": {str(k): g.out(v) for k, v in ctx["preview_colors"].items()},
                     "loop_added": ctx["loop_added"], "outline_added": ctx["outline_added"],
                     "loop_info": g.out(ctx.get("loop_info")),
-                    "preview_outline": mesh_entry(g, ctx.get("preview_outline_mesh"))}
+                    "preview_outline": mesh_entry(g, ctx.get("preview_outline_mesh")),
+                    "preview_backing": mesh_entry(g, ctx.get("preview_backing_mesh"))}
             except Exception as error:  # noqa: BLE001
                 entry |= {"error": type(error).__name__, "message": str(error)}
             runs.append(entry)
@@ -1340,20 +1412,182 @@ def auxiliary() -> Group:
     return g
 
 
+def frames() -> Group:
+    """raster_frame.py and BaseMesher.generate_backing_mesh."""
+    from core import raster_frame as rf
+
+    g = Group("frames")
+    y, x = np.indices((40, 48))
+    body = np.hypot(x - 23.5, y - 19.5) < 17
+    body[14:24, 18:29] = False  # a hole
+    body[17:20, 21:25] = True
+    body[0:9, 23:25] = False  # an open notch
+    whole = np.zeros((90, 130), bool)
+    whole[8:82, 10:120] = True
+    whole[30:55, 50:80] = False
+    whole[40:44, 60:66] = True
+    whole[0:20, 30:34] = False
+    holes = rf.raster_outline_holes(whole)
+    transform = np.array([[0.1, 0, 0, 0], [0, -0.1, 0, 4.0], [0, 0, 0.08, 0], [0, 0, 0, 1]])
+    shapes = {
+        "polygon": shapely.Polygon([(3, 3), (44, 5), (40, 37), (6, 33)], [[(15, 12), (15, 25), (30, 25), (30, 12)]]),
+        "corner": shapely.box(-5, -5, 20, 22),
+    }
+    g.index["transform"] = transform.tolist()
+    g.index["shapes"] = {name: json.loads(json.dumps(shapely.geometry.mapping(s))) for name, s in shapes.items()}
+    g.index["whole"], g.index["holes"] = g.put(whole), g.put(holes)
+
+    volume = np.full((12, 40, 48), -1, np.int16)
+    volume[:3][:, body] = 1
+    volume[3:9][:, body] = -2
+    volume[3:5, 12:16, 8:14] = -1  # a cavity
+    volume[9:][:, body] = 2
+    relief = np.full((10, 40, 48), -1, np.int16)
+    relief[:4][:, body] = -2
+    relief[4:6][:, body & (x < 20)] = 0
+    relief[4:8][:, body & (x >= 20)] = -2
+    relief[8:10][:, body & (x >= 20) & (x < 36)] = 3
+    volumes = {"flat": volume, "relief": relief}
+    g.index["volumes"] = {name: g.put(v) for name, v in volumes.items()}
+    flat = {"backing_metadata": {"is_relief": False, "backing_z_range": [3, 8]}, "total_layers": 12}
+    raised = {"backing_metadata": {"is_relief": True, "backing_z_range": [0, 7]}, "total_layers": 10}
+    outer = {"enable_outline": True, "outline_width": 0.4}
+    both = {**outer, "enable_inner_outline": True, "inner_outline_width": 0.1}
+    inner = {"enable_outline": False, "enable_inner_outline": True, "inner_outline_width": 0.2}
+    split = {"separate_backing": True}
+    wide = np.zeros_like(body)
+    wide[4:36, 5:44] = True
+    half = [0, 0, 65, 90]
+    tile = {"bounds": [0.0, 0.0, 0.5, 1.0], "exterior": [True, True, False, True], "label": "A1"}
+    inside = {"bounds": [0.25, 0.2, 0.75, 0.8], "exterior": [False] * 4, "label": "B2"}
+    cases = {
+        "outer": outer, "both": both, "inner": inner, "none": {},
+        "split": {**outer, **split}, "split_both": {**both, **split},
+        "through": {**both, **split, "outline_through_backing": True},
+        "backing_mask": {**both, **split, "backing_mask": wide},
+        "edges": {**outer, **split, "z_edges": [0, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 16]},
+        "relief": {**outer, "volume": "relief"}, "relief_split": {**both, **split, "volume": "relief"},
+        "relief_through": {**outer, **split, "outline_through_backing": True, "volume": "relief"},
+        "relief_edges": {**outer, **split, "volume": "relief", "z_edges": [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12]},
+        "polygon": {**outer, **split, "boundary": "polygon"}, "polygon_both": {**both, "boundary": "polygon"},
+        "corner": {**both, **split, "boundary": "corner"},
+        "ring": {**outer, **split, "outline_ring": np.pad(wide & ~body, 5)},
+        "ring_boundary": {**outer, "boundary": "corner", "outline_ring": np.pad(wide & ~body, 5)},
+        "empty": {**outer, **split, "mask_solid": np.zeros_like(body)},
+        "tile": {**outer, **split, "crop": tile}, "tile_both": {**both, **split, "crop": tile},
+        "tile_holes": {**both, **split, "crop": {**tile, "holes": True}},
+        "tile_pixels": {**both, "crop": {**tile, "pixel_bounds": half}},
+        "tile_inside": {**both, "crop": {**inside, "pixel_bounds": [33, 18, 98, 72]}},
+        "tile_boundary": {**both, "boundary": "corner", "crop": inside},
+        "tile_schedule": {**both, **split, "crop": {**tile, "schedule": [15, [[2, 3], [3, 4], [7, 9]]]}},
+        "envelope": {**outer, **split, "crop": {"label": "C1", "source": np.pad(wide, 5)}},
+        "bad_envelope": {**outer, "crop": {"label": "C1", "source": wide}},
+        "bad_holes": {**both, "crop": {**tile, "holes": np.zeros((3, 4), bool)}},
+        "zero_scale": {**outer, "pixel_scale": 0.0},
+    }
+    path, holes_path = "frame.npy", "holes.npy"
+    g.index["prepare"] = {}
+    for name, extra in cases.items():
+        extra = dict(extra)
+        source = extra.pop("volume", "flat")
+        ctx = {"mask_solid": body, "pixel_scale": 0.1, **(raised if source == "relief" else flat), **extra}
+        entry = g.index["prepare"][name] = {"input": g.put(ctx), "volume": source}
+        ctx["full_matrix"] = volumes[source]
+        edges = np.array(ctx.pop("z_edges"), np.int64) if "z_edges" in ctx else None
+        ctx["voxel_z_edges"] = edges
+        ctx["boundary_geometry"] = shapes.get(ctx.pop("boundary", None))
+        with TemporaryDirectory() as folder:
+            if crop := ctx.pop("crop", None):
+                crop = dict(crop)
+                np.save(f"{folder}/{path}", crop.pop("source", whole))
+                if (kept := crop.pop("holes", None)) is not None:
+                    np.save(f"{folder}/{holes_path}", holes if kept is True else kept)
+                    crop["holes_path"] = f"{folder}/{holes_path}"
+                ctx["frame_crop"] = {"path": f"{folder}/{path}", **crop}
+            try:
+                frame = rf.prepare_raster_frame(ctx)
+            except Exception as error:  # noqa: BLE001
+                entry |= {"error": type(error).__name__, "message": str(error)}
+                continue
+        entry["result"] = {"body": g.out(frame.body), "ring": g.out(frame.ring), "pad": frame.pad,
+                           "bands": [[b.owner, b.start, b.stop] for b in frame.bands]}
+        entry["meshes"] = {owner: mesh_entry(g, frame.mesh(owner, transform)) for owner in ("backing", "outline")}
+        entry["backing"] = {}
+        for label, mesher in {"voxel": mg.VoxelMesher(), "plain": mg.HighFidelityMesher(disable_material_dilation=True),
+                              "dilated": mg.HighFidelityMesher(disable_material_dilation=False)}.items():
+            entry["backing"][label] = mesh_entry(g, mesher.generate_backing_mesh(
+                volumes[source], 40, z_edges=edges, frame=frame))
+
+    g.index["tile"] = []
+    r = rng(5)
+    for index in range(60):
+        height, width = (int(v) for v in r.integers(3, 30, 2))
+        px = [0, 0, 130, 90] if index % 4 == 0 else [int(v) for v in (
+            r.integers(0, 60), r.integers(0, 40), r.integers(61, 131), r.integers(41, 91))]
+        args = {"radius": int(r.integers(0, 6)), "inner_radius": [None, 0, 1, 4][index % 4],
+                "bounds": [px[0] / 130, px[1] / 90, px[2] / 130, px[3] / 90], "exterior": (r.random(4) < 0.5).tolist(),
+                "pixel_bounds": px if index % 3 else None, "holes": index % 5 > 0}
+        tile_body = r.random((height, width)) < 0.6
+        g.index["tile"].append({"body": g.put(tile_body), **args, **g.call(
+            rf.tile_frame_mask, tile_body, args["radius"], whole, args["bounds"], args["exterior"],
+            inner_radius=args["inner_radius"], holes=holes if args["holes"] else None, pixel_bounds=args["pixel_bounds"])})
+
+    g.index["schedule"] = []
+    base = s06_inputs()
+    cache = {k: base[k] for k in ("material_matrix", "mask_solid", "matched_rgb")}
+    wider = np.zeros_like(cache["mask_solid"])
+    wider[1:19, 1:23] = True
+    gray = rng(6).integers(0, 256, (20, 24), dtype=np.uint8)
+    caches = {
+        "plain": {}, "archive": {"material_source": "material_archive"}, "backing": {"backing_mask": wider},
+        "identity": {"height_identity_rgb": np.full_like(cache["matched_rgb"], (17, 34, 51))},
+        "missing_layers": {"material_matrix": np.where(cache["material_matrix"] == 1, -1, cache["material_matrix"])},
+        "empty": {"mask_solid": np.zeros_like(cache["mask_solid"])},
+    }
+    heights = {"#ff0000": 2.0, "112233": 1.0, "#0000FF": 0.3}
+    runs = [{"heights": None}, {"heights": {}}, {"heights": heights}, {"heights": heights, "global_max_height": 1.4},
+            {"heights": None, "grayscale": gray}, {"heights": None, "grayscale": gray, "maximum": 0.4},
+            {"heights": heights, "grayscale": gray[:13, :9], "maximum": 3.0}, {"heights": heights, "thickness": 0.2, "pitch": 0.12}]
+    for name, extra in caches.items():
+        for options in runs:
+            values = {"thickness": 1.2, "pitch": 0.08, **options}
+            result = rf.relief_frame_schedule({**cache, **extra}, **values)
+            g.index["schedule"].append({"cache": g.put({**cache, **extra}), "options": g.put(values),
+                                        "result": json.loads(json.dumps(result))})
+    return g
+
+
+def differences(old, new, path: str = "") -> Iterator[tuple[str, Any, Any]]:
+    if type(old) is type(new) is dict:
+        for key in {**old, **new}:
+            yield from differences(old.get(key), new.get(key), f"{path}/{key}")
+    elif type(old) is type(new) is list and len(old) == len(new):
+        for index, pair in enumerate(zip(old, new)):
+            yield from differences(*pair, f"{path}/{index}")
+    elif old != new:
+        yield path, old, new
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--only", action="append")
+    parser.add_argument("--show", type=int, default=20, help="differences to print for each group")
     args = parser.parse_args()
     different = []
-    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation, formats, boundary, auxiliary, large, scales)}
+    makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation, formats, boundary, auxiliary, large, scales, frames)}
+    if not HAS_PYTHON_KERNELS and not args.only:
+        makers = {name: maker for name, maker in makers.items() if name not in ("kernels", "validation")}
     for name in args.only or makers:
         deterministic()
         g = makers[name]()
         index = json.loads(json.dumps(g.index, ensure_ascii=False, allow_nan=False))
         if args.check:
-            same = index == json.loads((OUT / f"{g.name}.json").read_text(encoding="utf-8"))
+            saved = json.loads((OUT / f"{g.name}.json").read_text(encoding="utf-8"))
+            same = index == saved
             print(f"{g.name}: {'same' if same else 'DIFFERENT'}", flush=True)
+            for path, old, new in itertools.islice(differences(saved, index), args.show):
+                print(f"  {path}: {json.dumps(old, ensure_ascii=False)[:160]} -> {json.dumps(new, ensure_ascii=False)[:160]}")
             if not same:
                 different.append(g.name)
             continue
@@ -1362,7 +1596,7 @@ def main() -> None:
         sizes = [(OUT / f"{g.name}{s}").stat().st_size // 1024 for s in (".json", ".npz")]
         print(f"{g.name}: {len(g.arrays)} arrays, {sizes} KiB", flush=True)
     if not args.check:
-        write_manifest(OUT, source="Upstream ec3df716 outputs for inputs made by gen_rastermesh.py", license="AGPL-3.0-only")
+        write_manifest(OUT, source="Upstream e31d78c8 (kernels, validation and the tie_order of mesh: ec3df716) outputs for inputs made by gen_rastermesh.py", license="AGPL-3.0-only")
     if different:
         sys.exit(f"not reproducible: {different}")
 

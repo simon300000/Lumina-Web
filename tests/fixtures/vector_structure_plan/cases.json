@@ -99,7 +99,8 @@
     "outline": 22,
     "outline_width_mm": 0.0,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.0
    },
    "outline": 0.0
   },
@@ -118,7 +119,8 @@
     "outline": 26,
     "outline_width_mm": 0.8,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
    },
    "outline": 0.8
   },
@@ -137,7 +139,8 @@
     "outline": 30,
     "outline_width_mm": 2.5,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 2.5
    },
    "outline": 2.5
   },
@@ -156,7 +159,8 @@
     "outline": 34,
     "outline_width_mm": 0.0,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.0
    }
   },
   {
@@ -174,7 +178,8 @@
     "outline": 38,
     "outline_width_mm": 1,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1
    },
    "outline": 1
   },
@@ -220,7 +225,8 @@
     "outline": 42,
     "outline_width_mm": 0.6,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.6
    },
    "outline": 0.6
   },
@@ -257,7 +263,8 @@
     "outline": 49,
     "outline_width_mm": 0.6,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.6
    },
    "outline": 0.6
   },
@@ -286,7 +293,8 @@
     "outline": 54,
     "outline_width_mm": 0.0,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.0
    },
    "outline": 0.0
   },
@@ -310,7 +318,8 @@
     "outline": 59,
     "outline_width_mm": 0.5,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.5
    },
    "outline": 0.5
   },
@@ -326,7 +335,8 @@
     "outline": 63,
     "outline_width_mm": 0.0,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.0
    },
    "outline": 0.0
   },
@@ -342,7 +352,8 @@
     "outline": 66,
     "outline_width_mm": 1.0,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1.0
    },
    "outline": 1.0
   },
@@ -360,7 +371,8 @@
     "outline": 69,
     "outline_width_mm": 0.3,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.3
    },
    "outline": 0.3
   },
@@ -374,7 +386,7 @@
    },
    "result": {
     "error": "ValueError",
-    "message": "Vector outline width must be non-negative and finite."
+    "message": "Inner outline width must be non-negative and finite."
    },
    "outline": -1.0
   },
@@ -388,7 +400,7 @@
    },
    "result": {
     "error": "ValueError",
-    "message": "Vector outline width must be non-negative and finite."
+    "message": "Inner outline width must be non-negative and finite."
    },
    "outline": {
     "$float": "nan"
@@ -450,7 +462,7 @@
    },
    "result": {
     "error": "ValueError",
-    "message": "Vector structural scale must be positive and finite."
+    "message": "Inner outline width must be non-negative and finite."
    },
    "outline": {
     "$float": "nan"
@@ -490,7 +502,8 @@
     "outline": 79,
     "outline_width_mm": 0.0,
     "mm_per_unit": 0.3584,
-    "precision_grid": 0.0009765625
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.0
    },
    "outline": 0.0
   },
@@ -528,7 +541,8 @@
     "outline": 83,
     "outline_width_mm": 0.5,
     "mm_per_unit": 0.3584,
-    "precision_grid": 0.0009765625
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.5
    },
    "outline": 0.5
   },
@@ -566,7 +580,8 @@
     "outline": 87,
     "outline_width_mm": 0.5,
     "mm_per_unit": 0.3584,
-    "precision_grid": 0.0009765625
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.5
    },
    "outline": 0.5
   },
@@ -588,7 +603,8 @@
     "outline": 91,
     "outline_width_mm": 0.5,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.5
    },
    "outline": 0.5
   },
@@ -602,7 +618,8 @@
       "outline": 98,
       "outline_width_mm": 0.8,
       "mm_per_unit": 1.0,
-      "precision_grid": 0.0
+      "precision_grid": 0.0,
+      "inner_outline_width_mm": 0.8
      }
     },
     "silhouette": {
@@ -617,7 +634,8 @@
     "outline": 95,
     "outline_width_mm": 0.8,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
    },
    "outline": 0.8
   },
@@ -631,7 +649,8 @@
       "outline": 105,
       "outline_width_mm": 0.8,
       "mm_per_unit": 1.0,
-      "precision_grid": 0.0
+      "precision_grid": 0.0,
+      "inner_outline_width_mm": 0.8
      }
     },
     "scale_factor": -1.0
@@ -643,7 +662,8 @@
     "outline": 102,
     "outline_width_mm": 0.0,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": null
    },
    "outline": 0.0
   },
@@ -657,7 +677,8 @@
       "outline": 111,
       "outline_width_mm": 0.5,
       "mm_per_unit": 0.3584,
-      "precision_grid": 0.0009765625
+      "precision_grid": 0.0009765625,
+      "inner_outline_width_mm": 0.5
      }
     }
    },
@@ -668,7 +689,8 @@
     "outline": 108,
     "outline_width_mm": 0.0,
     "mm_per_unit": 0.3584,
-    "precision_grid": 0.0009765625
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": null
    },
    "outline": 0.0
   },
@@ -682,7 +704,8 @@
       "outline": 114,
       "outline_width_mm": 0.8,
       "mm_per_unit": 1.0,
-      "precision_grid": 0.0
+      "precision_grid": 0.0,
+      "inner_outline_width_mm": 0.8
      }
     },
     "silhouette": {
@@ -706,24 +729,22 @@
       "outline": 118,
       "outline_width_mm": 0.8,
       "mm_per_unit": 1.0,
-      "precision_grid": 0.0
+      "precision_grid": 0.0,
+      "inner_outline_width_mm": 0.8
      }
     }
    },
    "result": {
     "error": "ValueError",
-    "message": "Rebuild the global vector structure before changing a tiled outline width."
+    "message": "Inner outline width must be non-negative and finite."
    },
    "outline": {
     "$float": "nan"
    }
   },
   {
-   "name": "existing/not_a_plan",
+   "name": "inner/tip/0.8/0.0",
    "analysis": {
-    "structure_plan": {
-     "outline_width_mm": 0.0
-    },
     "silhouette": {
      "$geometry": 122
     },
@@ -734,9 +755,1405 @@
     "body": 119,
     "envelope": 120,
     "outline": 121,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.0
+   },
+   "outline": 0.8,
+   "inner": 0.0
+  },
+  {
+   "name": "inner/domain/tip/0.8/0.0",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 126
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 123,
+    "envelope": 124,
+    "outline": 125,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.0
+   },
+   "outline": 0.8,
+   "inner": 0.0
+  },
+  {
+   "name": "inner/tip/0.0/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 130
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 127,
+    "envelope": 128,
+    "outline": 129,
     "outline_width_mm": 0.0,
     "mm_per_unit": 1.0,
-    "precision_grid": 0.0
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.0,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/domain/tip/0.0/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 134
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 131,
+    "envelope": 132,
+    "outline": 133,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.0,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/tip/0.8/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 138
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 135,
+    "envelope": 136,
+    "outline": 137,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.8,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/domain/tip/0.8/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 142
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 139,
+    "envelope": 140,
+    "outline": 141,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.8,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/tip/1.2/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 146
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 143,
+    "envelope": 144,
+    "outline": 145,
+    "outline_width_mm": 1.2,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 1.2,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/domain/tip/1.2/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 150
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 147,
+    "envelope": 148,
+    "outline": 149,
+    "outline_width_mm": 1.2,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 1.2,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/tip/0.8/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 154
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 151,
+    "envelope": 152,
+    "outline": 153,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 0.8,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/domain/tip/0.8/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 158
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 155,
+    "envelope": 156,
+    "outline": 157,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 0.8,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/multi/0.8/0.0",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 162
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 159,
+    "envelope": 160,
+    "outline": 161,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.0
+   },
+   "outline": 0.8,
+   "inner": 0.0
+  },
+  {
+   "name": "inner/domain/multi/0.8/0.0",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 166
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 163,
+    "envelope": 164,
+    "outline": 165,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.0
+   },
+   "outline": 0.8,
+   "inner": 0.0
+  },
+  {
+   "name": "inner/multi/0.0/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 170
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 167,
+    "envelope": 168,
+    "outline": 169,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.0,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/domain/multi/0.0/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 174
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 171,
+    "envelope": 172,
+    "outline": 173,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.0,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/multi/0.8/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 178
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 175,
+    "envelope": 176,
+    "outline": 177,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.8,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/domain/multi/0.8/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 182
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 179,
+    "envelope": 180,
+    "outline": 181,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.8,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/multi/1.2/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 186
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 183,
+    "envelope": 184,
+    "outline": 185,
+    "outline_width_mm": 1.2,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 1.2,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/domain/multi/1.2/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 190
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 187,
+    "envelope": 188,
+    "outline": 189,
+    "outline_width_mm": 1.2,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 1.2,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/multi/0.8/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 194
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 191,
+    "envelope": 192,
+    "outline": 193,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 0.8,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/domain/multi/0.8/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 198
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 195,
+    "envelope": 196,
+    "outline": 197,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 0.8,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/island/0.8/0.0",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 202
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 199,
+    "envelope": 200,
+    "outline": 201,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.0
+   },
+   "outline": 0.8,
+   "inner": 0.0
+  },
+  {
+   "name": "inner/domain/island/0.8/0.0",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 206
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 203,
+    "envelope": 204,
+    "outline": 205,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.0
+   },
+   "outline": 0.8,
+   "inner": 0.0
+  },
+  {
+   "name": "inner/island/0.0/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 210
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 207,
+    "envelope": 208,
+    "outline": 209,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.0,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/domain/island/0.0/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 214
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 211,
+    "envelope": 212,
+    "outline": 213,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.0,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/island/0.8/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 218
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 215,
+    "envelope": 216,
+    "outline": 217,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.8,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/domain/island/0.8/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 222
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 219,
+    "envelope": 220,
+    "outline": 221,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.8,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/island/1.2/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 226
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 223,
+    "envelope": 224,
+    "outline": 225,
+    "outline_width_mm": 1.2,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 1.2,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/domain/island/1.2/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 230
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 227,
+    "envelope": 228,
+    "outline": 229,
+    "outline_width_mm": 1.2,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 1.2,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/island/0.8/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 234
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 231,
+    "envelope": 232,
+    "outline": 233,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 0.8,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/domain/island/0.8/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 238
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 235,
+    "envelope": 236,
+    "outline": 237,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 0.8,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/touching/0.8/0.0",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 242
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 239,
+    "envelope": 240,
+    "outline": 241,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.0
+   },
+   "outline": 0.8,
+   "inner": 0.0
+  },
+  {
+   "name": "inner/domain/touching/0.8/0.0",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 246
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 243,
+    "envelope": 244,
+    "outline": 245,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.0
+   },
+   "outline": 0.8,
+   "inner": 0.0
+  },
+  {
+   "name": "inner/touching/0.0/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 250
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 247,
+    "envelope": 248,
+    "outline": 249,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.0,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/domain/touching/0.0/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 254
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 251,
+    "envelope": 252,
+    "outline": 253,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.0,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/touching/0.8/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 258
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 255,
+    "envelope": 256,
+    "outline": 257,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.8,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/domain/touching/0.8/1.2",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 262
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 259,
+    "envelope": 260,
+    "outline": 261,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.8,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/touching/1.2/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 266
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 263,
+    "envelope": 264,
+    "outline": 265,
+    "outline_width_mm": 1.2,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 1.2,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/domain/touching/1.2/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 270
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 267,
+    "envelope": 268,
+    "outline": 269,
+    "outline_width_mm": 1.2,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 1.2,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/touching/0.8/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 274
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 271,
+    "envelope": 272,
+    "outline": 273,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 0.8,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/domain/touching/0.8/0.8",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 278
+    },
+    "scale_factor": 0.3584,
+    "svg_coordinate_domain": {
+     "$domain": {
+      "source_grid_size": 0.001,
+      "source_mm_per_unit": 0.35,
+      "source_bbox": [
+       0.0,
+       0.0,
+       120.0,
+       90.0
+      ],
+      "version": 1,
+      "frame_origin_mm": [
+       0.0,
+       0.0
+      ],
+      "frame_extent_mm": null,
+      "source_viewport_bounds": null
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 275,
+    "envelope": 276,
+    "outline": 277,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 0.3584,
+    "precision_grid": 0.0009765625,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 0.8,
+   "inner": 0.8
+  },
+  {
+   "name": "inner/negative",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 279
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Inner outline width must be non-negative and finite."
+   },
+   "outline": 0.5,
+   "inner": -0.1
+  },
+  {
+   "name": "inner/nan",
+   "analysis": {
+    "silhouette": {
+     "$geometry": 280
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Inner outline width must be non-negative and finite."
+   },
+   "outline": 0.5,
+   "inner": {
+    "$float": "nan"
+   }
+  },
+  {
+   "name": "inner/existing/same",
+   "analysis": {
+    "structure_plan": {
+     "$plan": {
+      "body": 284,
+      "envelope": 285,
+      "outline": 286,
+      "outline_width_mm": 0.8,
+      "mm_per_unit": 1.0,
+      "precision_grid": 0.0,
+      "inner_outline_width_mm": 1.2
+     }
+    }
+   },
+   "result": {
+    "reused": true,
+    "body": 281,
+    "envelope": 282,
+    "outline": 283,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 1.2
+   },
+   "outline": 0.8,
+   "inner": 1.2
+  },
+  {
+   "name": "inner/existing/other",
+   "analysis": {
+    "structure_plan": {
+     "$plan": {
+      "body": 287,
+      "envelope": 288,
+      "outline": 289,
+      "outline_width_mm": 0.8,
+      "mm_per_unit": 1.0,
+      "precision_grid": 0.0,
+      "inner_outline_width_mm": 1.2
+     }
+    }
+   },
+   "result": {
+    "error": "ValueError",
+    "message": "Rebuild the global vector structure before changing a tiled outline width."
+   },
+   "outline": 0.8,
+   "inner": 0.0
+  },
+  {
+   "name": "inner/existing/zero",
+   "analysis": {
+    "structure_plan": {
+     "$plan": {
+      "body": 293,
+      "envelope": 294,
+      "outline": 295,
+      "outline_width_mm": 0.8,
+      "mm_per_unit": 1.0,
+      "precision_grid": 0.0,
+      "inner_outline_width_mm": 1.2
+     }
+    }
+   },
+   "result": {
+    "reused": false,
+    "body": 290,
+    "envelope": 291,
+    "outline": 292,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": null
+   },
+   "outline": 0.0,
+   "inner": 0.0
+  },
+  {
+   "name": "inner/existing/legacy_equal",
+   "analysis": {
+    "structure_plan": {
+     "$plan": {
+      "body": 299,
+      "envelope": 300,
+      "outline": 301,
+      "outline_width_mm": 0.8,
+      "mm_per_unit": 1.0,
+      "precision_grid": 0.0,
+      "inner_outline_width_mm": 0.8
+     }
+    }
+   },
+   "result": {
+    "reused": true,
+    "body": 296,
+    "envelope": 297,
+    "outline": 298,
+    "outline_width_mm": 0.8,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.8
+   },
+   "outline": 0.8,
+   "inner": 0.8
+  },
+  {
+   "name": "recovery/bowties",
+   "analysis": {
+    "clipped_shapes": [
+     {
+      "geometry": {
+       "$geometry": 305
+      }
+     },
+     {
+      "geometry": {
+       "$geometry": 306
+      }
+     },
+     {
+      "geometry": {
+       "$geometry": 307
+      }
+     }
+    ],
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 302,
+    "envelope": 303,
+    "outline": 304,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.0
+   },
+   "outline": 0.0
+  },
+  {
+   "name": "existing/not_a_plan",
+   "analysis": {
+    "structure_plan": {
+     "outline_width_mm": 0.0
+    },
+    "silhouette": {
+     "$geometry": 311
+    },
+    "scale_factor": 1.0
+   },
+   "result": {
+    "reused": false,
+    "body": 308,
+    "envelope": 309,
+    "outline": 310,
+    "outline_width_mm": 0.0,
+    "mm_per_unit": 1.0,
+    "precision_grid": 0.0,
+    "inner_outline_width_mm": 0.0
    },
    "outline": 0.0
   }
@@ -747,7 +2164,7 @@
    "plan": "silhouette/outline0.8",
    "field": "outline",
    "mm_per_unit": 1.0,
-   "result": 123,
+   "result": 312,
    "same": true
   },
   {
@@ -755,7 +2172,7 @@
    "plan": "silhouette/outline0.8",
    "field": "envelope",
    "mm_per_unit": 0.5,
-   "result": 124,
+   "result": 313,
    "same": false
   },
   {
@@ -763,7 +2180,7 @@
    "plan": "domain/outline0.5",
    "field": "body",
    "mm_per_unit": 0.3584,
-   "result": 125,
+   "result": 314,
    "same": true
   },
   {
@@ -771,9 +2188,9 @@
    "plan": "domain/outline0.5",
    "field": "outline",
    "mm_per_unit": 1.0,
-   "result": 126,
+   "result": 315,
    "same": false
   }
  ],
- "empty": 127
+ "empty": 316
 }

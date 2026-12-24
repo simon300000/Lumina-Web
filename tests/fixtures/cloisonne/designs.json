@@ -1,0 +1,1369 @@
+[
+ {
+  "name": "three colours 0.4 0.2",
+  "rgb": "$a0",
+  "stacks": "$a1",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.4,
+  "nozzle": 0.2,
+  "design": {
+   "cells": {
+    "footprints": "$a3",
+    "recipes": "$a4",
+    "rgb": "$a5",
+    "tones": "$a6"
+   },
+   "fills": null,
+   "wire": "$a7",
+   "width": 0.4,
+   "nozzle": 0.2,
+   "max_wire_thickness_mm": 0.5666666666666667,
+   "max_junction_diameter_mm": 0.5666666666666667,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "be1c1de0ae28f2eb528447f321c907ba577159d772262c637a491c4cfaffd338"
+  }
+ },
+ {
+  "name": "four quadrants 0.4 0.2",
+  "rgb": "$a8",
+  "stacks": "$a9",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.4,
+  "nozzle": 0.2,
+  "design": {
+   "cells": {
+    "footprints": "$a10",
+    "recipes": "$a11",
+    "rgb": "$a12",
+    "tones": "$a13"
+   },
+   "fills": null,
+   "wire": "$a14",
+   "width": 0.4,
+   "nozzle": 0.2,
+   "max_wire_thickness_mm": 0.6368324279785156,
+   "max_junction_diameter_mm": 0.6368324279785156,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "f2a6a5d1f592e069c6f822ff092ded01a3ca4ccd32890b8482bed701d7b238f5"
+  }
+ },
+ {
+  "name": "three colours 0.4 0.4",
+  "rgb": "$a0",
+  "stacks": "$a1",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.4,
+  "nozzle": 0.4,
+  "design": {
+   "cells": {
+    "footprints": "$a15",
+    "recipes": "$a4",
+    "rgb": "$a5",
+    "tones": "$a6"
+   },
+   "fills": null,
+   "wire": "$a16",
+   "width": 0.45,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.7875,
+   "max_junction_diameter_mm": 0.7875,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "59cbdab99a32964b0e4d48914b7a24ba85f003b316514f611960ad2491e22e0d"
+  }
+ },
+ {
+  "name": "four quadrants 0.4 0.4",
+  "rgb": "$a8",
+  "stacks": "$a9",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.4,
+  "nozzle": 0.4,
+  "design": {
+   "cells": {
+    "footprints": "$a17",
+    "recipes": "$a11",
+    "rgb": "$a12",
+    "tones": "$a13"
+   },
+   "fills": null,
+   "wire": "$a18",
+   "width": 0.45,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.7803244829177857,
+   "max_junction_diameter_mm": 0.7803244829177857,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "023e9acf4bf38daf4e65d075accfd9008ccbd39e9f6d9c468a35cf8995eceaee"
+  }
+ },
+ {
+  "name": "three colours 0.64 0.4",
+  "rgb": "$a0",
+  "stacks": "$a1",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "design": {
+   "cells": {
+    "footprints": "$a19",
+    "recipes": "$a4",
+    "rgb": "$a5",
+    "tones": "$a6"
+   },
+   "fills": null,
+   "wire": "$a20",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.9435630289713542,
+   "max_junction_diameter_mm": 0.9435630289713542,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "2a800fe6effe1cea14a93c9bd073f8827e27e01bdb9856091fac8d600e085e42"
+  }
+ },
+ {
+  "name": "four quadrants 0.64 0.4",
+  "rgb": "$a8",
+  "stacks": "$a9",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "design": {
+   "cells": {
+    "footprints": "$a21",
+    "recipes": "$a11",
+    "rgb": "$a12",
+    "tones": "$a13"
+   },
+   "fills": null,
+   "wire": "$a22",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.0943084716796876,
+   "max_junction_diameter_mm": 1.0943084716796876,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "45b637ee4d7994dd74928d65e1f1a47430a645a64fa8a255e99fcb51b0b95ceb"
+  }
+ },
+ {
+  "name": "three colours 0.8 0.4",
+  "rgb": "$a0",
+  "stacks": "$a1",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.8,
+  "nozzle": 0.4,
+  "design": {
+   "cells": {
+    "footprints": "$a23",
+    "recipes": "$a4",
+    "rgb": "$a5",
+    "tones": "$a6"
+   },
+   "fills": null,
+   "wire": "$a24",
+   "width": 0.8,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.1333333333333333,
+   "max_junction_diameter_mm": 1.1333333333333333,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "d38fcfbf004ac843d3cbfd2bfa95d251a02085c2d68a12c59e86d92749bfda76"
+  }
+ },
+ {
+  "name": "four quadrants 0.8 0.4",
+  "rgb": "$a8",
+  "stacks": "$a9",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.8,
+  "nozzle": 0.4,
+  "design": {
+   "cells": {
+    "footprints": "$a25",
+    "recipes": "$a11",
+    "rgb": "$a12",
+    "tones": "$a13"
+   },
+   "fills": null,
+   "wire": "$a26",
+   "width": 0.8,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.2736648559570312,
+   "max_junction_diameter_mm": 1.2736648559570312,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "bab5943fcfbe33696d6ff7b82eb9093c0b96bdbeba30f6b65a7824d289d6c414"
+  }
+ },
+ {
+  "name": "islands",
+  "rgb": "$a27",
+  "stacks": "$a28",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "design": {
+   "cells": {
+    "footprints": "$a29",
+    "recipes": "$a30",
+    "rgb": "$a31",
+    "tones": "$a32"
+   },
+   "fills": null,
+   "wire": "$a33",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.8682037353515626,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "28f82f2a181085d6fa17abc137e3d8033d9fbdac12fa3c7168d9e0a2e677871c"
+  }
+ },
+ {
+  "name": "stroke",
+  "rgb": "$a34",
+  "stacks": "$a35",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "design": {
+   "cells": {
+    "footprints": "$a36",
+    "recipes": "$a37",
+    "rgb": "$a38",
+    "tones": "$a39"
+   },
+   "fills": null,
+   "wire": "$a40",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.0666666666666667,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "0765b98a473489e179c88d80a938e2269579551eacdddf718452a590c020cf8d"
+  }
+ },
+ {
+  "name": "hairlines",
+  "rgb": "$a41",
+  "stacks": "$a42",
+  "solid": "$a43",
+  "pitch": 0.1,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "design": {
+   "cells": {
+    "footprints": "$a44",
+    "recipes": "$a45",
+    "rgb": "$a46",
+    "tones": "$a39"
+   },
+   "fills": null,
+   "wire": "$a47",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.9435630289713542,
+   "max_junction_diameter_mm": 0.9435630289713542,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "de4e8545a50a7ce91b56b767aee531865bdd4e72e1c9adb9039edab89f9d7c5e"
+  }
+ },
+ {
+  "name": "eye 125",
+  "rgb": "$a48",
+  "stacks": "$a49",
+  "solid": "$a50",
+  "pitch": 0.1,
+  "requested_width": 0.4,
+  "nozzle": 0.2,
+  "design": {
+   "cells": {
+    "footprints": "$a51",
+    "recipes": "$a52",
+    "rgb": "$a53",
+    "tones": "$a13"
+   },
+   "fills": null,
+   "wire": "$a54",
+   "width": 0.4,
+   "nozzle": 0.2,
+   "max_wire_thickness_mm": 0.5666666666666667,
+   "max_junction_diameter_mm": 0.5666666666666667,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "689409a0923dd759450325ecebcab54bbbde09e04e8520e09f5205a15c66e80f"
+  }
+ },
+ {
+  "name": "eye 93",
+  "rgb": "$a55",
+  "stacks": "$a49",
+  "solid": "$a50",
+  "pitch": 0.1,
+  "requested_width": 0.4,
+  "nozzle": 0.2,
+  "design": {
+   "cells": {
+    "footprints": "$a56",
+    "recipes": "$a57",
+    "rgb": "$a58",
+    "tones": "$a6"
+   },
+   "fills": null,
+   "wire": "$a59",
+   "width": 0.4,
+   "nozzle": 0.2,
+   "max_wire_thickness_mm": 0.5666666666666667,
+   "max_junction_diameter_mm": 0.5666666666666667,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "450d928c5b94ceacbd2dcf1c2c26bc62cef9828bb91abc77df4b9872d96978af"
+  }
+ },
+ {
+  "name": "banner",
+  "rgb": "$a60",
+  "stacks": "$a61",
+  "solid": "$a62",
+  "pitch": 0.2,
+  "requested_width": 0.4,
+  "nozzle": 0.2,
+  "design": {
+   "cells": {
+    "footprints": "$a63",
+    "recipes": "$a64",
+    "rgb": "$a65",
+    "tones": "$a66"
+   },
+   "fills": null,
+   "wire": "$a67",
+   "width": 0.4,
+   "nozzle": 0.2,
+   "max_wire_thickness_mm": 0.7333333333333333,
+   "max_junction_diameter_mm": 0.6368324279785156,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "68831769ae25ba530e401a06140be44f707efc05ccb23133848bf65aaf5b1943"
+  }
+ },
+ {
+  "name": "photo",
+  "rgb": "$a68",
+  "stacks": "$a69",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "design": {
+   "cells": {
+    "footprints": "$a71",
+    "recipes": "$a72",
+    "rgb": "$a73",
+    "tones": "$a74"
+   },
+   "fills": null,
+   "wire": "$a75",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.2899612426757814,
+   "max_junction_diameter_mm": 1.2899612426757814,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "ace8fc4f3ce8e5e70bb7885d5b3ae9c32c8ab91f61f2cf0dc8a996c73db733b6"
+  }
+ },
+ {
+  "name": "photo with source",
+  "rgb": "$a76",
+  "stacks": "$a69",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a68",
+  "design": {
+   "cells": {
+    "footprints": "$a77",
+    "recipes": "$a78",
+    "rgb": "$a79",
+    "tones": "$a80"
+   },
+   "fills": {
+    "footprints": "$a81",
+    "recipes": "$a82",
+    "rgb": "$a83",
+    "tones": "$a84"
+   },
+   "wire": "$a85",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.2439363606770835,
+   "max_junction_diameter_mm": 1.2439363606770835,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "8cebc0a9e243cf341b74ea9c614e95173acdcbf88c0eba199bf9d88e23148462"
+  }
+ },
+ {
+  "name": "photo in an oval",
+  "rgb": "$a76",
+  "stacks": "$a69",
+  "solid": "$a86",
+  "pitch": 0.15,
+  "requested_width": 0.4,
+  "nozzle": 0.2,
+  "source_rgb": "$a68",
+  "design": {
+   "cells": {
+    "footprints": "$a87",
+    "recipes": "$a88",
+    "rgb": "$a89",
+    "tones": "$a90"
+   },
+   "fills": {
+    "footprints": "$a91",
+    "recipes": "$a92",
+    "rgb": "$a93",
+    "tones": "$a94"
+   },
+   "wire": "$a95",
+   "width": 0.4,
+   "nozzle": 0.2,
+   "max_wire_thickness_mm": 0.7,
+   "max_junction_diameter_mm": 0.6472162882486979,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "bba59346e7d2676976f7069203eb9e453cfc2dfedead64622ae37790c247089d"
+  }
+ },
+ {
+  "name": "few colours",
+  "rgb": "$a76",
+  "stacks": "$a69",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a68",
+  "colors": 4,
+  "design": {
+   "cells": {
+    "footprints": "$a96",
+    "recipes": "$a97",
+    "rgb": "$a98",
+    "tones": "$a99"
+   },
+   "fills": {
+    "footprints": "$a100",
+    "recipes": "$a101",
+    "rgb": "$a102",
+    "tones": "$a103"
+   },
+   "wire": "$a104",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.3172361246744793,
+   "max_junction_diameter_mm": 0.9834180704752605,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "a64ba1ed08bb916f5e3f1dd70bc8e8a2026ca7ff4c36bd924383ec9dce1df074"
+  }
+ },
+ {
+  "name": "optical",
+  "rgb": "$a76",
+  "stacks": "$a69",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a68",
+  "enamel_mode": "optical",
+  "design": {
+   "cells": {
+    "footprints": "$a77",
+    "recipes": "$a78",
+    "rgb": "$a79",
+    "tones": "$a80"
+   },
+   "fills": {
+    "footprints": "$a105",
+    "recipes": "$a106",
+    "rgb": "$a107",
+    "tones": "$a108"
+   },
+   "wire": "$a85",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.2439363606770835,
+   "max_junction_diameter_mm": 1.2439363606770835,
+   "pixel_recipes": true,
+   "vector_backing": null,
+   "wire_mask": "8cebc0a9e243cf341b74ea9c614e95173acdcbf88c0eba199bf9d88e23148462"
+  }
+ },
+ {
+  "name": "flat",
+  "rgb": "$a76",
+  "stacks": "$a69",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a68",
+  "enamel_mode": "flat",
+  "design": {
+   "cells": {
+    "footprints": "$a77",
+    "recipes": "$a78",
+    "rgb": "$a79",
+    "tones": "$a80"
+   },
+   "fills": null,
+   "wire": "$a85",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.2439363606770835,
+   "max_junction_diameter_mm": 1.2439363606770835,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "8cebc0a9e243cf341b74ea9c614e95173acdcbf88c0eba199bf9d88e23148462"
+  }
+ },
+ {
+  "name": "no fill",
+  "rgb": "$a76",
+  "stacks": "$a69",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a68",
+  "printed_fill": false,
+  "design": {
+   "cells": {
+    "footprints": "$a77",
+    "recipes": "$a78",
+    "rgb": "$a79",
+    "tones": "$a80"
+   },
+   "fills": null,
+   "wire": "$a85",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.2439363606770835,
+   "max_junction_diameter_mm": 1.2439363606770835,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "8cebc0a9e243cf341b74ea9c614e95173acdcbf88c0eba199bf9d88e23148462"
+  }
+ },
+ {
+  "name": "uint8 stacks",
+  "rgb": "$a76",
+  "stacks": "$a109",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a68",
+  "design": {
+   "cells": {
+    "footprints": "$a77",
+    "recipes": "$a78",
+    "rgb": "$a79",
+    "tones": "$a80"
+   },
+   "fills": {
+    "footprints": "$a81",
+    "recipes": "$a82",
+    "rgb": "$a83",
+    "tones": "$a84"
+   },
+   "wire": "$a85",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.2439363606770835,
+   "max_junction_diameter_mm": 1.2439363606770835,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "8cebc0a9e243cf341b74ea9c614e95173acdcbf88c0eba199bf9d88e23148462"
+  }
+ },
+ {
+  "name": "air",
+  "rgb": "$a76",
+  "stacks": "$a110",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a68",
+  "design": {
+   "cells": {
+    "footprints": "$a111",
+    "recipes": "$a112",
+    "rgb": "$a113",
+    "tones": "$a114"
+   },
+   "fills": {
+    "footprints": "$a115",
+    "recipes": "$a116",
+    "rgb": "$a117",
+    "tones": "$a118"
+   },
+   "wire": "$a119",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.2091502888997396,
+   "max_junction_diameter_mm": 1.2091502888997396,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "cabbae54e36e7b3ae2498101cb56123a94c084d1bc76a55f803e863d927bbfb3"
+  }
+ },
+ {
+  "name": "clip",
+  "rgb": "$a76",
+  "stacks": "$a69",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a68",
+  "clip": "$a120",
+  "design": {
+   "cells": {
+    "footprints": "$a121",
+    "recipes": "$a122",
+    "rgb": "$a123",
+    "tones": "$a124"
+   },
+   "fills": {
+    "footprints": "$a125",
+    "recipes": "$a126",
+    "rgb": "$a127",
+    "tones": "$a128"
+   },
+   "wire": "$a129",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.3118265787760417,
+   "max_junction_diameter_mm": 1.3118265787760417,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "c263b11e566960b978a54123fdc2bb162c9d9b3ac31caa89209fd6e75c58dd78"
+  }
+ },
+ {
+  "name": "manual recipes",
+  "rgb": "$a76",
+  "stacks": "$a69",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a68",
+  "recipe_mask": "$a130",
+  "design": {
+   "cells": {
+    "footprints": "$a131",
+    "recipes": "$a132",
+    "rgb": "$a133",
+    "tones": "$a134"
+   },
+   "fills": {
+    "footprints": "$a135",
+    "recipes": "$a136",
+    "rgb": "$a137",
+    "tones": "$a138"
+   },
+   "wire": "$a139",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.3333333333333335,
+   "max_junction_diameter_mm": 1.28,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "4cd703877c5de9cfd0dea1d4a5e44955a46a775f7e09cf5fb0ad5b74ea069956"
+  }
+ },
+ {
+  "name": "manual recipes without source",
+  "rgb": "$a140",
+  "stacks": "$a69",
+  "solid": "$a70",
+  "pitch": 0.2,
+  "requested_width": 0.8,
+  "nozzle": 0.4,
+  "recipe_mask": "$a130",
+  "design": {
+   "cells": {
+    "footprints": "$a141",
+    "recipes": "$a142",
+    "rgb": "$a143",
+    "tones": "$a144"
+   },
+   "fills": null,
+   "wire": "$a145",
+   "width": 0.8,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.6138291676839192,
+   "max_junction_diameter_mm": 1.6138291676839192,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "58616647f55d75d9af37a9e824e59bb036a9cdd5060d1d02910f99b2ed56d836"
+  }
+ },
+ {
+  "name": "fine",
+  "rgb": "$a68",
+  "stacks": "$a69",
+  "solid": "$a70",
+  "pitch": 0.1,
+  "requested_width": 0.3,
+  "nozzle": 0.2,
+  "design": {
+   "cells": {
+    "footprints": "$a146",
+    "recipes": "$a147",
+    "rgb": "$a148",
+    "tones": "$a149"
+   },
+   "fills": null,
+   "wire": "$a150",
+   "width": 0.3,
+   "nozzle": 0.2,
+   "max_wire_thickness_mm": 0.6082762718200683,
+   "max_junction_diameter_mm": 0.6082762718200683,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "3f3351b89603e9899c22206e80a79fca5f2bc06f8f57fbe06cdb3ebd2d19e5fc"
+  }
+ },
+ {
+  "name": "printed shading",
+  "rgb": "$a151",
+  "stacks": "$a152",
+  "solid": "$a153",
+  "pitch": 0.1,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a154",
+  "design": {
+   "cells": {
+    "footprints": "$a155",
+    "recipes": "$a156",
+    "rgb": "$a157",
+    "tones": "$a158"
+   },
+   "fills": {
+    "footprints": "$a159",
+    "recipes": "$a45",
+    "rgb": "$a160",
+    "tones": "$a39"
+   },
+   "wire": "$a161",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.8533333333333334,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "0fd2977b86cf03808b69cc9c86dcb017bf1fd3c758fedafc33c09df748a63957"
+  }
+ },
+ {
+  "name": "swapped layers",
+  "rgb": "$a162",
+  "stacks": "$a163",
+  "solid": "$a2",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a164",
+  "design": {
+   "cells": {
+    "footprints": "$a165",
+    "recipes": "$a166",
+    "rgb": "$a167",
+    "tones": "$a168"
+   },
+   "fills": {
+    "footprints": "$a169",
+    "recipes": "$a170",
+    "rgb": "$a171",
+    "tones": "$a13"
+   },
+   "wire": "$a172",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.8682037353515626,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "8f8018c6384716c217cd6439c51327ecd4be2ef2ffe397bfae1c56b683cdad55"
+  }
+ },
+ {
+  "name": "svg",
+  "rgb": "$a173",
+  "stacks": "$a174",
+  "solid": "$a175",
+  "pitch": 0.5,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "wire_source": "svg",
+  "svg_path": "badge.svg",
+  "design": {
+   "cells": {
+    "footprints": "$a176",
+    "recipes": "$a177",
+    "rgb": "$a178",
+    "tones": "$a6"
+   },
+   "fills": {
+    "footprints": "$a179",
+    "recipes": "$a37",
+    "rgb": "$a180",
+    "tones": "$a39"
+   },
+   "wire": "$a181",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.8682037353515626,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": true,
+   "vector_backing": "$a182",
+   "wire_mask": "b8949fea4eae9eb7c4695dae17fe475ceea811bebeb2a9d8feff92fdedcf0ed7"
+  },
+  "lines": "$a183",
+  "body": "$a184"
+ },
+ {
+  "name": "svg without fill",
+  "rgb": "$a173",
+  "stacks": "$a174",
+  "solid": "$a175",
+  "pitch": 0.5,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "printed_fill": false,
+  "clip": "$a185",
+  "wire_source": "svg",
+  "svg_path": "badge.svg",
+  "design": {
+   "cells": {
+    "footprints": "$a186",
+    "recipes": "$a187",
+    "rgb": "$a188",
+    "tones": "$a13"
+   },
+   "fills": null,
+   "wire": "$a189",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.0062913004557292,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": false,
+   "vector_backing": "$a190",
+   "wire_mask": "8738c8055cb0d0509671bc9ae3346125f121991c31edc45820aa7f529efe64ce"
+  },
+  "lines": "$a183",
+  "body": "$a184"
+ },
+ {
+  "name": "svg with a custom backing",
+  "rgb": "$a173",
+  "stacks": "$a174",
+  "solid": "$a175",
+  "pitch": 0.5,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "sampled_backing": true,
+  "enamel_mode": "flat",
+  "wire_source": "svg",
+  "svg_path": "badge.svg",
+  "design": {
+   "cells": {
+    "footprints": "$a176",
+    "recipes": "$a177",
+    "rgb": "$a178",
+    "tones": "$a6"
+   },
+   "fills": null,
+   "wire": "$a181",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.8682037353515626,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "b8949fea4eae9eb7c4695dae17fe475ceea811bebeb2a9d8feff92fdedcf0ed7"
+  },
+  "lines": "$a183",
+  "body": "$a184"
+ },
+ {
+  "name": "lineart",
+  "rgb": "$a191",
+  "stacks": "$a192",
+  "solid": "$a193",
+  "pitch": 0.3,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "wire_source": "lineart",
+  "design": {
+   "cells": {
+    "footprints": "$a194",
+    "recipes": "$a195",
+    "rgb": "$a196",
+    "tones": "$a197"
+   },
+   "fills": {
+    "footprints": "$a198",
+    "recipes": "$a37",
+    "rgb": "$a199",
+    "tones": "$a39"
+   },
+   "wire": "$a200",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.8533333333333334,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": true,
+   "vector_backing": null,
+   "wire_mask": "53a03dc87e6d0a582cc9f335b62265be28b4eafb3ff7867dd2c9b1f55faf9003"
+  },
+  "lines": "$a201",
+  "body": null
+ },
+ {
+  "name": "lineart, thin wire",
+  "rgb": "$a191",
+  "stacks": "$a192",
+  "solid": "$a193",
+  "pitch": 0.3,
+  "requested_width": 0.4,
+  "nozzle": 0.4,
+  "wire_source": "lineart",
+  "design": {
+   "cells": {
+    "footprints": "$a202",
+    "recipes": "$a195",
+    "rgb": "$a196",
+    "tones": "$a197"
+   },
+   "fills": {
+    "footprints": "$a203",
+    "recipes": "$a37",
+    "rgb": "$a199",
+    "tones": "$a39"
+   },
+   "wire": "$a204",
+   "width": 0.45,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.6375,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": true,
+   "vector_backing": null,
+   "wire_mask": "83a55ada1bc2f8e9eb46a57bf85f37d1165a0592d62a188592d43bfff91725a1"
+  },
+  "lines": "$a201",
+  "body": null
+ },
+ {
+  "name": "custom",
+  "rgb": "$a205",
+  "stacks": "$a206",
+  "solid": "$a193",
+  "pitch": 0.3,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a191",
+  "wire_source": "custom",
+  "design": {
+   "cells": {
+    "footprints": "$a194",
+    "recipes": "$a195",
+    "rgb": "$a207",
+    "tones": "$a197"
+   },
+   "fills": {
+    "footprints": "$a208",
+    "recipes": "$a209",
+    "rgb": "$a210",
+    "tones": "$a211"
+   },
+   "wire": "$a200",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.8533333333333334,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": true,
+   "vector_backing": null,
+   "wire_mask": "53a03dc87e6d0a582cc9f335b62265be28b4eafb3ff7867dd2c9b1f55faf9003"
+  },
+  "lines": "$a201",
+  "body": null
+ },
+ {
+  "name": "custom without a map",
+  "rgb": "$a191",
+  "stacks": "$a192",
+  "solid": "$a193",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "wire_source": "custom",
+  "error": {
+   "type": "WireMapRequiredError",
+   "message": "请先上传自定义掐丝图，再生成模型。 / Upload a custom wire map before generating."
+  }
+ },
+ {
+  "name": "structural 0.4",
+  "rgb": "$a212",
+  "stacks": "$a213",
+  "solid": "$a214",
+  "pitch": 0.4,
+  "requested_width": 0.4,
+  "nozzle": 0.4,
+  "source_rgb": "$a215",
+  "wire_source": "structural",
+  "design": {
+   "cells": {
+    "footprints": "$a216",
+    "recipes": "$a217",
+    "rgb": "$a218",
+    "tones": "$a13"
+   },
+   "fills": {
+    "footprints": "$a219",
+    "recipes": "$a220",
+    "rgb": "$a221",
+    "tones": "$a222"
+   },
+   "wire": "$a223",
+   "width": 0.45,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.6375,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": true,
+   "vector_backing": null,
+   "wire_mask": "014aa402a01f0f7277abbc7fdb707691b91a25414e2637f9a625528fa0532994"
+  },
+  "lines": "$a224",
+  "body": null
+ },
+ {
+  "name": "structural 0.64",
+  "rgb": "$a212",
+  "stacks": "$a213",
+  "solid": "$a214",
+  "pitch": 0.4,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a215",
+  "wire_source": "structural",
+  "design": {
+   "cells": {
+    "footprints": "$a225",
+    "recipes": "$a217",
+    "rgb": "$a218",
+    "tones": "$a13"
+   },
+   "fills": {
+    "footprints": "$a226",
+    "recipes": "$a220",
+    "rgb": "$a221",
+    "tones": "$a222"
+   },
+   "wire": "$a227",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 0.8533333333333334,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": true,
+   "vector_backing": null,
+   "wire_mask": "069674b346e81fc47e07ffb03c571f10b884896edc3b6c10bb7d709be3b9e03e"
+  },
+  "lines": "$a228",
+  "body": null
+ },
+ {
+  "name": "structural 0.8",
+  "rgb": "$a212",
+  "stacks": "$a213",
+  "solid": "$a214",
+  "pitch": 0.4,
+  "requested_width": 0.8,
+  "nozzle": 0.4,
+  "source_rgb": "$a215",
+  "wire_source": "structural",
+  "design": {
+   "cells": {
+    "footprints": "$a229",
+    "recipes": "$a217",
+    "rgb": "$a218",
+    "tones": "$a13"
+   },
+   "fills": {
+    "footprints": "$a230",
+    "recipes": "$a220",
+    "rgb": "$a221",
+    "tones": "$a222"
+   },
+   "wire": "$a231",
+   "width": 0.8,
+   "nozzle": 0.4,
+   "max_wire_thickness_mm": 1.0666666666666667,
+   "max_junction_diameter_mm": 0.0,
+   "pixel_recipes": true,
+   "vector_backing": null,
+   "wire_mask": "fa17ee79ea7aac898735070ae23cfe33de169353ed4442d55bcd4dd3f86faec2"
+  },
+  "lines": "$a232",
+  "body": null
+ },
+ {
+  "name": "ovals",
+  "rgb": "$a233",
+  "stacks": "$a234",
+  "solid": "$a235",
+  "pitch": 0.2,
+  "requested_width": 0.4,
+  "nozzle": 0.2,
+  "source_rgb": "$a236",
+  "design": {
+   "cells": {
+    "footprints": "$a237",
+    "recipes": "$a238",
+    "rgb": "$a239",
+    "tones": "$a240"
+   },
+   "fills": {
+    "footprints": "$a241",
+    "recipes": "$a242",
+    "rgb": "$a243",
+    "tones": "$a244"
+   },
+   "wire": "$a245",
+   "width": 0.4,
+   "nozzle": 0.2,
+   "max_wire_thickness_mm": 0.8013876597086589,
+   "max_junction_diameter_mm": 0.8,
+   "pixel_recipes": false,
+   "vector_backing": null,
+   "wire_mask": "f93b7938983be6e19a584a150fd4e43bf15afcb69ef36d2fdabc389e6210a685"
+  }
+ },
+ {
+  "name": "too narrow",
+  "rgb": "$a246",
+  "stacks": "$a247",
+  "solid": "$a248",
+  "pitch": 0.1,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "error": {
+   "type": "CloisonneChamberError",
+   "message": "Cloisonné silhouette is too narrow for a wire frame and an enamel cell. Enlarge the printable artwork or reduce the wire width."
+  }
+ },
+ {
+  "name": "narrow lineart",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a251",
+  "pitch": 0.05,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "wire_source": "lineart",
+  "error": {
+   "type": "CloisonneChamberError",
+   "message": "Cloisonné silhouette is too narrow for a printable chamber. Enlarge the printable artwork or reduce the wire width."
+  },
+  "lines": "$a252",
+  "body": null
+ },
+ {
+  "name": "outside the clip",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a251",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "clip": "$a253",
+  "error": {
+   "type": "CloisonneChamberError",
+   "message": "Cloisonné needs a printable area inside the supplied outline. Enlarge the printable artwork or reduce the wire width."
+  }
+ },
+ {
+  "name": "transparent",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a254",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "error": {
+   "type": "CloisonneChamberError",
+   "message": "Cloisonné needs solid pixels to form a backing and rim. Enlarge the printable artwork or reduce the wire width."
+  }
+ },
+ {
+  "name": "no layers",
+  "rgb": "$a249",
+  "stacks": "$a255",
+  "solid": "$a251",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "error": {
+   "type": "ValueError",
+   "message": "Cloisonné stacks must give at least one material layer per pixel"
+  }
+ },
+ {
+  "name": "bad solid",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a256",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "error": {
+   "type": "ValueError",
+   "message": "Cloisonné solid mask must match the rgb image size"
+  }
+ },
+ {
+  "name": "bad source",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a251",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "source_rgb": "$a257",
+  "error": {
+   "type": "ValueError",
+   "message": "Cloisonné source_rgb must match the rgb image shape"
+  }
+ },
+ {
+  "name": "bad recipe mask",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a251",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "recipe_mask": "$a258",
+  "error": {
+   "type": "ValueError",
+   "message": "Cloisonné recipe_mask must match the solid mask"
+  }
+ },
+ {
+  "name": "bad rgb",
+  "rgb": "$a259",
+  "stacks": "$a250",
+  "solid": "$a251",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "error": {
+   "type": "ValueError",
+   "message": "Cloisonné rgb must be an H × W × 3 colour image"
+  }
+ },
+ {
+  "name": "bad nozzle",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a251",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0,
+  "error": {
+   "type": "ValueError",
+   "message": "Cloisonné requires positive pixel scale, nozzle and wire width"
+  }
+ },
+ {
+  "name": "wide bead",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a251",
+  "pitch": 0.2,
+  "requested_width": 0.2,
+  "nozzle": 0.4,
+  "error": {
+   "type": "ValueError",
+   "message": "Cloisonné wire_width_mm=0.2 allows at most 0.44 mm, but this nozzle needs a 0.45 mm wall. Increase wire_width_mm or use a smaller nozzle."
+  }
+ },
+ {
+  "name": "bad wire source",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a251",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "wire_source": "typo",
+  "error": {
+   "type": "ValueError",
+   "message": "Unsupported cloisonné wire source"
+  }
+ },
+ {
+  "name": "bad enamel mode",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a251",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "enamel_mode": "typo",
+  "error": {
+   "type": "ValueError",
+   "message": "Unsupported cloisonné enamel mode"
+  }
+ },
+ {
+  "name": "no svg",
+  "rgb": "$a249",
+  "stacks": "$a250",
+  "solid": "$a251",
+  "pitch": 0.2,
+  "requested_width": 0.64,
+  "nozzle": 0.4,
+  "wire_source": "svg",
+  "error": {
+   "type": "ValueError",
+   "message": "Native SVG wire source requires an SVG input"
+  }
+ }
+]

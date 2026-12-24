@@ -6,6 +6,8 @@
  * so that theme switching is driven by a single source of truth.
  */
 
+import { MODEL_SURFACE_3D_TOKENS } from "../theme/uiTokens";
+
 /** Visual parameters for a single theme mode. (单一主题模式的视觉参数) */
 export interface ThemeColors {
   /** Canvas clear color (Canvas 清除色) */
@@ -28,8 +30,7 @@ export interface ThemeColors {
   bedBorder: string;
   /** Low-contrast build-plate branding color (热床低对比品牌标识色) */
   bedBrand: string;
-  /** Neutral model body color in the model-surface workflow (覆面模型本体中性色) */
-  modelSurfaceBody: string;
+  modelSurface: (typeof MODEL_SURFACE_3D_TOKENS)["light" | "dark"];
   /** Large-format tile cut line; bright so it reads on dark artwork (大画幅切割线色) */
   largeFormatTileOutline: string;
   /** Halo under the cut line so it reads on light artwork (大画幅切割线描边色) */
@@ -108,7 +109,7 @@ export const THEME_CONFIG: Record<"light" | "dark", ThemeColors> = {
     bedBoldGrid: "#7d8794",
     bedBorder: "#9da6b1",
     bedBrand: "#606b78",
-    modelSurfaceBody: "#a8b4c4",
+    modelSurface: MODEL_SURFACE_3D_TOKENS.light,
     largeFormatTileOutline: "#f59e0b",
     largeFormatTileOutlineHalo: "#0f172a",
   },
@@ -123,7 +124,7 @@ export const THEME_CONFIG: Record<"light" | "dark", ThemeColors> = {
     bedBoldGrid: "#697482",
     bedBorder: "#171b22",
     bedBrand: "#9ba6b4",
-    modelSurfaceBody: "#64748b",
+    modelSurface: MODEL_SURFACE_3D_TOKENS.dark,
     largeFormatTileOutline: "#f59e0b",
     largeFormatTileOutlineHalo: "#0f172a",
   },
@@ -148,7 +149,7 @@ function resolveBedPaletteFamily(
   const identity = `${printerId ?? ""} ${bedLabel}`.toLowerCase();
 
   if (identity.includes("bambu")) {
-    if (/\b(?:p1p|p1s|p2s)\b/.test(identity)) return "bambu-p";
+    if (/\b(?:p1p|p1s|p2s|p3c)\b/.test(identity)) return "bambu-p";
     if (/\b(?:x1c|x1e|x2d)\b/.test(identity)) return "bambu-x";
     if (/\b(?:h2c|h2d|h2s|h3c)\b/.test(identity)) return "bambu-h";
     return "bambu-a";

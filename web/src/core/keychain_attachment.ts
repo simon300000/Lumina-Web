@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/keychain_attachment.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/keychain_attachment.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Places keychain loops in artwork millimetres and checks the joint of the final scene. Call initGeos() first.
-// Not ported yet: vector_keychain_body (it needs vector_structure).
 
 import { ValueError } from "../engine/errors";
+import { pyRoundInt } from "../lib/py_builtins";
 import type { Scene, Trimesh } from "../lib/trimesh";
 import type { ImageArray } from "../lib/types";
 import {
@@ -26,10 +26,15 @@ import {
 } from "../wasm/geos";
 import { KeychainPlacementError } from "./errors";
 import { KEYCHAIN_JOINT_INSET_MM, keychainLoopFootprint } from "./geometry_utils";
+import { sectionPolygons, solidFromMesh, withManifoldScope } from "./keychain_fit";
+import { dilateRasterOutline } from "./outline_geometry";
 import { checkTaskCancelled } from "./task_cancellation";
+import { VectorStructurePlan, resolveStructurePlan } from "./vector_structure";
 
 const AREA_EPSILON_MM2 = 1e-6;
 const CLEARANCE_EPSILON_MM = 1e-5;
+/** Rounding of the meshes can cover this much of the hole. */
+const MAX_COVERED_BORE_MM2 = 0.005;
 const EDGES_PER_BATCH = 2048;
 const FACES_PER_BATCH = 65536;
 
@@ -52,6 +57,13 @@ export class LoopProfile {
   footprint(): Polygon {
     return keychainLoopFootprint(this.width, this.length, this.hole, 0, 0, this.angle);
   }
+}
+
+/** `vector_keychain_body`: the vector footprint in artwork millimetres, with its outline. */
+export function vectorKeychainBody(analysis: { structure_plan?: unknown }): Geometry {
+  const plan = analysis.structure_plan;
+  const structure = plan instanceof VectorStructurePlan ? plan : resolveStructurePlan(analysis);
+  return scale(structure.envelope, structure.mmPerUnit, -structure.mmPerUnit, [0, 0]);
 }
 
 function presetTarget([x0, y0, x1, y1]: Bounds, preset: string): Point {
@@ -159,14 +171,25 @@ export function rasterFootprint(mask: ImageArray, col: number, row: number): Geo
   return unionAll(boxes);
 }
 
-/** The anchor, and the center of the body, for a raster. Both use artwork millimetres. */
+/**
+ * The anchor, and the center of the body, for a raster. Both use artwork millimetres. With `outlineWidth` (mm) the
+ * loop sits on a frame of that width, inside and outside; the coordinates still belong to the mask without the frame.
+ */
 export function solveRasterLoop(
   mask: ImageArray,
   pixelScaleX: number,
   pixelScaleY: number,
   profile: LoopProfile,
   preset: string,
+  { outlineWidth = 0 }: { outlineWidth?: number } = {},
 ): [anchor: XY, center: XY] {
+  if (outlineWidth) {
+    const radius = Math.max(1, pyRoundInt(outlineWidth / pixelScaleX));
+    const { pad, ...framed } = dilateRasterOutline(mask, radius);
+    const [anchor, center] = solveRasterLoop({ ...framed, channels: 1 }, pixelScaleX, pixelScaleY, profile, preset);
+    const [dx, dy] = [pad * pixelScaleX, pad * pixelScaleY];
+    return [[anchor[0] - dx, anchor[1] - dy], [center[0] - dx, center[1] - dy]];
+  }
   const { data, height, width } = mask;
   let [firstRow, lastRow, firstCol, lastCol] = [height, -1, width, -1];
   for (let y = 0; y < height; y++) {
@@ -257,10 +280,42 @@ function meshBounds(mesh: Trimesh): readonly number[] {
   return bounds;
 }
 
+/** `mesh.is_empty`: no vertices and no faces. */
+const isEmptyMesh = (mesh: Trimesh): boolean => mesh.vertices.length === 0 && mesh.faces.length === 0;
+
+/** The Z range of the model before the loop is seated, without the independent backing. */
+export function modelPlateZRange(scene: Scene): [bottom: number, top: number] {
+  let [lower, upper] = [Infinity, -Infinity];
+  for (const name of scene.nodes.values()) {
+    const mesh = scene.geometry.get(name)!;
+    if (name === "Keychain_Loop" || mesh.metadata.lumina_print_role === "backing" || isEmptyMesh(mesh)) continue;
+    for (let at = 2; at < mesh.vertices.length; at += 3) {
+      lower = Math.min(lower, mesh.vertices[at]);
+      upper = Math.max(upper, mesh.vertices[at]);
+    }
+  }
+  if (!Number.isFinite(lower) || !Number.isFinite(upper) || lower >= upper) throw KeychainPlacementError.detached();
+  return [lower, upper];
+}
+
+/**
+ * The length of the wall that a fitted loop shares with a mesh. Parts that were cut to each other only share a
+ * vertical face, so this compares a real section of each solid within their common Z interval.
+ */
+function sharedWallLength(mesh: Trimesh, ring: Trimesh, z: number): number {
+  return withManifoldScope((scope) => {
+    const [body, loop] = [mesh, ring].map((part) =>
+      sectionPolygons(scope.keep(scope.keep(solidFromMesh(part)).slice(z))).boundary!);
+    return intersection(body, loop.buffer(0.0002)).length;
+  });
+}
+
 /**
  * `validate_keychain_export`: the loop "Keychain_Loop" must overlap another mesh of the final print scene in
- * XY and Z, and its hole must stay open. With `separateBacking`, the backing does not count. Throws
- * KeychainPlacementError. Call initGeos() first.
+ * XY and Z, and the model must not reach into its hole. A loop from fitKeychainLoop() may also just touch along a
+ * wall. With `separateBacking`, the loop stands on the plate of the model: it must have the height of the model, and
+ * the backing only counts for the hole. Throws KeychainPlacementError. Call initGeos() first; a fitted loop also
+ * needs initManifold().
  */
 export function validateKeychainExport(scene: Scene, { separateBacking = false } = {}): void {
   const ringName = scene.nodes.get("Keychain_Loop");
@@ -268,25 +323,36 @@ export function validateKeychainExport(scene: Scene, { separateBacking = false }
   const ringMesh = scene.geometry.get(ringName)!;
   const ring = projectMesh(ringMesh);
   if (!(ring instanceof Polygon) || ring.rings.length < 2) throw KeychainPlacementError.blocked();
-  let bore: Geometry = new Polygon(ring.interiors[0]);
+  // The first of the largest holes.
+  let bore: Geometry = ring.interiors.map((hole) => new Polygon(hole)).reduce((a, b) => (b.area > a.area ? b : a));
+  const nominalArea = bore.area;
   const window = box(...ring.bounds);
   const ringBounds = meshBounds(ringMesh);
   const [zMin, zMax] = [ringBounds[2], ringBounds[5]];
+  if (separateBacking) {
+    const [bottom, top] = modelPlateZRange(scene);
+    if (!(Math.abs(zMin - bottom) <= 1e-5 && Math.abs(zMax - top) <= 1e-5)) throw KeychainPlacementError.detached();
+  }
   let joined = false;
   for (const name of scene.nodes.values()) {
     if (name === ringName) continue;
     const mesh = scene.geometry.get(name)!;
-    // `mesh.is_empty`: no vertices and no faces.
-    if (mesh.vertices.length === 0 && mesh.faces.length === 0) continue;
-    if (separateBacking && mesh.metadata.lumina_print_role === "backing") continue;
+    if (isEmptyMesh(mesh)) continue;
+    const isOnOtherPlate = separateBacking && mesh.metadata.lumina_print_role === "backing";
     const bounds = meshBounds(mesh);
     if (!window.intersects(box(bounds[0], bounds[1], bounds[3], bounds[4]))) continue;
     const body = projectMesh(mesh, window);
-    if (Math.min(zMax, bounds[5]) > Math.max(zMin, bounds[2])) {
+    const [low, high] = [Math.max(zMin, bounds[2]), Math.min(zMax, bounds[5])];
+    if (!isOnOtherPlate && high > low) {
       joined ||= ring.intersection(body).area > AREA_EPSILON_MM2;
+      if (!joined && ringMesh.metadata.lumina_print_role === "fitted_keychain_loop") {
+        joined = sharedWallLength(mesh, ringMesh, (high + low) / 2) >= KEYCHAIN_JOINT_INSET_MM;
+      }
     }
     bore = bore.difference(body);
   }
   if (!joined) throw KeychainPlacementError.detached();
-  if (bore.area <= AREA_EPSILON_MM2) throw KeychainPlacementError.blocked();
+  if (nominalArea - bore.area > MAX_COVERED_BORE_MM2 || bore.area <= AREA_EPSILON_MM2) {
+    throw KeychainPlacementError.blocked();
+  }
 }

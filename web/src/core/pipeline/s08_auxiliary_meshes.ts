@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s08_auxiliary_meshes.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s08_auxiliary_meshes.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-/** S08 — Auxiliary meshes: backing, cloisonné wire, free colors, keychain loop, coating and outline. */
+/**
+ * S08 — Auxiliary meshes: backing, outline, cloisonné wire, free colors, coating and keychain loop.
+ *
+ * In cloisonné mode, S07 has already made the wire, the free colours and the coating, and sometimes the outline and
+ * the backing.
+ */
 
 import { getLogger } from "../../api/structured_logging.ts";
 import {
-  AttributeError, IndexError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
-  ZeroDivisionError,
+  AttributeError, IndexError, KeyError, OSError, PyTypeError, RuntimeError, ValueError,
 } from "../../engine/errors.ts";
 import { interp } from "../../lib/np_math.ts";
 import { roundDecimals } from "../../lib/np_round.ts";
@@ -16,26 +20,34 @@ import { pyInt, pyIntNumber, pyLower, pyRoundInt, pyStr } from "../../lib/py_bui
 import { compareCodePoints } from "../../lib/python_json.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
 import { Trimesh } from "../../lib/trimesh.ts";
-import { concatenate } from "../../lib/trimesh_ops.ts";
+import { type Matrix4, concatenate } from "../../lib/trimesh_ops.ts";
 import type { ImageArray } from "../../lib/types.ts";
 import { Cv2Error } from "../../wasm/opencv.ts";
 import { initEarcut } from "../../wasm/earcut.ts";
-import { type Geometry, initGeos, translate } from "../../wasm/geos.ts";
+import { initGeos } from "../../wasm/geos.ts";
+import { initManifold } from "../../wasm/manifold.ts";
+import { LoopMaterialError } from "../errors.ts";
 import { createKeychainLoop } from "../geometry_utils.ts";
 import { buildMaterialPreviewWarningExtra, resolveMaterialPreview } from "./preview_color_utils.ts";
-import { MeshArrays, type NdArray, type SurfaceMesh, buildLabeledSurfaceMesh } from "../layered_meshing.ts";
+import { modelPlateZRange } from "../keychain_attachment.ts";
+import { fitKeychainLoop } from "../keychain_fit.ts";
+import { type NdArray, type SurfaceMesh, buildLabeledSurfaceMesh } from "../layered_meshing.ts";
 import { copyMeshExportPartRanges, setConcatenatedMeshExportPartRanges } from "../mesh_export_parts.ts";
-import { type BaseMesher, VoxelMesher, rasterizeBoundaryGeometry } from "../mesh_generators.ts";
+import { rasterizeBoundaryGeometry } from "../mesh_generators.ts";
+import { planFrameLayers } from "../outline_backing_policy.ts";
+import { dilateRasterOutline, outlineWidths } from "../outline_geometry.ts";
 import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
-import type { BackingMetadata, Mask } from "./s06_voxel_building.ts";
 import {
-  type MeshContext, diagonalMatrix, meshBytes, toTrimesh, transformMesh,
-} from "./s07_mesh_generation.ts";
+  type FrameContext, RasterFrame, type RasterMask, outlineRadiusPx, padMask, prepareRasterFrame,
+} from "../raster_frame.ts";
+import { diagonalMatrix, meshBytes, surfaceToTrimesh, transformMesh } from "./mesh_transforms.ts";
 import { toShaped } from "./pipeline_context.ts";
+import type { BackingMetadata, Mask } from "./s06_voxel_building.ts";
+import type { MeshContext } from "./s07_mesh_generation.ts";
 
 const log = getLogger("core.pipeline.s08_auxiliary_meshes");
 
-/** The errors that S08 logs and skips. */
+/** S08_HANDLED_ERRORS: logged and skipped for a free colour or wire, a ValueError for the coating and loop. */
 const HANDLED_ERRORS = [
   ValueError, PyTypeError, KeyError, IndexError, AttributeError, OSError, RuntimeError, Cv2Error,
 ] as const;
@@ -48,10 +60,18 @@ type PreviewColors = Map<number | string, Rgba> | Record<string, Rgba>;
 export interface AuxiliaryContext extends Omit<MeshContext, "preview_colors"> {
   /** Either array form (toShaped). */
   mask_solid: Mask | ImageArray;
+  backing_mask?: Mask | ImageArray | null;
+  frame_crop?: FrameContext["frame_crop"];
+  outline_ring?: RasterMask;
+  outline_through_backing?: boolean;
   matched_rgb: ImageArray;
   target_w?: number;
   total_layers: number;
-  backing_metadata: Pick<BackingMetadata, "is_cloisonne">;
+  /** From S07 in cloisonné mode. Not registered: S08 does that. */
+  cloisonne_outline_mesh?: Trimesh | null;
+  cloisonne_vector_backing_mesh?: Trimesh;
+  cloisonne_coating_mesh?: Trimesh;
+  backing_metadata: Pick<BackingMetadata, "is_cloisonne" | "is_relief"> & Partial<Pick<BackingMetadata, "backing_z_range">>;
   preview_colors: PreviewColors;
   separate_backing?: boolean;
   separate_backing_color_id?: unknown;
@@ -59,21 +79,25 @@ export interface AuxiliaryContext extends Omit<MeshContext, "preview_colors"> {
   enable_cloisonne?: boolean;
   enable_coating?: boolean;
   coating_height_mm?: unknown;
-  enable_outline?: boolean;
-  outline_width?: number;
   structure_mode?: unknown;
   free_color_set?: Iterable<string> | null;
+  /** S06 gave the free colours their own labels. */
+  free_colors_in_optical_stack?: boolean;
+  /** With "separate_project", the backing is on its own plate and the loop has the height of the model. */
+  backing_output?: unknown;
   add_loop?: boolean;
   loop_info?: Record<string, unknown> | null;
   bambu_face_orientation?: string | null;
   material_base_channel_idx?: unknown;
-  resolved_coating_material?: { rgb: readonly number[]; name: string };
+  resolved_coating_material?: { rgb: readonly number[]; name: string } | null;
   batch_preview?: boolean;
   color_conf?: unknown;
   // Results
   loop_added?: boolean;
   outline_added?: boolean;
+  /** With `batch_preview`: copies as seen from the viewing side. They are not registered. */
   preview_outline_mesh?: Trimesh;
+  preview_backing_mesh?: Trimesh;
 }
 
 export interface AuxiliaryOptions {
@@ -95,178 +119,63 @@ export function parseOutlineSlot(slot: unknown, materialCount: number): number {
   }
 }
 
-/** Python's `a / b` for floats. */
-function pyDivide(a: number, b: number): number {
-  if (b === 0) throw new ZeroDivisionError("float division by zero");
-  return a / b;
-}
-
-/** The Trimesh of a mesh from the builder. Its array of ranges is released. */
-function fromBuilder(surface: SurfaceMesh, reserve?: ReserveMemory): Trimesh {
-  const mesh = toTrimesh(surface);
-  if (surface.exportPartRanges.byteLength > 0) reserve?.(-surface.exportPartRanges.byteLength);
-  return mesh;
-}
-
-/** `int(round(value))` for a Python float. */
-function roundToInt(value: number): number {
-  if (Number.isNaN(value)) throw new ValueError("cannot convert float NaN to integer");
-  if (!Number.isFinite(value)) throw new OverflowError("cannot convert float infinity to integer");
-  return pyRoundInt(value);
-}
-
-/** Dilate a mask without clipping at the image border. Returns the padded mask and the padding. */
-export function dilateMaskWithOutlinePadding(
-  mask: Uint8Array, height: number, width: number, outlineWidthPx: number,
-): { mask: Uint8Array; height: number; width: number; pad: number } {
-  const pad = outlineWidthPx + 1;
-  const paddedHeight = height + 2 * pad;
-  const paddedWidth = width + 2 * pad;
-  // cv2.dilate() with a 3x3 kernel, `outlineWidthPx` times: every cell within that Chebyshev distance.
-  const rows = new Uint8Array(paddedHeight * paddedWidth);
-  for (let y = 0; y < height; y++) {
-    let last = -Infinity;
-    const next = new Int32Array(width + 1).fill(2 ** 30);
-    for (let x = width - 1; x >= 0; x--) next[x] = mask[y * width + x] !== 0 ? x : next[x + 1];
-    for (let x = -outlineWidthPx; x < width + outlineWidthPx; x++) {
-      if (x >= 0 && x < width && mask[y * width + x] !== 0) last = x;
-      const ahead = next[Math.max(0, x)];
-      if (x - last <= outlineWidthPx || ahead - x <= outlineWidthPx) rows[(y + pad) * paddedWidth + x + pad] = 1;
-    }
-  }
-  const dilated = new Uint8Array(rows.length);
-  for (let x = 0; x < paddedWidth; x++) {
-    let last = -Infinity;
-    const next = new Int32Array(paddedHeight + 1).fill(2 ** 30);
-    for (let y = paddedHeight - 1; y >= 0; y--) next[y] = rows[y * paddedWidth + x] !== 0 ? y : next[y + 1];
-    for (let y = 0; y < paddedHeight; y++) {
-      if (rows[y * paddedWidth + x] !== 0) last = y;
-      if (y - last <= outlineWidthPx || next[y] - y <= outlineWidthPx) dilated[y * paddedWidth + x] = 1;
-    }
-  }
-  return { mask: dilated, height: paddedHeight, width: paddedWidth, pad };
-}
-
-function padMask(mask: Uint8Array, height: number, width: number, pad: number): Uint8Array {
-  const out = new Uint8Array((height + 2 * pad) * (width + 2 * pad));
-  for (let y = 0; y < height; y++) out.set(mask.subarray(y * width, (y + 1) * width), (y + pad) * (width + 2 * pad) + pad);
-  return out;
-}
-
-/** A volume of `layers` equal planes. */
-function repeatPlane(plane: Uint8Array, layers: number): Uint8Array {
-  const data = new Uint8Array(plane.length * layers);
-  for (let z = 0; z < layers; z++) data.set(plane, z * plane.length);
-  return data;
-}
-
-/** A ring around the outer contour of the model, as thick as `outlineThicknessMm`. */
+/**
+ * `_generate_outline_mesh`: a standalone full-height frame for callers without a RasterFrame. Without `innerWidthMm`,
+ * the frame inside holes is as wide as outside.
+ */
 export function generateOutlineMesh(
   mask: Mask, pixelScale: number, outlineWidthMm: number, outlineThicknessMm: number, layerHeightMm: number,
-  reserve?: ReserveMemory,
+  { innerWidthMm = null, reserve }: { innerWidthMm?: number | null; reserve?: ReserveMemory } = {},
 ): Trimesh | null {
-  const [height, width] = mask.shape;
-  const outlineWidthPx = Math.max(1, roundToInt(pyDivide(outlineWidthMm, pixelScale)));
-  const outlineLayers = Math.max(1, roundToInt(pyDivide(outlineThicknessMm, layerHeightMm)));
-  log.debug(`Width: ${outlineWidthMm}mm = ${outlineWidthPx}px, Thickness: ${outlineThicknessMm}mm = ${outlineLayers} layers`);
-  const dilated = dilateMaskWithOutlinePadding(mask.data, height, width, outlineWidthPx);
-  const original = padMask(mask.data, height, width, dilated.pad);
-  const ring = dilated.mask.map((value, index) => value & (original[index] ^ 1));
-  if (!ring.includes(1)) {
-    log.debug("Ring mask is empty, skipping");
-    return null;
-  }
-  const surface = buildLabeledSurfaceMesh(
-    { data: repeatPlane(ring, outlineLayers), shape: [outlineLayers, dilated.height, dilated.width], dtype: "bool" },
-    { materialId: true, heightPx: dilated.height, reserve },
-  );
-  if (surface === null) return null;
-  const offset = -dilated.pad * pixelScale;
-  return transformMesh(
-    fromBuilder(surface, reserve), diagonalMatrix([pixelScale, pixelScale, layerHeightMm], [offset, offset, 0]), reserve,
-  );
-}
-
-/** An exact fill mesh from a polygonal boundary. */
-export function generateBoundaryFillMesh(
-  mesher: BaseMesher, boundaryGeometry: Geometry | null, targetH: number, targetW: number, layers: number,
-  padPixels = 0, reserve?: ReserveMemory,
-): Trimesh | null {
-  if (boundaryGeometry === null || layers <= 0) return null;
-  const pad = Math.max(0, Math.trunc(padPixels));
-  const height = targetH + 2 * pad;
-  const width = targetW + 2 * pad;
-  const shifted = pad > 0 ? translate(boundaryGeometry, pad, pad) : boundaryGeometry;
-  if (mesher instanceof VoxelMesher) {
-    throw new PyTypeError("VoxelMesher.generate_mesh() got an unexpected keyword argument 'boundary_geometry'");
-  }
-  const fill = { data: new Int8Array(layers * height * width), shape: [layers, height, width], dtype: "int64" };
-  const surface = mesher.generateMesh(fill, 0, height, {
-    boundaryGeometry: shifted, disableMaterialDilation: true, reserve,
-  });
-  if (surface === null) return null;
-  const mesh = fromBuilder(surface, reserve);
-  return pad > 0 ? transformMesh(mesh, diagonalMatrix([1, 1, 1], [-pad, -pad, 0]), reserve) : mesh;
+  const body: RasterMask = { data: mask.data, height: mask.shape[0], width: mask.shape[1] };
+  const outer = outlineRadiusPx(outlineWidthMm, pixelScale);
+  const inner = innerWidthMm === null ? outer : outlineRadiusPx(innerWidthMm, pixelScale);
+  const { pad, ...envelope } = dilateRasterOutline(body, outer, inner);
+  const layers = Math.max(1, pyRoundInt(outlineThicknessMm / layerHeightMm));
+  const padded = padMask(body, pad).data;
+  const ring = { ...envelope, data: envelope.data.map((value, index) => value & (padded[index] === 0 ? 1 : 0)) };
+  return new RasterFrame(body, ring, pad, planFrameLayers(layers, [], { through: true }))
+    .mesh("outline", diagonalMatrix([pixelScale, pixelScale, layerHeightMm]), reserve);
 }
 
 /** Cover the highest occupied layer of each column with one coating thickness. */
 export function generateFaceUpCoatingMesh(
-  volume: NdArray, zEdges: BigInt64Array | null, mask: Mask, totalLayers: number, pixelScale: number,
-  options: {
-    layerHeightMm: number; coatingHeightMm: number; outlineWidthPx: number;
-    boundaryGeometry: Geometry | null; boundaryOutlineGeometry: Geometry | null; reserve?: ReserveMemory;
-  },
+  volume: NdArray, zEdges: BigInt64Array | null, footprint: RasterMask, pixelScale: number,
+  options: { layerHeightMm: number; coatingHeightMm: number; frame: RasterFrame | null; reserve?: ReserveMemory },
 ): Trimesh | null {
-  const [layers, rows, columns] = volume.shape;
-  let [height, width] = [rows, columns];
-  let roof = new Int32Array(height * width);
-  for (let z = 0; z < layers; z++) {
+  const { layerHeightMm, coatingHeightMm, frame, reserve } = options;
+  const { data: solid } = footprint;
+  let { height, width } = footprint;
+  let roof = new Int32Array(solid.length);
+  for (let z = 0; z < volume.shape[0]; z++) {
     const top = zEdges === null ? z + 1 : Number(BigInt.asIntN(32, zEdges[z + 1]));
     for (let cell = 0, at = z * roof.length; cell < roof.length; cell++, at++) {
-      if (Number(volume.data[at]) !== -1) roof[cell] = top;
+      if (solid[cell] !== 0 && Number(volume.data[at]) !== -1) roof[cell] = top;
     }
   }
   let pad = 0;
-  const { boundaryGeometry, boundaryOutlineGeometry, outlineWidthPx } = options;
-  const padRoof = (by: number): void => {
-    const padded = new Int32Array((height + 2 * by) * (width + 2 * by));
-    for (let y = 0; y < height; y++) padded.set(roof.subarray(y * width, (y + 1) * width), (y + by) * (width + 2 * by) + by);
-    roof = padded;
-    height += 2 * by;
-    width += 2 * by;
-  };
-  if (boundaryGeometry !== null) {
-    const body = rasterizeBoundaryGeometry(boundaryGeometry, { heightPx: height, widthPx: width });
-    for (let cell = 0; cell < roof.length; cell++) if (body[cell] === 0) roof[cell] = 0;
-    if (boundaryOutlineGeometry !== null) {
-      pad = outlineWidthPx + 1;
-      padRoof(pad);
-      const outline = rasterizeBoundaryGeometry(
-        translate(boundaryOutlineGeometry, pad, pad), { heightPx: height, widthPx: width },
-      );
-      for (let cell = 0; cell < roof.length; cell++) if (outline[cell] !== 0) roof[cell] = totalLayers;
-    }
-  } else {
-    for (let cell = 0; cell < roof.length; cell++) if (mask.data[cell] === 0) roof[cell] = 0;
-    if (outlineWidthPx > 0) {
-      const dilated = dilateMaskWithOutlinePadding(mask.data, rows, columns, outlineWidthPx);
-      pad = dilated.pad;
-      padRoof(pad);
-      const original = padMask(mask.data, rows, columns, pad);
-      for (let cell = 0; cell < roof.length; cell++) {
-        if (dilated.mask[cell] !== 0 && original[cell] === 0) roof[cell] = totalLayers;
+  if (frame !== null) {
+    pad = frame.pad;
+    const { data: ring, width: paddedWidth } = frame.ring;
+    const frameTop = frame.bands.at(-1)?.stop ?? 0;
+    const padded = Int32Array.from(ring, (value) => (value !== 0 ? frameTop : 0));
+    for (let y = 0, cell = 0; y < height; y++) {
+      for (let x = 0, at = (y + pad) * paddedWidth + pad; x < width; x++, cell++, at++) {
+        if (ring[at] === 0) padded[at] = roof[cell];
       }
     }
+    roof = padded;
+    ({ height, width } = frame.ring);
   }
 
   // Keep the main stack on its own lattice. Coincident transitions must collapse even when float
   // multiplication and addition differ by a ULP.
-  const { layerHeightMm, coatingHeightMm } = options;
   const roofMm = roundDecimals(Float64Array.from(roof, (value) => value * layerHeightMm), 12);
   const coatEndMm = roundDecimals(roofMm.map((value) => value + coatingHeightMm), 12);
   for (let cell = 0; cell < roof.length; cell++) if (roof[cell] === 0) coatEndMm[cell] = 0;
   const roofTops = unique(roofMm).values.filter((value) => value > 0);
   if (roofTops.length === 0) return null;
+  // Widely separated relief faces share a compact schedule. Empty spans take one plane.
   const transitions = union1d(roofTops, roundDecimals(roofTops.map((value) => value + coatingHeightMm), 12));
   const planes = transitions.length - 1;
   const coating = new Uint8Array(planes * roof.length);
@@ -277,8 +186,7 @@ export function generateFaceUpCoatingMesh(
     }
   }
   const surface = buildLabeledSurfaceMesh(
-    { data: coating, shape: [planes, height, width], dtype: "bool" },
-    { materialId: true, heightPx: height, reserve: options.reserve },
+    { data: coating, shape: [planes, height, width], dtype: "bool" }, { materialId: true, heightPx: height, reserve },
   );
   if (surface === null) return null;
   // The walls are in interval-index space, with integer or half-integer vertices.
@@ -288,8 +196,7 @@ export function generateFaceUpCoatingMesh(
   for (let vertex = 0; vertex < z.length; vertex++) surface.vertices[vertex * 3 + 2] = mapped[vertex];
   const offset = -pad * pixelScale;
   return transformMesh(
-    fromBuilder(surface, options.reserve), diagonalMatrix([pixelScale, pixelScale, 1], [offset, offset, 0]),
-    options.reserve,
+    surfaceToTrimesh(surface, reserve), diagonalMatrix([pixelScale, pixelScale, 1], [offset, offset, 0]), reserve,
   );
 }
 
@@ -326,7 +233,7 @@ function deleteColor(colors: PreviewColors, key: string): void {
 /**
  * `_resolve_loop_material_style`: the colour and material name of the loop. A colour and name carried by
  * `loopInfo` are kept when they agree with `slot_names`; otherwise they are resolved again and written to
- * `loopInfo`. Throws ValueError when the material or its colour is unknown.
+ * `loopInfo`. Throws LoopMaterialError when the material or its colour is unknown.
  */
 export function resolveLoopMaterialStyle(
   ctx: Pick<AuxiliaryContext, "slot_names" | "color_conf" | "preview_colors" | "material_source">,
@@ -351,7 +258,7 @@ export function resolveLoopMaterialStyle(
     log.warning("Loop material preview metadata is unresolved", buildMaterialPreviewWarningExtra(resolution, {
       slotNames, previewColors, colorConf, materialSource: ctx.material_source ?? "lut",
     }));
-    throw new ValueError("Loop material identity or preview color is unavailable");
+    throw LoopMaterialError.unresolved(resolution.material_id, resolution.source);
   }
   loopInfo.material_name = resolution.material_name;
   loopInfo.color_rgba = [...resolution.rgba!];
@@ -395,12 +302,35 @@ function copyMesh(mesh: Trimesh): Trimesh {
   return copy;
 }
 
+/** The copy of a frame part for the preview, which shows the viewing side on top. */
+function previewCopy(mesh: Trimesh, heightMm: number, isFaceDown: boolean): Trimesh {
+  const preview = copyMesh(mesh);
+  if (!isFaceDown) return preview;
+  const { vertices, faces } = preview;
+  for (let at = 2; at < vertices.length; at += 3) vertices[at] = heightMm - vertices[at];
+  // Trimesh.invert() reverses the order of the corners.
+  for (let at = 0; at < faces.length; at += 3) [faces[at], faces[at + 2]] = [faces[at + 2], faces[at]];
+  return preview;
+}
+
+/** The model without its frame: the picture and the backing, inside the boundary of the piece. */
+function resolveFootprint(ctx: AuxiliaryContext, mask: Mask): RasterMask {
+  const [height, width] = mask.shape;
+  const backing = ctx.backing_mask ? toShaped<Mask>(ctx.backing_mask, { mask: true }).data : null;
+  const boundary = ctx.boundary_geometry ?? null;
+  const inside = ctx.mesher!.boundaryMask?.data ??
+    (boundary === null ? null : rasterizeBoundaryGeometry(boundary, { heightPx: height, widthPx: width }));
+  const data = Uint8Array.from(mask.data, (value, cell) =>
+    ((value !== 0 || (backing !== null && backing[cell] !== 0)) && (inside === null || inside[cell] !== 0) ? 1 : 0));
+  return { data, height, width };
+}
 
 // ---------------------------------------------------------------- stage
 
 /**
- * Add the auxiliary meshes to the scene of S07. A part that fails with one of upstream's handled errors is
- * logged and skipped. The caller releases the arrays of the new meshes, as for S07.
+ * Add the auxiliary meshes to the scene of S07. A wire or free colour that fails with one of upstream's handled
+ * errors is logged and skipped; the other parts are requested, so their errors are thrown. The caller releases the
+ * arrays of the new meshes, as for S07.
  */
 export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {}): Promise<AuxiliaryContext> {
   const start = performance.now();
@@ -413,58 +343,65 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
   const mask = toShaped<Mask>(ctx.mask_solid, { mask: true });
   const rgb = ctx.matched_rgb;
   const targetH = ctx.target_h;
-  const targetW = ctx.target_w ?? mask.shape[1];
   const pixelScale = ctx.pixel_scale;
   const layerHeightMm = resolveLayerHeightMm(ctx);
   const totalLayers = ctx.total_layers;
   const colors = ctx.preview_colors;
-  const transform = ctx.transform!;
+  const matrix = Array.from(ctx.transform!) as Matrix4;
   const mesher = ctx.mesher!;
   const separateBacking = ctx.separate_backing ?? false;
   const separateBackingColorId = "separate_backing_color_id" in ctx
     ? ctx.separate_backing_color_id : (ctx.backing_color_id ?? 0);
-  const enableOutline = ctx.enable_outline ?? false;
-  const outlineWidth = ctx.outline_width ?? 2.0;
   const structureMode = pyStr(ctx.structure_mode || "");
   const isDoubleSided = structureMode.includes("双面") || structureMode.includes("Double");
-  const boundary = ctx.boundary_geometry ?? null;
-
-  let boundaryCoatingGeometry = boundary;
-  let boundaryOutlineGeometry: Geometry | null = null;
-  let boundaryOutlineWidthPx = 0;
-  let boundaryPadPixels = 0;
-  if (boundary !== null && enableOutline) {
-    boundaryOutlineWidthPx = Math.max(1, roundToInt(outlineWidth / Math.max(pixelScale, 1e-9)));
-    boundaryCoatingGeometry = boundary.buffer(boundaryOutlineWidthPx);
-    boundaryOutlineGeometry = boundaryCoatingGeometry.difference(boundary);
-    boundaryPadPixels = boundaryOutlineWidthPx + 1;
+  let frame = ctx.raster_frame ?? null;
+  if (outlineWidths(ctx).some(Boolean) && frame === null && !("cloisonne_outline_mesh" in ctx)) {
+    if (ctx.boundary_geometry) await initGeos();
+    frame = await prepareRasterFrame(ctx as unknown as FrameContext, mesher.boundaryMask);
   }
+  const footprint = frame?.body ?? resolveFootprint(ctx, mask);
 
-  const matrix = Array.from(transform);
   const meshOptions = { zEdges, reserve };
   /** A mesh of S07's voxels, moved like the meshes of S07. */
   const voxelMesh = (surface: SurfaceMesh | null): Trimesh | null =>
-    surface && transformMesh(fromBuilder(surface, reserve), matrix, reserve);
+    surface && transformMesh(surfaceToTrimesh(surface, reserve), matrix, reserve);
+  /** Registered meshes that are not in the scene. */
+  const pending = new Set<Trimesh>();
   const added: Trimesh[] = [];
-  /** Run one part. Only meshes that are added to the scene stay registered. */
-  const part = (name: string, build: () => Trimesh | null, add: (mesh: Trimesh) => void): void => {
+  const hasPrintParts = ctx.cloisonne_parts_built ?? false;
+  /** A part that S07 made without registering it. */
+  const adopt = (mesh: Trimesh | null | undefined): Trimesh | null => {
+    if (!mesh) return null;
+    reserve?.(meshBytes(mesh));
+    return track(mesh);
+  };
+  const release = (mesh: Trimesh): void => {
+    if (pending.delete(mesh)) reserve?.(-meshBytes(mesh));
+  };
+  const track = <T extends Trimesh | null>(mesh: T): T => {
+    if (mesh !== null) pending.add(mesh);
+    return mesh;
+  };
+  /** The mesh goes from `pending` to the scene. */
+  const addToScene = (mesh: Trimesh, name: string, color: Rgba): void => {
+    mesh.visual.faceColors = color;
+    mesh.metadata.name = name;
+    scene.addGeometry(mesh, name, name);
+    pending.delete(mesh);
+    added.push(mesh);
+    validSlotNames.push(name);
+  };
+  const optionalPart = (name: string, build: () => Trimesh | null, add: (mesh: Trimesh) => void): void => {
     let mesh: Trimesh | null = null;
     try {
-      mesh = build();
+      mesh = track(build());
       if (mesh !== null && mesh.vertices.length > 0) add(mesh);
     } catch (error) {
       if (!isHandled(error)) throw error;
       log.error(`${name} generation failed: ${error.message}`, { error });
     } finally {
-      if (mesh !== null && !added.includes(mesh)) reserve?.(-meshBytes(mesh));
+      if (mesh !== null) release(mesh);
     }
-  };
-  const addToScene = (mesh: Trimesh, name: string, color: Rgba): void => {
-    mesh.visual.faceColors = color;
-    mesh.metadata.name = name;
-    scene.addGeometry(mesh, name, name);
-    added.push(mesh);
-    validSlotNames.push(name);
   };
 
   try {
@@ -479,26 +416,48 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
       if (index >= 0 && index < slotNames.length) baseMaterialName = pyStr(slotNames[index]);
     }
 
-    if (separateBacking) {
-      part("Backing", () => voxelMesh(mesher.generateMesh(volume, -2, targetH, meshOptions)), (mesh) => {
-        mesh.metadata.lumina_print_role = "backing";
-        if (baseMaterialName) mesh.metadata.bambu_material_name = baseMaterialName;
-        setColor(colors, "Backing", baseColor);
-        addToScene(mesh, "Backing", baseColor);
-      });
+    // Finish both structural parts before changing the scene or the material table.
+    let backing = adopt(ctx.cloisonne_vector_backing_mesh);
+    if (separateBacking && backing === null) {
+      backing = track(voxelMesh(mesher.generateBackingMesh(volume, targetH, { ...meshOptions, frame })));
+      if (backing === null) {
+        const size = footprint.data.length;
+        for (let at = 0; at < volume.data.length; at++) {
+          if (footprint.data[at % size] !== 0 && Number(volume.data[at]) === -2) {
+            throw new ValueError("Separated backing is empty after meshing");
+          }
+        }
+      }
+    }
+    const outline = frame === null ? adopt(ctx.cloisonne_outline_mesh) : track(frame.mesh("outline", matrix, reserve));
+    for (const [name, mesh] of [["Backing", backing], ["Outline", outline]] as const) {
+      if (mesh === null) continue;
+      if (mesh.faces.length === 0) throw new ValueError(`${name} has no printable faces`);
+      mesh.metadata.name = name;
+      if (name === "Backing") mesh.metadata.lumina_print_role = "backing";
+      if (baseMaterialName) mesh.metadata.bambu_material_name = baseMaterialName;
+      setColor(colors, name, baseColor);
+      addToScene(mesh, name, baseColor);
+    }
+    const outlineAdded = outline !== null;
+    if (ctx.batch_preview && outlineAdded) {
+      const isFaceDown = (ctx.bambu_face_orientation ?? "down") === "down";
+      const height = totalLayers * layerHeightMm;
+      ctx.preview_outline_mesh = previewCopy(outline, height, isFaceDown);
+      if (backing !== null) ctx.preview_backing_mesh = previewCopy(backing, height, isFaceDown);
     }
 
-    if (ctx.enable_cloisonne && ctx.backing_metadata.is_cloisonne) {
-      part("Wire", () => voxelMesh(mesher.generateMesh(volume, -3, targetH, meshOptions)), (mesh) => {
+    if (ctx.enable_cloisonne && ctx.backing_metadata.is_cloisonne && !hasPrintParts) {
+      optionalPart("Wire", () => voxelMesh(mesher.generateMesh(volume, -3, targetH, meshOptions)), (mesh) => {
         addToScene(mesh, "Wire", [218, 165, 32, 255]);
       });
     }
 
-    if (ctx.free_color_set) {
+    if (ctx.free_color_set && !hasPrintParts && !ctx.free_colors_in_optical_stack) {
       const freeColors = [...new Set([...ctx.free_color_set].filter(Boolean).map(pyLower))].sort(compareCodePoints);
       for (const hex of freeColors) {
         let color: number[] = [];
-        part(`Free color ${hex}`, () => {
+        optionalPart(`Free color ${hex}`, () => {
           const points = Array.from(hex);
           const [red, green, blue] = [1, 3, 5].map((at) => Number(pyInt(points.slice(at, at + 2).join(""), 16)));
           color = [red, green, blue, 255];
@@ -524,9 +483,63 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
       }
     }
 
+    const coatingHeightMm = ctx.enable_coating ? resolveCoatingHeightMm(ctx.coating_height_mm) : 0;
+    const orientation = ctx.bambu_face_orientation || (isDoubleSided ? "double" : "down");
+    if (ctx.enable_coating) {
+      try {
+        let mesh: Trimesh | null;
+        if (hasPrintParts) {
+          mesh = adopt(ctx.cloisonne_coating_mesh);
+        } else if (orientation === "up") {
+          mesh = track(generateFaceUpCoatingMesh(volume, zEdges, footprint, pixelScale, {
+            layerHeightMm, coatingHeightMm, frame, reserve,
+          }));
+        } else {
+          const pad = frame?.pad ?? 0;
+          let { data, height, width } = footprint;
+          if (frame !== null) {
+            const { ring } = frame;
+            ({ data, height, width } = padMask(footprint, pad));
+            for (let cell = 0; cell < data.length; cell++) data[cell] |= ring.data[cell];
+          }
+          const surface = buildLabeledSurfaceMesh(
+            { data, shape: [1, height, width], dtype: "bool" }, { materialId: true, heightPx: height, reserve },
+          );
+          const offset = -pad * pixelScale;
+          mesh = track(surface && transformMesh(
+            surfaceToTrimesh(surface, reserve),
+            diagonalMatrix([pixelScale, pixelScale, coatingHeightMm], [offset, offset, -coatingHeightMm]), reserve,
+          ));
+        }
+        if (mesh === null || mesh.vertices.length === 0) throw new ValueError("Coating mesh is empty");
+        // Upstream reads it after the concatenation, which has no other effect.
+        const material = ctx.resolved_coating_material;
+        if (material === undefined) throw new KeyError("resolved_coating_material");
+        if (material === null) throw new AttributeError("'NoneType' object has no attribute 'rgb'");
+        if (orientation === "double") {
+          const bottom = mesh;
+          const copy = copyMesh(bottom);
+          copyMeshExportPartRanges(bottom, copy);
+          // Not registered: it only lives until the concatenation.
+          const top = transformMesh(copy, diagonalMatrix([1, 1, 1], [0, 0, totalLayers * layerHeightMm + coatingHeightMm]));
+          mesh = concatenate([bottom, top]);
+          setConcatenatedMeshExportPartRanges(mesh, [bottom, top]);
+          reserve?.(meshBytes(mesh));
+          track(mesh);
+          release(bottom);
+        }
+        mesh.metadata.name = "Coating";
+        mesh.metadata.bambu_material_name = material.name;
+        addToScene(mesh, "Coating", [...material.rgb, 255]);
+      } catch (error) {
+        if (!isHandled(error)) throw error;
+        throw new ValueError(`Coating generation failed: ${error.message}`, { cause: error });
+      }
+    }
+
     let loopAdded = false;
     if (ctx.add_loop && ctx.loop_info) {
-      // Not caught: an unresolved material stops the pipeline, as in upstream.
+      // An unresolved material keeps its own error.
       const [loopColor, loopMaterialName] = resolveLoopMaterialStyle(ctx, ctx.loop_info);
       const loopInfo = ctx.loop_info;
       let colorAdded = false;
@@ -538,11 +551,15 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
           if (typeof item !== "number") throw new PyTypeError(`unsupported operand type for ${key}`);
           return item;
         };
+        let [bottom, top] = [0, totalLayers * layerHeightMm];
+        if (ctx.backing_output === "separate_project") [bottom, top] = modelPlateZRange(scene);
+        else if (ctx.enable_coating && orientation !== "up" && (outlineAdded || hasPrintParts)) bottom = -coatingHeightMm;
         const mesh = createKeychainLoop(
-          value("width_mm"), value("length_mm"), value("hole_dia_mm"), totalLayers * layerHeightMm,
+          value("width_mm"), value("length_mm"), value("hole_dia_mm"), top - bottom,
           value("attach_x_mm"), value("attach_y_mm"), value("angle_deg", 0.0),
         );
         if (mesh.vertices.length === 0) throw new RuntimeError("Keychain loop geometry is empty");
+        if (bottom !== 0) for (let at = 2; at < mesh.vertices.length; at += 3) mesh.vertices[at] += bottom;
         mesh.metadata.name = "Keychain_Loop"; // before the material, in upstream's key order
         mesh.metadata.bambu_material_name = loopMaterialName;
         if (getColor(colors, "Keychain_Loop") === undefined) {
@@ -550,102 +567,33 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
           colorAdded = true;
         }
         reserve?.(meshBytes(mesh));
+        track(mesh);
         addToScene(mesh, "Keychain_Loop", loopColor);
         loopAdded = true;
         log.debug("Loop added successfully");
       } catch (error) {
         if (!isHandled(error)) throw error;
         if (colorAdded) deleteColor(colors, "Keychain_Loop");
-        log.warning("Loop creation failed; continuing without loop", {
-          event: "s08_keychain_loop_creation_failed",
-          error_type: error.name,
-          error_message: error.message,
-          material_id: loopInfo.color_id ?? -1,
-        });
+        throw new ValueError(`Could not create Keychain_Loop: ${error.message}`, { cause: error });
       }
     }
 
-    if (ctx.enable_coating) {
-      let coatingOrientation = "";
-      let coatingHeight = 0;
-      part("Coating", () => {
-        const coatingHeightMm = resolveCoatingHeightMm(ctx.coating_height_mm);
-        const orientation = ctx.bambu_face_orientation || (isDoubleSided ? "double" : "down");
-        const isFaceUp = orientation === "up";
-        let coatingPad = 0;
-        let mesh: Trimesh | null;
-        if (isFaceUp) {
-          let outlineWidthPx = boundaryOutlineWidthPx;
-          if (boundary === null && enableOutline) outlineWidthPx = Math.max(1, roundToInt(pyDivide(outlineWidth, pixelScale)));
-          mesh = generateFaceUpCoatingMesh(volume, zEdges, mask, totalLayers, pixelScale, {
-            layerHeightMm, coatingHeightMm, outlineWidthPx, boundaryGeometry: boundary, boundaryOutlineGeometry, reserve,
-          });
-        } else if (boundary !== null) {
-          mesh = generateBoundaryFillMesh(mesher, boundaryCoatingGeometry, targetH, targetW, 1, boundaryPadPixels, reserve);
-        } else {
-          let [coating, height, width] = [mask.data, mask.shape[0], mask.shape[1]];
-          if (enableOutline) {
-            const widthPx = Math.max(1, roundToInt(pyDivide(outlineWidth, pixelScale)));
-            const dilated = dilateMaskWithOutlinePadding(mask.data, height, width, widthPx);
-            [coating, height, width, coatingPad] = [dilated.mask, dilated.height, dilated.width, dilated.pad];
-          }
-          const data = Int8Array.from(coating, (value) => (value !== 0 ? 0 : -1));
-          const surface = mesher.generateMesh({ data, shape: [1, height, width], dtype: "int64" }, 0, height, { reserve });
-          mesh = surface && fromBuilder(surface, reserve);
-        }
-        if (mesh === null || mesh.vertices.length === 0) return mesh;
-        if (!isFaceUp) {
-          const offset = -coatingPad * pixelScale;
-          mesh = transformMesh(
-            mesh, diagonalMatrix([pixelScale, pixelScale, coatingHeightMm], [offset, offset, -coatingHeightMm]), reserve,
-          );
-        }
-        coatingOrientation = orientation;
-        coatingHeight = coatingHeightMm;
-        return mesh;
-      }, (mesh) => {
-        // Upstream reads it after the concatenation, which has no other effect.
-        const material = ctx.resolved_coating_material;
-        if (material === undefined) throw new KeyError("resolved_coating_material");
-        let coating = mesh;
-        if (coatingOrientation === "double") {
-          const copy = copyMesh(mesh);
-          copyMeshExportPartRanges(mesh, copy);
-          // Not registered: it only lives until the concatenation.
-          const top = transformMesh(copy, diagonalMatrix([1, 1, 1], [0, 0, totalLayers * layerHeightMm + coatingHeight]));
-          coating = concatenate([mesh, top]);
-          setConcatenatedMeshExportPartRanges(coating, [mesh, top]);
-          reserve?.(meshBytes(coating)); // the first mesh is released when the part ends
-        }
-        coating.metadata.bambu_material_name = material.name;
-        addToScene(coating, "Coating", [...material.rgb, 255]);
-      });
-    }
-
-    let outlineAdded = false;
-    if (enableOutline) {
-      part("Outline", () => {
-        if (boundary === null) {
-          return generateOutlineMesh(mask, pixelScale, outlineWidth, totalLayers * layerHeightMm, layerHeightMm, reserve);
-        }
-        const mesh = generateBoundaryFillMesh(
-          mesher, boundaryOutlineGeometry, targetH, targetW, totalLayers, boundaryPadPixels, reserve,
-        );
-        return mesh && transformMesh(mesh, diagonalMatrix([pixelScale, pixelScale, layerHeightMm]), reserve);
-      }, (mesh) => {
-        if (baseMaterialName) mesh.metadata.bambu_material_name = baseMaterialName;
-        setColor(colors, "Outline", baseColor);
-        addToScene(mesh, "Outline", baseColor);
-        // A copy in image space before S09 moves the scene. It is not registered.
-        if (ctx.batch_preview) ctx.preview_outline_mesh = copyMesh(mesh);
-        outlineAdded = true;
-      });
+    // Seat the loop against the completed shell, including any bed-side coating.
+    if (loopAdded && (outlineAdded || hasPrintParts)) {
+      await initManifold();
+      const loop = added.pop()!;
+      pending.add(loop);
+      const fitted = fitKeychainLoop(scene);
+      reserve?.(meshBytes(fitted));
+      scene.geometry.set("Keychain_Loop", fitted);
+      added.push(fitted);
+      release(loop);
     }
 
     ctx.loop_added = loopAdded;
     ctx.outline_added = outlineAdded;
   } catch (error) {
-    for (const mesh of added) reserve?.(-meshBytes(mesh));
+    for (const mesh of [...added, ...pending]) reserve?.(-meshBytes(mesh));
     throw error;
   }
   const seconds = (performance.now() - start) / 1000;
@@ -653,5 +601,3 @@ export async function run(ctx: AuxiliaryContext, options: AuxiliaryOptions = {})
   (ctx._hifi_timings ??= {}).aux_meshes_s = seconds;
   return ctx;
 }
-
-

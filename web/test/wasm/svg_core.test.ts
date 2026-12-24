@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
- * Compares svg-core WebAssembly with the official 0.3.5 wheels, and checks that the thread count
+ * Compares svg-core WebAssembly with the official wheels (arm64: 0.3.6, others: 0.3.5), and checks that the thread count
  * never changes a result. The rules are in svg_core_compare.ts. Native references:
  *
  * - macOS arm64. This is the reference platform: every case must pass against it.
@@ -27,8 +27,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ValueError } from "../../src/engine/errors";
 import { wasmMemoryBytes } from "../../src/wasm/loader";
 import {
-  RESULT_SCHEMA_VERSION, analyzeSvg, canonicalizeGridRegions, disposeSvgCore, findHolesMm, initSvgCore,
-  projectRegionsToGrid, setSvgCoreEnv, svgCoreBuildIdentity, svgCoreBuildInfo, svgCoreMemoryBytes,
+  RESULT_SCHEMA_VERSION, SVG_CORE_VERSION, analyzeSvg, canonicalizeGridRegions, disposeSvgCore, findHolesMm, initSvgCore,
+  projectRegionsToGrid, recordPaintCommands, recordPaintCommandsSvg, setSvgCoreEnv, svgCoreBuildIdentity, svgCoreBuildInfo, svgCoreMemoryBytes,
 } from "../../src/wasm/svg_core";
 import {
   type Cases, type Reference, BOUNDARY, LARGE, MEDIUM, SMALL, STRESS, exists, load, number, runAnalyze, runHoles, runRegions, svgBytes,
@@ -115,7 +115,9 @@ function checkPlatforms(directory: URL, platforms: string[]): void {
   expect(Object.keys(native)).toEqual(platforms);
   for (const [name, reference] of Object.entries(native)) {
     expect(reference.meta).toMatchObject({
-      svg_core: "0.3.5", source_dirty: false, long_double_mantissa_bits: name === "macArm64" ? 53 : 64,
+      // 0.3.6 only adds layer meshes. The small and boundary arm64 results were made again and are the same as
+      // with 0.3.5; the other files were kept.
+      svg_core: expect.stringMatching(/^0\.3\.[56]$/), source_dirty: false, long_double_mantissa_bits: name === "macArm64" ? 53 : 64,
     });
   }
   const failures = compareAll(cases, native);
@@ -141,6 +143,39 @@ describe("svg-core", () => {
 
   it("matches the arm64 wheel everywhere", () => {
     checkPlatforms(SMALL, ["macArm64", "macX86", "linuxX86"]);
+  }, TIMEOUT);
+
+  it("records the same paint commands as the arm64 wheel", () => {
+    const { svg_core, cases } = load<{ svg_core: string; cases: { id: string; expected: unknown }[] }>(SMALL, "recorder.json.gz");
+    expect(svg_core).toBe(SVG_CORE_VERSION);
+    const inputs = new Map(load<Cases>(SMALL, "cases.json.gz").analyze.map((test) => [test.id, svgBytes(test)]));
+    // Typed arrays and numbers that JSON cannot hold, in the format of gen_svg_recorder.py. -0 stays -0.
+    const plain = (value: unknown): unknown => {
+      if (typeof value === "number" && !Number.isFinite(value)) return Number.isNaN(value) ? "nan" : value > 0 ? "inf" : "-inf";
+      if (ArrayBuffer.isView(value)) return Array.from(value as unknown as ArrayLike<number>, plain);
+      if (Array.isArray(value)) return value.map(plain);
+      if (value === null || typeof value !== "object") return value;
+      return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, plain(item)]));
+    };
+    // Arcs use sin and cos, where musl and the wheel's macOS library differ in the last digits.
+    const same = (a: unknown, b: unknown): boolean => {
+      if (typeof a === "number" && typeof b === "number") return Object.is(a, b) || Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(a));
+      if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return a === b;
+      const [x, y] = [Object.entries(a), b as Record<string, unknown>];
+      return x.length === Object.keys(b).length && x.every(([key, value]) => key in y && same(value, y[key]));
+    };
+    // `bounds` comes from LunaSVG's float32 arcs. For a half circle the wheel's box is 0.02 of 4 higher than the
+    // exact box that WebAssembly gives. Upstream only reads the width, to limit the number of curve segments.
+    const close = (a: unknown[], b: unknown[]) => a.every((value, i) => value === b[i] ||
+      Math.abs((value as number) - (b[i] as number)) <= (i === 2 ? 1e-6 : 0.006) * Math.max(Number(a[2]), Number(a[3])));
+    const different = cases.filter(({ id, expected }) => {
+      const { bounds, ...rest } = plain(recordPaintCommands(inputs.get(id)!)) as { bounds: unknown[] };
+      const { bounds: expectedBounds, ...expectedRest } = expected as { bounds: unknown[] };
+      return !same(expectedRest, rest) || !close(expectedBounds, bounds);
+    });
+    expect(different.map(({ id }) => id)).toEqual([]);
+    expect(recordPaintCommandsSvg('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><path d="M0 0H1V1Z"/></svg>').commands[0])
+      .toMatchObject({ kind: "fill", pathVerbs: ["move_to", "line_to", "line_to", "close"], sourceKind: expect.any(String) });
   }, TIMEOUT);
 
   it("makes the same decisions at rounding and threshold limits", () => {

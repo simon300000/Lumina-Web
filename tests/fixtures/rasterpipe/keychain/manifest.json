@@ -1,6 +1,6 @@
 {
  "generator": "gen_rasterpipe_keychain.py",
- "source": "Upstream ec3df716 results for synthetic sizes",
+ "source": "Upstream e31d78c8 results for synthetic sizes",
  "license": "AGPL-3.0-only",
  "files": {
   "arrays.npz": {

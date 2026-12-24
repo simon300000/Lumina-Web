@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/detection.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/detection.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Images are uint8 BGR ImageArray. Points and quads are float32 (4, 2) arrays like upstream's np.float32 arrays;

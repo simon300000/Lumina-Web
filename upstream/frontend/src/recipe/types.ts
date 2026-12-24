@@ -15,6 +15,10 @@
  */
 
 import type {
+  CloisonneEnamelMode,
+  CloisonneFillMode,
+  CloisonneWireProfile,
+  CloisonneWireSource,
   CoatingMaterialReference,
   BackingOutput,
   DynamicMaterialRecipe,
@@ -76,6 +80,7 @@ export interface ConverterRecipeBase {
 export interface ConverterRecipeGeometry {
   spacer_thick: number;
   backing_infill_density_percent?: number;
+  face_orientation?: "down" | "up";
   structure_mode: string;
   separate_backing: boolean;
   backing_output?: BackingOutput;
@@ -93,16 +98,26 @@ export interface ConverterRecipeRelief {
   enable_relief: boolean;
   auto_height_mode: string;
   color_height_map: Record<string, number>;
+  manual_color_heights?: Record<string, number>;
   heightmap_max_height: number;
 }
 
 export interface ConverterRecipeOutline {
   enable_outline: boolean;
   outline_width: number;
+  outline_through_backing?: boolean;
+  enable_inner_outline?: boolean;
+  inner_outline_width?: number;
 }
 
 export interface ConverterRecipeCloisonne {
   enable_cloisonne: boolean;
+  cloisonne_wire_auto_match?: boolean;
+  cloisonne_wire_map_invert?: boolean;
+  cloisonne_wire_source?: CloisonneWireSource;
+  cloisonne_fill_mode?: CloisonneFillMode;
+  cloisonne_enamel_mode?: CloisonneEnamelMode;
+  cloisonne_wire_profile?: CloisonneWireProfile;
   wire_width_mm: number;
   wire_height_mm: number;
 }
@@ -287,6 +302,7 @@ export interface RecipeCover {
 export interface RecipeAssets {
   primary: AssetEntry;
   heightmap?: AssetEntry;
+  cloisonne_wire_map?: AssetEntry;
   editor?: AssetEntry;
 }
 

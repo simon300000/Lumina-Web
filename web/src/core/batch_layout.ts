@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Ported from Lumina-Layers (Lumina Studio) core/batch_layout/layout_helper.py (and core/batch_layout/__init__.py)
-// @ ec3df716
+// @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Single-plate shelf-by-row layout for batch-mode merged 3MF. No I/O; the gap is the module constant GAP_MM.

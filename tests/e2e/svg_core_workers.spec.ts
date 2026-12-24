@@ -25,11 +25,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import {
-  api, createNextVersion, E2E_DIST, expect, openApp, REPO_DIR, test, type Page, type Site,
+  WORKER_STOPPED, api, createNextVersion, E2E_DIST, expect, openApp, REPO_DIR, test, type Page, type Site,
 } from "./fixtures";
 
 const THREADS = [1, 4, 2, 4, 1, 4];
-const FAILED = { status: 500, text: '{"detail":"Internal server error"}' };
 
 /** The published path of a file of svg-core, such as `/wasm/<version>/svg-core.js`. */
 function svgCorePath(file: string): string {
@@ -236,7 +235,7 @@ for (const problem of ["missing", "changed"] as const) {
     expect(await runNative(page, 1)).toMatchObject({ status: 200, text: '{"result":"native"}' });
     const restore = await breakFile(page, site, "svg-core.js", problem);
     const started = Date.now();
-    expect(await runNative(page, 4)).toMatchObject(FAILED);
+    expect(await runNative(page, 4)).toMatchObject(WORKER_STOPPED);
     expect(Date.now() - started).toBeLessThan(10_000);
     await restore();
     expect(await runNative(page, 4)).toMatchObject({ status: 200, text: '{"result":"native"}' });

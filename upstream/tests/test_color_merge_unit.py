@@ -1,7 +1,7 @@
 """Unit tests for Converter merge-colors endpoint integration.
 
 Validates:
-- Session not found returns HTTP 404 (Requirement 7.1)
+- An expired session requires a new preview (HTTP 409) (Requirement 7.1)
 - No preview_cache returns HTTP 409 (Requirement 7.3)
 - merge_enable=False returns empty merge_map with quality=100 (Requirement 7.2)
 - Successful merge returns merge_map, quality_metric, colors_before, colors_after (Requirement 7.2)
@@ -11,6 +11,7 @@ Validates:
 from __future__ import annotations
 
 import numpy as np
+import pytest
 from fastapi.testclient import TestClient
 
 from api.app import app
@@ -22,24 +23,19 @@ from api.session_store import SessionStore
 _test_store: SessionStore = SessionStore(ttl=1800)
 _test_registry: FileRegistry = FileRegistry()
 
-def setup_module(module):
-    """Re-apply dependency overrides before this module's tests run.
-    在本模块测试运行前重新设置依赖覆盖，确保跨文件测试隔离。
-    """
+
+@pytest.fixture(autouse=True, scope="module")
+def _app_dependency_overrides():
+    """Install this module's dependencies and restore the shared app afterwards."""
+    original = dict(app.dependency_overrides)
     app.dependency_overrides[get_session_store] = lambda: _test_store
     app.dependency_overrides[get_file_registry] = lambda: _test_registry
+    try:
+        yield
+    finally:
+        app.dependency_overrides.clear()
+        app.dependency_overrides.update(original)
 
-
-def teardown_module(module):
-    """Remove this module's dependency overrides after all tests complete.
-    本模块所有测试完成后移除依赖覆盖。
-    """
-    app.dependency_overrides.pop(get_session_store, None)
-    app.dependency_overrides.pop(get_file_registry, None)
-
-
-# Apply overrides immediately for module-level client creation
-setup_module(None)
 
 client: TestClient = TestClient(app)
 
@@ -61,14 +57,14 @@ def _create_session_with_preview() -> str:
 
 
 # =========================================================================
-# 1. Session not found returns 404
+# 1. An expired session requires a new preview
 # =========================================================================
 
 
 class TestMergeSessionNotFound:
-    """Verify unknown session_id returns HTTP 404."""
+    """An unknown preview session requires a fresh preview."""
 
-    def test_merge_colors_unknown_session_returns_404(self) -> None:
+    def test_merge_colors_unknown_session_requires_preview(self) -> None:
         response = client.post(
             "/api/convert/merge-colors",
             json={
@@ -78,7 +74,8 @@ class TestMergeSessionNotFound:
                 "merge_max_distance": 20,
             },
         )
-        assert response.status_code == 404
+        assert response.status_code == 409
+        assert response.json()["detail"]["action"] == "rerun_preview"
 
 
 # =========================================================================
@@ -102,7 +99,7 @@ class TestMergeNoPreviewCacheReturns409:
             },
         )
         assert response.status_code == 409
-        assert "preview" in response.json()["detail"].lower()
+        assert response.json()["detail"]["code"] == "preview_session_expired"
 
 
 # =========================================================================

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Reference data for POST /api/convert/batch (api/routers/converter/generate.py lines 4445-5453)
+"""Reference data for POST /api/convert/batch (api/routers/converter/generate.py)
 and the batch worker (api/workers/converter_workers.py worker_batch_convert_item).
 
 Run: tools/oracle/run.sh python tools/oracle/gen_converter_batch.py
@@ -51,27 +51,23 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-from oracle_common import DATA, FIXTURES, deterministic, save_json, write_manifest
+from oracle_common import FIXTURES, deterministic, save_json, use_python_vector_mesher, write_manifest
 
 deterministic()
 
-from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 import api.workers.converter_workers as converter_workers  # noqa: E402
+from api.app import create_app  # noqa: E402
 from api.dependencies import get_file_registry, get_session_store, get_worker_pool  # noqa: E402
 from api.file_registry import FileRegistry  # noqa: E402
-from api.routers.converter import router  # noqa: E402
 from api.session_store import SessionStore  # noqa: E402
 from config import TEMP_DIR  # noqa: E402
 from utils.lut_manager import LUTManager  # noqa: E402
 
 OUT = FIXTURES / "converter-batch"
-# Diagnostic only (ORACLE_ENV="LUMINA_GLB_KERNEL=v1"): the GLB kernel of an installation without rasterio, which
-# the Web follows. Written to the data directory, never to the fixtures.
-if os.environ.get("LUMINA_GLB_KERNEL"):
-    OUT = DATA / "converter-batch-glb-v1"
 os.makedirs(TEMP_DIR, exist_ok=True)
+use_python_vector_mesher()
 
 # ---------------------------------------------------------------- inputs shared with the Web test
 
@@ -125,12 +121,14 @@ BASE_FORM: dict[str, Any] = {"lut_name": "rybw4", "color_mode": "4-Color (RYBW)"
 MASKS = [
     "the temporary upload names of item N → <imageN>: basename, stem, and in model names (\"<name>_Lumina_\") the stem "
     "without core.naming's temporary prefix",
-    "generation times in the single-model 3MF names (_YYYYMMDD_HHMMSS.3mf) → _<date>_<time>.3mf",
+    "the 3MF name of each part (`source_file` in Metadata/model_settings.config), \"model-<random>.3mf\" → <source>",
+    "the Title (a temporary name), CreationDate and ModificationDate metadata of a 3MF model → <masked>",
     "UUIDs (8-4-4-4-12 hex) → <uuidN>, numbered in order of first appearance in the package",
     "ZIP entry date/time fields (not recorded)",
 ]
 UUID_RE = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
-TIME_RE = re.compile(r"_\d{8}_\d{6}\.3mf")
+SOURCE_RE = re.compile(r'(key="source_file" value=")[^"]*"')
+TITLE_RE = re.compile(r'(<metadata name="(?:Title|CreationDate|ModificationDate)">)[^<]*')
 
 
 def digest(data: bytes) -> str:
@@ -202,8 +200,7 @@ class Pool:
 
 
 registry = FileRegistry()
-app = FastAPI()
-app.include_router(router)
+app = create_app()
 app.dependency_overrides[get_session_store] = lambda: SessionStore()
 app.dependency_overrides[get_file_registry] = lambda: registry
 app.dependency_overrides[get_worker_pool] = lambda: Pool()
@@ -296,7 +293,8 @@ def describe_package(data: bytes, pairs: list[tuple[str, str]]) -> list:
             if content[:4] == b"\x89PNG":
                 entries.append({"name": info.filename, "png": describe_png(content)})
                 continue
-            text = UUID_RE.sub(mask, TIME_RE.sub("_<date>_<time>.3mf", mask_text(content.decode("utf-8"), pairs)))
+            text = TITLE_RE.sub(r"\1<masked>", SOURCE_RE.sub(r'\1<source>"', content.decode("utf-8")))
+            text = UUID_RE.sub(mask, mask_text(text, pairs))
             entries.append({"name": info.filename, "size": len(text), "sha256": digest(text.encode()),
                             "text": text if len(text) <= 20000 else None})
     return entries
@@ -365,6 +363,25 @@ CASES: list[dict[str, Any]] = [
     {"name": "partial_failure", "images": ["a", "b", "c"], "modes": {"b": ValueError("bad item")}},
     {"name": "merge_unavailable", "images": ["a", "c"], "modes": {"c": "bad_sidecar"}},
     {"name": "vector_svg", "images": ["v1", "v2"], "form": {"modeling_mode": "vector", "structure_mode": "Single-sided"}},
+    {"name": "worker_out_of_memory", "images": ["a", "b"], "modes": {"a": "none", "b": MemoryError("big")}},
+    {"name": "worker_storage_error", "images": ["a", "b"], "modes": {"a": "none", "b": OSError(5, "io")}},
+    {"name": "cloisonne", "images": ["a"], "modes": {"a": "none"},
+     "form": {"enable_cloisonne": "true", "cloisonne_wire_width_mm": "0.5", "cloisonne_fill_mode": "empty"}},
+    {"name": "cloisonne_invalid", "form": {"enable_cloisonne": "true", "cloisonne_wire_width_mm": "3",
+                                           "cloisonne_fill_mode": "paint"}},
+    {"name": "cloisonne_custom", "form": {"enable_cloisonne": "true", "cloisonne_wire_source": "custom"}},
+    {"name": "cloisonne_svg_with_png", "images": ["v1", "a"],
+     "form": {"enable_cloisonne": "true", "cloisonne_wire_source": "svg"}},
+    {"name": "inner_outline_width_invalid", "form": {"inner_outline_width": "11"}},
+    {"name": "outline_options", "images": ["a"], "modes": {"a": "none"},
+     "form": {"enable_inner_outline": "true", "inner_outline_width": "1.5", "separate_backing": "true",
+              "outline_through_backing": "true", "face_orientation": "up", "material_layer_height_mm": "0.12"}},
+    {"name": "through_without_outline", "images": ["a"], "modes": {"a": "none"},
+     "form": {"separate_backing": "true", "outline_through_backing": "true", "layer_height_mm": "0.1",
+              "material_layer_height_mm": "0.12"}},
+    {"name": "real_outline", "images": ["a", "c"],
+     "form": {"enable_outline": "true", "outline_width": "1", "enable_inner_outline": "true", "inner_outline_width": "0.5",
+              "separate_backing": "true", "enable_wipe_tower_auto_placement": "false"}},
 ]
 
 
@@ -417,7 +434,7 @@ def main() -> None:
 
     OUT.mkdir(parents=True, exist_ok=True)
     save_json(OUT / "cases.json", cases)
-    write_manifest(OUT, source="generated by calling Lumina-Layers ec3df716 with inputs made here",
+    write_manifest(OUT, source="generated by calling Lumina-Layers e31d78c8 with inputs made here",
                    license="AGPL-3.0-only")
 
 

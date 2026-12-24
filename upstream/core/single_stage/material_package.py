@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
+import re
 import shutil
 import tempfile
 import zipfile
+from contextlib import ExitStack
 from pathlib import Path, PureWindowsPath
 from typing import Any
 
@@ -32,7 +35,7 @@ _MATERIAL_PACKAGE_SCHEMA_VERSION = "2.0"
 
 _MATERIAL_LOCAL_ONLY_FILENAMES = frozenset({"usage_stats.json"})
 
-_MATERIAL_LOCAL_ONLY_DIRNAMES = frozenset({"_solver_cache"})
+_MATERIAL_LOCAL_ONLY_DIRNAMES = frozenset({"_solver_cache", ".history"})
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -162,19 +165,53 @@ def _material_content_hash_from_file_records(
     return f"sha256:{_sha256_bytes(chr(10).join(logical_lines).encode('utf-8'))}"
 
 
+_UNSET_PACKAGE_ID = object()
+
+
+def _validate_material_package_id(value: Any, *, field_name: str) -> str:
+    """Validate a raw material_id or revision_id without string/strip coercion."""
+    if not isinstance(value, str):
+        raise ValueError(f"Material bundle package {field_name} must be a string")
+    if (
+        not 1 <= len(value) <= 128
+        or ".." in value
+        or re.search(r"[/\\?\s\x00-\x1f\x7f-\x9f\ud800-\udfff]|\b(?:file|mailto|data):", value, re.I)
+    ):
+        raise ValueError(f"Material bundle package {field_name} is invalid")
+    return value
+
+
+def _validate_archive_explicit_ids(archive_payload: dict[str, Any]) -> None:
+    """Reject any explicit invalid material_id / revision_id key in material.json."""
+    for field_name in ("material_id", "revision_id"):
+        if field_name in archive_payload:
+            _validate_material_package_id(
+                archive_payload[field_name],
+                field_name=field_name,
+            )
+
+
 def _material_package_identity(
     *,
     relative_directory_name: str,
     material_name: str,
     content_hash: str,
-    existing_material_id: Any = None,
+    existing_material_id: Any = _UNSET_PACKAGE_ID,
+    existing_revision_id: Any = _UNSET_PACKAGE_ID,
 ) -> tuple[str, str]:
-    existing_id = str(existing_material_id or "").strip()
-    if existing_id:
-        material_id = existing_id
-    else:
+    if existing_material_id is _UNSET_PACKAGE_ID:
         material_seed = f"{relative_directory_name}\n{material_name}"
         material_id = f"mat_{_sha256_bytes(material_seed.encode('utf-8'))[:26]}"
+    else:
+        material_id = _validate_material_package_id(
+            existing_material_id,
+            field_name="material_id",
+        )
+    if existing_revision_id is not _UNSET_PACKAGE_ID:
+        _validate_material_package_id(
+            existing_revision_id,
+            field_name="revision_id",
+        )
     revision_id = f"rev_{content_hash.removeprefix('sha256:')[:26]}"
     return material_id, revision_id
 
@@ -207,17 +244,45 @@ def _display_payload_from_material_archive(
     return display
 
 
+def _capture_bundle_member(
+    file_path: Path,
+    zip_path: str,
+    archive: zipfile.ZipFile | None,
+    contents: bytes | None,
+) -> tuple[str, int]:
+    """Hash and count the very same chunks that go into the backup."""
+    digest = hashlib.sha256()
+    size = 0
+    with ExitStack() as stack:
+        source = stack.enter_context(file_path.open("rb") if contents is None else io.BytesIO(contents))
+        destination = None
+        if archive is not None:
+            info = zipfile.ZipInfo.from_file(file_path, zip_path)
+            info.compress_type = archive.compression
+            destination = stack.enter_context(archive.open(info, "w"))
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+            size += len(chunk)
+            if destination is not None:
+                destination.write(chunk)
+    return digest.hexdigest(), size
+
+
 def _build_material_bundle_package_manifest(
     *,
     target_root: Path,
     material_dir: Path,
+    archive: zipfile.ZipFile | None = None,
 ) -> tuple[dict[str, Any], list[tuple[Path, str]]]:
     relative_directory_name = material_files._relative_directory_name(target_root, material_dir)
     material_archive_path = material_dir / "material.json"
-    archive_payload = material_files._load_json_object(
-        material_archive_path,
-        "Saved material archive is not valid UTF-8 JSON",
-    )
+    try:
+        archive_contents = material_archive_path.read_bytes()
+        archive_payload = json.loads(archive_contents.decode("utf-8"))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise ValueError("Saved material archive is not valid UTF-8 JSON") from exc
+    if not isinstance(archive_payload, dict):
+        raise ValueError("Saved material archive is not valid UTF-8 JSON")
     stage_a_params_path = material_files._resolve_stage_a_params_path(material_dir, archive_payload)
     stage_a_relative_path = stage_a_params_path.relative_to(material_dir)
     file_records: list[dict[str, Any]] = []
@@ -234,12 +299,16 @@ def _build_material_bundle_package_manifest(
             .as_posix()
         )
         role = _material_bundle_file_role(material_relative_path, stage_a_relative_path)
+        sha256, size = _capture_bundle_member(
+            file_path, zip_path, archive,
+            archive_contents if file_path == material_archive_path else None,
+        )
         file_records.append(
             {
                 "path": zip_path,
                 "role": role,
-                "sha256": _sha256_file(file_path),
-                "bytes": int(file_path.stat().st_size),
+                "sha256": sha256,
+                "bytes": size,
                 "required": role in {"material_archive", "stage_a_parameters"},
             }
         )
@@ -250,6 +319,15 @@ def _build_material_bundle_package_manifest(
         raise FileNotFoundError(
             f"Saved material archive is missing required files: {relative_directory_name}"
         )
+    return bundle_package_manifest(relative_directory_name, archive_payload, file_records), files_to_write
+
+
+def bundle_package_manifest(
+    relative_directory_name: str,
+    archive_payload: dict[str, Any],
+    file_records: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Build the same v2 identity and checksums for full and solver-only bundles."""
     content_hash = _material_content_hash_from_file_records(file_records)
     display = _display_payload_from_material_archive(
         archive_payload,
@@ -259,29 +337,35 @@ def _build_material_bundle_package_manifest(
         relative_directory_name=relative_directory_name,
         material_name=display["material_name"],
         content_hash=content_hash,
-        existing_material_id=archive_payload.get("material_id"),
+        existing_material_id=(
+            archive_payload["material_id"]
+            if "material_id" in archive_payload
+            else _UNSET_PACKAGE_ID
+        ),
+        existing_revision_id=(
+            archive_payload["revision_id"]
+            if "revision_id" in archive_payload
+            else _UNSET_PACKAGE_ID
+        ),
     )
-    return (
-        {
-            "material_id": material_id,
-            "revision_id": revision_id,
-            "content_hash": content_hash,
-            "channel": "manual",
-            "visibility": "private",
-            "local_directory": relative_directory_name,
-            "display": display,
-            "files": file_records,
-            "compatibility": {
-                "min_app_version": "0.0.0",
-                "material_schema_version": str(
-                    archive_payload.get("schema_version")
-                    or archive_payload.get("material_schema_version")
-                    or "1"
-                ),
-            },
+    return {
+        "material_id": material_id,
+        "revision_id": revision_id,
+        "content_hash": content_hash,
+        "channel": "manual",
+        "visibility": "private",
+        "local_directory": relative_directory_name,
+        "display": display,
+        "files": file_records,
+        "compatibility": {
+            "min_app_version": "0.0.0",
+            "material_schema_version": str(
+                archive_payload.get("schema_version")
+                or archive_payload.get("material_schema_version")
+                or "1"
+            ),
         },
-        files_to_write,
-    )
+    }
 
 
 def _safe_extract_material_zip(zip_path: str, dest_dir: Path) -> Path:
@@ -402,10 +486,14 @@ def _verify_material_bundle_package(
     extracted_root: Path,
     package: dict[str, Any],
 ) -> None:
-    material_id = str(package.get("material_id") or "")
-    revision_id = str(package.get("revision_id") or "")
-    if not material_id or not revision_id:
-        raise ValueError("Material bundle package is missing material_id or revision_id")
+    material_id = _validate_material_package_id(
+        package.get("material_id"),
+        field_name="material_id",
+    )
+    revision_id = _validate_material_package_id(
+        package.get("revision_id"),
+        field_name="revision_id",
+    )
     files = package.get("files")
     if not isinstance(files, list) or not files:
         raise ValueError(f"Material bundle package {material_id} is missing files")
@@ -455,6 +543,7 @@ def _verify_material_bundle_package(
         material_archive_file_path,
         "Material bundle material archive is not valid UTF-8 JSON",
     )
+    _validate_archive_explicit_ids(archive_payload)
     expected_stage_a_path = material_dir_relative / (
         material_files._resolve_stage_a_params_path(
             material_archive_file_path.parent,
@@ -535,24 +624,39 @@ def validate_material_bundle_archive(*, archive_path: str) -> dict[str, Any]:
 def _local_material_content_hash(
     material_dir: Path,
     archive_payload: dict[str, Any],
+    *,
+    archive_bytes: bytes | None = None,
+    stage_a_bytes: bytes | None = None,
+    stage_a_path: Path | None = None,
 ) -> str | None:
     archive_path = material_dir / "material.json"
-    try:
-        stage_a_path = material_files._resolve_stage_a_params_path(material_dir, archive_payload)
-    except ValueError:
-        return None
-    if not archive_path.is_file() or not stage_a_path.is_file():
-        return None
+    if stage_a_path is None:
+        try:
+            stage_a_path = material_files._resolve_stage_a_params_path(material_dir, archive_payload)
+        except ValueError:
+            return None
+    if archive_bytes is None:
+        if not archive_path.is_file():
+            return None
+        archive_sha = _sha256_file(archive_path)
+    else:
+        archive_sha = _sha256_bytes(archive_bytes)
+    if stage_a_bytes is None:
+        if not stage_a_path.is_file():
+            return None
+        stage_a_sha = _sha256_file(stage_a_path)
+    else:
+        stage_a_sha = _sha256_bytes(stage_a_bytes)
     file_records = [
         {
             "path": archive_path.name,
             "role": "material_archive",
-            "sha256": _sha256_file(archive_path),
+            "sha256": archive_sha,
         },
         {
             "path": stage_a_path.name,
             "role": "stage_a_parameters",
-            "sha256": _sha256_file(stage_a_path),
+            "sha256": stage_a_sha,
         },
     ]
     return _material_content_hash_from_file_records(file_records)

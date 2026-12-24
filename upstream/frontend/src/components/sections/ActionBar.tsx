@@ -2,8 +2,10 @@ import { useMemo, useState, useRef, useEffect } from "react"
 import { buildLayerImagesSourceKey, CONVERTER_ERROR_KEYS, resolveConverterSourceSelection, useConverterStore } from "../../stores/converter"
 import Button from "../ui/Button"
 import Checkbox from "../ui/Checkbox"
+import CloseButton from "../ui/CloseButton"
 import { useSettingsStore } from "../../stores/settingsStore"
 import { supportsExternalSpool } from "../../stores/converter/nativeMaterialSelection"
+import { exportsSeparateBackingProject } from "../../stores/converter/sources"
 import { cardDividerClass } from "../ui/panelPrimitives"
 import BatchResultSummary from "../ui/BatchResultSummary"
 import LayerMaskViewerDialog from "../ui/LayerMaskViewerDialog"
@@ -13,6 +15,7 @@ import { StatusBanner } from "../ui/panelPrimitives"
 import { useI18n } from "../../i18n/context"
 import { useProjectExportStore } from "../../project/generationExport"
 import { useWorkspaceMode } from "../../hooks/useWorkspaceMode"
+import { formatCoatingAlignmentWarning } from "../../constants/coating"
 
 const EMPTY_LAYER_IMAGES: { layer_index: number; name: string; url: string }[] = []
 
@@ -22,6 +25,7 @@ export default function ActionBar() {
   const embedProject = useProjectExportStore((state) => state.embed)
   const [zoomedLayerIdx, setZoomedLayerIdx] = useState<number | null>(null)
   const fetchedLayerSourceRef = useRef<string | null>(null)
+  const recoveringLayers = useRef<{ source: string; urls: Set<string> } | null>(null)
 
   const imageFile = useConverterStore((s) => s.imageFile)
   const lut_name = useConverterStore((s) => s.lut_name)
@@ -45,6 +49,8 @@ export default function ActionBar() {
   const contentCommitStatus = useConverterStore((s) => s.contentCommitStatus)
   const reconcileUnknownContentCommit = useConverterStore((s) => s.reconcileUnknownContentCommit)
   const error = useConverterStore((s) => s.error)
+  const errorMeta = useConverterStore((s) => s.errorMeta)
+  const setError = useConverterStore((s) => s.setError)
   const previewImageUrl = useConverterStore((s) => s.previewImageUrl)
   const previewBaseImageUrl = useConverterStore((s) => s.previewBaseImageUrl)
   const puzzleOverlayUrl = useConverterStore((s) => s.puzzleOverlayUrl)
@@ -58,8 +64,8 @@ export default function ActionBar() {
   const submitFullPipeline = useConverterStore((s) => s.submitFullPipeline)
   const threemfDiskPath = useConverterStore((s) => s.threemfDiskPath)
   const downloadUrl = useConverterStore((s) => s.downloadUrl)
-  const backingOutput = useConverterStore((s) => s.backingOutput)
-  const separatedBacking = useConverterStore((s) => s.separate_backing)
+  const downloadFormat = useConverterStore((s) => s.downloadFormat)
+  const separateBackingProject = useConverterStore(exportsSeparateBackingProject)
   const generateWarnings = useConverterStore((s) => s.generateWarnings)
   const sessionId = useConverterStore((s) => s.sessionId)
   const largeFormatEnabled = useConverterStore((s) => s.largeFormatEnabled)
@@ -76,6 +82,8 @@ export default function ActionBar() {
   const layerImages = useConverterStore((s) => s.layerImages)
   const layerImagesSourceKey = useConverterStore((s) => s.layerImagesSourceKey)
   const layerImagesCurrentKey = useConverterStore(buildLayerImagesSourceKey)
+  const expiredLayerSource = useConverterStore((s) => s.layerImagesExpiredSourceKey)
+  const layerSessionExpired = !!layerImagesCurrentKey && expiredLayerSource === layerImagesCurrentKey
   const sourceSelection = useMemo(
     () =>
       resolveConverterSourceSelection({
@@ -147,6 +155,11 @@ export default function ActionBar() {
   const activeLayerImages =
     layerImagesSourceKey === layerImagesCurrentKey ? layerImages : EMPTY_LAYER_IMAGES
   const hasPreview = !!previewDisplayUrl && !!sessionId
+  const recoverLayerImage = () => {
+    if (!layerImagesCurrentKey || layerImagesLoading || recoveringLayers.current?.source === layerImagesCurrentKey) return
+    recoveringLayers.current = { source: layerImagesCurrentKey, urls: new Set(activeLayerImages.map(layer => layer.url)) }
+    void fetchLayerImages(layerImagesCurrentKey)
+  }
 
   useEffect(() => {
     if (!sessionId) {
@@ -158,6 +171,7 @@ export default function ActionBar() {
       !hasPreview ||
       isLoading ||
       !layerImagesCurrentKey ||
+      layerSessionExpired ||
       layerImagesLoading ||
       activeLayerImages.length > 0
     ) {
@@ -176,6 +190,7 @@ export default function ActionBar() {
     hasPreview,
     isLoading,
     layerImagesCurrentKey,
+    layerSessionExpired,
     layerImagesLoading,
     sessionId,
   ])
@@ -300,9 +315,40 @@ export default function ActionBar() {
         </>
       )}
 
-      {error && error !== CONVERTER_ERROR_KEYS.batchCustomTemplateUnsupported && (
-        <div className="text-xs text-red-500 dark:text-red-400">{t(error)}</div>
-      )}
+      {error &&
+        error !== CONVERTER_ERROR_KEYS.batchCustomTemplateUnsupported &&
+        !(layerSessionExpired && errorMeta?.statusCode === 404 && !errorMeta?.code) && (
+          <StatusBanner
+            tone={errorMeta?.action === "rerun_preview" ? "warning" : "error"}
+            role={errorMeta?.action === "rerun_preview" ? "status" : "alert"}
+            data-testid="converter-diagnostic-banner"
+            action={
+              <CloseButton
+                label={t("action_dismiss_diagnostic")}
+                onClick={() => setError(null)}
+                disabled={isLoading || isGenerating || batchLoading}
+                data-testid="converter-diagnostic-dismiss"
+              />
+            }
+          >
+            <div className="flex min-w-0 w-full flex-col items-start gap-2">
+              <p className="min-w-0 w-full break-words [overflow-wrap:anywhere] text-[13px] leading-5">
+                {t(error)}
+              </p>
+              {!batchMode && errorMeta?.action === "rerun_preview" && (
+                <Button
+                  label={t("action_rerun_preview")}
+                  variant="secondary"
+                  size="sm"
+                  onClick={submitPreview}
+                  disabled={!canSubmit || isLoading || isGenerating || replacePreviewLoading}
+                  loading={isLoading}
+                  data-testid="converter-diagnostic-rerun"
+                />
+              )}
+            </div>
+          </StatusBanner>
+        )}
 
       <BedSizeSelector />
 
@@ -311,10 +357,17 @@ export default function ActionBar() {
         layers={activeLayerImages}
         activeIndex={zoomedLayerIdx}
         onChangeIndex={setZoomedLayerIdx}
+        opticalLayers
+        onImageError={recoverLayerImage}
         onClose={() => setZoomedLayerIdx(null)}
         isCompact={workspace.isCompact}
       />
 
+      {layerSessionExpired && !(error && errorMeta?.action === "rerun_preview") && (
+        <div role="status" className="text-sm text-[var(--surface-text-muted)]">
+          {t("action_layer_session_expired")}
+        </div>
+      )}
       {activeLayerImages.length > 0 && (
         <div className="flex flex-col gap-3">
           <div className={cardDividerClass} aria-hidden="true" />
@@ -333,7 +386,14 @@ export default function ActionBar() {
                 <div className="relative w-full overflow-hidden rounded-lg border border-slate-200/70 dark:border-slate-700/70">
                   <img
                     src={layer.url}
-                    alt={`${t("action_layer_nth")}${idx + 1}${t("action_layer_unit")}`}
+                    onError={recoverLayerImage}
+                    onLoad={() => {
+                      const pending = recoveringLayers.current
+                      if (pending?.source === layerImagesCurrentKey && !pending.urls.has(layer.url)) {
+                        recoveringLayers.current = null
+                      }
+                    }}
+                    alt={t("action_optical_layer_number").replace("{layer}", String(idx + 1))}
                     className="w-full transition-transform group-hover:scale-105"
                     draggable={false}
                   />
@@ -344,7 +404,7 @@ export default function ActionBar() {
                   </div>
                 </div>
                 <span className="text-[11px] text-slate-600 dark:text-slate-400">
-                  {t("action_layer_nth")}{idx + 1}{t("action_layer_unit")}
+                  {t("action_optical_layer_number").replace("{layer}", String(idx + 1))}
                 </span>
               </div>
             ))}
@@ -352,7 +412,8 @@ export default function ActionBar() {
         </div>
       )}
 
-      {downloadUrl &&
+      {!batchMode &&
+        downloadUrl &&
         generateWarnings.includes("wipe_tower_manual_adjustment_required") && (
           <StatusBanner
             tone="warning"
@@ -361,6 +422,30 @@ export default function ActionBar() {
             {t("wipe_tower_manual_adjustment_warning")}
           </StatusBanner>
         )}
+
+      {!batchMode &&
+        downloadUrl &&
+        generateWarnings.includes("anycubic_save_copy_fine_layer_notice") && (
+          <StatusBanner tone="info">{t("anycubic_save_copy_fine_layer_notice")}</StatusBanner>
+        )}
+
+      {!batchMode &&
+        downloadUrl &&
+        generateWarnings
+          .map((warning) => ({
+            warning,
+            message: formatCoatingAlignmentWarning(warning, t),
+          }))
+          .filter((item): item is { warning: string; message: string } => item.message !== null)
+          .map(({ warning, message }) => (
+            <StatusBanner
+              key={warning}
+              tone="warning"
+              title={t("coating_stepped_roof_alignment_warning_title")}
+            >
+              {message}
+            </StatusBanner>
+          ))}
 
       <div data-tutorial="print-output">
         <Checkbox
@@ -375,14 +460,16 @@ export default function ActionBar() {
           downloadUrl={downloadUrl}
           generationPending={batchMode ? batchLoading : isGenerating}
           canSubmit={!nativeMaterialSelectionLoading && (batchMode ? canBatchSubmit && !batchLoading : canSubmitSlicerOutput && !isLoading && !replacePreviewLoading && contentCommitStatus !== "unknown")}
-          largeFormat={batchMode ? false : largeFormatEnabled || (separatedBacking && backingOutput === "separate_project")}
-          onAutoGenerate={async () => {
+          largeFormat={downloadUrl && downloadFormat
+            ? downloadFormat === "zip"
+            : !batchMode && (largeFormatEnabled || separateBackingProject)}
+          onAutoGenerate={async (onGenerated) => {
             if (batchMode) {
-              await submitBatch()
+              await submitBatch(onGenerated)
               const state = useConverterStore.getState()
               return state.downloadUrl ?? state.threemfDiskPath ?? null
             }
-            await submitFullPipeline()
+            await submitFullPipeline(onGenerated)
             const state = useConverterStore.getState()
             return state.downloadUrl ?? state.threemfDiskPath ?? null
           }}

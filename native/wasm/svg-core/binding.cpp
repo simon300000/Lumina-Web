@@ -19,6 +19,7 @@
 #include <new>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 #define API extern "C" EMSCRIPTEN_KEEPALIVE
@@ -143,6 +144,59 @@ uint32_t* put(uint32_t* out, const std::vector<T>& values) {
 
 using ResultHandle = std::shared_ptr<NativeResult>;
 
+// A recording with its commands as flat arrays. Each command has COMMAND_SCALARS numbers; the offset
+// tables hold count + 1 entries. Kinds, verbs, caps and joins are the enum values of lunasvg.h.
+struct Recording {
+    lumina_svg_core::RecorderResult result;
+    std::vector<double> scalars;
+    std::vector<uint32_t> verb_offsets{0}, point_offsets{0}, dash_offsets{0}, potential_offsets{0}, kind_offsets{0};
+    std::vector<uint8_t> verbs, potentials;
+    std::vector<double> points, dashes;
+    std::string source_kinds;
+
+    explicit Recording(lumina_svg_core::RecorderResult&& value) : result(std::move(value)) {
+        for (const auto& c : result.commands) {
+            const auto& t = c.transform;
+            // Order shared with svg_core.ts.
+            for (double v : {
+                     static_cast<double>(c.kind), t.a, t.b, t.c, t.d, t.e, t.f,
+                     static_cast<double>(c.rgba[0]), static_cast<double>(c.rgba[1]),
+                     static_cast<double>(c.rgba[2]), static_cast<double>(c.rgba[3]),
+                     static_cast<double>(c.fill_rule), c.stroke.width, c.stroke.miter_limit,
+                     c.stroke.dash_offset, static_cast<double>(c.stroke.line_cap),
+                     static_cast<double>(c.stroke.line_join), c.has_partial_alpha ? 1.0 : 0.0,
+                     c.paint_opacity, c.non_scaling_stroke ? 1.0 : 0.0, c.group_opacity,
+                     static_cast<double>(c.source_index),
+                     static_cast<double>(c.relative_path_operation_count),
+                     static_cast<double>(c.transform_operation_count), c.path_input_precision_error,
+                     c.path_input_precision_error_x, c.path_input_precision_error_y,
+                     c.path_lowering_precision_error, c.path_coordinates_exact ? 1.0 : 0.0,
+                     c.transform_coordinates_exact ? 1.0 : 0.0, c.source_fill_area_upper_bound,
+                     c.source_has_lowered_curve ? 1.0 : 0.0,
+                     c.stroke_direction_input_ambiguous ? 1.0 : 0.0,
+                     c.isolated_stroke_direction_input_ambiguous ? 1.0 : 0.0,
+                     c.transform_linear_precision_error, c.transform_translation_precision_error})
+                scalars.push_back(v);
+            for (auto verb : c.path_verbs) verbs.push_back(static_cast<uint8_t>(verb));
+            for (const auto& point : c.path_points) {
+                points.push_back(point.x);
+                points.push_back(point.y);
+            }
+            dashes.insert(dashes.end(), c.stroke.dash_array.begin(), c.stroke.dash_array.end());
+            potentials.insert(potentials.end(), c.source_subpath_area_potential.begin(),
+                              c.source_subpath_area_potential.end());
+            source_kinds += c.source_kind;
+            verb_offsets.push_back(static_cast<uint32_t>(verbs.size()));
+            point_offsets.push_back(static_cast<uint32_t>(points.size() / 2));
+            dash_offsets.push_back(static_cast<uint32_t>(dashes.size()));
+            potential_offsets.push_back(static_cast<uint32_t>(potentials.size()));
+            kind_offsets.push_back(static_cast<uint32_t>(source_kinds.size()));
+        }
+        // Only the arrays are read from now on.
+        std::vector<lunasvg::PaintCommand>().swap(result.commands);
+    }
+};
+
 }  // namespace
 
 API int lsc_error_kind() { return error_kind; }
@@ -223,6 +277,42 @@ API void lsc_unprintable_arrays(const ResultHandle* handle, uint32_t* out) {
     out = put(out, f.source_indices);
     out = put(out, f.source_kinds);
     put(out, f.subpath_indices);
+}
+
+// record_paint_commands and record_paint_commands_svg: both read the same bytes in C++.
+API Recording* lsc_record(const char* svg, uint32_t size) {
+    return guarded([&] {
+        return new Recording(lumina_svg_core::recordPaintCommandsSvg(std::string(svg, size)));
+    });
+}
+
+API void lsc_recording_free(Recording* recording) { delete recording; }
+API const char* lsc_recording_status(const Recording* r) { return r->result.status.c_str(); }
+API const char* lsc_recording_reason(const Recording* r) { return r->result.reason_code.c_str(); }
+
+// Schema version, bounds, viewport, image-vectorizer origin, non-scaling stroke.
+API void lsc_recording_scalars(const Recording* recording, double* out) {
+    const auto& r = recording->result;
+    for (double value : {static_cast<double>(r.schema_version), double(r.bounds.x), double(r.bounds.y),
+                         double(r.bounds.w), double(r.bounds.h), double(r.viewport.x),
+                         double(r.viewport.y), double(r.viewport.w), double(r.viewport.h),
+                         r.image_vectorizer_origin ? 1.0 : 0.0, r.has_non_scaling_stroke ? 1.0 : 0.0})
+        *out++ = value;
+}
+
+API void lsc_recording_arrays(const Recording* r, uint32_t* out) {
+    out = put(out, r->scalars);
+    out = put(out, r->verb_offsets);
+    out = put(out, r->verbs);
+    out = put(out, r->point_offsets);
+    out = put(out, r->points);
+    out = put(out, r->dash_offsets);
+    out = put(out, r->dashes);
+    out = put(out, r->potential_offsets);
+    out = put(out, r->potentials);
+    out = put(out, r->kind_offsets);
+    *out++ = static_cast<uint32_t>(reinterpret_cast<std::uintptr_t>(r->source_kinds.data()));
+    *out++ = static_cast<uint32_t>(r->source_kinds.size());
 }
 
 API PolygonTable* lsc_project_regions(const uint32_t* region_offsets, uint32_t region_count,

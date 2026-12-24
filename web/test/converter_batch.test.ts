@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// POST /api/convert/batch (api/routers/converter/generate.py lines 4445-5453) and the batch item task
+// POST /api/convert/batch (api/routers/converter/generate.py) and the batch item task
 // (worker_batch_convert_item), compared with the original.
 // Reference: tools/oracle/gen_converter_batch.py. Rules (fixed before the Web results were seen):
 // * status codes and error details are equal; 422 validation bodies keep type, loc and msg;
@@ -13,24 +13,23 @@
 //   source_filename → "<imageN>"; the preview GLB present with the same bytes;
 // * registered downloads: same filename, TTL, lifecycle, public flag and owner kind (registry session id before
 //   ":"). 3MF packages: same entries in the same order; PNG entries by decoded pixels; every other entry as text
-//   after masking. Masked: the temporary upload names of item N (basename and stem) → <imageN>; generation
-//   times in the single-model 3MF names (_YYYYMMDD_HHMMSS.3mf → _<date>_<time>.3mf); UUIDs
-//   (→ <uuidN> in order of first appearance); ZIP entry date/time fields (not compared). Geometry is thus equal
+//   after masking. Masked: the temporary upload names of item N (basename and stem) → <imageN>; the
+//   3MF name of each part (`source_file` in Metadata/model_settings.config: "model-<random>.3mf" in Python, the
+//   model name and time here; slicers only show it); the Title (a
+//   temporary name) and dates of a model; UUIDs (→ <uuidN> in order of first appearance); ZIP entry date/time fields (not compared). Geometry is thus equal
 //   value by value. GLB previews: same bytes.
 // The original route writes only a merged 3MF (and registers the single 3MFs when merging fails); there is no
 // ZIP output. The real cases run the whole conversion, footprint reading and merge on both sides with
 // tests/fixtures/common/luts/rybw4.npy and the original native material selection.
 // Added after the Web results were seen: in model names ("<name>_Lumina_") the stem without core.naming's
 // temporary prefix is masked as well (same rule as the temporary names above).
-// Known differences: the preview GLB bytes in three cases (KNOWN_DIFFERENCES below, checked by a separate test).
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { isDeepStrictEqual } from "node:util";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
 import { fileRegistry, workerPool } from "../src/api/dependencies";
 import { BrokenProcessPool } from "../src/engine/compute_client";
-import { ValueError } from "../src/engine/errors";
+import { MemoryError, OSError, ValueError } from "../src/engine/errors";
 import type { FormEntry, HttpResponse } from "../src/engine/http";
 import { getEngineId, openFileWriter, readFileBytes } from "../src/engine/storage";
 import { decodePng } from "../src/lib/pillow_cover_ops";
@@ -40,7 +39,8 @@ import { LUTManager } from "../src/utils/lut_manager";
 import { installMachineRegistry } from "./support/threemf_package";
 
 type Json = any;
-const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-batch/cases.json", import.meta.url), "utf8"));
+const cases = JSON.parse(
+  readFileSync(new URL("../../tests/fixtures/converter-batch/cases.json", import.meta.url), "utf8"));
 const lutBytes = new Uint8Array(readFileSync(new URL(`../../tests/fixtures/${cases.inputs.lut}`, import.meta.url)));
 const hexBytes = (hex: string) => Uint8Array.from(hex.match(/../g) ?? [], (byte) => Number.parseInt(byte, 16));
 const IMAGES: Record<string, Uint8Array> = Object.fromEntries(
@@ -71,6 +71,8 @@ function fakeLuts() {
 function workerError(spec: Json): Error {
   if (spec.raise === "ValueError") return new ValueError(spec.message);
   if (spec.raise === "BrokenProcessPool") return new BrokenProcessPool();
+  if (spec.raise === "MemoryError") return new MemoryError(spec.message);
+  if (spec.raise === "OSError") return new OSError(5, "io");
   throw new Error(`unknown worker error ${spec.raise}`);
 }
 
@@ -178,7 +180,8 @@ function describePng(data: Uint8Array): Json {
 }
 
 const UUID_RE = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g;
-const TIME_RE = /_\d{8}_\d{6}\.3mf/g;
+const SOURCE_RE = /(key="source_file" value=")[^"]*"/g;
+const TITLE_RE = /(<metadata name="(?:Title|CreationDate|ModificationDate)">)[^<]*/g;
 
 async function describePackage(data: Uint8Array, pairs: [string, string][]): Promise<Json[]> {
   const uuids = new Map<string, string>();
@@ -190,8 +193,9 @@ async function describePackage(data: Uint8Array, pairs: [string, string][]): Pro
       entries.push({ name: info.name, png: describePng(content) });
       continue;
     }
-    const text = maskText(new TextDecoder("utf-8", { fatal: true }).decode(content), pairs)
-      .replace(TIME_RE, "_<date>_<time>.3mf").replace(UUID_RE, (found) => {
+    const text = maskText(
+      new TextDecoder("utf-8", { fatal: true }).decode(content).replace(TITLE_RE, "$1<masked>")
+        .replace(SOURCE_RE, "$1<source>\""), pairs).replace(UUID_RE, (found) => {
       const lower = found.toLowerCase();
       if (!uuids.has(lower)) uuids.set(lower, `<uuid${uuids.size}>`);
       return uuids.get(lower)!;
@@ -294,36 +298,9 @@ afterEach(() => {
 
 // ---------------------------------------------------------------- comparison
 
-/**
- * Known differences (added after the Web results were seen): the bytes of the preview GLB (worker_results[].glb
- * and the registered preview downloads' glb) differ in the cases below. The GLB comes from the shared raster
- * pipeline (batch_preview), not from this port; the oracle environment builds it with the rasterio kernel and the
- * Web with shapely_v1, and with LUMINA_GLB_KERNEL=v1 the original still differs, so the cause is not found yet.
- * Everything else in these cases, the 3MF packages included, is still compared strictly.
- */
-const KNOWN_DIFFERENCES = new Set<string>(["merge_unavailable", "partial_failure", "real_three"]);
 const KEYS = ["status", "response", "lut_calls", "worker_calls", "worker_results", "downloads"];
 
 const plain = (value: unknown): Json => JSON.parse(JSON.stringify(value ?? null));
-function withoutGlb(key: string, value: Json): Json {
-  if (key === "worker_results" && Array.isArray(value)) return value.map(({ glb: _glb, ...rest }) => rest);
-  if (key === "downloads" && value) {
-    return Object.fromEntries(Object.entries(value).map(([name, info]: [string, Json]) => {
-      const { glb: _glb, ...rest } = info;
-      return [name, rest];
-    }));
-  }
-  return value;
-}
-const glbParts = (record: Json) => plain({ results: record.worker_results, downloads: record.downloads });
-function glbOnly(record: Json): Json {
-  const parts = glbParts(record);
-  return {
-    results: (parts.results ?? []).map((item: Json) => item.glb ?? null),
-    downloads: Object.fromEntries(Object.entries(parts.downloads ?? {}).map(([name, info]: [string, Json]) => [name, info.glb ?? null])),
-  };
-}
-
 describe("compared with the original", () => {
   for (const c of cases.cases as Json[]) {
     test(`batch ${c.name}`, async () => {
@@ -331,30 +308,8 @@ describe("compared with the original", () => {
       fakePool();
       const actual = await run(c);
       for (const key of KEYS) {
-        expect.soft(withoutGlb(key, plain(actual[key])), key).toEqual(withoutGlb(key, plain(c[key])));
+        expect.soft(plain(actual[key]), key).toEqual(plain(c[key]));
       }
-      if (!KNOWN_DIFFERENCES.has(c.name)) expect.soft(glbOnly(actual), "preview GLB").toEqual(glbOnly(c));
-    }, 300_000);
-  }
-  for (const name of KNOWN_DIFFERENCES) {
-    test.skip(`known differences: preview GLB bytes of batch ${name}`, async () => {
-      const c = (cases.cases as Json[]).find((item) => item.name === name);
-      fakeLuts();
-      fakePool();
-      expect(glbOnly(await run(c))).toEqual(glbOnly(c));
     }, 300_000);
   }
 });
-
-test("the known differences are exactly the listed ones", async () => {
-  const found = new Set<string>();
-  for (const c of cases.cases as Json[]) {
-    if (!JSON.stringify(c).includes("\"glb\"")) continue;
-    fakeLuts();
-    fakePool();
-    const actual = await run(c);
-    if (!isDeepStrictEqual(glbOnly(actual), glbOnly(c))) found.add(c.name);
-    vi.restoreAllMocks();
-  }
-  expect([...found].sort()).toEqual([...KNOWN_DIFFERENCES].sort());
-}, 900_000);

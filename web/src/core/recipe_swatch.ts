@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/recipe_swatch.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/recipe_swatch.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Recipe Swatch 3MF Generator: one coloured swatch block per recipe, laid out in a grid with white grid lines

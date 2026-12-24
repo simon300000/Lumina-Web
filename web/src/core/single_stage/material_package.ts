@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/single_stage/material_package.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/single_stage/material_package.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Archives are extracted to a `MaterialTree` in memory, after the size limits have been checked. The
@@ -15,6 +15,7 @@ import {
   compareCodePoints,
   deepcopyJson,
   get,
+  hasKey,
   isDict,
   pyBool,
   pyInt,
@@ -34,7 +35,7 @@ export const MATERIAL_BUNDLE_MANIFEST_FILENAME = "lumina_material_bundle.json";
 export const MATERIAL_PACKAGE_SCHEMA_VERSION = "2.0";
 
 const MATERIAL_LOCAL_ONLY_FILENAMES = new Set(["usage_stats.json"]);
-const MATERIAL_LOCAL_ONLY_DIRNAMES = new Set(["_solver_cache"]);
+const MATERIAL_LOCAL_ONLY_DIRNAMES = new Set(["_solver_cache", ".history"]);
 
 type Bytes = Uint8Array<ArrayBuffer>;
 
@@ -43,7 +44,7 @@ export function materialPackageMaxArchiveBytes(): number {
   return MATERIAL_PACKAGE_MAX_ARCHIVE_BYTES;
 }
 
-function validateMaterialZipResourceLimits(archive: ZipReader, archivePath: string): void {
+export function validateMaterialZipResourceLimits(archive: ZipReader, archivePath: string): void {
   if (archive.entries.length > MATERIAL_PACKAGE_MAX_ZIP_ENTRIES) {
     throw new ValueError(
       `Material package ZIP has too many entries: ${archive.entries.length} > ${MATERIAL_PACKAGE_MAX_ZIP_ENTRIES}`,
@@ -70,7 +71,7 @@ function isLocalOnlyMaterialFile(relativePath: string): boolean {
     relativePath.split("/").some((part) => MATERIAL_LOCAL_ONLY_DIRNAMES.has(part));
 }
 
-function materialBundleFileRole(relativePath: string, stageARelativePath: string): string {
+export function materialBundleFileRole(relativePath: string, stageARelativePath: string): string {
   if (relativePath === "material.json") return "material_archive";
   if (relativePath === stageARelativePath) return "stage_a_parameters";
   return "sidecar";
@@ -93,14 +94,42 @@ export async function materialContentHashFromFileRecords(fileRecords: Dict[]): P
   return `sha256:${await sha256Text(lines.join("\n"))}`;
 }
 
+// `\s` and `\b` as in Python. With its IGNORECASE, "i" also matches "\u0130" and "\u0131".
+const INVALID_PACKAGE_ID = new RegExp(
+  "[/\\\\?\\x00-\\x20\\x7f-\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ud800-\\udfff]" +
+  "|(?<![\\p{L}\\p{N}_])(?:f[i\\u0130\\u0131]le|ma[i\\u0130\\u0131]lto|data):",
+  "iu",
+);
+
+/** Check a `material_id` or `revision_id` and return it unchanged. Other types are not converted to text. */
+export function validateMaterialPackageId(value: unknown, fieldName: string): string {
+  if (typeof value !== "string") {
+    throw new ValueError(`Material bundle package ${fieldName} must be a string`);
+  }
+  const length = [...value].length;
+  if (length < 1 || length > 128 || value.includes("..") || INVALID_PACKAGE_ID.test(value)) {
+    throw new ValueError(`Material bundle package ${fieldName} is invalid`);
+  }
+  return value;
+}
+
+/** Reject invalid IDs that `material.json` contains explicitly. Missing IDs are allowed, but not null. */
+export function validateArchiveExplicitIds(archivePayload: Dict): void {
+  for (const fieldName of ["material_id", "revision_id"]) {
+    if (hasKey(archivePayload, fieldName)) validateMaterialPackageId(archivePayload[fieldName], fieldName);
+  }
+}
+
 async function materialPackageIdentity(
   relativeDirectoryName: string,
   materialName: string,
   contentHash: string,
-  existingMaterialId: unknown,
+  archivePayload: Dict,
 ): Promise<[materialId: string, revisionId: string]> {
-  const materialId = pyStrip(strOr(existingMaterialId)) ||
-    `mat_${(await sha256Text(`${relativeDirectoryName}\n${materialName}`)).slice(0, 26)}`;
+  validateArchiveExplicitIds(archivePayload);
+  const materialId = hasKey(archivePayload, "material_id")
+    ? archivePayload.material_id as string
+    : `mat_${(await sha256Text(`${relativeDirectoryName}\n${materialName}`)).slice(0, 26)}`;
   return [materialId, `rev_${contentHash.replace(/^sha256:/, "").slice(0, 26)}`];
 }
 
@@ -164,34 +193,40 @@ export async function buildMaterialBundlePackageManifest(
   if (!roles.has("material_archive") || !roles.has("stage_a_parameters")) {
     throw new FileNotFoundError(`Saved material archive is missing required files: ${relativeDirectoryName}`);
   }
+  return [await bundlePackageManifest(relativeDirectoryName, archivePayload, fileRecords), filesToWrite];
+}
+
+/** Build the v2 identity and checksums. Complete packages and packages with only the solver's inputs use it. */
+export async function bundlePackageManifest(
+  relativeDirectoryName: string,
+  archivePayload: Dict,
+  fileRecords: Dict[],
+): Promise<Dict> {
   const contentHash = await materialContentHashFromFileRecords(fileRecords);
   const display = displayPayloadFromMaterialArchive(archivePayload, relativeDirectoryName);
   const [materialId, revisionId] = await materialPackageIdentity(
     relativeDirectoryName,
     display.material_name as string,
     contentHash,
-    get(archivePayload, "material_id"),
+    archivePayload,
   );
   const schemaVersion = get(archivePayload, "schema_version");
-  return [
-    {
-      material_id: materialId,
-      revision_id: revisionId,
-      content_hash: contentHash,
-      channel: "manual",
-      visibility: "private",
-      local_directory: relativeDirectoryName,
-      display,
-      files: fileRecords,
-      compatibility: {
-        min_app_version: "0.0.0",
-        material_schema_version: pyBool(schemaVersion)
-          ? pyStr(schemaVersion)
-          : strOr(get(archivePayload, "material_schema_version"), "1"),
-      },
+  return {
+    material_id: materialId,
+    revision_id: revisionId,
+    content_hash: contentHash,
+    channel: "manual",
+    visibility: "private",
+    local_directory: relativeDirectoryName,
+    display,
+    files: fileRecords,
+    compatibility: {
+      min_app_version: "0.0.0",
+      material_schema_version: pyBool(schemaVersion)
+        ? pyStr(schemaVersion)
+        : strOr(get(archivePayload, "material_schema_version"), "1"),
     },
-    filesToWrite,
-  ];
+  };
 }
 
 /** `PureWindowsPath(path).anchor` is not empty. It has a root or a drive, including UNC paths. */
@@ -313,11 +348,8 @@ export async function verifyMaterialBundlePackage(
   extractedRoot: string,
   packageManifest: Dict,
 ): Promise<void> {
-  const materialId = strOr(get(packageManifest, "material_id"));
-  const revisionId = strOr(get(packageManifest, "revision_id"));
-  if (!materialId || !revisionId) {
-    throw new ValueError("Material bundle package is missing material_id or revision_id");
-  }
+  const materialId = validateMaterialPackageId(get(packageManifest, "material_id"), "material_id");
+  validateMaterialPackageId(get(packageManifest, "revision_id"), "revision_id");
   const files: unknown = get(packageManifest, "files");
   if (!Array.isArray(files) || files.length === 0) {
     throw new ValueError(`Material bundle package ${materialId} is missing files`);
@@ -364,6 +396,7 @@ export async function verifyMaterialBundlePackage(
     archiveFile,
     "Material bundle material archive is not valid UTF-8 JSON",
   );
+  validateArchiveExplicitIds(archivePayload);
   const expectedStageAPath = materialFiles.resolveStageAParamsPath(materialDir, archivePayload);
   if (requiredRolePaths.get("stage_a_parameters") !== expectedStageAPath) {
     throw new ValueError(
@@ -416,26 +449,36 @@ export async function localMaterialContentHash(
   tree: MaterialTree,
   materialDir: string,
   archivePayload: Dict,
+  /** Contents that were already read, and the Stage A path they belong to. */
+  options: {
+    archiveBytes?: Uint8Array<ArrayBuffer>;
+    stageABytes?: Uint8Array<ArrayBuffer>;
+    stageAPath?: string;
+  } = {},
 ): Promise<string | null> {
+  const { archiveBytes, stageABytes } = options;
   const archivePath = joinPath(materialDir, "material.json");
-  let stageAPath: string;
-  try {
-    stageAPath = materialFiles.resolveStageAParamsPath(materialDir, archivePayload);
-  } catch (error) {
-    if (error instanceof ValueError) return null;
-    throw error;
+  let { stageAPath } = options;
+  if (stageAPath === undefined) {
+    try {
+      stageAPath = materialFiles.resolveStageAParamsPath(materialDir, archivePayload);
+    } catch (error) {
+      if (error instanceof ValueError) return null;
+      throw error;
+    }
   }
-  if (!tree.isFile(archivePath) || !tree.isFile(stageAPath)) return null;
+  if (!archiveBytes && !tree.isFile(archivePath)) return null;
+  if (!stageABytes && !tree.isFile(stageAPath)) return null;
   return materialContentHashFromFileRecords([
     {
       path: baseName(archivePath),
       role: "material_archive",
-      sha256: await sha256Hex(await tree.read(archivePath)),
+      sha256: await sha256Hex(archiveBytes ?? (await tree.read(archivePath))),
     },
     {
       path: baseName(stageAPath),
       role: "stage_a_parameters",
-      sha256: await sha256Hex(await tree.read(stageAPath)),
+      sha256: await sha256Hex(stageABytes ?? (await tree.read(stageAPath))),
     },
   ]);
 }

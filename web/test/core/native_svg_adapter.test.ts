@@ -13,6 +13,7 @@ import {
   nativeBuildIdentity, nativeRuntimeIdentity,
 } from "../../src/core/native_svg_adapter";
 import { ImportError, MemoryError, OSError, RuntimeError, ValueError } from "../../src/engine/errors";
+import { initElementTree } from "../../src/lib/element_tree";
 import { initGeos } from "../../src/wasm/geos";
 import type { NativeResult } from "../../src/wasm/svg_core";
 import * as svgCore from "../../src/wasm/svg_core";
@@ -24,12 +25,12 @@ import {
 const fixture = loadAdapterFixture().adapter;
 const NO_BYTES = new Uint8Array(0);
 
-beforeAll(() => initGeos());
+beforeAll(() => Promise.all([initGeos(), initElementTree()]));
 afterAll(() => svgCore.disposeSvgCore());
 
 function fakeModule(result: NativeResult): NativeSvgModule {
   return {
-    SVG_CORE_VERSION: "0.3.5", RESULT_SCHEMA_VERSION: 4, svgCoreBuildIdentity: () => "test", analyzeSvg: () => result,
+    SVG_CORE_VERSION: "0.3.6", RESULT_SCHEMA_VERSION: 4, svgCoreBuildIdentity: () => "test", analyzeSvg: () => result,
   };
 }
 
@@ -137,7 +138,7 @@ describe("native SVG adapter", () => {
     await expect(loadNativeModule(0)).rejects.toThrow(RangeError);
     const native = await loadNativeModule(2);
     expect(native).not.toBeNull();
-    expect(nativeRuntimeIdentity(native)).toEqual(["native", "0.3.5", 4]);
+    expect(nativeRuntimeIdentity(native)).toEqual(["native", "0.3.6", 4]);
     expect(nativeBuildIdentity(native)).toBe(svgCore.svgCoreBuildIdentity());
   });
 

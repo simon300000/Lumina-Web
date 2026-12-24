@@ -3,7 +3,7 @@
 
     tools/oracle/run.sh python tools/oracle/gen_gradient_groups.py
 
-Runs upstream ec3df716 on synthetic images. Writes tests/fixtures/gradient_groups/:
+Runs upstream e31d78c8 on synthetic images. Writes tests/fixtures/gradient_groups/:
   cases.json   one entry per image and parameter set: the parameters, and either the JSON of the groups,
                the remap plan and the key of the region id map, or the error
   arrays.npz   the images, masks and region id maps
@@ -127,7 +127,7 @@ def main() -> None:
     save_json(OUT / "cases.json", {"cases": cases, "invalid_params": invalid, "order": order_cases,
                                    "multiplier": gga.REGION_ID_ENCODING_MULTIPLIER})
     save_npz(OUT / "arrays.npz", **arrays)
-    write_manifest(OUT, source="Upstream ec3df716 outputs for inputs made by gen_gradient_groups.py", license="AGPL-3.0-only")
+    write_manifest(OUT, source="Upstream e31d78c8 outputs for inputs made by gen_gradient_groups.py", license="AGPL-3.0-only")
 
 
 if __name__ == "__main__":

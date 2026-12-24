@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Compares api/routers/calibration.ts with upstream ec3df716 (tests/fixtures/services/calibration/api.json from
+// Compares api/routers/calibration.ts with upstream e31d78c8 (tests/fixtures/services/calibration/api.json from
 // tools/oracle/gen_services_calibration_api.py), through the engine's handleRequest.
 //
 // Rules (those of the reference script, fixed before the first Web run; exact unless stated):
@@ -22,7 +22,7 @@ import { readFileBytes } from "../src/engine/storage.ts";
 import { decodePng } from "../src/lib/pillow_cover_ops.ts";
 import { openZipFile } from "../src/lib/zip_file.ts";
 import { Stats } from "../src/utils/stats.ts";
-import { describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
+import { METADATA_DATE, describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
 
 const state = vi.hoisted(() => ({ uuid4: null as null | (() => string) }));
 
@@ -31,7 +31,7 @@ vi.mock("../src/utils/bambu_3mf_writer.ts", async (importOriginal) => {
   return {
     ...original,
     exportSceneWithBambuMetadata: (options: any) =>
-      original.exportSceneWithBambuMetadata({ ...options, uuid4: state.uuid4 ?? undefined }),
+      original.exportSceneWithBambuMetadata({ ...options, uuid4: state.uuid4 ?? undefined, metadataDate: METADATA_DATE }),
   };
 });
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // S06 against upstream. The rules are in rastermesh.test.ts.
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { type NdArray, buildLabeledSurfaceMesh } from "../../src/core/layered_meshing.ts";
 import {
   type BackingMetadata, type LabelVolume, type Mask, type VoxelContext, buildReliefVoxelMatrix,
@@ -15,13 +15,24 @@ import { Fixture, type Json, MemoryTracker, expectResult } from "./rastermesh_su
 
 const voxels = new Fixture("s06");
 
+// As in run_s06 of tools/oracle/gen_rastermesh.py: the wire of a case replaces the design. The real designs are in
+// cloisonne_pipeline.test.ts.
+const design = vi.hoisted(() => ({ wire: null as { data: Uint8Array } | null }));
+vi.mock("../../src/core/cloisonne.ts", async (importOriginal) => ({
+  ...await importOriginal<typeof import("../../src/core/cloisonne.ts")>(),
+  printableSilhouette: (mask: unknown) => mask,
+  sourceGuide: async () => null,
+  buildDesign: async () => ({ wireMask: () => design.wire }),
+}));
+
 const image = ({ data, shape }: NdArray): ImageArray =>
   ({ data: data as Uint8Array, height: shape[0], width: shape[1], channels: shape[2] });
 
 function context(input: Json): VoxelContext {
   const ctx = voxels.value(input);
   for (const key of ["matched_rgb", "height_identity_rgb"]) if (ctx[key]) ctx[key] = image(ctx[key]);
-  if (ctx.wire) ctx.processor = { extractWireframeMask: () => ctx.wire.data };
+  design.wire = ctx.wire ?? null;
+  delete ctx.wire;
   if (ctx.lut_metadata) ctx.lut_metadata.sourceKind = ctx.lut_metadata.source_kind ?? "legacy_lookup";
   return ctx;
 }
@@ -54,6 +65,7 @@ describe("S06", () => {
     }
     await run(ctx, { reserve: tracker.reserve });
     const { full_matrix, backing_metadata, voxel_z_edges, error, ...values } = entry.result;
+    if (ctx.preview_colors instanceof Map) ctx.preview_colors = Object.fromEntries(ctx.preview_colors);
     expect(ctx.error ?? null).toBe(error ?? null);
     for (const [key, value] of Object.entries(values)) expect([key, (ctx as Json)[key]]).toEqual([key, voxels.value(value)]);
     if (error) {
@@ -88,7 +100,7 @@ describe("S06", () => {
     const { volume, metadata } = buildReliefVoxelMatrix({
       matchedRgb: ctx.matched_rgb,
       material: ctx.material_matrix,
-      solid: ctx.mask_solid,
+      solid: ctx.mask_solid as Mask,
       colorHeightMap: {},
       defaultHeight: base,
       backingColorId: ctx.backing_color_id!,
@@ -113,6 +125,7 @@ describe("S06", () => {
         globalMaxHeight: input.global_max_height,
         backingMask: input.backing_mask,
         layerHeightMm: input.layer_height_mm,
+        minimumBackingLayers: input.minimum_backing_layers,
       }), ({ volume, metadata }) => {
         expectVolume(volume, entry.result[0]);
         expectMetadata(metadata, entry.result[1]);

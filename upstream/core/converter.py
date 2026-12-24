@@ -16,7 +16,7 @@ from collections import deque
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont
-from typing import List, Dict, Tuple, Optional
+from typing import Callable, Literal, List, Dict, Tuple, Optional
 
 from config import (
     SVG_PIXELS_PER_MM_DEFAULT,
@@ -29,7 +29,7 @@ from config import (
     BedManager,
 )
 from utils import Stats
-from core.material_lut_synthesis import infer_material_archive_base_channel_idx
+from core.material_lut_synthesis import infer_material_archive_base_channel_idx, material_output_names
 
 # ========== Re-exports from pipeline modules ==========
 # 保持 `from core.converter import XXX` 对所有现有调用方仍然有效
@@ -263,48 +263,48 @@ def build_image_model_context(
 
 
 def convert_image_to_3d(
-    image_path,
-    lut_path,
-    target_width_mm,
-    spacer_thick,
-    structure_mode,
-    color_mode,
-    add_loop,
-    loop_width,
-    loop_length,
-    loop_hole,
-    loop_pos,
-    modeling_mode=ModelingMode.VECTOR,
+    image_path: str,
+    lut_path: str,
+    target_width_mm: float,
+    spacer_thick: float,
+    structure_mode: str,
+    color_mode: str,
+    add_loop: bool,
+    loop_width: float,
+    loop_length: float,
+    loop_hole: float,
+    loop_pos: tuple[float, float] | None,
+    modeling_mode: ModelingMode | str = ModelingMode.VECTOR,
     color_layers: Optional[int] = None,
     layer_height_mm: Optional[float] = None,
     model_enable: bool = False,
     model_only: bool = False,
     model_threshold: Optional[float] = None,
     model_margin: Optional[float] = None,
-    quantize_colors=32,
-    blur_kernel=0,
-    smooth_sigma=10,
-    color_replacements=None,
-    replacement_regions=None,
-    recipe_overrides=None,
+    quantize_colors: int = 32,
+    blur_kernel: int = 0,
+    smooth_sigma: float = 10,
+    color_replacements: dict | None = None,
+    replacement_regions: list[dict] | None = None,
+    recipe_overrides: list[dict] | None = None,
     recipe_override_masks_path: Optional[str] = None,
-    backing_color_id=0,
+    backing_color_id: int = 0,
     separate_backing_color_id: Optional[int] = None,
-    separate_backing=False,
-    enable_relief=False,
-    color_height_map=None,
+    separate_backing: bool = False,
+    enable_relief: bool = False,
+    color_height_map: dict | None = None,
     height_mode: str = "color",
-    heightmap_path=None,
-    heightmap_max_height=None,
-    enable_cleanup=True,
-    enable_outline=False,
-    outline_width=2.0,
-    enable_cloisonne=False,
-    wire_width_mm=0.4,
-    wire_height_mm=0.4,
-    free_color_set=None,
-    enable_coating=False,
-    coating_height_mm=0.08,
+    heightmap_path: str | None = None,
+    heightmap_max_height: float | None = None,
+    enable_cleanup: bool = True,
+    enable_outline: bool = False,
+    outline_width: float = 2.0,
+    enable_cloisonne: bool = False,
+    wire_width_mm: float = 0.4,
+    wire_height_mm: float = 0.4,
+    free_color_set: set[str] | list[str] | None = None,
+    enable_coating: bool = False,
+    coating_height_mm: float = 0.08,
     hue_weight: float = 0.0,
     chroma_gate: float = 15.0,
     matched_rgb_path: Optional[str] = None,
@@ -328,7 +328,7 @@ def convert_image_to_3d(
     enable_base_layer_height_modifier: bool = True,
     center_on_bed: bool = True,
     relief_global_max_height: Optional[float] = None,
-    progress=None,
+    progress: Callable | None = None,
     enable_fridge_magnet: bool = False,
     fridge_magnets: Optional[List[Dict]] = None,
     material_source: str = "lut",
@@ -342,6 +342,15 @@ def convert_image_to_3d(
     high_precision_3d_preview: bool = False,
     svg_pixels_per_mm: float = SVG_PIXELS_PER_MM_DEFAULT,
     *,
+    cloisonne_fill_mode: str = "printed",
+    cloisonne_wire_profile: str = "bevel",
+    cloisonne_wire_source: str = "palette",
+    cloisonne_wire_map_path: str | None = None,
+    cloisonne_wire_map_box: tuple[float, float, float, float] | None = None,
+    cloisonne_tiled_export: bool = False,
+    cloisonne_wire_map_invert: bool = False,
+    cloisonne_enamel_mode: str = "auto",
+    face_orientation: Literal["down", "up"] | None = None,
     backing_mask_path: Optional[str] = None,
     backing_infill_density_percent: int = 100,
     enable_wipe_tower_auto_placement: bool = True,
@@ -369,7 +378,17 @@ def convert_image_to_3d(
     external_spool_material: str | None = None,
     materials_dir: Optional[str] = None,
     cached_raster_pixel_scale: float | None = None,
-):
+    managed_download: dict[str, str] | None = None,
+    material_backing_material_dir_name: str | None = None,
+    workshop_form_plan: dict | None = None,
+    selected_material_revisions: Optional[List[Dict[str, object]]] = None,
+    embed_lumina_materials_metadata: bool = True,
+    outline_through_backing: bool = False,
+    frame_crop: dict | None = None,
+    enable_inner_outline: bool | None = None,
+    inner_outline_width: float = 2.0,
+    target_height_mm: float | None = None,
+) -> tuple[str | None, str | None, Image.Image | None, str, str | None]:
     """Main conversion function: Convert image to 3D model.
     主要转换函数：将图像转换为 3D 模型。
 
@@ -396,12 +415,11 @@ def convert_image_to_3d(
         export_transform_metadata: Optional mutable result populated with the
             effective export transform. (可选的可变结果容器，用于返回实际导出
             变换。)
+        managed_download: When provided, receive the display filename for an independently stored download.
         export_only_3mf_path: Internal output path for a raster 3MF without preview artifacts.
-        material_backing_material_index: Optional selected-material index used
-            as the backing color when ``material_source`` is
-            ``"material_archive"``. Native and legacy LUT flows ignore it.
-            (耗材档案模式下作为底板颜色的已选耗材索引；经典 LUT 与反推 LUT
-            流程会忽略该值)
+        material_backing_material_index: Physical slot for the backing.
+        material_backing_material_dir_name: Independent backing at the slot
+            following the selected recipe materials, when present.
         device_profile_id: Optional generated machine registry device profile
             selection forwarded to 3MF export.
             (可选的机器注册表设备配置 ID，透传给 3MF 导出)
@@ -452,7 +470,8 @@ def convert_image_to_3d(
     """
     backing_color_id, separate_backing_color_id = _resolve_converter_backing_color_ids(
         material_source,
-        selected_materials,
+        material_output_names(selected_materials, material_backing_material_dir_name)
+        if material_source == "material_archive" else selected_materials,
         material_backing_material_index,
         backing_color_id,
         separate_backing_color_id,
@@ -463,6 +482,7 @@ def convert_image_to_3d(
         "target_width_mm": target_width_mm,
         "spacer_thick": spacer_thick,
         "structure_mode": structure_mode,
+        "face_orientation": face_orientation,
         "color_mode": color_mode,
         "add_loop": add_loop,
         "loop_width": loop_width,
@@ -494,14 +514,27 @@ def convert_image_to_3d(
         "enable_cleanup": enable_cleanup,
         "enable_outline": enable_outline,
         "outline_width": outline_width,
+        "enable_inner_outline": enable_inner_outline,
+        "inner_outline_width": inner_outline_width,
         "enable_cloisonne": enable_cloisonne,
         "wire_width_mm": wire_width_mm,
         "wire_height_mm": wire_height_mm,
+        "cloisonne_fill_mode": cloisonne_fill_mode,
+        "cloisonne_wire_profile": cloisonne_wire_profile,
+        "cloisonne_wire_source": cloisonne_wire_source,
+        "cloisonne_wire_map_path": cloisonne_wire_map_path,
+        "cloisonne_tiled_export": cloisonne_tiled_export,
+        "cloisonne_wire_map_box": cloisonne_wire_map_box,
+        "cloisonne_wire_map_invert": cloisonne_wire_map_invert,
+        "cloisonne_enamel_mode": cloisonne_enamel_mode,
         "free_color_set": free_color_set,
         "enable_coating": enable_coating,
         "coating_height_mm": coating_height_mm,
         "coating_material": coating_material,
         "backing_output": backing_output,
+        "outline_through_backing": outline_through_backing,
+        "frame_crop": frame_crop,
+        "target_height_mm": target_height_mm,
         "hue_weight": hue_weight,
         "chroma_gate": chroma_gate,
         "matched_rgb_path": matched_rgb_path,
@@ -537,7 +570,11 @@ def convert_image_to_3d(
         "fridge_magnets": fridge_magnets,
         "material_source": material_source,
         "selected_materials": selected_materials,
+        "selected_material_revisions": selected_material_revisions,
+        "embed_lumina_materials_metadata": embed_lumina_materials_metadata,
         "materials_dir": materials_dir,
+        "material_backing_material_dir_name": material_backing_material_dir_name,
+        "workshop_form_plan": workshop_form_plan,
         "material_layer_count": material_layer_count,
         "material_layer_height_mm": material_layer_height_mm,
         "material_grid_resolution": material_grid_resolution,
@@ -557,6 +594,7 @@ def convert_image_to_3d(
         "cover_source_path": cover_source_path,
         "export_transform_metadata": export_transform_metadata,
         "export_only_3mf_path": export_only_3mf_path,
+        "managed_download": managed_download,
         "material_dynamic_layer_count_enabled": material_dynamic_layer_count_enabled,
         "material_min_layer_count": material_min_layer_count,
         "material_max_layer_count": material_max_layer_count,
@@ -577,10 +615,10 @@ def convert_image_to_3d(
 
 
 def generate_preview_cached(
-    image_path,
-    lut_path,
-    target_width_mm,
-    color_mode,
+    image_path: str,
+    lut_path: str,
+    target_width_mm: float,
+    color_mode: str,
     modeling_mode: ModelingMode = ModelingMode.HIGH_FIDELITY,
     color_layers: Optional[int] = None,
     layer_height_mm: Optional[float] = None,
@@ -605,7 +643,7 @@ def generate_preview_cached(
     auto_dynamic_range: bool = False,
     high_precision_3d_preview: bool = False,
     svg_pixels_per_mm: float = SVG_PIXELS_PER_MM_DEFAULT,
-    replacement_regions=None,
+    replacement_regions: list[dict] | None = None,
     material_backing_material_index: Optional[int] = None,
     material_dynamic_layer_count_enabled: bool = False,
     material_min_layer_count: int = 5,
@@ -615,7 +653,11 @@ def generate_preview_cached(
     svg_hole_max_area_mm2: float = 0.5,
     svg_hole_max_width_mm: float = 0.1,
     materials_dir: str | None = None,
-):
+    material_backing_material_dir_name: str | None = None,
+    workshop_form_plan: dict | None = None,
+    enable_inner_outline: bool | None = None,
+    inner_outline_width: float = 2.0,
+) -> tuple[Image.Image | None, dict | None, str]:
     """Generate preview and cache data. Thin wrapper, delegates to coordinator.
     生成预览图和缓存数据。薄包装函数，委托给 coordinator。
 
@@ -626,7 +668,7 @@ def generate_preview_cached(
             criterion. (补孔面积上限，平方毫米；零关闭此筛选)
         svg_hole_max_width_mm: Maximum 2*area/perimeter for enclosed gaps;
             zero disables this criterion. (封闭细缝宽度指标上限，毫米；零关闭)
-        material_backing_material_index: Selected backing material index.
+        material_backing_material_index: Physical slot for the backing.
             (用户选择的基板耗材索引)
         material_dynamic_layer_count_enabled: Enable exact dynamic effective
             layers. (启用精确动态有效层数)
@@ -645,6 +687,8 @@ def generate_preview_cached(
     """
     ctx = {
         "materials_dir": materials_dir,
+        "material_backing_material_dir_name": material_backing_material_dir_name,
+        "workshop_form_plan": workshop_form_plan,
         "image_path": image_path,
         "lut_path": lut_path,
         "target_width_mm": target_width_mm,
@@ -661,6 +705,8 @@ def generate_preview_cached(
         "enable_cleanup": enable_cleanup,
         "enable_outline": enable_outline,
         "outline_width": outline_width,
+        "enable_inner_outline": enable_inner_outline,
+        "inner_outline_width": inner_outline_width,
         "is_dark": is_dark,
         "hue_weight": hue_weight,
         "chroma_gate": chroma_gate,
@@ -688,7 +734,10 @@ def generate_preview_cached(
     _raise_dynamic_material_pipeline_error(ctx)
     if ctx.get("error"):
         return None, None, ctx["error"]
-    return ctx.get("display_image"), ctx.get("cache"), ctx.get("status_msg", "[OK]")
+    cache = ctx.get("cache")
+    if isinstance(cache, dict) and ctx.get("selected_material_revisions_captured") is not None:
+        cache["selected_material_revisions"] = ctx["selected_material_revisions_captured"]
+    return ctx.get("display_image"), cache, ctx.get("status_msg", "[OK]")
 
 
 # ========== Preview Helper Functions ==========
@@ -726,46 +775,46 @@ def on_remove_loop():
 
 
 def generate_final_model(
-    image_path,
-    lut_path,
-    target_width_mm,
-    spacer_thick,
-    structure_mode,
-    color_mode,
-    add_loop,
-    loop_width,
-    loop_length,
-    loop_hole,
-    loop_pos,
-    modeling_mode=ModelingMode.VECTOR,
+    image_path: str,
+    lut_path: str,
+    target_width_mm: float,
+    spacer_thick: float,
+    structure_mode: str,
+    color_mode: str,
+    add_loop: bool,
+    loop_width: float,
+    loop_length: float,
+    loop_hole: float,
+    loop_pos: tuple[float, float] | None,
+    modeling_mode: ModelingMode | str = ModelingMode.VECTOR,
     color_layers: Optional[int] = None,
     layer_height_mm: Optional[float] = None,
     model_enable: bool = False,
     model_only: bool = False,
     model_threshold: Optional[float] = None,
     model_margin: Optional[float] = None,
-    quantize_colors=64,
-    color_replacements=None,
-    replacement_regions=None,
-    recipe_overrides=None,
+    quantize_colors: int = 64,
+    color_replacements: dict | None = None,
+    replacement_regions: list[dict] | None = None,
+    recipe_overrides: list[dict] | None = None,
     recipe_override_masks_path: Optional[str] = None,
-    backing_color_name="White",
+    backing_color_name: str = "White",
     separate_backing_color_id: Optional[int] = None,
-    separate_backing=False,
-    enable_relief=False,
-    color_height_map=None,
+    separate_backing: bool = False,
+    enable_relief: bool = False,
+    color_height_map: dict | None = None,
     height_mode: str = "color",
-    heightmap_path=None,
-    heightmap_max_height=None,
-    enable_cleanup=True,
-    enable_outline=False,
-    outline_width=2.0,
-    enable_cloisonne=False,
-    wire_width_mm=0.4,
-    wire_height_mm=0.4,
-    free_color_set=None,
-    enable_coating=False,
-    coating_height_mm=0.08,
+    heightmap_path: str | None = None,
+    heightmap_max_height: float | None = None,
+    enable_cleanup: bool = True,
+    enable_outline: bool = False,
+    outline_width: float = 2.0,
+    enable_cloisonne: bool = False,
+    wire_width_mm: float = 0.4,
+    wire_height_mm: float = 0.4,
+    free_color_set: set[str] | list[str] | None = None,
+    enable_coating: bool = False,
+    coating_height_mm: float = 0.08,
     hue_weight: float = 0.0,
     chroma_gate: float = 15.0,
     matched_rgb_path: Optional[str] = None,
@@ -789,7 +838,7 @@ def generate_final_model(
     enable_base_layer_height_modifier: bool = True,
     center_on_bed: bool = True,
     relief_global_max_height: Optional[float] = None,
-    progress=None,
+    progress: Callable | None = None,
     enable_fridge_magnet: bool = False,
     fridge_magnets: Optional[List[Dict]] = None,
     material_source: str = "lut",
@@ -803,6 +852,15 @@ def generate_final_model(
     material_backing_material_index: Optional[int] = None,
     svg_pixels_per_mm: float = SVG_PIXELS_PER_MM_DEFAULT,
     *,
+    cloisonne_fill_mode: str = "printed",
+    cloisonne_wire_profile: str = "bevel",
+    cloisonne_wire_source: str = "palette",
+    cloisonne_wire_map_path: str | None = None,
+    cloisonne_wire_map_box: tuple[float, float, float, float] | None = None,
+    cloisonne_tiled_export: bool = False,
+    cloisonne_wire_map_invert: bool = False,
+    cloisonne_enamel_mode: str = "auto",
+    face_orientation: Literal["down", "up"] | None = None,
     backing_mask_path: Optional[str] = None,
     backing_infill_density_percent: int = 100,
     enable_wipe_tower_auto_placement: bool = True,
@@ -829,7 +887,17 @@ def generate_final_model(
     external_spool_material: str | None = None,
     materials_dir: Optional[str] = None,
     cached_raster_pixel_scale: float | None = None,
-):
+    managed_download: dict[str, str] | None = None,
+    material_backing_material_dir_name: str | None = None,
+    workshop_form_plan: dict | None = None,
+    selected_material_revisions: Optional[List[Dict[str, object]]] = None,
+    embed_lumina_materials_metadata: bool = True,
+    outline_through_backing: bool = False,
+    frame_crop: dict | None = None,
+    enable_inner_outline: bool | None = None,
+    inner_outline_width: float = 2.0,
+    target_height_mm: float | None = None,
+) -> tuple[str | None, str | None, Image.Image | None, str, str | None]:
     """Wrapper function for generating final model.
     包装函数，用于生成最终模型。
     Directly calls main conversion function with smart defaults:
@@ -856,6 +924,7 @@ def generate_final_model(
             (可选的封面缩略图源路径，最终透传到 staged pipeline ctx)
         export_transform_metadata: Optional mutable result populated by the
             export stage. (由导出阶段写入实际变换信息的可选可变结果容器。)
+        managed_download: When provided, receive the display filename for an independently stored download.
         export_only_3mf_path: Internal output path for a raster 3MF without preview artifacts.
         device_profile_id: Optional generated machine registry device profile
             selection forwarded to ``convert_image_to_3d`` and 3MF export.
@@ -913,7 +982,7 @@ def generate_final_model(
 
     if material_source == "material_archive":
         resolved_backing_color_id = _resolve_material_archive_backing_color_id(
-            selected_materials,
+            material_output_names(selected_materials, material_backing_material_dir_name),
             material_backing_material_index,
         )
     else:
@@ -974,6 +1043,7 @@ def generate_final_model(
         external_spool_material=external_spool_material,
         native_filament_profiles=native_filament_profiles,
         backing_infill_density_percent=backing_infill_density_percent,
+        face_orientation=face_orientation,
         blur_kernel=0,
         smooth_sigma=10,
         color_replacements=color_replacements,
@@ -991,14 +1061,27 @@ def generate_final_model(
         enable_cleanup=enable_cleanup,
         enable_outline=enable_outline,
         outline_width=outline_width,
+        enable_inner_outline=enable_inner_outline,
+        inner_outline_width=inner_outline_width,
         enable_cloisonne=enable_cloisonne,
         wire_width_mm=wire_width_mm,
         wire_height_mm=wire_height_mm,
+        cloisonne_fill_mode=cloisonne_fill_mode,
+        cloisonne_wire_profile=cloisonne_wire_profile,
+        cloisonne_wire_source=cloisonne_wire_source,
+        cloisonne_wire_map_path=cloisonne_wire_map_path,
+        cloisonne_tiled_export=cloisonne_tiled_export,
+        cloisonne_wire_map_box=cloisonne_wire_map_box,
+        cloisonne_wire_map_invert=cloisonne_wire_map_invert,
+        cloisonne_enamel_mode=cloisonne_enamel_mode,
         free_color_set=free_color_set,
         enable_coating=enable_coating,
         coating_height_mm=coating_height_mm,
         coating_material=coating_material,
         backing_output=backing_output,
+        outline_through_backing=outline_through_backing,
+        frame_crop=frame_crop,
+        target_height_mm=target_height_mm,
         hue_weight=hue_weight,
         chroma_gate=chroma_gate,
         matched_rgb_path=matched_rgb_path,
@@ -1040,8 +1123,12 @@ def generate_final_model(
         fridge_magnets=fridge_magnets,
         material_source=material_source,
         materials_dir=materials_dir,
+        material_backing_material_dir_name=material_backing_material_dir_name,
+        workshop_form_plan=workshop_form_plan,
         cached_raster_pixel_scale=cached_raster_pixel_scale,
         selected_materials=selected_materials,
+        selected_material_revisions=selected_material_revisions,
+        embed_lumina_materials_metadata=embed_lumina_materials_metadata,
         material_layer_count=material_layer_count,
         material_layer_height_mm=material_layer_height_mm,
         material_grid_resolution=material_grid_resolution,
@@ -1056,6 +1143,7 @@ def generate_final_model(
         cover_source_path=cover_source_path,
         export_transform_metadata=export_transform_metadata,
         export_only_3mf_path=export_only_3mf_path,
+        managed_download=managed_download,
     )
 
 

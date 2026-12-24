@@ -52,12 +52,13 @@ deterministic()
 
 from PIL import Image  # noqa: E402
 
-from threemf_common import describe, fixed_uuids  # noqa: E402
+from threemf_common import describe, fix_metadata_date, fixed_uuids  # noqa: E402
 
 from config import PaletteEntry  # noqa: E402
 from core.single_stage import kit  # noqa: E402
 
 OUT = FIXTURES / "services" / "kit"
+fix_metadata_date()
 WORK = DATA / "services_kit"
 shutil.rmtree(WORK, ignore_errors=True)
 (WORK / "models").mkdir(parents=True)

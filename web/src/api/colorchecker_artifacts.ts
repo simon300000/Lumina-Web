@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/colorchecker_artifacts.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/colorchecker_artifacts.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Everything except cleanup_colorchecker_full_file and touch_colorchecker_full_file (no caller in the routes).
-import { OSError, ValueError } from "../engine/errors";
-import { HTTPException } from "../engine/http";
+import { SourceImageTooLargeError } from "../core/errors";
+import { DecompressionBombError, DecompressionBombWarning, OSError, ValueError } from "../engine/errors";
+import { HTTPException, withCause } from "../engine/http";
 import { readFileBytes } from "../engine/storage";
 import type { ImageArray } from "../lib/types";
 import { pyFloatValue, pyRoundInt } from "../lib/py_builtins";
@@ -48,13 +49,19 @@ export async function resolveColorcheckerFullPath(registry: FileRegistry, fileId
 /** `load_colorchecker_full_rgb`: Image.open(path).convert("RGB"), without the EXIF orientation. */
 export async function loadColorcheckerFullRgb(registry: FileRegistry, fileId: string): Promise<ImageArray<Uint8Array>> {
   const path = await resolveColorcheckerFullPath(registry, fileId);
+  const [{ initImageCodec, openImageAsync }, { withBombWarningAsError }] =
+    await Promise.all([import("../lib/pillow_open"), import("../lib/pillow_core")]);
   try {
-    const { initImageCodec, openImageAsync } = await import("../lib/pillow_open");
     await initImageCodec();
     const bytes = await readFileBytes(path);
     const extension = /\.[^./]*$/.exec(path)?.[0] ?? "";
-    return (await openImageAsync(bytes, { filename: path, extension })).convert("RGB").toUint8Array();
+    const image = await openImageAsync(bytes, { filename: path, extension, bombWarningIsError: true });
+    return withBombWarningAsError(() => image.convert("RGB").toUint8Array());
   } catch (error) {
+    if (error instanceof DecompressionBombError || error instanceof DecompressionBombWarning) {
+      const { error_type: code, detail: message } = new SourceImageTooLargeError();
+      throw withCause(new HTTPException(413, { error: code, code, message }), error);
+    }
     // UnidentifiedImageError is an OSError.
     if (error instanceof OSError || error instanceof ValueError) {
       throw new HTTPException(422, COLORCHECKER_FULL_UNREADABLE_DETAIL);

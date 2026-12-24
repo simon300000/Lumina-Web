@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/export_plates.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/export_plates.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** Original-size independent print projects for explicitly separated backing. */
@@ -40,6 +40,15 @@ function withZipSuffix(path: string): string {
   return (path.startsWith("/") ? "/" : "") + [...parts, `${stem}.zip`].join("/");
 }
 
+/** The mesh moved by `offset` along Z. It keeps the metadata object; the source arrays may be shared. */
+function translatedZ(mesh: Trimesh, offset: number): Trimesh {
+  const vertices = Float64Array.from(mesh.vertices);
+  for (let index = 2; index < vertices.length; index += 3) vertices[index]! += offset;
+  const result = new Trimesh(vertices, mesh.faces, mesh.metadata);
+  result.visual = mesh.visual.copy(result);
+  return result;
+}
+
 /**
  * Write two independently laid-out native projects without changing geometry.
  *
@@ -66,9 +75,11 @@ export async function exportSeparateBackingProjects<T>(
 ): Promise<string> {
   const modelMeshes: [string, Trimesh][] = [];
   const backingMeshes: [string, Trimesh][] = [];
-  for (const entry of scene.geometry) {
-    const isBacking = entry[1].metadata["lumina_print_role"] === "backing";
-    (isBacking ? backingMeshes : modelMeshes).push(entry);
+  // One entry per scene node. The nodes of this Scene have no transforms to apply.
+  for (const geometryName of scene.nodes.values()) {
+    const mesh = scene.geometry.get(geometryName)!.copy();
+    const isBacking = mesh.metadata["lumina_print_role"] === "backing";
+    (isBacking ? backingMeshes : modelMeshes).push([geometryName, mesh]);
   }
   if (!backingMeshes.length || !modelMeshes.length) {
     throw new ValueError("Independent backing output requires both a model and an explicit backing part");
@@ -82,10 +93,13 @@ export async function exportSeparateBackingProjects<T>(
     const part = new Scene();
     const used = new Set<string>();
     for (const [geometryName, mesh] of meshes) {
-      part.addGeometry(mesh.copy(), geometryName);
+      part.addGeometry(mesh, geometryName, geometryName);
       const materialName = mesh.metadata["bambu_material_name"];
       used.add(pyStr(pyBool(materialName) ? materialName : geometryName));
     }
+    // The assembled scene and each independent build plate have distinct origins.
+    const floor = part.bounds![2];
+    if (floor) for (const [key, mesh] of part.geometry) part.geometry.set(key, translatedZ(mesh, -floor));
     const palette = options.projectSlotNames.filter((slotName) => used.has(slotName));
     palette.push(
       ...[...used].filter((slotName) => !palette.includes(slotName)).sort(compareCodePoints),

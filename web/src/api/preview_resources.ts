@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/preview_resources.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/preview_resources.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // ColorChecker decoding, the display conversion and JPEG encoding belong to the calibration module, and
@@ -7,9 +7,11 @@
 // functions that need them throw NotImplementedError. Nothing here stands in for them.
 // Difference: Python's preview-artifact route runs on the event loop and cannot interleave with a release. Here
 // the decoding is an `await`, so a preview whose resource was released meanwhile is removed again (404).
+import { SourceImageTooLargeError } from "../core/errors";
 import { type NdArray } from "../core/ndarray";
 import { NotImplementedError, OSError, PyTypeError, RuntimeError, UnidentifiedImageError, ValueError } from "../engine/errors";
-import { HTTPException } from "../engine/http";
+import { HTTPException, withCause } from "../engine/http";
+import { previewSessionExpired, toHttpException } from "./errors";
 import { readFileBytes, removeFile } from "../engine/storage";
 import { initImageCodec, openImageAsync } from "../lib/pillow_open";
 import { pyLower, pyStr, pyStrip } from "../lib/py_builtins";
@@ -54,7 +56,6 @@ const COLORCHECKER_PREVIEW_GENERATION_FAILED_DETAIL =
   "ColorChecker preview could not be generated from this image. Choose a supported image file and try again.";
 const COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL =
   "ColorChecker preview service is unavailable. Check the server ColorChecker dependencies and try again.";
-const COLORCHECKER_PREVIEW_PREPARATION_FAILED_DETAIL = "ColorChecker preview could not be prepared. Please try again.";
 const PREVIEW_ARTIFACT_UNREADABLE_DETAIL =
   "Preview artifact is unavailable or unreadable. Re-run the previous step and try again.";
 const PREVIEW_NOT_FOUND_DETAIL = "Preview resource not found or expired";
@@ -222,6 +223,10 @@ export function colorcheckerSourceRegistryFilename(file: File, sourcePath: strin
   return originalName || basename(sourcePath);
 }
 
+const colorcheckerPreviewUnavailable = (error: Error) => withCause(new HTTPException(503, {
+  code: "colorchecker_unavailable", message: COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL, recoverable: true,
+}), error);
+
 const isPreparationError = (error: unknown) =>
   error instanceof Cv2Error || error instanceof OSError || error instanceof RuntimeError ||
   error instanceof PyTypeError || error instanceof ValueError;
@@ -267,8 +272,9 @@ export async function registerPreviewResourceUpload(
     // No registered record may remain after a failure, whatever the error.
     for (const id of [resourceId, previewId]) if (id) await registry.cleanupFile(id).catch(() => 0);
     if (error instanceof cc.ColorCheckerUnavailableError) {
-      throw new HTTPException(500, COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL, undefined);
+      throw colorcheckerPreviewUnavailable(error);
     }
+    if (error instanceof SourceImageTooLargeError) throw toHttpException(error, "preview");
     if (error instanceof cc.ColorCheckerCalibrationError) {
       throw new HTTPException(422, COLORCHECKER_PREVIEW_GENERATION_FAILED_DETAIL);
     }
@@ -279,7 +285,7 @@ export async function registerPreviewResourceUpload(
       error_type: (error as Error).name,
       error_message: (error as Error).message,
     });
-    throw new HTTPException(500, COLORCHECKER_PREVIEW_PREPARATION_FAILED_DETAIL);
+    throw withCause(toHttpException(error, "preview"), error);
   } finally {
     if (sourcePath !== null) await removeFile(sourcePath).catch(() => false);
   }
@@ -293,7 +299,7 @@ async function keepWhileOwnerExists(
 ): Promise<PreviewArtifactRegistration> {
   if ((await registry.getEntry(resourceId)) !== null) return preview;
   await registry.cleanupFile(preview.preview_id);
-  throw new HTTPException(404, PREVIEW_NOT_FOUND_DETAIL);
+  throw previewSessionExpired(PREVIEW_NOT_FOUND_DETAIL);
 }
 
 const isUnreadable = (error: unknown) =>
@@ -314,7 +320,7 @@ export async function registerPreviewForArtifact(
   if (context !== PREVIEW_CONTEXT_COLORCHECKER) throw new HTTPException(422, `Unsupported preview context: ${context}`);
   const resourceId = options.resource_id;
   const entry = await registry.getEntry(resourceId);
-  if (entry === null) throw new HTTPException(404, PREVIEW_NOT_FOUND_DETAIL);
+  if (entry === null) throw previewSessionExpired(PREVIEW_NOT_FOUND_DETAIL);
   const purpose = entry.purpose;
   if (purpose === COLORCHECKER_SOURCE_PURPOSE) {
     const cc = colorChecker();
@@ -324,8 +330,9 @@ export async function registerPreviewForArtifact(
       decoded = await cc.decodeColorcheckerFile(path, { file_name: filename, mime_type: "application/octet-stream" });
     } catch (error) {
       if (error instanceof cc.ColorCheckerUnavailableError) {
-        throw new HTTPException(500, COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL);
+        throw colorcheckerPreviewUnavailable(error);
       }
+      if (error instanceof SourceImageTooLargeError) throw toHttpException(error, "preview");
       if (error instanceof cc.ColorCheckerCalibrationError) {
         throw new HTTPException(422, COLORCHECKER_PREVIEW_GENERATION_FAILED_DETAIL);
       }
@@ -338,9 +345,9 @@ export async function registerPreviewForArtifact(
   }
 
   if (purpose === COLORCHECKER_FULL_PENDING_PURPOSE || purpose === COLORCHECKER_FULL_PURPOSE) {
-    if (entry.is_public !== false) throw new HTTPException(404, PREVIEW_NOT_FOUND_DETAIL);
+    if (entry.is_public !== false) throw previewSessionExpired(PREVIEW_NOT_FOUND_DETAIL);
     const resolved = await registry.resolve(resourceId);
-    if (resolved === null) throw new HTTPException(404, PREVIEW_NOT_FOUND_DETAIL);
+    if (resolved === null) throw previewSessionExpired(PREVIEW_NOT_FOUND_DETAIL);
     let rgb: Uint8Array;
     let width: number;
     let height: number;
@@ -365,7 +372,7 @@ export async function registerPreviewForArtifact(
     return keepWhileOwnerExists(registry, resourceId, preview);
   }
 
-  throw new HTTPException(404, PREVIEW_NOT_FOUND_DETAIL);
+  throw previewSessionExpired(PREVIEW_NOT_FOUND_DETAIL);
 }
 
 /** Validate an existing bounded public preview and return its URL and size (null when not readable). */

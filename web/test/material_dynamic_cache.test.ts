@@ -159,6 +159,12 @@ describe("keys and canonical order", () => {
     });
     expect(pyJsonDumps(dynamicCatalogKeyMetadata(black))).toBe(
       pyJsonDumps(k.black_key).replace('"layer_height_mm": 1,', '"layer_height_mm": 1.0,'));
+    const blue = expected.hand.cases.find((c: any) => c.name === "backing_only_5_7").materials.at(-1);
+    const independent = await buildDynamicCatalogCacheKey(
+      [...pick(expected.hand.materials), { ...pick([blue])[0]!, backing_only: true }],
+      { backingMaterialIndex: 3, layerHeightMm: 0.08, substrate: "white", minLayerCount: 5, maxLayerCount: 7, candidateBudget: 5 },
+    );
+    expect(pyJsonDumps(dynamicCatalogKeyMetadata(independent))).toBe(pyJsonDumps(k.backing_only_key));
   });
 
   it("errors", async () => {
@@ -243,7 +249,7 @@ describe("production path, cold in the Web code", () => {
     expect(catalogDigests(catalog)).toEqual(expectedDigests(p.catalog));
     expect(cached.candidate_count_before_dedup).toBe(p.before);
     const signature = await solveSignature(
-      prod, catalog, p.backing, p.height, p.substrate, config, p.budget, "numba-then-numpy");
+      prod, catalog, p.backing, p.height, p.substrate, config, p.budget, "native-then-numpy");
     expect(signatureJson(signature)).toBe(p.signature);
   });
 });
@@ -278,9 +284,9 @@ describe("upstream's files", () => {
       searcher: async (missing) => {
         throw new Error(`searched ${missing.length / 3} targets`);
       },
-      searchEnginePolicy: "numba-then-numpy", cacheRoot: UPSTREAM,
+      searchEnginePolicy: "native-then-numpy", cacheRoot: UPSTREAM,
     });
-    expect(search.engine).toBe("numba");
+    expect(search.engine).toBe("native");
     const result = await solveDynamicMaterialColors(cv, rows(p.targets1), prod, p.backing, p.height, p.substrate,
       config, null, { materialCandidateBudget: p.budget, catalogCacheRoot: UPSTREAM });
     expect(resultJson(result)).toEqual(p.result1);

@@ -3,6 +3,7 @@
 import asyncio
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -32,8 +33,7 @@ def test_report_preserves_full_diagnostics_and_unknown_workflow_state() -> None:
     assert dumped["context"]["workflow_state"] == payload["context"]["workflow_state"]
 
 
-def test_large_original_upload_is_kept_exactly(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(feedback_assembler, "MAX_DIRECT_ORIGINAL_IMAGE_BYTES", 1, raising=False)
+def test_large_original_upload_is_kept_exactly(tmp_path: Path) -> None:
     data = b"<svg>original source</svg>"
     upload = UploadFile(io.BytesIO(data), filename="source.svg", size=len(data))
     result = asyncio.run(feedback_assembler.collect_direct_original_upload(
@@ -53,14 +53,11 @@ def test_original_upload_is_saved_without_a_workflow_reference(client, feedback_
     assert (ticket / "original.svg").read_bytes() == data
 
 
-def test_bundle_includes_every_file_without_size_or_type_filter(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_bundle_includes_every_file_without_size_or_type_filter(tmp_path: Path) -> None:
     payload = {"ticket_id": "LUM-202610-12345678", "description": "failure", "context": {}}
     files = {"source.stl": b"solid model", "backend.log": b"Traceback", "empty.dat": b""}
     for name, data in files.items():
         (tmp_path / name).write_bytes(data)
-    monkeypatch.setattr(feedback_hosted, "MAX_UPLOAD_ATTACHMENT_BYTES", 1, raising=False)
-    monkeypatch.setattr(feedback_hosted, "MAX_UPLOAD_BUNDLE_FILE_BYTES", 1, raising=False)
-    monkeypatch.setattr(feedback_hosted, "MAX_UPLOAD_ATTACHMENTS", 1, raising=False)
     bundle = feedback_hosted.build_ticket_bundle(tmp_path, payload)
     assert {item.name for item in bundle.files} == set(files)
     assert bundle.held_back == []
@@ -182,11 +179,17 @@ def test_real_unhandled_exception_traceback_is_packaged(client, feedback_root: P
     assert client.get("/test-feedback-crash").status_code == 500
     assert client.post("/api/feedback/bug-report", json=_payload()).status_code == 200
     ticket = next(feedback_root.glob("*/*/ticket.json")).parent
+    records = []
     with zipfile.ZipFile(ticket / "backend-logs.zip") as archive:
-        records = [
-            json.loads(line) for name in archive.namelist()
-            for line in archive.read(name).decode("utf-8").splitlines()
-        ]
+        for name in archive.namelist():
+            for line in archive.read(name).decode("utf-8", errors="replace").splitlines():
+                # The archive includes the shared repo logs/ directory. Parallel
+                # test processes can interleave partial lines there; only this
+                # test's own record has to be intact.
+                try:
+                    records.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
     record = next(item for item in records if item.get("error_message") == marker)
     assert "Traceback" in record["exception"]
     assert "raise RuntimeError(marker)" in record["exception"]
@@ -257,7 +260,7 @@ def test_finalize_uses_the_installed_material_library(
     source = material_root / "selected-material" / "profile.json"
     source.parent.mkdir(parents=True)
     source.write_bytes(b"installed material profile")
-    monkeypatch.setattr(feedback_assembler, "MATERIALS_DIR", str(material_root), raising=False)
+    monkeypatch.setattr(feedback_assembler, "MATERIALS_DIR", str(material_root))
     monkeypatch.setenv("LUMINA_FEEDBACK_SERVER_URL", "off")
     ticket = tmp_path / "ticket"
     ticket.mkdir()
@@ -403,13 +406,58 @@ def test_diagnostic_capture_survives_concurrent_session_updates(
         assert captured["nested"] == {"values": ["original value"]}
 
 
+def test_report_returns_before_large_cache_is_compressed(
+    client, feedback_root: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import zipfile
+    from fastapi import BackgroundTasks
+    from core.material_cache import default_cache_directory
+    from tests.test_feedback_router_unit import _enable_fake_feedback_server
+
+    receipts = []
+    _enable_fake_feedback_server(monkeypatch, receipts)
+    cache = default_cache_directory() / "matrix.npy"
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_bytes(b"a" * (20 * 1024 * 1024))
+
+    # TestClient normally waits for background tasks even after sending the response.
+    pending = []
+    run = BackgroundTasks.__call__
+
+    async def defer(tasks):
+        pending.append(tasks)
+
+    monkeypatch.setattr(BackgroundTasks, "__call__", defer)
+    response = client.post("/api/feedback/bug-report", json=_payload(
+        screenshot_data_url="data:image/png;base64," + "a" * 1024,
+    ))
+    assert response.status_code == 200
+    assert response.json()["assembly_status"] == "in_progress"
+    assert response.json()["submission_status"] == "pending"
+    ticket = next(feedback_root.glob(f"*/{response.json()['ticket_id']}"))
+    assert not (ticket / "session-data.zip").exists()
+    assert (ticket / "screenshot.png").is_file()
+
+    asyncio.run(run(pending.pop()))
+    report = json.loads((ticket / "ticket.json").read_text(encoding="utf-8"))
+    assert report["assembly_status"] == "done"
+    assert report["submission"]["status"] == "submitted"
+    with zipfile.ZipFile(ticket / "session-data.zip") as archive:
+        member = next(name for name in archive.namelist() if name.endswith("_matrix.npy"))
+        assert archive.read(member) == cache.read_bytes()
+    bundle = receipts[0]["bundle"]
+    assert {"session-data.zip", "backend-logs.zip", "screenshot.png"} <= {
+        item.name for item in bundle.files
+    }
+
+
 def test_unexpected_diagnostic_failure_does_not_abort_the_ticket(
     client, feedback_root: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     def fail(*args, **kwargs):
         raise RuntimeError("unexpected diagnostic capture failure")
 
-    monkeypatch.setattr("api.routers.feedback.collect_backend_diagnostics", fail)
+    monkeypatch.setattr("api.feedback_assembler.collect_backend_diagnostics", fail)
     response = client.post("/api/feedback/bug-report", data={"request_payload": json.dumps(_payload())}, files={
         "source_files": ("original.stl", b"complete model", "application/octet-stream"),
     })
@@ -501,6 +549,10 @@ def test_log_archive_survives_disconnected_console(
         assert result["status"] == "attached"
         with zipfile.ZipFile(archive_path) as archive:
             assert len(archive.namelist()) == 1
-            assert archive.read(archive.namelist()[0]) == b"original preview failure\n"
+            # The text-mode handler writes the platform line ending; the
+            # archive keeps the log bytes unchanged.
+            assert archive.read(archive.namelist()[0]) == (
+                f"original preview failure{os.linesep}".encode()
+            )
     finally:
         handler.close()

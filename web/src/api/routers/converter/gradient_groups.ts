@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/gradient_groups.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/gradient_groups.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-import { HTTPException } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import { sessionStore } from "../../dependencies";
+import { previewSessionExpired } from "../../errors";
 import { GradientGroupsResponse } from "../../schemas/converter";
 import { getLogger } from "../../structured_logging";
 import { requireSession } from "./common";
@@ -28,6 +28,6 @@ router.get("/gradient-groups/{session_id}", { response: GradientGroupsResponse }
       error_type: error.name,
       error_message: error.message,
     });
-    throw new HTTPException(500, "Cached gradient group payload is corrupted");
+    throw previewSessionExpired("Cached gradient group payload is corrupted");
   }
 });

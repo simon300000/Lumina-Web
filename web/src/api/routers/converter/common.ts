@@ -1,18 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/common.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/common.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Differences: `bind_session_id` has no contextvar here, so `requireSession` does not bind; pickle is not
 // used, so `UnpicklingError` is not one of the handled errors; `_require_preview_cache` and the colour
 // lookup and `load_session_lut_runtime` are async because files and OpenCV are.
-import { inferMaterialArchiveBaseChannelIdx } from "../../../core/material_lut_synthesis";
+import { inferMaterialArchiveBaseChannelIdx, materialOutputNames } from "../../../core/material_lut_synthesis";
+import { CoreValidationError } from "../../../core/errors";
 import type { NdArray } from "../../../core/ndarray";
+import { resolveLayerHeightMm } from "../../../core/print_layers";
+import { validateSvgCompensationScope } from "../../../core/svg_hole_compensation";
 import { lutPathExists } from "../../lut_path";
-import { PrinterConfig } from "../../../config/printer_config";
 import {
   KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, ValueError, EOFError,
 } from "../../../engine/errors";
 import { HTTPException } from "../../../engine/http";
+import { modelCopy } from "../../../engine/schema";
 import { initImageCodec } from "../../../lib/pillow_open";
 import { Image } from "../../../lib/pillow_image";
 import { encodePng } from "../../../lib/pillow_png";
@@ -22,9 +25,10 @@ import type { KDTree } from "../../../lib/kdtree";
 import { COLOR_RGB2LAB, Cv2Error, loadOpenCV } from "../../../wasm/opencv";
 import { type LoadedLutData, loadLut } from "../../../core/pipeline/processing_ops/lut_loader";
 import { normalizeDynamicMaterialSettings } from "../../dynamic_material_settings";
-import { toHttpException } from "../../errors";
+import { previewSessionExpired, resourceError, toHttpException } from "../../errors";
 import { computeGradientGroupPayload } from "../../gradient_group_payload";
 import { hydratePreviewCache, isPreviewCacheArtifactRef } from "../../preview_cache_artifacts";
+import type { ConvertGenerateRequest } from "../../schemas/converter";
 import type { SessionData, SessionStore } from "../../session_store";
 import { getLogger } from "../../structured_logging";
 import {
@@ -53,6 +57,12 @@ export const MODEL_SURFACE_THICKNESS_UNKNOWN = "model_surface_thickness_unknown"
 export const MODEL_SURFACE_INSUFFICIENT_THICKNESS = "model_surface_insufficient_thickness";
 export const MODEL_SURFACE_BOOLEAN_FAILED = "model_surface_boolean_failed";
 export const MODEL_SURFACE_ARTWORK_NO_OVERLAP = "model_surface_artwork_no_overlap";
+export const MODEL_SURFACE_NO_PLANAR_REGION = "model_surface_no_planar_region";
+export const MODEL_SURFACE_AREA_TOO_SMALL = "model_surface_area_too_small";
+export const MODEL_SURFACE_INVALID_FACE_INDEX = "model_surface_invalid_face_index";
+export const MODEL_SURFACE_MULTI_ISLAND_UNSUPPORTED = "model_surface_multi_island_unsupported";
+export const MODEL_SURFACE_CONCAVITY_UNSUPPORTED = "model_surface_concavity_unsupported";
+export const MODEL_SURFACE_SELECTION_TOO_COMPLEX = "model_surface_selection_too_complex";
 
 export const MODEL_SURFACE_PUBLIC_ERROR_MESSAGES: Readonly<Record<string, string>> = {
   [MODEL_SURFACE_EMPTY_GEOMETRY]:
@@ -72,6 +82,22 @@ export const MODEL_SURFACE_PUBLIC_ERROR_MESSAGES: Readonly<Record<string, string
     "Model-surface pocket calculation failed. Submit a bug report with the model and artwork attached.",
   [MODEL_SURFACE_ARTWORK_NO_OVERLAP]:
     "The artwork does not cover the selected model surface. Move it onto the surface and preview again.",
+  [MODEL_SURFACE_NO_PLANAR_REGION]:
+    "No flat or gently curved patch could be formed at this click point. " +
+    "Try increasing the angle/flatness tolerance or clicking an adjacent flatter face.",
+  [MODEL_SURFACE_AREA_TOO_SMALL]:
+    "The selected patch is too small for surface overlay. Increase the tolerance or select a larger face.",
+  [MODEL_SURFACE_INVALID_FACE_INDEX]:
+    "The clicked face index is out of range for this model. Reload the model and click a visible surface again.",
+  [MODEL_SURFACE_MULTI_ISLAND_UNSUPPORTED]:
+    "Disconnected multi-island surface selection is not supported in single-surface mode. " +
+    "Select one connected surface at a time.",
+  [MODEL_SURFACE_CONCAVITY_UNSUPPORTED]:
+    "The selected surface is too concave for the pattern to embed securely without floating. " +
+    "Reduce the angle/flatness tolerance or select a flatter surface.",
+  [MODEL_SURFACE_SELECTION_TOO_COMPLEX]:
+    "The selected surface or model exceeds the processing complexity budget. " +
+    "Reduce the selection area, tighten the tolerance, or simplify the mesh.",
 };
 export const PREVIEW_CACHE_UNAVAILABLE_DETAIL = "Preview data is unavailable. Re-run preview and try again.";
 export const PREVIEW_CACHE_INVALID_DETAIL = "Preview data is unavailable. Re-run preview before trying again.";
@@ -95,16 +121,30 @@ export const MATERIAL_SOLVER_CACHE_UNAVAILABLE_DETAIL =
 
 const log = getLogger("api.routers.converter.common");
 
-/** core/svg_hole_compensation.validate_svg_compensation_scope, mapped to 422. */
+/** Generate from the raster preview when the vector preview of an SVG had to be composited as pixels. */
+export function applySvgPreviewRasterMode<
+  T extends Pick<ConvertGenerateRequest, "modeling_mode" | "svg_hole_compensation_enabled">,
+>(request: T, session: SessionData, cache: Record<string, any>): T {
+  if (
+    request.modeling_mode === "vector" && session.modeling_mode === "vector" &&
+    cache.modeling_mode === "high-fidelity" &&
+    pyStr(session.image_path ?? "").toLowerCase().endsWith(".svg")
+  ) {
+    return modelCopy(request, { modeling_mode: "high-fidelity", svg_hole_compensation_enabled: false } as Partial<T>);
+  }
+  return request;
+}
+
+/** Map unsupported SVG compensation scope to an actionable request error. */
 export function validateSvgHoleCompensation(
   { enabled, imagePath, modelingMode }: { enabled: unknown; imagePath: string; modelingMode: unknown },
 ): void {
-  if (!enabled) return;
-  // Path(image_path).suffix
-  const name = imagePath.replace(/\/+$/, "").split("/").at(-1) ?? "";
-  const suffix = /^.+?(\.[^.]*)$/s.exec(name)?.[1] ?? "";
-  if (suffix.toLowerCase() !== ".svg" || modelingMode !== "vector") {
-    throw new HTTPException(422, "SVG hole compensation requires an SVG in vector mode / SVG 孔洞补偿需要矢量模式的 SVG 输入");
+  try {
+    validateSvgCompensationScope({ enabled: Boolean(enabled), imagePath, modelingMode });
+  } catch (error) {
+    if (error instanceof CoreValidationError) throw toHttpException(error, "SVG hole compensation");
+    if (error instanceof ValueError) throw new HTTPException(422, error.message);
+    throw error;
   }
 }
 
@@ -372,7 +412,9 @@ export function resolveSessionDynamicMaterialSettings({
     materialSource === "material_archive" && sessionValues.material_dynamic_layer_count_enabled &&
     fieldsSet.has("material_backing_material_index")
   ) {
-    const selectedMaterials = sessionData.selected_materials || [];
+    const selectedMaterials = materialOutputNames(
+      sessionData.selected_materials, sessionData.material_backing_material_dir_name,
+    );
     const sessionBackingIndex = resolveMaterialBackingIndex(
       selectedMaterials, sessionData.material_backing_material_index ?? null,
     );
@@ -384,6 +426,8 @@ export function resolveSessionDynamicMaterialSettings({
   if (mismatches.length) {
     throw new HTTPException(409, {
       code: "dynamic_material_preview_mismatch",
+      action: "rerun_preview",
+      recoverable: true,
       message: "Dynamic material settings differ from the preview. Re-run preview before generating.",
       fields: mismatches,
     });
@@ -461,7 +505,8 @@ export function resolveMaterialArchiveOpticalLayerCount({
     const dynamicMaximum = positiveInt(
       Object.hasOwn(sessionData, "material_max_layer_count") ? sessionData.material_max_layer_count : 10,
     );
-    return dynamicMaximum ?? 10;
+    // Ignore the dormant fixed-layer setting but retain any longer custom recipe.
+    return Math.max(dynamicMaximum || 10, recipeOverrideLayerCount(recipeOverrides) || 0);
   }
   const candidates: number[] = [];
   const cacheRefDepth = cacheMaterialMatrixDepth(cacheRef);
@@ -483,25 +528,36 @@ const formatMm = (value: number) => `${value.toFixed(2)} mm`;
 
 /** Reject material-archive relief heights below the optical stack depth. */
 export function validateMaterialArchiveReliefMinimumHeight({
-  enableRelief, materialSource, heightMode, colorHeightMap, heightmapMaxHeight, ...layerInputs
+  enableRelief, materialSource, heightMode, colorHeightMap, heightmapMaxHeight, layerHeightMm = null,
+  ...layerInputs
 }: {
   enableRelief: boolean;
   materialSource: string;
   heightMode: string | null;
   colorHeightMap: Record<string, unknown> | null;
   heightmapMaxHeight: number | null;
+  layerHeightMm?: number | null;
 } & OpticalLayerInputs): void {
   if (!enableRelief || materialSource !== "material_archive") return;
   const opticalLayers = resolveMaterialArchiveOpticalLayerCount(layerInputs);
   if (opticalLayers === null) return;
-  const minHeightMm = opticalLayers * PrinterConfig.LAYER_HEIGHT;
+  const stored: Record<string, any> = {
+    ...layerInputs.cacheRef?.metadata, ...layerInputs.cache, ...layerInputs.sessionData,
+  };
+  const layerHeight = resolveLayerHeightMm({
+    material_source: materialSource,
+    layer_height_mm: layerHeightMm || stored.layer_height_mm,
+    material_layer_height_mm: stored.material_layer_height_mm,
+  });
+  const minHeightMm = (opticalLayers + 1) * layerHeight;
   const mode = heightMode || "color";
   if (mode === "heightmap") {
     const requested = heightmapMaxHeight || 0.0;
     if (requested + RELIEF_HEIGHT_EPSILON_MM < minHeightMm) {
       throw new HTTPException(422,
         "Material-archive relief heightmap_max_height must be at least " +
-        `${formatMm(minHeightMm)} for ${opticalLayers} optical layers; received ${formatMm(requested)}.`);
+        `${formatMm(minHeightMm)} for ${opticalLayers} optical layers and one backing layer; ` +
+        `received ${formatMm(requested)}.`);
     }
     return;
   }
@@ -516,7 +572,8 @@ export function validateMaterialArchiveReliefMinimumHeight({
   if (minColorHeight + RELIEF_HEIGHT_EPSILON_MM < minHeightMm) {
     throw new HTTPException(422,
       "Material-archive relief color heights must be at least " +
-      `${formatMm(minHeightMm)} for ${opticalLayers} optical layers; received minimum ${formatMm(minColorHeight)}.`);
+      `${formatMm(minHeightMm)} for ${opticalLayers} optical layers and one backing layer; ` +
+      `received minimum ${formatMm(minColorHeight)}.`);
   }
 }
 
@@ -535,7 +592,7 @@ export function handleCoreError(error: unknown, context: string): never {
 
 export function requireSession(store: SessionStore, sessionId: string): SessionData {
   const data = store.get(sessionId);
-  if (data === null) throw new HTTPException(404, `Session ${sessionId} not found`);
+  if (data === null) throw previewSessionExpired();
   return data;
 }
 
@@ -592,11 +649,13 @@ export async function requirePreviewCache(
   fields: ReadonlySet<string> | null = null,
 ): Promise<Record<string, any>> {
   const cache = sessionData.preview_cache ?? null;
-  if (cache === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (cache === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   if (isPreviewCacheArtifactRef(cache)) {
     try {
       return await hydratePreviewCache(cache, { fields: fields === null ? null : new Set(fields) });
     } catch (error) {
+      const resource = resourceError(error, "preview");
+      if (resource !== null) throw resource;
       if (error instanceof OSError || error instanceof EOFError || error instanceof ValueError) {
         log.warning("Preview cache artifact unavailable", {
           event: "converter_preview_cache_artifact_unavailable",
@@ -604,12 +663,44 @@ export async function requirePreviewCache(
           error_type: error.name,
           error_message: error.message,
         });
-        throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+        throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
       }
       throw error;
     }
   }
   return cache;
+}
+
+/** The backing slot of the preview session. A request that names another backing material needs a new preview. */
+export function resolveSessionMaterialBackingIndex(
+  sessionData: SessionData,
+  request: { material_backing_material_index?: number | null; material_backing_material_dir_name?: string | null },
+): number {
+  const independent = sessionData.material_backing_material_dir_name ?? null;
+  const requested = request.material_backing_material_dir_name ?? null;
+  if (requested !== null && requested !== independent) {
+    throw new HTTPException(409, "Backing material changed. Refresh preview.");
+  }
+  return resolveMaterialBacking(
+    sessionData.selected_materials || [],
+    request.material_backing_material_index ?? sessionData.material_backing_material_index ?? null,
+    independent,
+  )[0];
+}
+
+/**
+ * `_resolve_material_backing`: the backing's output slot, and its material name when it is not one of the colour
+ * materials (it then has its own slot after them).
+ */
+export function resolveMaterialBacking(
+  names: readonly string[], index: number | null | undefined, name: string | null | undefined,
+): [index: number, independent: string | null] {
+  if (!name) return [resolveMaterialBackingIndex(names, index), null];
+  const slot = materialOutputNames(names, name).indexOf(name);
+  if (!names.length || (index !== null && index !== undefined && index !== slot)) {
+    throw new HTTPException(422, "Backing material does not match the requested slot.");
+  }
+  return [slot, names.includes(name) ? null : name];
 }
 
 /** `_resolve_material_backing_index` */

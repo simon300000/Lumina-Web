@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/p02_lut_metadata.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/p02_lut_metadata.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // P02: the colour system and the LUT metadata (None when it cannot be loaded, as upstream's except Exception).

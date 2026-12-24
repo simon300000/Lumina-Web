@@ -1,19 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/model_surface/pipeline.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/model_surface/pipeline.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
+//
+// Not ported: `preview_output` of the output library.
 //
 // Paths are storage paths (engine/storage.ts). Run in the engine or a compute Worker.
 
 import { PyTypeError, ValueError } from "../../engine/errors.ts";
 import { readFile } from "../../engine/storage.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
-import { pyFloatValue, pyIntNumber } from "../../lib/py_builtins.ts";
+import { pyBool, pyFloatValue, pyIntNumber } from "../../lib/py_builtins.ts";
 import { Scene, Trimesh } from "../../lib/trimesh.ts";
-import { faceNormals } from "../../lib/trimesh_ops.ts";
+import { concatenate, extrudePolygon, faceNormals } from "../../lib/trimesh_ops.ts";
+import { initEarcut } from "../../wasm/earcut.ts";
 import { type Geometry, Polygon, unionAll } from "../../wasm/geos.ts";
 import { initGeos } from "../../wasm/geos.ts";
 import { initManifold } from "../../wasm/manifold.ts";
 import { buildImageModelContext } from "../converter.ts";
+import { type ExportMaterial, type PreviewColors, resolveCoatingMaterial } from "../export_materials.ts";
 import {
   LayeredCoordinateDomain, certifyLayeredPatternScene, readLayeredCoordinateDomain,
 } from "../layered_coordinate_domain.ts";
@@ -22,12 +26,14 @@ import { validateLayerZEdges } from "../layered_z.ts";
 import type { PipelineContext, PipelineEnvironment } from "../pipeline/coordinator.ts";
 import { resolveMaterialPreview } from "../pipeline/preview_color_utils.ts";
 import { transformMesh } from "../pipeline/s07_mesh_generation.ts";
+import { resolveCoatingHeightMm } from "../print_layers.ts";
 import { resolveVectorWriterGridMm } from "../vector_layer_geometry.ts";
 import {
   MODEL_SURFACE_DISPLAY_LAYER_HEIGHTS_KEY, MODEL_SURFACE_DISPLAY_Z_BOUNDS_KEY, MODEL_SURFACE_LOGICAL_XY_BOUNDS_KEY,
   MODEL_SURFACE_PROJECT_SLOT_NAMES_KEY, type OverlaySceneResult, PreparedSurfacePattern,
   applyModelTransformToOverlayScene, buildEmbeddedOverlayScene, orientOverlaySceneForPrint,
 } from "./assembly.ts";
+import { polygonComponents } from "./footprint.ts";
 import { loadModelSurfaceMesh } from "./loader.ts";
 import { buildPrintableFootprintFromVoxels, buildSlotSurfaceSceneFromVoxels } from "./slot_meshing.ts";
 import {
@@ -53,7 +59,7 @@ export async function buildSurfaceOverlayScene(
     SurfaceOverlayOptions,
   env: PipelineEnvironment = {},
 ): Promise<OverlaySceneResult> {
-  await Promise.all([initGeos(), initManifold()]);
+  await Promise.all([initGeos(), initManifold(), initEarcut()]);
   const file = await readFile(modelPath);
   const loaded = loadModelSurfaceMesh(modelPath, file === null ? null : new Uint8Array(await file.arrayBuffer()));
   const surfaceConverterParams: PipelineContext = { ...converterParams, structure_mode: "Single-sided" };
@@ -80,12 +86,9 @@ export async function buildSurfaceOverlayScene(
       if (style.isResolved) projectMaterials.set(style.material_name!, [style.rgba![0]!, style.rgba![1]!, style.rgba![2]!]);
     }
   }
-  const patternScene = buildPatternScene(ctx, { takeVectorSceneOwnership: true });
-  // dict(ctx.get("material_types") or {}): S01 gives a Map, the material archive a plain object.
-  const rawTypes = ctx.material_types;
-  const materialTypes = new Map<string, string | null>(
-    rawTypes instanceof Map ? rawTypes : Object.entries(rawTypes || {}) as [string, string | null][],
-  );
+  let patternScene = buildPatternScene(ctx, { takeVectorSceneOwnership: true });
+  if (pyBool(converterParams.enable_coating)) patternScene = addSurfaceCoatingPattern(patternScene, ctx, converterParams);
+  const materialTypes = materialTypesOf(ctx);
   materialTypes.set("surface_base", "PLA Basic");
   // This context is private to the model-surface request; drop converter state before the boolean stage.
   for (const key of Object.keys(ctx)) delete ctx[key];
@@ -244,6 +247,66 @@ function buildVectorPatternScene(ctx: PipelineContext, { takeSceneOwnership = fa
 
   certifySurfacePatternScene(patternScene, domain);
   return new PreparedSurfacePattern(patternScene, buildScenePrintableFootprint(patternScene));
+}
+
+/** `dict(ctx.get("material_types") or {})`: S01 gives a Map, the material archive a plain object. */
+function materialTypesOf(ctx: PipelineContext): Map<string, string | null> {
+  const types = ctx.material_types;
+  return new Map(types instanceof Map ? types : Object.entries(types || {}) as [string, string | null][]);
+}
+
+/**
+ * Place a flush transparent film on the outward side of the local pattern, so that it touches the print bed once the
+ * pattern is embedded.
+ */
+export function addSurfaceCoatingPattern(
+  pattern: PreparedSurfacePattern, ctx: PipelineContext, converterParams: Record<string, any>,
+): PreparedSurfacePattern {
+  const coatingHeightMm = resolveCoatingHeightMm(
+    Object.hasOwn(converterParams, "coating_height_mm") ? converterParams.coating_height_mm : ctx.coating_height_mm,
+  );
+  let material = (ctx.resolved_coating_material ?? null) as ExportMaterial | null;
+  if (material === null) {
+    const materialTypes = materialTypesOf(ctx);
+    const colors = ctx.preview_colors ?? {};
+    material = resolveCoatingMaterial(converterParams.coating_material, {
+      slotNames: ctx.slot_names ?? [],
+      previewColors: (colors instanceof Map ? colors : new Map(Object.entries(colors))) as PreviewColors,
+      materialTypes,
+    });
+    ctx.resolved_coating_material = material;
+    ctx.material_types = materialTypes.set(material.name, material.materialType);
+  }
+
+  const { scene, printableFootprint } = pattern;
+  const colorTopZ = scene.bounds![5];
+  const mesh = transformMesh(
+    extrudeCoatingFootprint(printableFootprint, coatingHeightMm), [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, colorTopZ, 0, 0, 0, 1],
+  );
+  mesh.visual.faceColors = [...material.rgb, 255];
+  mesh.metadata.name = material.name;
+  mesh.metadata.bambu_material_name = material.name;
+  scene.addGeometry(mesh, material.name, material.name);
+
+  const domain = readLayeredCoordinateDomain(scene, { requireCertified: true });
+  if (domain === null) throw new ModelSurfaceError("Overlay pattern coordinate-domain metadata is invalid.");
+  const { canvasMinUnits, canvasMaxUnits, xyGridMm } = domain;
+  certifySurfacePatternScene(scene, LayeredCoordinateDomain.fromCanvasAndLayers({
+    widthMm: (canvasMaxUnits[0] - canvasMinUnits[0]) * xyGridMm,
+    heightMm: (canvasMaxUnits[1] - canvasMinUnits[1]) * xyGridMm,
+    xyGridMm,
+    layerHeightsMm: [...domain.layerHeightsMm, coatingHeightMm],
+  }));
+  return new PreparedSurfacePattern(scene, printableFootprint);
+}
+
+function extrudeCoatingFootprint(footprint: Geometry, coatingHeightMm: number): Trimesh {
+  const components = polygonComponents(footprint);
+  if (components.length === 0) throw new ModelSurfaceError("Overlay pattern printable footprint is empty.");
+  const meshes = components.map((component) => extrudePolygon(component, coatingHeightMm));
+  const mesh = meshes.length === 1 ? meshes[0]! : concatenate(meshes);
+  if (mesh.faceCount === 0) throw new ModelSurfaceError("Transparent coating mesh is empty.");
+  return mesh;
 }
 
 /** Publish compatibility metadata and certify one canonical pattern. */

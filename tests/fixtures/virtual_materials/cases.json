@@ -1,0 +1,686 @@
+{
+ "overrides": [
+  {
+   "region_id": "a",
+   "virtual_materials": [
+    {
+     "name": "Silver",
+     "hex": "#8899AA"
+    },
+    {
+     "name": "Gold",
+     "hex": "FFD700"
+    }
+   ]
+  },
+  {
+   "region_id": "b",
+   "virtual_materials": [
+    {
+     "name": "Gold",
+     "hex": "FFD700"
+    }
+   ]
+  }
+ ],
+ "registries": [
+  {
+   "physical": 4,
+   "recipe": null,
+   "registry": [
+    {
+     "name": "Silver",
+     "hex": "#8899AA"
+    },
+    {
+     "name": "Gold",
+     "hex": "FFD700"
+    }
+   ],
+   "regions": {
+    "a": [
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "b": [
+     [
+      4,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "physical": 4,
+   "recipe": 4,
+   "registry": [
+    {
+     "name": "Silver",
+     "hex": "#8899AA"
+    },
+    {
+     "name": "Gold",
+     "hex": "FFD700"
+    }
+   ],
+   "regions": {
+    "a": [
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "b": [
+     [
+      4,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "physical": 5,
+   "recipe": 4,
+   "registry": [
+    {
+     "name": "Silver",
+     "hex": "#8899AA"
+    },
+    {
+     "name": "Gold",
+     "hex": "FFD700"
+    }
+   ],
+   "regions": {
+    "a": [
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "b": [
+     [
+      4,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "physical": 3,
+   "recipe": 2,
+   "registry": [
+    {
+     "name": "Silver",
+     "hex": "#8899AA"
+    },
+    {
+     "name": "Gold",
+     "hex": "FFD700"
+    }
+   ],
+   "regions": {
+    "a": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "b": [
+     [
+      2,
+      4
+     ]
+    ]
+   }
+  }
+ ],
+ "lengths": [
+  [
+   {},
+   4,
+   4
+  ],
+  [
+   {
+    "selected_materials": [
+     "a",
+     "b"
+    ],
+    "material_source": "lut"
+   },
+   4,
+   4
+  ],
+  [
+   {
+    "selected_materials": [],
+    "material_source": "material_archive"
+   },
+   4,
+   4
+  ],
+  [
+   {
+    "selected_materials": [
+     "a",
+     "b"
+    ],
+    "material_source": "material_archive"
+   },
+   4,
+   2
+  ],
+  [
+   {
+    "selected_materials": [
+     "a",
+     "b"
+    ],
+    "material_source": "material_archive",
+    "material_backing_material_dir_name": "c"
+   },
+   2,
+   3
+  ],
+  [
+   {
+    "selected_materials": [
+     "a",
+     "b"
+    ],
+    "material_source": "material_archive",
+    "material_backing_material_dir_name": "b"
+   },
+   2,
+   2
+  ]
+ ],
+ "extended": [
+  {
+   "cache": {},
+   "physical": 2,
+   "registry": [
+    {
+     "name": "Silver",
+     "hex": "#8899AA"
+    }
+   ],
+   "expected": {
+    "color_conf": {
+     "slots": [
+      "Slot_0",
+      "Slot_1",
+      "Silver"
+     ],
+     "preview": [
+      [
+       2,
+       [
+        136,
+        153,
+        170,
+        255
+       ]
+      ]
+     ]
+    },
+    "slot_names": [
+     "Slot_0",
+     "Slot_1",
+     "Silver"
+    ],
+    "preview_colors": [
+     [
+      2,
+      [
+       136,
+       153,
+       170,
+       255
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "cache": {
+    "color_conf": {
+     "name": "x",
+     "slots": [
+      "White",
+      "Red"
+     ],
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        220,
+        0,
+        0,
+        255
+       ]
+      ]
+     ]
+    }
+   },
+   "physical": 2,
+   "registry": [
+    {
+     "name": "Silver",
+     "hex": "#8899AA"
+    },
+    {
+     "name": "Gold",
+     "hex": "FFD700"
+    }
+   ],
+   "expected": {
+    "color_conf": {
+     "name": "x",
+     "slots": [
+      "White",
+      "Red",
+      "Silver",
+      "Gold"
+     ],
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        220,
+        0,
+        0,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        136,
+        153,
+        170,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        255,
+        215,
+        0,
+        255
+       ]
+      ]
+     ]
+    },
+    "slot_names": [
+     "White",
+     "Red",
+     "Silver",
+     "Gold"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       0,
+       0,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       136,
+       153,
+       170,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       255,
+       215,
+       0,
+       255
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "cache": {
+    "color_conf": {
+     "slots": [
+      "White",
+      "Red"
+     ],
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        220,
+        0,
+        0,
+        255
+       ]
+      ]
+     ]
+    },
+    "slot_names": [
+     "Jade",
+     "Rot",
+     "Base"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       220,
+       0,
+       0,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ]
+    ]
+   },
+   "physical": 3,
+   "registry": [
+    {
+     "name": "Gold",
+     "hex": "FFD700"
+    }
+   ],
+   "expected": {
+    "color_conf": {
+     "slots": [
+      "White",
+      "Red",
+      "Slot_2",
+      "Gold"
+     ],
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        220,
+        0,
+        0,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        255,
+        215,
+        0,
+        255
+       ]
+      ]
+     ]
+    },
+    "slot_names": [
+     "Jade",
+     "Rot",
+     "Base",
+     "Gold"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       220,
+       0,
+       0,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       255,
+       215,
+       0,
+       255
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "cache": {
+    "slot_names": [
+     "Jade",
+     "Rot",
+     "Old virtual"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       0,
+       0,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       220,
+       0,
+       0,
+       255
+      ]
+     ]
+    ],
+    "color_conf": null
+   },
+   "physical": 2,
+   "registry": [
+    {
+     "name": "Gold",
+     "hex": "FFD700"
+    }
+   ],
+   "expected": {
+    "slot_names": [
+     "Jade",
+     "Rot",
+     "Gold"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       0,
+       0,
+       255
+      ]
+     ],
+     [
+      2,
+      [
+       255,
+       215,
+       0,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "slots": [
+      "Slot_0",
+      "Slot_1",
+      "Gold"
+     ],
+     "preview": [
+      [
+       2,
+       [
+        255,
+        215,
+        0,
+        255
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "cache": {
+    "slot_names": [
+     "Jade"
+    ]
+   },
+   "physical": 1,
+   "registry": [],
+   "expected": {
+    "slot_names": [
+     "Jade"
+    ]
+   }
+  },
+  {
+   "cache": {
+    "slot_names": [
+     "Jade"
+    ]
+   },
+   "physical": 1,
+   "registry": [
+    {
+     "name": "bad",
+     "hex": "#fff"
+    }
+   ],
+   "error": [
+    "ValueError",
+    "Invalid virtual material colour"
+   ]
+  }
+ ]
+}

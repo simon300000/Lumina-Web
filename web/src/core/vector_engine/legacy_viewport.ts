@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** Viewports (nested svg elements, symbols and viewBox) and clip paths of the legacy SVG parser. */
@@ -10,8 +10,9 @@ import { formatGeneral, pyLower, pySplit, pyStrip } from "../../lib/py_builtins.
 import { hypot } from "../../lib/py_math.ts";
 import { floatRepr } from "../../lib/python_json.ts";
 import { Length, type Num, Path, type SVG, type SVGElement, Shape, max, min, pyFloat } from "../../lib/svgelements/index.ts";
-import { type Geometry, Polygon, box, makeValidIfNeeded, unionAll } from "../../wasm/geos.ts";
+import { type Geometry, Polygon, box, makeValidIfNeeded } from "../../wasm/geos.ts";
 import { parseSvgDocument } from "../svg_arc_geometry.ts";
+import { safeUnionGeometries } from "../vector_structure.ts";
 import {
   combineEvenodd, combineNonzero, extractPolygonal, polygonFromCoords, samplePath, subpathItems, subpathsOf,
 } from "./legacy_geometry.ts";
@@ -95,7 +96,8 @@ export function correctGeometry(
 
 /** The last part of `_clip_path_base_geometry`. Null when the clip has no area: it then clips nothing. */
 export const unionClips = (polygons: readonly Geometry[]): Geometry | null =>
-  polygons.length === 0 ? new Polygon() : extractPolygonal(makeValidIfNeeded(unionAll(polygons)));
+  polygons.length === 0 ? new Polygon() : extractPolygonal(makeValidIfNeeded(
+    safeUnionGeometries(polygons, { context: "clip_path", polygonalOnly: true })));
 
 /** The smallest and largest coordinates of points [x, y], NaN when one is NaN, as `np.min` and `np.max`. */
 export function pointBounds(points: readonly Float64Array[], stride: number): ViewBox {

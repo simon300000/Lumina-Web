@@ -7,7 +7,7 @@
 //   cache and clear-cache empties it).
 // - Status code and JSON body equal after JSON parsing; 422 validation bodies compared as loc, msg and type. Only
 //   `/api/files/<id>` ids are masked. An exception the router does not handle is the app's 500
-//   `{"detail": "Internal server error"}` on both sides (its type and text are information only).
+//   answer (`internal_processing_error`) on both sides.
 // - Log records of api.routers.five_color: level and `event`, in order, exact.
 // - generate-swatch: the exporter arguments (without the scene; output_path with the timestamp masked) and the
 //   scene exact, as in five_color_combination.test.ts; the registered download is named
@@ -59,7 +59,6 @@ interface Case {
   status: number;
   body: unknown;
   events: [string, unknown][];
-  unhandled?: [string, string];
   exports?: unknown[];
   download_filename?: string;
   preview?: unknown[];

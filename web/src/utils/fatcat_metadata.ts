@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) utils/fatcat_metadata.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) utils/fatcat_metadata.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -10,20 +10,23 @@
  * JSON keeps Python's int/float distinction (see `lib/python_json.ts`), so never pass it
  * through JSON.parse/JSON.stringify.
  */
-import { NativeMaterialSelectionError, TemplateLayoutError, ExternalSpoolSelectionError } from "../core/errors.ts";
+import {
+  ExternalSpoolSelectionError, NativeMaterialSelectionError, TemplateHardwareMismatchError, TemplateLayoutError,
+} from "../core/errors.ts";
 import { LUMINA_PROJECT_PRESET_NAME } from "../core/machine_process_overlay.ts";
 import {
   type DeviceProfile, MachineRegistrySelectionError, loadMachineRegistry, resolveMachineRegistryRoot,
   validateDeviceProfileSelection,
 } from "../core/machine_registry.ts";
+import { p3cManualFilamentMaps } from "../core/template_material_mapping.ts";
 import { formatNativeNozzleSize, getPrinterProfile, normalizeSlicerSoftwareId } from "../config/printers.ts";
 import {
   FileNotFoundError, JSONDecodeError, KeyError, PyTypeError, RuntimeError, ValueError,
 } from "../engine/errors.ts";
 import {
-  formatGeneral, pyBool, pyCasefold, pyGet, pyGetItem, pyIntNumber, pyRepr, pyStr, pyStrip,
+  formatGeneral, pyBool, pyCasefold, pyFloatValue, pyGet, pyGetItem, pyIntNumber, pyLower, pyRepr, pyStr, pyStrip,
 } from "../lib/py_builtins.ts";
-import { pyJsonDumps, pyJsonLoads } from "../lib/python_json.ts";
+import { isPyNumber, pyFloat, pyJsonDumps, pyJsonLoads, toNumber } from "../lib/python_json.ts";
 import { pathName } from "../lib/python_path.ts";
 import type { Bounds } from "../lib/trimesh.ts";
 import type { PackageReader } from "../lib/zip_file.ts";
@@ -112,6 +115,13 @@ export function externalSpoolFilamentMap(
     );
   }
   return slotNames.map((name) => (name === material ? 2 : 1));
+}
+
+/** Pass saved SwapTek assignments to FatCat in its one-based plate notation. Changes `request`. */
+export function applyP3cHotendMapping(request: JsonObject, project: JsonObject): void {
+  if (hasOwn(request["plate"], "filament_maps")) return;
+  const heads = p3cManualFilamentMaps(project, request["slicer_id"], {});
+  if (heads !== null) request["plate"]["filament_maps"] = heads;
 }
 
 /** Return the SDK identity for an existing Lumina plate choice. */
@@ -380,7 +390,6 @@ export function buildBuiltinProjectSettingsRequest(
   if (!target.buildPlateUid) delete request["build_plate_uid"];
   Object.assign(request, {
     project_source: "fatcat_native",
-    project_preset_name: LUMINA_PROJECT_PRESET_NAME,
     hardware_mode: "preserve_source",
     machine_uid: target.machineUid,
     nozzle_uid: target.nozzleUid,
@@ -397,6 +406,8 @@ export function buildBuiltinProjectSettingsRequest(
     }),
   });
   if (target.buildPlateUid) request["build_plate_uid"] = target.buildPlateUid;
+  // Bambu Studio keeps the identity of the system process preset.
+  if (target.slicerId !== "BambuStudio") request["project_preset_name"] = LUMINA_PROJECT_PRESET_NAME;
   if (options.nativePrintProfileName) request["native_print_profile_name"] = options.nativePrintProfileName;
   if (options.nativeFilamentProfileNames != null) {
     request["native_filament_profile_names"] = [...options.nativeFilamentProfileNames];
@@ -443,6 +454,7 @@ export function buildMergedProjectSettingsRequest(options: {
       if (slot.sourceSlotIndex != null) entry["source_slot_index"] = Math.trunc(slot.sourceSlotIndex);
       return entry;
     });
+    p3cManualFilamentMaps(project, target.slicerId, source);
     if (sourceIndex) source["project_settings"] = stripTemplateMetadata(project);
     return source;
   });
@@ -453,8 +465,8 @@ export function buildMergedProjectSettingsRequest(options: {
     material_mode: "preserve_template",
     enable_prime_tower: "1",
     merge_sources: mergeSources,
-    project_preset_name: LUMINA_PROJECT_PRESET_NAME,
   };
+  if (target.slicerId !== "BambuStudio") request["project_preset_name"] = LUMINA_PROJECT_PRESET_NAME;
   if (target.buildPlateUid) request["build_plate_uid"] = target.buildPlateUid;
   return request;
 }
@@ -662,12 +674,111 @@ function projectValidationError(detail: JsonObject): Error {
   return new NativeMaterialSelectionError(detail);
 }
 
+/** `len(value or [])` of the first truthy value. */
+function firstLength(...values: unknown[]): number {
+  const value = values.find(pyBool);
+  return Array.isArray(value) ? value.length : 0;
+}
+
+/** Describe a legacy native failure using the original and requested material axes. */
+export function templateProjectionError(
+  project: JsonObject, request: JsonObject, error: Error, fallbackField: string,
+): TemplateLayoutError {
+  const reason = error.message;
+  const field = (reason.match(/[\p{L}\p{N}_]+/gu) ?? []).find((token) => hasOwn(project, token)) ?? fallbackField;
+  const details: JsonObject = { ...projectSourceHints(project) };
+  for (const key of ["source_slicer", "source_version"]) {
+    const value = pyGet(request, key);
+    if (pyBool(value)) details[key] = value;
+  }
+  Object.assign(details, {
+    field,
+    domain: field === "different_settings_to_system" ? "scoped_differences" : "project",
+    source_slots: firstLength(pyGet(project, "filament_settings_id"), pyGet(project, "filament_colour")),
+    target_slots: firstLength(pyGet(request, "source_materials")),
+    reason,
+  });
+  const value: unknown = pyGet(project, field);
+  if (Array.isArray(value)) details["actual_length"] = value.length;
+  return new TemplateLayoutError(details);
+}
+
+function machineDifferenceIndex(project: JsonObject, slicerId: string | null): number | null {
+  if (slicerId === "AnycubicSlicerNext") {
+    // PresetBundle reads process at 0, one scope per filament colour, then the printer.
+    // Native templates may omit trailing empty scopes.
+    const colors: unknown = pyGet(project, "filament_colour");
+    return Array.isArray(colors) && colors.length > 0 ? colors.length + 1 : null;
+  }
+  const scopes: unknown = pyGet(project, "different_settings_to_system");
+  return Array.isArray(scopes) && scopes.length >= 2 ? scopes.length - 1 : null;
+}
+
+export function hasMachineLayerMinimum(project: JsonObject, options: { slicerId: string }): boolean {
+  const index = machineDifferenceIndex(project, options.slicerId);
+  const scopes: unknown = pyGet(project, "different_settings_to_system");
+  if (index === null || !Array.isArray(scopes) || index >= scopes.length) return false;
+  return typeof scopes[index] === "string" && scopes[index].split(";").includes("min_layer_height");
+}
+
+/** Preserve an authored minimum when the slicer reloads its system printer. Changes `project`. */
+export function registerMachineLayerMinimum(project: JsonObject, options: { slicerId?: string | null } = {}): void {
+  const index = machineDifferenceIndex(project, options.slicerId ?? null);
+  if (index !== null) registerDifference(project, index, "min_layer_height");
+}
+
+/** Python `==` for JSON values: numbers compare by value. */
+export function sameJson(left: unknown, right: unknown): boolean {
+  const number = (value: unknown): number | null =>
+    (typeof value === "boolean" ? Number(value) : isPyNumber(value) ? toNumber(value) : null);
+  const first = number(left);
+  const second = number(right);
+  if (first !== null || second !== null) return first === second;
+  if (left === null || right === null || typeof left !== "object" || typeof right !== "object") return left === right;
+  if (Array.isArray(left) !== Array.isArray(right)) return false;
+  const keys = Object.keys(left);
+  return keys.length === Object.keys(right).length &&
+    keys.every((key) => hasOwn(right, key) && sameJson((left as JsonObject)[key], (right as JsonObject)[key]));
+}
+
+/** Keep post-composition edits when Bambu-family slicers reload the system process. Changes `project`. */
+export function setProcessSetting(project: JsonObject, key: string, value: unknown, _slicerId: string): void {
+  if (Array.isArray(pyGet(project, "different_settings_to_system")) && !sameJson(pyGet(project, key), value)) {
+    registerDifference(project, 0, key);
+  }
+  project[key] = value;
+}
+
+function registerDifference(project: JsonObject, index: number, field: string): void {
+  const value: unknown = pyGet(project, "different_settings_to_system", []);
+  if (!Array.isArray(value)) return;
+  const scopes: unknown[] = [...value];
+  while (scopes.length <= index) scopes.push("");
+  const scope = scopes[index];
+  if (typeof scope !== "string") return;
+  const keys = scope.split(";");
+  if (keys.includes(field)) return;
+  scopes[index] = [...keys.filter((key) => key), field].join(";");
+  project["different_settings_to_system"] = scopes;
+}
+
 /** Read numeric layout facts through Fat Cat. */
 export function readProjectLayout(project: JsonObject, options: { slicerId: string }): ProjectLayout {
   const request = sourceRequest(project, templateSelection(options.slicerId));
-  return parseNativeJson(withSdkErrors(() => getFatcat().readProjectLayout(
+  const layout = parseNativeJson(withSdkErrors(() => getFatcat().readProjectLayout(
     pyJsonDumps(stripTemplateMetadata(project), { ensureAscii: false }), pyJsonDumps(request),
   )));
+  if (options.slicerId === "QIDIStudio") {
+    // QIDI 2.7 defaults to a square rib tower even when the project omits these keys. Its
+    // native filament preset can restore a 45 mm³ purge.
+    const ribWall = ["1", "true"].includes(pyLower(pyStr(pyGet(project, "prime_tower_rib_wall", "1"))));
+    layout["uses_rib_wall"] = layout["tower_square_rib_body"] = ribWall;
+    layout["tower_wall_types"] = ["rib", "rectangle"];
+    layout["tower_rib_width"] = pyFloat(ribWall ? pyFloatValue(pyGet(project, "prime_tower_rib_width", 8)) : 0.0);
+    if (!hasOwn(project, "prime_tower_infill_gap")) layout["tower_infill_spacing_ratio"] = pyFloat(1.5);
+    layout["purge_volume"] = pyFloat(Math.max(45.0, toNumber(pyGetItem(layout, "purge_volume"))));
+  }
+  return layout;
 }
 
 /** Read warning codes from an optional placement part. */
@@ -699,10 +810,26 @@ export function serializeLayerConfigRanges(data: JsonObject, fineLayerHeightMm: 
 export function validateTemplateHardware(
   template: JsonObject, expected: JsonObject, sourceSlicer: string, selectedSlicer: string,
 ): void {
-  withSdkErrors(() => getFatcat().validateTemplateHardware(
-    pyJsonDumps(template, { ensureAscii: false }), pyJsonDumps(expected, { ensureAscii: false }),
-    sourceSlicer, selectedSlicer,
-  ), true);
+  try {
+    getFatcat().validateTemplateHardware(
+      pyJsonDumps(template, { ensureAscii: false }), pyJsonDumps(expected, { ensureAscii: false }),
+      sourceSlicer, selectedSlicer,
+    );
+  } catch (error) {
+    if (error instanceof ProjectValidationError) throw projectValidationError(error.detail);
+    if (!(error instanceof ValueError || error instanceof RuntimeError)) throw error;
+    const field = sourceSlicer !== selectedSlicer ? "slicer"
+      : ["printer_model", "nozzle_diameter"].find((key) => !sameJson(pyGet(template, key), pyGet(expected, key))) ??
+        "project_settings.config";
+    throw new TemplateHardwareMismatchError({
+      source_slicer: sourceSlicer,
+      ...projectSourceHints(template),
+      domain: "hardware",
+      field,
+      reason: error.message,
+      source_slots: firstLength(pyGet(template, "filament_settings_id"), pyGet(template, "filament_colour")),
+    });
+  }
 }
 
 /** Interpret source metadata text in C++. */
@@ -790,13 +917,73 @@ export async function readSourceMetadataParts(
   return [metadata, parts];
 }
 
+/** Recover a saved Orca process list only when its parent fits the composed hardware. */
+function orcaProcessPrinters(project: JsonObject, settings: JsonObject, request: JsonObject): string[] | null {
+  const printers: unknown = pyGet(project, "print_compatible_printers");
+  if (!Array.isArray(printers) || !printers.every((name) => typeof name === "string" && pyStrip(name))) return null;
+  if (printers.length === 0) return [];
+  const parents: unknown = pyGet(project, "inherits_group");
+  const last: unknown = Array.isArray(parents) && parents.length > 0 ? parents.at(-1) : null;
+  const parent: unknown = pyBool(last) ? last : pyGet(project, "printer_settings_id");
+  if (!printers.includes(parent)) return null;
+  const diameters: unknown = pyGet(settings, "nozzle_diameter");
+  if (!Array.isArray(diameters) || diameters.length === 0) return null;
+  const nozzle = formatNativeNozzleSize(diameters[0]);
+  if (nozzle === null) return null;
+  let preset: JsonObject;
+  try {
+    preset = nativeProjectSource({
+      slicer_id: "OrcaSlicer", application_version: pyGetItem(request, "application_version"),
+      source_machine_profile_name: parent, nozzle_uid: `nozzle:${nozzle}mm`,
+    });
+  } catch (error) {
+    if (error instanceof ValueError) return null; // An unknown parent cannot identify the installed machine.
+    throw error;
+  }
+  for (const key of ["machine_uid", "nozzle_uid"]) {
+    const value = pyGet(request, key);
+    if (pyBool(value) && value !== pyGetItem(preset, key)) return null;
+  }
+  const hardware = pyGetItem(preset, "hardware_settings") as JsonObject;
+  if (pyGetItem(hardware, "printer_model") !== pyGet(settings, "printer_model")) return null;
+  const native = (pyGetItem(hardware, "nozzle_diameter") as unknown[]).map(formatNativeNozzleSize);
+  return sameJson(native, diameters.map(formatNativeNozzleSize)) ? printers : null;
+}
+
 /** Compose project settings from an explicit base project. */
 export function composeProjectSettings(baseProject: JsonObject, request: JsonObject): ProjectComposition {
   const projectJson = pyJsonDumps(stripTemplateMetadata(baseProject), COMPACT);
-  const requestJson = pyJsonDumps(sourceRequest(baseProject, request), COMPACT);
-  return parseNativeJson(
-    withSdkErrors(() => getFatcat().composeProjectSettings(projectJson, requestJson)),
-  ) as ProjectComposition;
+  const prepared = sourceRequest(baseProject, request);
+  let raw: string;
+  try {
+    raw = getFatcat().composeProjectSettings(projectJson, pyJsonDumps(prepared, COMPACT));
+  } catch (error) {
+    if (error instanceof ProjectValidationError) throw projectValidationError(error.detail);
+    // Older 0.1.x readers can report template fields without structured details.
+    if (
+      !(error instanceof ValueError || error instanceof RuntimeError) ||
+      pyGet(request, "material_mode") !== "preserve_template"
+    ) {
+      throw error;
+    }
+    throw templateProjectionError(baseProject, request, error, "project_settings.config");
+  }
+  const result = parseNativeJson(raw) as ProjectComposition;
+  // Batch composition takes the process preset from its first source.
+  const sources: unknown = pyGet(prepared, "merge_sources");
+  const source: JsonObject = pyBool(sources) ? (sources as JsonObject[])[0]! : prepared;
+  if (
+    pyGet(request, "slicer_id") === "OrcaSlicer" && pyGet(source, "source_slicer") === "OrcaSlicer" &&
+    pyGet(result["effective_settings"], "hardware_mode") === "preserve_source"
+  ) {
+    const settings = pyJsonLoads(result["project_settings_json"]) as JsonObject;
+    const compatible = orcaProcessPrinters(baseProject, settings, prepared);
+    if (compatible !== null && !sameJson(compatible, pyGet(settings, "print_compatible_printers"))) {
+      settings["print_compatible_printers"] = compatible;
+      result["project_settings_json"] = pyJsonDumps(settings, COMPACT);
+    }
+  }
+  return result;
 }
 
 /** Compose a project from Fat Cat's installed native profile source. */
@@ -816,14 +1003,20 @@ export function resolveProjectMaterials(request: JsonObject): JsonObject {
 /** Compose model/slice XML. */
 export function composeModelMetadata(project: JsonObject | string, request: JsonObject): ModelComposition {
   const projectJson = typeof project === "string" ? project : pyJsonDumps(project, COMPACT);
-  return parseNativeJson(
-    getFatcat().composeModelMetadata(projectJson, pyJsonDumps(request, COMPACT)),
-  ) as ModelComposition;
+  return parseNativeJson(withSdkErrors(
+    () => getFatcat().composeModelMetadata(projectJson, pyJsonDumps(request, COMPACT)),
+  )) as ModelComposition;
 }
 
 /** Apply computed tower placement and native style through FatCat's API. */
-export function patchWipeTower(project: JsonObject, settings: JsonObject, dialect: JsonObject): JsonObject {
+export function patchWipeTower(
+  project: JsonObject, settings: JsonObject, dialect: JsonObject, options: { slicerId?: string | null } = {},
+): JsonObject {
+  const nativeDialect = options.slicerId === "QIDIStudio" && pyBool(pyGet(settings, "wall_type")) &&
+    !hasOwn(dialect, "wall_type")
+    ? { ...dialect, wall_type: { key: "prime_tower_rib_wall", values: { rectangle: "0", rib: "1" } } }
+    : dialect;
   return parseNativeJson(getFatcat().patchWipeTower(
-    pyJsonDumps(project, COMPACT), pyJsonDumps(settings, COMPACT), pyJsonDumps(dialect, COMPACT),
+    pyJsonDumps(project, COMPACT), pyJsonDumps(settings, COMPACT), pyJsonDumps(nativeDialect, COMPACT),
   ));
 }

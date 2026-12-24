@@ -50,7 +50,8 @@ void fail(const char *kind, const char *message, std::string detail = "") {
 }
 
 // raise_project_validation()
-void fail_validation(const fatcat::ProjectSettingsError &error) {
+template <typename Error>
+void fail_validation(const Error &error) {
     if (error.diagnostic_json().empty()) return fail("ValueError", error.what());
     fail("ProjectValidationError", error.what(), error.diagnostic_json());
 }
@@ -109,6 +110,7 @@ enum class Catch {
     Value,      // every exception becomes ValueError
     Validation, // ProjectSettingsError keeps its detail, the rest use pybind11's default
     Both,       // ProjectSettingsError keeps its detail, the rest become ValueError
+    Model,      // MetadataComponentsError keeps its detail, the rest become ValueError
     WipeTower,  // only WipeTowerError becomes ValueError
 };
 
@@ -164,7 +166,7 @@ const Function kFunctions[] = {
          return fatcat::resolve_project_materials(args.str(), kDataRoot);
      }},
     // compose_model_metadata
-    {Catch::Value, [](Args &args) {
+    {Catch::Model, [](Args &args) {
          const auto project = args.str();
          return fatcat::compose_model_metadata_from_data(project, args.str(), kDataRoot);
      }},
@@ -293,7 +295,8 @@ EMSCRIPTEN_KEEPALIVE int fc_call(uint32_t function, const uint8_t *data, uint32_
         if (function >= std::size(kFunctions)) throw std::logic_error("unknown function");
         const auto &entry = kFunctions[function];
         const bool keeps_detail = entry.rule == Catch::Validation || entry.rule == Catch::Both;
-        const bool converts_all = entry.rule == Catch::Value || entry.rule == Catch::Both;
+        const bool converts_all = entry.rule == Catch::Value || entry.rule == Catch::Both ||
+                                  entry.rule == Catch::Model;
         Args args(data, size);
         try {
             outputs[kValue] = entry.call(args);
@@ -301,6 +304,10 @@ EMSCRIPTEN_KEEPALIVE int fc_call(uint32_t function, const uint8_t *data, uint32_
             return 0;
         } catch (const fatcat::ProjectSettingsError &error) {
             if (keeps_detail) fail_validation(error);
+            else if (converts_all) fail("ValueError", error.what());
+            else fail_default();
+        } catch (const fatcat::MetadataComponentsError &error) {
+            if (entry.rule == Catch::Model) fail_validation(error);
             else if (converts_all) fail("ValueError", error.what());
             else fail_default();
         } catch (const fatcat::WipeTowerError &error) {

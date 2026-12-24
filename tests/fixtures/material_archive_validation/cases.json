@@ -190,6 +190,135 @@
       "PLA White"
      ]
     }
+   ],
+   [
+    "backing",
+    {
+     "selected_materials": [
+      "PLA White",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "material_backing_material_dir_name": "custom params"
+    }
+   ],
+   [
+    "backing_dynamic",
+    {
+     "selected_materials": [
+      "PLA White",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "material_backing_material_dir_name": "custom params",
+     "material_dynamic_layer_count_enabled": true
+    }
+   ],
+   [
+    "backing_selected",
+    {
+     "selected_materials": [
+      "PLA White",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "material_backing_material_dir_name": "PLA Red"
+    }
+   ],
+   [
+    "backing_missing",
+    {
+     "selected_materials": [
+      "PLA White",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "material_backing_material_dir_name": "missing dir"
+    }
+   ],
+   [
+    "revisions",
+    {
+     "selected_materials": [
+      "PLA White",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "selected_material_revisions": [
+      {
+       "source_slot_key": "PLA White",
+       "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+      },
+      {
+       "source_slot_key": "PLA Red",
+       "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+      },
+      {
+       "source_slot_key": "Brand/PLA Blue",
+       "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+      }
+     ]
+    }
+   ],
+   [
+    "revisions_empty",
+    {
+     "selected_materials": [
+      "PLA White",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "selected_material_revisions": []
+    }
+   ],
+   [
+    "revisions_changed",
+    {
+     "selected_materials": [
+      "PLA White",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "selected_material_revisions": [
+      {
+       "source_slot_key": "PLA White",
+       "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+      },
+      {
+       "source_slot_key": "PLA Red",
+       "content_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+       "source_slot_key": "Brand/PLA Blue",
+       "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+      }
+     ]
+    }
+   ],
+   [
+    "revisions_count",
+    {
+     "selected_materials": [
+      "PLA White",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "selected_material_revisions": [
+      {
+       "source_slot_key": "PLA White",
+       "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+      },
+      {
+       "source_slot_key": "PLA Red",
+       "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+      },
+      {
+       "source_slot_key": "Brand/PLA Blue",
+       "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+      }
+     ],
+     "material_backing_material_dir_name": "custom params"
+    }
    ]
   ],
   "stage": [
@@ -276,6 +405,20 @@
    "name": "three",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -370,17 +513,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -440,17 +586,137 @@
   {
    "kind": "branch",
    "name": "bad_E",
-   "exception": [
-    "MaterialArchiveUnavailableError",
-    "Material 'bad E' cannot be used by the material solver: parameters.channels[0].E must contain numbers in [0, 1]. Re-fit Stage A or import a complete Lumina material export."
-   ],
-   "log": []
+   "outcome": "validated",
+   "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "bad E",
+      "content_hash": "sha256:18c490a3b23fd20b00a581eb48758b86112bfbb5a62ea8359a0403300b15caf3"
+     }
+    ],
+    "actual_lut_path": "__material_archive__",
+    "color_conf": {
+     "name": "Material",
+     "slots": [
+      "PLA Red",
+      "bad E"
+     ],
+     "preview": {
+      "$int_keys": [
+       [
+        0,
+        [
+         231,
+         124,
+         89,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         255,
+         0,
+         0,
+         255
+        ]
+       ]
+      ]
+     },
+     "map": {
+      "PLA Red": 0,
+      "bad E": 1
+     }
+    },
+    "slot_names": [
+     "PLA Red",
+     "bad E"
+    ],
+    "material_types": {
+     "PLA Red": null,
+     "bad E": null
+    },
+    "preview_colors": {
+     "$int_keys": [
+      [
+       0,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        255,
+        0,
+        0,
+        255
+       ]
+      ]
+     ]
+    },
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "material_base_channel_idx": 0,
+    "_material_params": {
+     "$materials": [
+      [
+       "PLA Red",
+       "PLA Red",
+       null,
+       false
+      ],
+      [
+       "bad E",
+       "bad E",
+       null,
+       false
+      ]
+     ]
+    },
+    "material_source": "material_archive",
+    "grid_resolution": 64
+   },
+   "log": [
+    {
+     "level": "DEBUG",
+     "message": "material_archive mode: 2 materials, 5 layers, 0.08 mm/layer, grid=64",
+     "extra": {
+      "event": "s01_material_archive_validated",
+      "count": 2,
+      "layer_count": 5,
+      "layer_height_mm": 0.08,
+      "grid_resolution": 64
+     }
+    }
+   ]
   },
   {
    "kind": "branch",
    "name": "layers",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -545,17 +811,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -581,6 +850,20 @@
    "name": "layers_strings",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -675,17 +958,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -711,6 +997,20 @@
    "name": "layers_zero",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -805,17 +1105,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -841,6 +1144,20 @@
    "name": "dynamic",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -935,17 +1252,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -971,6 +1291,20 @@
    "name": "dynamic_default",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -1065,17 +1399,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -1101,6 +1438,20 @@
    "name": "grid_128",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -1195,17 +1546,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -1231,6 +1585,20 @@
    "name": "grid_string",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -1325,17 +1693,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -1361,6 +1732,20 @@
    "name": "grid_float",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -1455,17 +1840,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -1491,6 +1879,20 @@
    "name": "grid_bad",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -1585,17 +1987,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -1626,6 +2031,20 @@
    "name": "grid_text",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -1720,17 +2139,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -1761,6 +2183,20 @@
    "name": "grid_list",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -1855,17 +2291,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -1896,6 +2335,20 @@
    "name": "materials_dir",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -1990,17 +2443,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -2026,6 +2482,16 @@
    "name": "white_second",
    "outcome": "validated",
    "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -2098,12 +2564,14 @@
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ]
      ]
     },
@@ -2125,11 +2593,376 @@
    ]
   },
   {
-   "kind": "s01",
-   "name": "ok",
-   "outcome": "returned",
+   "kind": "branch",
+   "name": "backing",
+   "outcome": "validated",
    "ctx": {
-    "is_svg_vector": false,
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     },
+     {
+      "source_slot_key": "custom params",
+      "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
+     }
+    ],
+    "actual_lut_path": "__material_archive__",
+    "color_conf": {
+     "name": "Material",
+     "slots": [
+      "PLA 白",
+      "PLA Red",
+      "Brand/PLA Blue",
+      "custom params"
+     ],
+     "preview": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         248,
+         245,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         231,
+         124,
+         89,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         10,
+         20,
+         255,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         149,
+         149,
+         149,
+         255
+        ]
+       ]
+      ]
+     },
+     "map": {
+      "PLA 白": 0,
+      "PLA Red": 1,
+      "Brand/PLA Blue": 2,
+      "custom params": 3
+     }
+    },
+    "slot_names": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue",
+     "custom params"
+    ],
+    "material_types": {
+     "PLA 白": "PLA",
+     "PLA Red": null,
+     "Brand/PLA Blue": null,
+     "custom params": null
+    },
+    "preview_colors": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        149,
+        149,
+        149,
+        255
+       ]
+      ]
+     ]
+    },
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "material_base_channel_idx": 3,
+    "_material_params": {
+     "$materials": [
+      [
+       "PLA White",
+       "PLA 白",
+       "PLA",
+       false
+      ],
+      [
+       "PLA Red",
+       "PLA Red",
+       null,
+       false
+      ],
+      [
+       "Brand/PLA Blue",
+       "Brand/PLA Blue",
+       null,
+       false
+      ]
+     ]
+    },
+    "material_source": "material_archive",
+    "grid_resolution": 64
+   },
+   "log": [
+    {
+     "level": "DEBUG",
+     "message": "material_archive mode: 3 materials, 5 layers, 0.08 mm/layer, grid=64",
+     "extra": {
+      "event": "s01_material_archive_validated",
+      "count": 3,
+      "layer_count": 5,
+      "layer_height_mm": 0.08,
+      "grid_resolution": 64
+     }
+    }
+   ]
+  },
+  {
+   "kind": "branch",
+   "name": "backing_dynamic",
+   "outcome": "validated",
+   "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     },
+     {
+      "source_slot_key": "custom params",
+      "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
+     }
+    ],
+    "actual_lut_path": "__material_archive__",
+    "color_conf": {
+     "name": "Material",
+     "slots": [
+      "PLA 白",
+      "PLA Red",
+      "Brand/PLA Blue",
+      "custom params"
+     ],
+     "preview": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         248,
+         245,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         231,
+         124,
+         89,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         10,
+         20,
+         255,
+         255
+        ]
+       ],
+       [
+        3,
+        [
+         149,
+         149,
+         149,
+         255
+        ]
+       ]
+      ]
+     },
+     "map": {
+      "PLA 白": 0,
+      "PLA Red": 1,
+      "Brand/PLA Blue": 2,
+      "custom params": 3
+     }
+    },
+    "slot_names": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue",
+     "custom params"
+    ],
+    "material_types": {
+     "PLA 白": "PLA",
+     "PLA Red": null,
+     "Brand/PLA Blue": null,
+     "custom params": null
+    },
+    "preview_colors": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        149,
+        149,
+        149,
+        255
+       ]
+      ]
+     ]
+    },
+    "color_layers": 10,
+    "layer_height_mm": 0.08,
+    "material_base_channel_idx": 3,
+    "_material_params": {
+     "$materials": [
+      [
+       "PLA White",
+       "PLA 白",
+       "PLA",
+       false
+      ],
+      [
+       "PLA Red",
+       "PLA Red",
+       null,
+       false
+      ],
+      [
+       "Brand/PLA Blue",
+       "Brand/PLA Blue",
+       null,
+       false
+      ],
+      [
+       "custom params",
+       "custom params",
+       null,
+       true
+      ]
+     ]
+    },
+    "material_source": "material_archive",
+    "grid_resolution": 64
+   },
+   "log": [
+    {
+     "level": "DEBUG",
+     "message": "material_archive mode: 4 materials, 10 layers, 0.08 mm/layer, grid=64",
+     "extra": {
+      "event": "s01_material_archive_validated",
+      "count": 4,
+      "layer_count": 10,
+      "layer_height_mm": 0.08,
+      "grid_resolution": 64
+     }
+    }
+   ]
+  },
+  {
+   "kind": "branch",
+   "name": "backing_selected",
+   "outcome": "validated",
+   "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -2224,17 +3057,521 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
+      ]
+     ]
+    },
+    "material_source": "material_archive",
+    "grid_resolution": 64
+   },
+   "log": [
+    {
+     "level": "DEBUG",
+     "message": "material_archive mode: 3 materials, 5 layers, 0.08 mm/layer, grid=64",
+     "extra": {
+      "event": "s01_material_archive_validated",
+      "count": 3,
+      "layer_count": 5,
+      "layer_height_mm": 0.08,
+      "grid_resolution": 64
+     }
+    }
+   ]
+  },
+  {
+   "kind": "branch",
+   "name": "backing_missing",
+   "exception": [
+    "MaterialArchiveUnavailableError",
+    "Material directory not found: missing dir Select an available material or import a complete material archive."
+   ],
+   "log": []
+  },
+  {
+   "kind": "branch",
+   "name": "revisions",
+   "outcome": "validated",
+   "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
+    "actual_lut_path": "__material_archive__",
+    "color_conf": {
+     "name": "Material",
+     "slots": [
+      "PLA 白",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "preview": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         248,
+         245,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         231,
+         124,
+         89,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         10,
+         20,
+         255,
+         255
+        ]
+       ]
+      ]
+     },
+     "map": {
+      "PLA 白": 0,
+      "PLA Red": 1,
+      "Brand/PLA Blue": 2
+     }
+    },
+    "slot_names": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue"
+    ],
+    "material_types": {
+     "PLA 白": "PLA",
+     "PLA Red": null,
+     "Brand/PLA Blue": null
+    },
+    "preview_colors": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ]
+     ]
+    },
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "material_base_channel_idx": 0,
+    "_material_params": {
+     "$materials": [
+      [
+       "PLA White",
+       "PLA 白",
+       "PLA",
+       false
+      ],
+      [
+       "PLA Red",
+       "PLA Red",
+       null,
+       false
+      ],
+      [
+       "Brand/PLA Blue",
+       "Brand/PLA Blue",
+       null,
+       false
+      ]
+     ]
+    },
+    "material_source": "material_archive",
+    "grid_resolution": 64
+   },
+   "log": [
+    {
+     "level": "DEBUG",
+     "message": "material_archive mode: 3 materials, 5 layers, 0.08 mm/layer, grid=64",
+     "extra": {
+      "event": "s01_material_archive_validated",
+      "count": 3,
+      "layer_count": 5,
+      "layer_height_mm": 0.08,
+      "grid_resolution": 64
+     }
+    }
+   ]
+  },
+  {
+   "kind": "branch",
+   "name": "revisions_empty",
+   "outcome": "validated",
+   "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
+    "actual_lut_path": "__material_archive__",
+    "color_conf": {
+     "name": "Material",
+     "slots": [
+      "PLA 白",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "preview": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         248,
+         245,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         231,
+         124,
+         89,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         10,
+         20,
+         255,
+         255
+        ]
+       ]
+      ]
+     },
+     "map": {
+      "PLA 白": 0,
+      "PLA Red": 1,
+      "Brand/PLA Blue": 2
+     }
+    },
+    "slot_names": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue"
+    ],
+    "material_types": {
+     "PLA 白": "PLA",
+     "PLA Red": null,
+     "Brand/PLA Blue": null
+    },
+    "preview_colors": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ]
+     ]
+    },
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "material_base_channel_idx": 0,
+    "_material_params": {
+     "$materials": [
+      [
+       "PLA White",
+       "PLA 白",
+       "PLA",
+       false
+      ],
+      [
+       "PLA Red",
+       "PLA Red",
+       null,
+       false
+      ],
+      [
+       "Brand/PLA Blue",
+       "Brand/PLA Blue",
+       null,
+       false
+      ]
+     ]
+    },
+    "material_source": "material_archive",
+    "grid_resolution": 64
+   },
+   "log": [
+    {
+     "level": "DEBUG",
+     "message": "material_archive mode: 3 materials, 5 layers, 0.08 mm/layer, grid=64",
+     "extra": {
+      "event": "s01_material_archive_validated",
+      "count": 3,
+      "layer_count": 5,
+      "layer_height_mm": 0.08,
+      "grid_resolution": 64
+     }
+    }
+   ]
+  },
+  {
+   "kind": "branch",
+   "name": "revisions_changed",
+   "outcome": "error",
+   "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
+    "error": "[ERROR] Material 'PLA Red' changed since preview. Please re-preview."
+   },
+   "log": []
+  },
+  {
+   "kind": "branch",
+   "name": "revisions_count",
+   "outcome": "error",
+   "ctx": {
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     },
+     {
+      "source_slot_key": "custom params",
+      "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
+     }
+    ],
+    "error": "[ERROR] Selected material count changed since preview. Please re-preview."
+   },
+   "log": []
+  },
+  {
+   "kind": "s01",
+   "name": "ok",
+   "outcome": "returned",
+   "ctx": {
+    "is_svg_vector": false,
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
+    "actual_lut_path": "__material_archive__",
+    "color_conf": {
+     "name": "Material",
+     "slots": [
+      "PLA 白",
+      "PLA Red",
+      "Brand/PLA Blue"
+     ],
+     "preview": {
+      "$int_keys": [
+       [
+        0,
+        [
+         250,
+         248,
+         245,
+         255
+        ]
+       ],
+       [
+        1,
+        [
+         231,
+         124,
+         89,
+         255
+        ]
+       ],
+       [
+        2,
+        [
+         10,
+         20,
+         255,
+         255
+        ]
+       ]
+      ]
+     },
+     "map": {
+      "PLA 白": 0,
+      "PLA Red": 1,
+      "Brand/PLA Blue": 2
+     }
+    },
+    "slot_names": [
+     "PLA 白",
+     "PLA Red",
+     "Brand/PLA Blue"
+    ],
+    "material_types": {
+     "PLA 白": "PLA",
+     "PLA Red": null,
+     "Brand/PLA Blue": null
+    },
+    "preview_colors": {
+     "$int_keys": [
+      [
+       0,
+       [
+        250,
+        248,
+        245,
+        255
+       ]
+      ],
+      [
+       1,
+       [
+        231,
+        124,
+        89,
+        255
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        20,
+        255,
+        255
+       ]
+      ]
+     ]
+    },
+    "color_layers": 5,
+    "layer_height_mm": 0.08,
+    "material_base_channel_idx": 0,
+    "_material_params": {
+     "$materials": [
+      [
+       "PLA White",
+       "PLA 白",
+       "PLA",
+       false
+      ],
+      [
+       "PLA Red",
+       "PLA Red",
+       null,
+       false
+      ],
+      [
+       "Brand/PLA Blue",
+       "Brand/PLA Blue",
+       null,
+       false
       ]
      ]
     },
@@ -2266,6 +3603,20 @@
    "outcome": "returned",
    "ctx": {
     "is_svg_vector": false,
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -2360,17 +3711,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -2391,6 +3745,20 @@
    "outcome": "returned",
    "ctx": {
     "is_svg_vector": false,
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -2485,17 +3853,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -2516,6 +3887,20 @@
    "outcome": "returned",
    "ctx": {
     "is_svg_vector": false,
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -2610,17 +3995,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -2643,6 +4031,20 @@
    "ctx": {
     "modeling_mode": "high-fidelity",
     "is_svg_vector": false,
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -2737,17 +4139,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -2766,6 +4171,7 @@
    "name": "error",
    "outcome": "returned",
    "ctx": {
+    "modeling_mode": "high-fidelity",
     "is_svg_vector": false,
     "error": "[ERROR] No materials selected for material-archive mode"
    },
@@ -2778,6 +4184,20 @@
    "ctx": {
     "modeling_mode": "high-fidelity",
     "is_svg_vector": false,
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -2872,17 +4292,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -2903,6 +4326,20 @@
    "ctx": {
     "modeling_mode": "high-fidelity",
     "is_svg_vector": false,
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -2997,17 +4434,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },
@@ -3029,6 +4469,20 @@
     "modeling_mode": "high-fidelity",
     "quantize_colors": 8,
     "is_svg_vector": false,
+    "selected_material_revisions_captured": [
+     {
+      "source_slot_key": "PLA White",
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+     },
+     {
+      "source_slot_key": "PLA Red",
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+     },
+     {
+      "source_slot_key": "Brand/PLA Blue",
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
+     }
+    ],
     "actual_lut_path": "__material_archive__",
     "color_conf": {
      "name": "Material",
@@ -3123,17 +4577,20 @@
       [
        "PLA White",
        "PLA 白",
-       "PLA"
+       "PLA",
+       false
       ],
       [
        "PLA Red",
        "PLA Red",
-       null
+       null,
+       false
       ],
       [
        "Brand/PLA Blue",
        "Brand/PLA Blue",
-       null
+       null,
+       false
       ]
      ]
     },

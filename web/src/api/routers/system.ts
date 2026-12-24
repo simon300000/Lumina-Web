@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/system.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/system.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // System management: settings, statistics, printers and slicers, machine registry, 3MF templates, image
@@ -11,29 +11,33 @@
 //   the page is the only client of its own engine (plan section 3). `CLEAR_CACHE_FORBIDDEN_DETAIL` is kept as
 //   a constant.
 // - `GET /machine-registry/assets/{path}` is served by the service worker from the built site
-//   (`web/static-data.ts`), with the same media types and 400/404 answers.
+//   (`web/static-data.ts`), with the same media types and 400/404 answers. `sw/trim.ts` does `trim=true`.
 // - `user_settings.json` is the `kv` row of the same name; `LUMINA_SETTINGS_PATH` has no meaning in a
 //   browser, so `SETTINGS_FILE` is always the default (`resolveSettingsFile` is kept for its checks).
-// - `OUTPUT_DIR` is the engine's file storage; see `cleanupOutputDir` and `performCacheCleanup`.
+// - `OUTPUT_DIR` is the engine's file storage; see `cleanupOutputDir` and `performCacheCleanup`. Files that a
+//   record, a session or `holdFile` still uses are kept, like upstream's `try_delete_unreferenced`. The library and
+//   the slicer's working copies are not ported, so there are no protected paths for them.
 // - Other modules come in through `api/system_ports.ts`.
 import {
   FileNotFoundError, JSONDecodeError, KeyError, OSError, PyTypeError, RuntimeError, UnicodeError, ValueError,
 } from "../../engine/errors";
 import { getValue, transaction } from "../../engine/db";
-import { HTTPException } from "../../engine/http";
+import { HTTPException, withCause } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import {
   deleteFile, getEngineId, listFilePaths, readFile, removeFile, runningEngineIds, writeFile,
 } from "../../engine/storage";
-import { CoreValidationError } from "../../core/errors";
+import { CoreValidationError, SourceImageTooLargeError } from "../../core/errors";
+import { ZipBudgetError } from "../../core/zip_budget";
 import { pyCasefold, pyStrip } from "../../lib/py_builtins";
 import { compareCodePoints } from "../../lib/python_json";
 import { Stats } from "../../utils/stats";
 import { activeRequests, fileRegistry, sessionStore, workerPool } from "../dependencies";
 import { toHttpException } from "../errors";
-import { ensurePngTempfile, uploadToTempfile } from "../file_bridge";
+import { UploadedImageTooLargeError, ensurePngTempfile, uploadToTempfile } from "../file_bridge";
 import type { FileEntry, FileRegistry } from "../file_registry";
+import { plain } from "../project_workflows";
 import {
   CacheCleanupDetails,
   type ClearCacheResult,
@@ -61,7 +65,6 @@ export const EPHEMERAL_PREVIEW_TTL_SECONDS = 600;
 const HEIGHTMAP_IMAGE_SUFFIXES = new Set([".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"]);
 const HEIGHTMAP_IMAGE_MIME_TYPES = new Set(["image/png", "image/jpeg", "image/bmp", "image/tiff"]);
 const HEIGHTMAP_UNREADABLE_DETAIL = "Invalid or damaged heightmap image.";
-export const IMAGE_PREVIEW_PREPARATION_FAILED_DETAIL = "Image preview could not be prepared. Please try again.";
 export const CLEAR_CACHE_FORBIDDEN_DETAIL = "Cache cleanup is only available from the Lumina Studio local app.";
 export const MACHINE_REGISTRY_ASSET_MEDIA_TYPES: Readonly<Record<string, string>> = {
   ".png": "image/png",
@@ -90,7 +93,7 @@ function stemOf(name: string): string {
 // ---------------------------------------------------------------------------
 
 /** List saved 3MF template metadata. 列出已保存的 3MF 模板信息。 */
-router.get("/3mf-templates", {}, async () => ({ templates: await systemPorts().templates.listTemplates() }));
+router.get("/3mf-templates", {}, async () => ({ templates: plain(await systemPorts().templates.listTemplates()) }));
 
 /** Import printer settings from a 3MF. 从 3MF 导入打印机设置。 */
 router.post("/3mf-templates", {
@@ -99,19 +102,18 @@ router.post("/3mf-templates", {
   const { file, name, slicer } = form;
   let metadata: Record<string, unknown> & { id: string };
   try {
-    const payload = new Uint8Array(await file.arrayBuffer());
     metadata = await systemPorts().templates.importTemplate(
-      payload,
+      file,
       name.trim() || stemOf(file.name || "Template"),
       slicer ? { slicerHint: slicer } : {},
     );
   } catch (exc) {
-    if (exc instanceof CoreValidationError) throw toHttpException(exc, "Template import");
-    if (exc instanceof ValueError) throw new HTTPException(400, exc.message);
+    if (exc instanceof CoreValidationError || exc instanceof ZipBudgetError) throw toHttpException(exc, "Template import");
+    if (exc instanceof ValueError) throw new HTTPException(422, exc.message);
     throw exc;
   }
   log.info("Custom 3MF template imported", { event: "system_3mf_template_import_done", template_id: metadata.id });
-  return metadata;
+  return plain(metadata);
 });
 
 /** Delete a saved 3MF template. 删除已保存的 3MF 模板。 */
@@ -520,6 +522,10 @@ router.post("/image-preview", { form: { file: t.file() } }, async ({ form }) => 
       pngPath = next;
     }
   } catch (exc) {
+    if (exc instanceof SourceImageTooLargeError) {
+      await removePreviewPath(pngPath);
+      throw withCause(new HTTPException(413, new UploadedImageTooLargeError().http_detail), exc);
+    }
     if (exc instanceof OSError || exc instanceof ValueError) {
       await removePreviewPath(pngPath);
       throw new HTTPException(422, "无法读取图片尺寸：无效或损坏的图片文件");
@@ -551,7 +557,7 @@ router.post("/image-preview", { form: { file: t.file() } }, async ({ form }) => 
         error_message: exc.message,
         original_filename: originalFilename,
       });
-      throw new HTTPException(500, IMAGE_PREVIEW_PREPARATION_FAILED_DETAIL);
+      throw withCause(toHttpException(exc, "preview"), exc);
     }
     throw exc;
   }
@@ -714,8 +720,6 @@ export function resolveSettingsFile(env: Readonly<Record<string, string>>): stri
 
 /** A browser has no process environment, so nothing overrides the default file. */
 export const SETTINGS_FILE: string = resolveSettingsFile({});
-export const SETTINGS_SAVE_FAILED_DETAIL =
-  "Settings could not be saved. Check disk permissions or free space and try again.";
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -776,7 +780,7 @@ router.post("/settings", { body: UserSettings, response: SaveSettingsResponse },
         }
       } catch (exc) {
         // A broken legacy file must not prevent the validated current settings from repairing it.
-        if (!(exc instanceof OSError || exc instanceof PyTypeError || exc instanceof UnicodeError ||
+        if (!(exc instanceof FileNotFoundError || exc instanceof PyTypeError || exc instanceof UnicodeError ||
           exc instanceof JSONDecodeError)) throw exc;
         storedPayload = {};
       }
@@ -800,7 +804,7 @@ router.post("/settings", { body: UserSettings, response: SaveSettingsResponse },
         error_message: exc.message,
         settings_path: SETTINGS_FILE,
       });
-      throw new HTTPException(500, SETTINGS_SAVE_FAILED_DETAIL);
+      throw withCause(toHttpException(exc, "settings"), exc);
     }
     throw exc;
   }

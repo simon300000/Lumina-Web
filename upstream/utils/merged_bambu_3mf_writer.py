@@ -15,6 +15,14 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Iterator, Mapping, Sequence
 
 import numpy as np
+from utils.bambu_3mf_cover import PlatePreviewRenderer
+from utils.bambu_3mf_writer import (
+    COATING_ALIGNMENT_METADATA_PATH,
+    _attach_coating_alignment_metadata_part,
+    merge_coating_alignment_metadata_payloads,
+)
+from utils.puzzle_plates import PUZZLE_CLEARANCE_MM, checked_puzzle_layout, separate_plate_metadata
+from utils.slicer_3mf_metadata import complete_native_metadata
 from utils.fatcat_metadata import (
     MetadataTarget,
     MergedModelInput,
@@ -26,13 +34,17 @@ from utils.fatcat_metadata import (
     build_merged_model_metadata_request,
     build_merged_project_settings_request,
     compose_model_metadata,
+    apply_p3c_hotend_mapping,
     external_spool_filament_map,
     compose_project_settings,
     metadata_resource_specs,
     patch_wipe_tower,
     read_project_layout,
+    has_machine_layer_minimum,
+    register_machine_layer_minimum,
 )
 from utils.slicer_3mf_support import (
+    complete_anycubic_purge_volumes,
     DEFAULT_EXPORT_SETTINGS,
     build_wipe_tower_placement_metadata_payload,
     build_wipe_tower_placement_request,
@@ -544,6 +556,10 @@ def _parse_source_assembly(
             layer_ranges_path = "Metadata/layer_config_ranges.xml"
             if layer_ranges_path in zf.namelist():
                 metadata_parts[layer_ranges_path] = zf.read(layer_ranges_path)
+            if COATING_ALIGNMENT_METADATA_PATH in zf.namelist():
+                metadata_parts[COATING_ALIGNMENT_METADATA_PATH] = zf.read(
+                    COATING_ALIGNMENT_METADATA_PATH
+                )
             project_settings = source_metadata["project_settings"]
 
             meshes: list[_SourceMesh] = []
@@ -582,7 +598,8 @@ def _parse_source_assembly(
             )
     except MergedWriteError:
         raise
-    except (zipfile.BadZipFile, OSError) as exc:
+    # Preserve OS failure types when the reader runs in a process pool.
+    except zipfile.BadZipFile as exc:
         raise MergedWriteError(
             f"MergedItem[{item_idx}].source_3mf_path could not be opened as zip: {exc}"
         ) from exc
@@ -773,6 +790,26 @@ def _infer_printer_id_from_settings(
     return next(iter(matches))
 
 
+def _space_puzzle_pieces(items: Sequence[MergedItem], assemblies: Sequence[_SourceAssembly],
+                         transforms: Sequence[Sequence[float]]) -> list[list[float]]:
+    """Pack each grid row using actual piece bounds and a six-millimeter print gap."""
+    rows: dict[str, list[int]] = {}
+    for i, item in enumerate(items):
+        row = item.source_filename.rstrip("0123456789")
+        rows.setdefault(row, []).append(i)
+    result = [list(transform) for transform in transforms]
+    y = min(a.min_y + t[10] for a, t in zip(assemblies, transforms))
+    x_start = min(a.min_x + t[9] for a, t in zip(assemblies, transforms))
+    for indexes in sorted(rows.values(), key=lambda group: min(transforms[i][10] for i in group)):
+        x = x_start
+        for i in sorted(indexes, key=lambda index: transforms[index][9]):
+            piece = assemblies[i]
+            result[i][9:11] = [x - piece.min_x, y - piece.min_y]
+            x += piece.max_x - piece.min_x + PUZZLE_CLEARANCE_MM
+        y += max(assemblies[i].max_y - assemblies[i].min_y for i in indexes) + PUZZLE_CLEARANCE_MM
+    return result
+
+
 def _resolve_merged_wipe_tower_placement(
     items: Sequence[MergedItem],
     assemblies: Sequence[_SourceAssembly],
@@ -783,10 +820,11 @@ def _resolve_merged_wipe_tower_placement(
     slicer: str,
     nozzle_size: str,
     build_transforms: Sequence[Sequence[float]] | None = None,
+    fixed_tower: bool = False,
 ) -> tuple[WipeTowerPlacementResult | None, tuple[float, float]]:
     """Solve one tower layout around the complete merged model group."""
 
-    from core.wipe_tower_placement import Rect, solve_wipe_tower_placement
+    from core.wipe_tower_placement import Rect, place_model_around_fixed_tower, solve_wipe_tower_placement
 
     if not enable_wipe_tower_auto_placement:
         return None, (0.0, 0.0)
@@ -868,7 +906,7 @@ def _resolve_merged_wipe_tower_placement(
         translation = (0.0, 0.0)
     else:
         request = replace(request, model_translation_locked=model_translation_locked)
-        placement = solve_wipe_tower_placement(request)
+        placement = place_model_around_fixed_tower(request) if fixed_tower else solve_wipe_tower_placement(request)
         translation = (
             placement.model_translation if placement.placement_available
             else (0.0, 0.0)
@@ -895,6 +933,8 @@ class _MergedExportProject:
     slicer: str
     source_slot_mappings: dict[str, dict[int, int]]
 
+    plate_origins: tuple[tuple[float, float], ...] = ()
+
     @property
     def core_layout(self) -> bool:
         return self.composition["metadata_defaults"].get("geometry_layout") == "core"
@@ -906,6 +946,7 @@ class _BaseMaterialMapping:
 
     group_ids: dict[str, int]
     indexes: dict[str, dict[int, int]] | None
+    source_names: dict[str, dict[int, str]] | None = None
 
     def property_index(self, group_id: str | None, value: str | int) -> int:
         index = int(value)
@@ -916,9 +957,16 @@ class _BaseMaterialMapping:
                 raise KeyError(group_id)
             return self.indexes[group_id][index]
         except KeyError as exc:
-            raise MergedWriteError(
-                "Source base material is absent from the selected palette"
-            ) from exc
+            missing_name = (
+                (self.source_names or {}).get(group_id or "", {}).get(index)
+            )
+            detail = "Source base material is absent from the selected palette"
+            if group_id is not None or missing_name is not None:
+                detail = (
+                    f"{detail} (group_id={group_id!r}, index={index}, "
+                    f"name={missing_name!r})"
+                )
+            raise MergedWriteError(detail) from exc
 
 
 @dataclass(frozen=True)
@@ -928,6 +976,77 @@ class _MergedGeometry:
     models: list[MergedModelInput]
     summary_objects: list[PlateSummaryObject]
     assembly_ids: dict[int, int]
+
+
+def _object_layer_ranges(piece: _SourceAssembly) -> list[tuple[float, float, float]]:
+    """Compare Z and layer height independently of object IDs and infill settings."""
+    xml = piece.metadata_parts.get("Metadata/layer_config_ranges.xml")
+    if not xml:
+        return []
+    default_height = round(piece.source_metadata["layout"]["layer_height"], 7)
+    ranges = []
+    for span in ET.fromstring(xml).findall("./object/range"):
+        value = span.findtext("option[@opt_key='layer_height']")
+        if value is None:
+            continue
+        height = round(float(value), 7)
+        if height != default_height:
+            start = round(float(span.attrib["min_z"]), 7)
+            end = round(float(span.attrib["max_z"]), 7)
+            ranges.append((start, end, height))
+
+    # Infill-only boundaries may split a continuous run of the same layer height.
+    result: list[tuple[float, float, float]] = []
+    for start, end, height in sorted(ranges):
+        if result and result[-1][1:] == (start, height):
+            start = result.pop()[0]
+        result.append((start, end, height))
+    return result
+
+
+def _check_shared_plate_layer_ranges(assemblies: Sequence[_SourceAssembly]) -> None:
+    if len(assemblies) < 2:
+        return
+    first = _object_layer_ranges(assemblies[0])
+    for piece in assemblies[1:]:
+        if _object_layer_ranges(piece) != first:
+            raise MergedWriteError(
+                "同一擦料塔盘上的所有对象必须使用相同的变层高区间。请统一层高区间或分盘切片。 / "
+                "All objects sharing a prime tower must use the same layer height ranges. "
+                "Match their ranges or slice them on separate plates."
+            )
+
+
+def _merge_source_layer_limits(assemblies: Sequence[_SourceAssembly], slicer: str) -> list[dict[str, Any]]:
+    """Align only the authored machine minimum before the SDK compares source settings."""
+    projects = [piece.project_settings for piece in assemblies]
+    if not any(has_machine_layer_minimum(project, slicer_id=slicer) for project in projects):
+        return projects
+
+    first = projects[0]
+    nozzles = first.get("nozzle_diameter")
+    if not isinstance(nozzles, list) or not nozzles:
+        return projects
+    limits = []
+    for project in projects:
+        values = project.get("min_layer_height")
+        if (project.get("printer_settings_id") != first.get("printer_settings_id")
+                or project.get("nozzle_diameter") != nozzles
+                or not isinstance(values, list) or len(values) != len(nozzles)):
+            return projects
+        limits.append(values)
+
+    # Compatible objects can originate from profiles with different machine limits.
+    try:
+        if not all(0 < float(value) < math.inf for values in limits for value in values):
+            return projects
+        minimum = [min(per_nozzle, key=float) for per_nozzle in zip(*limits)]
+    except (TypeError, ValueError):
+        return projects  # Preserve the SDK's native validation for malformed profiles.
+    normalized = [{**project, "min_layer_height": minimum} for project in projects]
+    for project in normalized:
+        register_machine_layer_minimum(project, slicer_id=slicer)
+    return normalized
 
 
 class MergedSlicer3MFWriter:
@@ -1051,6 +1170,7 @@ class MergedSlicer3MFWriter:
         enable_wipe_tower_auto_placement: bool,
         source_materials: Sequence[Mapping[str, object]] | None = None,
         external_spool_material: str | None = None,
+        separate_print_positions: bool = False,
     ) -> None:
         """Write puzzle pieces through Fat Cat and one neroued package build.
 
@@ -1092,6 +1212,14 @@ class MergedSlicer3MFWriter:
                 index, item, metadata_target=metadata_target,
             ))
 
+        assembly_transforms = None
+        if separate_print_positions:
+            assembly_transforms = [self._source_build_transform(item, piece, transform)
+                                   for item, piece, transform in zip(items, assemblies, build_transforms)]
+            # Keep the grid order and reserve clearance around the actual printed
+            # bounds, including tabs. The tower solver positions this whole group.
+            build_transforms = _space_puzzle_pieces(items, assemblies, build_transforms)
+
         self._write_fatcat_opc(
             items,
             assemblies,
@@ -1102,14 +1230,13 @@ class MergedSlicer3MFWriter:
             nozzle_size=nozzle_size,
             device_profile_id=device_profile_id,
             build_plate_id=build_plate_id,
+            assembly_transforms=assembly_transforms,
             build_transforms=build_transforms,
             external_spool_material=external_spool_material,
             source_materials=source_materials,
             resource_overrides={
                 "plate_main": overview_png_bytes,
                 "plate_no_light": overview_png_bytes,
-                "top_preview": overview_png_bytes,
-                "pick_preview": overview_png_bytes,
             } if overview_png_bytes is not None else None,
         )
 
@@ -1126,6 +1253,7 @@ class MergedSlicer3MFWriter:
         device_profile_id: str | None,
         build_plate_id: str | None,
         build_transforms: Sequence[Sequence[float]] | None = None,
+        assembly_transforms: Sequence[Sequence[float]] | None = None,
         resource_overrides: Mapping[str, bytes] | None = None,
         source_materials: Sequence[Mapping[str, object]] | None = None,
         external_spool_material: str | None = None,
@@ -1137,10 +1265,18 @@ class MergedSlicer3MFWriter:
             printer_id=printer_id, nozzle_size=nozzle_size,
             device_profile_id=device_profile_id, build_plate_id=build_plate_id,
             enable_wipe_tower_auto_placement=enable_wipe_tower_auto_placement,
-            build_transforms=build_transforms,
+            build_transforms=build_transforms, separate_print_positions=assembly_transforms is not None,
         )
         builder = self._create_document_builder(core_layout=project.core_layout)
-        geometry = self._queue_merged_geometry(builder, assemblies, project, source_materials)
+        renderer = None
+        if "top_preview" in metadata_resource_specs(metadata_target.slicer_id):
+            try:
+                renderer = PlatePreviewRenderer(project.layout.get("printable_area", []))
+            except (TypeError, ValueError):
+                # Preserve export without inventing a bed for picking coordinates.
+                pass
+        plate_renderers = [PlatePreviewRenderer(project.layout["printable_area"]) for _ in project.plate_origins]
+        geometry = self._queue_merged_geometry(builder, assemblies, project, source_materials, renderer, plate_renderers)
         metadata_request = self._build_merged_metadata_request(
             metadata_target, assemblies, output_path, project, geometry,
             enable_wipe_tower_auto_placement=enable_wipe_tower_auto_placement,
@@ -1151,9 +1287,39 @@ class MergedSlicer3MFWriter:
                 external_spool_material, [slot["slot_name"] for slot in slots],
                 slicer_id=metadata_target.slicer_id, machine_uid=metadata_target.machine_uid,
             )
-        resource_bytes = self._build_resource_bytes(metadata_target, resource_overrides)
+        resource_bytes = self._build_resource_bytes(metadata_target, resource_overrides, renderer)
         metadata_request["resource_roles"] = list(resource_bytes)
+        apply_p3c_hotend_mapping(metadata_request, project.settings)
         metadata_result = compose_model_metadata(project.settings, metadata_request)
+        complete_native_metadata(metadata_result, metadata_request, resource_bytes, output_path=str(output_path))
+        if assembly_transforms is not None:
+            # Keep the original artwork coordinates in the slicer's assembly view.
+            by_id = {str(geometry.assembly_ids[i]): transform
+                     for i, transform in enumerate(assembly_transforms, 1)}
+            for part in metadata_result["parts"]:
+                if part.get("role") != "model_settings":
+                    continue
+                root = ET.fromstring(part["content"])
+                for entry in root.findall("assemble/assemble_item"):
+                    transform = by_id[entry.attrib["object_id"]]
+                    entry.set("transform", " ".join(format(v, ".17g") for v in transform))
+                    entry.set("offset", " ".join(format(v, ".17g") for v in transform[9:12]))
+                part["content"] = ET.tostring(root, encoding="unicode", xml_declaration=True)
+        if plate_renderers:
+            previews = [self._build_resource_bytes(metadata_target, None, r) for r in plate_renderers]
+            separate_plate_metadata(metadata_result, previews, resource_bytes)
+        coating_payloads = [
+            assembly.metadata_parts[COATING_ALIGNMENT_METADATA_PATH]
+            for assembly in assemblies
+            if COATING_ALIGNMENT_METADATA_PATH in assembly.metadata_parts
+        ]
+        merged_coating_payload = (
+            merge_coating_alignment_metadata_payloads(coating_payloads)
+            if coating_payloads
+            else None
+        )
+        if merged_coating_payload is not None:
+            _attach_coating_alignment_metadata_part(metadata_result, merged_coating_payload)
         apply_root_model_metadata(builder, metadata_result["root_model"])
         apply_metadata_components(builder, metadata_result, resource_bytes)
         self._add_build_items(builder, metadata_result, geometry, assemblies, project.core_layout)
@@ -1165,11 +1331,12 @@ class MergedSlicer3MFWriter:
         metadata_target: MetadataTarget, source_materials: Sequence[Mapping[str, object]] | None,
     ) -> ProjectComposition:
         """Compose actual source projects and their material selections once."""
+        projects = _merge_source_layer_limits(assemblies, metadata_target.slicer_id)
         project_request = build_merged_project_settings_request(
             target=metadata_target,
             sources=[
-                (str(index), assembly.project_settings, item.slots)
-                for index, (assembly, item) in enumerate(zip(assemblies, items))
+                (str(index), project, item.slots)
+                for index, (project, item) in enumerate(zip(projects, items))
             ],
             source_metadata={str(index): assembly.source_metadata for index, assembly in enumerate(assemblies)},
         )
@@ -1179,7 +1346,7 @@ class MergedSlicer3MFWriter:
                 "machine_uid": metadata_target.machine_uid,
                 "nozzle_uid": metadata_target.nozzle_uid,
             })
-        return compose_project_settings(assemblies[0].project_settings, project_request)
+        return compose_project_settings(projects[0], project_request)
 
     def _prepare_export_project(
         self, items: Sequence[MergedItem], assemblies: Sequence[_SourceAssembly],
@@ -1188,34 +1355,48 @@ class MergedSlicer3MFWriter:
         device_profile_id: str | None, build_plate_id: str | None,
         enable_wipe_tower_auto_placement: bool,
         build_transforms: Sequence[Sequence[float]] | None,
+        separate_print_positions: bool = False,
     ) -> _MergedExportProject:
         """Resolve hardware and apply one layout to the composed source project."""
         from config import normalize_slicer_software_id
 
+        # The merged process requests a prime tower even with automatic placement off.
+        if not separate_print_positions:
+            _check_shared_plate_layer_ranges(assemblies)
         project_result = self._compose_project(items, assemblies, metadata_target, source_materials)
         final_project = json.loads(project_result["project_settings_json"])
         resolved_slicer = normalize_slicer_software_id(metadata_target.slicer_id)
+        from core.machine_process_overlay import disable_bambu_mixed_color_sublayer
+
+        disable_bambu_mixed_color_sublayer(final_project, resolved_slicer)
+        complete_anycubic_purge_volumes(final_project, resolved_slicer)
         layout_settings = {**DEFAULT_EXPORT_SETTINGS, **final_project}
         if build_transforms is not None and resolved_slicer == "OrcaSlicer":
             # Orca's native default matters for the assembled tower footprint.
             layout_settings.setdefault("prime_volume", "45")
         layout = read_project_layout(layout_settings, slicer_id=resolved_slicer)
-        if build_transforms is not None:
-            finest_piece = min(
-                assemblies,
-                key=lambda piece: piece.source_metadata["layout"]["min_layer_height"] or math.inf,
-            )
-            finest_minimum = finest_piece.source_metadata["layout"]["min_layer_height"]
-            if (
-                finest_minimum is not None
-                and 0 < finest_minimum < (layout["min_layer_height"] or math.inf)
-                and "min_layer_height" in finest_piece.project_settings
-            ):
-                # Keep the native value shape (one setting per nozzle in Bambu/Orca).
-                native_minimum = finest_piece.project_settings["min_layer_height"]
-                final_project["min_layer_height"] = native_minimum
-                layout_settings["min_layer_height"] = native_minimum
-                layout = read_project_layout(layout_settings, slicer_id=resolved_slicer)
+        finest_piece = min(
+            assemblies,
+            key=lambda piece: piece.source_metadata["layout"]["min_layer_height"] or math.inf,
+        )
+        finest_minimum = finest_piece.source_metadata["layout"]["min_layer_height"]
+        lower_minimum = (
+            finest_minimum is not None
+            and 0 < finest_minimum < (layout["min_layer_height"] or math.inf)
+            and "min_layer_height" in finest_piece.project_settings
+        )
+        if lower_minimum:
+            # Keep the native value shape (one setting per nozzle in Bambu/Orca).
+            native_minimum = finest_piece.project_settings["min_layer_height"]
+            final_project["min_layer_height"] = native_minimum
+            layout_settings["min_layer_height"] = native_minimum
+            layout = read_project_layout(layout_settings, slicer_id=resolved_slicer)
+        # Batch and puzzle use one machine profile for all source objects.
+        if lower_minimum or any(
+            has_machine_layer_minimum(piece.project_settings, slicer_id=resolved_slicer)
+            for piece in assemblies if piece.source_metadata["layout"]["min_layer_height"] == finest_minimum
+        ):
+            register_machine_layer_minimum(final_project, slicer_id=resolved_slicer)
         source_layout = assemblies[0].source_metadata["layout"]
         source_nozzles = source_layout["nozzle_diameters"]
         source_nozzle = nozzle_size or (source_nozzles[0] if source_nozzles else None)
@@ -1231,17 +1412,25 @@ class MergedSlicer3MFWriter:
             device_profile_id=str(device_profile_id or "").strip() or None,
             build_plate_id=str(build_plate_id or "").strip() or None,
         )
-        placement, group_translation = _resolve_merged_wipe_tower_placement(
-            items,
-            assemblies,
-            layout,
-            enable_wipe_tower_auto_placement=enable_wipe_tower_auto_placement,
-            printer_id=resolved_printer_id,
-            slicer=resolved_slicer,
-            nozzle_size=resolved_nozzle_size,
-            build_transforms=build_transforms,
-        )
-        items, build_transforms = self._translate_sources(items, build_transforms, group_translation)
+
+        def solve(transforms: Sequence[Sequence[float]] | None) -> tuple[WipeTowerPlacementResult | None, tuple[float, float]]:
+            return _resolve_merged_wipe_tower_placement(
+                items, assemblies, layout,
+                enable_wipe_tower_auto_placement=enable_wipe_tower_auto_placement or separate_print_positions,
+                printer_id=resolved_printer_id, slicer=resolved_slicer, nozzle_size=resolved_nozzle_size,
+                build_transforms=transforms, fixed_tower=separate_print_positions and not enable_wipe_tower_auto_placement,
+            )
+
+        plate_origins = []
+        if separate_print_positions:
+            build_transforms, placement, plate_origins = checked_puzzle_layout(
+                assemblies, build_transforms, layout, resolved_printer_id, resolved_slicer, solve,
+            )
+            if not plate_origins:  # The puzzle layout fits on a single shared plate.
+                _check_shared_plate_layer_ranges(assemblies)
+        else:
+            placement, group_translation = solve(build_transforms)
+            items, build_transforms = self._translate_sources(items, build_transforms, group_translation)
         tower_changes = (
             build_wipe_tower_patch_settings(placement)
             if enable_wipe_tower_auto_placement else {}
@@ -1249,8 +1438,13 @@ class MergedSlicer3MFWriter:
         if tower_changes:
             final_project = patch_wipe_tower(
                 final_project, tower_changes,
-                project_result["wipe_tower_dialect"],
+                project_result["wipe_tower_dialect"], slicer_id=resolved_slicer,
             )
+
+        if plate_origins:
+            # Both native dialects store one local tower origin per physical plate.
+            for key in ("wipe_tower_x", "wipe_tower_y"):
+                final_project[key] = [final_project[key][0]] * len(plate_origins)
 
         source_mappings = {
             mapping["source_id"]: {
@@ -1261,7 +1455,7 @@ class MergedSlicer3MFWriter:
         }
         return _MergedExportProject(
             final_project, project_result, layout, items, build_transforms, placement,
-            resolved_printer_id, resolved_slicer, source_mappings,
+            resolved_printer_id, resolved_slicer, source_mappings, tuple(plate_origins),
         )
 
     @staticmethod
@@ -1306,21 +1500,38 @@ class MergedSlicer3MFWriter:
     def _queue_merged_geometry(
         self, builder: n3mf.DocumentBuilder, assemblies: Sequence[_SourceAssembly],
         project: _MergedExportProject, source_materials: Sequence[Mapping[str, object]] | None,
+        renderer: PlatePreviewRenderer | None = None, plate_renderers: Sequence[PlatePreviewRenderer] = (),
     ) -> _MergedGeometry:
         """Queue source geometry and keep its IDs paired with model descriptions."""
-        material_mappings = self._queue_material_groups(builder, assemblies, source_materials)
+        material_mappings = self._queue_material_groups(
+            builder,
+            assemblies,
+            source_materials,
+            source_slot_mappings=project.source_slot_mappings,
+        )
         metadata_models: list[MergedModelInput] = []
         summary_objects: list[PlateSummaryObject] = []
         assembly_ids: dict[int, int] = {}
         for model_index, (item, assembly) in enumerate(zip(project.items, assemblies), start=1):
-            mesh_ids, face_count = self._queue_source_meshes(
-                builder, item, assembly, material_mappings[model_index - 1], project.core_layout,
-            )
             source_transform = (
                 project.build_transforms[model_index - 1]
                 if project.build_transforms is not None else None
             )
             build_transform = self._source_build_transform(item, assembly, source_transform)
+            slot_colors = {
+                int(source): str(project.composition["merged_slots"][target]["preview_color"])
+                for source, target in project.source_slot_mappings[str(model_index - 1)].items()
+            }
+            preview_transform = build_transform.copy()
+            if plate_renderers:
+                ox, oy = project.plate_origins[model_index - 1]
+                preview_transform[9] -= ox
+                preview_transform[10] -= oy
+                renderer = plate_renderers[model_index - 1]
+            mesh_ids, face_count = self._queue_source_meshes(
+                builder, item, assembly, material_mappings[model_index - 1], project.core_layout,
+                renderer, preview_transform, model_index, slot_colors,
+            )
             group_id = self._add_source_group(
                 builder, item, assembly, mesh_ids, model_index, project.core_layout,
             )
@@ -1341,24 +1552,51 @@ class MergedSlicer3MFWriter:
     def _queue_material_groups(
         builder: n3mf.DocumentBuilder, assemblies: Sequence[_SourceAssembly],
         source_materials: Sequence[Mapping[str, object]] | None,
+        source_slot_mappings: Mapping[str, Mapping[int, int]] | None = None,
     ) -> list[_BaseMaterialMapping]:
         """Map each source base-material group onto the selected output palette."""
         import neroued_3mf as n3mf
 
         mappings: list[_BaseMaterialMapping] = []
         global_material_group = None
-        palette_index = {}
+        palette_index: dict[str, int] = {}
+        normalized_palette_index: dict[str, int] = {}
+        palette_size = 0
         if source_materials:
-            palette_index = {str(material["name"]): index for index, material in enumerate(source_materials)}
+            palette_size = len(source_materials)
+            exact_counts: dict[str, int] = {}
+            normalized_counts: dict[str, int] = {}
+            for material in source_materials:
+                exact_name = str(material["name"])
+                exact_counts[exact_name] = exact_counts.get(exact_name, 0) + 1
+                normalized_key = exact_name.strip().casefold()
+                if normalized_key:
+                    normalized_counts[normalized_key] = normalized_counts.get(normalized_key, 0) + 1
+            palette_index = {
+                str(material["name"]): index
+                for index, material in enumerate(source_materials)
+                if exact_counts.get(str(material["name"])) == 1
+            }
+            normalized_palette_index = {
+                str(material["name"]).strip().casefold(): index
+                for index, material in enumerate(source_materials)
+                if str(material["name"]).strip().casefold()
+                and normalized_counts.get(str(material["name"]).strip().casefold()) == 1
+            }
             global_material_group = builder.add_base_material_group([
                 n3mf.BaseMaterial(str(material["name"]), n3mf.Color.from_hex(str(material["colour"])))
                 for material in source_materials
             ])
-        for assembly in assemblies:
+        for assembly_index, assembly in enumerate(assemblies):
             ids_by_source: dict[str, int] = {}
             indexes_by_source: dict[str, dict[int, int]] = {}
+            names_by_source: dict[str, dict[int, str]] = {}
+            explicit_slot_map = (
+                (source_slot_mappings or {}).get(str(assembly_index)) or {}
+            )
             for group in assembly.base_material_groups:
                 source_group_id = group.get("id")
+                base_elements = group.findall(_qname_core("base"))
                 materials = [
                     n3mf.BaseMaterial(
                         material.get("name") or "",
@@ -1366,20 +1604,61 @@ class MergedSlicer3MFWriter:
                             material.get("displaycolor") or "#FFFFFFFF"
                         ),
                     )
-                    for material in group.findall(_qname_core("base"))
+                    for material in base_elements
                 ]
                 target_group_id = (global_material_group if global_material_group is not None
                                    else builder.add_base_material_group(materials))
                 if source_group_id is not None:
                     ids_by_source[source_group_id] = target_group_id
+                    names_by_source[source_group_id] = {
+                        index: (material.get("name") or "")
+                        for index, material in enumerate(base_elements)
+                    }
                     if global_material_group is not None:
-                        indexes_by_source[source_group_id] = {
-                            index: palette_index[material.get("name") or ""]
-                            for index, material in enumerate(group.findall(_qname_core("base")))
-                            if (material.get("name") or "") in palette_index
-                        }
+                        source_exact_counts: dict[str, int] = {}
+                        source_normalized_counts: dict[str, int] = {}
+                        for material in base_elements:
+                            src_raw = material.get("name") or ""
+                            source_exact_counts[src_raw] = source_exact_counts.get(src_raw, 0) + 1
+                            src_norm = src_raw.strip().casefold()
+                            if src_norm:
+                                source_normalized_counts[src_norm] = source_normalized_counts.get(src_norm, 0) + 1
+                        resolved_indexes: dict[int, int] = {}
+                        for index, material in enumerate(base_elements):
+                            raw_name = material.get("name") or ""
+                            if index in explicit_slot_map:
+                                mapped_index = explicit_slot_map[index]
+                                if (
+                                    isinstance(mapped_index, bool)
+                                    or not isinstance(mapped_index, int)
+                                    or mapped_index < 0
+                                    or mapped_index >= palette_size
+                                ):
+                                    raise MergedWriteError(
+                                        "Invalid source slot mapping for base material "
+                                        f"(group_id={source_group_id!r}, index={index}, "
+                                        f"name={raw_name!r}, target={mapped_index!r}, "
+                                        f"palette_size={palette_size})"
+                                    )
+                                resolved_indexes[index] = mapped_index
+                                continue
+                            if (
+                                raw_name in palette_index
+                                and source_exact_counts.get(raw_name) == 1
+                            ):
+                                resolved_indexes[index] = palette_index[raw_name]
+                                continue
+                            normalized_name = raw_name.strip().casefold()
+                            if (
+                                normalized_name in normalized_palette_index
+                                and source_normalized_counts.get(normalized_name) == 1
+                            ):
+                                resolved_indexes[index] = normalized_palette_index[normalized_name]
+                        indexes_by_source[source_group_id] = resolved_indexes
             mappings.append(_BaseMaterialMapping(
-                ids_by_source, indexes_by_source if global_material_group is not None else None,
+                ids_by_source,
+                indexes_by_source if global_material_group is not None else None,
+                names_by_source,
             ))
 
         return mappings
@@ -1388,6 +1667,9 @@ class MergedSlicer3MFWriter:
     def _queue_source_meshes(
         builder: n3mf.DocumentBuilder, item: MergedItem, assembly: _SourceAssembly,
         material_mapping: _BaseMaterialMapping, core_layout: bool,
+        renderer: PlatePreviewRenderer | None = None,
+        build_transform: list[float] | None = None,
+        identify_id: int = 0, slot_colors: Mapping[int, str] | None = None,
     ) -> tuple[list[int], int]:
         """Preserve one source's meshes, material properties and component identity."""
         import neroued_3mf as n3mf
@@ -1400,6 +1682,15 @@ class MergedSlicer3MFWriter:
             mesh = n3mf.Mesh.from_arrays(vertices, faces)
             source_pid = source_object.get("pid")
             source_pindex = source_object.get("pindex")
+            if renderer is not None and build_transform is not None:
+                component = np.asarray(_parse_transform_matrix(assembly.component_transforms[mesh_index]))
+                build = np.asarray(build_transform)
+                rotation = component[:9].reshape(3, 3) @ build[:9].reshape(3, 3)
+                translation = component[9:] @ build[:9].reshape(3, 3) + build[9:]
+                transform = [*rotation.ravel(), *translation]
+                color_hex = (slot_colors or {}).get(int(source_pindex or 0), "#808080")
+                color = tuple(bytes.fromhex(color_hex.lstrip("#"))[:3])
+                renderer.add_mesh(vertices, faces, color, identify_id, transform)
             target_pid = _map_base_material_id(
                 source_pid, material_mapping.group_ids
             )
@@ -1625,14 +1916,26 @@ class MergedSlicer3MFWriter:
     @staticmethod
     def _build_resource_bytes(
         metadata_target: MetadataTarget, resource_overrides: Mapping[str, bytes] | None,
+        renderer: PlatePreviewRenderer | None = None,
     ) -> dict[str, bytes]:
         """Build previews from the final combined geometry rather than old sources."""
-        from utils.bambu_3mf_cover import CoverThumbnailBuilder, build_plate_small_preview
+        from utils.bambu_3mf_cover import (
+            CoverThumbnailBuilder, build_empty_plate_preview, build_plate_small_preview,
+        )
 
         # Source previews describe their old geometry/layout, even for one input.
         resource_bytes: dict[str, bytes] = {}
+        if renderer is not None:
+            top, pick = renderer.png_bytes()
+            resource_bytes.update(plate_main=top, plate_no_light=top, top_preview=top, pick_preview=pick)
+        elif "top_preview" in metadata_resource_specs(metadata_target.slicer_id):
+            cover = CoverThumbnailBuilder().build(None)
+            empty_preview = build_empty_plate_preview()
+            resource_bytes.update(plate_main=cover.plate_main, plate_no_light=cover.plate_no_light,
+                                  top_preview=empty_preview, pick_preview=empty_preview)
         if resource_overrides:
-            resource_bytes.update(resource_overrides)
+            resource_bytes.update({key: value for key, value in resource_overrides.items()
+                                   if key not in {"top_preview", "pick_preview"}})
         if "plate_main" in resource_bytes:
             cover = CoverThumbnailBuilder().build(resource_bytes["plate_main"])
             resource_bytes.update({
@@ -1682,6 +1985,8 @@ class MergedSlicer3MFWriter:
         document = builder.build()
         options = n3mf.WriteOptions()
         options.vertex_precision = 9
+        options.compression = n3mf.WriteOptions.Compression.Auto
+        options.deflate_level = 1
         options.compact_xml = True
         from utils.threemf_io import write_3mf_document
 

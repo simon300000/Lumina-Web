@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { readFileSync } from "node:fs";
-import { api, apiJson, expect, openApp, test, type Page } from "./fixtures";
+import {
+  CORE_VALIDATION, OUT_OF_MEMORY, WORKER_STOPPED, api, apiJson, expect, openApp, test, type Page,
+} from "./fixtures";
 
 interface StoredFile {
   url: string;
@@ -19,16 +21,28 @@ test.beforeEach(async ({ page, site }) => {
   await openApp(page, site);
 });
 
-test("serves stored files with upstream's GET, HEAD and Range behaviour", async ({ page }) => {
+// The engine answers the page, and the service worker answers all other requests, such as those of a Worker.
+for (const from of ["page", "Worker"]) test(`serves stored files with upstream's GET, HEAD and Range behaviour to a ${from}`, async ({ page }) => {
   const { url } = await createFile(page, `filename=${encodeURIComponent("模型.3mf")}&ttl=600`);
-  const requests = await page.evaluate(async (target) => {
-    const send = async (init?: RequestInit) => {
-      const response = await fetch(target, init);
+  const requests = await page.evaluate(async ([target, inWorker]) => {
+    const request = async (address: string, init?: RequestInit) => {
+      const response = await fetch(address, init);
       return {
         status: response.status,
-        headers: Object.fromEntries(response.headers),
+        headers: Object.fromEntries(response.headers) as Record<string, string>,
         text: init?.method === "HEAD" ? "" : await response.text(),
       };
+    };
+    const script = `const request = ${request}; onmessage = async ({ data }) => postMessage(await request(...data));`;
+    const worker = inWorker ? new Worker(URL.createObjectURL(new Blob([script], { type: "text/javascript" }))) : null;
+    const send = (init?: RequestInit): ReturnType<typeof request> => {
+      const address = new URL(target as string, location.href).href;
+      if (worker === null) return request(address, init);
+      worker.postMessage([address, init]);
+      return new Promise((resolve, reject) => {
+        worker.onmessage = ({ data }) => resolve(data);
+        worker.onerror = () => reject(new Error("The Worker failed"));
+      });
     };
     return {
       get: await send(),
@@ -36,7 +50,7 @@ test("serves stored files with upstream's GET, HEAD and Range behaviour", async 
       range: await send({ headers: { Range: "bytes=2-4" } }),
       invalid: await send({ headers: { Range: "bytes=50-60" } }),
     };
-  }, url);
+  }, [url, from === "Worker"] as const);
   expect(requests.get).toMatchObject({
     status: 200,
     text: "0123456789",
@@ -46,7 +60,7 @@ test("serves stored files with upstream's GET, HEAD and Range behaviour", async 
       "cache-control": "no-cache, no-store, must-revalidate",
       "accept-ranges": "bytes",
       "content-length": "10",
-      "cross-origin-resource-policy": "same-origin",
+      ...(from === "Worker" ? { "cross-origin-resource-policy": "same-origin" } : {}),
     },
   });
   expect(requests.head).toMatchObject({ status: 405, headers: { allow: "GET" } });
@@ -223,15 +237,14 @@ test("cancels and times out requests, and the engine keeps its sessions", async 
 
 test("recovers from task errors, full memory and Worker crashes", async ({ page }) => {
   const session = await createSession(page);
-  const internalError = { status: 500, text: '{"detail":"Internal server error"}' };
   const [crash, other] = await Promise.all([
     runTask(page, "e2e.crash", null),
     runTask(page, "e2e.spin", { ms: 500 }),
   ]);
-  expect(crash).toMatchObject(internalError);
+  expect(crash).toMatchObject(WORKER_STOPPED);
   expect(other.status).toBe(200);
-  expect(await runTask(page, "e2e.fail", null)).toMatchObject(internalError);
-  expect(await runTask(page, "e2e.memory", null)).toMatchObject(internalError);
+  expect(await runTask(page, "e2e.fail", null)).toMatchObject(CORE_VALIDATION);
+  expect(await runTask(page, "e2e.memory", null)).toMatchObject(OUT_OF_MEMORY);
   expect((await runTask(page, "e2e.spin", { ms: 1 })).status).toBe(200);
   expect((await api(page, "POST", "/api/session/heartbeat", session)).status).toBe(200);
 });

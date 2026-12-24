@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/single_stage/kit.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/single_stage/kit.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // SingleStageSpec (also read by the gradient card extraction) and generate_single_stage_kit with its helpers.
@@ -26,7 +26,7 @@ import { applyTransform, keepUniqueFaces, mergeVertices } from "../../lib/trimes
 import type { ImageArray } from "../../lib/types";
 import { ZipFileWriter } from "../../lib/zip_file";
 import { exportSceneWithBambuMetadata } from "../../utils/bambu_3mf_writer";
-import { publishFile } from "../../utils/threemf_io";
+import { exportStorageError, publishFile } from "../../utils/threemf_io";
 import { STATIC_DATA } from "../../../static-data";
 import { checkTaskCancelled } from "../task_cancellation";
 import { PyFloat } from "../../lib/python_json";
@@ -543,7 +543,7 @@ const README_LINES = [
  * and the ColorChecker reference files if the site has them. Returns storage paths; the caller registers and
  * eventually removes the ZIP and the manifest. Errors are those of the original (ValueError, OSError, errors of
  * the 3MF writer, ...), with two Web differences: a substrate_id with ".." or a leading "/" is a ValueError (upstream
- * writes outside its work directory), and the "File name too long" texts name relative paths.
+ * writes outside its work directory), and texts name relative paths and "browser storage" instead of a volume.
  */
 export async function generateSingleStageKit(
   options: GenerateSingleStageKitOptions,
@@ -604,7 +604,9 @@ export async function generateSingleStageKit(
       uuid4: dependencies.uuid4,
     });
     // Upstream fails when the writer moves the finished file to its name in the work directory.
-    if ([...modelFilename].length > NAME_MAX) throw new OSError(63, "File name too long", modelFilename);
+    if ([...modelFilename].length > NAME_MAX) {
+      throw exportStorageError(modelFilename, "replace", new OSError(63, "File name too long", modelFilename));
+    }
 
     const manifest = {
       schema_version: "1.0",

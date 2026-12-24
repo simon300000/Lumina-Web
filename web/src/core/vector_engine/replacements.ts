@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (_replacement_hex_to_rgb,
-// _normalise_vector_replacement_input, _rematch_static_vector_replacement_records) @ ec3df716
+// _normalise_vector_replacement_input, _rematch_static_vector_replacement_records) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Colour replacements of analyze_svg: a legacy {matched_hex: replacement_hex} map, or API records

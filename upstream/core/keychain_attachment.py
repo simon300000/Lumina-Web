@@ -1,6 +1,9 @@
 """Place keychain loops in artwork millimetres and validate the printable joint."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 import numpy as np
 import shapely
@@ -8,11 +11,13 @@ from shapely.affinity import scale, translate
 from shapely.geometry import GeometryCollection, Point, Polygon, box
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import nearest_points
-import trimesh
 
 from core.errors import KeychainPlacementError
 from core.geometry_utils import KEYCHAIN_JOINT_INSET_MM, keychain_loop_footprint
 from core.vector_structure import resolve_structure_plan
+
+if TYPE_CHECKING:
+    import trimesh
 
 _AREA_EPSILON_MM2 = 1e-6
 _CLEARANCE_EPSILON_MM = 1e-5
@@ -30,8 +35,8 @@ class LoopProfile:
 
 
 def vector_keychain_body(analysis: object) -> BaseGeometry:
-    structure = resolve_structure_plan(analysis)
-    return scale(structure.body, structure.mm_per_unit, -structure.mm_per_unit, origin=(0, 0))
+    structure = getattr(analysis, "structure_plan", None) or resolve_structure_plan(analysis)
+    return scale(structure.envelope, structure.mm_per_unit, -structure.mm_per_unit, origin=(0, 0))
 
 
 def _preset_target(bounds: tuple[float, float, float, float], preset: str) -> Point:
@@ -136,9 +141,17 @@ def _raster_footprint(mask: np.ndarray, col: int, row: int) -> BaseGeometry:
 
 def solve_raster_loop(
     mask: np.ndarray, pixel_scale_x: float, pixel_scale_y: float,
-    profile: LoopProfile, preset: str,
+    profile: LoopProfile, preset: str, *, outline_width: float = 0.,
 ) -> tuple[tuple[float, float], tuple[float, float]]:
     """Return the artwork anchor and body centre using the exact raster grid."""
+    if outline_width:
+        from core.raster_frame import expanded_mask
+
+        radius = max(1, round(outline_width / pixel_scale_x))
+        _, envelope = expanded_mask(mask, radius)
+        anchor, center = solve_raster_loop(envelope, pixel_scale_x, pixel_scale_y, profile, preset)
+        dx, dy = (radius + 1) * pixel_scale_x, (radius + 1) * pixel_scale_y
+        return (anchor[0] - dx, anchor[1] - dy), (center[0] - dx, center[1] - dy)
     rows = np.flatnonzero(mask.any(axis=1))
     cols = np.flatnonzero(mask.any(axis=0))
     if not len(rows):
@@ -198,8 +211,25 @@ def _project_mesh(
     return shapely.union_all(parts)
 
 
+def model_plate_z_range(scene: trimesh.Scene) -> tuple[float, float]:
+    """Measure the model before seating the loop, excluding the independent board."""
+    lower, upper = np.inf, -np.inf
+    for node in scene.graph.nodes_geometry:
+        transform, name = scene.graph[node]
+        mesh = scene.geometry[name]
+        if name == "Keychain_Loop" or mesh.metadata.get("lumina_print_role") == "backing" or mesh.is_empty:
+            continue
+        z = mesh.vertices @ transform[2, :3] + transform[2, 3]
+        lower, upper = min(lower, z.min()), max(upper, z.max())
+    if not np.isfinite([lower, upper]).all() or lower >= upper:
+        raise KeychainPlacementError.detached()
+    return float(lower), float(upper)
+
+
 def validate_keychain_export(scene: trimesh.Scene, *, separate_backing: bool = False) -> None:
     """Require a solid overlap and a through opening in the final print scene."""
+    import trimesh
+
     if "Keychain_Loop" not in scene.graph.nodes_geometry:
         raise KeychainPlacementError.detached()
     ring_transform, ring_name = scene.graph["Keychain_Loop"]
@@ -207,10 +237,13 @@ def validate_keychain_export(scene: trimesh.Scene, *, separate_backing: bool = F
     ring = _project_mesh(ring_mesh, ring_transform)
     if not isinstance(ring, Polygon) or not ring.interiors:
         raise KeychainPlacementError.blocked()
-    bore = Polygon(ring.interiors[0])
+    bore = max((Polygon(hole) for hole in ring.interiors), key=lambda hole: hole.area)
+    nominal_area = bore.area
     window = box(*ring.bounds)
     ring_z = trimesh.transform_points(trimesh.bounds.corners(ring_mesh.bounds), ring_transform)[:, 2]
     z_min, z_max = ring_z.min(), ring_z.max()
+    if separate_backing and not np.allclose((z_min, z_max), model_plate_z_range(scene), atol=1e-5, rtol=0):
+        raise KeychainPlacementError.detached()
     joined = False
     for node in scene.graph.nodes_geometry:
         transform, name = scene.graph[node]
@@ -219,16 +252,28 @@ def validate_keychain_export(scene: trimesh.Scene, *, separate_backing: bool = F
         mesh = scene.geometry[name]
         if not isinstance(mesh, trimesh.Trimesh) or mesh.is_empty:
             continue
-        if separate_backing and mesh.metadata.get("lumina_print_role") == "backing":
-            continue
+        on_other_plate = separate_backing and mesh.metadata.get("lumina_print_role") == "backing"
         bounds = trimesh.transform_points(trimesh.bounds.corners(mesh.bounds), transform)
         if not window.intersects(box(*bounds[:, :2].min(axis=0), *bounds[:, :2].max(axis=0))):
             continue
         body = _project_mesh(mesh, transform, window)
-        if min(z_max, bounds[:, 2].max()) > max(z_min, bounds[:, 2].min()):
+        if not on_other_plate and min(z_max, bounds[:, 2].max()) > max(z_min, bounds[:, 2].min()):
             joined = joined or ring.intersection(body).area > _AREA_EPSILON_MM2
+            if not joined and ring_mesh.metadata.get("lumina_print_role") == "fitted_keychain_loop":
+                # Machined mating parts share a vertical face. Check a real
+                # section of each solid within their common Z interval.
+                from core.cloisonne_mesh import _from_mesh
+                from core.cloisonne_optics import _polygons
+
+                z = (min(z_max, bounds[:, 2].max()) + max(z_min, bounds[:, 2].min())) / 2
+                sections = []
+                for part, matrix in ((mesh, transform), (ring_mesh, ring_transform)):
+                    solid = _from_mesh(part).transform(matrix[:3, :])
+                    sections.append(_polygons(solid.slice(z)))
+                interface = sections[0].boundary.intersection(sections[1].boundary.buffer(.0002))
+                joined = interface.length >= KEYCHAIN_JOINT_INSET_MM
         bore = bore.difference(body)
     if not joined:
         raise KeychainPlacementError.detached()
-    if bore.area <= _AREA_EPSILON_MM2:
+    if nominal_area - bore.area > .005 or bore.area <= _AREA_EPSILON_MM2:
         raise KeychainPlacementError.blocked()

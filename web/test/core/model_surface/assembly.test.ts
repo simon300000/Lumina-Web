@@ -7,13 +7,15 @@
 //   (1e-9 mm), face components, cavities and the Manifold genus and status.
 // - Exact: part names and their order, slot names, preview colours, project slot names, material types,
 //   the scalar scene and part metadata, face colours, the footprints used, identity results, error classes
-//   and error texts.
+//   and error texts. Also exact: available depths and embedment errors.
+// - Cutter reaches: 1e-12 mm. Upstream limits the exact height by the same height from a second formula
+//   (einsum), which changes the last bits; the reach is only how far the cutter extends into the air.
 import { readFileSync, readdirSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { openFileWriter } from "../../../src/engine/storage.ts";
 import { Scene, Trimesh } from "../../../src/lib/trimesh.ts";
 import { checkWatertight, faceComponents, isVolume, meshVolume, submesh } from "../../../src/lib/trimesh_ops.ts";
-import { initGeos } from "../../../src/wasm/geos.ts";
+import { Polygon, fromWkb, initGeos } from "../../../src/wasm/geos.ts";
 import { initImageCodec } from "../../../src/wasm/imagecodec.ts";
 import { Manifold, initManifold } from "../../../src/wasm/manifold.ts";
 import {
@@ -23,6 +25,9 @@ import {
 import { loadModelSurfaceMesh } from "../../../src/core/model_surface/loader.ts";
 import { buildSurfaceOverlayScene } from "../../../src/core/model_surface/pipeline.ts";
 import { listPlanarSurfaceCandidates } from "../../../src/core/model_surface/selection.ts";
+import {
+  availableSurfaceDepthMm, cutterOutwardReachMm, validatePatternComponentEmbedment,
+} from "../../../src/core/model_surface/surface_depth.ts";
 import type { SurfaceFootprint } from "../../../src/core/model_surface/types.ts";
 import { installMachineRegistry } from "../../support/threemf_package.ts";
 import { boundsMatch, volumeMatches } from "./rules.ts";
@@ -256,6 +261,36 @@ describe("assembly", () => {
       return partMetrics(cutSurfacePocket(mesh, topFootprint(mesh), { pocketDepthMm: 0.6 }));
     });
     expectOutcome(actual, assemblyCase("cut_surface_pocket").result, (a, b) => expectPart(a, b, "pocket"));
+  });
+});
+
+describe("available depth", () => {
+  const candidatesOf = (mesh: Trimesh, { tolerances }: Json) => listPlanarSurfaceCandidates(mesh, {
+    angleToleranceDeg: tolerances.angle_tolerance_deg, planeToleranceMm: tolerances.plane_tolerance_mm,
+  });
+
+  it.each((expected.depth as Json[]).map((item) => [item.name, item] as const))("%s", (_name, item) => {
+    const mesh = load(item.model);
+    const candidates = candidatesOf(mesh, item);
+    item.results.forEach((wanted: Json, index: number) => {
+      const { footprint } = candidates.find(({ id }) => id === wanted.id)!;
+      const polygon = wanted.polygon === null ? null : fromWkb(wanted.polygon as string);
+      const target = polygon ?? new Polygon(footprint.outer, footprint.holes);
+      expect(Math.abs(cutterOutwardReachMm(mesh, footprint, target, 0.4) - wanted.reach.value)).toBeLessThan(1e-12);
+      expect({
+        embedment: outcome(() => validatePatternComponentEmbedment(mesh, footprint, target, 0.4) ?? null),
+        depth: outcome(() => availableSurfaceDepthMm(mesh, footprint, { pocketDepthMm: 0.4, polygon })),
+      }, `${wanted.id} ${index}`).toEqual({ embedment: wanted.embedment, depth: wanted.depth });
+    });
+  });
+
+  it.each((expected.depth as Json[]).map((item) => [item.name, item] as const))("%s: embedded scene (N)", (name, item) => {
+    const mesh = load(item.model);
+    const actual = outcome(() => overlaySummary(buildEmbeddedOverlayScene({
+      baseMesh: mesh, patternScene: patternScene(), footprint: candidatesOf(mesh, item)[0]!.footprint,
+      pocketDepthMm: 0.4, baseSlotName: "surface_base", baseColor: [1, 2, 3],
+    })));
+    expectOutcome(actual, item.result, (a, b) => expectSummary(a, b, name));
   });
 });
 

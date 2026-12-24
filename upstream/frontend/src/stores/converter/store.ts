@@ -1,5 +1,13 @@
-import { create } from "zustand";
+import { normalizeCoatingHeightMm } from "../../constants/coating";
+import { generatedSceneInputsChanged } from "./document";
+import { evaluateWorkshopFormExportGuard } from "../../workshop/v3/workflowBridge";
+import { create, type StateCreator } from "zustand";
 import { invalidatePreviewRequest } from "../previewRequestCoordinator";
+import { useProjectSessionStore } from "../projectSessionStore";
+import {
+  readProjectUiProvenance,
+  registerConverterArtifactSourceReader,
+} from "../generatedArtifactInvalidation";
 import { boundProjectResources, captureProjectSettings, resolveConverterSettings, withCurrentConverterCatalogs } from "./project";
 import { previewResultState } from "./previewResult";
 import { installConverterDocumentHistory } from "./documentHistory";
@@ -9,8 +17,11 @@ import { subscribeWithSelector } from "zustand/middleware";
 import { trackLuminaEvent } from "../../analytics/umami";
 import {
   apiErrorToVisibleMessage,
-  downloadResourceBlob,
-} from "../../api/client";
+  converterFailure,
+  extractApiErrorMeta,
+  previewRequiredError,
+} from "../../api/errorDetails";
+import { downloadResourceBlob } from "../../api/client";
 import {
   applyRecipeOverride as apiApplyRecipeOverride,
   autoDetectColors as apiAutoDetectColors,
@@ -36,8 +47,11 @@ import {
   replaceColorsBatch as apiReplaceColorsBatch,
   replacementHistory as apiReplacementHistory,
   resetReplacements as apiResetReplacements,
+  recomputeModelSurfaceCandidates as apiRecomputeModelSurfaceCandidates,
   selectModelSurface as apiSelectModelSurface,
   uploadHeightmap as apiUploadHeightmap,
+  uploadCloisonneWireMap as apiUploadWireMap,
+  clearCloisonneWireMap as apiClearWireMap,
   uploadLut as apiUploadLut,
   uploadModelSurface as apiUploadModelSurface
 } from "../../api/converter";
@@ -52,6 +66,10 @@ import { uploadImagePreview } from "../../api/system";
 import { closeSession } from "../../api/session";
 import type {
   AutoHeightMode,
+  CloisonneEnamelMode,
+  CloisonneFillMode,
+  CloisonneWireProfile,
+  CloisonneWireSource,
   ColorMode,
   DynamicMaterialResultResponse,
   FridgeMagnetItem,
@@ -95,7 +113,7 @@ import {
 } from "../../utils/clientLog";
 import {
   colorRemapToReplacementRegions,
-  computeAutoHeightMap
+  computeAutoHeightMap, normalizeReliefHeightMap, reliefHeightKey,
 } from "../../utils/colorUtils";
 import { rememberDerivedImageSource, resolveSourceFile } from "../../utils/sourceFileOrigins";
 import {
@@ -108,6 +126,8 @@ import {
 import {
   getSvgImageRotation,
   isSvgImageFile,
+  renderRasterPng,
+  sourceCropRect,
   resolveRotatedImageSize,
   rotateImageFile,
   type ImageRotationDegrees,
@@ -131,7 +151,7 @@ import {
   buildCurrentVisibleColorRemapMap,buildSourceChangeProjectColorState,chooseLastSelectedColor,clonePortableProjectColorState,cloneRecipeOverrides,cloneRemapHistory,cloneReplacementRegions,colorRemapFromReplacementRegions,editorCommitResultStateFromResponse,EMPTY_LUT_MATCH_STATE,getPreviewBaseUrl,hasAdjustmentState,historyFlagsFromResponse,INVALIDATE_LAYER_IMAGES_AFTER_REPLACE,normalizeHexNoHash,normalizeReplacementRegionsFromHistory,selectionModeForTool,selectionStateFromDocument,selectionToolForLegacyMode,toggleHexInSet,
 } from "./editorState";
 import {
-  CONVERTER_ERROR_KEYS,createGenerationActions,getElapsedMsSince,getErrorType,invalidateGenerationRequests,notifyCompletion,
+  CONVERTER_ERROR_KEYS,createGenerationActions,generationOutputIdentity,getElapsedMsSince,getErrorType,invalidateGenerationRequests,notifyCompletion,
 } from "./generationActions";
 import {
   buildLutCatalogIndex,
@@ -147,9 +167,11 @@ import {
   type PreviewCommitGuard,
   type PreviewCommitOwner,
 } from "./previewCommitGuard";
-import { buildMissingAutoReliefHeightMap,buildPreviewParams } from "./requests";
+import { buildMissingAutoReliefHeightMap, buildPreviewParams, buildPreviewParamsWithWorkshopForm } from "./requests";
 import {
-  buildConversionSourceParams,buildNativeModelDefaults,buildNativeModelState,clampValue,filterNativeBrandGroups,getMaterialArchiveReliefMinimumExtraHeight,getNativeBrandGroupByKey,getNativeDbNamesForGroup,getNativeDbOptionNames,getSelectedNativeBrandGroup,getSupportedModeByPair,inferDefaultMaterialBackingDirName,isDynamicMaterialActive,MATERIAL_DYNAMIC_LAYER_COUNT_DEFAULT_MAX,MATERIAL_DYNAMIC_LAYER_COUNT_MIN,materialLayerCountLimit,MATERIAL_LAYER_COUNT_LOCKED_MAX,normalizeDynamicMaterialLayerCount,normalizeLegacyLutNames,normalizeLutColorMode,normalizeLutDrivenReliefState,normalizeLutGroups,normalizeNativeBrandGroups,normalizePublicColorMode,normalizeStringArray,RELIEF_MAX_EXTRA_HEIGHT_MM,resolveConverterSourceSelection,resolveMaterialPrintLayerCount,resolveNativeBrandSelection,resolveNativeSupportedModeForBrand,resolvePreferredSupportedMode,
+  effectiveConverterLayerHeight,
+  converterWireProcess,
+  buildConversionSourceParams,buildNativeModelDefaults,buildNativeModelState,clampValue,filterNativeBrandGroups,getMaterialArchiveReliefMinimumExtraHeight,getNativeBrandGroupByKey,getNativeDbNamesForGroup,getNativeDbOptionNames,getSelectedNativeBrandGroup,getSupportedModeByPair,inferDefaultMaterialBackingDirName,isDynamicMaterialActive,MATERIAL_DYNAMIC_LAYER_COUNT_DEFAULT_MAX,MATERIAL_DYNAMIC_LAYER_COUNT_MIN,materialLayerCountLimit,MATERIAL_LAYER_COUNT_LOCKED_MAX,normalizeDynamicMaterialLayerCount,normalizeLegacyLutNames,normalizeLutColorMode,normalizeLutDrivenReliefState,normalizeLutGroups,normalizeNativeBrandGroups,normalizePublicColorMode,effectiveConverterColorMode,normalizeStringArray,RELIEF_MAX_EXTRA_HEIGHT_MM,resolveConverterSourceSelection,resolveMaterialPrintLayerCount,resolveNativeBrandSelection,resolveNativeSupportedModeForBrand,resolvePreferredSupportedMode,
 } from "./sources";
 import type {
   ConverterActions,ConverterState,ModelSurfaceModelRotation,ModelSurfacePlacement,PendingReplacement,RegionData,SelectionMode,SelectionTool,SourceVersion,
@@ -157,7 +179,7 @@ import type {
 export { CONVERTER_ERROR_KEYS } from "./generationActions";
 export { buildLayerImagesSourceKey } from "./previewArtifacts";
 export {
-  clampValue,getMaterialArchiveReliefMinimumExtraHeight,getMaterialArchiveReliefMinimumTotalHeight,inferDefaultMaterialBackingDirName,isDynamicMaterialActive,MATERIAL_DYNAMIC_LAYER_COUNT_DEFAULT_MAX,MATERIAL_DYNAMIC_LAYER_COUNT_MAX,MATERIAL_DYNAMIC_LAYER_COUNT_MIN,MATERIAL_LAYER_COUNT_MAX,MATERIAL_LAYER_COUNT_LOCKED_MAX,materialLayerCountLimit,resolveConverterSourceSelection,
+  effectiveConverterColorMode,clampValue,getMaterialArchiveReliefMinimumExtraHeight,getMaterialArchiveReliefMinimumTotalHeight,inferDefaultMaterialBackingDirName,isDynamicMaterialActive,MATERIAL_DYNAMIC_LAYER_COUNT_DEFAULT_MAX,MATERIAL_DYNAMIC_LAYER_COUNT_MAX,MATERIAL_DYNAMIC_LAYER_COUNT_MIN,MATERIAL_LAYER_COUNT_MAX,MATERIAL_LAYER_COUNT_LOCKED_MAX,materialLayerCountLimit,resolveConverterSourceSelection,
 } from "./sources";
 export type {
   ContentCommitStatus,ConverterActions,ConverterState,ModelSurfaceModelRotation,ModelSurfacePlacement,ModelSurfacePlacementMode,PendingReplacement,RegionData,SelectionDocument,SelectionMode,SelectionTool,SourceVersion,WorkshopConverterImageInput,
@@ -309,6 +331,24 @@ function selectionUpdatesFromResponse(
   };
 }
 
+const clearedWireMapUpload = {
+  cloisonneWireMapThumbnailUrl: null,
+  cloisonneWireMapWarning: null,
+  cloisonneWireMapUploading: false,
+  cloisonneWireMapSessionId: null,
+};
+
+// Keep upload, replacement and clear in selection order for each backend session.
+const wireMapMutations = new Map<string, Promise<void>>();
+function queueWireMapMutation(sessionId: string, action: () => Promise<void>): Promise<void> {
+  const previous = wireMapMutations.get(sessionId) ?? Promise.resolve();
+  const next = previous.catch(() => undefined).then(action);
+  wireMapMutations.set(sessionId, next);
+  return next.finally(() => {
+    if (wireMapMutations.get(sessionId) === next) wireMapMutations.delete(sessionId);
+  });
+}
+
 function clearedHeightmapUploadState() {
   return {
     heightmapThumbnailUrl: null,
@@ -349,6 +389,7 @@ async function recoverBrowserImagePreview(file: File, failedUrl: string): Promis
       error: tRuntime("converter_image_preview_failed", {
         error: visibleConverterError(error, tRuntime("api_error_http_default")),
       }),
+      errorMeta: extractApiErrorMeta(error),
     });
   }
   if (failedUrl.startsWith("blob:")) URL.revokeObjectURL(failedUrl);
@@ -453,12 +494,7 @@ function buildHistoryRestoreState(
     colorRemapMap: colorRemapFromReplacementRegions(response.replacement_regions ?? []),
     historyCanUndo: response.can_undo,
     historyCanRedo: response.can_redo,
-    // color_height_map 由用户在浮雕面板本地编辑（updateColorHeight），从未随预览
-    // 会话上传/持久化到服务端；历史响应不再携带该字段，撤销/重做时必须保留当前
-    // 本地值，避免把用户已配置的逐色高度清空。
-    // color_height_map is edited locally in the relief panel and never persisted
-    // to the preview session; history responses no longer carry it, so undo/redo
-    // must preserve the current local map.
+    // The local relief state owns manual heights and derives automatic ones from this remap.
     free_color_set: new Set(response.free_color_set ?? []),
     selectedGradientRegions: [],
     gradientSelection: null,
@@ -583,6 +619,9 @@ function buildFridgeMagnetState(
     | "base_spacer_thick"
     | "enable_fridge_magnet"
     | "fridge_magnets"
+    | "source_version"
+    | "layer_height_mm"
+    | "materialLayerHeightMm"
   >,
   overrides?: Partial<
     Pick<
@@ -614,6 +653,7 @@ function buildFridgeMagnetState(
       baseSpacerThick,
       enableFridgeMagnet,
       fridgeMagnets,
+      effectiveConverterLayerHeight(state),
     ),
   };
 }
@@ -1209,7 +1249,7 @@ async function settleReplacementPreviewError(
     contentCommitOperationId: guard.operationId,
     replacePreviewLoading: false,
     historyBusy: false,
-    error: visibleConverterError(error, fallback),
+    ...converterFailure(error, fallback),
   });
   return reconcileContentCommitStatus(
     current,
@@ -1479,6 +1519,7 @@ function collectKeepFileIds(urls: Array<string | null | undefined>): string[] {
 }
 
 export function collectConverterKeepFileIds(state: {
+  cloisonneWireMapThumbnailUrl?: string | null;
   downloadUrl: string | null;
   previewImageUrl: string | null;
   previewBaseImageUrl: string | null;
@@ -1490,7 +1531,7 @@ export function collectConverterKeepFileIds(state: {
   regionData: { previewUrl: string | null } | null;
   selectedRegions: Array<{ previewUrl: string | null }>;
   layerImages: Array<{ url: string | null }>;
-}): string[] {
+}, { keepWireMapThumbnail = false } = {}): string[] {
   return collectKeepFileIds([
     state.downloadUrl,
     state.previewImageUrl,
@@ -1499,6 +1540,7 @@ export function collectConverterKeepFileIds(state: {
     state.previewGlbUrl,
     state.modelUrl,
     state.puzzleOverlayUrl,
+    keepWireMapThumbnail ? state.cloisonneWireMapThumbnailUrl ?? null : null,
     ...state.batchPreviewItems.map((item) => item.url),
     state.regionData?.previewUrl ?? null,
     ...state.selectedRegions.map((region) => region.previewUrl),
@@ -1640,7 +1682,11 @@ export function hasOnlySvgInputs(state: ConverterState): boolean {
 
 /** Whether the current source can use 2D compensation. 当前素材是否支持二维补洞。 */
 export function isSvgHoleCompensationAvailable(state: ConverterState): boolean {
-  return state.modeling_mode === ModelingModeEnum.VECTOR && hasOnlySvgInputs(state);
+  return (
+    state.modeling_mode === ModelingModeEnum.VECTOR &&
+    hasOnlySvgInputs(state) &&
+    !state.enable_cloisonne
+  );
 }
 
 function persistSvgHoleCompensationSettings(options: SvgHoleCompensationOptions): void {
@@ -1934,6 +1980,12 @@ function persistMaterialBackingMaterialDirName(name: string | null): void {
 // ========== Default State ==========
 
 const DEFAULT_LUT_NAME = loadLutName();
+let modelSurfaceModelGeneration = 0;
+let modelSurfaceToleranceGeneration = 0;
+let modelSurfaceSelectionGeneration = 0;
+let modelSurfaceCommittedAngleToleranceDeg = 5;
+let modelSurfaceCommittedPlaneToleranceMm = 0.25;
+let modelSurfaceOwnedGlobalError: string | null = null;
 
 export const DEFAULT_STATE: ConverterState = {
   projectSettings: null,
@@ -1947,6 +1999,7 @@ export const DEFAULT_STATE: ConverterState = {
   preferredSizeAxis: "width",
   conversionParameterContext: "defaults",
   workshopSource: null,
+  workshopForm: null,
   modelSurfaceEnabled: false,
   modelSurfaceFile: null,
   modelSurfacePreviewUrl: null,
@@ -1956,10 +2009,13 @@ export const DEFAULT_STATE: ConverterState = {
   modelSurfaceSelection: null,
   modelSurfaceFootprint: null,
   modelSurfaceCandidates: [],
+  modelSurfaceAngleToleranceDeg: 5,
+  modelSurfacePlaneToleranceMm: 0.25,
   modelSurfacePlacement: { ...DEFAULT_MODEL_SURFACE_PLACEMENT },
   modelSurfaceModelRotation: { ...DEFAULT_MODEL_SURFACE_MODEL_ROTATION },
   modelSurfaceLoading: false,
   modelSurfaceSelecting: false,
+  modelSurfaceRecomputingCandidates: false,
   modelSurfaceError: null,
   modelSurfaceWarnings: [],
   sessionId: null,
@@ -1973,6 +2029,7 @@ export const DEFAULT_STATE: ConverterState = {
   ...loadOutputDimensions(),
   spacer_thick: loadBackingThickness(),
   backing_infill_density_percent: loadBackingInfillDensityPercent(),
+  face_orientation: "down",
   structure_mode: loadStructureMode(),
   color_mode: ColorModeEnum.FOUR_COLOR_RYBW,
   modeling_mode: ModelingModeEnum.HIGH_FIDELITY,
@@ -2021,10 +2078,19 @@ export const DEFAULT_STATE: ConverterState = {
   base_spacer_thick: loadBackingThickness(),
   enable_relief: false,
   color_height_map: {},
+  manualColorHeights: null,
   heightmap_max_height: 3.0,
   enable_outline: false,
   outline_width: 2.0,
+  outline_through_backing: false,
+  enable_inner_outline: false,
+  inner_outline_width: 2.0,
   enable_cloisonne: false,
+  cloisonne_wire_source: "structural",
+  cloisonne_fill_mode: "printed",
+  cloisonne_enamel_mode: "auto",
+  cloisonne_wire_profile: "bevel",
+  cloisonne_wire_auto_match: true,
   wire_width_mm: 0.4,
   wire_height_mm: 0.4,
   enable_coating: false,
@@ -2065,6 +2131,10 @@ export const DEFAULT_STATE: ConverterState = {
   pendingEditorProject: null,
   colorContours: {},
   autoHeightMode: "darker-higher" as AutoHeightMode,
+  ...clearedWireMapUpload,
+  syncedWireMap: null,
+  cloisonneWireMapFile: null,
+  cloisonne_wire_map_invert: false,
   heightmapFile: null,
   heightmapThumbnailUrl: null,
   heightmapUploadSessionId: null,
@@ -2086,6 +2156,7 @@ export const DEFAULT_STATE: ConverterState = {
   modelBounds: null,
   enableCrop: loadEnableCrop(),
   cropModalOpen: false,
+  cropModalOrigin: "manual",
   isCropping: false,
   autoDetectColorsLoading: false,
   isLoading: false,
@@ -2097,6 +2168,7 @@ export const DEFAULT_STATE: ConverterState = {
   nativeMaterialSelectionLoading: false,
   nativeMaterialSelectionError: null,
   error: null,
+  errorMeta: null,
   previewImageUrl: null,
   modelUrl: null,
   lutList: [],
@@ -2135,7 +2207,9 @@ export const DEFAULT_STATE: ConverterState = {
   previewBaseImageUrl: null,
   threemfDiskPath: null,
   downloadUrl: null,
+  generatedArtifactSource: null,
   ...DEFAULT_LAYER_IMAGES_STATE,
+  downloadFormat: null,
   selectionMode: "multi-select" as SelectionMode,
   selectionTool: "point" as SelectionTool,
   selectionDocument: null,
@@ -2286,6 +2360,7 @@ async function commitColorRemap(
       remapRedoHistory: state.remapRedoHistory,
       threemfDiskPath: state.threemfDiskPath,
       downloadUrl: state.downloadUrl,
+      downloadFormat: state.downloadFormat,
     });
   }
   setState({
@@ -2325,7 +2400,7 @@ async function commitColorRemap(
       getState(), previewCommit, getState, setState, err, failureMessage,
     );
     if (!settlement.active || settlement.committed || settlement.unknown) return;
-    setState({ replacePreviewLoading: false, error: visibleConverterError(err, failureMessage) });
+    setState({ replacePreviewLoading: false, ...converterFailure(err, failureMessage) });
   }
 }
 
@@ -2395,7 +2470,7 @@ async function navigateEditorHistory(
     setState({
       historyBusy: false,
       replacePreviewLoading: false,
-      error: apiErrorToVisibleMessage(err, failureMessage),
+      ...converterFailure(err, failureMessage),
     });
   }
 }
@@ -2403,8 +2478,125 @@ async function navigateEditorHistory(
 const documentCommand = createDocumentCommandWrapper((action, blocked, options) =>
   converterDocumentHistory.run(action, blocked, options));
 
-export const useConverterStore = create<ConverterState & ConverterActions>()(
-  subscribeWithSelector((set, _get) => ({
+type ConverterStore = ConverterState & ConverterActions;
+
+function captureGeneratedArtifactSource(
+  artifactSource: string,
+  state: ConverterStore,
+): NonNullable<ConverterState["generatedArtifactSource"]> {
+  const projectSession = useProjectSessionStore.getState();
+  const projectUi = readProjectUiProvenance();
+  const projectTitle = projectSession.snapshot?.manifest?.name?.trim() || projectUi.name?.trim();
+  const resolvedTitle = projectTitle && projectTitle !== "Untitled" ? projectTitle : undefined;
+  const resolvedWorkId = projectUi.activeWorkId || undefined;
+  const projectId = projectSession.activeProjectId ?? undefined;
+  const dirtyDraft = projectId ? Boolean(projectSession.dirty) : undefined;
+  const revisionId =
+    projectId && !dirtyDraft
+      ? (projectSession.savedRevisionId ?? projectSession.snapshot?.project?.revisionId ?? undefined)
+      : undefined;
+  const baseRevisionId =
+    projectId && dirtyDraft
+      ? (projectSession.savedRevisionId ?? projectSession.snapshot?.project?.revisionId ?? undefined)
+      : undefined;
+  const mode = state.enable_cloisonne ? "cloisonne" : String(state.modeling_mode || "flat");
+  const taskId = state.sessionId || undefined;
+  return {
+    artifactSource,
+    ...(resolvedTitle ? { title: resolvedTitle } : {}),
+    ...(mode ? { mode } : {}),
+    ...(resolvedWorkId ? { workId: resolvedWorkId } : {}),
+    ...(taskId ? { taskId } : {}),
+    ...(projectId ? { projectId } : {}),
+    ...(revisionId ? { revisionId } : {}),
+    ...(baseRevisionId ? { baseRevisionId } : {}),
+    ...(dirtyDraft !== undefined ? { dirtyDraft } : {}),
+  };
+}
+
+function normalizeStatePatch<T extends Partial<ConverterStore>>(state: ConverterStore, updates: T): T {
+  let patch = updates;
+  if ("downloadUrl" in updates && (!updates.downloadUrl ||
+    (updates.downloadUrl !== state.downloadUrl && !("downloadFormat" in updates)))) {
+    patch = { ...patch, downloadFormat: null };
+  }
+  if (("downloadUrl" in updates || "threemfDiskPath" in updates) && !("generatedArtifactSource" in updates)) {
+    const nextState = { ...state, ...patch };
+    const prevSource = (state.downloadUrl || state.threemfDiskPath)?.trim() || null;
+    const nextSource = (nextState.downloadUrl || nextState.threemfDiskPath)?.trim() || null;
+    if (!nextSource) {
+      if (state.generatedArtifactSource !== null) {
+        patch = { ...patch, generatedArtifactSource: null };
+      }
+    } else if (nextSource !== prevSource || state.generatedArtifactSource?.artifactSource !== nextSource) {
+      patch = {
+        ...patch,
+        generatedArtifactSource: captureGeneratedArtifactSource(nextSource, nextState),
+      };
+    }
+  }
+  const enabled = updates.enable_cloisonne ?? state.enable_cloisonne;
+  const hasDimensions = "wire_width_mm" in updates || "wire_height_mm" in updates;
+  const legacyDimensions = hasDimensions && updates.cloisonne_wire_auto_match === undefined;
+  if ((enabled || legacyDimensions) && (
+    hasDimensions || "cloisonne_wire_auto_match" in updates || "enable_cloisonne" in updates ||
+    "cloisonne_fill_mode" in updates || "cloisonne_wire_source" in updates ||
+    "cloisonne_enamel_mode" in updates || "cloisonne_wire_profile" in updates || "projectSettings" in updates ||
+    "source_version" in updates || "layer_height_mm" in updates || "materialLayerHeightMm" in updates
+  )) {
+    const next = { ...state, ...updates };
+    const process = converterWireProcess(next);
+    if (hasDimensions) {
+      // Restored dimensions belong to the document, including legacy recipes without an Auto flag.
+      const matchesProcess = next.wire_width_mm === process.recommendedWireWidthMm &&
+        next.wire_height_mm === process.recommendedWireHeightMm;
+      const unusedDefaults = !enabled && next.wire_width_mm === DEFAULT_STATE.wire_width_mm &&
+        next.wire_height_mm === DEFAULT_STATE.wire_height_mm;
+      patch = { ...patch, cloisonne_wire_auto_match: updates.cloisonne_wire_auto_match !== false && (matchesProcess || unusedDefaults) };
+    } else if (next.cloisonne_wire_auto_match) {
+      patch = { ...patch, wire_width_mm: process.recommendedWireWidthMm, wire_height_mm: process.recommendedWireHeightMm };
+    }
+  }
+  if (state.enable_cloisonne && state.modelUrl && (!updates.modelUrl || updates.modelUrl === state.modelUrl)) {
+    if (updates.downloadUrl === null || updates.isLoading || updates.replacePreviewLoading ||
+      generatedSceneInputsChanged(state, patch)) {
+      patch = { ...patch, modelUrl: null };
+    }
+  }
+  if (!("error" in patch)) return patch;
+  if (patch.error && patch.errorMeta) return patch;
+  return { ...patch, errorMeta: patch.error ? {
+    code: null, statusCode: null, recoverable: true, action: null, stage: null, requestId: null,
+  } : null };
+}
+
+const createConverterState: StateCreator<ConverterStore> = (publish, _get, api) => {
+  // External project restores and imperative updates use the same error contract as actions.
+  api.setState = (update, replace?: boolean) => {
+    const apply = (state: ConverterStore) => {
+      const patch = typeof update === "function" ? update(state) : update;
+      return patch === state ? state : normalizeStatePatch(state, patch);
+    };
+    if (replace === true) publish((state) => apply(state) as ConverterStore, true);
+    else publish(apply);
+  };
+  // Recompute derived relief values in the same state change as edits, restores and undo.
+  const set = (update: Partial<ConverterStore> | ((state: ConverterStore) => Partial<ConverterStore>)) =>
+    publish((state) => {
+      const result = typeof update === "function" ? update(state) : update;
+      if (result === state) return state;
+      const patch = normalizeStatePatch(state, result);
+      if (!(patch.enable_relief ?? state.enable_relief) || patch === state) return patch;
+      const changed = (patch.spacer_thick !== undefined && patch.spacer_thick !== state.spacer_thick)
+        || (patch.recipe_overrides !== undefined && patch.recipe_overrides !== state.recipe_overrides)
+        || (patch.colorRemapMap !== undefined && patch.colorRemapMap !== state.colorRemapMap);
+      if (!changed) return patch;
+      const next = { ...state, ...patch };
+      const maximum = Math.max(next.heightmap_max_height, getMaterialArchiveReliefMinimumExtraHeight(next));
+      const heights = buildMissingAutoReliefHeightMap({ ...next, heightmap_max_height: maximum });
+      return { ...patch, heightmap_max_height: maximum, ...(heights && { color_height_map: heights }) };
+    });
+  return {
     ...DEFAULT_STATE,
     ...createGenerationActions(set, _get, {
       waitForSelectionMutation,
@@ -2446,6 +2638,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         ...buildPreviewSessionResetState(current, true),
         // Downloads have their own lifetime; keep them when the preview expires.
         downloadUrl: current.downloadUrl,
+        downloadFormat: current.downloadFormat,
         threemfDiskPath: current.threemfDiskPath,
         generateWarnings: current.generateWarnings,
         largeFormatWarnings: current.largeFormatWarnings,
@@ -2458,7 +2651,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         gradientGroupsSessionId: null,
         gradientSelection: null,
         selectedGradientRegions: [],
-        error: tRuntime("converter_session_expired"),
+        ...previewRequiredError(),
       });
     },
 
@@ -2480,6 +2673,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
     },
     setImageFile: documentCommand((file: File | null) => {
       const currentFile = _get().imageFile;
+      if (file !== currentFile) set({ ...clearedWireMapUpload, cloisonneWireMapFile: null });
       // Rotations and other derived images still belong to the current project.
       // Restore daily defaults only when the underlying source is replaced or cleared.
       if (!file || !currentFile || resolveSourceFile(file) !== resolveSourceFile(currentFile)) {
@@ -2504,6 +2698,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           imagePreviewUrl: null,
           aspectRatio: null,
           workshopSource: null,
+  workshopForm: null,
           ...modelSurfaceArtworkReset,
           modeling_mode: currentMode === ModelingModeEnum.VECTOR
             ? ModelingModeEnum.HIGH_FIDELITY
@@ -2520,12 +2715,14 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           imagePreviewUrl: null,
           aspectRatio: null,
           workshopSource: null,
+  workshopForm: null,
           ...modelSurfaceArtworkReset,
           modeling_mode: currentState.modeling_mode === ModelingModeEnum.VECTOR
             ? ModelingModeEnum.HIGH_FIDELITY
             : currentState.modeling_mode,
           ...buildPreviewSessionResetState(currentState),
           cropModalOpen: shouldOpenCrop,
+          cropModalOrigin: "upload",
         });
         uploadImagePreview(file)
           .then(({ preview_url, width, height }) => {
@@ -2542,7 +2739,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             if (_get().imageFile !== file || _get().imagePreviewUrl !== null) {
               return;
             }
-            set({ error: rawPreviewFailureMessage(err) });
+            set({ error: rawPreviewFailureMessage(err), errorMeta: extractApiErrorMeta(err) });
           });
         return;
       }
@@ -2576,11 +2773,13 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         imagePreviewUrl: previewUrl,
         aspectRatio: null,
         workshopSource: null,
+  workshopForm: null,
         ...(isSvg ? loadSvgHoleCompensationSettings() : { svg_hole_compensation_enabled: false }),
         ...modelSurfaceArtworkReset,
         modeling_mode: modelingMode,
         ...buildPreviewSessionResetState(currentState),
         cropModalOpen: shouldOpenCrop,
+        cropModalOrigin: "upload",
       });
     }, { joinAsync: true }),
 
@@ -2620,7 +2819,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         }
       } catch (err) {
         set({
-          error: visibleConverterError(err, tRuntime("basic_image_rotation_failed")),
+          ...converterFailure(err, tRuntime("basic_image_rotation_failed")),
         });
       } finally {
         if (_get().isLoading) {
@@ -2660,6 +2859,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         imagePreviewUrl: previewUrl,
         aspectRatio: null,
         workshopSource: null,
+  workshopForm: null,
         ...modelSurfaceArtworkReset,
         ...buildPreviewSessionResetState(currentState),
         modeling_mode: ModelingModeEnum.VECTOR,
@@ -2765,9 +2965,16 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       if (prev && prev.startsWith("blob:")) {
         URL.revokeObjectURL(prev);
       }
+      modelSurfaceModelGeneration += 1;
+      modelSurfaceToleranceGeneration += 1;
+      modelSurfaceSelectionGeneration += 1;
+      modelSurfaceCommittedAngleToleranceDeg = 5;
+      modelSurfaceCommittedPlaneToleranceMm = 0.25;
+      const uploadGeneration = modelSurfaceModelGeneration;
       const previewUrl = URL.createObjectURL(file);
       set({
         modelSurfaceEnabled: true,
+        error: null,
         backing_infill_density_percent:
           BACKING_INFILL_DENSITY_DEFAULT_PERCENT,
         structure_mode: StructureModeEnum.SINGLE_SIDED,
@@ -2779,21 +2986,28 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         modelSurfaceSelection: null,
         modelSurfaceFootprint: null,
         modelSurfaceCandidates: [],
+        modelSurfaceAngleToleranceDeg: 5,
+        modelSurfacePlaneToleranceMm: 0.25,
         modelSurfacePlacement: { ...DEFAULT_MODEL_SURFACE_PLACEMENT },
         modelSurfaceModelRotation: { ...DEFAULT_MODEL_SURFACE_MODEL_ROTATION },
         modelSurfaceLoading: true,
         modelSurfaceSelecting: false,
+        modelSurfaceRecomputingCandidates: false,
         modelSurfaceError: null,
         modelSurfaceWarnings: [],
         ...buildPreviewSessionResetState(currentState),
       });
       try {
         const response = await apiUploadModelSurface(file);
-        if (_get().modelSurfaceFile !== file) {
+        if (
+          modelSurfaceModelGeneration !== uploadGeneration ||
+          _get().modelSurfaceFile !== file
+        ) {
           return;
         }
         set({
           modelSurfaceLoading: false,
+          modelSurfaceRecomputingCandidates: false,
           modelSurfaceModelFileId: response.model_file_id,
           modelSurfaceSummary: response.summary,
           modelSurfaceCandidates: response.surface_candidates ?? [],
@@ -2801,16 +3015,20 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           modelSurfaceError: null,
         });
       } catch (err) {
-        if (_get().modelSurfaceFile !== file) {
+        if (
+          modelSurfaceModelGeneration !== uploadGeneration ||
+          _get().modelSurfaceFile !== file
+        ) {
           return;
         }
+        const message = visibleConverterError(err, tRuntime("model_surface_upload_failed"));
         set({
           modelSurfaceLoading: false,
+          modelSurfaceRecomputingCandidates: false,
           modelSurfaceModelFileId: null,
-          modelSurfaceError: visibleConverterError(
-            err,
-            tRuntime("model_surface_upload_failed"),
-          ),
+          modelSurfaceError: message,
+          error: message,
+          errorMeta: extractApiErrorMeta(err),
         });
       }
     }, { blocked: () => Promise.resolve() }),
@@ -2821,6 +3039,11 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       if (prev && prev.startsWith("blob:")) {
         URL.revokeObjectURL(prev);
       }
+      modelSurfaceModelGeneration += 1;
+      modelSurfaceToleranceGeneration += 1;
+      modelSurfaceSelectionGeneration += 1;
+      modelSurfaceCommittedAngleToleranceDeg = 5;
+      modelSurfaceCommittedPlaneToleranceMm = 0.25;
       set({
         modelSurfaceEnabled: false,
         modelSurfaceFile: null,
@@ -2831,10 +3054,13 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         modelSurfaceSelection: null,
         modelSurfaceFootprint: null,
         modelSurfaceCandidates: [],
+        modelSurfaceAngleToleranceDeg: 5,
+        modelSurfacePlaneToleranceMm: 0.25,
         modelSurfacePlacement: { ...DEFAULT_MODEL_SURFACE_PLACEMENT },
         modelSurfaceModelRotation: { ...DEFAULT_MODEL_SURFACE_MODEL_ROTATION },
         modelSurfaceLoading: false,
         modelSurfaceSelecting: false,
+        modelSurfaceRecomputingCandidates: false,
         modelSurfaceError: null,
         modelSurfaceWarnings: [],
         ...buildPreviewSessionResetState(currentState),
@@ -2843,19 +3069,37 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
 
     selectModelSurfaceFace: documentCommand(async (faceIndex: number, candidateId?: string) => {
       const state = _get();
-      if (state.modelSurfaceLoading || state.modelSurfaceSelecting) {
+      if (
+        state.modelSurfaceLoading ||
+        state.modelSurfaceSelecting ||
+        (state.modelSurfaceRecomputingCandidates && Boolean(candidateId))
+      ) {
         return;
       }
       if (!state.modelSurfaceModelFileId || !Number.isFinite(faceIndex)) {
-        set({ modelSurfaceError: tRuntime("model_surface_error_upload_first") });
+        const message = tRuntime("model_surface_error_upload_first");
+        set({ modelSurfaceError: message, error: message });
         return;
       }
       const modelFileId = state.modelSurfaceModelFileId;
+      const modelGen = modelSurfaceModelGeneration;
+      const tolGen = modelSurfaceToleranceGeneration;
+      modelSurfaceSelectionGeneration += 1;
+      const selectionGen = modelSurfaceSelectionGeneration;
       set({
         modelSurfaceSelecting: true,
         modelSurfaceError: null,
+        error: null,
       });
       try {
+        const customTolerancePayload =
+          state.modelSurfaceAngleToleranceDeg !== 5 ||
+          state.modelSurfacePlaneToleranceMm !== 0.25
+            ? {
+                angle_tolerance_deg: state.modelSurfaceAngleToleranceDeg,
+                plane_tolerance_mm: state.modelSurfacePlaneToleranceMm,
+              }
+            : {};
         const response: ModelSurfaceSelectResponse = await apiSelectModelSurface(
           modelFileId,
           {
@@ -2868,9 +3112,16 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
                 z: state.modelSurfaceModelRotation.z_deg,
               },
             },
+            ...customTolerancePayload,
           },
         );
-        if (_get().modelSurfaceModelFileId !== modelFileId) {
+        const latest = _get();
+        if (
+          modelSurfaceModelGeneration !== modelGen ||
+          modelSurfaceToleranceGeneration !== tolGen ||
+          modelSurfaceSelectionGeneration !== selectionGen ||
+          latest.modelSurfaceModelFileId !== modelFileId
+        ) {
           return;
         }
         set((currentState) => ({
@@ -2884,15 +3135,21 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           ...buildPreviewSessionResetState(currentState),
         }));
       } catch (err) {
-        if (_get().modelSurfaceModelFileId !== modelFileId) {
+        const latest = _get();
+        if (
+          modelSurfaceModelGeneration !== modelGen ||
+          modelSurfaceToleranceGeneration !== tolGen ||
+          modelSurfaceSelectionGeneration !== selectionGen ||
+          latest.modelSurfaceModelFileId !== modelFileId
+        ) {
           return;
         }
+        const message = visibleConverterError(err, tRuntime("model_surface_select_failed"));
         set({
           modelSurfaceSelecting: false,
-          modelSurfaceError: visibleConverterError(
-            err,
-            tRuntime("model_surface_select_failed"),
-          ),
+          modelSurfaceError: message,
+          error: message,
+          errorMeta: extractApiErrorMeta(err),
         });
       }
     }, { blocked: () => Promise.resolve() }),
@@ -2929,6 +3186,104 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         ...buildPreviewSessionResetState(state),
       }));
     }),
+
+    setModelSurfaceTolerances: documentCommand(async (updates: {
+      angleToleranceDeg?: number;
+      planeToleranceMm?: number;
+    }) => {
+      const current = _get();
+      const nextAngle = Math.round(
+        clampValue(
+          updates.angleToleranceDeg ?? current.modelSurfaceAngleToleranceDeg,
+          0.5,
+          35,
+        ) * 10000,
+      ) / 10000;
+      const nextPlane = Math.round(
+        clampValue(
+          updates.planeToleranceMm ?? current.modelSurfacePlaneToleranceMm,
+          0.02,
+          5,
+        ) * 10000,
+      ) / 10000;
+
+      const modelFileId = current.modelSurfaceModelFileId;
+      if (!current.modelSurfaceRecomputingCandidates) {
+        modelSurfaceCommittedAngleToleranceDeg = current.modelSurfaceAngleToleranceDeg;
+        modelSurfaceCommittedPlaneToleranceMm = current.modelSurfacePlaneToleranceMm;
+      }
+      const modelGen = modelSurfaceModelGeneration;
+      modelSurfaceToleranceGeneration += 1;
+      modelSurfaceSelectionGeneration += 1;
+      const tolGen = modelSurfaceToleranceGeneration;
+
+      set((prev) => ({
+        modelSurfaceAngleToleranceDeg: nextAngle,
+        modelSurfacePlaneToleranceMm: nextPlane,
+        modelSurfaceSelecting: false,
+        modelSurfaceRecomputingCandidates: Boolean(modelFileId),
+        modelSurfaceError: null,
+        ...(modelSurfaceOwnedGlobalError !== null &&
+        prev.error === modelSurfaceOwnedGlobalError
+          ? { error: null, errorMeta: null }
+          : {}),
+      }));
+      if (modelSurfaceOwnedGlobalError !== null && _get().error === null) {
+        modelSurfaceOwnedGlobalError = null;
+      }
+      if (!modelFileId) {
+        modelSurfaceCommittedAngleToleranceDeg = nextAngle;
+        modelSurfaceCommittedPlaneToleranceMm = nextPlane;
+        return;
+      }
+      try {
+        const response = await apiRecomputeModelSurfaceCandidates(modelFileId, {
+          angle_tolerance_deg: nextAngle,
+          plane_tolerance_mm: nextPlane,
+        });
+        const latest = _get();
+        if (
+          modelSurfaceModelGeneration !== modelGen ||
+          modelSurfaceToleranceGeneration !== tolGen ||
+          latest.modelSurfaceModelFileId !== modelFileId
+        ) {
+          return;
+        }
+        modelSurfaceCommittedAngleToleranceDeg = nextAngle;
+        modelSurfaceCommittedPlaneToleranceMm = nextPlane;
+        const shouldClearOwnedError =
+          modelSurfaceOwnedGlobalError !== null &&
+          latest.error === modelSurfaceOwnedGlobalError;
+        if (shouldClearOwnedError) {
+          modelSurfaceOwnedGlobalError = null;
+        }
+        set({
+          modelSurfaceCandidates: response.surface_candidates ?? [],
+          modelSurfaceRecomputingCandidates: false,
+          modelSurfaceError: null,
+          ...(shouldClearOwnedError ? { error: null, errorMeta: null } : {}),
+        });
+      } catch (err) {
+        const latest = _get();
+        if (
+          modelSurfaceModelGeneration !== modelGen ||
+          modelSurfaceToleranceGeneration !== tolGen ||
+          latest.modelSurfaceModelFileId !== modelFileId
+        ) {
+          return;
+        }
+        const message = visibleConverterError(err, tRuntime("model_surface_select_failed"));
+        modelSurfaceOwnedGlobalError = message;
+        set({
+          modelSurfaceAngleToleranceDeg: modelSurfaceCommittedAngleToleranceDeg,
+          modelSurfacePlaneToleranceMm: modelSurfaceCommittedPlaneToleranceMm,
+          modelSurfaceRecomputingCandidates: false,
+          modelSurfaceError: message,
+          error: message,
+          errorMeta: extractApiErrorMeta(err),
+        });
+      }
+    }, { blocked: () => Promise.resolve() }),
 
     // --- 基础参数 ---
     setLutName: documentCommand((name: string) => {
@@ -3152,6 +3507,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         if (version === "legacy") {
           return {
             source_version: "legacy",
+            ...normalizeLutDrivenReliefState(state, { source_version: "legacy" }),
             color_layers: null,
             layer_height_mm: null,
             selectedNativeBrandKey: "",
@@ -3190,6 +3546,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           : null;
         return {
           source_version: "native",
+          ...normalizeLutDrivenReliefState(state, { source_version: "native" }),
           selectedNativeBrandKey: selectedBrand?.brand_key ?? "",
           selectedNativeDbNames: getNativeDbNamesForGroup(selectedBrand),
           color_layers: preferredMode?.color_layers ?? null,
@@ -3203,7 +3560,8 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       const state = _get();
       const currentBacking = state.materialBackingMaterialDirName;
       const nextBacking =
-        currentBacking && names.includes(currentBacking)
+        currentBacking && (names.includes(currentBacking) ||
+          (boundProjectResources(state).materials && !state.selectedMaterialDirNames.includes(currentBacking)))
           ? currentBacking
           : inferDefaultMaterialBackingDirName(names);
       const selectionUnchanged =
@@ -3225,6 +3583,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       });
     }),
     setMaterialLayerCount: documentCommand((count: number) => {
+      if (!Number.isFinite(count)) return;
       const materialSuggestionReset = _cancelMaterialSuggestionWork();
       set((state) => {
         const materialLayerCount = clampValue(
@@ -3335,16 +3694,24 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       });
     }),
     setMaterialLayerHeightMm: documentCommand((height: number) => {
+      if (!Number.isFinite(height) || height <= 0) return;
       const materialSuggestionReset = _cancelMaterialSuggestionWork();
       set((state) => ({
         materialLayerHeightMm: height,
+        ...(state.enable_relief ? { heightmap_max_height: Math.max(state.heightmap_max_height,
+          getMaterialArchiveReliefMinimumExtraHeight({ ...state, materialLayerHeightMm: height })) } : {}),
         ...materialSuggestionReset,
         ...buildPreviewSessionResetState(state, true),
       }));
     }),
     setMaterialBackingMaterialDirName: documentCommand((name: string | null) => {
       persistMaterialBackingMaterialDirName(name);
-      if (isDynamicMaterialActive(_get())) {
+      const state = _get();
+      const changesSlots = state.source_version === "material" && state.selectedMaterialDirNames.length > 0 &&
+        name !== state.materialBackingMaterialDirName && [state.materialBackingMaterialDirName, name].some(
+          backing => backing && !state.selectedMaterialDirNames.includes(backing),
+        );
+      if (isDynamicMaterialActive(state) || changesSlots) {
         set({
           materialBackingMaterialDirName: name,
           ...buildPreviewSessionResetState(_get(), true),
@@ -3542,6 +3909,9 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       });
     }),
 
+    setFaceOrientation: documentCommand((face) => set({
+      face_orientation: face, threemfDiskPath: null, downloadUrl: null,
+    })),
     setStructureMode: documentCommand((mode: StructureMode) =>
       set((state) => {
         // Automatic single-sided constraints must not replace the user's choice.
@@ -3549,7 +3919,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           !state.enable_fridge_magnet &&
           !state.modelSurfaceEnabled &&
           !state.enable_relief &&
-          state.color_mode !== ColorModeEnum.FIVE_COLOR_EXT
+          effectiveConverterColorMode(state) !== ColorModeEnum.FIVE_COLOR_EXT
         ) {
           try {
             localStorage.setItem(STRUCTURE_MODE_STORAGE_KEY, mode);
@@ -3575,7 +3945,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         color_mode: mode,
         enable_relief:
           state.modeling_mode === ModelingModeEnum.VECTOR &&
-          mode === ColorModeEnum.FIVE_COLOR_EXT
+          effectiveConverterColorMode({ ...state, color_mode: mode }) === ColorModeEnum.FIVE_COLOR_EXT
             ? false
             : state.enable_relief,
         threemfDiskPath: null,
@@ -3598,7 +3968,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         modeling_mode: mode,
         enable_relief:
           mode === ModelingModeEnum.VECTOR &&
-          (state.color_mode === ColorModeEnum.FIVE_COLOR_EXT ||
+          (effectiveConverterColorMode(state) === ColorModeEnum.FIVE_COLOR_EXT ||
             state.structure_mode !== StructureModeEnum.SINGLE_SIDED)
             ? false
             : state.enable_relief,
@@ -3953,7 +4323,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         if (
           enabled &&
           state.modeling_mode === ModelingModeEnum.VECTOR &&
-          (state.color_mode === ColorModeEnum.FIVE_COLOR_EXT ||
+          (effectiveConverterColorMode(state) === ColorModeEnum.FIVE_COLOR_EXT ||
             state.structure_mode !== StructureModeEnum.SINGLE_SIDED)
         ) {
           return state;
@@ -3980,31 +4350,18 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           threemfDiskPath: null,
           downloadUrl: null,
         };
-        // Requirement 6.5: When switching enable_relief from false to true,
-        // auto-initialize color_height_map ONLY if it is currently empty.
-        // Use computeAutoHeightMap to assign different heights based on
-        // luminance, so the relief effect is visible immediately.
-        if (
-          enabled &&
-          !state.enable_relief &&
-          state.palette.length > 0 &&
-          Object.keys(state.color_height_map).length === 0
-        ) {
-          const mode =
-            state.autoHeightMode === "use-heightmap"
-              ? "darker-higher"
-              : (state.autoHeightMode as "darker-higher" | "lighter-higher");
-          updates.color_height_map = computeAutoHeightMap(
-            state.palette,
-            mode,
-            reliefMaxHeight,
-          );
+        const heights = buildMissingAutoReliefHeightMap({ ...state, ...updates });
+        if (heights) {
+          updates.color_height_map = heights;
+          updates.manualColorHeights = state.manualColorHeights ?? state.color_height_map;
         }
         return updates;
       });
     }),
-    setColorHeightMap: documentCommand((map: Record<string, number>) =>
-      set({ color_height_map: map })),
+    setColorHeightMap: documentCommand((map: Record<string, number>) => {
+      const manual = normalizeReliefHeightMap(map);
+      set({ color_height_map: manual, manualColorHeights: manual });
+    }),
     setHeightmapMaxHeight: documentCommand((height: number) => {
       const state = _get();
       const minimumReliefExtraHeight = getMaterialArchiveReliefMinimumExtraHeight(state);
@@ -4013,18 +4370,9 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         minimumReliefExtraHeight,
         RELIEF_MAX_EXTRA_HEIGHT_MM,
       );
-      const oldMax = state.heightmap_max_height;
-      // Proportionally rescale all existing color heights
-      if (oldMax > 0 && Object.keys(state.color_height_map).length > 0) {
-        const ratio = newMax / oldMax;
-        const scaled: Record<string, number> = {};
-        for (const [hex, h] of Object.entries(state.color_height_map)) {
-          scaled[hex] = clampValue(h * ratio, minimumReliefExtraHeight, newMax);
-        }
-        set({ heightmap_max_height: newMax, color_height_map: scaled });
-      } else {
-        set({ heightmap_max_height: newMax });
-      }
+      const heights = buildMissingAutoReliefHeightMap({ ...state, heightmap_max_height: newMax });
+      set({ heightmap_max_height: newMax, ...(heights ? { color_height_map: heights,
+        manualColorHeights: state.manualColorHeights ?? state.color_height_map } : {}) });
     }),
 
     // --- 描边 ---
@@ -4034,21 +4382,83 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         threemfDiskPath: null,
         downloadUrl: null,
       })),
+    setOutlineThroughBacking: documentCommand((enabled: boolean) =>
+      set({ outline_through_backing: enabled, threemfDiskPath: null, downloadUrl: null })),
     setOutlineWidth: documentCommand((width: number) =>
-      set({ outline_width: clampValue(width, 0.5, 10.0) })),
+      set({ outline_width: clampValue(width, 0.5, 10.0), threemfDiskPath: null, downloadUrl: null })),
+    setEnableInnerOutline: documentCommand((enabled: boolean) =>
+      set({ enable_inner_outline: enabled, threemfDiskPath: null, downloadUrl: null })),
+    setInnerOutlineWidth: documentCommand((width: number) =>
+      set({ inner_outline_width: clampValue(width, 0.5, 10.0), threemfDiskPath: null, downloadUrl: null })),
 
     // --- 掐丝珐琅（互斥） ---
     setEnableCloisonne: documentCommand((enabled: boolean) =>
-      set((state) => ({
-        enable_cloisonne: enabled,
-        enable_relief: enabled ? false : state.enable_relief,
+      set((state) => {
+        const isSvg = hasOnlySvgInputs(state);
+        let nextWireSource = state.cloisonne_wire_source;
+        if (enabled) {
+          if (isSvg && state.cloisonne_wire_source === "structural") {
+            nextWireSource = "svg";
+          } else if (!isSvg && state.cloisonne_wire_source === "svg") {
+            nextWireSource = "structural";
+          }
+        }
+        return {
+          enable_cloisonne: enabled,
+          enable_relief: enabled ? false : state.enable_relief,
+          svg_hole_compensation_enabled: enabled ? false : state.svg_hole_compensation_enabled,
+          cloisonne_wire_source: nextWireSource,
+          threemfDiskPath: null,
+          downloadUrl: null,
+        };
+      })),
+    setCloisonneWireSource: documentCommand((source: CloisonneWireSource) =>
+      set((state) => {
+        if ((source === "svg" && !hasOnlySvgInputs(state)) ||
+            (source === "custom" && (state.batchMode || state.batchFiles.length > 1))) {
+          return {};
+        }
+        return {
+          cloisonne_wire_source: source,
+          threemfDiskPath: null,
+          downloadUrl: null,
+        };
+      })),
+    setCloisonneFillMode: documentCommand((mode: CloisonneFillMode) =>
+      set({
+        cloisonne_fill_mode: mode,
         threemfDiskPath: null,
         downloadUrl: null,
-      }))),
+      })),
+    setCloisonneEnamelMode: documentCommand((mode: CloisonneEnamelMode) =>
+      set({
+        cloisonne_enamel_mode: mode,
+        threemfDiskPath: null,
+        downloadUrl: null,
+      })),
+    setCloisonneWireProfile: documentCommand((profile: CloisonneWireProfile) =>
+      set({
+        cloisonne_wire_profile: profile,
+        threemfDiskPath: null,
+        downloadUrl: null,
+      })),
+    resetCloisonneWireToProcessMatch: documentCommand(() => set({
+      cloisonne_wire_auto_match: true, threemfDiskPath: null, downloadUrl: null,
+    })),
     setWireWidthMm: documentCommand((width: number) =>
-      set({ wire_width_mm: clampValue(width, 0.2, 1.2) })),
+      set({
+        cloisonne_wire_auto_match: false,
+        wire_width_mm: clampValue(width, 0.2, 1.2),
+        threemfDiskPath: null,
+        downloadUrl: null,
+      })),
     setWireHeightMm: documentCommand((height: number) =>
-      set({ wire_height_mm: clampValue(height, 0.04, 1.0) })),
+      set({
+        cloisonne_wire_auto_match: false,
+        wire_height_mm: clampValue(height, 0.04, 1.0),
+        threemfDiskPath: null,
+        downloadUrl: null,
+      })),
 
     // --- 涂层 ---
     setEnableCoating: documentCommand((enabled: boolean) => {
@@ -4063,7 +4473,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
     }),
     setCoatingHeightMm: documentCommand((height: number) => {
       invalidateGeneratedArtifacts({ preservePreviews: true });
-      set({ coating_height_mm: clampValue(height, 0.04, 0.12),
+      set({ coating_height_mm: normalizeCoatingHeightMm(height),
         threemfDiskPath: null, downloadUrl: null });
     }),
 
@@ -4247,7 +4657,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         }
         set({
           ...DEFAULT_PUZZLE_PREVIEW_STATE,
-          error: visibleConverterError(err, "Puzzle preview failed"),
+          ...converterFailure(err, "Puzzle preview failed"),
         });
         return false;
       }
@@ -4267,7 +4677,11 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
 
     // --- 调色板与选择 ---
     setSelectedColor: (hex: string | null) => set({ selectedColor: hex }),
-    setPalette: (entries: PaletteEntry[]) => set({ palette: entries }),
+    setPalette: (palette: PaletteEntry[]) => set((state) => {
+      const heights = buildMissingAutoReliefHeightMap(state, palette);
+      return { palette, ...(heights ? { color_height_map: heights,
+        manualColorHeights: state.manualColorHeights ?? state.color_height_map } : {}) };
+    }),
 
     clearSelection: async () => {
       const state = _get();
@@ -4349,7 +4763,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
     applySelectionMutation: async (input) => {
       const initial = _get();
       if (!initial.sessionId) {
-        set({ error: "请先预览图片" });
+        set(previewRequiredError());
         return false;
       }
       const requestedSessionId = initial.sessionId;
@@ -4524,7 +4938,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
     detectRegion: async (x: number, y: number) => {
       const state = _get();
       if (!state.sessionId) {
-        set({ error: "请先预览图片" });
+        set(previewRequiredError());
         return;
       }
       const sessionIdAtRequest = state.sessionId;
@@ -4578,7 +4992,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         });
       } catch (err) {
         set({
-          error: visibleConverterError(err, "Region detect failed"),
+          ...converterFailure(err, "Region detect failed"),
         });
       }
     },
@@ -4587,7 +5001,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
     detectAndAccumulateRegion: async (x: number, y: number) => {
       const state = _get();
       if (!state.sessionId) {
-        set({ error: "请先预览图片" });
+        set(previewRequiredError());
         return;
       }
       const sessionIdAtRequest = state.sessionId;
@@ -4648,7 +5062,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         }
       } catch (err) {
         set({
-          error: visibleConverterError(err, "Region detect failed"),
+          ...converterFailure(err, "Region detect failed"),
         });
       }
     },
@@ -4800,7 +5214,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       const initialState = _get();
       const sid = initialState.sessionId;
       if (!sid) {
-        set({ error: "请先预览图片" });
+        set(previewRequiredError());
         return;
       }
       const pendingSelection = waitForSelectionMutation(sid);
@@ -4895,7 +5309,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         }
         set({
           replacePreviewLoading: false,
-          error: visibleConverterError(err, "区域颜色替换失败"),
+          ...converterFailure(err, "区域颜色替换失败"),
         });
       }
     },
@@ -4908,7 +5322,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       const initialState = _get();
       const sid = initialState.sessionId;
       if (!sid) {
-        set({ error: "请先预览图片" });
+        set(previewRequiredError());
         return;
       }
       const pendingSelection = waitForSelectionMutation(sid);
@@ -4999,7 +5413,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         if (_get().sessionId !== sid) return;
         set({
           replacePreviewLoading: false,
-          error: visibleConverterError(err, "区域颜色替换失败"),
+          ...converterFailure(err, "区域颜色替换失败"),
         });
       }
     },
@@ -5224,7 +5638,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         if (_get().sessionId !== sid) return;
         set({
           replacePreviewLoading: false,
-          error: visibleConverterError(err, "合并去海带纹失败"),
+          ...converterFailure(err, "合并去海带纹失败"),
         });
       }
     },
@@ -5363,7 +5777,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         if (_get().sessionId !== sid) return;
         set({
           replacePreviewLoading: false,
-          error: visibleConverterError(err, "区域二次量化失败"),
+          ...converterFailure(err, "区域二次量化失败"),
         });
       }
     },
@@ -5460,7 +5874,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         if (_get().sessionId !== sid) return;
         set({
           replacePreviewLoading: false,
-          error: visibleConverterError(err, "合并换色失败"),
+          ...converterFailure(err, "合并换色失败"),
         });
       }
     },
@@ -5473,7 +5887,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
     ) => {
       const state = _get();
       if (!state.sessionId) {
-        set({ error: "请先预览图片" });
+        set(previewRequiredError());
         return;
       }
       await _get().commitRecipeOverride({
@@ -5497,7 +5911,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       const virtualMaterials = request.virtual_materials;
       const initialState = _get();
       if (!initialState.sessionId || initialState.sessionId !== request.session_id) {
-        set({ error: "请先预览图片" });
+        set(previewRequiredError());
         return;
       }
       const sessionId = initialState.sessionId;
@@ -5620,7 +6034,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
               if (!settlement.active || settlement.committed || settlement.unknown) return;
         set({
           replacePreviewLoading: false,
-          error: visibleConverterError(err, "自定义配方应用失败"),
+          ...converterFailure(err, "自定义配方应用失败"),
         });
       }
     },
@@ -5714,7 +6128,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           if (!settlement.active || settlement.committed || settlement.unknown) return true;
           set({
             replacePreviewLoading: false,
-            error: visibleConverterError(err, "Selection color replacement failed"),
+            ...converterFailure(err, "Selection color replacement failed"),
           });
         }
         return true;
@@ -5883,7 +6297,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             if (_get().sessionId !== sid) return;
             set({
               replacePreviewLoading: false,
-              error: visibleConverterError(
+              ...converterFailure(
                 err,
                 "Multi-region color replacement failed",
               ),
@@ -6031,6 +6445,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         previewGlbUrl: state.previewGlbUrl,
         threemfDiskPath: state.threemfDiskPath,
         downloadUrl: state.downloadUrl,
+        downloadFormat: state.downloadFormat,
         layerImages: [...state.layerImages],
         layerImagesSourceKey: state.layerImagesSourceKey,
         gradientSelection: state.gradientSelection,
@@ -6106,7 +6521,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
               previewBaseImageUrl:
                 clearRollbackState.previewBaseImageUrl ?? fallback,
               replacePreviewLoading: false,
-              error: visibleConverterError(err, "清空颜色调整失败"),
+              ...converterFailure(err, "清空颜色调整失败"),
             });
           });
       } else {
@@ -6126,8 +6541,10 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
 
     // --- 浮雕高度 ---
     updateColorHeight: documentCommand((hex: string, heightMm: number) => {
+      const key = reliefHeightKey(hex);
       set((state) => ({
-        color_height_map: { ...state.color_height_map, [hex]: heightMm },
+        manualColorHeights: { ...(state.manualColorHeights ?? state.color_height_map), [key]: heightMm },
+        color_height_map: { ...state.color_height_map, [key]: heightMm },
       }));
     }),
 
@@ -6137,8 +6554,10 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         state.palette,
         mode,
         state.heightmap_max_height,
+        getMaterialArchiveReliefMinimumExtraHeight(state),
+        state.colorRemapMap,
       );
-      set({ color_height_map: heightMap });
+      set({ autoHeightMode: mode, color_height_map: heightMap, manualColorHeights: {} });
     }),
 
     setAutoHeightMode: documentCommand((mode: AutoHeightMode) =>
@@ -6148,6 +6567,54 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           ? clearedHeightmapUploadState()
           : {}),
       }))),
+
+    setCloisonneWireMapInvert: documentCommand((invert: boolean) =>
+      set({ cloisonne_wire_map_invert: invert, modelUrl: null, downloadUrl: null, threemfDiskPath: null })),
+    setCloisonneWireMapFile: documentCommand((file: File | null) =>
+      set({ ...clearedWireMapUpload, cloisonneWireMapFile: file, modelUrl: null, downloadUrl: null, threemfDiskPath: null })),
+    syncCloisonneWireMap: async () => {
+      const { sessionId } = _get();
+      if (!sessionId) return false;
+      set({ cloisonneWireMapUploading: true });
+      await queueWireMapMutation(sessionId, async () => {
+        // Read the latest document intent when the preceding request has settled.
+        while (_get().sessionId === sessionId) {
+          const { cloisonneWireMapFile: file, syncedWireMap } = _get();
+          let receipt = syncedWireMap;
+          if (receipt?.sessionId !== sessionId || receipt.file !== file) {
+            try {
+              const result = file ? await apiUploadWireMap(file, sessionId) : null;
+              if (!file) await apiClearWireMap(sessionId);
+              receipt = { sessionId, file, thumbnailUrl: normalizeResourceUrl(result?.thumbnail_url ?? null),
+                warning: result?.warnings.join(" ") || null };
+            } catch (err) {
+              if (_get().sessionId !== sessionId) return;
+              set({ syncedWireMap: null });
+              if (_get().cloisonneWireMapFile !== file) continue;
+              set({ ...clearedWireMapUpload, ...converterFailure(err,
+                tRuntime(file ? "wire_map_upload_failed" : "wire_map_clear_failed")) });
+              return;
+            }
+            if (_get().sessionId !== sessionId) return;
+            set({ syncedWireMap: receipt });
+          }
+          if (_get().cloisonneWireMapFile !== file) continue;
+          set({ cloisonneWireMapThumbnailUrl: receipt.thumbnailUrl, cloisonneWireMapWarning: receipt.warning,
+            cloisonneWireMapSessionId: file ? sessionId : null, cloisonneWireMapUploading: false });
+          return;
+        }
+      });
+      const latest = _get();
+      return latest.sessionId === sessionId && latest.syncedWireMap?.sessionId === sessionId &&
+        latest.syncedWireMap.file === latest.cloisonneWireMapFile;
+    },
+    uploadCloisonneWireMap: async () => {
+      if (_get().cloisonneWireMapFile) await _get().syncCloisonneWireMap();
+    },
+    clearCloisonneWireMap: async () => {
+      _get().setCloisonneWireMapFile(null);
+      await _get().syncCloisonneWireMap();
+    },
 
     // --- 高度图 ---
     setHeightmapFile: documentCommand((file: File | null) =>
@@ -6199,7 +6666,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         set({
           ...clearedHeightmapUploadState(),
           isLoading: false,
-          error: visibleConverterError(err, "Heightmap upload failed"),
+          ...converterFailure(err, "Heightmap upload failed"),
         });
       }
     },
@@ -6241,7 +6708,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       } catch (err) {
         set({
           bedSizesLoading: false,
-          error: visibleConverterError(err, "热床尺寸列表加载失败"),
+          ...converterFailure(err, "热床尺寸列表加载失败"),
         });
       }
     },
@@ -6256,7 +6723,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         await _get().refreshResourceCatalog();
       } catch (err) {
         set({
-          error: visibleConverterError(err, "LUT 上传失败"),
+          ...converterFailure(err, "LUT 上传失败"),
         });
         throw err;
       }
@@ -6330,7 +6797,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       } catch (err) {
         set({
           lutListLoading: false,
-          error: visibleConverterError(err, "LUT 列表加载失败"),
+          ...converterFailure(err, "LUT 列表加载失败"),
           lutListError: visibleConverterError(err, "LUT 列表加载失败"),
         });
       }
@@ -6441,7 +6908,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         }
         set({
           nativeBrandGroupsLoading: false,
-          error: visibleConverterError(err, "品牌目录加载失败"),
+          ...converterFailure(err, "品牌目录加载失败"),
         });
       }
     },
@@ -6474,7 +6941,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         });
       } catch (err) {
         set({ legacyCatalogLoading: false, legacyCatalogError: visibleConverterError(err, "LUT 详情目录加载失败") });
-        _get().setError(visibleConverterError(err, "LUT 详情目录加载失败"));
+        set(converterFailure(err, "LUT 详情目录加载失败"));
       }
     },
 
@@ -6537,6 +7004,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         set({
           lutColorsLoading: false,
           error: lutErrorToVisibleMessage(err, "LUT 颜色加载失败"),
+          errorMeta: extractApiErrorMeta(err),
         });
       }
     },
@@ -6887,7 +7355,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         if (!settlement.active || settlement.committed || settlement.unknown) return;
         set({
           replacePreviewLoading: false,
-          error: visibleConverterError(err, "去海带纹替换失败"),
+          ...converterFailure(err, "去海带纹替换失败"),
         });
       }
     },
@@ -7049,7 +7517,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           ...remapReplacementRegions,
         ];
         const shouldReplayGlobalReplacements = previewReplacementRegions.length > 0;
-        const colorMode = normalizePublicColorMode(state.color_mode);
+        const colorMode = effectiveConverterColorMode(state);
         const sourceParams =
           buildConversionSourceParams(state);
         if (!sourceParams) {
@@ -7066,7 +7534,22 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           });
           return;
         }
-        const previewParams = buildPreviewParams(state, useSettingsStore.getState(), sourceParams, previewReplacementRegions);
+        const previewSettings = useSettingsStore.getState();
+        const previewParams = state.workshopForm
+          ? await buildPreviewParamsWithWorkshopForm(
+              state,
+              previewSettings,
+              sourceParams,
+              previewReplacementRegions,
+              signal,
+              () => _get(),
+            )
+          : buildPreviewParams(
+              state,
+              previewSettings,
+              sourceParams,
+              previewReplacementRegions,
+            );
         _logPreviewTimer("request sent");
         _previewClientLog("preview: request sent", {
           source_kind: sourceParams.source_kind,
@@ -7078,6 +7561,8 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           quantize_colors: previewParams.quantize_colors,
           enable_outline: previewParams.enable_outline,
           outline_width: previewParams.outline_width,
+          enable_inner_outline: previewParams.enable_inner_outline,
+          inner_outline_width: previewParams.inner_outline_width,
         });
         const response = await apiConvertPreview(
           imageFile,
@@ -7123,10 +7608,6 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           : null;
         const publishedPreview = previewResultState(state, response);
         const normalizedPalette = publishedPreview.palette ?? [];
-        const autoReliefHeightMap = buildMissingAutoReliefHeightMap(
-          state,
-          normalizedPalette,
-        );
         const resolvedColorLayers = sourceSelection.isMaterial
           ? resolveMaterialPrintLayerCount(state)
           : sourceSelection.source_kind === "native_bundle"
@@ -7154,16 +7635,13 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
 
         set({
           ...publishedPreview,
+          ...clearedWireMapUpload,
           previewImageUrl: previewUrl,
           originalPreviewUrl: sourcePreviewUrl,
           previewBaseImageUrl:
             normalizeResourceUrl(response.dimensions?.preview_raw_url) ??
             sourcePreviewUrl,
-          ...(shouldResetHeightmapMapping
-            ? clearedHeightmapUploadState()
-            : autoReliefHeightMap
-              ? { color_height_map: autoReliefHeightMap }
-              : {}),
+          ...(shouldResetHeightmapMapping ? clearedHeightmapUploadState() : {}),
           previewGlbUrl: glbUrl,
           generatePerformanceTiming: null,
           colorRemapMap: shouldReplayGlobalReplacements
@@ -7237,13 +7715,17 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             if (isStalePreviewRequest()) return;
             if (_get().sessionId !== freeColorRestoreSessionId) return;
             set({
-              error: visibleConverterError(
+              ...converterFailure(
                 err,
                 "Free color restore failed",
               ),
             });
             return;
           }
+        }
+        if (_get().cloisonneWireMapFile && _get().sessionId === response.session_id) {
+          await _get().uploadCloisonneWireMap();
+          if (isStalePreviewRequest() || _get().sessionId !== response.session_id) return;
         }
         let heightmapReuploadFailed = false;
         if (
@@ -7335,7 +7817,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         }
         set({
           isLoading: false,
-          error: visibleConverterError(err, "预览失败"),
+          ...converterFailure(err, "预览失败"),
         });
         trackLuminaEvent("lumina_converter_preview_failed", {
           source_version: state.source_version,
@@ -7377,9 +7859,23 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       }
     },
 
-    setCropModalOpen: (open: boolean) => set({ cropModalOpen: open }),
+    setCropModalOpen: (open: boolean) => {
+      const state = _get();
+      const acceptUpload = !open && state.cropModalOpen && state.cropModalOrigin === "upload";
+      set({
+        cropModalOpen: open,
+        cropModalOrigin: "manual",
+        ...(acceptUpload && resolveConverterSourceSelection(state).isReady
+          ? { previewAutoRefreshPending: true }
+          : {}),
+      });
+    },
 
-    submitCrop: documentCommand(async (x: number, y: number, width: number, height: number, rotation: 0 | ImageRotationDegrees = 0) => {
+    submitCrop: documentCommand(async (
+      x: number, y: number, width: number, height: number,
+      rotation: 0 | ImageRotationDegrees = 0,
+      sourceSize?: { width: number; height: number },
+    ) => {
       const state = _get();
       if (!state.imageFile) {
         set({ error: "No image file to crop" });
@@ -7387,21 +7883,32 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       }
       set({ isCropping: true, error: null });
       try {
-        // Keep rotation as a draft until the entire crop succeeds.
-        const cropSource = rotation && state.imagePreviewUrl
-          ? await rotateImageFile(state.imageFile, state.imagePreviewUrl, rotation)
-          : state.imageFile;
-        const response = await apiCropImage(
-          cropSource,
-          x,
-          y,
-          width,
-          height,
-        );
-        const croppedFullUrl = `${response.cropped_url}`;
-
-        // Fetch cropped image as Blob to create a new File
-        const blob = await downloadResourceBlob(croppedFullUrl);
+        const file = state.imageFile;
+        const url = state.imagePreviewUrl;
+        const heif = /\.hei[cf]$/i.test(file.name) || /^image\/hei[cf](?:-sequence)?(?:;|$)/i.test(file.type);
+        const local = url && url.startsWith("blob:") && !isRawFileConverter(file) && !heif && !isSvgImageFile(file);
+        let blob = local
+          ? await renderRasterPng(url, rotation, { x, y, width, height }).catch(() => null)
+          : null;
+        let ratio = width / height;
+        if (!blob && rotation && sourceSize) {
+          // A failed source decode cannot be reused to rotate before upload.
+          const rect = sourceCropRect(sourceSize, { x, y, width, height }, rotation);
+          const response = await apiCropImage(file, rect.x, rect.y, rect.width, rect.height);
+          const croppedUrl = URL.createObjectURL(await downloadResourceBlob(response.cropped_url));
+          try {
+            blob = await renderRasterPng(croppedUrl, rotation);
+          } finally {
+            URL.revokeObjectURL(croppedUrl);
+          }
+          const size = resolveRotatedImageSize(response.width, response.height, rotation);
+          ratio = size.width / size.height;
+        } else if (!blob) {
+          const cropSource = rotation && url ? await rotateImageFile(file, url, rotation) : file;
+          const response = await apiCropImage(cropSource, x, y, width, height);
+          blob = await downloadResourceBlob(response.cropped_url);
+          ratio = response.width / response.height;
+        }
         const sourceBaseName = state.imageFile.name.replace(/\.[^.]+$/, "") || "image";
         const croppedFile = new File([blob], `${sourceBaseName}_cropped.png`, {
           type: "image/png",
@@ -7421,9 +7928,6 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
 
         const newPreviewUrl = URL.createObjectURL(croppedFile);
 
-        // Update aspect ratio from cropped dimensions
-        const ratio = response.width / response.height;
-
         set({
           imageFile: croppedFile,
           imagePreviewUrl: newPreviewUrl,
@@ -7431,12 +7935,13 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           workshopSource: null,
           ...buildPreviewSessionResetState(currentState),
           cropModalOpen: false,
+          previewAutoRefreshPending: resolveConverterSourceSelection(currentState).isReady,
           isCropping: false,
         });
       } catch (err) {
         set({
           isCropping: false,
-          error: visibleConverterError(err, "Crop failed"),
+          ...converterFailure(err, "Crop failed"),
         });
       }
     }, { blocked: () => Promise.resolve() }),
@@ -7467,7 +7972,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       } catch (err) {
         set({
           autoDetectColorsLoading: false,
-          error: visibleConverterError(err, "Auto color detection failed"),
+          ...converterFailure(err, "Auto color detection failed"),
         });
       }
     }, { blocked: () => Promise.resolve() }),
@@ -7477,9 +7982,15 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       const valid = files.filter((f) => isValidImageType(f.type, f.name));
       if (valid.length === 0) return;
       restoreConversionDefaultsForNewSource();
+      _cancelPreviewWork();
+      invalidateGeneratedArtifacts();
       set((state) => ({
         batchFiles: [...state.batchFiles, ...valid],
         workshopSource: null,
+        workshopForm: null,
+        hasManualPreview: false,
+        previewAutoRefreshPending: false,
+        previewRequestRevision: state.previewRequestRevision + 1,
       }));
     }),
 
@@ -7487,6 +7998,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       const state = _get();
       const remaining = state.batchFiles.filter((_, i) => i !== index);
       _cancelPreviewWork();
+      invalidateGeneratedArtifacts();
       const nextPreviewRevision = state.previewRequestRevision + 1;
 
       if (remaining.length === 1) {
@@ -7496,9 +8008,12 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           set({
             batchFiles: [],
             imageFile: lastFile,
+            cropModalOpen: state.enableCrop && !isSvgImageFile(lastFile),
+            cropModalOrigin: "upload",
             imagePreviewUrl: null,
             aspectRatio: null,
             workshopSource: null,
+  workshopForm: null,
             batchMode: false,
             hasManualPreview: false,
             previewAutoRefreshPending: false,
@@ -7519,7 +8034,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
               if (_get().imageFile !== lastFile || _get().imagePreviewUrl !== null) {
                 return;
               }
-              set({ error: rawPreviewFailureMessage(err) });
+              set({ error: rawPreviewFailureMessage(err), errorMeta: extractApiErrorMeta(err) });
             });
         } else {
           const previewUrl = URL.createObjectURL(lastFile);
@@ -7539,9 +8054,12 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           set({
             batchFiles: [],
             imageFile: lastFile,
+            cropModalOpen: state.enableCrop && !isSvgImageFile(lastFile),
+            cropModalOrigin: "upload",
             imagePreviewUrl: previewUrl,
             aspectRatio: null,
             workshopSource: null,
+  workshopForm: null,
             batchMode: false,
             hasManualPreview: false,
             previewAutoRefreshPending: false,
@@ -7559,22 +8077,17 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           imagePreviewUrl: null,
           aspectRatio: null,
           workshopSource: null,
-          previewImageUrl: null,
+          workshopForm: null,
           originalPreviewUrl: null,
-          previewBaseImageUrl: null,
           sessionId: null,
-          previewGlbUrl: null,
           isLoading: false,
           previewPerformanceTiming: null,
-          generatePerformanceTiming: null,
-          batchPreviewItems: [],
           ...EMPTY_LUT_MATCH_STATE,
           selectedColor: null,
           selectedColors: new Set<string>(),
           regionData: null,
           selectedRegions: [],
           batchMode: false,
-          batchResult: null,
           hasManualPreview: false,
           previewAutoRefreshPending: false,
           previewRequestRevision: nextPreviewRevision,
@@ -7584,7 +8097,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         set({
           batchFiles: remaining,
           workshopSource: null,
-          batchResult: null,
+          workshopForm: null,
           hasManualPreview: false,
           previewAutoRefreshPending: false,
           previewRequestRevision: nextPreviewRevision,
@@ -7595,22 +8108,15 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
     clearBatchFiles: documentCommand(() => {
       const state = _get();
       _cancelPreviewWork();
+      invalidateGeneratedArtifacts();
       set({
         batchFiles: [],
         workshopSource: null,
-        batchResult: null,
+        workshopForm: null,
         ...EMPTY_LUT_MATCH_STATE,
         puzzleEnabled: false,
-        threemfDiskPath: null,
-        downloadUrl: null,
-        batchPreviewItems: [],
-        modelUrl: null,
-        previewGlbUrl: null,
         previewPerformanceTiming: null,
-        generatePerformanceTiming: null,
         previewWarnings: [],
-        largeFormatWarnings: [],
-        largeFormatFailedTiles: [],
         hasManualPreview: false,
         previewAutoRefreshPending: false,
         previewRequestRevision: state.previewRequestRevision + 1,
@@ -7627,6 +8133,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
 
       const state = _get();
       _cancelPreviewWork();
+      invalidateGeneratedArtifacts();
       const inBatchMode = state.batchFiles.length > 0;
       const selectedFiles = [
         ...state.batchFiles,
@@ -7644,9 +8151,9 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         set({
           batchFiles: [...state.batchFiles, ...validFiles],
           workshopSource: null,
+  workshopForm: null,
           modeling_mode: compatibleModelingMode,
           batchMode: true,
-          batchResult: null,
           hasManualPreview: false,
           previewAutoRefreshPending: false,
           previewRequestRevision: state.previewRequestRevision + 1,
@@ -7671,6 +8178,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             imagePreviewUrl: null,
             aspectRatio: null,
             workshopSource: null,
+  workshopForm: null,
             previewImageUrl: null,
             previewBaseImageUrl: null,
             sessionId: null,
@@ -7682,6 +8190,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             batchPreviewItems: [],
             threemfDiskPath: null,
             downloadUrl: null,
+            generateWarnings: [],
             previewWarnings: [],
             largeFormatWarnings: [],
             largeFormatFailedTiles: [],
@@ -7709,6 +8218,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             imagePreviewUrl: null,
             aspectRatio: null,
             workshopSource: null,
+  workshopForm: null,
             previewImageUrl: null,
             previewBaseImageUrl: null,
             sessionId: null,
@@ -7720,6 +8230,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             batchPreviewItems: [],
             threemfDiskPath: null,
             downloadUrl: null,
+            generateWarnings: [],
             previewWarnings: [],
             largeFormatWarnings: [],
             largeFormatFailedTiles: [],
@@ -7732,6 +8243,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             previewAutoRefreshPending: false,
             previewRequestRevision: nextPreviewRevision,
             cropModalOpen: state.enableCrop,
+            cropModalOrigin: "upload",
             layerImages: [],
             layerImagesOpen: false,
             batchResult: null,
@@ -7751,7 +8263,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
               if (_get().imageFile !== singleFile || _get().imagePreviewUrl !== null) {
                 return;
               }
-              set({ error: rawPreviewFailureMessage(err) });
+              set({ error: rawPreviewFailureMessage(err), errorMeta: extractApiErrorMeta(err) });
             });
           return;
         }
@@ -7776,6 +8288,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           imagePreviewUrl: previewUrl,
           aspectRatio: null,
           workshopSource: null,
+  workshopForm: null,
           previewImageUrl: null,
           previewBaseImageUrl: null,
           sessionId: null,
@@ -7787,6 +8300,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           batchPreviewItems: [],
           threemfDiskPath: null,
           downloadUrl: null,
+          generateWarnings: [],
           previewWarnings: [],
           largeFormatWarnings: [],
           largeFormatFailedTiles: [],
@@ -7798,6 +8312,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
           previewAutoRefreshPending: false,
           previewRequestRevision: nextPreviewRevision,
           cropModalOpen: isSvg ? false : state.enableCrop,
+          cropModalOrigin: "upload",
           layerImages: [],
           layerImagesOpen: false,
           batchResult: null,
@@ -7824,6 +8339,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         imagePreviewUrl: null,
         aspectRatio: null,
         workshopSource: null,
+  workshopForm: null,
         previewImageUrl: null,
         previewBaseImageUrl: null,
         sessionId: null,
@@ -7835,6 +8351,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         batchPreviewItems: [],
         threemfDiskPath: null,
         downloadUrl: null,
+        generateWarnings: [],
         previewWarnings: [],
         largeFormatWarnings: [],
         largeFormatFailedTiles: [],
@@ -7930,12 +8447,12 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             colorRemapMap: previousMap,
             remapHistory: currentHistory.slice(0, -1),
             replacePreviewLoading: false,
-            error: visibleConverterError(err, "颜色替换失败"),
+            ...converterFailure(err, "颜色替换失败"),
           });
         } else {
           set({
             replacePreviewLoading: false,
-            error: visibleConverterError(err, "颜色替换失败"),
+            ...converterFailure(err, "颜色替换失败"),
           });
         }
       }
@@ -7947,9 +8464,10 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
     },
 
     // --- 完整流水线（preview → generate）---
-    submitFullPipeline: async () => {
+    submitFullPipeline: async (onGenerated) => {
       const state = _get();
       if (state.isLoading || state.isGenerating) return null;
+      const outputIdentity = generationOutputIdentity(state);
 
       // Refuse the unsupported pair before starting a preview that generation
       // would reject anyway.
@@ -7958,18 +8476,27 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
         return null;
       }
 
+      // P1-10: Block missing Workshop creative-form plugin BEFORE firing any preview request.
+      if (state.workshopForm) {
+        const formGuard = evaluateWorkshopFormExportGuard(state.workshopForm);
+        if (!formGuard.allowed) {
+          set({ error: formGuard.message });
+          return null;
+        }
+      }
+
       // 步骤 1：如果没有 sessionId，先执行预览
       if (!state.sessionId) {
         await _get().submitPreview();
         // 检查预览是否成功
         const afterPreview = _get();
-        if (!afterPreview.sessionId || afterPreview.error) {
+        if (!afterPreview.sessionId || afterPreview.error || generationOutputIdentity(afterPreview) !== outputIdentity) {
           return null; // 预览失败，错误已由 submitPreview 设置
         }
       }
 
       // 步骤 2：执行生成
-      return await _get().submitGenerate();
+      return await _get().submitGenerate(onGenerated);
     },
 
     // --- 自由色 ---
@@ -8041,7 +8568,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             "Free color update failed",
           );
           if (settlement.unknown || settlement.committed || !settlement.active) return;
-          set({ error: visibleConverterError(err, "Free color update failed") });
+          set({ ...converterFailure(err, "Free color update failed") });
         }
       });
     }, { localEditor: true }),
@@ -8100,7 +8627,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
             "Free color clear failed",
           );
           if (settlement.unknown || settlement.committed || !settlement.active) return;
-          set({ error: visibleConverterError(err, "Free color clear failed") });
+          set({ ...converterFailure(err, "Free color clear failed") });
         }
       });
     }, { localEditor: true }),
@@ -8144,6 +8671,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       partial: Partial<ConverterState>,
       imageFile: File,
       heightmapFile?: File | null,
+      wireMapFile?: File | null,
     ) => {
       // Load the embedded source first. Ordinary uploads intentionally clear
       // session state, so project parameters and portable colour data must be
@@ -8200,6 +8728,7 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       persistSvgHoleCompensationSettings(svgHoleCompensationOptions(_get()));
 
       // Restore the optional heightmap after all project state is in place.
+      if (wireMapFile) _get().setCloisonneWireMapFile(wireMapFile);
       if (heightmapFile) {
         _get().setHeightmapFile(heightmapFile);
       }
@@ -8210,12 +8739,31 @@ export const useConverterStore = create<ConverterState & ConverterActions>()(
       if (!state.sessionId) return;
       // Preserve download, preview, and GLB files so share card export
       // and 3D viewer still work after slicer launch / download.
-      const keepIds = collectConverterKeepFileIds(state);
+      const keepIds = collectConverterKeepFileIds(state, { keepWireMapThumbnail: true });
       apiCleanupSessionFiles(state.sessionId, keepIds);
       set({ isLoading: false });
     },
-  })),
-);
+  };
+};
+
+export const useConverterStore = create<ConverterStore>()(subscribeWithSelector(createConverterState));
+
+useSettingsStore.subscribe((settings, previous) => {
+  if (settings.nozzleSize === previous.nozzleSize && settings.slicerSoftware === previous.slicerSoftware) return;
+  const state = useConverterStore.getState();
+  if (state.enable_cloisonne && state.cloisonne_wire_auto_match && !state.projectSettings) {
+    const process = converterWireProcess(state);
+    if (process.recommendedWireWidthMm !== state.wire_width_mm || process.recommendedWireHeightMm !== state.wire_height_mm) {
+      useConverterStore.setState({ wire_width_mm: process.recommendedWireWidthMm, wire_height_mm: process.recommendedWireHeightMm,
+        cloisonne_wire_auto_match: true, modelUrl: null, threemfDiskPath: null, downloadUrl: null });
+    }
+  }
+});
+
+useConverterStore.subscribe(effectiveConverterLayerHeight, () => {
+  const state = useConverterStore.getState();
+  if (state.enable_fridge_magnet) useConverterStore.setState(buildFridgeMagnetState(state));
+});
 
 export const converterDocumentHistory = installConverterDocumentHistory(useConverterStore, (document, editor, sources) => {
   const current = useConverterStore.getState();
@@ -8223,13 +8771,14 @@ export const converterDocumentHistory = installConverterDocumentHistory(useConve
   for (const url of [current.imagePreviewUrl, current.modelSurfacePreviewUrl]) if (url?.startsWith("blob:")) URL.revokeObjectURL(url);
   current.commitProjectRestore({
     ...current, ...document, ...sourceRuntime, ...editor,
+    face_orientation: document.face_orientation ?? "down",
     nativeBrandGroups: portableBrand ? [...current.nativeBrandGroups.filter(brand => brand.brand_key !== portableBrand.brand_key), portableBrand] : current.nativeBrandGroups,
     imagePreviewUrl: document.imageFile ? (isRawFileConverter(document.imageFile) ? sources.imagePreviewUrl : URL.createObjectURL(document.imageFile)) : null,
     modelSurfacePreviewUrl: document.modelSurfaceFile ? URL.createObjectURL(document.modelSurfaceFile) : null,
     isLoading: false, isGenerating: false, isCropping: false, batchLoading: false, batchResult: null, batchPreviewItems: [],
     cropModalOpen: false, historyBusy: false, replacePreviewLoading: false,
     contentCommitStatus: "idle", contentCommitOperationId: null, pendingSelectionMutations: [], pendingReplacement: null,
-    modelSurfaceLoading: false, modelSurfaceSelecting: false, modelSurfaceError: null,
+    modelSurfaceLoading: false, modelSurfaceSelecting: false, modelSurfaceRecomputingCandidates: false, modelSurfaceError: null,
     nativeMaterialSelection: null, nativeMaterialSelectionLoading: false, nativeMaterialSelectionAction: null, nativeMaterialSelectionError: null,
     materialSuggestions: null, materialSuggestionsLoading: false, materialSuggestionsTargetHex: null, materialSuggestionsError: null,
     gradientGroupsLoading: false, gradientGroupsError: null, layerImagesLoading: false,
@@ -8237,6 +8786,11 @@ export const converterDocumentHistory = installConverterDocumentHistory(useConve
     previewPerformanceTiming: null, generatePerformanceTiming: null, generateWarnings: [], largeFormatWarnings: [], largeFormatFailedTiles: [],
   });
   const restored = useConverterStore.getState();
+  if (restored.sessionId && (current.cloisonneWireMapFile !== restored.cloisonneWireMapFile ||
+      (current.sessionId !== restored.sessionId && (restored.cloisonneWireMapFile || restored.cloisonne_wire_source === "custom")))) {
+    useConverterStore.setState({ ...clearedWireMapUpload });
+    void restored.syncCloisonneWireMap();
+  }
   const file = restored.imageFile;
   const previewUrl = restored.imagePreviewUrl;
   if (file && (sources.aspectRatio === null || previewUrl?.startsWith("blob:"))) {
@@ -8246,7 +8800,7 @@ export const converterDocumentHistory = installConverterDocumentHistory(useConve
     };
     if (isRawFileConverter(file) && !previewUrl) {
       void uploadImagePreview(file).then(result => publishDimensions(result.width, result.height, result.preview_url)).catch(error => {
-        if (useConverterStore.getState().imageFile === file) useConverterStore.setState({ error: rawPreviewFailureMessage(error) });
+        if (useConverterStore.getState().imageFile === file) useConverterStore.setState({ error: rawPreviewFailureMessage(error), errorMeta: extractApiErrorMeta(error) });
       });
     } else if (previewUrl) {
       const image = new Image();
@@ -8305,6 +8859,17 @@ useConverterStore.subscribe(
 );
 
 useConverterStore.subscribe(
+  (state) => state.sessionId,
+  (sessionId) => {
+    const state = useConverterStore.getState();
+    if ((state.syncedWireMap && state.syncedWireMap.sessionId !== sessionId) || state.cloisonneWireMapUploading ||
+        (state.cloisonneWireMapSessionId && state.cloisonneWireMapSessionId !== sessionId)) {
+      useConverterStore.setState({ ...clearedWireMapUpload, syncedWireMap: null, modelUrl: null });
+    }
+  },
+);
+
+useConverterStore.subscribe(
   (state) => state.largeFormatEnabled,
   (enabled) => {
     if (!enabled) useConverterStore.setState(buildPrinterDimensionState(useConverterStore.getState()));
@@ -8325,6 +8890,21 @@ useConverterStore.subscribe(
     }, Boolean(current.sessionId || current.isLoading || current.hasManualPreview)));
   },
 );
+
+useConverterStore.subscribe(
+  (state) => (state.cloisonne_wire_source === "svg" && !hasOnlySvgInputs(state)) ||
+    (state.cloisonne_wire_source === "custom" && (state.batchMode || state.batchFiles.length > 1)),
+  (invalid) => {
+    if (!invalid) return;
+    useConverterStore.setState({
+      cloisonne_wire_source: "structural",
+      threemfDiskPath: null,
+      downloadUrl: null,
+    });
+  },
+);
+
+registerConverterArtifactSourceReader(() => useConverterStore.getState().generatedArtifactSource);
 
 registerPreviewArtifactInvalidator(() => {
   if (useConverterStore.getState().projectSettings) return;

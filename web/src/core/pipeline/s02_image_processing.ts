@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s02_image_processing.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s02_image_processing.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // S02: loads the LUT metadata, then either reuses the arrays of the preview analysis or processes the image
@@ -14,9 +14,10 @@ import { getLogger } from "../../api/structured_logging";
 import { OSError, PyTypeError, ValueError } from "../../engine/errors";
 import { readFileBytes } from "../../engine/storage";
 import { loadNpy, type NpyArray } from "../../lib/npy";
+import { pyBool } from "../../lib/py_builtins";
 import { LUTManager } from "../../utils/lut_manager";
 import { loadOpenCV, type OpenCV } from "../../wasm/opencv";
-import { CachedPreviewAnalysisError } from "../errors";
+import { CachedPreviewAnalysisError, CloisonneBudgetError } from "../errors";
 import { LuminaImageProcessor, type ModelingMode } from "../image_processing";
 import { rethrowSiteErrors } from "../native_reference";
 import type { TaskContext } from "../../engine/tasks";
@@ -227,12 +228,14 @@ export async function run(ctx: Record<string, any>, deps: S02Dependencies = {}):
   try {
     processor = await LuminaImageProcessor.create(cv, settings);
     processor.enable_cleanup = enableCleanup;
+    processor.enable_cloisonne = pyBool(ctx.enable_cloisonne);
     const filename = String(imagePath);
     result = await processor.processImage(
       { bytes: await readFileBytes(filename), filename }, targetWidthMm, modelingMode, quantizeColors, blurKernel,
-      smoothSigma,
+      smoothSigma, ctx.target_height_mm ?? null,
     );
   } catch (error) {
+    if (error instanceof CloisonneBudgetError) throw error;
     // except Exception, as upstream: an unported part is reported the same way.
     ctx.error = `[ERROR] Image processing failed: ${message(error)}`;
     return ctx;

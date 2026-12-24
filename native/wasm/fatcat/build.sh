@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../../.."
 root="$(pwd -P)"; . tools/env.sh; . native/wasm/common/fetch.sh
 prepare_build "$root" fatcat
 deps="$work/deps"
-copy_submodule fatcat-metadata 08cf5302a73326df0748c15ae265127a4d295798 "$deps/fatcat-metadata" # 0.1.11
+copy_submodule fatcat-metadata e00faee5d5813b5a50d5f905d5f27a11f56d66e8 "$deps/fatcat-metadata" # 0.1.13
 apply_patches "$root/native/wasm/fatcat/patches" "$deps/fatcat-metadata"
 # The same archives and hashes as in fatcat's CMakeLists.txt.
 fetch_source https://codeload.github.com/nlohmann/json/tar.gz/refs/tags/v3.12.0 \

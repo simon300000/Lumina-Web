@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/five_color_combination.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/five_color_combination.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Five-color combination query: pick 5 (or 6) layers out of the base colours of a LUT and look up the result

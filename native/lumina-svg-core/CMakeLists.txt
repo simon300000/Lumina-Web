@@ -7,7 +7,7 @@ if(CMAKE_HOST_APPLE AND NOT DEFINED ENV{MACOSX_DEPLOYMENT_TARGET})
   )
 endif()
 
-project(lumina_svg_core VERSION 0.3.5 LANGUAGES C CXX)
+project(lumina_svg_core VERSION 0.3.6 LANGUAGES C CXX)
 
 include(cmake/BuildProvenance.cmake)
 lumina_resolve_build_provenance("${CMAKE_CURRENT_SOURCE_DIR}")
@@ -61,6 +61,10 @@ pybind11_add_module(
   src/coordinate_projection.cpp
   src/coordinate_projection_bindings.cpp
   src/geometry_kernel.cpp
+  src/layer_mesh_extrude.cpp
+  src/layer_mesh_union.cpp
+  src/layer_meshes.cpp
+  src/layer_meshes_bindings.cpp
   src/paint_command.cpp
   src/result.cpp
   src/stroke_expander.cpp

@@ -362,10 +362,14 @@ registerError("DecompressionBombError", DecompressionBombError);
 export class DecompressionBombWarning extends BuiltinError {}
 registerError("DecompressionBombWarning", DecompressionBombWarning);
 
-/** Recognise browser errors for failed ArrayBuffer and WebAssembly memory allocation. */
+/**
+ * Recognise browser errors for failed ArrayBuffer and WebAssembly memory allocation. Firefox reports an
+ * ArrayBuffer that is too large as "invalid array length". It uses the same text for a wrong array length.
+ */
 export function isMemoryError(error: unknown): boolean {
   if (error instanceof MemoryError) return true;
   if (!(error instanceof Error)) return false;
   return /out of memory|\bOOM\b/i.test(error.message) ||
-    (error.name === "RangeError" && /memory|alloc|buffer/i.test(error.message));
+    (error.name === "RangeError" &&
+      (/memory|alloc|buffer/i.test(error.message) || error.message === "invalid array length"));
 }

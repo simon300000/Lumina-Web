@@ -1,23 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/app.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/app.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Differences from the server version: `AsyncJobMiddleware` is not needed because requests have no proxy
 // timeout, CORS and serving the frontend do not apply, and cleanup only runs while a page is open.
-import { PreviewCacheStorageError } from "../core/errors";
+import { CoreError } from "../core/errors";
+import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../core/material_dynamic_errors";
+import { TaskCancelled } from "../core/task_cancellation";
+import { WorkshopBackendError } from "../core/workshop/errors";
 import { isMemoryError } from "../engine/errors";
 import { ResourceLoadError } from "../engine/site_files";
 import { type EngineRequest, HTTPException, HttpResponse, jsonResponse } from "../engine/http";
 import { STORAGE_PATH_HEADER } from "../engine/protocol";
 import { APIRouter, RequestValidationError, dispatch } from "../engine/router";
 import * as t from "../engine/schema";
-import { cleanupAbandonedFiles } from "../engine/storage";
+import { cleanupAbandonedFiles, getEngineId } from "../engine/storage";
 import { tryLock } from "../engine/db";
 import { startMaterialSyncAutoRefreshTasks } from "./material_sync_scheduler";
 import { activeRequests, fileRegistry, sessionStore, workerPool } from "./dependencies";
-import { resourceLoadException, toHttpException } from "./errors";
+import { internalProcessingError, processingStage, resourceError, toHttpException } from "./errors";
 import { startFeedbackCleanup } from "./feedback_assembler";
 import { serveFile } from "./file_response";
+import { touchSession } from "./session_touch";
 import { router as calibrationRouter } from "./routers/calibration";
 import { router as contributionsRouter } from "./routers/contributions";
 import { router as converterRouter } from "./routers/converter";
@@ -39,6 +43,7 @@ import { router as slicerRouter } from "./routers/slicer";
 import { router as systemRouter } from "./routers/system";
 import { startContributionWorker } from "./services/contribution_queue";
 import { router as vectorizerRouter } from "./routers/vectorizer";
+import { router as workshopPausedRouter } from "./routers/workshop_paused";
 import { type LogExtra, getLogger } from "./structured_logging";
 import { wirePorts } from "./ports_wiring";
 
@@ -117,11 +122,13 @@ function sanitizeClientLogValue(value: unknown, depth = 0): unknown {
 const appRouter = new APIRouter();
 
 /**
- * Serve a registered file to axios requests and download links. The service worker serves the same URL to
- * all other requests.
+ * Serve a registered file to axios and `fetch` requests and download links. The service worker serves the same
+ * URL to all other requests, such as images.
  */
 appRouter.get("/api/files/{file_id}", {}, async ({ path, request }) => {
-  const touch = (sessionId: string) => sessionStore.touch(sessionId);
+  // Another tab can also read a file. Its engine then renews the session.
+  const touch = (sessionId: string, engineId: string) =>
+    engineId === getEngineId() ? sessionStore.touch(sessionId) : touchSession(sessionId, engineId);
   const file = await serveFile(fileRegistry, touch, path.file_id, request.headers);
   file.response.headers.set(STORAGE_PATH_HEADER, file.path);
   return file.response;
@@ -142,7 +149,11 @@ appRouter.post("/api/client-log", { body: t.dict(t.any()) }, ({ body }) => {
   return { ok: true };
 });
 
-/** Routers in upstream's order. Routes are matched from top to bottom. */
+/**
+ * Routers in upstream's order. Routes are matched from top to bottom. A new router file exports `router` and gets
+ * one line here, at its place in `create_app()`. Routes below /api/convert are included by
+ * `routers/converter/index.ts` instead. Upstream's library router (after `converterRouter`) is not ported.
+ */
 const ROUTERS: APIRouter[] = [
   converterRouter,
   projectsRouter,
@@ -162,19 +173,45 @@ const ROUTERS: APIRouter[] = [
   singleStageRouter,
   systemRouter,
   vectorizerRouter,
+  workshopPausedRouter,
   appRouter,
   ...(__LUMINA_E2E__ ? [createE2eRouter()] : []),
 ];
 
-function httpExceptionResponse(exc: HTTPException, context: LogExtra): HttpResponse {
+const isDomainError = (error: unknown): boolean =>
+  error instanceof CoreError || error instanceof WorkshopBackendError ||
+  error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError ||
+  isMemoryError(error);
+
+/**
+ * Local route guards may wrap an allocator, storage or domain error: use the response of the cause. Every other
+ * 500 becomes `internal_processing_error` with the stage of the request.
+ */
+function publicException(exc: HTTPException, stage: string): HTTPException {
+  const detail = exc.detail !== null && typeof exc.detail === "object" && !Array.isArray(exc.detail)
+    ? exc.detail as Record<string, unknown> : null;
+  const mapped = exc.cause === undefined ? null : resourceError(exc.cause, stage);
+  if (mapped !== null && (detail === null || detail.code === "internal_processing_error")) return mapped;
+  if (exc.status_code !== 500) return exc;
+  if (isDomainError(exc.cause)) return toHttpException(exc.cause, stage);
+  if (detail?.code === "internal_processing_error") {
+    // A Worker can identify a surface failure inside a generic export request.
+    if (detail.stage === stage || detail.stage === "model_surface") return exc;
+    return new HTTPException(500, { ...detail, stage });
+  }
+  return detail?.code === "export_write_failed" ? exc : internalProcessingError(stage);
+}
+
+function httpExceptionResponse(original: HTTPException, context: LogExtra, stage: string): HttpResponse {
+  const exc = publicException(original, stage);
   log[exc.status_code >= 500 ? "error" : "warning"]("API HTTP error", {
     event: "api_http_error",
     ...context,
     status_code: exc.status_code,
-    error_type: exc.name,
-    error_message: truncateLogMessage(formatErrorDetail(exc.detail), VALIDATION_LOG_MESSAGE_LIMIT),
+    error_type: original.name,
+    error_message: truncateLogMessage(formatErrorDetail(original.detail), VALIDATION_LOG_MESSAGE_LIMIT),
   });
-  return jsonResponse({ detail: exc.detail }, { status: exc.status_code, headers: exc.headers });
+  return jsonResponse({ detail: exc.detail }, { status: exc.status_code, headers: original.headers });
 }
 
 async function respond(request: EngineRequest, context: LogExtra): Promise<HttpResponse> {
@@ -182,11 +219,8 @@ async function respond(request: EngineRequest, context: LogExtra): Promise<HttpR
   try {
     return await dispatch(ROUTERS.flatMap((router) => router.routes), request);
   } catch (error) {
-    if (error instanceof HTTPException) return httpExceptionResponse(error, context);
-    if (error instanceof ResourceLoadError) return httpExceptionResponse(resourceLoadException(), context);
-    if (error instanceof PreviewCacheStorageError) {
-      return httpExceptionResponse(toHttpException(error, "preview cache"), context);
-    }
+    const stage = processingStage(request.path);
+    if (error instanceof HTTPException) return httpExceptionResponse(error, context, stage);
     if (error instanceof RequestValidationError) {
       const detail = error.issues.map(({ loc, msg, type }) => ({ loc, msg, type }));
       log.warning("API validation failed", {
@@ -199,19 +233,26 @@ async function respond(request: EngineRequest, context: LogExtra): Promise<HttpR
       });
       return jsonResponse({ detail }, { status: 422 });
     }
+    const mapped = toHttpException(error, stage);
+    if (isDomainError(error) || error instanceof ResourceLoadError) {
+      return httpExceptionResponse(mapped, context, stage);
+    }
+    const response = jsonResponse({ detail: mapped.detail }, { status: mapped.status_code });
+    // The page gave up this request, for example because a setting changed during a preview. Python's
+    // CancelledError is not an Exception, so upstream does not log it as a failure either.
+    if (error instanceof TaskCancelled && request.signal.aborted) return response;
     log.error("Unhandled API exception", {
       event: "api_unhandled_exception",
       ...context,
-      status_code: 500,
+      status_code: mapped.status_code,
       duration_ms: Math.round((performance.now() - started) * 1000) / 1000,
       error_type: error instanceof Error ? error.name : typeof error,
       error_message: truncateLogMessage(
         error instanceof Error ? error.message : String(error), VALIDATION_LOG_MESSAGE_LIMIT,
       ),
-      out_of_memory: isMemoryError(error) || null,
       error,
     });
-    return jsonResponse({ detail: "Internal server error" }, { status: 500 });
+    return response;
   }
 }
 

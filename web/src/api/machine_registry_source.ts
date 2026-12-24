@@ -27,8 +27,10 @@ async function dataFileExists(path: string): Promise<boolean> {
 /** Node tests read `upstream/` directly, like `readStaticData`. */
 async function nodeFileExists(path: string): Promise<boolean> {
   const fs = await import(/* @vite-ignore */ "node:fs/promises" as string) as typeof import("node:fs/promises");
+  // Not a template inside `new URL`: Vite would publish every file of `upstream/` that it can match.
+  const file = `../../../upstream/${ROOT}/${path}`;
   try {
-    return (await fs.stat(new URL(`../../../upstream/${ROOT}/${path}`, import.meta.url))).isFile();
+    return (await fs.stat(new URL(/* @vite-ignore */ file, import.meta.url))).isFile();
   } catch {
     return false;
   }

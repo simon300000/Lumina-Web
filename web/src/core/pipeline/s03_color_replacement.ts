@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s03_color_replacement.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s03_color_replacement.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The ctx keeps upstream's key names. matched_rgb and height_identity_rgb are ImageArrays; material_matrix
@@ -30,13 +30,13 @@ import type { LUTMetadata } from "../../config/lut_metadata";
 import { predictRecipeColor } from "../predictive_lut";
 import { loadRecipeOverrideMasks } from "../recipe_override_masks";
 import { convertRecipeBetweenOrders, type MaterialMatrix, padMaterialMatrixLayers, padRecipeToLayerCount } from "../recipe_order";
-import { buildVirtualMaterialRegistry, type VirtualMaterial } from "../recipe_virtual_materials";
+import { buildVirtualMaterialRegistry, extendVirtualPalette, physicalPaletteLength } from "../recipe_virtual_materials";
 import type { LuminaImageProcessor } from "../image_processing";
 import { DEFAULT_GRID_RESOLUTION } from "../material_cache";
 import {
   MITM_MAX_LAYER_COUNT, type MaterialParams, ensureNotWorseThanSmallerN, solveImageColorsOptimal,
 } from "../material_color_solver";
-import { loadSolverCache, loadSolverRuntime } from "../material_lut_provider";
+import { loadMaterials, loadSolverCache, loadSolverRuntime } from "../material_lut_provider";
 import { checkTaskCancelled } from "../task_cancellation";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../material_dynamic_errors";
 import type { TaskContext } from "../../engine/tasks";
@@ -808,12 +808,10 @@ export async function applyDynamicMaterialArchiveColorReplacements(
   return [newRgb, newMatrix, jobs.length, newInfo, currentSolverInfo, updated];
 }
 
-/**
- * S03 run(): global and region replacements, and the matched_rgb, height identity and material matrix
- * overrides of a cached analysis. The ctx is changed and returned.
- */
-/** _resolve_recipe_native_palette_length: the real source channels before virtual materials. */
+/** _resolve_recipe_native_palette_length: the editable recipe channels, without a backing-only output. */
 function resolveRecipeNativePaletteLength(ctx: Record<string, any>, lutMetadata: LUTMetadata | null): number {
+  const selected = pyGet(ctx, "selected_materials");
+  if (pyGet(ctx, "material_source") === "material_archive" && pyBool(selected)) return selected.length;
   const palette = lutMetadata?.palette;
   if (pyBool(palette)) return palette!.length;
   for (const key of ["_material_params", "selected_materials"]) {
@@ -822,55 +820,6 @@ function resolveRecipeNativePaletteLength(ctx: Record<string, any>, lutMetadata:
   }
   const slotNames = pyGet(ctx, "slot_names");
   return Array.isArray(slotNames) ? slotNames.length : 0;
-}
-
-/** `dict(src) if isinstance(src, dict) else {}` for a dict with int keys (a Map or a plain object). */
-const copyIntDict = (value: unknown): Map<number, unknown> | Record<number, unknown> =>
-  value instanceof Map ? new Map(value) : isDict(value) ? { ...value } : {};
-const setIntKey = (dict: Map<number, unknown> | Record<number, unknown>, key: number, value: unknown): void => {
-  if (dict instanceof Map) dict.set(key, value);
-  else dict[key] = value;
-};
-
-/**
- * _extend_ctx_palette_with_virtuals: appends the virtual materials to slot_names, preview_colors and
- * color_conf (copies, so that ColorSystem's shared objects are not changed).
- */
-function extendCtxPaletteWithVirtuals(
-  ctx: Record<string, any>, lutPaletteLength: number, virtualRegistry: readonly VirtualMaterial[],
-): void {
-  if (virtualRegistry.length === 0) return;
-  const slotSource = pyGet(ctx, "slot_names");
-  const slotNames: string[] = Array.isArray(slotSource) ? [...slotSource] : [];
-  ctx.slot_names = slotNames;
-  const previewColors = copyIntDict(pyGet(ctx, "preview_colors"));
-  ctx.preview_colors = previewColors;
-  const colorConf: Record<string, any> = isDict(pyGet(ctx, "color_conf")) ? { ...pyGet(ctx, "color_conf") } : {};
-  ctx.color_conf = colorConf;
-  const confPreview = copyIntDict(colorConf.preview);
-  colorConf.preview = confPreview;
-  const confSlots: string[] = Array.isArray(colorConf.slots) ? [...colorConf.slots] : [];
-  colorConf.slots = confSlots;
-
-  virtualRegistry.forEach((material, offset) => {
-    const cacheIndex = lutPaletteLength + offset;
-    let rgb: [number, number, number];
-    try {
-      rgb = hexToRgbTuple(material.hex);
-    } catch (error) {
-      if (error instanceof ValueError || error instanceof PyTypeError) return;
-      throw error;
-    }
-    const rgba = [...rgb, 255];
-    setIntKey(previewColors, cacheIndex, rgba);
-    setIntKey(confPreview, cacheIndex, rgba);
-    const name = material.name || `Virtual_${offset}`;
-    for (const slots of [slotNames, confSlots]) {
-      while (slots.length < cacheIndex) slots.push(`Slot_${slots.length}`);
-      if (slots.length === cacheIndex) slots.push(name);
-      else slots[cacheIndex] = name;
-    }
-  });
 }
 
 const INTEGER_MAX: Record<string, bigint> = {
@@ -883,6 +832,14 @@ function asInt32(matrix: Matrix): Matrix {
   const data = Int32Array.from(matrix.data as ArrayLike<number | bigint>, (v) =>
     typeof v === "bigint" ? Number(BigInt.asIntN(32, v)) : v | 0);
   return { dtype: "int32", shape: [...matrix.shape], data } as Matrix;
+}
+
+/** Adds pixels to ctx.cloisonne_recipe_mask, whose recipes the cloisonne design (S06) must not merge. */
+function protectCloisonneRecipes(ctx: Record<string, any>, mask: Uint8Array, maskSolid: ImageArray): void {
+  const previous = pyGet(ctx, "cloisonne_recipe_mask") ?? null;
+  const data = previous === null ? new Uint8Array(mask.length) : maskPixels(previous).slice();
+  for (let p = 0; p < data.length; p++) data[p]! |= mask[p]!;
+  ctx.cloisonne_recipe_mask = { data, height: maskSolid.height, width: maskSolid.width, channels: 1 };
 }
 
 /** The recipe overrides by region_id (the LUT path and material archives with fixed or dynamic layer counts). */
@@ -946,9 +903,12 @@ async function applyRecipeOverrides(
     ) as unknown as Matrix;
   }
 
-  const lutPaletteLength = resolveRecipeNativePaletteLength(ctx, lutMetadata);
-  const [virtualRegistry, perRegionVirtualMaps] = buildVirtualMaterialRegistry(overrides, lutPaletteLength);
-  if (virtualRegistry.length > 0) extendCtxPaletteWithVirtuals(ctx, lutPaletteLength, virtualRegistry);
+  const recipeChannels = resolveRecipeNativePaletteLength(ctx, lutMetadata);
+  const lutPaletteLength = physicalPaletteLength(ctx, recipeChannels);
+  const [virtualRegistry, perRegionVirtualMaps] = buildVirtualMaterialRegistry(
+    overrides, lutPaletteLength, { recipeChannels },
+  );
+  extendVirtualPalette(ctx, lutPaletteLength, virtualRegistry);
   const requestedLayerHeight = pyGet(ctx, "layer_height_mm");
 
   for (const item of overrides) {
@@ -992,7 +952,8 @@ async function applyRecipeOverrides(
     const localMap = perRegionVirtualMaps.get(regionId);
     if (localMap !== undefined && localMap.size > 0) {
       recipeRaw = recipeRaw.map((v) => localMap.get(v) ?? v);
-      if (dynamicPrintRecipe !== null) dynamicPrintRecipe = dynamicPrintRecipe.map((v) => localMap.get(v) ?? v);
+      // The padding already has physical backing indices.
+      if (dynamicPrintRecipe !== null) dynamicPrintRecipe.splice(0, recipeRaw.length, ...recipeRaw);
     }
     let recipeOrder = pyStr(pyGet(item, "layer_order", targetOrder));
     let normalized: number[];
@@ -1009,6 +970,7 @@ async function applyRecipeOverrides(
     const limit = INTEGER_MAX[materialMatrix.dtype];
     if (limit !== undefined && BigInt(maxIndex) > limit) materialMatrix = asInt32(materialMatrix);
     assignRow(materialMatrix, effective, normalized);
+    if (pyBool(pyGet(ctx, "enable_cloisonne"))) protectCloisonneRecipes(ctx, effective, maskSolid);
 
     // The forward model only knows real LUT channels.
     const recipeHasVirtual = recipeRaw.some((ch) => ch >= lutPaletteLength);
@@ -1045,6 +1007,10 @@ async function applyRecipeOverrides(
   return materialMatrix;
 }
 
+/**
+ * S03 run(): global and region replacements, and the matched_rgb, height identity and material matrix
+ * overrides of a cached analysis. The ctx is changed and returned.
+ */
 export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
   const t0 = performance.now();
   let matchedRgb: ImageArray = asUint8Image(pyGetItem(ctx, "matched_rgb"));
@@ -1180,27 +1146,41 @@ export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
 
   // ---- Global colour replacements ----
   let jobs = colorReplacementJobs(normalizeColorReplacementsInput(colorReplacements), matchedRgb, solid);
+  const isMaterialArchive = pyGet(ctx, "material_source") === "material_archive";
   if (pyBool(replacementRegions)) {
     const apiFormat = resolveReplayedColorReplacementJobs(
       replacementRegions, matchedRgb, pyGet(ctx, "quantized_image"), maskSolid,
     );
-    if (apiFormat.length > 0) {
-      jobs.push(...apiFormat);
-      // Records without a mask are applied above; only masked regions remain.
-      replacementRegions = pyIterate(replacementRegions).filter((r) => {
-        const mask = pyGet(r, "mask");
-        return mask !== null && mask !== undefined;
-      });
+    jobs.push(...apiFormat);
+    // Portable records are resolved now, also the ones with an empty selection.
+    replacementRegions = pyIterate(replacementRegions).filter((r) => {
+      const mask = pyGet(r, "mask");
+      return mask !== null && mask !== undefined;
+    });
+    if (isMaterialArchive) {
+      for (const region of replacementRegions) {
+        const replacement = pyGet(region, "replacement");
+        if (!pyBool(replacement)) continue;
+        const mask = maskPixels(pyGet(region, "mask")).slice();
+        for (let p = 0; p < mask.length; p++) mask[p]! &= solid[p]!;
+        jobs.push([replacement, mask]);
+      }
+      replacementRegions = [];
     }
   }
-  const isMaterialArchive = pyGet(ctx, "material_source") === "material_archive" && pyBool(pyGet(ctx, "_material_params"));
   if (jobs.length > 0 && processor === null && !isMaterialArchive) {
-    log.warning(`${jobs.length} color replacements skipped (no LUT processor in material-archive mode)`);
+    log.warning(`${jobs.length} color replacements skipped because the color source is unavailable`);
     jobs = [];
   }
   if (jobs.length > 0 && isMaterialArchive) {
     // Every replacement target is solved again against the archive's materials (cache first, MITM otherwise).
-    const materials = or(pyGet(ctx, "_material_params"), []) as readonly MaterialParams[];
+    let materials = pyGet(ctx, "_material_params") as readonly MaterialParams[];
+    if (!pyBool(materials)) {
+      materials = await loadMaterials(
+        pyGetItem(ctx, "selected_materials"), pyBool(pyGet(ctx, "materials_dir")) ? { materialsDir: ctx.materials_dir } : {},
+      );
+      (ctx as Record<string, any>)._material_params = materials;
+    }
     const layerCount = pyIntNumber(or(pyGet(ctx, "color_layers"), materialMatrix.shape[2]));
     const layerHeightMm = pyFloatValue(or(pyGet(ctx, "layer_height_mm"), 0.08));
     const substrate = pyStr(or(pyGet(ctx, "material_substrate"), "white"));
@@ -1264,6 +1244,7 @@ export async function run<T extends Record<string, any>>(ctx: T): Promise<T> {
 
   if (authoritativeMatrix !== null) {
     // A complete cached analysis owns the whole matrix; recipe-only inputs own only their recipe regions.
+    if (pyBool(pyGet(ctx, "enable_cloisonne"))) protectCloisonneRecipes(ctx, authoritativeMask ?? solid, maskSolid);
     if (authoritativeMask === null) {
       materialMatrix = authoritativeMatrix;
     } else {

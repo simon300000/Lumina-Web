@@ -906,7 +906,10 @@ describe("preview_resources", () => {
       .then(() => null, (e: unknown) => e);
     expect(error).toBeInstanceOf(HTTPException);
     expect([(error as HTTPException).status_code, (error as HTTPException).detail])
-      .toEqual([404, "Preview resource not found or expired"]);
+      .toEqual([409, {
+        code: "preview_session_expired", message: "Preview resource not found or expired", recoverable: true,
+        action: "rerun_preview",
+      }]);
     expect(await registryEntries()).toEqual([]);
   });
 

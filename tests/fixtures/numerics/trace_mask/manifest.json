@@ -1,0 +1,11 @@
+{
+ "generator": "gen_numerics_trace_mask.py",
+ "source": "synthetic masks, some of them from tests/fixtures/numerics/rasterio",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 57151,
+   "sha256": "f44a0866b8d633131961993e02ec9eaa85e3a19b5d5960f9b8a167882a11aa06"
+  }
+ }
+}

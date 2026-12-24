@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) utils/bambu_3mf_writer.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) utils/bambu_3mf_writer.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -8,17 +8,20 @@
  * metadata). The archive goes to a new storage file, and `export()` returns that file's path.
  */
 import { getLogger } from "../api/structured_logging";
-import {
-  getViewingSurfaceSolidZRanges, normalizeBackingInfillDensityPercent,
-  resolveEffectiveBackingInfillDensityPercent,
-} from "../core/backing_infill.ts";
-import { buildTemplateProjectRequest, loadTemplate } from "../core/custom_3mf_templates.ts";
+import { getViewingSurfaceSolidZRanges, resolveEffectiveBackingInfillDensityPercent } from "../core/backing_infill.ts";
+import { buildTemplateProjectRequest, importedTemplateBuildPlate, loadTemplate } from "../core/custom_3mf_templates.ts";
 import { CoatingLayerHeightError, ExternalSpoolSelectionError } from "../core/errors.ts";
 import {
   type PreviewColors, type RGB, resolvePreviewColorForSlot,
 } from "../core/export_materials.ts";
 import { exportSeparateBackingProjects } from "../core/export_plates.ts";
-import { buildLuminaProcessSettings, mergeLuminaProcessSettings } from "../core/machine_process_overlay.ts";
+import {
+  type ListedMaterial, LUMINA_MATERIALS_PART_PATH, buildLuminaMaterialsV2Bytes,
+} from "../core/lumina_3mf_metadata.ts";
+import {
+  alignNativeInitialLayerInfillWidth, applyNativePostComposeSettings, buildLuminaProcessSettings,
+  disableBambuMixedColorSublayer, stripNativePostComposeSettings,
+} from "../core/machine_process_overlay.ts";
 import {
   type BuildPlateProfile, type DeviceProfile, loadMachineRegistry,
 } from "../core/machine_registry.ts";
@@ -26,6 +29,10 @@ import {
   type MeshExportPartRange, getMeshExportPartRanges, meshExportPartsAreConditional,
 } from "../core/mesh_export_parts.ts";
 import { prepareIndexedShellsForFloat32Export } from "../core/mesh_writer_domain.ts";
+import {
+  COATING_HEIGHT_STEP_MM, MAX_COATING_HEIGHT_MM, MAX_LAYER_HEIGHT_NOZZLE_RATIO, MIN_COATING_HEIGHT_MM,
+  compatibleBackingLayerHeightMm, resolveBackingProcess,
+} from "../core/print_layers.ts";
 import { prepareTemplateForExport } from "../core/template_material_mapping.ts";
 import { copyMeshArray } from "../core/vector_mesh_spill.ts";
 import { Rect, type WipeTowerPlacementResult, solveWipeTowerPlacement } from "../core/wipe_tower_placement.ts";
@@ -35,40 +42,43 @@ import {
 } from "../engine/errors.ts";
 import { newTempPath, readFile, removeFile } from "../engine/storage";
 import {
-  deepcopyJson, formatGeneral, isClose, pyBool, pyFloatValue, pyGet, pyGetItem, pyIntNumber, pyLower, pyRepr,
+  deepcopyJson, formatFixed, formatGeneral, isClose, pyBool, pyFloatValue, pyGet, pyGetItem, pyIntNumber, pyLower, pyRepr,
   pyRound, pyRoundInt, pyStr, pyStrip,
 } from "../lib/py_builtins.ts";
-import { encodePng, type PillowImage } from "../lib/pillow_cover_ops.ts";
-import { type JsonValue, isPyNumber, pyFloat, pyJsonLoads, toNumber } from "../lib/python_json.ts";
+import {
+  type JsonValue, floatRepr, isPyNumber, pyFloat, pyJsonDumps, pyJsonLoads, toNumber,
+} from "../lib/python_json.ts";
 import { basenameWithoutExtension, pathStem } from "../lib/python_path.ts";
 import { NAMESPACE_URL, uuid5Hex } from "../lib/python_uuid.ts";
 import type { Bounds, FaceArray, Scene, Trimesh, VertexArray } from "../lib/trimesh.ts";
+import { decodeUtf8 } from "../lib/utf8.ts";
+import { XmlElement, parseXml, xmlToString } from "../lib/xml_stream.ts";
 import { type ZipFile, ZipFileWriter, openZipFile } from "../lib/zip_file.ts";
 import { loadFatcat } from "../wasm/fatcat.ts";
 import { applyMetadataComponents, applyRootModelMetadata } from "../wasm/fatcat_neroued.ts";
 import { type DocumentBuilder, IDENTITY, createDocumentBuilder, translation } from "../wasm/n3mf.ts";
 import {
-  type CoverPngBundle, type CoverSource, CoverThumbnailBuilder, buildPlateSmallPreview,
+  type CoverPngBundle, type CoverSource, CoverThumbnailBuilder, PlatePreviewRenderer, buildEmptyPlatePreview,
+  buildPlateSmallPreview,
 } from "./bambu_3mf_cover.ts";
 import {
   type JsonObject, type MetadataTarget, type ProjectComposition, type ProjectLayout,
-  buildBuiltinProjectSettingsRequest, buildModelMetadataRequest, composeBuiltinProjectSettings,
+  applyP3cHotendMapping, buildBuiltinProjectSettingsRequest, buildModelMetadataRequest, composeBuiltinProjectSettings,
   composeModelMetadata, composeProjectSettings, detectTemplateSource, externalSpoolFilamentMap,
-  metadataResourceSpecs, nativeProjectSourceCatalog, nativeSourceForTarget, patchWipeTower,
+  hasMachineLayerMinimum, metadataResourceSpecs, nativeProjectSourceCatalog, nativeSourceForTarget, patchWipeTower,
   processSettingAliases, readOptionalText, readPlacementWarnings, readProjectLayout,
-  resolveTemplateBuildPlate, selectMetadataTarget, selectUserTemplateMetadataTarget,
-  serializeLayerConfigRanges, templateImportParts, validateTemplateHardware,
+  registerMachineLayerMinimum, selectMetadataTarget, selectUserTemplateMetadataTarget,
+  serializeLayerConfigRanges, setProcessSetting, templateImportParts, templateProjectionError, validateTemplateHardware,
 } from "./fatcat_metadata.ts";
+import { completeNativeMetadata } from "./slicer_3mf_metadata.ts";
 import {
   DEFAULT_EXPORT_SETTINGS, buildWipeTowerPatchSettings, buildWipeTowerPlacementMetadataPayload,
-  buildWipeTowerPlacementRequest, resolveExportDevice,
+  buildWipeTowerPlacementRequest, completeAnycubicPurgeVolumes, exportProcessSettings, resolveExportDevice,
 } from "./slicer_3mf_support.ts";
 import { publishFile, write3mfDocument } from "./threemf_io.ts";
 
 const log = getLogger("utils.bambu_3mf_writer");
 
-const LAYER_HEIGHT_GRID_MM = 0.02;
-const MAX_LAYER_HEIGHT_NOZZLE_RATIO = 0.7;
 const COATING_Z_TOLERANCE_MM = 1e-7;
 const VALID_LAYER_CONFIG_FACES = new Set(["up", "down", "double"]);
 
@@ -197,69 +207,6 @@ export function materializeN3mfMeshViewArrays(
   return { vertices, faces };
 }
 
-/** Return a safe coarse height that ends exactly at the backing boundary. */
-export function resolveCompatibleBaseLayerHeightMm(options: {
-  baseHeightMm: number;
-  nozzleMm: number;
-  fineLayerHeightMm: number;
-  fixedFirstLayerHeightMm?: number;
-  minLayerHeightMm?: number | null;
-  maxLayerHeightMm?: number | null;
-}): number | null {
-  const baseHeight = options.baseHeightMm;
-  const nozzle = options.nozzleMm;
-  const fineLayerHeight = options.fineLayerHeightMm;
-  const fixedFirstLayerHeight = options.fixedFirstLayerHeightMm ?? 0.0;
-  if (![baseHeight, nozzle, fineLayerHeight, fixedFirstLayerHeight].every(Number.isFinite)) return null;
-  if (
-    baseHeight <= 0 || nozzle <= 0 || fineLayerHeight < 0 || fixedFirstLayerHeight < 0 ||
-    fixedFirstLayerHeight >= baseHeight
-  ) {
-    return null;
-  }
-
-  const baseTicks = pyRoundInt(baseHeight / LAYER_HEIGHT_GRID_MM);
-  const fixedFirstLayerTicks = pyRoundInt(fixedFirstLayerHeight / LAYER_HEIGHT_GRID_MM);
-  if (baseTicks <= 0) return null;
-  if (Math.abs(baseHeight - baseTicks * LAYER_HEIGHT_GRID_MM) > 1e-9) return null;
-  if (Math.abs(fixedFirstLayerHeight - fixedFirstLayerTicks * LAYER_HEIGHT_GRID_MM) > 1e-9) return null;
-
-  const adjustableTicks = baseTicks - fixedFirstLayerTicks;
-  const minimumAdjustableLayers = fixedFirstLayerTicks ? 1 : 2;
-
-  let lowerBound = fineLayerHeight;
-  if (options.minLayerHeightMm != null) {
-    const minimum = options.minLayerHeightMm;
-    if (!Number.isFinite(minimum) || minimum <= 0) return null;
-    lowerBound = pyMax(lowerBound, minimum - 1e-9);
-  }
-  let upperBound = nozzle * MAX_LAYER_HEIGHT_NOZZLE_RATIO;
-  if (options.maxLayerHeightMm != null) {
-    const maximum = options.maxLayerHeightMm;
-    if (!Number.isFinite(maximum) || maximum <= 0) return null;
-    upperBound = pyMin(upperBound, maximum);
-  }
-  if (upperBound <= fineLayerHeight) return null;
-
-  const nominalTicks = nozzle * 0.5 / LAYER_HEIGHT_GRID_MM;
-  let selectedTicks: number | null = null;
-  let selectedDistance = Infinity;
-  const last = Math.floor(adjustableTicks / minimumAdjustableLayers);
-  for (let ticks = 1; ticks <= last; ticks += 1) {
-    if (adjustableTicks % ticks) continue;
-    const candidate = ticks * LAYER_HEIGHT_GRID_MM;
-    if (candidate <= fineLayerHeight + 1e-9) continue;
-    if (candidate < lowerBound - 1e-9 || candidate > upperBound + 1e-9) continue;
-    // Equal distances keep the smaller number of ticks.
-    const distance = Math.abs(ticks - nominalTicks);
-    if (selectedTicks === null || distance < selectedDistance) {
-      selectedTicks = ticks;
-      selectedDistance = distance;
-    }
-  }
-  return selectedTicks === null ? null : selectedTicks * LAYER_HEIGHT_GRID_MM;
-}
-
 export interface LayerConfigRangesOptions {
   baseHeightMm: number;
   colorHeightMm: number;
@@ -275,6 +222,8 @@ export interface LayerConfigRangesOptions {
   backingInfillDensityPercent?: number;
   solidDepthMm?: number | null;
   coatingLayerRanges?: readonly LayerHeightRange[];
+  /** Heights above the backing's bottom at which a coarse layer must end. */
+  backingPlanesMm?: readonly number[];
 }
 
 /** Calculate object-height process overrides without choosing XML fields. */
@@ -283,7 +232,7 @@ export function buildLayerConfigRangesData(options: LayerConfigRangesOptions): J
     baseHeightMm: baseHeight, colorHeightMm: colorHeight, nozzleMm: nozzle,
     fineLayerHeightMm: fineLayerHeight = 0.08, objectId = 1,
     enableBaseLayerHeightModifier = true, backingInfillDensityPercent = 100,
-    coatingLayerRanges = [],
+    coatingLayerRanges = [], backingPlanesMm = [],
   } = options;
   const initialLayerHeight = options.initialLayerHeightMm ?? null;
   const solidDepthMm = options.solidDepthMm ?? null;
@@ -294,6 +243,7 @@ export function buildLayerConfigRangesData(options: LayerConfigRangesOptions): J
   if (!VALID_LAYER_CONFIG_FACES.has(face)) return null;
 
   const overrides: LayerOverride[] = [];
+  let coarse: number | null = null;
   if (baseHeight > 0 && enableBaseLayerHeightModifier && face !== "double") {
     const coarseMinZ = face === "up" ? 0.0 : colorHeight;
     const coarseMaxZ = coarseMinZ + baseHeight;
@@ -303,11 +253,12 @@ export function buildLayerConfigRangesData(options: LayerConfigRangesOptions): J
       const firstLayerOverlap = hasValidInitialLayer
         ? pyMax(0.0, pyMin(initialLayerHeight, coarseMaxZ) - coarseMinZ)
         : 0.0;
-      const coarse = resolveCompatibleBaseLayerHeightMm({
+      coarse = compatibleBackingLayerHeightMm({
         baseHeightMm: baseHeight,
         nozzleMm: nozzle,
         fineLayerHeightMm: fineLayerHeight,
         fixedFirstLayerHeightMm: firstLayerOverlap,
+        backingPlanesMm,
         minLayerHeightMm: options.minLayerHeightMm,
         maxLayerHeightMm: options.maxLayerHeightMm,
       });
@@ -321,9 +272,22 @@ export function buildLayerConfigRangesData(options: LayerConfigRangesOptions): J
     baseHeightMm: baseHeight, face, solidDepthMm,
   });
   if (effectiveDensity < 100) {
-    for (const [minZ, maxZ] of getViewingSurfaceSolidZRanges({
+    for (let [minZ, maxZ] of getViewingSurfaceSolidZRanges({
       baseHeightMm: baseHeight, colorHeightMm: colorHeight, face, solidDepthMm,
     })) {
+      // Protect the complete layer intersecting the density boundary. Changing process
+      // settings mid-layer can also shift the optical stack.
+      const step = coarse || fineLayerHeight;
+      if (face === "up" && initialLayerHeight !== null) {
+        if (minZ < initialLayerHeight) {
+          minZ = 0.0;
+        } else if (step > 0) {
+          minZ = pyRound(initialLayerHeight + Math.floor((minZ - initialLayerHeight) / step + 1e-8) * step, 9);
+        }
+      } else if (face === "down" && fineLayerHeight > 0) {
+        const steps = Math.ceil((maxZ - colorHeight) / step - 1e-8);
+        maxZ = pyMin(colorHeight + baseHeight, pyRound(colorHeight + steps * step, 9));
+      }
       overrides.push([minZ, maxZ, { infill_density_percent: 100 }]);
     }
   }
@@ -404,7 +368,7 @@ export async function loadExportProjectSettings(
   slicer = "BambuStudio",
   nozzleSize: string | number | null = null,
   deviceProfileId: string | null = null,
-  options: { custom3mfTemplateId?: string | null } = {},
+  options: { custom3mfTemplateId?: string | null; prepareMaterials?: boolean } = {},
 ): Promise<JsonObject> {
   await loadFatcat();
   let selectedNozzleSize = nozzleSize;
@@ -435,7 +399,7 @@ export async function loadExportProjectSettings(
       throw new ValueError("Fat Cat source has no hardware facts for template validation");
     }
     validateTemplateHardware(template, expected, sourceSlicer, normalizeSlicerSoftwareId(slicer));
-    return prepareTemplateForExport(template, { target });
+    return options.prepareMaterials ?? true ? prepareTemplateForExport(template, { target }) : template;
   }
   return parseBuiltinSettings(composeBuiltinProjectSettings(
     buildBuiltinProjectSettingsRequest({}, [DEFAULT_MATERIAL], { target }),
@@ -463,9 +427,20 @@ export interface CoatingRegions {
   readonly topIntervalsMm: readonly (readonly [number, number])[];
 }
 
-interface CoatingLayerPlan {
+/** One stepped-roof coating endpoint that cannot align within nozzle limits. */
+export interface CoatingAlignmentConflict {
+  readonly roofStartZMm: number;
+  readonly targetEndZMm: number;
+  readonly scheduledEndZMm: number;
+  readonly deviationMm: number;
+}
+
+export interface CoatingLayerPlan {
   readonly ranges: readonly LayerHeightRange[];
   readonly finestLayerHeightMm: number;
+  readonly conflicts: readonly CoatingAlignmentConflict[];
+  readonly recommendedThicknessesMm: readonly number[];
+  readonly requestedThicknessMm: number;
 }
 
 /** `np.round(value, 7)`. */
@@ -524,26 +499,59 @@ export function fitCoatingLayerHeight(
   return height >= minimum - tolerance ? height : null;
 }
 
+/** Prefer a single build-plate coating layer when thicker than main and printable. */
+export function fitBottomCoatingLayerHeight(
+  thickness: number, minimum: number, maximum: number, main: number,
+): number | null {
+  const tolerance = COATING_Z_TOLERANCE_MM;
+  if (thickness > main + tolerance && minimum - tolerance <= thickness && thickness <= maximum + tolerance) {
+    return pyRound(thickness, 9);
+  }
+  return fitCoatingLayerHeight(thickness, minimum, maximum, main);
+}
+
+/** Return ordered slicer Z boundaries across [origin, topEnd]. */
+export function scheduledTopBoundaries(
+  origin: number, topEnd: number, ranges: readonly LayerHeightRange[], main: number,
+): number[] {
+  const tolerance = COATING_Z_TOLERANCE_MM;
+  const boundaries = [pyRound(origin, 7)];
+  let z = origin;
+  while (z < topEnd - tolerance) {
+    const sample = z + tolerance;
+    const step = ranges.find(([low, high]) => low <= sample && sample < high)?.[2] ?? main;
+    if (step <= tolerance) break;
+    z = pyRound(z + step, 7);
+    boundaries.push(z);
+  }
+  return boundaries;
+}
+
+type Interval = readonly [start: number, end: number];
+
 export function planTopCoatingRanges(
-  intervals: readonly (readonly [number, number])[],
+  intervals: readonly Interval[],
   options: { main: number; minimum: number; maximum: number; topLayer: number },
-): LayerHeightRange[] {
-  if (intervals.length === 0) return [];
+): { ranges: LayerHeightRange[]; conflicts: CoatingAlignmentConflict[] } {
+  if (intervals.length === 0) return { ranges: [], conflicts: [] };
   const { main, minimum, maximum, topLayer } = options;
   const origin = intervals[0]![0];
   const [topStart, topEnd] = intervals.at(-1)!;
   const tolerance = COATING_Z_TOLERANCE_MM;
   const ranges: LayerHeightRange[] = [];
-  for (const [, end] of intervals.slice(0, -1)) {
+  const unaligned: Interval[] = [];
+  for (const [roofStart, end] of intervals.slice(0, -1)) {
     if (end >= topStart - tolerance) break;
     // Each film starts on an authored body plane. Split the body layer containing the
     // film's end and resume the original grid immediately.
     const layerIndex = Math.floor((end - origin + tolerance) / main);
     const lower = pyRound(origin + layerIndex * main, 7);
     const upper = pyRound(lower + main, 7);
+    if (Math.abs(end - lower) <= tolerance || Math.abs(upper - end) <= tolerance) continue;
     const before = fitCoatingLayerHeight(end - lower, minimum, maximum, main);
     const after = fitCoatingLayerHeight(upper - end, minimum, maximum, main);
     if (before !== null && after !== null) ranges.push([lower, end, before], [end, upper, after]);
+    else unaligned.push([roofStart, end]);
   }
 
   // Above the last body plane, only film endpoints determine the divisions. A pair of
@@ -551,17 +559,109 @@ export function planTopCoatingRanges(
   // through that roof and preserve the highest endpoint.
   let start = topStart;
   let remainingLayer = topLayer;
-  for (const [, end] of intervals.slice(0, -1)) {
+  for (const [roofStart, end] of intervals.slice(0, -1)) {
+    if (end <= topStart + tolerance || end >= topEnd - tolerance) continue;
+    if (Math.abs(end - start) <= tolerance) continue;
     const height = fitCoatingLayerHeight(end - start, minimum, maximum, topLayer);
     const tail = fitCoatingLayerHeight(topEnd - end, minimum, maximum, topLayer);
     if (height !== null && tail !== null) {
       ranges.push([start, end, height]);
       start = end;
       remainingLayer = tail;
+    } else {
+      unaligned.push([roofStart, end]);
     }
   }
   ranges.push([start, topEnd, remainingLayer]);
-  return ranges;
+  if (unaligned.length === 0) return { ranges, conflicts: [] };
+
+  const boundaries = scheduledTopBoundaries(origin, topEnd, ranges, main);
+  const conflicts = unaligned.map(([roofStart, targetEnd]) => {
+    let scheduledEnd = boundaries.at(-1)!;
+    for (let index = 0; index + 1 < boundaries.length; index += 1) {
+      const low = boundaries[index]!;
+      const high = boundaries[index + 1]!;
+      if (low - tolerance <= targetEnd && targetEnd <= high + tolerance) {
+        scheduledEnd = targetEnd >= (low + high) / 2.0 - tolerance ? high : low;
+        break;
+      }
+    }
+    return {
+      roofStartZMm: pyRound(roofStart, 7),
+      targetEndZMm: pyRound(targetEnd, 7),
+      scheduledEndZMm: pyRound(scheduledEnd, 7),
+      deviationMm: pyRound(scheduledEnd - targetEnd, 7),
+    };
+  });
+  return { ranges, conflicts };
+}
+
+/** Return grid coating thicknesses that align every stepped roof exactly, the nearest first. */
+export function recommendExactCoatingThicknesses(
+  intervals: readonly Interval[],
+  options: { requestedThickness: number; main: number; minimum: number; maximum: number },
+): number[] {
+  const { requestedThickness, main, minimum, maximum } = options;
+  const exact: number[] = [];
+  const last = pyRoundInt(MAX_COATING_HEIGHT_MM / COATING_HEIGHT_STEP_MM);
+  for (let tick = pyRoundInt(MIN_COATING_HEIGHT_MM / COATING_HEIGHT_STEP_MM); tick <= last; tick += 1) {
+    const candidate = pyRound(tick * COATING_HEIGHT_STEP_MM, 7);
+    const topLayer = fitCoatingLayerHeight(candidate, minimum, maximum, main);
+    if (topLayer === null) continue;
+    const { conflicts } = planTopCoatingRanges(
+      intervals.map(([start]) => [start, pyRound(start + candidate, 7)] as const),
+      { main, minimum, maximum, topLayer },
+    );
+    if (conflicts.length === 0) exact.push(candidate);
+  }
+  const distance = (value: number): number => pyRound(Math.abs(value - requestedThickness), 7);
+  return exact.sort((a, b) => distance(a) - distance(b) || a - b);
+}
+
+/** The settings that hold process fields: `project`, or the print settings of a Prusa project. */
+function nativePrintSettings(project: JsonObject, slicerId: string): JsonObject {
+  return slicerId === "PrusaSlicer" && pyBool(pyGet(project, "config_containers"))
+    ? project["config_containers"][0]["configuration"]["print_settings"]
+    : project;
+}
+
+function setFirstLayerHeight(project: JsonObject, settings: JsonObject, height: number, slicerId: string): void {
+  const key = processSettingAliases(slicerId)["initial_layer_height"] ?? "initial_layer_height";
+  const value = settings !== project ? { is_percent: false, value: pyFloat(height) } : formatGeneral(height);
+  setProcessSetting(settings, key, value, slicerId);
+}
+
+/**
+ * Keep this project's layer lookup minimum compatible with its authored planes. Changes `settings`.
+ *
+ * Bambu/Orca use half the project minimum as their layer-range lookup offset. If it is larger than
+ * a layer, that lookup can skip the layer.
+ */
+function allowAuthoredLayerHeight(settings: JsonObject, height: number, layout: ProjectLayout, slicerId: string): void {
+  const minima: unknown = pyGet(settings, "min_layer_height");
+  let minimumChanged = false;
+  if (Array.isArray(minima)) {
+    minima.forEach((value: unknown, index) => {
+      try {
+        const number = pyFloatValue(value);
+        if (0 < number && number <= height) return;
+      } catch (error) {
+        // Preserve unknown template values for the native reader.
+        if (error instanceof PyTypeError || error instanceof ValueError) return;
+        throw error;
+      }
+      minima[index] = formatGeneral(height);
+      minimumChanged = true;
+    });
+  } else if (typeof minima === "boolean" || isPyNumber(minima)) {
+    const keep = pyBool(minima) && !(height < Number(minima));
+    minimumChanged = !keep && Number(minima) !== height;
+    settings["min_layer_height"] = keep ? minima : pyFloat(height);
+  } else if (minima === null && (slicerId === "BambuStudio" || slicerId === "OrcaSlicer")) {
+    settings["min_layer_height"] = (pyGetItem(layout, "nozzle_diameters") as JsonValue[])
+      .map(() => formatGeneral(height));
+  }
+  if (minimumChanged || slicerId !== "AnycubicSlicerNext") registerMachineLayerMinimum(settings, { slicerId });
 }
 
 /** Author a native layer schedule while keeping the requested film geometry. Changes `project`. */
@@ -576,7 +676,9 @@ export function alignProjectCoatingLayers(
   const thickness = coating.thicknessMm;
   const nativeMaximum = optionalNumber(pyGetItem(layout, "max_layer_height"));
   const maxHeight = pyMin(nozzleMm * MAX_LAYER_HEIGHT_NOZZLE_RATIO, nativeMaximum || Infinity);
-  const minimum = pyMin(0.04, main, optionalNumber(pyGetItem(layout, "min_layer_height")) || 0.04);
+  const minimum = pyMin(
+    MIN_COATING_HEIGHT_MM, main, optionalNumber(pyGetItem(layout, "min_layer_height")) || MIN_COATING_HEIGHT_MM,
+  );
   const layerHeight = fitCoatingLayerHeight(thickness, minimum, maxHeight, main);
   if (layerHeight === null) {
     throw new CoatingLayerHeightError(
@@ -585,52 +687,48 @@ export function alignProjectCoatingLayers(
     );
   }
 
-  let nativeSettings = project;
-  if (slicerId === "PrusaSlicer" && pyBool(pyGet(project, "config_containers"))) {
-    nativeSettings = project["config_containers"][0]["configuration"]["print_settings"];
-  }
-  const ranges = planTopCoatingRanges(coating.topIntervalsMm, {
+  const nativeSettings = nativePrintSettings(project, slicerId);
+  const { ranges, conflicts } = planTopCoatingRanges(coating.topIntervalsMm, {
     main, minimum, maximum: maxHeight, topLayer: layerHeight,
   });
+  const recommended = conflicts.length === 0 ? [] : recommendExactCoatingThicknesses(coating.topIntervalsMm, {
+    requestedThickness: thickness, main, minimum, maximum: maxHeight,
+  });
+  if (conflicts.length > 0) {
+    log.warning("Stepped top coating has unaligned local roof endpoints within nozzle layer limits", {
+      event: "coating_stepped_roof_alignment_conflict",
+      requested_thickness_mm: thickness,
+      main_layer_height_mm: main,
+      min_layer_height_mm: minimum,
+      max_layer_height_mm: maxHeight,
+      nozzle_mm: nozzleMm,
+      conflicts: conflicts.map((conflict) => ({
+        roof_start_z_mm: conflict.roofStartZMm,
+        target_end_z_mm: conflict.targetEndZMm,
+        scheduled_end_z_mm: conflict.scheduledEndZMm,
+        deviation_mm: conflict.deviationMm,
+      })),
+      recommended_thicknesses_mm: recommended,
+    });
+  }
+  let bottomLayerHeight = layerHeight;
   if (coating.onBuildPlate) {
-    const firstKey = processSettingAliases(slicerId)["initial_layer_height"] ?? "initial_layer_height";
-    nativeSettings[firstKey] = nativeSettings !== project
-      ? { is_percent: false, value: pyFloat(layerHeight) }
-      : formatGeneral(layerHeight);
+    bottomLayerHeight = fitBottomCoatingLayerHeight(thickness, minimum, maxHeight, main) || layerHeight;
+    setFirstLayerHeight(project, nativeSettings, bottomLayerHeight, slicerId);
     // The project already fixes the first film layer. Only subsequent non-default layers
     // in that same film need an object range.
-    if (thickness > layerHeight + COATING_Z_TOLERANCE_MM && !isClose(layerHeight, main)) {
-      ranges.unshift([0.0, thickness, layerHeight]);
+    if (thickness > bottomLayerHeight + COATING_Z_TOLERANCE_MM && !isClose(bottomLayerHeight, main)) {
+      ranges.unshift([0.0, thickness, bottomLayerHeight]);
     }
   }
 
   const rangeMinimum = ranges.length > 0 ? pyMin(ranges[0]![2], ...ranges.slice(1).map((range) => range[2])) : main;
-  if (rangeMinimum < main) {
-    // Bambu/Orca use half the project minimum as their layer-range lookup offset. If it is
-    // larger than the film layer, that lookup can skip the entire film. Opt into the
-    // requested minimum in this project only.
-    const nativeMinima: unknown = pyGet(nativeSettings, "min_layer_height");
-    if (Array.isArray(nativeMinima)) {
-      nativeSettings["min_layer_height"] = nativeMinima.map((value: unknown) => {
-        try {
-          const number = pyFloatValue(value);
-          return 0 < number && number <= rangeMinimum ? value : formatGeneral(rangeMinimum);
-        } catch (error) {
-          // Preserve unknown template values for the native reader.
-          if (error instanceof PyTypeError || error instanceof ValueError) return value;
-          throw error;
-        }
-      });
-    } else if (typeof nativeMinima === "boolean" || isPyNumber(nativeMinima)) {
-      const keep = pyBool(nativeMinima) && !(rangeMinimum < Number(nativeMinima));
-      nativeSettings["min_layer_height"] = keep ? nativeMinima : pyFloat(rangeMinimum);
-    } else if (nativeMinima === null && (slicerId === "BambuStudio" || slicerId === "OrcaSlicer")) {
-      nativeSettings["min_layer_height"] = (pyGetItem(layout, "nozzle_diameters") as JsonValue[])
-        .map(() => formatGeneral(rangeMinimum));
-    }
-  }
-  const finest = coating.onBuildPlate ? pyMin(rangeMinimum, layerHeight) : rangeMinimum;
-  return { ranges, finestLayerHeightMm: finest };
+  const finest = coating.onBuildPlate ? pyMin(rangeMinimum, bottomLayerHeight) : rangeMinimum;
+  if (finest < main) allowAuthoredLayerHeight(nativeSettings, finest, layout, slicerId);
+  return {
+    ranges, finestLayerHeightMm: finest, conflicts, recommendedThicknessesMm: recommended,
+    requestedThicknessMm: thickness,
+  };
 }
 
 /** The preview colors and source slots of the whole project. */
@@ -663,24 +761,34 @@ export interface Slicer3MFWriterOptions {
   nativeFilamentProfiles?: ReadonlyMap<string, string> | null;
   externalSpoolMaterial?: string | null;
   coatingRegions?: CoatingRegions | null;
+  /** Heights above the backing's bottom at which a coarse layer must end. */
+  backingPlanesMm?: readonly number[];
+  /** The creation day in the metadata, as `YYYY-MM-DD`; the default is today (UTC). */
+  metadataDate?: string | null;
+  /** The title in the metadata; the default is the stem of `outputPath`. */
+  metadataTitle?: string | null;
+  /** The archives for the material list of a planar project. A relief has no list. */
+  selectedMaterials?: readonly ListedMaterial[] | null;
   /** Where to store the archive; the default is a new temporary path. */
   storagePath?: string;
   /** `uuid.uuid4`, replaceable for reproducible tests. */
   uuid4?: () => string;
 }
 
-let previewPlaceholderPng: Uint8Array | null = null;
-
-/** A valid 2x2 opaque grey PNG for plate previews that are not rendered. */
-function buildPreviewPlaceholderPngBytes(): Uint8Array {
-  if (previewPlaceholderPng === null) {
-    const image: PillowImage = {
-      mode: "RGBA", width: 2, height: 2, info: {},
-      data: Uint8Array.from({ length: 16 }, (_, index) => (index % 4 === 3 ? 255 : 128)),
-    };
-    previewPlaceholderPng = encodePng(image, { optimize: true });
+/**
+ * Set `wall_loops` to 0 for these volumes: solid infill owns the optical layers. A perimeter around each
+ * ink pixel introduces sub-nozzle Arachne return strokes. Changes `modelMetadata`.
+ */
+function removeVolumeWalls(modelMetadata: JsonObject, volumeIds: ReadonlySet<string>): void {
+  const part = (modelMetadata["parts"] as JsonObject[])
+    .find((item) => (item["path"] as string).replace(/^\/+/, "") === "Metadata/model_settings.config")!;
+  const root = parseXml(part["content"]);
+  for (const volume of root.descendants()) {
+    if (volume.tag === "part" && volumeIds.has(volume.get("id") ?? "")) {
+      volume.children.push(new XmlElement("metadata", new Map([["key", "wall_loops"], ["value", "0"]])));
+    }
   }
-  return previewPlaceholderPng;
+  part["content"] = xmlToString(root);
 }
 
 const withoutTemplateMetadata = (template: JsonObject): JsonObject => Object.fromEntries(
@@ -708,6 +816,11 @@ export class Slicer3MFWriter {
   readonly requestedBackingInfillDensityPercent: number;
   readonly effectiveBackingInfillDensityPercent: number;
   readonly coatingRegions: CoatingRegions | null;
+  readonly backingPlanesMm: readonly number[];
+  readonly metadataDate: string | null;
+  readonly metadataTitle: string | null;
+  readonly selectedMaterials: readonly ListedMaterial[] | null;
+  coatingLayerPlan: CoatingLayerPlan | null = null;
   readonly externalSpoolMaterial: string | null;
   readonly preserveTemplateFilamentSlots: boolean | null;
   coverBundle: CoverPngBundle | null = null;
@@ -742,10 +855,6 @@ export class Slicer3MFWriter {
     this.colorMode = options.colorMode ?? "4-Color";
     this.printerId = options.printerId ?? "bambu-h2d";
     this.slicer = normalizeSlicerSoftwareId(options.slicer ?? "BambuStudio");
-    const defaults: Record<string, unknown> = { ...DEFAULT_EXPORT_SETTINGS };
-    if (this.slicer === "PrusaSlicer") defaults["brim_type"] = "outer_only";
-    const aliases = processSettingAliases(this.slicer);
-    let settings: Record<string, unknown> = mergeLuminaProcessSettings(defaults, options.settings, { aliases });
     this.materialTypes = new Map(options.materialTypes ?? []);
     this.externalSpoolMaterial = options.externalSpoolMaterial ?? null;
     this.nativeFilamentProfiles = new Map(options.nativeFilamentProfiles ?? []);
@@ -761,42 +870,25 @@ export class Slicer3MFWriter {
     this.watermark = options.watermark ?? "LuminaStudio";
     this.enableRelief = options.enableRelief ?? false;
     this.coatingRegions = options.coatingRegions ?? null;
-    this.enableBaseLayerHeightModifier = (options.enableBaseLayerHeightModifier ?? true) && !this.enableRelief;
     this.enableWipeTowerAutoPlacement = options.enableWipeTowerAutoPlacement ?? true;
     this.baseHeightMm = options.baseHeightMm ?? 0.0;
     this.colorHeightMm = options.colorHeightMm ?? 0.0;
     const face = pyLower(pyStrip(options.faceOrientation ?? "down"));
     this.faceOrientation = VALID_LAYER_CONFIG_FACES.has(face) ? face : "down";
-    this.requestedBackingInfillDensityPercent =
-      normalizeBackingInfillDensityPercent(options.backingInfillDensityPercent ?? 100);
-    if (this.enableRelief && this.requestedBackingInfillDensityPercent < 100) {
-      throw new ValueError("Sparse backing infill is not supported for variable-height relief exports.");
-    }
-    this.effectiveBackingInfillDensityPercent = resolveEffectiveBackingInfillDensityPercent(
-      this.requestedBackingInfillDensityPercent,
-      { baseHeightMm: this.baseHeightMm, face: this.faceOrientation },
+    const backing = resolveBackingProcess(
+      options.backingInfillDensityPercent ?? 100, this.baseHeightMm, this.faceOrientation,
+      { relief: this.enableRelief, layerModifier: options.enableBaseLayerHeightModifier ?? true },
     );
-    // The dedicated backing-density parameter owns this geometry setting.
-    settings = mergeLuminaProcessSettings(
-      settings, { sparse_infill_density: `${this.effectiveBackingInfillDensityPercent}%` }, { aliases },
+    this.enableBaseLayerHeightModifier = backing.layerModifier;
+    this.requestedBackingInfillDensityPercent = backing.requestedDensity;
+    this.effectiveBackingInfillDensityPercent = backing.density;
+    this.settings = exportProcessSettings(
+      this.slicer, DEFAULT_EXPORT_SETTINGS, options.settings, this.effectiveBackingInfillDensityPercent,
     );
-    if (this.effectiveBackingInfillDensityPercent < 100) {
-      // A zero-layer top shell leaves the non-viewing face as exposed sparse infill even
-      // when the template carries a thickness value. Keep the template thickness contract
-      // and require one top skin.
-      const topField = aliases["top_shell_layers"] ?? "top_shell_layers";
-      const topValues = new Set<string>();
-      for (const [key, value] of Object.entries(settings)) {
-        const field = Object.prototype.hasOwnProperty.call(aliases, key) ? aliases[key] : key;
-        if (field === topField && value !== null && value !== undefined) topValues.add(pyStr(value));
-      }
-      // Keep conflicting explicit aliases intact for SDK validation.
-      if (topValues.size <= 1) {
-        const topLayers = Math.max(1, pyIntNumber([...topValues][0] ?? "0"));
-        settings = mergeLuminaProcessSettings(settings, { top_shell_layers: String(topLayers) }, { aliases });
-      }
-    }
-    this.settings = settings;
+    this.backingPlanesMm = options.backingPlanesMm ?? [];
+    this.metadataDate = options.metadataDate ?? null;
+    this.metadataTitle = options.metadataTitle ?? null;
+    this.selectedMaterials = this.enableRelief ? null : options.selectedMaterials ?? null;
     this.coverSource = options.coverSource ?? null;
     this.preserveTemplateFilamentSlots = options.preserveTemplateFilamentSlots ?? null;
     this.storagePath = options.storagePath;
@@ -809,14 +901,7 @@ export class Slicer3MFWriter {
   private resolveCustomTemplateBuildPlate(): void {
     const template = this.customTemplate;
     if (template === null || this.buildPlateId !== null) return;
-    const target = this.selectMetadataTarget();
-    this.templateBuildPlate = resolveTemplateBuildPlate({
-      slicerId: target.slicerId,
-      defaultBuildPlateUid: target.buildPlateUid,
-      modelPlateValue: pyGet(template, "_lumina_template_plate_value"),
-      sidecarBedValue: pyGet(template, "_lumina_template_sidecar_bed"),
-      projectBedValue: pyGetItem(readProjectLayout(template, { slicerId: this.slicer }), "bed_type"),
-    });
+    this.templateBuildPlate = importedTemplateBuildPlate(template, this.selectMetadataTarget());
   }
 
   /** Add a mesh object to the scene. */
@@ -930,8 +1015,9 @@ export class Slicer3MFWriter {
       );
     }
 
+    const [composeSettings] = stripNativePostComposeSettings(this.settings);
     const request = buildBuiltinProjectSettingsRequest(
-      buildLuminaProcessSettings(this.settings, {
+      buildLuminaProcessSettings(composeSettings, {
         nozzleSize: this.nozzleSize, slicerId: this.slicer, aliases: processSettingAliases(this.slicer),
       }),
       palette.map(([name, color]) => ({
@@ -970,15 +1056,26 @@ export class Slicer3MFWriter {
       const project = this.prepareExportProject(baseProject, projectRequest);
       const assemblyId = this.addGeometryLayout(builder, geometry.objectIds, project);
       const modelRequest = await this.buildExportModelRequest(target, assemblyId, geometry, palette, project);
-      const resources = await this.buildResourceBytes();
+      const resources = await this.buildResourceBytes(project, modelRequest);
       modelRequest["resource_roles"] = [...resources.keys()];
-      const modelMetadata = composeModelMetadata(project.settings, modelRequest);
+      const enamelIds = this.applyMeshProcessSettings(project.settings, geometry.objectIds);
+      const modelMetadata = this.composeModel(project, projectRequest, modelRequest);
+      completeNativeMetadata(modelMetadata, modelRequest, Object.fromEntries(resources), {
+        outputPath: this.outputPath, metadataDate: this.metadataDate, title: this.metadataTitle,
+      });
+      if (enamelIds.size > 0) removeVolumeWalls(modelMetadata, enamelIds);
+      if (project.coatingLayers !== null && project.coatingLayers.conflicts.length > 0) {
+        attachCoatingAlignmentMetadataPart(modelMetadata, pyJsonDumps(
+          buildCoatingAlignmentMetadataPayload(project.coatingLayers), { ensureAscii: false },
+        ));
+      }
       const rootModel: unknown = pyGet(modelMetadata, "root_model");
       if (rootModel === null || typeof rootModel !== "object" || Array.isArray(rootModel)) {
         throw new RuntimeError("Fat Cat C++ model composer returned no root model metadata");
       }
       applyRootModelMetadata(builder, rootModel as JsonObject);
       applyMetadataComponents(builder, modelMetadata, resources);
+      this.addMaterialList(builder, modelMetadata, palette, project.settings);
       storagePath = await this.writeDocument(builder);
     } finally {
       builder.dispose();
@@ -989,6 +1086,61 @@ export class Slicer3MFWriter {
       duration_ms: pyRound(performance.now() - started, 3),
     });
     return storagePath;
+  }
+
+  /** Apply the process needs that cloisonné meshes carry. Returns the volume IDs of optical enamel. */
+  private applyMeshProcessSettings(settings: JsonObject, objectIds: readonly number[]): Set<string> {
+    const enamelIds = new Set<string>();
+    const roles = this.objects.map(({ mesh }) => mesh.metadata["lumina_print_role"]);
+    const smallest = (key: string, setting: string, fallback: number): void => {
+      const values = this.objects.filter(({ mesh }) => key in mesh.metadata).map(({ mesh }) => pyFloatValue(mesh.metadata[key]));
+      if (values.length === 0) return;
+      const current = pyFloatValue(pyGet(settings, setting, fallback));
+      setProcessSetting(settings, setting, floatRepr(pyMin(current, ...values)), this.slicer);
+    };
+    if (this.slicer === "BambuStudio") {
+      roles.forEach((role, index) => { if (role === "optical_enamel") enamelIds.add(String(objectIds[index])); });
+      if (roles.some((role) => role === "empty_lineart_wire" || role === "custom_empty_wire" || role === "custom_flat_wire")) {
+        setProcessSetting(settings, "wall_generator", "classic", this.slicer);
+      }
+    }
+    if (enamelIds.size > 0) {
+      // Every optical layer is supported by the preceding layer. Bambu's floating-shell
+      // heuristic misclassifies sub-nozzle pigment islands.
+      setProcessSetting(settings, "detect_floating_vertical_shell", "0", this.slicer);
+      // Resolve the interfaces in dense structural artwork. Single-bead turns retain the
+      // native Arachne path simplification.
+      smallest("optical_slice_resolution_mm", "resolution", 0.012);
+    }
+    // Preserve sub-micron separations where the optical meshes request them.
+    smallest("optical_slice_closing_radius_mm", "slice_closing_radius", 0.049);
+    return enamelIds;
+  }
+
+  /** Compose the model metadata; explain a failure with the fields of the user template. */
+  private composeModel(project: SingleExportProject, projectRequest: JsonObject, modelRequest: JsonObject): JsonObject {
+    try {
+      return composeModelMetadata(project.settings, modelRequest);
+    } catch (error) {
+      if (this.customTemplate === null || !(error instanceof ValueError || error instanceof RuntimeError)) throw error;
+      throw templateProjectionError(this.customTemplate, projectRequest, error, "model_settings.config");
+    }
+  }
+
+  /** Add the optional material list. A failure only leaves it out. */
+  private addMaterialList(
+    builder: DocumentBuilder, modelMetadata: JsonObject, palette: MaterialPalette, settings: JsonObject,
+  ): void {
+    if (!this.selectedMaterials?.length) return;
+    try {
+      const payload = buildLuminaMaterialsV2Bytes(this.selectedMaterials, palette, settings);
+      if (!(modelMetadata["content_types"] as JsonObject[]).some((item) => item["extension"] === "json")) {
+        builder.addCustomContentType("json", "application/json");
+      }
+      builder.addCustomPart(`/${LUMINA_MATERIALS_PART_PATH}`, "application/json", payload);
+    } catch (error) {
+      log.warning(`Skipping optional Lumina material list: ${error instanceof Error ? error.message : String(error)}`, {});
+    }
   }
 
   /** Register one shared palette and copy the queued geometry into the writer. */
@@ -1021,10 +1173,22 @@ export class Slicer3MFWriter {
       "Fat Cat C++ project composer returned invalid project JSON",
     );
 
+    if (baseProject === null) {
+      // FatCat preserves these native preset fields outside its override contract.
+      alignNativeInitialLayerInfillWidth(finalProject, this.nozzleSize, this.slicer);
+      const [, nativePost] = stripNativePostComposeSettings(this.settings);
+      applyNativePostComposeSettings(finalProject, nativePost, this.slicer);
+    }
+    disableBambuMixedColorSublayer(finalProject, this.slicer);
+    completeAnycubicPurgeVolumes(finalProject, this.slicer);
+
     // Layout consumes the exact project produced by the one C++ compose call. The
     // placement result is then patched through Fat Cat's existing explicit tower-field
     // API instead of composing the whole project a second time.
     let layout = readProjectLayout(finalProject, { slicerId: this.slicer });
+    if (this.fitLayerHeights(finalProject, layout)) {
+      layout = readProjectLayout(finalProject, { slicerId: this.slicer });
+    }
     let coatingLayers: CoatingLayerPlan | null = null;
     if (this.coatingRegions !== null) {
       coatingLayers = alignProjectCoatingLayers(finalProject, layout, this.coatingRegions, {
@@ -1032,6 +1196,7 @@ export class Slicer3MFWriter {
       });
       layout = readProjectLayout(finalProject, { slicerId: this.slicer });
     }
+    this.coatingLayerPlan = coatingLayers;
     const effectiveSettings = pyGetItem(composition, "effective_settings") as JsonObject;
     const placement = this.getWipeTowerPlacement({
       effectiveSettings, projectLayout: layout, coatingLayerHeightMm: coatingLayers?.finestLayerHeightMm ?? null,
@@ -1039,7 +1204,9 @@ export class Slicer3MFWriter {
     // Patching tower fields preserves the bed and layer facts reused below.
     const towerChanges = this.enableWipeTowerAutoPlacement ? buildWipeTowerPatchSettings(placement) : {};
     if (Object.keys(towerChanges).length > 0) {
-      finalProject = patchWipeTower(finalProject, towerChanges, pyGetItem(composition, "wipe_tower_dialect"));
+      finalProject = patchWipeTower(finalProject, towerChanges, pyGetItem(composition, "wipe_tower_dialect"), {
+        slicerId: this.slicer,
+      });
     }
     const properties: unknown = pyGet(composition, "build_item_properties");
     if (
@@ -1056,6 +1223,34 @@ export class Slicer3MFWriter {
       buildTranslation: this.getBuildItemTranslation(placement, layout),
       coatingLayers,
     };
+  }
+
+  /**
+   * Check the optical layer height against the nozzle, reset a first layer above the limit, and lower
+   * the machine minimum to the used layers. Returns whether `project` was changed.
+   */
+  private fitLayerHeights(project: JsonObject, layout: ProjectLayout): boolean {
+    const fine = toNumber(pyGetItem(layout, "layer_height"));
+    const first = optionalNumber(pyGetItem(layout, "initial_layer_height"));
+    const machineMinimum = optionalNumber(pyGetItem(layout, "min_layer_height"));
+    const maximum = pyMin(
+      pyFloatValue(this.nozzleSize) * MAX_LAYER_HEIGHT_NOZZLE_RATIO,
+      optionalNumber(pyGetItem(layout, "max_layer_height")) || Infinity,
+    );
+    if (fine > maximum + 1e-8) {
+      const [value, limit] = [formatGeneral(fine), formatGeneral(maximum)];
+      throw new ValueError(
+        `光学层高 ${value} mm 超过当前喷嘴上限 ${limit} mm。 / ` +
+          `Optical layer height ${value} mm exceeds the selected nozzle limit of ${limit} mm.`,
+      );
+    }
+    const resetFirst = first !== null && first > maximum + 1e-8;
+    const minimum = first && first > 0 ? pyMin(fine, first) : fine;
+    const lowerMinimum = machineMinimum !== null && minimum < machineMinimum;
+    const settings = nativePrintSettings(project, this.slicer);
+    if (resetFirst) setFirstLayerHeight(project, settings, fine, this.slicer);
+    if (lowerMinimum) allowAuthoredLayerHeight(settings, minimum, layout, this.slicer);
+    return resetFirst || lowerMinimum;
   }
 
   /** Create the FatCat-selected core or Production assembly. */
@@ -1110,6 +1305,9 @@ export class Slicer3MFWriter {
       bedType: pyStr(pyGetItem(defaults, "plate_value")),
     });
     request["active_material_count"] = palette.length;
+    request["transform"] = [1, 0, 0, 0, 1, 0, 0, 0, 1, ...project.buildTranslation.map(pyFloat)];
+    request["offset_mm"] = [0, 0, 0];
+    applyP3cHotendMapping(request, project.settings);
     if (this.externalSpoolMaterial !== null) {
       request["plate"]["filament_maps"] = externalSpoolFilamentMap(
         this.externalSpoolMaterial,
@@ -1166,6 +1364,7 @@ export class Slicer3MFWriter {
         objectId: 1,
         enableBaseLayerHeightModifier: this.enableBaseLayerHeightModifier,
         backingInfillDensityPercent: this.enableRelief ? 100 : this.effectiveBackingInfillDensityPercent,
+        backingPlanesMm: this.backingPlanesMm,
         coatingLayerRanges: coatingRanges,
       });
       if (ranges !== null) inputs["layer_config_ranges"] = ranges;
@@ -1174,22 +1373,49 @@ export class Slicer3MFWriter {
   }
 
   /** Build this scene's cover and preview resources. */
-  private async buildResourceBytes(): Promise<Map<string, Uint8Array>> {
+  private async buildResourceBytes(
+    project: SingleExportProject, modelRequest: JsonObject,
+  ): Promise<Map<string, Uint8Array>> {
     const cover = await this.ensureCoverBundle();
-    const placeholder = buildPreviewPlaceholderPngBytes();
+    const projection = this.renderPlatePreview(project, modelRequest);
+    const [topPreview, pickPreview] = projection ?? [buildEmptyPlatePreview(), buildEmptyPlatePreview()];
+    const useProjection = projection !== null && cover.isPlaceholder;
+    const plateMain = useProjection ? topPreview : cover.plateMain;
     const resources = new Map<string, Uint8Array>([
-      ["plate_main", cover.plateMain],
-      ["plate_no_light", cover.plateNoLight],
-      ["top_preview", placeholder],
-      ["pick_preview", placeholder],
+      ["plate_main", plateMain],
+      ["plate_no_light", useProjection ? topPreview : cover.plateNoLight],
+      ["top_preview", topPreview],
+      ["pick_preview", pickPreview],
       ["thumbnail_package", cover.thumbnail3mf],
       ["thumbnail_middle", cover.thumbnailMiddle],
       ["thumbnail_small", cover.thumbnailSmall],
     ]);
     if ("plate_small" in metadataResourceSpecs(this.slicer)) {
-      resources.set("plate_small", buildPlateSmallPreview(cover.plateMain));
+      resources.set("plate_small", buildPlateSmallPreview(plateMain));
     }
     return resources;
+  }
+
+  /** The top and picking images of the placed meshes, or null without a usable bed. */
+  private renderPlatePreview(
+    project: SingleExportProject, modelRequest: JsonObject,
+  ): [top: Uint8Array, pick: Uint8Array] | null {
+    let renderer: PlatePreviewRenderer;
+    try {
+      renderer = new PlatePreviewRenderer(
+        (pyGet(project.layout, "printable_area", []) as unknown[][]).map((point) => point.map(toNumber)),
+      );
+    } catch (error) {
+      // Unknown bed coordinates cannot support a truthful picking projection.
+      if (error instanceof ValueError) return null;
+      throw error;
+    }
+    const transform = (modelRequest["transform"] as unknown[]).map(toNumber);
+    const identifyId = pyIntNumber(modelRequest["identify_id"]);
+    for (const { mesh, colorRgb } of this.objects) {
+      renderer.addMesh(mesh.vertices, mesh.faces, colorRgb, identifyId, transform);
+    }
+    return renderer.pngBytes();
   }
 
   /** Write once while preserving geometry precision and topology. */
@@ -1384,6 +1610,152 @@ export class Slicer3MFWriter {
 
 export const BambuStudio3MFWriter = Slicer3MFWriter;
 
+export const ANYCUBIC_FINE_LAYER_NOTICE = "anycubic_save_copy_fine_layer_notice";
+export const COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE = "coating_stepped_roof_alignment_conflict";
+export const COATING_ALIGNMENT_METADATA_PATH = "Metadata/lumina_coating_alignment.json";
+
+const isMapping = (value: unknown): value is JsonObject =>
+  typeof value === "object" && value !== null && Object.getPrototypeOf(value) === Object.prototype;
+
+function formatCoatingMm(value: number, signed = false): string {
+  let rounded = pyRound(value, 4);
+  if (Math.abs(rounded) < 1e-9) rounded = 0.0;
+  const text = (digits: number): string => `${signed && rounded >= 0 ? "+" : ""}${formatFixed(rounded, digits)}`;
+  if (Math.abs(rounded - pyRound(rounded, 2)) < 1e-6) return text(2);
+  return text(4).replace(/0+$/, "").replace(/\.$/, "");
+}
+
+function buildCoatingAlignmentMetadataPayload(plan: CoatingLayerPlan): JsonObject {
+  return {
+    schema_version: 1,
+    warning_code: COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE,
+    requested_thickness_mm: pyFloat(pyRound(plan.requestedThicknessMm, 4)),
+    deviations_mm: [...new Set(plan.conflicts.map((conflict) => pyRound(conflict.deviationMm, 4)))].map(pyFloat),
+    recommended_thicknesses_mm: plan.recommendedThicknessesMm.map((value) => pyFloat(pyRound(value, 4))),
+    conflicts: plan.conflicts.map((conflict) => ({
+      roof_start_z_mm: pyFloat(conflict.roofStartZMm),
+      target_end_z_mm: pyFloat(conflict.targetEndZMm),
+      scheduled_end_z_mm: pyFloat(conflict.scheduledEndZMm),
+      deviation_mm: pyFloat(conflict.deviationMm),
+    })),
+  };
+}
+
+/** Add a JSON part with the coating conflicts. Changes `modelMetadata`. */
+export function attachCoatingAlignmentMetadataPart(modelMetadata: JsonObject, content: string): void {
+  (modelMetadata["parts"] ??= []).push({
+    path: `/${COATING_ALIGNMENT_METADATA_PATH}`, media_type: "application/json", content,
+  });
+  const contentTypes: unknown[] = (modelMetadata["content_types"] ??= []);
+  if (!contentTypes.some((item) => isMapping(item) && item["extension"] === "json")) {
+    contentTypes.push({ extension: "json", media_type: "application/json" });
+  }
+}
+
+function extractCoatingAlignmentEntries(raw: unknown): JsonObject[] {
+  if (!isMapping(raw)) return [];
+  if (Array.isArray(raw["entries"])) return raw["entries"].filter(isMapping);
+  return raw["warning_code"] === COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE || pyBool(raw["conflicts"]) ? [raw] : [];
+}
+
+/** Combine coating alignment conflict metadata across merged source 3MFs. */
+export function mergeCoatingAlignmentMetadataPayloads(payloads: Iterable<Uint8Array | string>): string | null {
+  const entries: JsonObject[] = [];
+  for (const payload of payloads) {
+    let parsed: unknown;
+    try {
+      parsed = pyJsonLoads(typeof payload === "string" ? payload : decodeUtf8(payload));
+    } catch (error) {
+      if (error instanceof UnicodeDecodeError || error instanceof ValueError) continue;
+      throw error;
+    }
+    entries.push(...extractCoatingAlignmentEntries(parsed)
+      .filter((entry) => formatCoatingAlignmentEntryWarning(entry) !== null));
+  }
+  if (entries.length === 0) return null;
+  return pyJsonDumps(entries.length === 1 ? entries[0] : {
+    schema_version: 1, warning_code: COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE, entries,
+  }, { ensureAscii: false });
+}
+
+/** `float(value)`, or null if it is not a finite number. */
+function finiteOrNull(value: unknown): number | null {
+  try {
+    const number = pyFloatValue(value);
+    return Number.isFinite(number) ? number : null;
+  } catch (error) {
+    if (error instanceof PyTypeError || error instanceof ValueError) return null;
+    throw error;
+  }
+}
+
+function formatCoatingAlignmentEntryWarning(entry: JsonObject): string | null {
+  const { conflicts, deviations_mm: rawDeviations, recommended_thicknesses_mm: rawRecommended } = entry;
+  const finite = (values: unknown[]): number[] => values.map(finiteOrNull).filter((value) => value !== null);
+  const deviations = Array.isArray(rawDeviations) ? finite(rawDeviations)
+    : Array.isArray(conflicts) ? finite(conflicts.filter(isMapping).map((item) => pyGet(item, "deviation_mm")))
+    : [];
+  if (deviations.length === 0 && !(Array.isArray(conflicts) && conflicts.length > 0)) return null;
+  const parts: string[] = [];
+  const target = finiteOrNull(pyGet(entry, "requested_thickness_mm"));
+  if (target !== null && target > 0) parts.push(`target=${formatCoatingMm(target)}`);
+  if (deviations.length > 0) {
+    parts.push(`deviation=${[...new Set(deviations.map((value) => formatCoatingMm(value, true)))].join(",")}`);
+  }
+  if (Array.isArray(rawRecommended)) {
+    const recommended = new Set(finite(rawRecommended).filter((value) => value > 0).map((value) => formatCoatingMm(value)));
+    if (recommended.size > 0) parts.push(`recommended=${[...recommended].slice(0, 2).join(",")}`);
+  }
+  return parts.length === 0
+    ? COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE
+    : `${COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE}:${parts.join(";")}`;
+}
+
+/** Read stepped-roof coating alignment warning codes from metadata JSON. */
+export function readCoatingAlignmentWarnings(payload: string | null): string[] {
+  if (!payload) return [];
+  let parsed: unknown;
+  try {
+    parsed = pyJsonLoads(payload);
+  } catch (error) {
+    if (error instanceof ValueError) return [];
+    throw error;
+  }
+  return [...new Set(
+    extractCoatingAlignmentEntries(parsed).map(formatCoatingAlignmentEntryWarning).filter((warning) => warning !== null),
+  )];
+}
+
+/** Format a human-readable bilingual notice from a coating alignment warning code. */
+export function formatCoatingAlignmentWarningMessage(warning: string): string {
+  const fields = new Map<string, string>();
+  const prefix = `${COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE}:`;
+  if (warning.startsWith(prefix)) {
+    for (const token of warning.slice(prefix.length).split(";")) {
+      const at = token.indexOf("=");
+      if (at > 0) fields.set(token.slice(0, at), token.slice(at + 1));
+    }
+  }
+  const lengths = (key: string): string =>
+    (fields.get(key) ?? "").split(",").filter((value) => value).map((value) => `${value} mm`).join(" / ");
+  const target = fields.get("target") ? `${fields.get("target")} mm` : "";
+  const deviation = lengths("deviation");
+  const recommended = lengths("recommended");
+  if (target && deviation) {
+    const [chinese, english] = recommended
+      ? [`建议改用 ${recommended} 以获得精确对齐。`, `Consider using ${recommended} for exact alignment.`]
+      : ["请调整镀层厚度或主层高以获得精确对齐。",
+        "Adjust the coating thickness or main layer height for exact alignment."];
+    return `文件已生成，但部分阶梯顶面镀层无法与切片层高精确对齐（目标厚度 ${target}，实际偏差 ${deviation}）。` +
+      `${chinese} / ` +
+      "The file is ready, but some stepped top-surface coating roofs cannot align exactly with slicer layers " +
+      `(target ${target}, actual deviation ${deviation}). ${english}`;
+  }
+  return "文件已生成，但部分阶梯顶面镀层无法与切片层高精确对齐。请调整镀层厚度或主层高。 / " +
+    "The file is ready, but some stepped top-surface coating roofs cannot align exactly with slicer layers. " +
+    "Adjust the coating thickness or main layer height.";
+}
+
 async function packageWarnings(source: ZipFile): Promise<string[]> {
   const common = templateImportParts("BambuStudio");
   const identity = detectTemplateSource(
@@ -1391,39 +1763,68 @@ async function packageWarnings(source: ZipFile): Promise<string[]> {
     await readOptionalText(source, pyGetItem(common, "slice_info")),
   );
   const slicer = (pyGetItem(identity, "source_slicer") as string | null) || "BambuStudio";
-  const text = await readOptionalText(
-    source, pyGetItem(templateImportParts(slicer), "wipe_tower_placement"),
-  );
-  return text === null ? [] : readPlacementWarnings(text);
+  const paths = templateImportParts(slicer);
+  const placement = await readOptionalText(source, pyGetItem(paths, "wipe_tower_placement"));
+  const warnings = placement === null ? [] : [...readPlacementWarnings(placement)];
+  if (slicer === "AnycubicSlicerNext") {
+    let settings: unknown = null;
+    try {
+      const text = await readOptionalText(source, pyGetItem(paths, "project_settings"));
+      if (text !== null) settings = pyJsonLoads(text);
+    } catch (error) {
+      if (!(error instanceof ValueError || error instanceof UnicodeDecodeError)) throw error;
+    }
+    if (isMapping(settings) && hasMachineLayerMinimum(settings, { slicerId: slicer })) {
+      warnings.push(ANYCUBIC_FINE_LAYER_NOTICE);
+    }
+  }
+  try {
+    warnings.push(...readCoatingAlignmentWarnings(await readOptionalText(source, COATING_ALIGNMENT_METADATA_PATH)));
+  } catch (error) {
+    if (!(error instanceof UnicodeDecodeError)) throw error;
+  }
+  return warnings;
 }
 
-/**
- * Read stable wipe-tower warning codes embedded in a generated 3MF, or in a ZIP of 3MFs.
- * Old files and files without warnings return an empty list.
- */
-export async function readWipeTowerPlacementWarnings(threemf: string | Blob): Promise<string[]> {
-  await loadFatcat();
+/** The value, or null for an error of an unreadable package. */
+async function orNullForBadPackage<T>(read: () => Promise<T>): Promise<T | null> {
   try {
-    const blob = typeof threemf === "string" ? await readFile(threemf) : threemf;
-    if (blob === null) return [];
-    const source = await openZipFile(blob);
-    const warnings = await packageWarnings(source);
-    // Independent plate downloads carry complete native 3MF projects. Surface warnings
-    // from each project through the same API contract.
-    for (const name of source.names) {
-      if (!name.toLowerCase().endsWith(".3mf")) continue;
-      warnings.push(...await packageWarnings(await openZipFile(new Blob([await source.read(name)]))));
-    }
-    return [...new Set(warnings)];
+    return await read();
   } catch (error) {
     if (
       error instanceof OSError || error instanceof BadZipFile || error instanceof KeyError ||
       error instanceof UnicodeDecodeError || error instanceof ValueError
     ) {
-      return [];
+      return null;
     }
     throw error;
   }
+}
+
+/** Collect download notices from a native project, including the independent plates in a ZIP. */
+export async function readExportWarnings(threemf: string | Blob): Promise<string[]> {
+  await loadFatcat();
+  const source = await orNullForBadPackage(async () => {
+    const blob = typeof threemf === "string" ? await readFile(threemf) : threemf;
+    return blob === null ? null : openZipFile(blob);
+  });
+  if (source === null) return [];
+  const warnings = await orNullForBadPackage(() => packageWarnings(source)) ?? [];
+  // Independent plate downloads carry complete native 3MF projects. Surface warnings
+  // from each project through the same API contract.
+  for (const name of source.names) {
+    if (!name.toLowerCase().endsWith(".3mf")) continue;
+    warnings.push(...await orNullForBadPackage(
+      async () => packageWarnings(await openZipFile(new Blob([await source.read(name)]))),
+    ) ?? []);
+  }
+  return [...new Set(warnings)];
+}
+
+/** Keep the placement-only contract for calibration and older callers. */
+export async function readWipeTowerPlacementWarnings(threemf: string | Blob): Promise<string[]> {
+  return (await readExportWarnings(threemf)).filter((code) =>
+    code !== ANYCUBIC_FINE_LAYER_NOTICE && !code.startsWith(COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE));
 }
 
 export interface ExportSceneOptions extends Omit<
@@ -1472,7 +1873,11 @@ export async function exportSceneWithSlicerMetadata(options: ExportSceneOptions)
         paletteIndexIsAuthoritative: Boolean(projectSlotNames?.length),
       })[0]);
     });
-    const { storagePath = newTempPath(".zip"), ...shared } = writerOptions;
+    const {
+      storagePath = newTempPath(".zip"), backingPlanesMm: _planes, selectedMaterials: _materials, ...shared
+    } = writerOptions;
+    const settings: Record<string, unknown> = { ...options.settings };
+    settings["initial_layer_height"] = settings["layer_height"] ?? DEFAULT_EXPORT_SETTINGS["layer_height"];
     const projects: string[] = [];
     try {
       await exportSeparateBackingProjects<string>(scene, outputPath, {
@@ -1481,7 +1886,7 @@ export async function exportSceneWithSlicerMetadata(options: ExportSceneOptions)
         colorHeightMm: options.colorHeightMm ?? 0.0,
         exporter: async (plate) => {
           const path = await exportSceneWithSlicerMetadata({
-            ...shared, ...plate, colorMode, coatingHeightMm, previewColors: namedColors,
+            ...shared, enableBaseLayerHeightModifier: false, settings, ...plate, colorMode, coatingHeightMm, previewColors: namedColors,
             sourceSlotIndices: sourceIndices,
           });
           projects.push(path);
@@ -1496,7 +1901,7 @@ export async function exportSceneWithSlicerMetadata(options: ExportSceneOptions)
               await zip.add(name, project, compression);
             }
             zip.finish();
-          });
+          }, { asExportError: true });
         },
       });
     } finally {

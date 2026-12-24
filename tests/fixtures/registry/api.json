@@ -31,12 +31,12 @@
       "mirror_url": "",
       "error": null,
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -79,8 +79,8 @@
        "luts": "https://mirror.test/目录"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -120,8 +120,8 @@
        "luts": "https://mirror.test/目录"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -423,12 +423,12 @@
       "mirror_url": "",
       "error": null,
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -464,12 +464,12 @@
       "mirror_url": "",
       "error": null,
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -508,12 +508,12 @@
       "mirror_url": "",
       "error": null,
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -549,12 +549,12 @@
       "mirror_url": "",
       "error": null,
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -621,12 +621,12 @@
       "mirror_url": "",
       "error": "invalid_settings",
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -676,12 +676,12 @@
       "mirror_url": "",
       "error": "invalid_settings",
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -726,12 +726,12 @@
       "mirror_url": "",
       "error": "invalid_settings",
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -804,12 +804,12 @@
       "mirror_url": "",
       "error": "invalid_settings",
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -868,12 +868,12 @@
       "mirror_url": "",
       "error": "invalid_settings",
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -932,12 +932,12 @@
       "mirror_url": "",
       "error": "invalid_settings",
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -999,8 +999,8 @@
        "luts": "https://mirror.test/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -1505,8 +1505,8 @@
        "luts": "https://mirror.test/public/v1/offline"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -1608,8 +1608,8 @@
        "luts": "https://mirror.test/public/v1/slow"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -1713,8 +1713,8 @@
        "luts": "https://mirror.test/public/v1/missing"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -1812,8 +1812,8 @@
        "luts": "https://mirror.test/public/v1/busy"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -1911,8 +1911,8 @@
        "luts": "https://mirror.test/public/v1/change-materials"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -2012,8 +2012,8 @@
        "luts": "https://mirror.test/public/v1/change-luts"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }
@@ -2593,12 +2593,12 @@
       "mirror_url": "",
       "error": null,
       "urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_urls": {
-       "materials": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1",
-       "luts": "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1"
+       "materials": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1",
+       "luts": "https://lumina-layer-studio.github.io/Lumina-materials/public/v1"
       },
       "default_provider": "github"
      }

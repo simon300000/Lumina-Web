@@ -178,7 +178,7 @@ Precompiled dependencies for the complete application cover:
 | --- | --- |
 | Windows | x64 |
 | Linux | x86-64, glibc 2.28 or newer |
-| macOS | Apple Silicon (arm64), macOS 14 or newer |
+| macOS | Apple Silicon (arm64), macOS 15 or newer |
 
 Intel Mac, Linux ARM, Alpine/musl, Windows ARM, 32-bit, and free-threaded Python are outside this complete dependency set. This is the intersection of the required dependencies, not a claim of physical printing tests on every platform or device.
 
@@ -217,9 +217,22 @@ Open the frontend address printed by the launcher, normally `http://localhost:41
 
 Source installs do not connect to an online material library by default. Local material profiles work offline. To connect a Registry you host or are authorized to use, configure its service URL separately; see the [Registry connection guide](docs/material-registry-connection.md).
 
-Installing `requirements.txt` downloads the PyPI wheels for `fatcat-metadata==0.1.11`, `neroued-3mf==0.4.2` and `lumina-svg-core==0.3.5`. See [the native dependency guide](docs/desktop-electron.md) for supported platforms.
+Installing `requirements.txt` downloads the PyPI wheels for `fatcat-metadata==0.1.13`, `neroued-3mf==0.4.2` and `lumina-svg-core==0.3.6`. See [the native dependency guide](docs/desktop-electron.md) for supported platforms.
+It also downloads the PyPI wheel for `lumina-kernels==0.1.1`.
 
 Startup checks the selected Python environment and frontend dependencies before starting services. Missing packages, incompatible versions and native-module load failures include a repair command for that interpreter. Run `python start_all.py --check-dependencies` to check without starting, or `python api_server.py --check-dependencies` for the backend alone. After updating the source, rerun the Python and pnpm installation commands above in the same virtual environment.
+
+### Alternative: install and run with uv
+
+With [uv](https://docs.astral.sh/uv/getting-started/installation/) and pnpm installed, run these commands from the repository root instead of steps 2 and 3:
+
+```bash
+uv sync --python 3.12
+pnpm --dir frontend install --frozen-lockfile
+uv run python start_all.py
+```
+
+uv resolves the Python dependencies and creates `.venv` without manual activation. It generates a local `uv.lock` that is not tracked by Git. After pulling updates, rerun the sync and frontend install commands. For the backend only, run `uv run python api_server.py`. For tests, run `uv run --group dev python -m pytest`. If you use the optional PostgreSQL backend, add `--group postgres` to your uv commands. The Electron launcher also detects the root `.venv` created by uv.
 
 ### Optional: desktop window
 
@@ -237,14 +250,16 @@ The desktop window starts its own Python backend and frontend, so do not also ru
 - Check that the materials and layer height match your profile or preset. Transparent coating follows the model's material type; mixed or unknown types default to PLA. Confirm the actual transparent filament, temperatures, and compatibility warnings in the slicer before printing.
 - Model surface overlay currently cannot be exported together with large-format tiling; choose one of the two workflows.
 - If a large model's wipe tower or brim will not fit, Lumina keeps the warning and lets you download the project. You still need to arrange it in the slicer; a downloaded file has not necessarily been placed or sliced successfully.
-- Prusa export currently uses the **PrusaSlicer 3.0.0-alpha13** preview format. Check compatibility before using another version. Details are in [3MF export](docs/3mf-metadata-export.md).
+- Prusa export currently uses the **PrusaSlicer 3.0.0-alpha15** preview format. Check compatibility before using another version. Details are in [3MF export](docs/3mf-metadata-export.md).
 - Save a JSON project or PNG share card to continue editing later, and keep the original image, presets, and material profiles for important projects.
 
 ## Documentation, community, and support
 
 The [project Wiki](https://wiki.luminastudio.com.cn/) contains guides and updates; the [multi-brand slicer guide](https://wiki.luminastudio.com.cn/zh/docs/tutorials/slicer-guide) covers print setup.
 
-Share a print or ask for help through the QQ and Discord links above. For a software problem, the built-in feedback tool helps us reproduce it: include what you did, the version, and relevant files. Reports are saved under local `feedback/` before submission to the official service. To keep them on your device, set `LUMINA_FEEDBACK_SERVER_URL=off` in `.env.local`. See [.env.example](.env.example) and [bug report details](docs/bug-report-reproducibility.md).
+Share a print or ask for help through the QQ and Discord links above. For bugs, open [GitHub Issues](https://github.com/lumina-layer-studio/Lumina-Layers/issues) and include the steps to reproduce the problem, the expected result and what happened. Source builds keep uploads off by default. Use **Report a bug** to preview and download a redacted ZIP, then review it before attaching it to a public issue.
+
+Setting `LUMINA_FEEDBACK_SERVER_URL` to a trusted service enables full ticket submissions, including source files. Leave it empty or set it to `off` to disable uploads. See [.env.example](.env.example) and [bug report details](docs/bug-report-reproducibility.md).
 
 Lumina Studio is a non-profit open-source community project. If it has helped you and you would like to keep the work going, you can support it on Afdian or Patreon. Support goes towards development, testing, documentation, packaging, and community maintenance. The [sponsors page](https://www.luminastudio.com.cn/sponsors) lists supporters and material-brand adaptation information.
 

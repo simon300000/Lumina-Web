@@ -4,7 +4,7 @@ part of S08.
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_loop_mesh.py
 
-Runs upstream ec3df716 with synthetic input. Writes tests/fixtures/rasterpipe/loop_mesh/:
+Runs upstream e31d78c8 with synthetic input. Writes tests/fixtures/rasterpipe/loop_mesh/:
   cases.json  "create": create_keychain_loop with its arguments, and the mesh or the error
               "validate": validate_keychain_export of synthetic scenes (meshes in arrays.npz), and the error
               "s08": core.pipeline.s08_auxiliary_meshes.run with only a loop, and what it changes
@@ -209,7 +209,7 @@ def main() -> None:
     s08_results = s08_cases()
     save_npz(OUT / "arrays.npz", **arrays)
     save_json(OUT / "cases.json", {"create": create, "validate": validate, "s08": s08_results})
-    write_manifest(OUT, source="Upstream ec3df716 results for synthetic input", license="AGPL-3.0-only")
+    write_manifest(OUT, source="Upstream e31d78c8 results for synthetic input", license="AGPL-3.0-only")
     for case in create:
         print("create", case["args"], case.get("error") or "mesh")
     for case in validate["cases"]:

@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from helpers_fs import symlink_or_skip
 
 from api.feedback_assembler import (
     SyncCollectionResult,
@@ -112,18 +113,10 @@ def test_direct_original_short_read_failure_removes_partial_file(
     assert not (ticket_dir / "original.png").exists()
 
 
-def test_direct_original_stream_is_not_cut_off(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_direct_original_stream_is_not_cut_off(tmp_path: Path) -> None:
     ticket_dir = tmp_path / "LUM-202608-c0ffee00"
     ticket_dir.mkdir()
     upload = _ChunkedUpload(b"123", b"45")
-    monkeypatch.setattr(
-        "api.feedback_assembler.MAX_DIRECT_ORIGINAL_IMAGE_BYTES",
-        4,
-        raising=False,
-    )
 
     result = asyncio.run(
         collect_direct_original_upload(
@@ -739,10 +732,7 @@ def test_shared_cloud_copy_survives_full_ticket_finalization(
             outside = tmp_path / "outside.json"
             outside.write_bytes(original)  # Matching bytes must not bypass containment.
             source.unlink()
-            try:
-                source.symlink_to(outside)
-            except OSError:
-                pytest.skip("File symlink creation is unavailable")
+            symlink_or_skip(source, outside)
         asyncio.run(finalize_ticket_async(ticket_dir, _MockFileRegistry({})))
         finalized = json.loads(ticket_json.read_text(encoding="utf-8"))
         attachment = finalized["attachments"]["lut"]
@@ -1374,10 +1364,7 @@ def test_shared_cloud_lut_lookup_preserves_attachment_containment(
     if escape:
         outside = tmp_path / "outside.json"
         outside.write_bytes(b"PRIVATE")
-        try:
-            source.symlink_to(outside)
-        except OSError:
-            pytest.skip("File symlink creation is unavailable")
+        symlink_or_skip(source, outside)
     else:
         source.write_bytes(b"SHARED_CLOUD")
     monkeypatch.setenv("LUMINA_CLOUD_LUT_DIR", str(cloud))

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createEvent, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, createEvent, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import * as THREE from "three";
 import type { ModelSurfacePlacement } from "../stores/converter";
@@ -8,10 +8,31 @@ import {
   computeArtworkCanvasTransform,
   computeArtworkPlacementDrawSize,
   computeArtworkPlacementDrawSizeMm,
+  computeArtworkPlacementDragUpdate,
   computeSurfaceArtworkCanvasSize,
+  computeSurfacePreviewOffsetMm,
 } from "../components/modelSurface/artworkPlacement";
 import { resolveModelSurfaceArtworkAsset } from "../components/modelSurface/artworkAsset";
-import { getModelRotationWithSurfaceFacingUp, toModelEuler } from "../components/modelSurface/rotationMath";
+import {
+  computeModelRotationDragDegrees,
+  ensureCameraDepthClipping,
+  findNearestRotationAxisScreenHit,
+  getModelRotationWithSurfaceFacingUp,
+  getReadableSurfaceCameraDirection,
+  getReadableSurfaceCameraUp,
+  getRotationGizmoRadius,
+  getRotationHitTargetTubeRadius,
+  getRotationPointerResultFromPointOrRay,
+  getSurfaceFocusRadius,
+  rotateModelPointAroundPivot,
+  toModelEuler,
+} from "../components/modelSurface/rotationMath";
+import {
+  getViewCubeCameraTransform,
+  getViewCubeCornerHitZones,
+  getViewCubeEdgeHitZones,
+  getViewCubeFaceHitZones,
+} from "../components/modelSurface/viewCube";
 import {
   CanvasOverlayHtml,
   DEFAULT_CANVAS_OVERLAY_FRAME,
@@ -19,6 +40,7 @@ import {
   getCanvasOverlayFrame,
 } from "../components/modelSurface/overlayLayout";
 
+const sourceArtwork = { kind: "source-image", url: "blob:artwork" } as const;
 const mockParseStl = vi.fn((_buffer: ArrayBuffer) => new THREE.BoxGeometry(20, 10, 2));
 const mockInvalidate = vi.fn();
 const mockCamera = new THREE.PerspectiveCamera(45, 1, 0.1, 2000);
@@ -70,39 +92,21 @@ vi.mock("@react-three/drei", () => ({
 }));
 
 import ModelSurfaceSelector3D, {
-  computeModelRotationDragDegrees,
   findSelectableCandidateFromModelPoint,
-  findNearestRotationAxisScreenHit,
-  getReadableSurfaceCameraDirection,
-  getReadableSurfaceCameraUp,
-  getViewCubeCameraTransform,
-  getViewCubeCornerHitZones,
-  getViewCubeEdgeHitZones,
-  getViewCubeFaceHitZones,
-  getRotationGizmoRadius,
-  getRotationHitTargetTubeRadius,
-  getRotationPointerResultFromPointOrRay,
   getRotationTickSegmentRadii,
   getModelBodyRaycastProps,
   applySurfaceMaterial,
   updateSurfaceMaterialColor,
-  getSurfaceFocusRadius,
-  computeArtworkPlacementDragUpdate,
-  computeArtworkCoverDrawSize,
-  computeSurfacePreviewOffsetMm,
   drawSurfaceArtworkCanvas,
   configureSurfaceArtworkTextureForPreview,
   createSurfaceArtworkGeometry,
   createSurfaceArtworkInteractionGeometry,
-  ensureCameraDepthClipping,
-  createSurfaceHitShape,
+  assignObjectGlobalTriangleOffsets,
   findSelectableCandidateFromPointerRay,
-  insetRingTowardPoint,
+  getPointerFaceIndex,
   pointToSurfaceLocal,
   prepareStlPreviewGeometry,
-  rotateModelPointAroundPivot,
-  SURFACE_ARTWORK_MATERIAL_DEPTH_FLAGS,
-  SURFACE_MARKER_MATERIAL_DEPTH_FLAGS,
+  sanitizeObjForTrianglePicking,
 } from "../components/ModelSurfaceSelector3D";
 
 function requireModelSurfaceBody(): HTMLElement {
@@ -177,7 +181,9 @@ describe("ModelSurfaceSelector3D", () => {
   });
 
   it("preserves artwork aspect ratio when fitting edge-to-edge onto a square face", () => {
-    expect(computeArtworkCoverDrawSize({
+    expect(computeArtworkPlacementDrawSize({
+      mode: "edge_to_edge",
+      rotationDeg: 0,
       sourceWidth: 80,
       sourceHeight: 40,
       availableWidth: 80,
@@ -848,7 +854,7 @@ describe("ModelSurfaceSelector3D", () => {
     render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -912,7 +918,7 @@ describe("ModelSurfaceSelector3D", () => {
     render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -1342,7 +1348,7 @@ describe("ModelSurfaceSelector3D", () => {
     const { rerender } = render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady={false}
         selecting={false}
         surfaceCandidates={[
@@ -1370,7 +1376,7 @@ describe("ModelSurfaceSelector3D", () => {
     rerender(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -2005,7 +2011,7 @@ describe("ModelSurfaceSelector3D", () => {
     const view = render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady={false}
         selecting={false}
         onSelectFace={vi.fn()}
@@ -2020,7 +2026,7 @@ describe("ModelSurfaceSelector3D", () => {
     view.rerender(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -2070,7 +2076,7 @@ describe("ModelSurfaceSelector3D", () => {
     const view = render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady={false}
         selecting={false}
         onSelectFace={vi.fn()}
@@ -2085,7 +2091,7 @@ describe("ModelSurfaceSelector3D", () => {
     view.rerender(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -2130,7 +2136,7 @@ describe("ModelSurfaceSelector3D", () => {
     const view = render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady={false}
         selecting={false}
         onSelectFace={vi.fn()}
@@ -2145,7 +2151,7 @@ describe("ModelSurfaceSelector3D", () => {
     view.rerender(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -2193,7 +2199,7 @@ describe("ModelSurfaceSelector3D", () => {
     const view = render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady={false}
         selecting={false}
         onSelectFace={vi.fn()}
@@ -2211,7 +2217,7 @@ describe("ModelSurfaceSelector3D", () => {
     view.rerender(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -2269,7 +2275,7 @@ describe("ModelSurfaceSelector3D", () => {
     const view = render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady={false}
         selecting={false}
         onSelectFace={vi.fn()}
@@ -2285,7 +2291,7 @@ describe("ModelSurfaceSelector3D", () => {
     view.rerender(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -2645,7 +2651,7 @@ describe("ModelSurfaceSelector3D", () => {
     render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -2710,7 +2716,7 @@ describe("ModelSurfaceSelector3D", () => {
     render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -2842,7 +2848,7 @@ describe("ModelSurfaceSelector3D", () => {
       return (
         <ModelSurfaceSelector3D
           file={file}
-          artworkUrl="blob:artwork"
+          artworkAsset={sourceArtwork}
           selectionReady
           selecting={false}
           footprint={footprint}
@@ -2950,7 +2956,7 @@ describe("ModelSurfaceSelector3D", () => {
     render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -3020,7 +3026,7 @@ describe("ModelSurfaceSelector3D", () => {
     render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -3271,7 +3277,7 @@ describe("ModelSurfaceSelector3D", () => {
     });
   });
 
-  it("gives every floating scene action button a native hover title", async () => {
+  it("gives toolbar and rotation actions accessible names without duplicating selection tooltips", async () => {
     vi.spyOn(THREE.Box3.prototype, "setFromObject").mockImplementation(function (this: THREE.Box3) {
       this.min.set(-10, -5, 0);
       this.max.set(10, 5, 2);
@@ -3323,13 +3329,12 @@ describe("ModelSurfaceSelector3D", () => {
       expect(element).not.toBeNull();
       return element as HTMLElement;
     });
-    const toolbarButtons = Array.from(toolbarShell.querySelectorAll("button"));
-    expect(toolbarButtons.length).toBeGreaterThan(0);
-    expect(
-      toolbarButtons
-        .filter((button) => !button.getAttribute("title")?.trim())
-        .map((button) => button.getAttribute("aria-label") ?? button.textContent?.trim()),
-    ).toEqual([]);
+    for (const button of within(toolbarShell).getAllByRole("button")) {
+      expect(button).toHaveAccessibleName();
+    }
+    for (const name of ["选择平面组模式", "选择三角面模式", "显示全部可选面"]) {
+      expect(within(toolbarShell).getByRole("button", { name })).not.toHaveAttribute("title");
+    }
 
     fireEvent.click(await screen.findByRole("button", { name: "旋转模型" }));
     const rotationPanel = await waitFor(() => {
@@ -3339,13 +3344,9 @@ describe("ModelSurfaceSelector3D", () => {
       expect(element).not.toBeNull();
       return element as HTMLElement;
     });
-    const rotationButtons = Array.from(rotationPanel.querySelectorAll("button"));
-    expect(rotationButtons.length).toBeGreaterThan(0);
-    expect(
-      rotationButtons
-        .filter((button) => !button.getAttribute("title")?.trim())
-        .map((button) => button.getAttribute("aria-label") ?? button.textContent?.trim()),
-    ).toEqual([]);
+    for (const button of within(rotationPanel).getAllByRole("button")) {
+      expect(button).toHaveAccessibleName();
+    }
   });
 
   it("uses the primary toolbar placement for integrated model rotation controls", async () => {
@@ -4048,15 +4049,7 @@ describe("ModelSurfaceSelector3D", () => {
     expect(document.querySelector('mesh[name^="model-surface-candidate-"]')).toBeNull();
   });
 
-  it("shrinks the visible candidate plane like slicer lay-on-face overlays while preserving the hit footprint", () => {
-    expect(
-      insetRingTowardPoint(
-        [[-10, -5], [10, -5], [10, 5], [-10, 5]],
-        [0, 0],
-        0.9,
-      ),
-    ).toEqual([[-9, -4.5], [9, -4.5], [9, 4.5], [-9, 4.5]]);
-
+  it("accepts grouped picks near the outer boundary of the original footprint", () => {
     const candidate = {
       id: "surface-4",
       faceIndex: 4,
@@ -4088,7 +4081,7 @@ describe("ModelSurfaceSelector3D", () => {
     ).toBe("surface-4");
   });
 
-  it("keeps grouped candidate hit targets selectable across pegboard holes", () => {
+  it("rejects grouped picks inside pegboard holes for both pointer paths", () => {
     const surface = {
       frame: {
         origin: new THREE.Vector3(0, 0, 1),
@@ -4110,12 +4103,26 @@ describe("ModelSurfaceSelector3D", () => {
       areaMm2: 200,
       surface,
     };
-    const hitShape = createSurfaceHitShape(surface);
 
-    expect(hitShape.holes).toHaveLength(0);
     expect(
       findSelectableCandidateFromModelPoint(
         new THREE.Vector3(0, 0, 1),
+        [candidate],
+        new THREE.Vector3(),
+        new THREE.Euler(),
+      ),
+    ).toBeNull();
+    expect(
+      findSelectableCandidateFromPointerRay(
+        new THREE.Ray(new THREE.Vector3(0, 0, 20), new THREE.Vector3(0, 0, -1)),
+        [candidate],
+        new THREE.Vector3(),
+        new THREE.Euler(),
+      ),
+    ).toBeNull();
+    expect(
+      findSelectableCandidateFromModelPoint(
+        new THREE.Vector3(5, 0, 1),
         [candidate],
         new THREE.Vector3(),
         new THREE.Euler(),
@@ -4123,7 +4130,7 @@ describe("ModelSurfaceSelector3D", () => {
     ).toBe("surface-4");
     expect(
       findSelectableCandidateFromPointerRay(
-        new THREE.Ray(new THREE.Vector3(0, 0, 20), new THREE.Vector3(0, 0, -1)),
+        new THREE.Ray(new THREE.Vector3(5, 0, 20), new THREE.Vector3(0, 0, -1)),
         [candidate],
         new THREE.Vector3(),
         new THREE.Euler(),
@@ -4590,8 +4597,8 @@ describe("ModelSurfaceSelector3D", () => {
         [candidate],
         new THREE.Vector3(),
         new THREE.Euler(),
-      )?.id,
-    ).toBe("surface-4");
+      ),
+    ).toBeNull();
     expect(
       findSelectableCandidateFromModelPoint(
         new THREE.Vector3(5, 0, 1),
@@ -4653,8 +4660,8 @@ describe("ModelSurfaceSelector3D", () => {
         modelOffset,
         modelEuler,
         modelPivot,
-      )?.id,
-    ).toBe("surface-4");
+      ),
+    ).toBeNull();
   });
 
   it("selects grouped candidate planes from model-body clicks after rotation input changes", async () => {
@@ -4787,7 +4794,7 @@ describe("ModelSurfaceSelector3D", () => {
     await waitFor(() => {
       expect(
         document.querySelector('lineSegments[name="model-surface-candidate-outline-surface-4"]'),
-      ).not.toBeNull();
+      ).toBeNull();
     });
   });
 
@@ -5115,6 +5122,93 @@ describe("ModelSurfaceSelector3D", () => {
     expect(panel).toHaveTextContent("已过滤小倒角");
   });
 
+  it("toggles all selectable face hints in grouped mode and hides them after leaving that mode", async () => {
+    vi.spyOn(THREE.Box3.prototype, "setFromObject").mockImplementation(function (this: THREE.Box3) {
+      this.min.set(-10, -5, 0);
+      this.max.set(10, 5, 2);
+      return this;
+    });
+    const file = new File(["solid"], "plate.stl");
+    vi.spyOn(file, "arrayBuffer").mockResolvedValue(new ArrayBuffer(16));
+    const surfaceCandidates = [4, 8].map((index) => ({
+      id: `surface-${index}`,
+      face_index: index,
+      face_count: 2,
+      area_mm2: 200,
+      normal: [0, 0, 1] as [number, number, number],
+      footprint: {
+        frame: {
+          origin: [index === 4 ? 0 : 30, 0, 1],
+          normal: [0, 0, 1],
+          u_axis: [1, 0, 0],
+          v_axis: [0, 1, 0],
+        },
+        bounds_width_mm: 20,
+        bounds_height_mm: 10,
+      },
+    }));
+    const disposeFill = vi.spyOn(THREE.ShapeGeometry.prototype, "dispose");
+
+    render(
+      <ModelSurfaceSelector3D
+        file={file}
+        selectionReady={false}
+        selecting={false}
+        surfaceCandidates={surfaceCandidates}
+        onSelectFace={vi.fn()}
+      />,
+    );
+
+    await screen.findByRole("status", { name: "选择贴图平面" });
+    const showAllButton = screen.getByRole("button", { name: "显示全部可选面" });
+    expect(showAllButton).toHaveAttribute("aria-pressed", "false");
+    fireEvent.mouseEnter(showAllButton);
+    await waitFor(() => {
+      const tooltips = screen.getAllByRole("tooltip");
+      expect(tooltips.some((tooltip) => tooltip.textContent?.includes("显示全部可选面"))).toBe(true);
+    });
+    fireEvent.mouseLeave(showAllButton);
+    expect(document.querySelector('mesh[name^="model-surface-candidate-hint-"]')).toBeNull();
+
+    fireEvent.click(showAllButton);
+    expect(showAllButton).toHaveAttribute("aria-pressed", "true");
+    expect(document.querySelector('mesh[name="model-surface-candidate-hint-surface-4"]')).not.toBeNull();
+    expect(document.querySelector('mesh[name="model-surface-candidate-hint-surface-8"]')).not.toBeNull();
+    const hintMaterial = document.querySelector(
+      'mesh[name="model-surface-candidate-hint-surface-4"] meshBasicMaterial',
+    );
+    expect(hintMaterial).toHaveAttribute("opacity", "0.12");
+    expect(hintMaterial).toHaveAttribute("color", "#0ea5e9");
+
+    const modelMesh = await waitFor(() => requireModelSurfaceBody());
+    fireModelSurfacePointerMove(modelMesh);
+    await waitFor(() => {
+      expect(
+        document.querySelector('lineSegments[name="model-surface-candidate-outline-surface-4"]'),
+      ).not.toBeNull();
+    });
+    expect(document.querySelector('mesh[name="model-surface-candidate-hint-surface-4"]')).toBeNull();
+    expect(document.querySelector('mesh[name="model-surface-candidate-hint-surface-8"]')).not.toBeNull();
+
+    const hover = document.querySelector('mesh[name="model-surface-candidate-fill-surface-4"] meshBasicMaterial');
+    expect(hover).toHaveAttribute("color", "#f59e0b");
+    expect(hover).toHaveAttribute("opacity", "0.28");
+    act(() => useSettingsStore.setState({ theme: "dark" }));
+    expect(hover).toHaveAttribute("color", "#fbbf24");
+    const otherHint = document.querySelector('mesh[name="model-surface-candidate-hint-surface-8"] meshBasicMaterial');
+    expect(otherHint).toHaveAttribute("color", "#38bdf8");
+    expect(otherHint).toHaveAttribute("opacity", "0.15");
+    fireEvent.pointerLeave(modelMesh);
+    expect(document.querySelectorAll('mesh[name^="model-surface-candidate-hint-"]')).toHaveLength(2);
+    expect(disposeFill).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "选择三角面模式" }));
+    expect(disposeFill).toHaveBeenCalledTimes(2);
+    expect(new Set(disposeFill.mock.contexts).size).toBe(2);
+    expect(screen.queryByRole("button", { name: "显示全部可选面" })).not.toBeInTheDocument();
+    expect(document.querySelector('mesh[name^="model-surface-candidate-hint-"]')).toBeNull();
+  });
+
   it("orders and caps grouped candidate planes without rendering candidate meshes", async () => {
     vi.spyOn(THREE.Box3.prototype, "setFromObject").mockImplementation(function (this: THREE.Box3) {
       this.min.set(-10, -5, 0);
@@ -5172,7 +5266,7 @@ describe("ModelSurfaceSelector3D", () => {
     expect(readout).toHaveTextContent("260.00 mm²");
   });
 
-  it("switches between slicer-style plane groups and exact triangular facet picking", async () => {
+  it.each([12, 13])("uses exact triangle indices only for aligned face counts (expected %i)", async (expectedFaceCount) => {
     vi.spyOn(THREE.Box3.prototype, "setFromObject").mockImplementation(function (this: THREE.Box3) {
       this.min.set(-10, -5, 0);
       this.max.set(10, 5, 2);
@@ -5189,6 +5283,7 @@ describe("ModelSurfaceSelector3D", () => {
     render(
       <ModelSurfaceSelector3D
         file={file}
+        expectedFaceCount={expectedFaceCount}
         selectionReady={false}
         selecting={false}
         surfaceCandidates={[
@@ -5243,9 +5338,14 @@ describe("ModelSurfaceSelector3D", () => {
 
     const triangularFaceEvent = createEvent.pointerDown(modelMesh);
     Object.defineProperty(triangularFaceEvent, "faceIndex", { value: 9 });
+    Object.defineProperty(triangularFaceEvent, "point", { value: new THREE.Vector3(5, 0, 1) });
     fireEvent(modelMesh, triangularFaceEvent);
 
-    expect(onSelectFace).toHaveBeenCalledWith(9);
+    if (expectedFaceCount === 12) {
+      expect(onSelectFace).toHaveBeenCalledExactlyOnceWith(9);
+    } else {
+      expect(onSelectFace).toHaveBeenCalledExactlyOnceWith(4, "surface-4");
+    }
   });
 
   it("highlights triangular facet picks with an outline only so hover cannot expose fill artifacts", async () => {
@@ -5346,7 +5446,7 @@ describe("ModelSurfaceSelector3D", () => {
     render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -5370,59 +5470,6 @@ describe("ModelSurfaceSelector3D", () => {
     expect(
       document.querySelector('lineSegments[name="model-surface-selected-hole-outline-0"]'),
     ).toBeNull();
-  });
-
-  it("uses theme-aware model body colors after selecting a surface instead of a blue shell", async () => {
-    vi.spyOn(THREE.Box3.prototype, "setFromObject").mockImplementation(function (this: THREE.Box3) {
-      this.min.set(-10, -5, 0);
-      this.max.set(10, 5, 2);
-      return this;
-    });
-    Object.defineProperty(HTMLElement.prototype, "updateMatrixWorld", {
-      configurable: true,
-      value: vi.fn(),
-    });
-    const file = new File(["solid"], "plate.stl");
-    vi.spyOn(file, "arrayBuffer").mockResolvedValue(new ArrayBuffer(16));
-    const colorSetSpy = vi.spyOn(THREE.Color.prototype, "set");
-    const footprint = {
-      frame: {
-        origin: [0, 0, 1] as [number, number, number],
-        normal: [0, 0, 1] as [number, number, number],
-        u_axis: [1, 0, 0] as [number, number, number],
-        v_axis: [0, 1, 0] as [number, number, number],
-      },
-      bounds_min: [-10, -5] as [number, number],
-      bounds_max: [10, 5] as [number, number],
-      bounds_width_mm: 20,
-      bounds_height_mm: 10,
-      outer: [[-10, -5], [10, -5], [10, 5], [-10, 5], [-10, -5]] as [number, number][],
-      holes: [[[-2, -1], [2, -1], [2, 1], [-2, 1], [-2, -1]]] as [number, number][][],
-    };
-
-    render(
-      <ModelSurfaceSelector3D
-        file={file}
-        artworkUrl="blob:artwork"
-        selectionReady
-        selecting={false}
-        footprint={footprint}
-        onSelectFace={vi.fn()}
-        onUpdatePlacement={vi.fn()}
-      />,
-    );
-
-    await waitFor(() => requireModelSurfaceBody());
-
-    expect(colorSetSpy).not.toHaveBeenCalledWith("#89c2ff");
-    expect(colorSetSpy).toHaveBeenCalledWith("#a8b4c4");
-
-    colorSetSpy.mockClear();
-    useSettingsStore.setState({ theme: "dark" });
-
-    await waitFor(() => {
-      expect(colorSetSpy).toHaveBeenCalledWith("#64748b");
-    });
   });
 
   it("smooths shallow STL triangle seams while preserving the preview geometry", () => {
@@ -5471,50 +5518,60 @@ describe("ModelSurfaceSelector3D", () => {
     expect(prepared.getAttribute("position").count).toBe(6);
   });
 
-  it("renders the model body as an unlit opaque depth-writing surface to avoid STL triangle shimmer", async () => {
+  it("keeps the shaded body and feature edge materials across theme changes", async () => {
     vi.spyOn(THREE.Box3.prototype, "setFromObject").mockImplementation(function (this: THREE.Box3) {
       this.min.set(-10, -5, 0);
       this.max.set(10, 5, 2);
       return this;
     });
-    Object.defineProperty(HTMLElement.prototype, "updateMatrixWorld", {
-      configurable: true,
-      value: vi.fn(),
-    });
     const file = new File(["solid"], "plate.stl");
     vi.spyOn(file, "arrayBuffer").mockResolvedValue(new ArrayBuffer(16));
-    const basicMaterialSetValuesSpy = vi.spyOn(THREE.MeshBasicMaterial.prototype, "setValues");
-    const standardMaterialSetValuesSpy = vi.spyOn(
-      THREE.MeshStandardMaterial.prototype,
-      "setValues",
-    );
+    const bodies = vi.spyOn(THREE.MeshStandardMaterial.prototype, "setValues");
+    const edges = vi.spyOn(THREE.LineBasicMaterial.prototype, "setValues");
 
     render(
       <ModelSurfaceSelector3D
         file={file}
-        selectionReady={false}
+        selectionReady
         selecting={false}
+        footprint={{
+          frame: { origin: [0, 0, 1], normal: [0, 0, 1], u_axis: [1, 0, 0], v_axis: [0, 1, 0] },
+          bounds_width_mm: 20, bounds_height_mm: 10,
+        }}
         onSelectFace={vi.fn()}
       />,
     );
 
     await waitFor(() => requireModelSurfaceBody());
-    const bodyMaterialOptions = basicMaterialSetValuesSpy.mock.calls
-      .map(([options]) => options as Partial<THREE.MeshBasicMaterialParameters> | undefined)
-      .find((options) => options?.color === "#a8b4c4");
-    const shadedBodyMaterialOptions = standardMaterialSetValuesSpy.mock.calls
-      .map(([options]) => options as Partial<THREE.MeshStandardMaterialParameters> | undefined)
-      .filter((options) => options?.color === "#a8b4c4");
-
-    expect(bodyMaterialOptions).toMatchObject({
-      transparent: false,
-      opacity: 1,
-      depthTest: true,
-      depthWrite: true,
-      side: THREE.DoubleSide,
-      toneMapped: false,
+    const body = bodies.mock.contexts[0] as THREE.MeshStandardMaterial;
+    const edge = edges.mock.contexts[0] as THREE.LineBasicMaterial;
+    expect(body).toMatchObject({
+      transparent: false, opacity: 1, depthTest: true, depthWrite: true,
+      roughness: 0.62, metalness: 0.03, side: THREE.DoubleSide, polygonOffset: true,
+      envMap: null,
     });
-    expect(shadedBodyMaterialOptions).toEqual([]);
+    expect(body.color.getHexString()).toBe("c6cdd6");
+    expect(document.querySelector('[name="model-surface-feature-edges"]')).not.toBeNull();
+    expect(edge).toMatchObject({ transparent: true, opacity: 0.38, depthWrite: false });
+    expect(edge.color.getHexString()).toBe("64748b");
+    const hemi = document.querySelector('[name="model-surface-hemi-light"]');
+    const key = document.querySelector('[name="model-surface-key-light"]');
+    const fill = document.querySelector('[name="model-surface-fill-light"]');
+    expect(hemi).toHaveAttribute("args", "#f1f5f9,#0f172a,0.28");
+    expect(key).toHaveAttribute("intensity", "0.72");
+    expect(key).toHaveAttribute("position", "-110,180,300");
+    expect(fill).toHaveAttribute("intensity", "0.16");
+    expect(fill).toHaveAttribute("position", "40,-190,-30");
+
+    act(() => useSettingsStore.setState({ theme: "dark" }));
+    expect(hemi).toHaveAttribute("args", "#e2e8f0,#090d16,0.28");
+    expect(document.querySelector('[name="model-surface-selected-outline"] lineBasicMaterial'))
+      .toHaveAttribute("color", "#38bdf8");
+    expect(body.color.getHexString()).toBe("b4bdc9");
+    expect(edge.color.getHexString()).toBe("cbd5e1");
+    expect(edge.opacity).toBe(0.36);
+    expect(bodies).toHaveBeenCalledTimes(1);
+    expect(edges).toHaveBeenCalledTimes(1);
   });
 
   it("draws rotated inset artwork inside the preview clearance", async () => {
@@ -5586,7 +5643,7 @@ describe("ModelSurfaceSelector3D", () => {
       render(
         <ModelSurfaceSelector3D
           file={file}
-          artworkUrl="blob:artwork"
+          artworkAsset={sourceArtwork}
           selectionReady
           selecting={false}
           footprint={footprint}
@@ -5787,7 +5844,7 @@ describe("ModelSurfaceSelector3D", () => {
     }
   });
 
-  it("renders selected artwork at full opacity so model facets cannot bleed through", async () => {
+  it("replaces the sky tint with opaque artwork while keeping the selected outline", async () => {
     vi.spyOn(THREE.Box3.prototype, "setFromObject").mockImplementation(function (this: THREE.Box3) {
       this.min.set(-10, -5, 0);
       this.max.set(10, 5, 2);
@@ -5852,24 +5909,18 @@ describe("ModelSurfaceSelector3D", () => {
     };
 
     try {
-      render(
-        <ModelSurfaceSelector3D
-          file={file}
-          artworkUrl="blob:artwork"
-          selectionReady
-          selecting={false}
-          footprint={footprint}
-          onSelectFace={vi.fn()}
-          onUpdatePlacement={vi.fn()}
-        />,
-      );
+      const props = { file, selectionReady: true, selecting: false, footprint, onSelectFace: vi.fn() };
+      const { rerender } = render(<ModelSurfaceSelector3D {...props} />);
+      const fill = 'mesh[name="model-surface-selected-fill"] meshBasicMaterial';
+      const outline = 'lineSegments[name="model-surface-selected-outline"] lineBasicMaterial';
+      await waitFor(() => expect(document.querySelector(fill)).toHaveAttribute("color", "#38bdf8"));
+      expect(document.querySelector(fill)).toHaveAttribute("opacity", "0.2");
+      expect(document.querySelector(outline)).toHaveAttribute("color", "#0ea5e9");
 
-      await waitFor(() => {
-        expect(findArtworkTextureMaterial()).not.toBeNull();
-      });
-      const artworkMaterial = findArtworkTextureMaterial();
-
-      expect(artworkMaterial).toHaveAttribute("opacity", "1");
+      rerender(<ModelSurfaceSelector3D {...props} artworkAsset={sourceArtwork} onUpdatePlacement={vi.fn()} />);
+      await waitFor(() => expect(findArtworkTextureMaterial()).toHaveAttribute("opacity", "1"));
+      expect(document.querySelector(fill)).toBeNull();
+      expect(document.querySelector(outline)).toHaveAttribute("color", "#0ea5e9");
     } finally {
       Object.defineProperty(window, "Image", {
         configurable: true,
@@ -5877,13 +5928,6 @@ describe("ModelSurfaceSelector3D", () => {
         value: originalImage,
       });
     }
-  });
-
-  it("depth-tests selected artwork so it cannot show through the model body", () => {
-    expect(SURFACE_ARTWORK_MATERIAL_DEPTH_FLAGS).toEqual({
-      depthTest: true,
-      depthWrite: false,
-    });
   });
 
   it("keeps the canvas top aligned with surface +V during texture sampling", () => {
@@ -5899,13 +5943,6 @@ describe("ModelSurfaceSelector3D", () => {
     expect(texture.magFilter).toBe(THREE.LinearFilter);
     expect(texture.wrapS).toBe(THREE.ClampToEdgeWrapping);
     expect(texture.wrapT).toBe(THREE.ClampToEdgeWrapping);
-  });
-
-  it("depth-tests surface markers so selected outlines cannot show through the model body", () => {
-    expect(SURFACE_MARKER_MATERIAL_DEPTH_FLAGS).toEqual({
-      depthTest: true,
-      depthWrite: false,
-    });
   });
 
   it("keeps selected artwork geometry offset from the model surface", async () => {
@@ -5976,7 +6013,7 @@ describe("ModelSurfaceSelector3D", () => {
       render(
         <ModelSurfaceSelector3D
           file={file}
-          artworkUrl="blob:artwork"
+          artworkAsset={sourceArtwork}
           selectionReady
           selecting={false}
           footprint={footprint}
@@ -6030,7 +6067,7 @@ describe("ModelSurfaceSelector3D", () => {
     render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -6098,7 +6135,7 @@ describe("ModelSurfaceSelector3D", () => {
     render(
       <ModelSurfaceSelector3D
         file={file}
-        artworkUrl="blob:artwork"
+        artworkAsset={sourceArtwork}
         selectionReady
         selecting={false}
         footprint={footprint}
@@ -6634,4 +6671,221 @@ describe("findNearestRotationAxisScreenHit", () => {
       ),
     ).toBeNull();
   });
+});
+
+describe("R2 fixes: OBJ global triangle offsets and direct planeToleranceMm", () => {
+  it("P1-3: maps multi-object OBJ sub-mesh local faceIndex to global triangle index", () => {
+    const root = new THREE.Group();
+    const meshA = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 2));
+    meshA.name = "A";
+    const meshB = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 2));
+    meshB.name = "B";
+    meshB.position.set(20, 0, 0);
+    root.add(meshA, meshB);
+
+    const totalTriangles = assignObjectGlobalTriangleOffsets(root);
+    expect(totalTriangles).toBe(24);
+
+    const hitA = getPointerFaceIndex({
+      stopPropagation: () => undefined,
+      faceIndex: 0,
+      object: meshA,
+    });
+    const hitB = getPointerFaceIndex({
+      stopPropagation: () => undefined,
+      faceIndex: 0,
+      object: meshB,
+    });
+    const hitBThird = getPointerFaceIndex({
+      stopPropagation: () => undefined,
+      faceIndex: 3,
+      object: meshB,
+    });
+
+    expect(hitA).toBe(0);
+    expect(hitB).toBe(12);
+    expect(hitBThird).toBe(15);
+  });
+
+  it("P2-16: findSelectableCandidateFromModelPoint uses planeToleranceMm directly without 1.5mm floor", () => {
+    const candidate = {
+      id: "surface-top",
+      faceIndex: 0,
+      faceCount: 2,
+      areaMm2: 100,
+      surface: {
+        frame: {
+          origin: new THREE.Vector3(0, 0, 2),
+          normal: new THREE.Vector3(0, 0, 1),
+          uAxis: new THREE.Vector3(1, 0, 0),
+          vAxis: new THREE.Vector3(0, 1, 0),
+        },
+        outer: [
+          [-5, -5],
+          [5, -5],
+          [5, 5],
+          [-5, 5],
+        ] as Array<[number, number]>,
+        holes: [] as Array<Array<[number, number]>>,
+        boundsMin: [-5, -5] as [number, number],
+        boundsMax: [5, 5] as [number, number],
+        widthMm: 10,
+        heightMm: 10,
+      },
+    };
+    const zeroOffset = new THREE.Vector3(0, 0, 0);
+    const zeroEuler = new THREE.Euler(0, 0, 0);
+    const zeroPivot = new THREE.Vector3(0, 0, 0);
+
+    // At 0.25 mm tolerance, a point 1.0 mm off the plane must NOT hit; 0.2 mm must hit.
+    expect(
+      findSelectableCandidateFromModelPoint(
+        new THREE.Vector3(0, 0, 3.0),
+        [candidate],
+        zeroOffset,
+        zeroEuler,
+        zeroPivot,
+        0.25,
+      ),
+    ).toBeNull();
+    expect(
+      findSelectableCandidateFromModelPoint(
+        new THREE.Vector3(0, 0, 2.2),
+        [candidate],
+        zeroOffset,
+        zeroEuler,
+        zeroPivot,
+        0.25,
+      )?.id,
+    ).toBe("surface-top");
+
+    // At 2.0 mm tolerance, 1.7 mm hits and 2.1 mm misses.
+    expect(
+      findSelectableCandidateFromModelPoint(
+        new THREE.Vector3(0, 0, 3.7),
+        [candidate],
+        zeroOffset,
+        zeroEuler,
+        zeroPivot,
+        2.0,
+      )?.id,
+    ).toBe("surface-top");
+    expect(
+      findSelectableCandidateFromModelPoint(
+        new THREE.Vector3(0, 0, 4.1),
+        [candidate],
+        zeroOffset,
+        zeroEuler,
+        zeroPivot,
+        2.0,
+      ),
+    ).toBeNull();
+  });
+});
+
+describe("R5 P1-1: OBJ stream sanitization keeps triangle stream aligned with backend", () => {
+  function buildTwoBoxMultiMtlObj(options?: {
+    bom?: boolean;
+    extraBDirective?: string;
+    inlineComment?: boolean;
+  }): string {
+    const vertsA: Array<[number, number, number]> = [
+      [-5, -5, 0],
+      [-5, -5, 2],
+      [-5, 5, 0],
+      [-5, 5, 2],
+      [5, -5, 0],
+      [5, -5, 2],
+      [5, 5, 0],
+      [5, 5, 2],
+    ];
+    const vertsB = vertsA.map(([x, y, z]): [number, number, number] => [x + 20, y, z]);
+    const facesBase: Array<[number, number, number]> = [
+      // Top (+Z) faces first
+      [2, 8, 4],
+      [6, 8, 2],
+      // Remaining 10 box faces
+      [1, 3, 7],
+      [1, 7, 5],
+      [1, 2, 4],
+      [1, 4, 3],
+      [5, 7, 8],
+      [5, 8, 6],
+      [1, 5, 6],
+      [1, 6, 2],
+      [3, 4, 8],
+      [3, 8, 7],
+    ];
+    const lines: string[] = [];
+    for (const [x, y, z] of [...vertsA, ...vertsB]) {
+      lines.push(`v ${x} ${y} ${z}`);
+    }
+    lines.push("o A", "usemtl red");
+    facesBase.forEach(([a, b, c], idx) => {
+      const suffix = options?.inlineComment && idx === 1 ? " # top" : "";
+      lines.push(`f ${a} ${b} ${c}${suffix}`);
+    });
+    lines.push("o B");
+    if (options?.extraBDirective) {
+      lines.push(options.extraBDirective);
+    }
+    lines.push("usemtl blue");
+    for (const [a, b, c] of facesBase) {
+      lines.push(`f ${a + 8} ${b + 8} ${c + 8}`);
+    }
+    const text = `${lines.join("\n")}\n`;
+    return options?.bom ? `\uFEFF${text}` : text;
+  }
+
+  it.each([
+    ["line directive (l 1 2)", { extraBDirective: "l 1 2" }],
+    ["point directive (p 1)", { extraBDirective: "p 1" }],
+    ["UTF-8 BOM", { bom: true }],
+    ["inline # comment on f line", { inlineComment: true }],
+  ])(
+    "parses 24 finite Mesh triangles and maps B top face to global 12 for %s",
+    async (_label, opts) => {
+      const actualObjLoaderMod = await vi.importActual<{
+        OBJLoader: new () => { parse: (text: string) => THREE.Group };
+      }>("three/examples/jsm/loaders/OBJLoader.js");
+      const rawObj = buildTwoBoxMultiMtlObj(opts);
+      const sanitized = sanitizeObjForTrianglePicking(rawObj);
+      const root = new actualObjLoaderMod.OBJLoader().parse(sanitized);
+
+      const meshes: THREE.Mesh[] = [];
+      root.traverse((child) => {
+        expect(child).not.toBeInstanceOf(THREE.LineSegments);
+        expect(child).not.toBeInstanceOf(THREE.Points);
+        if (child instanceof THREE.Mesh) {
+          meshes.push(child);
+          const pos = child.geometry.getAttribute("position");
+          for (let i = 0; i < pos.count; i += 1) {
+            expect(Number.isFinite(pos.getX(i))).toBe(true);
+            expect(Number.isFinite(pos.getY(i))).toBe(true);
+            expect(Number.isFinite(pos.getZ(i))).toBe(true);
+          }
+        }
+      });
+
+      const totalTriangles = assignObjectGlobalTriangleOffsets(root);
+      expect(totalTriangles).toBe(24);
+      expect(meshes).toHaveLength(2);
+
+      // Raycast down onto object B top face at (19, 0, 10) -> must hit global face 12 or 13 (B), never A (0..11).
+      const raycaster = new THREE.Raycaster(
+        new THREE.Vector3(19, 0, 10),
+        new THREE.Vector3(0, 0, -1),
+      );
+      const hits = raycaster.intersectObjects(meshes, false);
+      expect(hits.length).toBeGreaterThan(0);
+      const globalFaceIndex = getPointerFaceIndex({
+        stopPropagation: () => undefined,
+        faceIndex: hits[0].faceIndex ?? undefined,
+        object: hits[0].object,
+      });
+      expect(globalFaceIndex).not.toBeNull();
+      expect(globalFaceIndex!).toBeGreaterThanOrEqual(12);
+      expect(globalFaceIndex!).toBeLessThan(14);
+    },
+  );
 });

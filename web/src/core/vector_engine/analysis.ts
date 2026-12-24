@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (VectorAnalysis, _physical_backing_geometry,
-// _signed_dtype_for_int_range, _material_matrix_dtype_for_vector_analysis) @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (VectorAnalysis, _flat_recipe_depth,
+// flat_print_layers, _physical_backing_geometry, _signed_dtype_for_int_range,
+// _material_matrix_dtype_for_vector_analysis) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The result of VectorProcessor.analyzeSvg(), shared by the mesh (block B), the preview cache and the vector branch.
 // Records keep Python's snake_case keys, like those of the native adapter and the legacy parser. Tell the mesh
 // owner before changing a type here.
 
-import { type Geometry, type MaybeGeometry, type Polygon, unionAll } from "../../wasm/geos.ts";
+import type { Geometry, MaybeGeometry, Polygon } from "../../wasm/geos.ts";
 import { SvgCoordinateDomain } from "../svg_coordinate_domain.ts";
+import { safeUnionGeometries } from "../vector_structure.ts";
 
 export type Rgb = [number, number, number];
 /** `bbox`: (gx0, gy0, real_w, real_h) in SVG user units. */
@@ -78,6 +80,8 @@ export interface VectorAnalysisFields {
   /** `LayeredCoordinateDomain` of core/layered_coordinate_domain.py (geos). Set by build_mesh. */
   coordinate_domain?: unknown;
   svg_coordinate_domain?: SvgCoordinateDomain | null;
+  /** Tiles: `flatPrintLayers` of the whole model, so that all tiles share one viewing plane. */
+  flat_tile_layers?: number | null;
 }
 
 /** Intermediate result of SVG parsing, clipping and colour matching (`VectorAnalysis`). */
@@ -101,6 +105,7 @@ export class VectorAnalysis implements VectorAnalysisFields {
   material_solver_info: Record<string, unknown> | null;
   coordinate_domain: unknown;
   svg_coordinate_domain: SvgCoordinateDomain | null;
+  flat_tile_layers: number | null;
 
   constructor(fields: VectorAnalysisFields) {
     this.shape_data = fields.shape_data;
@@ -122,6 +127,7 @@ export class VectorAnalysis implements VectorAnalysisFields {
     this.material_solver_info = fields.material_solver_info ?? null;
     this.coordinate_domain = fields.coordinate_domain ?? null;
     this.svg_coordinate_domain = fields.svg_coordinate_domain ?? null;
+    this.flat_tile_layers = fields.flat_tile_layers ?? null;
   }
 
   /** `__setstate__`: rebuild from fields after a cache or Worker round trip, and restore the explicit grid. */
@@ -138,6 +144,29 @@ export class VectorAnalysis implements VectorAnalysisFields {
   }
 }
 
+/** `_flat_recipe_depth`: the last printable run sets the depth. Trailing air does not add a layer. */
+export function flatRecipeDepth(item: MatchedShape, limit: number, channels: number): number {
+  const geometry = ("print_geometry" in item ? item.print_geometry : item.geometry) as MaybeGeometry | undefined;
+  if (geometry === null || geometry === undefined || geometry.isEmpty) return 0;
+  for (let index = Math.min(limit, item.recipe.length) - 1; index >= 0; index -= 1) {
+    const channel = Math.trunc(item.recipe[index]!);
+    if (channel >= 0 && channel < channels) return index + 1;
+  }
+  return 0;
+}
+
+/** `flat_print_layers`: keep one viewing plane across all regions, including neighbouring tiles. */
+export function flatPrintLayers(
+  analysis: Pick<VectorAnalysis, "matched_shapes" | "num_layers" | "num_channels" | "slot_names">,
+): number {
+  const channels = Math.min(analysis.num_channels, analysis.slot_names.length);
+  let depth = 0;
+  for (const item of analysis.matched_shapes ?? []) {
+    depth = Math.max(depth, flatRecipeDepth(item, analysis.num_layers, channels));
+  }
+  return depth || analysis.num_layers;
+}
+
 /** `_physical_backing_geometry`: the visible geometry, without coordinate-only canvas bounds. */
 export function physicalBackingGeometry(analysis: Pick<VectorAnalysis, "silhouette" | "clipped_shapes">): MaybeGeometry {
   const { silhouette } = analysis;
@@ -145,7 +174,9 @@ export function physicalBackingGeometry(analysis: Pick<VectorAnalysis, "silhouet
   const geometries = (analysis.clipped_shapes ?? [])
     .map((item) => item.geometry)
     .filter((geometry) => geometry !== null && geometry !== undefined && !geometry.isEmpty);
-  return geometries.length ? unionAll(geometries) : null; // shapely.ops.unary_union
+  if (geometries.length === 0) return null;
+  const merged = safeUnionGeometries(geometries, { context: "physical_backing", polygonalOnly: true });
+  return merged.isEmpty ? null : merged;
 }
 
 export type SignedDtype = "int8" | "int16" | "int32" | "int64";

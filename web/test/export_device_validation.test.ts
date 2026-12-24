@@ -18,9 +18,11 @@ vi.mock("../src/wasm/fatcat.ts", () => ({ loadFatcat: async () => ({}) }));
 vi.mock("../src/utils/bambu_3mf_writer.ts", () => ({
   loadExportProjectSettings: async (
     printerId: string, slicer: string, nozzleSize: unknown, deviceProfileId: unknown,
-    options: { custom3mfTemplateId?: string | null },
+    options: { custom3mfTemplateId?: string | null; prepareMaterials?: boolean },
   ) => {
-    templateCalls.push([printerId, slicer, nozzleSize, deviceProfileId, options.custom3mfTemplateId ?? null]);
+    templateCalls.push([
+      printerId, slicer, nozzleSize, deviceProfileId, options.custom3mfTemplateId ?? null, options.prepareMaterials ?? true,
+    ]);
     if (templateStub?.raise) {
       const [kind, arg] = templateStub.raise;
       throw raised[kind]!(arg);
@@ -49,8 +51,7 @@ const classes: Record<string, new (...args: any[]) => Error> = {
 for (const [name, cls] of Object.entries(classes)) raised[name] = (arg) => (arg === null ? new cls() : new cls(arg));
 
 const reference = JSON.parse(
-  readFileSync(new URL("../../tests/fixtures/services/export_validation/cases.json", import.meta.url), "utf8"),
-);
+  readFileSync(new URL("../../tests/fixtures/services/export_validation/cases.json", import.meta.url), "utf8"));
 const bundledJson = readFileSync(new URL("../../upstream/machine_registry/registry.json", import.meta.url), "utf8");
 
 const { ensureMachineRegistrySource } = await import("../src/api/machine_registry_source.ts");

@@ -9,11 +9,13 @@ FatCat 合成原生项目元数据，Neroued 将几何与元数据单次写包�
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from datetime import date
 import io
 import math
 import os
 import time
 import uuid
+from xml.etree import ElementTree
 import zipfile
 import json
 import copy
@@ -28,6 +30,7 @@ from fatcat_metadata_neroued import (
 
 if TYPE_CHECKING:
     import trimesh
+    from core.material_color_solver import MaterialParams
     import neroued_3mf as n3mf
 
 from api.structured_logging import get_logger
@@ -38,9 +41,13 @@ from core.mesh_export_parts import (
     get_mesh_export_part_ranges,
     mesh_export_parts_are_conditional,
 )
+from core.print_layers import (
+    BackingProcess, COATING_HEIGHT_STEP_MM, MAX_COATING_HEIGHT_MM,
+    MAX_LAYER_HEIGHT_NOZZLE_RATIO, MIN_COATING_HEIGHT_MM,
+    compatible_backing_layer_height_mm as _resolve_compatible_base_layer_height_mm,
+)
 from core.backing_infill import (
     get_viewing_surface_solid_z_ranges,
-    normalize_backing_infill_density_percent,
     resolve_effective_backing_infill_density_percent,
 )
 from core.wipe_tower_placement import (
@@ -52,10 +59,14 @@ from core.wipe_tower_placement import (
 from utils.bambu_3mf_cover import (
     CoverPngBundle,
     CoverThumbnailBuilder,
+    PlatePreviewRenderer,
+    build_empty_plate_preview,
     build_plate_small_preview,
 )
+from utils.slicer_3mf_metadata import complete_native_metadata
 from utils.slicer_3mf_support import (
-    DEFAULT_EXPORT_SETTINGS,
+    complete_anycubic_purge_volumes,
+    DEFAULT_EXPORT_SETTINGS, export_process_settings,
     resolve_export_device as _resolve_export_device,
     build_wipe_tower_placement_request as _build_wipe_tower_placement_request,
     build_wipe_tower_patch_settings as _build_wipe_tower_patch_settings,
@@ -70,6 +81,7 @@ from utils.fatcat_metadata import (
     ProjectLayout,
     build_builtin_project_settings_request,
     build_model_metadata_request,
+    apply_p3c_hotend_mapping,
     external_spool_filament_map,
     compose_builtin_project_settings,
     compose_model_metadata,
@@ -78,15 +90,18 @@ from utils.fatcat_metadata import (
     native_project_source_catalog,
     native_source_for_target,
     process_setting_aliases,
-    resolve_template_build_plate,
     select_metadata_target,
     select_user_template_metadata_target,
     patch_wipe_tower,
     read_project_layout,
+    has_machine_layer_minimum,
+    register_machine_layer_minimum,
+    set_process_setting,
     read_project_material_slots,
     read_placement_warnings,
     serialize_layer_config_ranges,
     template_import_parts,
+    template_projection_error,
     validate_template_hardware,
 )
 
@@ -95,9 +110,6 @@ log = get_logger(__name__)
 
 # Lazy import: avoid loading the native 3MF extension until export is requested.
 _n3mf = None
-_PREVIEW_PLACEHOLDER_PNG_BYTES: Optional[bytes] = None
-_LAYER_HEIGHT_GRID_MM = 0.02
-_MAX_LAYER_HEIGHT_NOZZLE_RATIO = 0.7
 _COATING_Z_TOLERANCE_MM = 1e-7
 
 _LayerHeightRange = tuple[float, float, float]
@@ -327,89 +339,6 @@ def _queue_n3mf_mesh_object(
     return int(object_id)
 
 
-def _resolve_compatible_base_layer_height_mm(
-    *,
-    base_height_mm: float,
-    nozzle_mm: float,
-    fine_layer_height_mm: float,
-    fixed_first_layer_height_mm: float = 0.0,
-    min_layer_height_mm: float | None = None,
-    max_layer_height_mm: float | None = None,
-) -> float | None:
-    """Return a safe coarse height that ends exactly at the backing boundary."""
-    base_height = float(base_height_mm)
-    nozzle = float(nozzle_mm)
-    fine_layer_height = float(fine_layer_height_mm)
-    fixed_first_layer_height = float(fixed_first_layer_height_mm)
-    if not all(
-        math.isfinite(value)
-        for value in (base_height, nozzle, fine_layer_height, fixed_first_layer_height)
-    ):
-        return None
-    if (
-        base_height <= 0
-        or nozzle <= 0
-        or fine_layer_height < 0
-        or fixed_first_layer_height < 0
-        or fixed_first_layer_height >= base_height
-    ):
-        return None
-
-    base_ticks = round(base_height / _LAYER_HEIGHT_GRID_MM)
-    fixed_first_layer_ticks = round(fixed_first_layer_height / _LAYER_HEIGHT_GRID_MM)
-    if base_ticks <= 0:
-        return None
-    if abs(base_height - base_ticks * _LAYER_HEIGHT_GRID_MM) > 1e-9:
-        return None
-    if abs(
-        fixed_first_layer_height
-        - fixed_first_layer_ticks * _LAYER_HEIGHT_GRID_MM
-    ) > 1e-9:
-        return None
-
-    adjustable_ticks = base_ticks - fixed_first_layer_ticks
-    minimum_adjustable_layers = 1 if fixed_first_layer_ticks else 2
-
-    lower_bound = fine_layer_height
-    if min_layer_height_mm is not None:
-        minimum = float(min_layer_height_mm)
-        if not math.isfinite(minimum) or minimum <= 0:
-            return None
-        lower_bound = max(lower_bound, minimum - 1e-9)
-
-    upper_bound = nozzle * _MAX_LAYER_HEIGHT_NOZZLE_RATIO
-    if max_layer_height_mm is not None:
-        maximum = float(max_layer_height_mm)
-        if not math.isfinite(maximum) or maximum <= 0:
-            return None
-        upper_bound = min(upper_bound, maximum)
-    if upper_bound <= fine_layer_height:
-        return None
-
-    candidate_tick_values: list[int] = []
-    for candidate_ticks in range(
-        1,
-        adjustable_ticks // minimum_adjustable_layers + 1,
-    ):
-        if adjustable_ticks % candidate_ticks:
-            continue
-        candidate = candidate_ticks * _LAYER_HEIGHT_GRID_MM
-        if candidate <= fine_layer_height + 1e-9:
-            continue
-        if candidate < lower_bound - 1e-9 or candidate > upper_bound + 1e-9:
-            continue
-        candidate_tick_values.append(candidate_ticks)
-
-    if not candidate_tick_values:
-        return None
-    nominal_ticks = nozzle * 0.5 / _LAYER_HEIGHT_GRID_MM
-    selected_ticks = min(
-        candidate_tick_values,
-        key=lambda candidate_ticks: (abs(candidate_ticks - nominal_ticks), candidate_ticks),
-    )
-    return selected_ticks * _LAYER_HEIGHT_GRID_MM
-
-
 def build_layer_config_ranges_data(
     *,
     base_height_mm: float,
@@ -425,6 +354,7 @@ def build_layer_config_ranges_data(
     backing_infill_density_percent: int = 100,
     solid_depth_mm: float | None = None,
     coating_layer_ranges: tuple[_LayerHeightRange, ...] = (),
+    backing_planes_mm: tuple[float, ...] = (),
 ) -> dict[str, Any] | None:
     """Calculate object-height process overrides without choosing XML fields.
     计算对象高度工艺区间，不在业务计算层决定 XML 字段格式。
@@ -490,6 +420,7 @@ def build_layer_config_ranges_data(
         return None
 
     overrides: list[tuple[float, float, dict[str, float | int | bool]]] = []
+    coarse_lh = None
     if base_height > 0 and enable_base_layer_height_modifier and normalized_face != "double":
         coarse_min_z = 0.0 if normalized_face == "up" else color_height
         coarse_max_z = coarse_min_z + base_height
@@ -508,6 +439,7 @@ def build_layer_config_ranges_data(
                 nozzle_mm=nozzle,
                 fine_layer_height_mm=fine_layer_height,
                 fixed_first_layer_height_mm=first_layer_overlap,
+                backing_planes_mm=backing_planes_mm,
                 min_layer_height_mm=min_layer_height_mm,
                 max_layer_height_mm=max_layer_height_mm,
             )
@@ -536,6 +468,19 @@ def build_layer_config_ranges_data(
             face=normalized_face,
             solid_depth_mm=solid_depth_mm,
         ):
+            # Protect the complete layer intersecting the density boundary.
+            # Changing process settings mid-layer can also shift the optical stack.
+            if normalized_face == "up" and initial_layer_height is not None:
+                step = coarse_lh or fine_layer_height
+                if min_z < initial_layer_height:
+                    min_z = 0.0
+                elif step > 0:
+                    steps = math.floor((min_z - initial_layer_height) / step + 1e-8)
+                    min_z = round(initial_layer_height + steps * step, 9)
+            elif normalized_face == "down" and fine_layer_height > 0:
+                step = coarse_lh or fine_layer_height
+                steps = math.ceil((max_z - color_height) / step - 1e-8)
+                max_z = min(color_height + base_height, round(color_height + steps * step, 9))
             overrides.append(
                 (min_z, max_z, {"infill_density_percent": 100})
             )
@@ -643,6 +588,7 @@ def load_export_project_settings(
     device_profile_id: Optional[str] = None,
     *,
     custom_3mf_template_id: Optional[str] = None,
+    prepare_materials: bool = True,
 ) -> dict:
     """Resolve export settings from FatCat or a saved user project.
 
@@ -707,7 +653,7 @@ def load_export_project_settings(
             source_slicer,
             normalize_slicer_software_id(slicer),
         )
-        return prepare_template_for_export(template, target=target)
+        return prepare_template_for_export(template, target=target) if prepare_materials else template
 
     request = build_builtin_project_settings_request(
         {}, [{"name": "PLA", "colour": "#808080", "material_type": "PLA"}],
@@ -752,9 +698,22 @@ class _CoatingRegions:
 
 
 @dataclass(frozen=True)
+class _CoatingAlignmentConflict:
+    """One stepped-roof coating endpoint that cannot align within nozzle limits."""
+
+    roof_start_z_mm: float
+    target_end_z_mm: float
+    scheduled_end_z_mm: float
+    deviation_mm: float
+
+
+@dataclass(frozen=True)
 class _CoatingLayerPlan:
     ranges: tuple[_LayerHeightRange, ...]
     finest_layer_height_mm: float
+    conflicts: tuple[_CoatingAlignmentConflict, ...] = ()
+    recommended_thicknesses_mm: tuple[float, ...] = ()
+    requested_thickness_mm: float = 0.0
 
 
 def _describe_coating_regions(
@@ -805,6 +764,39 @@ def _fit_coating_layer_height(
     return height if height >= minimum - tolerance else None
 
 
+def _fit_bottom_coating_layer_height(
+    thickness: float, minimum: float, maximum: float, main: float,
+) -> float | None:
+    """Prefer a single build-plate coating layer when thicker than main and printable."""
+    tolerance = _COATING_Z_TOLERANCE_MM
+    if (
+        thickness > main + tolerance
+        and minimum - tolerance <= thickness <= maximum + tolerance
+    ):
+        return round(thickness, 9)
+    return _fit_coating_layer_height(thickness, minimum, maximum, main)
+
+
+def _scheduled_top_boundaries(
+    origin: float,
+    top_end: float,
+    ranges: list[_LayerHeightRange],
+    main: float,
+) -> list[float]:
+    """Return ordered slicer Z boundaries across [origin, top_end]."""
+    tolerance = _COATING_Z_TOLERANCE_MM
+    boundaries = [round(origin, 7)]
+    z = origin
+    while z < top_end - tolerance:
+        sample_z = z + tolerance
+        step = next((h for lo, hi, h in ranges if lo <= sample_z < hi), main)
+        if step <= tolerance:
+            break
+        z = round(z + step, 7)
+        boundaries.append(z)
+    return boundaries
+
+
 def _plan_top_coating_ranges(
     intervals: tuple[tuple[float, float], ...],
     *,
@@ -812,14 +804,15 @@ def _plan_top_coating_ranges(
     minimum: float,
     maximum: float,
     top_layer: float,
-) -> list[_LayerHeightRange]:
+) -> tuple[list[_LayerHeightRange], tuple[_CoatingAlignmentConflict, ...]]:
     if not intervals:
-        return []
+        return [], ()
     origin = intervals[0][0]
     top_start, top_end = intervals[-1]
     tolerance = _COATING_Z_TOLERANCE_MM
     ranges: list[_LayerHeightRange] = []
-    for _, end in intervals[:-1]:
+    unaligned: list[tuple[float, float]] = []
+    for roof_start, end in intervals[:-1]:
         if end >= top_start - tolerance:
             break
         # Each film starts on an authored body plane. Split the body layer
@@ -827,24 +820,110 @@ def _plan_top_coating_ranges(
         layer_index = math.floor((end - origin + tolerance) / main)
         lower = round(origin + layer_index * main, 7)
         upper = round(lower + main, 7)
+        if abs(end - lower) <= tolerance or abs(upper - end) <= tolerance:
+            continue
         before = _fit_coating_layer_height(end - lower, minimum, maximum, main)
         after = _fit_coating_layer_height(upper - end, minimum, maximum, main)
         if before is not None and after is not None:
             ranges.extend(((lower, end, before), (end, upper, after)))
+        else:
+            unaligned.append((roof_start, end))
 
     # Above the last body plane, only film endpoints determine the divisions.
     # A pair of endpoints closer than the minimum cannot both be cut exactly.
     # Keep a printable span through that roof and preserve the highest endpoint.
     start = top_start
     remaining_layer = top_layer
-    for _, end in intervals[:-1]:
+    for roof_start, end in intervals[:-1]:
+        if end <= top_start + tolerance or end >= top_end - tolerance:
+            continue
+        if abs(end - start) <= tolerance:
+            continue
         height = _fit_coating_layer_height(end - start, minimum, maximum, top_layer)
         tail = _fit_coating_layer_height(top_end - end, minimum, maximum, top_layer)
         if height is not None and tail is not None:
             ranges.append((start, end, height))
             start, remaining_layer = end, tail
+        else:
+            unaligned.append((roof_start, end))
     ranges.append((start, top_end, remaining_layer))
-    return ranges
+
+    if not unaligned:
+        return ranges, ()
+
+    boundaries = _scheduled_top_boundaries(origin, top_end, ranges, main)
+    conflicts: list[_CoatingAlignmentConflict] = []
+    for roof_start, target_end in unaligned:
+        scheduled_end = boundaries[-1]
+        for z_lo, z_hi in zip(boundaries, boundaries[1:]):
+            if z_lo - tolerance <= target_end <= z_hi + tolerance:
+                midpoint = (z_lo + z_hi) / 2.0
+                scheduled_end = z_hi if target_end >= midpoint - tolerance else z_lo
+                break
+        conflicts.append(
+            _CoatingAlignmentConflict(
+                roof_start_z_mm=round(roof_start, 7),
+                target_end_z_mm=round(target_end, 7),
+                scheduled_end_z_mm=round(scheduled_end, 7),
+                deviation_mm=round(scheduled_end - target_end, 7),
+            )
+        )
+    return ranges, tuple(conflicts)
+
+
+def _recommend_exact_coating_thicknesses(
+    intervals: tuple[tuple[float, float], ...],
+    *,
+    requested_thickness: float,
+    main: float,
+    minimum: float,
+    maximum: float,
+) -> tuple[float, ...]:
+    """Return grid coating thicknesses that align every stepped roof exactly."""
+    roof_starts = tuple(start for start, _ in intervals)
+    min_tick = round(MIN_COATING_HEIGHT_MM / COATING_HEIGHT_STEP_MM)
+    max_tick = round(MAX_COATING_HEIGHT_MM / COATING_HEIGHT_STEP_MM)
+    exact: list[float] = []
+    for tick in range(min_tick, max_tick + 1):
+        candidate = round(tick * COATING_HEIGHT_STEP_MM, 7)
+        candidate_top = _fit_coating_layer_height(candidate, minimum, maximum, main)
+        if candidate_top is None:
+            continue
+        candidate_intervals = tuple((start, round(start + candidate, 7)) for start in roof_starts)
+        _, candidate_conflicts = _plan_top_coating_ranges(
+            candidate_intervals,
+            main=main,
+            minimum=minimum,
+            maximum=maximum,
+            top_layer=candidate_top,
+        )
+        if not candidate_conflicts:
+            exact.append(candidate)
+    exact.sort(key=lambda value: (round(abs(value - requested_thickness), 7), value))
+    return tuple(exact)
+
+
+def _allow_authored_layer_height(
+    settings: dict[str, Any], height: float, layout: ProjectLayout, slicer_id: str,
+) -> None:
+    """Keep this project's layer lookup minimum compatible with its authored planes."""
+    minima = settings.get("min_layer_height")
+    minimum_changed = False
+    if isinstance(minima, list):
+        for index, value in enumerate(minima):
+            try:
+                if not 0 < float(value) <= height:
+                    minima[index] = f"{height:g}"
+                    minimum_changed = True
+            except (TypeError, ValueError):
+                continue
+    elif isinstance(minima, (float, int)):
+        settings["min_layer_height"] = min(minima or height, height)
+        minimum_changed = settings["min_layer_height"] != minima
+    elif minima is None and slicer_id in {"BambuStudio", "OrcaSlicer"}:
+        settings["min_layer_height"] = [f"{height:g}"] * len(layout["nozzle_diameters"])
+    if minimum_changed or slicer_id != "AnycubicSlicerNext":
+        register_machine_layer_minimum(settings, slicer_id=slicer_id)
 
 
 def _align_project_coating_layers(
@@ -859,8 +938,8 @@ def _align_project_coating_layers(
     main = layout["layer_height"]
     thickness = coating.thickness_mm
     native_max = layout["max_layer_height"]
-    max_height = min(nozzle_mm * _MAX_LAYER_HEIGHT_NOZZLE_RATIO, native_max or math.inf)
-    minimum = min(0.04, main, layout["min_layer_height"] or 0.04)
+    max_height = min(nozzle_mm * MAX_LAYER_HEIGHT_NOZZLE_RATIO, native_max or math.inf)
+    minimum = min(MIN_COATING_HEIGHT_MM, main, layout["min_layer_height"] or MIN_COATING_HEIGHT_MM)
     layer_height = _fit_coating_layer_height(thickness, minimum, max_height, main)
     if layer_height is None:
         raise CoatingLayerHeightError(
@@ -871,41 +950,73 @@ def _align_project_coating_layers(
     native_settings = project
     if slicer_id == "PrusaSlicer" and project.get("config_containers"):
         native_settings = project["config_containers"][0]["configuration"]["print_settings"]
-    ranges = _plan_top_coating_ranges(
+    ranges, conflicts = _plan_top_coating_ranges(
         coating.top_intervals_mm, main=main, minimum=minimum, maximum=max_height, top_layer=layer_height,
     )
-    if coating.on_build_plate:
-        first_key = process_setting_aliases(slicer_id).get("initial_layer_height", "initial_layer_height")
-        native_settings[first_key] = (
-            {"is_percent": False, "value": layer_height}
-            if native_settings is not project else f"{layer_height:g}"
+    recommended = (
+        _recommend_exact_coating_thicknesses(
+            coating.top_intervals_mm,
+            requested_thickness=thickness,
+            main=main,
+            minimum=minimum,
+            maximum=max_height,
         )
+        if conflicts
+        else ()
+    )
+    if conflicts:
+        log.warning(
+            "Stepped top coating has unaligned local roof endpoints within nozzle layer limits",
+            extra={
+                "event": "coating_stepped_roof_alignment_conflict",
+                "requested_thickness_mm": thickness,
+                "main_layer_height_mm": main,
+                "min_layer_height_mm": minimum,
+                "max_layer_height_mm": max_height,
+                "nozzle_mm": nozzle_mm,
+                "conflicts": [
+                    {
+                        "roof_start_z_mm": c.roof_start_z_mm,
+                        "target_end_z_mm": c.target_end_z_mm,
+                        "scheduled_end_z_mm": c.scheduled_end_z_mm,
+                        "deviation_mm": c.deviation_mm,
+                    }
+                    for c in conflicts
+                ],
+                "recommended_thicknesses_mm": list(recommended),
+            },
+        )
+    bottom_layer_height = layer_height
+    if coating.on_build_plate:
+        bottom_layer_height = (
+            _fit_bottom_coating_layer_height(thickness, minimum, max_height, main)
+            or layer_height
+        )
+        first_key = process_setting_aliases(slicer_id).get("initial_layer_height", "initial_layer_height")
+        first_value = (
+            {"is_percent": False, "value": bottom_layer_height}
+            if native_settings is not project else f"{bottom_layer_height:g}"
+        )
+        set_process_setting(native_settings, first_key, first_value, slicer_id)
         # The project already fixes the first film layer. Only subsequent
         # non-default layers in that same film need an object range.
-        if thickness > layer_height + _COATING_Z_TOLERANCE_MM and not math.isclose(layer_height, main):
-            ranges.insert(0, (0.0, thickness, layer_height))
+        if (
+            thickness > bottom_layer_height + _COATING_Z_TOLERANCE_MM
+            and not math.isclose(bottom_layer_height, main)
+        ):
+            ranges.insert(0, (0.0, thickness, bottom_layer_height))
 
     range_minimum = min((height for _, _, height in ranges), default=main)
-    if range_minimum < main:
-        # Bambu/Orca use half the project minimum as their layer-range lookup
-        # offset. If it is larger than the film layer, that lookup can skip
-        # the entire film. Opt into the requested minimum in this project only.
-        native_minima = native_settings.get("min_layer_height")
-        if isinstance(native_minima, list):
-            minima = list(native_minima)
-            for index, value in enumerate(native_minima):
-                try:
-                    if not 0 < float(value) <= range_minimum:
-                        minima[index] = f"{range_minimum:g}"
-                except (TypeError, ValueError):
-                    pass  # Preserve unknown template values for the native reader.
-            native_settings["min_layer_height"] = minima
-        elif isinstance(native_minima, (float, int)):
-            native_settings["min_layer_height"] = min(native_minima or range_minimum, range_minimum)
-        elif native_minima is None and slicer_id in {"BambuStudio", "OrcaSlicer"}:
-            native_settings["min_layer_height"] = [f"{range_minimum:g}"] * len(layout["nozzle_diameters"])
-    finest = min(range_minimum, layer_height) if coating.on_build_plate else range_minimum
-    return _CoatingLayerPlan(tuple(ranges), finest)
+    finest = min(range_minimum, bottom_layer_height) if coating.on_build_plate else range_minimum
+    if finest < main:
+        _allow_authored_layer_height(native_settings, finest, layout, slicer_id)
+    return _CoatingLayerPlan(
+        tuple(ranges),
+        finest,
+        conflicts=conflicts,
+        recommended_thicknesses_mm=recommended,
+        requested_thickness_mm=thickness,
+    )
 
 
 class Slicer3MFWriter:
@@ -947,7 +1058,11 @@ class Slicer3MFWriter:
         native_filament_profiles: Mapping[str, str] | None = None,
         external_spool_material: str | None = None,
         coating_regions: _CoatingRegions | None = None,
-    ):
+        backing_planes_mm: tuple[float, ...] = (),
+        metadata_date: date | None = None,
+        metadata_title: str | None = None,
+        selected_materials: list[MaterialParams] | None = None,
+    ) -> None:
         """Initialize a writer for an exact native target or saved user project.
         初始化使用精确原生目标或已保存用户项目的 3MF 写入器。
 
@@ -979,8 +1094,8 @@ class Slicer3MFWriter:
                 backing receives protected solid ranges next to viewing surfaces.
                 （请求的深层底板填充百分比；薄底板会提升为 100%，较深底板会在
                 观赏面附近写入实心保护区间。）
-            cover_source: Cover thumbnail image source. ``None`` uses silent
-                placeholder (calibration / kit / recipe swatch). ``str`` is
+            cover_source: Cover thumbnail image source. ``None`` keeps silent
+                cover placeholders; plate/top/pick previews use mesh geometry. ``str`` is
                 treated as a filesystem path; ``bytes`` as encoded image bytes;
                 ``PIL.Image.Image`` as a decoded image. Decode failures fall
                 back to placeholder bytes plus one WARNING log per export.
@@ -997,6 +1112,7 @@ class Slicer3MFWriter:
             custom_3mf_template_id: Successfully loaded user template selects
                 preserved tuning instead of target-native material defaults.
                 成功加载的用户模板使用保留调校模式，不套用原生耗材默认值。
+            selected_materials: Loaded archives for the optional planar material list.
             material_types: Source material choices keyed by project material
                 name. None retains the existing choice for legacy inputs;
                 explicit types take precedence over display names. User templates
@@ -1004,20 +1120,15 @@ class Slicer3MFWriter:
                 沿用旧输入的既有选择，明确类型优先于显示名；用户模板保留调校。）
         """
         from config import normalize_slicer_software_id
-        from core.machine_process_overlay import merge_lumina_process_settings
 
         self.output_path = output_path
         self.objects: list[_MeshExportEntry] = []
+        self.coating_layer_plan: _CoatingLayerPlan | None = None
         self.color_mode = color_mode
         self.printer_id = printer_id
         self.slicer = normalize_slicer_software_id(slicer)
-        defaults = dict(self.DEFAULT_SETTINGS)
-        if self.slicer == "PrusaSlicer":
-            defaults["brim_type"] = "outer_only"
-        self.settings = merge_lumina_process_settings(
-            defaults, settings, aliases=process_setting_aliases(self.slicer),
-        )
         self._material_types = dict(material_types or {})
+        self.selected_materials = None if enable_relief else selected_materials
         self.external_spool_material = external_spool_material
         self._native_filament_profiles = dict(native_filament_profiles or {})
         self.device_profile_id = str(device_profile_id or "").strip() or None
@@ -1036,9 +1147,7 @@ class Slicer3MFWriter:
         self.watermark = watermark
         self.enable_relief = bool(enable_relief)
         self.coating_regions = coating_regions
-        self.enable_base_layer_height_modifier = bool(
-            enable_base_layer_height_modifier
-        ) and not self.enable_relief
+        self.backing_planes_mm = backing_planes_mm
         self.enable_wipe_tower_auto_placement = bool(
             enable_wipe_tower_auto_placement
         )
@@ -1048,51 +1157,22 @@ class Slicer3MFWriter:
         if normalized_face_orientation not in _VALID_LAYER_CONFIG_FACES:
             normalized_face_orientation = "down"
         self.face_orientation = normalized_face_orientation
-        self.requested_backing_infill_density_percent = (
-            normalize_backing_infill_density_percent(
-                backing_infill_density_percent
-            )
+        backing = BackingProcess.resolve(
+            backing_infill_density_percent, self.base_height_mm, self.face_orientation,
+            relief=self.enable_relief, layer_modifier=bool(enable_base_layer_height_modifier),
         )
-        if (
-            self.enable_relief
-            and self.requested_backing_infill_density_percent < 100
-        ):
-            raise ValueError(
-                "Sparse backing infill is not supported for variable-height relief exports."
-            )
-        self.effective_backing_infill_density_percent = (
-            resolve_effective_backing_infill_density_percent(
-                self.requested_backing_infill_density_percent,
-                base_height_mm=self.base_height_mm,
-                face=self.face_orientation,
-            )
+        self.enable_base_layer_height_modifier = backing.layer_modifier
+        self.requested_backing_infill_density_percent = backing.requested_density
+        self.effective_backing_infill_density_percent = backing.density
+        self.settings = export_process_settings(
+            self.slicer, self.DEFAULT_SETTINGS, settings, self.effective_backing_infill_density_percent,
         )
-        aliases = process_setting_aliases(self.slicer)
-        # The dedicated backing-density parameter owns this geometry setting.
-        self.settings = merge_lumina_process_settings(
-            self.settings,
-            {"sparse_infill_density": f"{self.effective_backing_infill_density_percent}%"},
-            aliases=aliases,
-        )
-        if self.effective_backing_infill_density_percent < 100:
-            # A zero-layer top shell leaves the non-viewing face as exposed
-            # sparse infill even when the template carries a thickness value.
-            # Keep the template thickness contract and require one top skin.
-            top_field = aliases.get("top_shell_layers", "top_shell_layers")
-            top_values = {
-                str(value) for key, value in self.settings.items()
-                if aliases.get(key, key) == top_field and value is not None
-            }
-            # Keep conflicting explicit aliases intact for SDK validation.
-            if len(top_values) <= 1:
-                top_layers = max(1, int(next(iter(top_values), "0")))
-                self.settings = merge_lumina_process_settings(
-                    self.settings, {"top_shell_layers": str(top_layers)}, aliases=aliases,
-                )
         self._project_slot_names: list[str] = []
         self._project_preview_colors: dict | None = None
         self._source_slot_indices: dict[str, int] = {}
         self.cover_source: "str | bytes | Image.Image | None" = cover_source
+        self.metadata_date = metadata_date
+        self.metadata_title = metadata_title
         self.cover_bundle: Optional[CoverPngBundle] = None
         self.preserve_template_filament_slots = preserve_template_filament_slots
         self._custom_template = (
@@ -1111,16 +1191,9 @@ class Slicer3MFWriter:
             self._custom_template is None or self.build_plate_id is not None
         ):
             return
-        target = self._select_metadata_target()
-        self._template_build_plate = resolve_template_build_plate(
-            slicer_id=target.slicer_id,
-            default_build_plate_uid=target.build_plate_uid,
-            model_plate_value=self._custom_template.get("_lumina_template_plate_value"),
-            sidecar_bed_value=self._custom_template.get("_lumina_template_sidecar_bed"),
-            project_bed_value=read_project_layout(
-                self._custom_template, slicer_id=self.slicer,
-            )["bed_type"],
-        )
+        from core.custom_3mf_templates import imported_template_build_plate
+
+        self._template_build_plate = imported_template_build_plate(self._custom_template, self._select_metadata_target())
 
     def add_mesh(self, mesh: trimesh.Trimesh, name: str, color_rgb: tuple):
         """Add a mesh object to the scene.
@@ -1293,8 +1366,12 @@ class Slicer3MFWriter:
                 override_build_plate=self.build_plate_id is not None or self._template_build_plate is not None,
             )
 
-        from core.machine_process_overlay import build_lumina_process_settings
+        from core.machine_process_overlay import (
+            build_lumina_process_settings,
+            strip_native_post_compose_settings,
+        )
 
+        compose_settings, _ = strip_native_post_compose_settings(self.settings)
         materials = [
             {
                 "name": name,
@@ -1306,7 +1383,7 @@ class Slicer3MFWriter:
         ]
         request = build_builtin_project_settings_request(
             build_lumina_process_settings(
-                self.settings, nozzle_size=self.nozzle_size, slicer_id=self.slicer,
+                compose_settings, nozzle_size=self.nozzle_size, slicer_id=self.slicer,
                 aliases=process_setting_aliases(self.slicer),
             ),
             materials,
@@ -1363,9 +1440,62 @@ class Slicer3MFWriter:
         model_request = self._build_export_model_request(
             metadata_target, assembly_id, geometry, material_palette, project,
         )
-        fatcat_resource_bytes = self._build_resource_bytes()
+        fatcat_resource_bytes = self._build_resource_bytes(project, model_request)
         model_request["resource_roles"] = list(fatcat_resource_bytes)
-        model_metadata = compose_model_metadata(project.settings, model_request)
+        enamel_ids = {
+            str(part_id) for part_id, entry in zip(geometry.object_ids, self.objects)
+            if self.slicer == "BambuStudio" and entry.mesh.metadata.get("lumina_print_role") == "optical_enamel"
+        }
+        if self.slicer == "BambuStudio" and any(
+            entry.mesh.metadata.get("lumina_print_role") in {"empty_lineart_wire", "custom_empty_wire", "custom_flat_wire"}
+            for entry in self.objects
+        ):
+            set_process_setting(project.settings, "wall_generator", "classic", self.slicer)
+        if enamel_ids:
+            # Every optical layer is supported by the preceding layer. Bambu's
+            # floating-shell heuristic misclassifies sub-nozzle pigment islands.
+            set_process_setting(project.settings, "detect_floating_vertical_shell", "0", self.slicer)
+            # Resolve the interfaces in dense structural artwork. Single-bead
+            # turns retain the native Arachne path simplification.
+            precision = [entry.mesh.metadata["optical_slice_resolution_mm"] for entry in self.objects
+                         if "optical_slice_resolution_mm" in entry.mesh.metadata]
+            if precision:
+                resolution = str(min(float(project.settings.get("resolution", .012)), *precision))
+                set_process_setting(project.settings, "resolution", resolution, self.slicer)
+        # Preserve sub-micron separations where the optical meshes request them.
+        radii = [entry.mesh.metadata["optical_slice_closing_radius_mm"] for entry in self.objects
+                 if "optical_slice_closing_radius_mm" in entry.mesh.metadata]
+        if radii:
+            radius = str(min(float(project.settings.get("slice_closing_radius", .049)), *radii))
+            set_process_setting(project.settings, "slice_closing_radius", radius, self.slicer)
+        try:
+            model_metadata = compose_model_metadata(project.settings, model_request)
+        except (ValueError, RuntimeError) as exc:
+            if self._custom_template is None:
+                raise
+            raise template_projection_error(self._custom_template, project_request, exc, "model_settings.config") from exc
+        complete_native_metadata(
+            model_metadata, model_request, fatcat_resource_bytes, output_path=self.output_path,
+            metadata_date=self.metadata_date, title=self.metadata_title,
+        )
+        if enamel_ids:
+            # Solid infill owns the optical layers. A perimeter around each
+            # ink pixel introduces sub-nozzle Arachne return strokes.
+            settings_part = next(part for part in model_metadata["parts"]
+                                 if part["path"].lstrip("/") == "Metadata/model_settings.config")
+            root = ElementTree.fromstring(settings_part["content"])
+            for volume in root.findall(".//part"):
+                if volume.get("id") in enamel_ids:
+                    ElementTree.SubElement(volume, "metadata", key="wall_loops", value="0")
+            settings_part["content"] = ElementTree.tostring(root, encoding="unicode")
+        if project.coating_layers and project.coating_layers.conflicts:
+            _attach_coating_alignment_metadata_part(
+                model_metadata,
+                json.dumps(
+                    _build_coating_alignment_metadata_payload(project.coating_layers),
+                    ensure_ascii=False,
+                ),
+            )
         root_model = model_metadata.get("root_model")
         if not isinstance(root_model, dict):
             raise RuntimeError(
@@ -1373,6 +1503,18 @@ class Slicer3MFWriter:
             )
         _apply_root_model_metadata(builder, root_model)
         _apply_metadata_components(builder, model_metadata, fatcat_resource_bytes)
+
+        if self.selected_materials:
+            try:
+                from core.lumina_3mf_metadata import LUMINA_MATERIALS_PART_PATH, build_lumina_materials_v2_bytes
+
+                payload = build_lumina_materials_v2_bytes(self.selected_materials, material_palette, project.settings)
+                n3mf = _get_n3mf()
+                if not any(item["extension"] == "json" for item in model_metadata["content_types"]):
+                    builder.add_custom_content_type(n3mf.CustomContentType("json", "application/json"))
+                builder.add_custom_part(n3mf.CustomPart("/" + LUMINA_MATERIALS_PART_PATH, "application/json", payload))
+            except Exception as exc:
+                log.warning("Skipping optional Lumina material list: %s", exc)
 
         # geometry retains every zero-copy array through the final native write.
         self._write_document(builder)
@@ -1469,12 +1611,53 @@ class Slicer3MFWriter:
             raise RuntimeError(
                 "Fat Cat C++ project composer returned invalid project JSON"
             ) from exc
+        from core.machine_process_overlay import (
+            align_native_initial_layer_infill_width,
+            apply_native_post_compose_settings,
+            disable_bambu_mixed_color_sublayer,
+            strip_native_post_compose_settings,
+        )
+
+        if base_project is None:
+            # FatCat preserves these native preset fields outside its override contract.
+            align_native_initial_layer_infill_width(final_project, self.nozzle_size, self.slicer)
+            _, native_post = strip_native_post_compose_settings(self.settings)
+            apply_native_post_compose_settings(final_project, native_post, self.slicer)
+        disable_bambu_mixed_color_sublayer(final_project, self.slicer)
 
         # Layout consumes the exact project produced by the one C++ compose
         # call.  The placement result is then patched through Fat Cat's
         # existing explicit tower-field API instead of composing the whole
         # project a second time.
+        complete_anycubic_purge_volumes(final_project, self.slicer)
         project_layout = read_project_layout(final_project, slicer_id=self.slicer)
+        fine = project_layout["layer_height"]
+        first = project_layout["initial_layer_height"]
+        maximum = min(
+            float(self.nozzle_size) * MAX_LAYER_HEIGHT_NOZZLE_RATIO,
+            project_layout["max_layer_height"] or math.inf,
+        )
+        if fine > maximum + 1e-8:
+            raise ValueError(
+                f"光学层高 {fine:g} mm 超过当前喷嘴上限 {maximum:g} mm。 / "
+                f"Optical layer height {fine:g} mm exceeds the selected nozzle limit of {maximum:g} mm."
+            )
+        reset_first = first is not None and first > maximum + 1e-8
+        minimum = min(fine, first) if first and first > 0 else fine
+        lower_minimum = project_layout["min_layer_height"] is not None and minimum < project_layout["min_layer_height"]
+        if reset_first or lower_minimum:
+            native_settings = final_project
+            if self.slicer == "PrusaSlicer" and final_project.get("config_containers"):
+                native_settings = final_project["config_containers"][0]["configuration"]["print_settings"]
+            if reset_first:
+                key = process_setting_aliases(self.slicer).get("initial_layer_height", "initial_layer_height")
+                first_value = (
+                    {"is_percent": False, "value": fine} if native_settings is not final_project else f"{fine:g}"
+                )
+                set_process_setting(native_settings, key, first_value, self.slicer)
+            if lower_minimum:
+                _allow_authored_layer_height(native_settings, minimum, project_layout, self.slicer)
+            project_layout = read_project_layout(final_project, slicer_id=self.slicer)
         coating_layers = None
         if self.coating_regions is not None:
             coating_layers = _align_project_coating_layers(
@@ -1482,6 +1665,7 @@ class Slicer3MFWriter:
                 slicer_id=self.slicer, nozzle_mm=float(self.nozzle_size),
             )
             project_layout = read_project_layout(final_project, slicer_id=self.slicer)
+        self.coating_layer_plan = coating_layers
         effective_settings = composed_project["effective_settings"]
         placement = self._get_wipe_tower_placement(
             effective_settings=effective_settings,
@@ -1496,7 +1680,7 @@ class Slicer3MFWriter:
         if tower_changes:
             final_project = patch_wipe_tower(
                 final_project, tower_changes,
-                composed_project["wipe_tower_dialect"],
+                composed_project["wipe_tower_dialect"], slicer_id=self.slicer,
             )
         build_item_properties = composed_project.get("build_item_properties")
         if not isinstance(build_item_properties, dict) or any(
@@ -1575,6 +1759,9 @@ class Slicer3MFWriter:
             bed_type=metadata_defaults["plate_value"],
         )
         model_request["active_material_count"] = len(material_palette)
+        model_request["transform"] = [1, 0, 0, 0, 1, 0, 0, 0, 1, *project.build_translation]
+        model_request["offset_mm"] = [0, 0, 0]
+        apply_p3c_hotend_mapping(model_request, project.settings)
         if self.external_spool_material is not None:
             model_request["plate"]["filament_maps"] = external_spool_filament_map(
                 self.external_spool_material, [name for name, _ in material_palette],
@@ -1645,31 +1832,50 @@ class Slicer3MFWriter:
                 backing_infill_density_percent=(
                     100 if self.enable_relief else self.effective_backing_infill_density_percent
                 ),
+                backing_planes_mm=self.backing_planes_mm,
                 coating_layer_ranges=project.coating_layers.ranges if project.coating_layers else (),
             )
             if layer_ranges is not None:
                 component_inputs["layer_config_ranges"] = layer_ranges
         return component_inputs
 
-    def _build_resource_bytes(self) -> dict[str, bytes]:
+    def _build_resource_bytes(
+        self, project: _SingleExportProject, model_request: ModelMetadataRequest,
+    ) -> dict[str, bytes]:
         """Build this scene's cover and preview resources."""
         self._ensure_cover_bundle()
         cover_bundle = self.cover_bundle
         if cover_bundle is None:
             raise RuntimeError("Lumina did not produce a cover resource bundle")
-        placeholder_preview = self._build_preview_placeholder_png_bytes()
+        try:
+            renderer = PlatePreviewRenderer(project.layout.get("printable_area", []))
+        except (TypeError, ValueError):
+            # Keep the existing missing-bed export path; unknown coordinates
+            # cannot support a truthful picking projection.
+            renderer = None
+        if renderer is None:
+            top_preview = pick_preview = build_empty_plate_preview()
+        else:
+            for entry in self.objects:
+                renderer.add_mesh(
+                    entry.mesh.vertices, entry.mesh.faces, entry.color_rgb,
+                    int(model_request["identify_id"]), model_request["transform"],
+                )
+            top_preview, pick_preview = renderer.png_bytes()
+        use_projection = renderer is not None and cover_bundle.is_placeholder
+        plate_main = top_preview if use_projection else cover_bundle.plate_main
         fatcat_resource_bytes = {
-            "plate_main": cover_bundle.plate_main,
-            "plate_no_light": cover_bundle.plate_no_light,
-            "top_preview": placeholder_preview,
-            "pick_preview": placeholder_preview,
+            "plate_main": plate_main,
+            "plate_no_light": top_preview if use_projection else cover_bundle.plate_no_light,
+            "top_preview": top_preview,
+            "pick_preview": pick_preview,
             "thumbnail_package": cover_bundle.thumbnail_3mf,
             "thumbnail_middle": cover_bundle.thumbnail_middle,
             "thumbnail_small": cover_bundle.thumbnail_small,
         }
         if "plate_small" in metadata_resource_specs(self.slicer):
             fatcat_resource_bytes["plate_small"] = (
-                self._build_plate_small_bytes(cover_bundle.plate_main)
+                self._build_plate_small_bytes(plate_main)
             )
         return fatcat_resource_bytes
 
@@ -1690,6 +1896,8 @@ class Slicer3MFWriter:
         # 坐标。九位有效数字足以无歧义地往返任意 IEEE-754 float32，同时避免
         # 任意提高精度带来的文件体积成本。
         opts.vertex_precision = 9
+        opts.compression = n3mf.WriteOptions.Compression.Auto
+        opts.deflate_level = 1
         opts.compact_xml = True
         # Removing an individual face from an otherwise closed indexed shell
         # creates an open mesh. Vector geometry handles exact float32 collapse
@@ -1949,43 +2157,6 @@ class Slicer3MFWriter:
                 extra=extra,
             )
 
-    @staticmethod
-    def _build_preview_placeholder_png_bytes() -> bytes:
-        """Build a tiny valid PNG payload for referenced plate preview assets.
-
-        构建一个微型合法 PNG，用于未渲染时占位 ``Metadata/plate_*.png`` /
-        ``top_*.png`` / ``pick_*.png`` 等预览资源。
-
-        Returns:
-            bytes: A Pillow-generated 2x2 opaque grey PNG, guaranteed to pass
-                ``PIL.Image.verify()`` and any downstream PNG decoder. The
-                result is cached at module level so repeated calls during a
-                single export are free.
-                （由 Pillow 生成的 2x2 不透明灰色 PNG，保证能通过
-                ``PIL.Image.verify()`` 以及下游任意 PNG 解码器；模块级缓存，
-                同一次导出多次调用零额外开销）
-
-        Notes:
-            The previous implementation was a hardcoded 68-byte payload whose
-            ``IDAT`` chunk CRC was incorrect. Bambu Studio and Orca-family
-            slicers silently ignore malformed thumbnails and render a blank
-            tile, but Anycubic Slicer Next decodes every referenced
-            ``Metadata/*.png`` eagerly on import and crashes on the bad CRC,
-            producing a Windows ``Application Hang`` event.
-            （此前硬编码的 68 字节占位 PNG 的 ``IDAT`` chunk CRC 错误；
-            Bambu Studio 与 Orca 家族切片器对坏缩略图静默降级，
-            但纵维立方切片软件 Anycubic Slicer Next 在导入时会预渲染每一张
-            ``Metadata/*.png``，遇到坏 CRC 直接崩溃，在 Windows 事件日志中
-            表现为 ``Application Hang``。）
-        """
-        global _PREVIEW_PLACEHOLDER_PNG_BYTES
-        if _PREVIEW_PLACEHOLDER_PNG_BYTES is None:
-            image = Image.new("RGBA", (2, 2), (128, 128, 128, 255))
-            buffer = io.BytesIO()
-            image.save(buffer, format="PNG", optimize=True)
-            _PREVIEW_PLACEHOLDER_PNG_BYTES = buffer.getvalue()
-        return _PREVIEW_PLACEHOLDER_PNG_BYTES
-
     _build_plate_small_bytes = staticmethod(build_plate_small_preview)
 
     def _build_plate_summary_input(
@@ -2058,19 +2229,204 @@ class Slicer3MFWriter:
 BambuStudio3MFWriter = Slicer3MFWriter
 
 
-def read_wipe_tower_placement_warnings(
-    threemf_path: str | os.PathLike[str],
-) -> list[str]:
-    """Read stable wipe-tower warning codes embedded in a generated 3MF.
+ANYCUBIC_FINE_LAYER_NOTICE = "anycubic_save_copy_fine_layer_notice"
+COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE = "coating_stepped_roof_alignment_conflict"
+COATING_ALIGNMENT_METADATA_PATH = "Metadata/lumina_coating_alignment.json"
 
-    读取生成 3MF 内嵌的稳定擦料塔警告代码。旧文件或无警告文件返回空列表。
 
-    Args:
-        threemf_path: Generated 3MF path. (生成的 3MF 路径)
+def _format_coating_mm(value: float, *, signed: bool = False) -> str:
+    rounded = round(float(value), 4)
+    if abs(rounded) < 1e-9:
+        rounded = 0.0
+    if abs(rounded - round(rounded, 2)) < 1e-6:
+        return f"{rounded:+.2f}" if signed else f"{rounded:.2f}"
+    text = f"{rounded:+.4f}" if signed else f"{rounded:.4f}"
+    return text.rstrip("0").rstrip(".")
 
-    Returns:
-        list[str]: Warning codes requiring user attention. (需要用户处理的警告代码)
-    """
+
+def _build_coating_alignment_metadata_payload(plan: _CoatingLayerPlan) -> dict[str, Any]:
+    deviations = list(dict.fromkeys(round(c.deviation_mm, 4) for c in plan.conflicts))
+    return {
+        "schema_version": 1,
+        "warning_code": COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE,
+        "requested_thickness_mm": round(plan.requested_thickness_mm, 4),
+        "deviations_mm": deviations,
+        "recommended_thicknesses_mm": [round(v, 4) for v in plan.recommended_thicknesses_mm],
+        "conflicts": [
+            {
+                "roof_start_z_mm": c.roof_start_z_mm,
+                "target_end_z_mm": c.target_end_z_mm,
+                "scheduled_end_z_mm": c.scheduled_end_z_mm,
+                "deviation_mm": c.deviation_mm,
+            }
+            for c in plan.conflicts
+        ],
+    }
+
+
+def _attach_coating_alignment_metadata_part(
+    model_metadata: dict[str, Any], content: str,
+) -> None:
+    model_metadata.setdefault("parts", []).append({
+        "path": f"/{COATING_ALIGNMENT_METADATA_PATH}",
+        "media_type": "application/json",
+        "content": content,
+    })
+    content_types = model_metadata.setdefault("content_types", [])
+    if not any(
+        isinstance(item, Mapping) and item.get("extension") == "json"
+        for item in content_types
+    ):
+        content_types.append({"extension": "json", "media_type": "application/json"})
+
+
+def _extract_coating_alignment_entries(raw: object) -> list[dict[str, Any]]:
+    if not isinstance(raw, Mapping):
+        return []
+    raw_entries = raw.get("entries")
+    if isinstance(raw_entries, list):
+        return [dict(item) for item in raw_entries if isinstance(item, Mapping)]
+    if raw.get("warning_code") == COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE or raw.get("conflicts"):
+        return [dict(raw)]
+    return []
+
+
+def merge_coating_alignment_metadata_payloads(
+    raw_payloads: list[bytes | str] | tuple[bytes | str, ...],
+) -> str | None:
+    """Combine coating alignment conflict metadata across merged source 3MFs."""
+    entries: list[dict[str, Any]] = []
+    for raw_item in raw_payloads:
+        try:
+            text = raw_item.decode("utf-8") if isinstance(raw_item, (bytes, bytearray)) else str(raw_item)
+            parsed = json.loads(text)
+        except (UnicodeDecodeError, ValueError):
+            continue
+        for entry in _extract_coating_alignment_entries(parsed):
+            if _format_coating_alignment_entry_warning(entry) is None:
+                continue
+            entries.append(entry)
+    if not entries:
+        return None
+    if len(entries) == 1:
+        return json.dumps(entries[0], ensure_ascii=False)
+    return json.dumps(
+        {
+            "schema_version": 1,
+            "warning_code": COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE,
+            "entries": entries,
+        },
+        ensure_ascii=False,
+    )
+
+
+def _format_coating_alignment_entry_warning(entry: Mapping[str, Any]) -> str | None:
+    conflicts = entry.get("conflicts")
+    deviations_raw = entry.get("deviations_mm")
+    deviations: list[float] = []
+    if isinstance(deviations_raw, list):
+        for val in deviations_raw:
+            try:
+                num = float(val)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(num):
+                deviations.append(num)
+    elif isinstance(conflicts, list):
+        for item in conflicts:
+            if not isinstance(item, Mapping):
+                continue
+            try:
+                num = float(item.get("deviation_mm"))
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(num):
+                deviations.append(num)
+    if not deviations and not (isinstance(conflicts, list) and conflicts):
+        return None
+    parts: list[str] = []
+    target_raw = entry.get("requested_thickness_mm")
+    try:
+        target = float(target_raw) if target_raw is not None else None
+    except (TypeError, ValueError):
+        target = None
+    if target is not None and math.isfinite(target) and target > 0:
+        parts.append(f"target={_format_coating_mm(target)}")
+    if deviations:
+        unique_devs = list(dict.fromkeys(_format_coating_mm(d, signed=True) for d in deviations))
+        parts.append("deviation=" + ",".join(unique_devs))
+    rec_raw = entry.get("recommended_thicknesses_mm")
+    if isinstance(rec_raw, list):
+        recs: list[str] = []
+        for val in rec_raw:
+            try:
+                num = float(val)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(num) and num > 0:
+                formatted = _format_coating_mm(num)
+                if formatted not in recs:
+                    recs.append(formatted)
+            if len(recs) >= 2:
+                break
+        if recs:
+            parts.append("recommended=" + ",".join(recs))
+    if not parts:
+        return COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE
+    return f"{COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE}:{';'.join(parts)}"
+
+
+def read_coating_alignment_warnings(payload: str | None) -> list[str]:
+    """Read stepped-roof coating alignment warning codes from metadata JSON."""
+    if not payload:
+        return []
+    try:
+        parsed = json.loads(payload)
+    except ValueError:
+        return []
+    warnings: list[str] = []
+    for entry in _extract_coating_alignment_entries(parsed):
+        warning = _format_coating_alignment_entry_warning(entry)
+        if warning is not None:
+            warnings.append(warning)
+    return list(dict.fromkeys(warnings))
+
+
+def format_coating_alignment_warning_message(warning: str) -> str:
+    """Format a human-readable bilingual notice from a coating alignment warning code."""
+    fields: dict[str, str] = {}
+    prefix = f"{COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE}:"
+    if warning.startswith(prefix):
+        for token in warning[len(prefix):].split(";"):
+            key, sep, value = token.partition("=")
+            if sep and key:
+                fields[key] = value
+    target = f"{fields['target']} mm" if fields.get("target") else ""
+    deviation = " / ".join(f"{v} mm" for v in fields.get("deviation", "").split(",") if v)
+    recommended = " / ".join(f"{v} mm" for v in fields.get("recommended", "").split(",") if v)
+    if target and deviation and recommended:
+        return (
+            f"文件已生成，但部分阶梯顶面镀层无法与切片层高精确对齐（目标厚度 {target}，实际偏差 {deviation}）。"
+            f"建议改用 {recommended} 以获得精确对齐。 / "
+            f"The file is ready, but some stepped top-surface coating roofs cannot align exactly with slicer layers "
+            f"(target {target}, actual deviation {deviation}). Consider using {recommended} for exact alignment."
+        )
+    if target and deviation:
+        return (
+            f"文件已生成，但部分阶梯顶面镀层无法与切片层高精确对齐（目标厚度 {target}，实际偏差 {deviation}）。"
+            f"请调整镀层厚度或主层高以获得精确对齐。 / "
+            f"The file is ready, but some stepped top-surface coating roofs cannot align exactly with slicer layers "
+            f"(target {target}, actual deviation {deviation}). Adjust the coating thickness or main layer height for exact alignment."
+        )
+    return (
+        "文件已生成，但部分阶梯顶面镀层无法与切片层高精确对齐。请调整镀层厚度或主层高。 / "
+        "The file is ready, but some stepped top-surface coating roofs cannot align exactly with slicer layers. "
+        "Adjust the coating thickness or main layer height."
+    )
+
+
+def read_export_warnings(threemf_path: str | os.PathLike[str]) -> list[str]:
+    """Collect download notices from native projects, including independent plates in a ZIP."""
 
     def package_warnings(package: zipfile.ZipFile) -> list[str]:
         from utils.fatcat_metadata import detect_template_source
@@ -2081,23 +2437,54 @@ def read_wipe_tower_placement_warnings(
             package.read(common[role]).decode("utf-8") if common[role] in members else None
             for role in ("source_model", "slice_info")
         ))
-        metadata_path = template_import_parts(source["source_slicer"] or "BambuStudio")["wipe_tower_placement"]
-        if metadata_path not in package.namelist():
-            return []
-        return read_placement_warnings(package.read(metadata_path).decode("utf-8"))
+        slicer = source["source_slicer"] or "BambuStudio"
+        paths = template_import_parts(slicer)
+        placement = paths["wipe_tower_placement"]
+        warnings = read_placement_warnings(package.read(placement).decode("utf-8")) if placement in members else []
+        if slicer == "AnycubicSlicerNext" and paths["project_settings"] in members:
+            try:
+                settings = json.loads(package.read(paths["project_settings"]))
+            except (ValueError, UnicodeDecodeError):
+                settings = None
+            if isinstance(settings, dict) and has_machine_layer_minimum(settings, slicer_id=slicer):
+                warnings.append(ANYCUBIC_FINE_LAYER_NOTICE)
+        if COATING_ALIGNMENT_METADATA_PATH in members:
+            try:
+                coating_payload = package.read(COATING_ALIGNMENT_METADATA_PATH).decode("utf-8")
+            except UnicodeDecodeError:
+                coating_payload = None
+            if coating_payload:
+                warnings.extend(read_coating_alignment_warnings(coating_payload))
+        return warnings
 
+    warnings: list[str] = []
     try:
         with zipfile.ZipFile(os.fspath(threemf_path), "r") as package:
-            warnings = package_warnings(package)
+            try:
+                warnings.extend(package_warnings(package))
+            except (zipfile.BadZipFile, KeyError, UnicodeDecodeError, ValueError):
+                pass
             # Independent plate downloads carry complete native 3MF projects.
             # Surface warnings from each project through the same API contract.
             for name in package.namelist():
                 if name.lower().endswith(".3mf"):
-                    with zipfile.ZipFile(io.BytesIO(package.read(name))) as project:
-                        warnings.extend(package_warnings(project))
-    except (OSError, zipfile.BadZipFile, KeyError, UnicodeDecodeError, ValueError):
+                    try:
+                        with zipfile.ZipFile(io.BytesIO(package.read(name))) as project:
+                            warnings.extend(package_warnings(project))
+                    except (OSError, zipfile.BadZipFile, KeyError, UnicodeDecodeError, ValueError):
+                        continue
+    except (OSError, zipfile.BadZipFile):
         return []
     return list(dict.fromkeys(warnings))
+
+
+def read_wipe_tower_placement_warnings(threemf_path: str | os.PathLike[str]) -> list[str]:
+    """Keep the placement-only contract for calibration and legacy callers."""
+    return [
+        code for code in read_export_warnings(threemf_path)
+        if code != ANYCUBIC_FINE_LAYER_NOTICE
+        and not code.startswith(COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE)
+    ]
 
 
 def export_scene_with_slicer_metadata(
@@ -2126,12 +2513,14 @@ def export_scene_with_slicer_metadata(
     preserve_template_filament_slots: Optional[bool] = None,
     custom_3mf_template_id: Optional[str] = None,
     material_types: Mapping[str, str | None] | None = None,
+    selected_materials: list[MaterialParams] | None = None,
     native_filament_profiles: Mapping[str, str] | None = None,
     backing_output: str = "same_project",
     source_slot_indices: Mapping[str, int] | None = None,
     external_spool_material: str | None = None,
     coating_height_mm: float = 0.0,
-):
+    backing_planes_mm: tuple[float, ...] = (),
+) -> str:
     """Export a Trimesh scene as the selected slicer's native 3MF project.
     将 Trimesh 场景导出为所选切片软件的原生 3MF 工程。
 
@@ -2167,8 +2556,8 @@ def export_scene_with_slicer_metadata(
             emits viewing-surface solid ranges for deeper backing.
             （请求的深层底板填充百分比；写入器会把完全受保护的底板提升为 100%，
             并为较深底板输出观赏面实心区间。）
-        cover_source: Cover thumbnail image source. ``None`` uses silent
-            placeholder (calibration / kit / recipe swatch / 既有调用方默认值);
+        cover_source: Cover thumbnail image source. ``None`` keeps silent cover
+            placeholders and renders plate/top/pick previews from mesh geometry;
             ``str`` is a filesystem path, ``bytes`` is encoded image bytes,
             ``PIL.Image.Image`` is a decoded image. Decode failures fall back
             to placeholder bytes plus one WARNING log per export.
@@ -2184,6 +2573,7 @@ def export_scene_with_slicer_metadata(
             控制是否保留原生项目的来源槽数；``False`` 会按已选调色板裁剪。）
         custom_3mf_template_id: Stored user template to load without native
             material replacement.（加载已保存的用户模板并保留耗材调校。）
+        selected_materials: Loaded archives for the optional planar material list.
         material_types: Explicit source material choices keyed by project slot
             name, independent of display colours. None retains the legacy
             material choice; explicit values override display-name inference.
@@ -2208,6 +2598,8 @@ def export_scene_with_slicer_metadata(
         ]))
         source_indices = {name: index for index, name in enumerate(source_palette)}
         source_indices.update(source_slot_indices or {})
+        split_settings = dict(settings or {})
+        split_settings["initial_layer_height"] = split_settings.get("layer_height", DEFAULT_EXPORT_SETTINGS["layer_height"])
         named_colors = dict(preview_colors)
         for index, name in enumerate(source_palette):
             named_colors[name] = _resolve_preview_color_for_slot_name(
@@ -2220,9 +2612,9 @@ def export_scene_with_slicer_metadata(
             exporter=partial(
                 export_scene_with_slicer_metadata, preview_colors=named_colors,
                 source_slot_indices=source_indices,
-                settings=settings, color_mode=color_mode, printer_id=printer_id,
+                settings=split_settings, color_mode=color_mode, printer_id=printer_id,
                 slicer=slicer, nozzle_size=nozzle_size, watermark=watermark,
-                enable_base_layer_height_modifier=enable_base_layer_height_modifier,
+                enable_base_layer_height_modifier=False,
                 enable_wipe_tower_auto_placement=enable_wipe_tower_auto_placement,
                 enable_relief=enable_relief, face_orientation=face_orientation,
                 backing_infill_density_percent=backing_infill_density_percent,
@@ -2273,11 +2665,13 @@ def export_scene_with_slicer_metadata(
         preserve_template_filament_slots=preserve_template_filament_slots,
         custom_3mf_template_id=custom_3mf_template_id,
         material_types=material_types,
+        selected_materials=selected_materials,
         native_filament_profiles=native_filament_profiles,
         external_spool_material=external_spool_material,
         coating_regions=_describe_coating_regions(scene, coating_height_mm, face_orientation),
         enable_relief=bool(enable_relief),
         enable_base_layer_height_modifier=bool(enable_base_layer_height_modifier),
+        backing_planes_mm=backing_planes_mm,
         enable_wipe_tower_auto_placement=bool(enable_wipe_tower_auto_placement),
         base_height_mm=float(base_height_mm),
         color_height_mm=float(color_height_mm),

@@ -13,8 +13,10 @@
 // * the downloaded 3MF of the real case: same TTL, lifecycle, public flag and session ownership; the filename is
 //   "<stem>_puzzle.3mf" (the stem is a random temporary name on both sides); the same entries in the same order;
 //   PNG entries by decoded pixels; every other entry as text after masking. Masked: UUIDs (→ <uuidN> in order of
-//   first appearance) and the ZIP entry date/time fields (not compared). Geometry is thus equal value by value.
-// The real case runs the whole piece export and the 3MF assembly on both sides with
+//   first appearance), the Title and dates of a model and the `source_file` names in Metadata/model_settings.config
+//   (random temporary names and the local time), and the ZIP entry date/time fields (not compared). Geometry is thus equal value by value.
+// The materials of the `archive` cases do not exist, so the material selection is replaced on both sides there.
+// The real cases run the whole piece export and the 3MF assembly on both sides with
 // tests/fixtures/common/luts/rybw4.npy and the original native material selection.
 // Known differences: none at present (the list below is checked by a separate test).
 import { createHash } from "node:crypto";
@@ -24,9 +26,11 @@ import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
 import { fileRegistry, sessionStore, workerPool } from "../src/api/dependencies";
 import { externalizePreviewCacheToArtifacts } from "../src/api/preview_cache_artifacts";
+import * as selection from "../src/api/routers/converter/export_materials";
 import type { NdArray } from "../src/core/ndarray";
+import { CloisonneSolidError } from "../src/core/errors";
 import { BrokenProcessPool } from "../src/engine/compute_client";
-import { ValueError } from "../src/engine/errors";
+import { MemoryError, ValueError } from "../src/engine/errors";
 import type { HttpResponse } from "../src/engine/http";
 import { fileExists, getEngineId, openFileWriter, readFileBytes, writeFile } from "../src/engine/storage";
 import { loadNpy } from "../src/lib/npy";
@@ -35,10 +39,12 @@ import { Image } from "../src/lib/pillow_image";
 import { initImageCodec } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
 import { openZipFile } from "../src/lib/zip_file";
+import { withoutWorkshopForm } from "./support/generation";
 import { installMachineRegistry } from "./support/threemf_package";
 
 type Json = any;
-const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-puzzle/cases.json", import.meta.url), "utf8"));
+const cases = withoutWorkshopForm(JSON.parse(
+  readFileSync(new URL("../../tests/fixtures/converter-puzzle/cases.json", import.meta.url), "utf8")));
 const lutBytes = new Uint8Array(readFileSync(new URL(`../../tests/fixtures/${cases.inputs.lut}`, import.meta.url)));
 const MISSING_SESSION = "00000000-0000-0000-0000-000000000000";
 /** GRID of the generator: the parameters of cases without their own. */
@@ -47,18 +53,21 @@ const GRID = { target_height_mm: 24.0, sizing_mode: "grid", rows: 2, cols: 2 };
 // ---------------------------------------------------------------- inputs
 
 const TYPED: Record<string, (values: number[]) => ArrayBufferView> = {
-  uint8: (v) => Uint8Array.from(v), bool: (v) => Uint8Array.from(v),
+  uint8: (v) => Uint8Array.from(v), bool: (v) => Uint8Array.from(v), int32: (v) => Int32Array.from(v),
 };
 const decode = (spec: Json): NdArray =>
   ({ dtype: spec.dtype, shape: spec.shape, data: TYPED[spec.dtype](spec.data) }) as NdArray;
 
+async function savePng(name: string): Promise<string> {
+  const array = decode(cases.inputs.arrays[name]);
+  const [height, width] = array.shape as [number, number];
+  return writeFile(encodePng(Image.fromArray({ data: array.data as Uint8Array, height, width, channels: 4 })), ".png");
+}
+
 /** A session as /preview leaves it (make_session in the generator). */
 async function makeSession(session: Json = {}): Promise<string> {
   const sid = sessionStore.create();
-  const rgba = decode(cases.inputs.arrays.preview_rgba);
-  const [height, width] = rgba.shape;
-  const imagePath = await writeFile(
-    encodePng(Image.fromArray({ data: rgba.data as Uint8Array, height, width, channels: 4 })), ".png");
+  const imagePath = await savePng("preview_rgba");
   // The generator's temporary LUT name ends with the suffix that tells the 4-colour variant apart.
   const writer = await openFileWriter(`${getEngineId()}/${crypto.randomUUID()}${cases.inputs.lut_suffix}`);
   writer.write(lutBytes);
@@ -71,20 +80,30 @@ async function makeSession(session: Json = {}): Promise<string> {
   sessionStore.put(sid, "lut_path", lutPath);
   const cacheMode = Object.hasOwn(session, "cache") ? session.cache : "artifact";
   if (cacheMode === "artifact") {
-    const data: Record<string, unknown> = { ...structuredClone(cases.inputs.metadata) };
+    const data: Record<string, unknown> = { ...structuredClone(cases.inputs.metadata), ...session.metadata };
     data.color_conf = structuredClone(cases.inputs.color_conf);
     const maskField = session.mask_field ?? "mask_solid";
     for (const name of session.fields ?? ["matched_rgb", "mask_solid", "preview_rgba"]) {
       const key = name === maskField ? "mask_solid" : name === "backing_bad" ? "backing_mask" : name;
       data[key] = decode(cases.inputs.arrays[name]);
     }
+    for (const [key, name] of Object.entries(session.arrays ?? {})) data[key] = decode(cases.inputs.arrays[name as string]);
     const [ref, paths] = await externalizePreviewCacheToArtifacts(data);
     for (const path of paths) sessionStore.registerTempFile(sid, path);
     sessionStore.put(sid, "preview_cache", ref);
   } else if (cacheMode !== null) {
     sessionStore.put(sid, "preview_cache", cacheMode);
   }
-  for (const [key, value] of Object.entries(session.extra ?? {})) sessionStore.put(sid, key, structuredClone(value));
+  for (const [key, value] of Object.entries((session.extra ?? {}) as Json)) {
+    let item: Json = structuredClone(value);
+    if (item?.$array) {
+      item = decode(cases.inputs.arrays[item.$array]);
+    } else if (item?.$png) {
+      item = await savePng(item.$png);
+      sessionStore.registerTempFile(sid, item);
+    }
+    sessionStore.put(sid, key, item);
+  }
   return sid;
 }
 
@@ -102,7 +121,8 @@ interface WorkerCall { args: unknown[]; files: Record<string, unknown> }
 let workerCalls: WorkerCall[] = [];
 let workerMode: Json = "real";
 
-async function describeFiles(params: Record<string, unknown>): Promise<Record<string, unknown>> {
+async function describeFiles(all: Record<string, unknown>): Promise<Record<string, unknown>> {
+  const params: Record<string, unknown> = { ...all, "frame_crop.path": (all.frame_crop as Json)?.path };
   const files: Record<string, unknown> = {};
   for (const key of Object.keys(params).sort()) {
     const value = params[key];
@@ -123,6 +143,8 @@ async function describeFiles(params: Record<string, unknown>): Promise<Record<st
 function workerError(spec: Json): Error {
   if (spec.raise === "ValueError") return new ValueError(spec.message);
   if (spec.raise === "BrokenProcessPool") return new BrokenProcessPool();
+  if (spec.raise === "CloisonneSolidError") return new CloisonneSolidError(spec.message);
+  if (spec.raise === "MemoryError") return new MemoryError(spec.message);
   throw new Error(`unknown worker error ${spec.raise}`);
 }
 
@@ -200,6 +222,8 @@ function stripValidation(body: Json): Json {
   return body;
 }
 
+const TITLE_RE = /(<metadata name="(?:Title|CreationDate|ModificationDate)">)[^<]*/g;
+const SOURCE_RE = /(key="source_file" value=")[^"]*"/g;
 const UUID_RE = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g;
 
 async function describePackage(data: Uint8Array): Promise<Json[]> {
@@ -212,7 +236,9 @@ async function describePackage(data: Uint8Array): Promise<Json[]> {
       entries.push({ name: info.name, png: describePng(content) });
       continue;
     }
-    const text = new TextDecoder("utf-8", { fatal: true }).decode(content).replace(UUID_RE, (found) => {
+    const masked = new TextDecoder("utf-8", { fatal: true }).decode(content)
+      .replace(TITLE_RE, "$1<masked>").replace(SOURCE_RE, "$1<source>\"");
+    const text = masked.replace(UUID_RE, (found) => {
       const lower = found.toLowerCase();
       if (!uuids.has(lower)) uuids.set(lower, `<uuid${uuids.size}>`);
       return uuids.get(lower)!;
@@ -323,6 +349,9 @@ describe("compared with the original", () => {
     const known = KNOWN_DIFFERENCES.has(`generate:${c.name}`);
     (known ? test.skip : test)(`${known ? "known differences: " : ""}generate-puzzle ${c.name}`, async () => {
       fakePool();
+      if (c.name.startsWith("archive")) {
+        vi.spyOn(selection, "requireMaterialSelection").mockResolvedValue({ ready: true, materials: [] } as never);
+      }
       const actual = await runGenerate(c);
       for (const key of GENERATE_KEYS) {
         expect(JSON.parse(JSON.stringify(actual[key] ?? null)), key).toEqual(c[key] ?? null);

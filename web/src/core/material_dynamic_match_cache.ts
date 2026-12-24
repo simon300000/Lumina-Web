@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/material_dynamic_match_cache.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/material_dynamic_match_cache.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Persistent exact RGB frontiers, separate from candidate catalogs and UI state: upstream's
@@ -31,8 +31,10 @@ import {
   ExactDynamicSearchResult,
 } from "./material_dynamic_solver";
 
-export const DYNAMIC_MATCH_ALGORITHM_VERSION = "dynamic-exact-ciede2000-v1";
-const SCHEMA_VERSION = 1;
+export const DYNAMIC_MATCH_ALGORITHM_VERSION = "dynamic-exact-ciede2000-v2";
+const SCHEMA_VERSION = 2;
+/** The engine that a policy such as "native-then-numpy" prefers. */
+const engineOf = (policy: string): string => policy.replace(/-then-numpy$/, "");
 export const MAX_TARGET_ROWS = 65_536;
 export const MAX_CACHE_BYTES = 128 * 1024 * 1024;
 const LOCK_SLOT_COUNT = 32;
@@ -241,7 +243,7 @@ async function loadArtifact(
     if (
       !pyEqual(metadata.schema_version, SCHEMA_VERSION)
       || jsonText(metadata.signature) !== signatureJson(signature)
-      || !pyEqual(metadata.engine, signature.search_engine_policy === "numba-then-numpy" ? "numba" : "numpy")
+      || !pyEqual(metadata.engine, engineOf(signature.search_engine_policy))
     ) return null;
     if (
       targets.dtype !== "uint8" || targets.shape.length !== 2 || targets.shape[1] !== 3
@@ -417,8 +419,8 @@ export async function loadOrSearchDynamicMatches({
       const newTargets = takeRows(uniqueTargets, missingPositions);
       const fresh = await searcher(newTargets);
       validateSearch(fresh, newTargets, catalog, signature);
-      if (searchEnginePolicy === "numba-then-numpy" && fresh.engine !== "numba") {
-        // A transient fallback must not become persistent NumPy rows under a Numba signature, and one returned
+      if (fresh.engine !== engineOf(searchEnginePolicy)) {
+        // A transient fallback must not become persistent NumPy rows under a compiled signature, and one returned
         // batch never mixes engines.
         if (missingPositions.length === requestedKeys.length) return takeSearch(fresh, inverse);
         const complete = await searcher(targets);

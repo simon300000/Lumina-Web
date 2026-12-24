@@ -2,8 +2,8 @@
 // Tolerance: exact. Returned text must be identical byte for byte; functions that return a dict in
 // Python are compared as sorted Python JSON text, so 1 and 1.0 differ. Error types, messages and
 // details must also be identical, except for one documented 32-bit difference below.
-// Reference: tests/fixtures/fatcat/calls.json.gz from tools/oracle/gen_fatcat.py (the 0.1.11 wheel,
-// built from 08cf530).
+// Reference: tests/fixtures/fatcat/calls.json.gz from tools/oracle/gen_fatcat.py (the 0.1.13 wheel,
+// built from e00faee).
 import { createHash } from "node:crypto";
 import { gunzipSync, gzipSync } from "fflate";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -27,7 +27,7 @@ describe("fatcat WASM", () => {
 
   it("matches every recorded call of the Python package", () => {
     const reference = pyJsonLoads(new TextDecoder().decode(gunzipSync(fixtureBytes("fatcat/calls.json.gz")))) as any;
-    expect([reference.version, reference.revision]).toEqual(["0.1.11", "08cf5302a73326df0748c15ae265127a4d295798"]);
+    expect([reference.version, reference.revision]).toEqual(["0.1.13", "e00faee5d5813b5a50d5f905d5f27a11f56d66e8"]);
     expect(reference.steps.length).toBeGreaterThan(1500);
     const results: (string | null)[] = [];
     const different: unknown[] = [];

@@ -418,8 +418,8 @@ function chunk(type: string, body: Uint8Array): Uint8Array {
 
 const PNG_OUT: Partial<Record<PillowMode, [bands: number, colorType: number]>> = { L: [1, 0], LA: [2, 4], RGB: [3, 2], RGBA: [4, 6] };
 
-/** `image.save(buffer, format="PNG", optimize=...)` for 8-bit L / LA / RGB / RGBA images. */
-export function encodePng(image: PillowImage, options: { optimize?: boolean } = {}): Uint8Array {
+/** `image.save(buffer, format="PNG", optimize=..., compress_level=...)` for 8-bit L / LA / RGB / RGBA images. */
+export function encodePng(image: PillowImage, options: { optimize?: boolean; compressLevel?: 1 | 3 | 6 } = {}): Uint8Array {
   const spec = PNG_OUT[image.mode];
   if (spec === undefined) throw new OSError(`cannot write mode ${image.mode} as PNG`);
   const [bands, colorType] = spec;
@@ -460,7 +460,7 @@ export function encodePng(image: PillowImage, options: { optimize?: boolean } = 
     raw[y * (stride + 1)] = best;
     raw.set(candidates[best]!, y * (stride + 1) + 1);
   }
-  const compressed = zlibSync(raw, { level: options.optimize ? 9 : 6 });
+  const compressed = zlibSync(raw, { level: options.optimize ? 9 : options.compressLevel ?? 6 });
   const parts = [PNG_MAGIC, chunk("IHDR", header), chunk("IDAT", compressed), chunk("IEND", new Uint8Array(0))];
   const out = new Uint8Array(parts.reduce((total, part) => total + part.length, 0));
   let offset = 0;

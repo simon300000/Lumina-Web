@@ -68,7 +68,10 @@ function resetStore(): void {
     quantize_colors: 48,
     enable_cleanup: true,
     enable_relief: false,
+    enable_inner_outline: false,
+    inner_outline_width: 2,
     color_height_map: {},
+    manualColorHeights: null,
     heightmap_max_height: 3.0,
     autoHeightMode: "darker-higher",
     palette: [],
@@ -142,6 +145,7 @@ describe("submitBatch API 调用和状态管理", () => {
       spacer_thick: 1.2,
       backing_infill_density_percent: 100,
       structure_mode: StructureMode.DOUBLE_SIDED,
+      face_orientation: "down",
       color_mode: ColorMode.FOUR_COLOR_RYBW,
       modeling_mode: ModelingMode.HIGH_FIDELITY,
       color_layers: 5,
@@ -164,7 +168,10 @@ describe("submitBatch API 调用和状态管理", () => {
       enable_coating: false,
       coating_height_mm: 0.08,
       enable_outline: false,
+      outline_through_backing: false,
       outline_width: 2,
+      enable_inner_outline: false,
+      inner_outline_width: 2,
       printer_id: "bambu-p1s",
       slicer: "OrcaSlicer",
       nozzle_size: "0.2",
@@ -199,8 +206,8 @@ describe("submitBatch API 调用和状态管理", () => {
       height_mode: "color",
       heightmap_max_height: 4.2,
       color_height_map: {
-        "#ff0000": 1.7,
-        "#ffffff": 1.3,
+        ff0000: 1.7,
+        ffffff: 1.3,
       },
     });
   });
@@ -318,6 +325,7 @@ describe("submitBatch API 调用和状态管理", () => {
       spacer_thick: 1.2,
       heightmap_max_height: 2.0,
       color_height_map: {},
+    manualColorHeights: null,
       palette: [],
       lutColors: [
         { hex: "#000000", rgb: [0, 0, 0] },

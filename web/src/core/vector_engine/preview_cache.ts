@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (VectorProcessor.build_preview_cache) @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (VectorProcessor.build_preview_cache) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Rasterises a vector analysis into the preview-cache arrays. Arrays are NumPy-like { dtype, shape, data } in C
@@ -13,8 +13,8 @@ import { INTER_AREA, type OpenCV } from "../../wasm/opencv.ts";
 import { resolveStructurePlan } from "../vector_structure.ts";
 import { type Rgb, type SignedDtype, type VectorAnalysis, materialMatrixDtypeForVectorAnalysis } from "./analysis.ts";
 
-/** `_MASK_SUPERSAMPLE` */
-const MASK_SUPERSAMPLE = 4;
+/** `_MASK_SUPERSAMPLE`; also the maskSupersample of edit projections, so that they see the pixels of the cache. */
+export const MASK_SUPERSAMPLE = 4;
 
 type IntArray = Int8Array | Int16Array | Int32Array | BigInt64Array;
 const SIGNED: Record<SignedDtype, new (n: number) => IntArray> = {

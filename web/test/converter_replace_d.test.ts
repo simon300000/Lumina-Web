@@ -16,6 +16,7 @@ import { publishLargeFile } from "../src/engine/large_files";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
 import { fileRegistry, sessionStore } from "../src/api/dependencies";
+import { resolveRecipeOverrides } from "../src/api/recipe_override_resolution";
 import { waitForGlbJobs } from "../src/api/routers/converter/async_glb";
 import { getVisibleRegionCacheBuildLock } from "../src/api/visible_region_cache";
 import { getPreviewCacheMetadata, hydratePreviewCache, isPreviewCacheArtifactRef } from "../src/api/preview_cache_artifacts";
@@ -238,6 +239,10 @@ beforeAll(async () => {
   for (const [key, value] of Object.entries(cases.archive_fields as Record<string, unknown>)) {
     sessionStore.put(sessions.archive, key, value);
   }
+  sessions.backing = await newSession();
+  for (const [key, value] of Object.entries(cases.backing_fields as Record<string, unknown>)) {
+    sessionStore.put(sessions.backing, key, value);
+  }
   const materialsRoot = fileURLToPath(new URL("../../tests/fixtures/material_solver/materials", import.meta.url));
   const files = (dir: string): string[] => readdirSync(dir).flatMap((name) =>
     statSync(join(dir, name)).isDirectory() ? files(join(dir, name)) : [join(dir, name)]);
@@ -246,7 +251,7 @@ beforeAll(async () => {
       await changes.write(`materials/${relative(materialsRoot, file).split("\\").join("/")}`, new Uint8Array(readFileSync(file)));
     }
   });
-  for (const name of ["lut", "archive"]) {
+  for (const name of ["lut", "archive", "backing"]) {
     sessionStore.put(sessions[name], "gradient_region_id_map", ndarray(cases.inputs.gradient_region_id_map));
   }
   await settle();
@@ -255,7 +260,7 @@ beforeAll(async () => {
 });
 afterAll(async () => {
   await settle();
-  for (const name of ["lut", "archive", "empty"]) await sessionStore.close(sessions[name]);
+  for (const name of ["lut", "archive", "backing", "empty"]) await sessionStore.close(sessions[name]);
 });
 
 // ---------------------------------------------------------------- known difference: zlib bytes of colour scopes
@@ -324,6 +329,13 @@ describe("step D compared with the original", () => {
       const expected = { status: step.status, response: step.response, images: step.images, state: step.state };
       raw.push({ name: step.name, actual, expected });
       expect(decodedScopes(actual)).toEqual(decodedScopes(expected));
+    });
+  }
+
+  // Clients that send recipes without the virtual materials: they are found in the session or the preview cache.
+  for (const [index, { session, recipe_overrides, result }] of (cases.resolved as Json[]).entries()) {
+    test(`resolveRecipeOverrides ${index} (${session})`, () => {
+      expect(resolveRecipeOverrides(sessionStore.get(sessions[session])!, { recipe_overrides })).toEqual(result);
     });
   }
 

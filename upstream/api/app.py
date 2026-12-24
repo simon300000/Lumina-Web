@@ -34,6 +34,7 @@ from starlette.staticfiles import NotModifiedResponse, StaticFiles
 from starlette.types import Scope
 
 from api.env_loader import load_env_local
+from core.resource_paths import offline_root, resource_root
 from api.runtime_limits import configure_blas_thread_limits
 
 # Populate process env from <repo>/.env.local before any module reads
@@ -75,7 +76,7 @@ from api.dependencies import (
     worker_pool,
 )
 from api.file_bridge import file_to_response
-from api.errors import to_http_exception
+from api.errors import internal_processing_error, processing_stage, resource_error, to_http_exception
 from api.material_sync_scheduler import (
     cancel_material_sync_auto_refresh_tasks,
     start_material_sync_auto_refresh_tasks,
@@ -109,12 +110,15 @@ from api.workshop_runtime_service import (
     start_existing_backend_runtime,
 )
 from core.workshop import WorkshopError
-from core.errors import PreviewCacheStorageError
+from core.errors import CoreError
+from core.material_dynamic_solver import DynamicMaterialCandidateError, DynamicMaterialSolverError
+from core.workshop.errors import WorkshopBackendError
+from api.routers.library import router as library_router
 from api.routers.projects import router as projects_router
 
 log = get_logger(__name__)
 
-_REPO_ROOT = Path(__file__).resolve().parent.parent
+_REPO_ROOT = resource_root()
 _VALIDATION_LOG_MESSAGE_LIMIT = 1200
 _CLIENT_LOG_FIELD_LIMIT = 256
 _CLIENT_LOG_DETAILS_DEPTH = 4
@@ -280,6 +284,7 @@ def _material_registry_service_enabled() -> bool:
 
 
 _FRONTEND_MEDIA_TYPES = {
+    ".woff2": "font/woff2",
     ".js": "text/javascript",
     ".mjs": "text/javascript",
     ".css": "text/css",
@@ -341,6 +346,14 @@ def _configure_frontend_dist(app: FastAPI) -> None:
         )
         return
 
+    fonts = offline_root() / "fonts"
+    if not os.environ.get("LUMINA_OFFLINE_RESOURCES_DIR") and not fonts.is_dir():
+        fonts = dist_dir / "fonts"
+        if not fonts.is_dir():
+            fonts = _REPO_ROOT / "frontend/public/fonts"
+    if fonts.is_dir():
+        app.mount("/fonts", _FrontendStaticFiles(directory=str(fonts)), name="fonts")
+
     if assets_dir.is_dir():
         app.mount(
             "/assets", _FrontendStaticFiles(directory=str(assets_dir)),
@@ -356,7 +369,7 @@ def _configure_frontend_dist(app: FastAPI) -> None:
 
     @app.get("/{full_path:path}", include_in_schema=False)
     async def frontend_spa_fallback(request: Request, full_path: str) -> FileResponse:
-        if request.url.path.startswith("/api"):
+        if request.url.path.startswith(("/api", "/fonts/")) or full_path == "fonts":
             raise HTTPException(status_code=404, detail="Not Found")
         requested_path = (dist_dir / full_path).resolve()
         if (
@@ -381,7 +394,7 @@ def _run_cleanup_pass(
     store = session_store if active_session_store is None else active_session_store
     registry = file_registry if active_file_registry is None else active_file_registry
 
-    expired_sids = store.cleanup_expired()
+    expired_sids = store.cleanup_expired(registry=registry)
     registry_cleanup_sids = list(
         dict.fromkeys([*expired_sids, *store.get_registry_cleanup_candidate_session_ids()])
     )
@@ -488,6 +501,50 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             },
         )
 
+    async def _reconcile_library_background() -> None:
+        try:
+            from api.dependencies import get_library_store
+
+            store = await asyncio.to_thread(get_library_store)
+            if store is None:
+                return
+            cursor: str | None = None
+            for batch_idx in range(8):
+                is_last_batch = batch_idx == 7
+                stats = await asyncio.to_thread(
+                    store.reconcile_pending,
+                    max_items=32,
+                    cursor=cursor,
+                    include_housekeeping=is_last_batch,
+                )
+                if not stats.get("has_more"):
+                    if not is_last_batch:
+                        # Run one housekeeping pass after pending batches complete
+                        await asyncio.to_thread(
+                            store.reconcile_pending,
+                            max_items=1,
+                            cursor="\uffff",
+                            include_housekeeping=True,
+                        )
+                    break
+                next_cursor = stats.get("next_cursor")
+                if not next_cursor or next_cursor == cursor:
+                    break
+                cursor = str(next_cursor)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            log.warning(
+                "Local library startup reconciliation skipped",
+                extra={
+                    "event": "library_startup_reconcile_failed",
+                    "error_type": type(exc).__name__,
+                    "error_message": str(exc),
+                },
+            )
+
+    library_reconcile_task = asyncio.create_task(_reconcile_library_background())
+
     async def _cleanup_loop() -> None:
         """Periodically clean up expired sessions and their registered files.
         定期清理过期会话及其注册文件。
@@ -530,9 +587,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     yield
 
     # --- Shutdown ---
+    library_reconcile_task.cancel()
     cleanup_task.cancel()
     contribution_task.cancel()
-    await asyncio.gather(contribution_task, return_exceptions=True)
+    await asyncio.gather(library_reconcile_task, contribution_task, return_exceptions=True)
     await cancel_material_sync_auto_refresh_tasks(material_sync_refresh_tasks)
     # Module backends end with their unfinished tasks; Job Objects (Windows)
     # and the control-pipe EOF also cover abrupt termination of this process.
@@ -557,15 +615,6 @@ def create_app() -> FastAPI:
     # 长请求转为可轮询任务，避免反向代理超时 504。
     app.add_middleware(AsyncJobMiddleware)
 
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-        expose_headers=["X-Request-ID", "X-Lumina-Job"],
-    )
-
     @app.middleware("http")
     async def request_context_middleware(request: Request, call_next):
         request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex
@@ -576,6 +625,7 @@ def create_app() -> FastAPI:
         try:
             response = await call_next(request)
         except Exception as exc:
+            mapped = to_http_exception(exc, processing_stage(request.url.path))
             duration_ms = round((time.perf_counter() - started) * 1000, 3)
             log.exception(
                 "Unhandled API exception",
@@ -584,7 +634,7 @@ def create_app() -> FastAPI:
                     "request_id": request_id,
                     "path": request.url.path,
                     "method": request.method,
-                    "status_code": 500,
+                    "status_code": mapped.status_code,
                     "duration_ms": duration_ms,
                     "error_type": type(exc).__name__,
                     "error_message": _truncate_log_message(
@@ -596,8 +646,8 @@ def create_app() -> FastAPI:
             reset_request_id(request_token)
             reset_session_id(session_token)
             return JSONResponse(
-                status_code=500,
-                content={"detail": "Internal server error"},
+                status_code=mapped.status_code,
+                content={"detail": mapped.detail},
                 headers={"X-Request-ID": request_id},
             )
 
@@ -606,6 +656,60 @@ def create_app() -> FastAPI:
         reset_request_id(request_token)
         reset_session_id(session_token)
         return response
+
+    # Wrap the request boundary so both handled and unexpected failures carry CORS headers.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+        expose_headers=["X-Request-ID", "X-Lumina-Job"],
+    )
+
+    from core.library.store import (
+        LibraryBoundaryError,
+        LibraryError,
+        LibraryVersionIncompatibleError,
+    )
+
+    @app.exception_handler(LibraryError)
+    async def _handle_library_error(
+        request: Request, exc: LibraryError
+    ) -> JSONResponse:
+        """Convert library init/corruption/version failures into actionable structured responses."""
+        if isinstance(exc, LibraryVersionIncompatibleError):
+            status_code = 409
+            code = "library_version_incompatible"
+            recovery_hint = "请升级 Lumina Studio 至最新版本以写入该作品库，或使用「另存为」保留当前作品。"
+        elif isinstance(exc, LibraryBoundaryError):
+            status_code = 400
+            code = "library_boundary_error"
+            recovery_hint = "请检查作品库目录是否存在符号链接或越界路径，修复后重试。"
+        else:
+            status_code = 503
+            code = "library_corrupted"
+            recovery_hint = "本地作品库 library.json 或索引已损坏且已保留现场未覆盖；请备份并修复/移走损坏文件，或使用「另存为」紧急保存当前作品。"
+        log.warning(
+            "Local library operation unavailable",
+            extra={
+                "event": "library_error_response",
+                "code": code,
+                "path": request.url.path,
+                "error_type": type(exc).__name__,
+                "error_message": _truncate_log_message(str(exc), _VALIDATION_LOG_MESSAGE_LIMIT),
+            },
+        )
+        return JSONResponse(
+            status_code=status_code,
+            content={
+                "status": "error",
+                "code": code,
+                "recoverable": True,
+                "message": str(exc),
+                "recovery_hint": recovery_hint,
+            },
+        )
 
     @app.exception_handler(StarletteHTTPException)
     async def _log_http_exception(
@@ -620,8 +724,27 @@ def create_app() -> FastAPI:
             "request_id",
             request.headers.get("X-Request-ID"),
         )
+        headers = exc.headers
+        original_detail = exc.detail
+        stage = processing_stage(request.url.path)
+        # Local route guards may wrap an allocator, storage or domain error.
+        cause = exc.__cause__ or exc.__context__
+        mapped = resource_error(cause, stage) if cause is not None else None
+        if mapped is not None and (not isinstance(exc.detail, dict) or exc.detail.get("code") == "internal_processing_error"):
+            exc = mapped
+        elif exc.status_code == 500:
+            if isinstance(cause, (CoreError, WorkshopBackendError, DynamicMaterialCandidateError, DynamicMaterialSolverError)):
+                exc = to_http_exception(cause, stage)
+            elif not isinstance(exc.detail, dict):
+                exc = internal_processing_error(stage)
+            elif exc.detail.get("code") == "internal_processing_error":
+                # The mesh worker can identify a surface failure inside a generic export request.
+                if exc.detail.get("stage") not in {stage, "model_surface"}:
+                    exc = HTTPException(500, detail={**exc.detail, "stage": stage})
+            elif exc.detail.get("code") != "export_write_failed":
+                exc = internal_processing_error(stage)
         error_message = _truncate_log_message(
-            _format_error_detail(exc.detail),
+            _format_error_detail(original_detail),
             _VALIDATION_LOG_MESSAGE_LIMIT,
         )
         log_method = log.error if exc.status_code >= 500 else log.warning
@@ -640,12 +763,16 @@ def create_app() -> FastAPI:
         return JSONResponse(
             status_code=exc.status_code,
             content={"detail": jsonable_encoder(exc.detail)},
-            headers=exc.headers,
+            headers=headers,
         )
 
-    @app.exception_handler(PreviewCacheStorageError)
-    async def _preview_cache_storage_error(request: Request, exc: PreviewCacheStorageError) -> JSONResponse:
-        return await _log_http_exception(request, to_http_exception(exc, "preview cache"))
+    @app.exception_handler(CoreError)
+    @app.exception_handler(WorkshopBackendError)
+    @app.exception_handler(DynamicMaterialCandidateError)
+    @app.exception_handler(DynamicMaterialSolverError)
+    @app.exception_handler(MemoryError)  # NumPy array allocation errors inherit MemoryError.
+    async def _domain_error(request: Request, exc: Exception) -> JSONResponse:
+        return await _log_http_exception(request, to_http_exception(exc, processing_stage(request.url.path)))
 
     @app.exception_handler(RequestValidationError)
     async def _log_request_validation_error(
@@ -688,6 +815,7 @@ def create_app() -> FastAPI:
         )
 
     app.include_router(converter_router)
+    app.include_router(library_router)
     app.include_router(projects_router)
     app.include_router(extractor_router)
     app.include_router(feedback_router)

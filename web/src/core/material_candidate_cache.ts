@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/material_candidate_cache.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/material_candidate_cache.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Bounded material candidate runtime: a finite candidate set covers a large material space, so production paths

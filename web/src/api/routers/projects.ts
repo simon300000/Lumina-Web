@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/projects.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/projects.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -15,9 +15,12 @@ import { projectTemplatePath } from "../../core/custom_3mf_template_store";
 import { readProject } from "../../core/projects/container";
 import { unpackLutSource } from "../../core/projects/dependencies";
 import { ProjectError } from "../../core/projects/errors";
+import { packMaterialSource } from "../../core/projects/materials";
 import { isDict, projectJsonLoads, pyInSet, pyLen } from "../../core/projects/schema";
 import { TempDirectory } from "../../core/projects/temp_directory";
-import { BadZipFile, FileNotFoundError, KeyError, OSError, PyTypeError, ValueError } from "../../engine/errors";
+import {
+  BadZipFile, FileNotFoundError, KeyError, OSError, OverflowError, PyTypeError, ValueError,
+} from "../../engine/errors";
 import { HTTPException, HttpResponse } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
@@ -27,13 +30,36 @@ import { pyJsonDumps } from "../../lib/python_json";
 import { decodeUtf8 } from "../../lib/utf8";
 import { COLORCHECKER_FULL_PURPOSE, resolveColorcheckerFullPath } from "../colorchecker_artifacts";
 import { fileRegistry, sessionStore } from "../dependencies";
-import { readResource } from "../project_resources";
+import {
+  discardProjectResources, materialResourceError, readResource, stageProjectResources,
+} from "../project_resources";
 import { packWorkflowSession, plain, unpackWorkflowSession } from "../project_workflows";
 
 export const router = new APIRouter("/api/projects");
 
 const TEMPLATE_LIMIT = 4 * 1024 * 1024;
 const REVISION_TTL = 8 * 60 * 60;
+
+router.post("/material-source", {
+  body: t.model("MaterialSourceRequest", { directory_names: t.list(t.str()) }),
+}, async ({ body }) => {
+  try {
+    return new HttpResponse(await packMaterialSource(body.directory_names), { mediaType: "application/zip" });
+  } catch (exc) {
+    if (exc instanceof ValueError || exc instanceof PyTypeError || exc instanceof OverflowError || exc instanceof OSError) {
+      throw materialResourceError(exc, "save");
+    }
+    throw exc;
+  }
+});
+
+/** Draft and batch projects have no preview session to verify their inputs. */
+router.post("/material-source/validate", {
+  form: { project_materials: t.file(), directory_names: t.list(t.str()) },
+}, async ({ form }) => {
+  await discardProjectResources(await stageProjectResources(null, form.project_materials, form.directory_names));
+  return new HttpResponse(null, { status: 204 });
+});
 
 router.get("/templates/{template_id}", {}, async ({ path }) => {
   try {

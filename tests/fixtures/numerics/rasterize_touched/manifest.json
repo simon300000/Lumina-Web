@@ -1,0 +1,11 @@
+{
+ "generator": "gen_numerics_rasterize_touched.py",
+ "source": "the inputs of tests/fixtures/numerics/rasterio (synthetic)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 97847,
+   "sha256": "c7f7e1d91355d944c17107074a571abc4c74866e4b2e6cc477cb707dd5dd9d02"
+  }
+ }
+}

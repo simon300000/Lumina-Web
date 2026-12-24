@@ -1,8 +1,10 @@
 import ButtonContent from "../ui/ButtonContent";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useSlicerStore } from "../../stores/slicerStore";
+import { useSlicerStore, type SlicerLaunchContext } from "../../stores/slicerStore";
 import { useConverterStore } from "../../stores/converter";
+import { useProjectUi } from "../../project/controller";
+import type { GeneratedArtifactHandler } from "../../stores/converter/types";
 import { useSettingsStore } from "../../stores/settingsStore";
 import { useI18n } from "../../i18n/context";
 import {
@@ -167,10 +169,8 @@ interface SlicerSelectorProps {
   downloadUrl: string | null;
   canSubmit: boolean;
   generationPending?: boolean;
-  onAutoGenerate: () => Promise<string | null>;
+  onAutoGenerate: (onGenerated?: GeneratedArtifactHandler) => Promise<unknown>;
   largeFormat?: boolean;
-  getLatestDownloadUrl?: () => string | null;
-  getLatestThreemfDiskPath?: () => string | null;
   onArtifactAction?: () => void;
 }
 
@@ -181,8 +181,6 @@ export default function SlicerSelector({
   generationPending = false,
   onAutoGenerate,
   largeFormat,
-  getLatestDownloadUrl,
-  getLatestThreemfDiskPath,
   onArtifactAction,
 }: SlicerSelectorProps) {
   const slicers = useSlicerStore((s) => s.slicers);
@@ -195,6 +193,7 @@ export default function SlicerSelector({
   const setSelectedSlicerId = useSlicerStore((s) => s.setSelectedSlicerId);
   const launchSlicer = useSlicerStore((s) => s.launchSlicer);
   const clearMessage = useSlicerStore((s) => s.clearMessage);
+  const freezeArtifactProvenance = useSlicerStore((s) => s.freezeArtifactProvenance);
   const slicerSoftware = useSettingsStore((s) => s.slicerSoftware);
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -296,10 +295,6 @@ export default function SlicerSelector({
   const outputHint = !isDetecting && !largeFormat
     ? slicerLinkHint ?? (!hasSlicers ? t("slicer_not_detected") : null)
     : null;
-  const resolveLatestDownloadUrl =
-    getLatestDownloadUrl ?? (() => useConverterStore.getState().downloadUrl);
-  const resolveLatestThreemfDiskPath =
-    getLatestThreemfDiskPath ?? (() => useConverterStore.getState().threemfDiskPath);
   const handleArtifactAction =
     onArtifactAction ?? (() => useConverterStore.getState().cleanupAfterDownload());
   const launchArtifactSource = downloadUrl ?? threemfDiskPath;
@@ -350,24 +345,41 @@ export default function SlicerSelector({
     }
   };
 
+  const generateFor = async (onGenerated: GeneratedArtifactHandler) => {
+    setIsAutoGenerating(true);
+    try {
+      await onAutoGenerate(onGenerated);
+    } catch {
+      // Generation reports errors through its owning store.
+    } finally {
+      setIsAutoGenerating(false);
+    }
+  };
+
   const handleDownloadOrGenerate = async () => {
     if (downloadUrl) {
       await triggerDownload(downloadUrl);
     } else {
-      setIsAutoGenerating(true);
-      try {
-        await onAutoGenerate();
-        const latestDownloadUrl = resolveLatestDownloadUrl();
-        if (latestDownloadUrl) {
-          await triggerDownload(latestDownloadUrl);
-        }
-      } catch {
-        // Error state is set by submitGenerate in ConverterStore
-      } finally {
-        setIsAutoGenerating(false);
-      }
+      await generateFor((source) => { void triggerDownload(source); });
     }
   };
+
+  // P1-9: Freeze artifact provenance (workId / sessionId / savedRevisionId) the moment
+  // a generated artifact lands so subsequent draft saves never re-attribute it.
+  useEffect(() => {
+    if (!launchArtifactSource) return;
+    const conv = useConverterStore.getState();
+    const projUi = useProjectUi.getState();
+    const launchMode = conv.enable_cloisonne
+      ? "cloisonne"
+      : String(conv.modeling_mode || "flat");
+    freezeArtifactProvenance(launchArtifactSource, {
+      mode: launchMode,
+      ...(projUi.activeWorkId ? { workId: projUi.activeWorkId } : {}),
+      ...(conv.sessionId ? { taskId: conv.sessionId } : {}),
+      ...(projUi.name && projUi.name !== "Untitled" ? { title: projUi.name } : {}),
+    });
+  }, [launchArtifactSource, freezeArtifactProvenance]);
 
   const handleMainClick = async () => {
     if (largeFormat || !canOpenInSlicer) {
@@ -375,25 +387,42 @@ export default function SlicerSelector({
       return;
     }
 
-    // Has slicers (normal mode)
-    if (launchArtifactSource) {
-      void launchSlicer(launchArtifactSource, activeSlicerId);
-      handleArtifactAction();
-    } else {
-      setIsAutoGenerating(true);
-      try {
-        await onAutoGenerate();
-        const latestArtifactSource =
-          resolveLatestDownloadUrl() ?? resolveLatestThreemfDiskPath();
-        if (latestArtifactSource) {
-          void launchSlicer(latestArtifactSource, activeSlicerId);
-          handleArtifactAction();
-        }
-      } catch {
-        // Error state is set by submitGenerate in ConverterStore
-      } finally {
-        setIsAutoGenerating(false);
+    const openArtifact: GeneratedArtifactHandler = (source, format) => {
+      if (format !== "3mf") return;
+      const isUrl = source === downloadUrl || /^(?:https?:\/\/|\/api\/files\/)/i.test(source);
+      const path = isUrl ? source.split(/[?#]/, 1)[0] : source;
+      // Registry URLs carry opaque IDs. Local paths and named URLs must end in .3mf.
+      if (!/\.3mf$/i.test(path) && !/^\/api\/files\/[\w-]+$/.test(path)) return;
+      const conv = useConverterStore.getState();
+      const normalizedSource = source.trim();
+      const storeFrozen =
+        conv.generatedArtifactSource &&
+        conv.generatedArtifactSource.artifactSource === normalizedSource
+          ? conv.generatedArtifactSource
+          : null;
+      let launchContext: SlicerLaunchContext;
+      if (storeFrozen) {
+        launchContext = { ...storeFrozen };
+      } else {
+        const projUi = useProjectUi.getState();
+        const launchMode = conv.enable_cloisonne
+          ? "cloisonne"
+          : String(conv.modeling_mode || "flat");
+        const frozen = freezeArtifactProvenance(source, {
+          mode: launchMode,
+          ...(projUi.activeWorkId ? { workId: projUi.activeWorkId } : {}),
+          ...(conv.sessionId ? { taskId: conv.sessionId } : {}),
+          ...(projUi.name && projUi.name !== "Untitled" ? { title: projUi.name } : {}),
+        });
+        launchContext = { ...frozen };
       }
+      void launchSlicer(source, activeSlicerId, launchContext);
+      handleArtifactAction();
+    };
+    if (launchArtifactSource) {
+      openArtifact(launchArtifactSource, "3mf");
+    } else {
+      await generateFor(openArtifact);
     }
   };
 

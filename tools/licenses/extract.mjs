@@ -4,10 +4,10 @@
  * with its SHA-256 in `web/licenses/SOURCES.json`.
  *
  * - Submodules: read from the commit that this repository pins (`git ls-tree HEAD third_party/<name>`), from the
- *   Git objects of the main checkout. The submodules do not have to be checked out.
+ *   Git objects of this worktree's submodule or of the main checkout. The submodules do not have to be checked out.
  * - The Emscripten toolchain: read from `.toolchain/emsdk` of the main checkout, version 7.0.1.
- * - Downloads: files that are neither in Git objects nor in the toolchain. They must be in `build/shell/dl/` and
- *   match the hash below; this script does not download anything.
+ * - Downloads: files that are neither in Git objects nor in the toolchain. They must be in `build/shell/dl/`,
+ *   or already in `web/licenses/`, and match the hash below; this script does not download anything.
  *
  * For files without their own license file, the license comment of a source file is copied unchanged.
  *
@@ -16,7 +16,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -100,7 +100,8 @@ function pinnedCommit(name) {
 
 for (const [name, path, target, transform] of SUBMODULE_FILES) {
   const commit = pinnedCommit(name);
-  const gitDir = join(COMMON, "modules/third_party", name);
+  const own = resolve(REPO, git("rev-parse", "--git-path", `modules/third_party/${name}`).toString().trim());
+  const gitDir = existsSync(own) ? own : join(COMMON, "modules/third_party", name);
   const read = (file) => execFileSync("git", ["--git-dir", gitDir, "cat-file", "blob", `${commit}:${file}`]);
   const paths = path.endsWith("/")
     ? execFileSync("git", ["--git-dir", gitDir, "ls-tree", "-r", "--name-only", commit, path]).toString().trim().split("\n")
@@ -126,7 +127,8 @@ for (const [path, target, transform] of TOOLCHAIN_FILES) {
   };
 }
 for (const [path, target, hash, source] of DOWNLOADS) {
-  const bytes = readFileSync(join(REPO, "build/shell/dl", path));
+  const download = join(REPO, "build/shell/dl", path);
+  const bytes = readFileSync(existsSync(download) ? download : join(OUT, target));
   if (sha256(bytes) !== hash) throw new Error(`${path}: unexpected SHA-256 ${sha256(bytes)}`);
   files[target] = { bytes, source, original: hash };
 }

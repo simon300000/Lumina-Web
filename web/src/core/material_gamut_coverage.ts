@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/material_gamut_coverage.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/material_gamut_coverage.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // sRGB gamut coverage of a material combination: the share of the Lab cells (cubes `cell_size` ΔE76 wide) that hold

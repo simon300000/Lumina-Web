@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/export_materials.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/export_materials.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** Shared product palette lookup for scene and puzzle exports. */
@@ -26,6 +26,14 @@ export interface ExportMaterial {
   readonly name: string;
   readonly materialType: string | null;
   readonly rgb: Readonly<RGB>;
+}
+
+/** `cloisonne_wire_material_name`: allocate the same dedicated wire identity for a piece and its assembly. */
+export function cloisonneWireMaterialName(slotNames: readonly string[]): string {
+  if (!slotNames.includes("Wire")) return "Wire";
+  let name = "Cloisonne Wire";
+  for (let suffix = 2; slotNames.includes(name); suffix++) name = `Cloisonne Wire (${suffix})`;
+  return name;
 }
 
 /**

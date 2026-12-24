@@ -413,6 +413,17 @@
      0.51539607552
     ],
     [
+     "vector_relief_points",
+     {
+      "array": "preview/basic_shapes/vector_relief_points",
+      "dtype": "<f8",
+      "shape": [
+       5,
+       2
+      ]
+     }
+    ],
+    [
      "vector_parse_clip_cache_blob",
      "<omitted>"
     ],
@@ -963,6 +974,17 @@
      2.06158430208
     ],
     [
+     "vector_relief_points",
+     {
+      "array": "preview/occlusion/vector_relief_points",
+      "dtype": "<f8",
+      "shape": [
+       5,
+       2
+      ]
+     }
+    ],
+    [
      "vector_parse_clip_cache_blob",
      "<omitted>"
     ],
@@ -1487,6 +1509,17 @@
      1.03079215104
     ],
     [
+     "vector_relief_points",
+     {
+      "array": "preview/holes/vector_relief_points",
+      "dtype": "<f8",
+      "shape": [
+       4,
+       2
+      ]
+     }
+    ],
+    [
      "vector_parse_clip_cache_blob",
      "<omitted>"
     ],
@@ -1554,10 +1587,10 @@
    ]
   },
   {
-   "name": "mask_pattern",
+   "name": "legacy_shapes",
    "status": "[OK] Preview (600x300px, 2 colors) | Click image to place loop",
    "display_image": {
-    "array": "preview/mask_pattern/display_image",
+    "array": "preview/legacy_shapes/display_image",
     "dtype": "|u1",
     "shape": [
      300,
@@ -1585,7 +1618,7 @@
     [
      "mask_solid",
      {
-      "array": "preview/mask_pattern/mask_solid",
+      "array": "preview/legacy_shapes/mask_solid",
       "dtype": "|b1",
       "shape": [
        300,
@@ -1596,7 +1629,7 @@
     [
      "backing_mask",
      {
-      "array": "preview/mask_pattern/backing_mask",
+      "array": "preview/legacy_shapes/backing_mask",
       "dtype": "|b1",
       "shape": [
        300,
@@ -1607,7 +1640,7 @@
     [
      "material_matrix",
      {
-      "array": "preview/mask_pattern/material_matrix",
+      "array": "preview/legacy_shapes/material_matrix",
       "dtype": "|i1",
       "shape": [
        300,
@@ -1619,7 +1652,7 @@
     [
      "matched_rgb",
      {
-      "array": "preview/mask_pattern/matched_rgb",
+      "array": "preview/legacy_shapes/matched_rgb",
       "dtype": "|u1",
       "shape": [
        300,
@@ -1631,7 +1664,7 @@
     [
      "original_matched_rgb",
      {
-      "array": "preview/mask_pattern/original_matched_rgb",
+      "array": "preview/legacy_shapes/original_matched_rgb",
       "dtype": "|u1",
       "shape": [
        300,
@@ -1643,7 +1676,7 @@
     [
      "height_identity_rgb",
      {
-      "array": "preview/mask_pattern/height_identity_rgb",
+      "array": "preview/legacy_shapes/height_identity_rgb",
       "dtype": "|u1",
       "shape": [
        300,
@@ -1655,7 +1688,7 @@
     [
      "original_material_matrix",
      {
-      "array": "preview/mask_pattern/original_material_matrix",
+      "array": "preview/legacy_shapes/original_material_matrix",
       "dtype": "|i1",
       "shape": [
        300,
@@ -1667,7 +1700,7 @@
     [
      "preview_rgba",
      {
-      "array": "preview/mask_pattern/preview_rgba",
+      "array": "preview/legacy_shapes/preview_rgba",
       "dtype": "|u1",
       "shape": [
        300,
@@ -1935,7 +1968,7 @@
     [
      "quantized_image",
      {
-      "array": "preview/mask_pattern/quantized_image",
+      "array": "preview/legacy_shapes/quantized_image",
       "dtype": "|u1",
       "shape": [
        300,
@@ -1947,16 +1980,27 @@
     [
      "keychain_vector_body",
      {
-      "array": "preview/mask_pattern/keychain_vector_body",
+      "array": "preview/legacy_shapes/keychain_vector_body",
       "dtype": "|u1",
       "shape": [
-       93
+       177
       ]
      }
     ],
     [
      "keychain_vector_mm_per_unit",
      1.0
+    ],
+    [
+     "vector_relief_points",
+     {
+      "array": "preview/legacy_shapes/vector_relief_points",
+      "dtype": "<f8",
+      "shape": [
+       3,
+       2
+      ]
+     }
     ],
     [
      "vector_parse_clip_cache_blob",
@@ -1975,32 +2019,6 @@
          "color",
          {
           "tuple": [
-           129,
-           64,
-           145
-          ]
-         }
-        ],
-        [
-         "hex",
-         "#814091"
-        ],
-        [
-         "count",
-         90000
-        ],
-        [
-         "percentage",
-         50.0
-        ]
-       ]
-      },
-      {
-       "dict": [
-        [
-         "color",
-         {
-          "tuple": [
            224,
            46,
            64
@@ -2013,11 +2031,37 @@
         ],
         [
          "count",
-         90000
+         85136
         ],
         [
          "percentage",
-         50.0
+         54.05
+        ]
+       ]
+      },
+      {
+       "dict": [
+        [
+         "color",
+         {
+          "tuple": [
+           75,
+           84,
+           189
+          ]
+         }
+        ],
+        [
+         "hex",
+         "#4b54bd"
+        ],
+        [
+         "count",
+         72364
+        ],
+        [
+         "percentage",
+         45.95
         ]
        ]
       }
@@ -2068,22 +2112,22 @@
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "2",
-          "UUID": "703905b9-c8fb-43c9-88b9-e4f53058ee2c"
+          "UUID": "3eb35bcc-eba3-4f86-a8e7-1238dd1ffcbb"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "3",
-          "UUID": "af47a7a8-7232-4e3c-aba2-2e10258b1355"
+          "UUID": "1cbb09d0-40ac-47fc-94f3-33fd13838a64"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "4",
-          "UUID": "48390661-6f8d-47e6-a045-6b7af5d044ac"
+          "UUID": "86bb1225-b3e7-4abd-a11d-c6a3e355d113"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "5",
-          "UUID": "458e93e6-97f8-40c3-a04f-cd28fd77976a"
+          "UUID": "d0f2c5de-6136-4c27-bc7c-ac3c12d4ea66"
          }
         ]
        }
@@ -2092,7 +2136,7 @@
        {
         "objectid": "6",
         "transform": "1 0 0 0 1 0 0 0 1 145 179.017517 -0",
-        "UUID": "9cedc46b-4e45-43e7-8668-e0291fba7a30",
+        "UUID": "567cb1f5-a80d-4e9a-895a-427f13559fb8",
         "printable": "1"
        }
       ]
@@ -2118,7 +2162,7 @@
            1.84000003
           ]
          ],
-         "volume": 1022.4034021391632,
+         "volume": 1022.4034021391681,
          "painted_triangles": 0
         },
         "components": []
@@ -2142,7 +2186,7 @@
            2.0
           ]
          ],
-         "volume": 300.1361193208831,
+         "volume": 300.1361193208804,
          "painted_triangles": 0
         },
         "components": []
@@ -2166,7 +2210,7 @@
            2.0
           ]
          ],
-         "volume": 109.35285252585429,
+         "volume": 109.35285252585909,
          "painted_triangles": 0
         },
         "components": []
@@ -2190,7 +2234,7 @@
            2.0
           ]
          ],
-         "volume": 197.11715815199128,
+         "volume": 197.11715815199167,
          "painted_triangles": 0
         },
         "components": []
@@ -2401,7 +2445,7 @@
      ],
      "printer_model": "Bambu Lab H2D",
      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
-     "print_settings_id": "Lumina",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
      "filament_settings_id": [
       "Bambu PLA Basic @BBL H2D",
       "Bambu PLA Basic @BBL H2D",
@@ -2411,7 +2455,7 @@
      "wall_loops": "1",
      "sparse_infill_density": "100%",
      "different_settings_to_system": [
-      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;top_surface_pattern;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
@@ -2462,22 +2506,22 @@
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "2",
-          "UUID": "8e616511-47b8-423f-a803-ea5345ae9380"
+          "UUID": "6cab9303-cd17-4cf7-a38b-f2776760c6fe"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "3",
-          "UUID": "fe9c8559-436a-4142-b9b0-22140e59c596"
+          "UUID": "27cc1fb7-58c5-4bd2-9b9f-25f4695969de"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "4",
-          "UUID": "3030d83c-e169-4897-9f11-329b8b1c6f64"
+          "UUID": "83fc23f1-838d-4739-8dc1-b451d4e1dda4"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "5",
-          "UUID": "2ab9c675-536b-4cd5-8ea0-5c3ce64ba185"
+          "UUID": "c30fb9b5-1580-4d2c-882e-0f152c0abcb9"
          }
         ]
        }
@@ -2486,7 +2530,7 @@
        {
         "objectid": "6",
         "transform": "1 0 0 0 1 0 0 0 1 145 190 -0",
-        "UUID": "b74dc4a8-e25d-4ba4-a4ea-51d5ecb78b8e",
+        "UUID": "5489149e-6ffe-4cc2-9ef3-d52b3b9376d7",
         "printable": "1"
        }
       ]
@@ -2512,7 +2556,7 @@
            1.84000003
           ]
          ],
-         "volume": 3977.3308168008293,
+         "volume": 3977.33081680083,
          "painted_triangles": 0
         },
         "components": []
@@ -2536,7 +2580,7 @@
            2.0
           ]
          ],
-         "volume": 779.3889286492207,
+         "volume": 779.3889286492189,
          "painted_triangles": 0
         },
         "components": []
@@ -2560,7 +2604,7 @@
            2.0
           ]
          ],
-         "volume": 682.5473358680401,
+         "volume": 682.5473358680364,
          "painted_triangles": 0
         },
         "components": []
@@ -2584,7 +2628,7 @@
            2.0
           ]
          ],
-         "volume": 451.28955570111793,
+         "volume": 451.2895557011212,
          "painted_triangles": 0
         },
         "components": []
@@ -2795,7 +2839,7 @@
      ],
      "printer_model": "Bambu Lab H2D",
      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
-     "print_settings_id": "Lumina",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
      "filament_settings_id": [
       "Bambu PLA Basic @BBL H2D",
       "Bambu PLA Basic @BBL H2D",
@@ -2805,7 +2849,7 @@
      "wall_loops": "1",
      "sparse_infill_density": "100%",
      "different_settings_to_system": [
-      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;top_surface_pattern;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
@@ -2857,22 +2901,22 @@
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "2",
-          "UUID": "9289eb01-d678-4209-a983-8365e96cfc1c"
+          "UUID": "9c94df3b-f13d-4757-acbb-c7cd9364c807"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "3",
-          "UUID": "e14fd756-ab71-49c5-9d5f-ed667b205ee7"
+          "UUID": "3b838683-fc7c-481a-a160-649af2fc6e64"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "4",
-          "UUID": "17b15f6a-2b8d-4704-91b7-d00705dfaf38"
+          "UUID": "39cfecd5-d020-4a54-9dff-a83881504cf1"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "5",
-          "UUID": "b2f2ef08-9d49-4f64-9941-4686c8298f40"
+          "UUID": "a159ee87-f798-49e6-b897-2fca775ceec6"
          }
         ]
        }
@@ -2881,7 +2925,7 @@
        {
         "objectid": "6",
         "transform": "1 0 0 0 1 0 0 0 1 205 175 -0",
-        "UUID": "25116a94-47d2-4969-8831-95b997ef9ea3",
+        "UUID": "8e540055-c3dc-4fd3-95c0-51d3b8a6ef1c",
         "printable": "1"
        }
       ]
@@ -2931,7 +2975,7 @@
            0.400000006
           ]
          ],
-         "volume": 216.9600084976001,
+         "volume": 216.96000849760006,
          "painted_triangles": 0
         },
         "components": []
@@ -2955,7 +2999,7 @@
            0.319999993
           ]
          ],
-         "volume": 36.15999909599997,
+         "volume": 36.15999909599998,
          "painted_triangles": 0
         },
         "components": []
@@ -2979,7 +3023,7 @@
            0.319999993
           ]
          ],
-         "volume": 108.47999783039997,
+         "volume": 108.47999783039995,
          "painted_triangles": 0
         },
         "components": []
@@ -3190,7 +3234,7 @@
      ],
      "printer_model": "Bambu Lab H2D",
      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
-     "print_settings_id": "Lumina",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
      "filament_settings_id": [
       "Bambu PLA Basic @BBL H2D",
       "Bambu PLA Basic @BBL H2D",
@@ -3200,7 +3244,7 @@
      "wall_loops": "1",
      "sparse_infill_density": "100%",
      "different_settings_to_system": [
-      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
@@ -3211,7 +3255,7 @@
    }
   },
   {
-   "name": "mask_pattern",
+   "name": "legacy_shapes",
    "structure_mode": "Double-sided",
    "status": "Vector conversion complete! Objects merged by material.",
    "glb": null,
@@ -3251,22 +3295,22 @@
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "2",
-          "UUID": "386dae79-08d7-4947-bbcb-edbe5bc64d98"
+          "UUID": "3451baa9-dd81-48cc-9bac-157a92f047e7"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "3",
-          "UUID": "54410f89-5a6f-4a5d-b50e-3cc33dcda8fa"
+          "UUID": "2da445e6-e02d-43c4-8374-7d61faabce22"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "4",
-          "UUID": "ee853a91-b004-43c1-8960-8a22f1c2f33e"
+          "UUID": "96c5b5f1-afa5-4b2b-9f87-46efc5c2928f"
          },
          {
           "path": "/3D/Objects/object_1.model",
           "objectid": "5",
-          "UUID": "e97c86e0-566b-4b82-a885-6031f50388bf"
+          "UUID": "e13e0e12-9215-47b9-bac7-91d9554ba0af"
          }
         ]
        }
@@ -3275,7 +3319,7 @@
        {
         "objectid": "6",
         "transform": "1 0 0 0 1 0 0 0 1 145 175 -0",
-        "UUID": "a5513d8a-c895-463e-8345-adbebe42d6ef",
+        "UUID": "825c63fe-84c0-438a-80de-4cc205b8e3e8",
         "printable": "1"
        }
       ]
@@ -3287,8 +3331,8 @@
         "type": "model",
         "name": "White",
         "mesh": {
-         "vertices": 8,
-         "triangles": 12,
+         "vertices": 16,
+         "triangles": 32,
          "bbox": [
           [
            -0.224975586,
@@ -3301,7 +3345,7 @@
            1.60500002
           ]
          ],
-         "volume": 2208.837710345003,
+         "volume": 1954.7930018745694,
          "painted_triangles": 0
         },
         "components": []
@@ -3311,8 +3355,8 @@
         "type": "model",
         "name": "Red",
         "mesh": {
-         "vertices": 64,
-         "triangles": 96,
+         "vertices": 400,
+         "triangles": 792,
          "bbox": [
           [
            0.0,
@@ -3325,7 +3369,7 @@
            2.0
           ]
          ],
-         "volume": 864.0000217800001,
+         "volume": 776.3164564988033,
          "painted_triangles": 0
         },
         "components": []
@@ -3335,8 +3379,8 @@
         "type": "model",
         "name": "Yellow",
         "mesh": {
-         "vertices": 16,
-         "triangles": 24,
+         "vertices": 192,
+         "triangles": 376,
          "bbox": [
           [
            0.0,
@@ -3344,12 +3388,12 @@
            0.239999995
           ],
           [
-           30.0,
+           52.5,
            0.0,
            1.75999999
           ]
          ],
-         "volume": 144.00003420000016,
+         "volume": 136.15832948380873,
          "painted_triangles": 0
         },
         "components": []
@@ -3359,21 +3403,21 @@
         "type": "model",
         "name": "Blue",
         "mesh": {
-         "vertices": 32,
-         "triangles": 48,
+         "vertices": 352,
+         "triangles": 704,
          "bbox": [
           [
            30.0,
            -30.0,
-           0.0799999982
+           0.0
           ],
           [
            60.0,
            0.0,
-           1.91999996
+           2.0
           ]
          ],
-         "volume": 431.99991881999995,
+         "volume": 347.5251919673874,
          "painted_triangles": 0
         },
         "components": []
@@ -3406,7 +3450,7 @@
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -3448,7 +3492,7 @@
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -3486,11 +3530,11 @@
          ],
          [
           "matrix",
-          "1 0 0 30 0 1 0 0 0 0 1 1.76 0 0 0 1"
+          "1 0 0 52.5 0 1 0 0 0 0 1 1.76 0 0 0 1"
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -3502,7 +3546,7 @@
          ],
          [
           "source_offset_x",
-          "15"
+          "26.25"
          ],
          [
           "source_offset_y",
@@ -3528,11 +3572,11 @@
          ],
          [
           "matrix",
-          "1 0 0 60 0 1 0 0 0 0 1 1.92 0 0 0 1"
+          "1 0 0 60 0 1 0 0 0 0 1 2 0 0 0 1"
          ],
          [
           "source_file",
-          "mask_pattern_Lumina_Vector_4C_<timestamp>.3mf"
+          "legacy_shapes_Lumina_Vector_4C_<timestamp>.3mf"
          ],
          [
           "source_object_id",
@@ -3584,7 +3628,7 @@
      ],
      "printer_model": "Bambu Lab H2D",
      "printer_settings_id": "Bambu Lab H2D 0.4 nozzle",
-     "print_settings_id": "Lumina",
+     "print_settings_id": "0.20mm Standard @BBL H2D",
      "filament_settings_id": [
       "Bambu PLA Basic @BBL H2D",
       "Bambu PLA Basic @BBL H2D",
@@ -3594,7 +3638,7 @@
      "wall_loops": "1",
      "sparse_infill_density": "100%",
      "different_settings_to_system": [
-      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;travel_speed;wall_generator;wall_loops;enable_prime_tower;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
+      "bottom_shell_layers;bottom_surface_pattern;brim_type;brim_width;draft_shield;elefant_foot_compensation;enable_support;initial_layer_line_width;initial_layer_print_height;inner_wall_line_width;internal_solid_infill_line_width;layer_height;line_width;outer_wall_line_width;skirt_distance;skirt_height;skirt_loops;sparse_infill_density;sparse_infill_line_width;sparse_infill_pattern;support_line_width;top_shell_layers;top_surface_line_width;top_surface_pattern;travel_speed;wall_generator;wall_loops;enable_prime_tower;initial_layer_infill_line_width;infill_direction;internal_solid_infill_pattern;top_shell_thickness;prime_tower_width;wipe_tower_rotation_angle;wipe_tower_x;wipe_tower_y",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",
       "filament_colour;filament_multi_colour",

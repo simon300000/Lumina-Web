@@ -1,17 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/p01_preview_validation.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/p01_preview_validation.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // P01: checks the preview inputs, normalises modeling_mode and quantize_colors, resolves the LUT path and
 // takes slot names and preview colours from the LUT's palette when it has one (otherwise both are None).
-// Not ported: the material archive and the opacity check of vector SVGs (see input_validation_common.ts).
+// SVG files whose paint effects only the rasterizer can draw use high fidelity.
 import { getLogger } from "../../api/structured_logging";
 import { ColorSystem } from "../../config/color_system";
 import { KeyError, OSError, PyTypeError, ValueError } from "../../engine/errors";
+import type { TaskContext } from "../../engine/tasks";
 import { pyRepr } from "../../lib/py_builtins";
 import { LUTManager } from "../../utils/lut_manager";
 import {
-  applyMaterialArchiveBranch, clampQuantizeColors, resolveLutPathOrError, shouldUseOpacitySafeSvgRasterFallback,
+  applyMaterialArchiveBranch, clampQuantizeColors, resolveLutPathOrError, resolveSvgPipelineMode,
   validateVectorSvgInput,
 } from "./input_validation_common";
 import { buildPalettePreviewColors } from "./preview_color_utils";
@@ -32,7 +33,9 @@ function required(ctx: Record<string, any>, key: string): any {
   return ctx[key];
 }
 
-export async function run(ctx: Record<string, any>): Promise<Record<string, any>> {
+export async function run(
+  ctx: Record<string, any>, deps: { context?: Pick<TaskContext, "threads"> } = {},
+): Promise<Record<string, any>> {
   const t0 = performance.now();
   const imagePath = required(ctx, "image_path");
   required(ctx, "lut_path");
@@ -54,11 +57,8 @@ export async function run(ctx: Record<string, any>): Promise<Record<string, any>
   }
   quantizeColors = clampQuantizeColors(quantizeColors);
 
-  if (await shouldUseOpacitySafeSvgRasterFallback(imagePath, colorMode, modelingMode)) {
-    modelingMode = "high-fidelity";
-    ctx.modeling_mode = modelingMode;
-    ctx.svg_vector_opacity_fallback = true;
-  }
+  modelingMode = await resolveSvgPipelineMode(ctx, modelingMode as string, deps.context?.threads);
+  ctx.modeling_mode = modelingMode;
 
   validateVectorSvgInput(ctx, imagePath, modelingMode as string);
   if (ctx.error) return ctx;

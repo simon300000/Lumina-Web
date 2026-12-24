@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/model_surface/artwork.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/model_surface/artwork.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Files are in the engine's storage (engine/storage.ts): `sourcePath` is a storage path, and the result is a
@@ -17,13 +17,14 @@ import { ImageDraw, type Point } from "../../lib/pillow_draw.ts";
 import { openImageAsync } from "../../lib/pillow_open.ts";
 import { encodePng } from "../../lib/pillow_png.ts";
 import {
-  type Geometry, MultiPolygon, Polygon, makeValidIfNeeded, rotate, scale, translate,
+  type Geometry, MultiPolygon, Polygon, rotate, scale, translate,
 } from "../../wasm/geos.ts";
 import { initImageCodec } from "../../wasm/imagecodec.ts";
 import {
   type NativeSvgModule, NativeSvgGeometry, analyzeNativeSvg, loadNativeModule,
 } from "../native_svg_adapter.ts";
 import { initLegacySvg, parseSurfaceLegacySvg, surfaceArtworkSource, withOpenCv } from "../vector_engine/legacy_entry.ts";
+import { validPolygonalArea } from "./footprint.ts";
 import {
   EdgeMode, MODEL_SURFACE_ARTWORK_NO_OVERLAP, ModelSurfaceError, type SurfaceFootprint, type Vec2,
 } from "./types.ts";
@@ -205,8 +206,9 @@ async function renderVectorSurfaceArtwork(
       footprint.bounds_width_mm / 2.0 + placement.offset_x_mm,
       footprint.bounds_height_mm / 2.0 - placement.offset_y_mm,
     );
-    const clipped = extractPolygonalGeometry(makeValidIfNeeded(geometry.intersection(footprintGeometry)));
-    if (clipped === null || clipped.isEmpty) continue;
+    const valid = validPolygonalArea(geometry);
+    const clipped = valid && validPolygonalArea(valid.intersection(footprintGeometry));
+    if (clipped === null) continue;
     const color = Array.from(item.color).slice(0, 3)
       .map((channel) => Math.max(0, Math.min(255, Math.trunc(requireFinite(channel))))) as [number, number, number];
     transformedShapes.push([clipped, color]);
@@ -225,29 +227,9 @@ function footprintGeometryOf(footprint: SurfaceFootprint): Polygon | MultiPolygo
   const [, maxY] = footprint.bounds_max;
   const toSvgRing = (ring: readonly Vec2[]): [number, number][] =>
     ring.map(([x, y]) => [x - minX, maxY - y]);
-  const geometry = extractPolygonalGeometry(
-    makeValidIfNeeded(new Polygon(toSvgRing(footprint.outer), footprint.holes.map(toSvgRing))),
-  );
-  if (geometry === null || geometry.isEmpty) throw new ModelSurfaceError("Surface footprint geometry is invalid.");
+  const geometry = validPolygonalArea(new Polygon(toSvgRing(footprint.outer), footprint.holes.map(toSvgRing)));
+  if (geometry === null) throw new ModelSurfaceError("Surface footprint geometry is invalid.");
   return geometry;
-}
-
-function extractPolygonalGeometry(geometry: Geometry | null): Polygon | MultiPolygon | null {
-  if (geometry === null || geometry.isEmpty) return null;
-  if (geometry instanceof Polygon || geometry instanceof MultiPolygon) return geometry;
-  const parts = "geoms" in geometry ? (geometry.geoms as readonly Geometry[]) : [];
-  const polygons = parts.filter(
-    (part): part is Polygon | MultiPolygon =>
-      (part instanceof Polygon || part instanceof MultiPolygon) && !part.isEmpty,
-  );
-  if (polygons.length === 0) return null;
-  const flattened: Polygon[] = [];
-  for (const part of polygons) {
-    if (part instanceof Polygon) flattened.push(part);
-    else flattened.push(...part.geoms.filter((polygon) => !polygon.isEmpty));
-  }
-  if (flattened.length === 0) return null;
-  return flattened.length === 1 ? flattened[0]! : new MultiPolygon(flattened);
 }
 
 /** The file of `ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)`. */

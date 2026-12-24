@@ -1,4 +1,7 @@
 import apiClient, { type ApiRequestOptions } from "./client";
+import { extractApiErrorMeta } from "./errorDetails";
+import { useErrorTicketPromptStore } from "../stores/errorTicketPromptStore";
+import axios from "axios";
 import type {
   ConvertPreviewRequest,
   ConvertGenerateRequest,
@@ -14,6 +17,7 @@ import type {
   LutListResponse,
   BedSizeListResponse,
   HeightmapUploadResponse,
+  WireMapUploadResponse,
   LutColorsResponse,
   BatchConvertParams,
   BatchResponse,
@@ -72,7 +76,11 @@ export async function convertPreview(
     if (value === null || value === undefined) {
       continue;
     }
-    if (Array.isArray(value)) {
+    if (value instanceof Blob) {
+      fd.append(key, value);
+      continue;
+    }
+    if (typeof value === "object") {
       fd.append(key, JSON.stringify(value));
       continue;
     }
@@ -147,18 +155,47 @@ export async function uploadModelSurface(
 /** 在已上传模型上选择一个平面区域。 */
 export async function selectModelSurface(
   modelFileId: string,
-  hit: ModelSurfaceHitTriangle & { model_transform?: ModelSurfaceModelTransform },
+  hit: ModelSurfaceHitTriangle & {
+    model_transform?: ModelSurfaceModelTransform;
+    angle_tolerance_deg?: number;
+    plane_tolerance_mm?: number;
+  },
 ): Promise<ModelSurfaceSelectResponse> {
-  const { model_transform, ...hitPayload } = hit;
+  const {
+    model_transform,
+    angle_tolerance_deg,
+    plane_tolerance_mm,
+    ...hitPayload
+  } = hit;
   const response = await apiClient.post<ModelSurfaceSelectResponse>(
     "/convert/model-surface/select",
     {
       model_file_id: modelFileId,
       hit: hitPayload,
-      include_same_plane_disconnected: false,
       ...(model_transform ? { model_transform } : {}),
+      ...(typeof angle_tolerance_deg === "number" ? { angle_tolerance_deg } : {}),
+      ...(typeof plane_tolerance_mm === "number" ? { plane_tolerance_mm } : {}),
     },
     { timeout: 3_600_000 },
+  );
+  return response.data;
+}
+
+export async function recomputeModelSurfaceCandidates(
+  modelFileId: string,
+  options: {
+    angle_tolerance_deg: number;
+    plane_tolerance_mm: number;
+  },
+): Promise<import("./types").ModelSurfaceCandidatesResponse> {
+  const response = await apiClient.post<import("./types").ModelSurfaceCandidatesResponse>(
+    "/convert/model-surface/candidates",
+    {
+      model_file_id: modelFileId,
+      angle_tolerance_deg: options.angle_tolerance_deg,
+      plane_tolerance_mm: options.plane_tolerance_mm,
+    },
+    { timeout: 120_000 },
   );
   return response.data;
 }
@@ -278,6 +315,17 @@ export async function fetchBedPreview(bedLabel: string): Promise<string> {
     { params: { bed_label: bedLabel } },
   );
   return response.data.preview_3d_url;
+}
+
+export async function uploadCloisonneWireMap(file: File, sessionId: string): Promise<WireMapUploadResponse> {
+  const data = new FormData();
+  data.append("wire_map", file);
+  data.append("session_id", sessionId);
+  return (await apiClient.post<WireMapUploadResponse>("/convert/upload-cloisonne-wire-map", data)).data;
+}
+
+export async function clearCloisonneWireMap(sessionId: string): Promise<void> {
+  await apiClient.delete(`/convert/cloisonne-wire-map/${encodeURIComponent(sessionId)}`);
 }
 
 /** 上传高度图并获取基于高度图的 color_height_map */
@@ -759,12 +807,25 @@ export interface GlbStatusResponse extends GlbRendererOutcome {
  */
 export async function getGlbStatus(
   sessionId: string,
+  options: { expectedJobToken?: string; isCurrent?: () => boolean } = {},
 ): Promise<GlbStatusResponse> {
-  const response = await apiClient.get<GlbStatusResponse>(
-    `/convert/glb-status/${encodeURIComponent(sessionId)}`,
-    { timeout: GLB_STATUS_TIMEOUT_MS, suppressErrorTicket: true },
-  );
-  return response.data;
+  const path = `/convert/glb-status/${encodeURIComponent(sessionId)}`;
+  try {
+    const response = await apiClient.get<GlbStatusResponse>(path,
+      { timeout: GLB_STATUS_TIMEOUT_MS, suppressErrorTicket: true });
+    return response.data;
+  } catch (error) {
+    const meta = extractApiErrorMeta(error);
+    const token = axios.isAxiosError(error) ? error.response?.data?.detail?.job_token : undefined;
+    const staleJob = typeof token === "string" && options.expectedJobToken !== undefined && token !== options.expectedJobToken;
+    if (options.isCurrent?.() && !staleJob &&
+      meta.statusCode === 500 && meta.recoverable === false) {
+      useErrorTicketPromptStore.getState().reportApiError({
+        ...meta, path, message: error instanceof Error ? error.message : "3D preview failed.",
+      });
+    }
+    throw error;
+  }
 }
 
 export const GLB_STATUS_TIMEOUT_MS = 30_000;
@@ -911,9 +972,9 @@ export async function exportEditorProject(
 ): Promise<File> {
   const response = await apiClient.get<Blob>(
     `/convert/editor-project/${encodeURIComponent(sessionId)}`,
-    { responseType: "blob", params: { editor_content_revision: editorContentRevision, selection_revision: selectionRevision }, timeout: 60_000 },
+    { responseType: "blob", suppressErrorTicket: true, params: { editor_content_revision: editorContentRevision, selection_revision: selectionRevision }, timeout: 60_000 },
   );
-  return new File([response.data], "editor.json.gz", { type: "application/gzip" });
+  return new File([response.data], "editor.zip", { type: "application/zip" });
 }
 
 /** Initialize a fresh source preview with the embedded editable checkpoint. */

@@ -29,11 +29,11 @@ import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../src/core/print_
 import * as errors from "../src/engine/errors.ts";
 import { readFile, readFileBytes, writeFile } from "../src/engine/storage.ts";
 import { formatGeneral } from "../src/lib/py_builtins.ts";
-import { readWipeTowerPlacementWarnings } from "../src/utils/slicer_3mf_writer.ts";
+import { readExportWarnings } from "../src/utils/slicer_3mf_writer.ts";
 import { loadFatcat } from "../src/wasm/fatcat.ts";
 import { buildScene, describeOutput, describeScene } from "./support/s09_export.ts";
 import { fixtureBytes } from "./support/threemf.ts";
-import { fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
+import { METADATA_DATE, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
 
 const state = vi.hoisted(() => ({
   log: [] as [string, string, Record<string, unknown>][],
@@ -90,6 +90,15 @@ function makeContext(scene: any[], values: any): any {
   };
   for (const key of ["material_types", "native_filament_profiles"]) if (key in ctx) ctx[key] = toMap(ctx[key]);
   if (ctx.cover_source_path === "<cover>") ctx.cover_source_path = coverPath;
+  if (ctx._preview) {
+    const [height, width] = ctx._preview;
+    const pixels = Array.from({ length: height * width }, (_, i) => [i % width, Math.floor(i / width)] as const);
+    ctx.matched_rgb = {
+      data: Uint8Array.from(pixels.flatMap(([x, y]) => [x * 7 + y * 3, x * 5, y * 11])), width, height, channels: 3,
+    };
+    ctx.mask_solid = { dtype: "bool", shape: [height, width], data: Uint8Array.from(pixels, ([x, y]) => +((x + y) % 5 !== 0)) };
+    delete ctx._preview;
+  }
   for (const key of values._remove ?? []) delete ctx[key];
   delete ctx._remove;
   return ctx;
@@ -110,6 +119,7 @@ function makeDependencies(values: any, uuid4?: () => string): { calls: any[]; de
         if (values.keychain_error === "blocked") throw coreErrors.KeychainPlacementError.blocked();
       },
       uuid4,
+      metadataDate: METADATA_DATE,
     },
   };
 }
@@ -136,13 +146,14 @@ async function execute(item: any): Promise<any> {
   if ("out_path" in ctx) {
     result.file_name = ctx.out_filename;
     result.output = await describeOutput(await readFileBytes(ctx.out_path), ctx.out_filename.endsWith(".zip"));
-    result.warnings = await readWipeTowerPlacementWarnings((await readFile(ctx.out_path))!);
+    result.warnings = await readExportWarnings((await readFile(ctx.out_path))!);
   }
   result._hifi_timings = "_hifi_timings" in ctx
     ? Object.fromEntries(Object.entries(ctx._hifi_timings).map(
       ([key, value]) => [key, key === "export_3mf_s" ? (typeof value === "number" ? "<time>" : value) : value],
     ))
     : null;
+  if (ctx.cloisonne_bed_to_artwork) result.bed_to_artwork = ctx.cloisonne_bed_to_artwork.map((value: number) => value + 0);
   result.export_transform_metadata = ctx.export_transform_metadata ?? null;
   result.scene = "scene" in ctx ? describeScene(ctx.scene) : null;
   return { ...result, calls, progress, log: normalizeLog(state.log) };
@@ -159,7 +170,7 @@ beforeAll(async () => {
   await loadFatcat();
   setTemplateStore(new MemoryTemplateStore());
   for (const [index, { file, slicer, id }] of (reference.templates as any[]).entries()) {
-    await importTemplate(fixtureBytes(`threemf/templates/${file}`), `Template ${index}`, {
+    await importTemplate(new Blob([fixtureBytes(`threemf/templates/${file}`)]), `Template ${index}`, {
       slicerHint: slicer, idFactory: () => id,
     });
   }
@@ -178,7 +189,7 @@ describe("S09", () => {
     groups.set(group, [...(groups.get(group) ?? []), item]);
   }
   it("has all cases", () => {
-    expect(reference.cases.length).toBe(237);
+    expect(reference.cases.length).toBe(274);
     const slicers = new Set(reference.cases.filter((item: any) => item.name.startsWith("slicer ")
       && item.expected.output).map((item: any) => item.ctx.slicer));
     expect(slicers.size).toBe(8);
@@ -215,7 +226,7 @@ it(`passes the same arguments to the exporter (${reference.arguments.length})`, 
     let received: any = {};
     state.exporter = async (options) => {
       received = Object.fromEntries(Object.entries(options)
-        .filter(([key]) => !["scene", "previewColors", "uuid4"].includes(key))
+        .filter(([key]) => !["scene", "previewColors", "uuid4", "metadataDate"].includes(key))
         .map(([key, value]) => [snake(key), value instanceof Map ? Object.fromEntries(value) : value ?? null]));
       return "engine/stored";
     };

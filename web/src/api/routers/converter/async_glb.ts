@@ -1,26 +1,29 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/async_glb.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/async_glb.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // The token/revision claims, publication checks and status are as in Python. Differences: the build runs as
 // the compute task "converter.preview_glb" instead of on a thread; at most two run at once and a new job for
 // a session removes its queued predecessor, like the original executor. `task_cancellation_scope(is_current)`
 // becomes an abort of the task once the session no longer owns the job (checked every 100 ms and at each
-// step here). The recent-mesh slot is kept here and handed to the task (see preview_mesh_cache.ts).
+// step here). The recent-mesh slot is kept here and handed to the task (see preview_mesh_cache.ts). Workshop forms
+// are not available (see generation_params.ts).
 import { generateSegmentedGlbFilename } from "../../../core/naming";
 import { TaskCancelled } from "../../../core/task_cancellation";
 import { RuntimeError } from "../../../engine/errors";
+import { HTTPException } from "../../../engine/http";
 import { fileExists, newTempPath, removeFile } from "../../../engine/storage";
 import { workerPool } from "../../dependencies";
+import { internalProcessingError, previewSessionExpired, toHttpException } from "../../errors";
 import type { FileRegistry } from "../../file_registry";
 import {
   PREVIEW_CACHE_REVISION_KEY, isPreviewCacheArtifactRef, mergePreviewCacheMetadata,
 } from "../../preview_cache_artifacts";
 import {
   GLB_CACHE_UNAVAILABLE_MESSAGE, GlbPreviewCacheUnavailableError, type PreviewGlbRenderer, RecentPreviewMesh,
-  isGlbBuildError, requestedRenderer,
+  requestedRenderer,
 } from "../../preview_mesh_cache";
-import type { SessionStore } from "../../session_store";
+import { type SessionStore, sessionAssetLock } from "../../session_store";
 import { getLogger } from "../../structured_logging";
 import type { GlbBuildResult } from "../../workers/converter_workers";
 
@@ -63,9 +66,36 @@ function withCacheMetadata(cache: Cache, metadata: Record<string, unknown>): Cac
   return { ...(cache as Cache), ...metadata, [PREVIEW_CACHE_REVISION_KEY]: crypto.randomUUID().replaceAll("-", "") };
 }
 
-function glbStatusErrorText(error: unknown): string {
-  if (error instanceof GlbPreviewCacheUnavailableError) return error.message;
-  return GLB_BUILD_FAILED_MESSAGE;
+interface GlbFailure {
+  status: number;
+  detail: Record<string, unknown>;
+}
+
+/** The metadata that records a failed build: the text of earlier versions and the mapped error. */
+function glbFailure(error: unknown): { glb_error: string; glb_failure: GlbFailure } {
+  const mapped = error instanceof GlbPreviewCacheUnavailableError
+    ? previewSessionExpired(GLB_CACHE_UNAVAILABLE_MESSAGE) : toHttpException(error, "preview_3d");
+  const detail = mapped.detail as Record<string, unknown>;
+  return {
+    glb_error: mapped.status_code === 500 ? GLB_BUILD_FAILED_MESSAGE : String(detail.message),
+    glb_failure: { status: mapped.status_code, detail: { ...detail, request_id: newToken() } },
+  };
+}
+
+/** The error answer of `/glb-status` for a failed or unavailable publication. */
+export function glbStatusException(cache: Cache, jobToken: string | null): HTTPException {
+  const state = cacheState(cache);
+  const failure = state.glb_failure;
+  if (isDict(failure)) {
+    return new HTTPException(failure.status as number, {
+      ...(failure.detail as Record<string, unknown>), job_token: jobToken,
+    });
+  }
+  // A URL in an error snapshot failed registry validation. Older sessions can also carry the cache-unavailable
+  // message without a structured error.
+  const unavailable = state.glb_url || state.glb_error === GLB_CACHE_UNAVAILABLE_MESSAGE;
+  const mapped = unavailable ? previewSessionExpired() : internalProcessingError("preview_3d");
+  return new HTTPException(mapped.status_code, { ...(mapped.detail as Record<string, unknown>), job_token: jobToken });
 }
 
 const newToken = () => crypto.randomUUID().replaceAll("-", "");
@@ -168,8 +198,12 @@ export function scheduleGlbBuild(
     const pendingCache = withCacheMetadata(candidateCache, {
       ...claimedMetadata,
       glb_job_token: candidateToken,
+      // The viewer keeps showing the last publication during a rebuild. Only cleanup may use it, never status or
+      // generation.
+      previous_glb_url: cacheValue(candidateCache, "glb_url") || cacheValue(candidateCache, "previous_glb_url"),
       glb_url: null,
       glb_error: null,
+      glb_failure: null,
       glb_renderer: null,
       glb_fallback_reason: null,
       glb_started_at: now(),
@@ -205,7 +239,7 @@ export function scheduleGlbBuild(
       sameGuard(cachePublicationGuard(latestCache), publicationGuard)
     ) {
       const failedCache = withCacheMetadata(latestCache, {
-        glb_url: null, glb_error: glbStatusErrorText(error), glb_completed_at: now(),
+        glb_url: null, ...glbFailure(error), glb_completed_at: now(),
       });
       store.compareAndSet(sessionId, "preview_cache", failedCache, {
         revisionPath: publicationGuard![0], expectedRevision: publicationGuard![1],
@@ -301,56 +335,65 @@ async function runGlbBuildJob(
       return;
     }
 
-    const cacheUpdates: Record<string, unknown> = {};
-    if (glbPath && (await fileExists(glbPath))) {
-      registeredGlbId = await registry.registerPath(sessionId, glbPath, generateSegmentedGlbFilename(sessionId));
-      const registeredSession = store.get(sessionId);
-      const registeredCache = registeredSession !== null ? registeredSession.preview_cache ?? null : null;
-      const currentToken = isDict(registeredCache) ? cacheValue(registeredCache, "glb_job_token") : null;
-      if (
-        registeredCache === null || currentToken !== jobToken ||
-        !sameGuard(cachePublicationGuard(registeredCache), guard)
-      ) {
-        log.debug("GLB registration discarded after ownership changed", {
-          event: "converter_glb_discarded_after_registration",
+    // Cleanup must see either no registration or the published cache URL.
+    const [built, claim] = [result, guard];
+    let currentCache: Cache = latestCache;
+    const published = await sessionAssetLock(sessionId).run(async () => {
+      const cacheUpdates: Record<string, unknown> = {};
+      if (glbPath && (await fileExists(glbPath))) {
+        registeredGlbId = await registry.registerPath(sessionId, glbPath, generateSegmentedGlbFilename(sessionId));
+        const registeredSession = store.get(sessionId);
+        const registeredCache = registeredSession !== null ? registeredSession.preview_cache ?? null : null;
+        const currentToken = isDict(registeredCache) ? cacheValue(registeredCache, "glb_job_token") : null;
+        if (
+          registeredCache === null || currentToken !== jobToken ||
+          !sameGuard(cachePublicationGuard(registeredCache), claim)
+        ) {
+          log.debug("GLB registration discarded after ownership changed", {
+            event: "converter_glb_discarded_after_registration",
+            session_id: sessionId,
+            job_token: jobToken,
+            current_job_token: currentToken,
+            reason: registeredCache === null ? "session_missing" : "superseded",
+          });
+          return null;
+        }
+        currentCache = registeredCache;
+        cacheUpdates.glb_url = `/api/files/${registeredGlbId}`;
+        cacheUpdates.previous_glb_url = null;
+        cacheUpdates.glb_error = null;
+        cacheUpdates.glb_failure = null;
+        cacheUpdates.glb_renderer = built.renderer;
+        cacheUpdates.glb_fallback_reason = built.fallback_reason;
+        if (built.has_color_contours) cacheUpdates.color_contours = built.color_contours;
+      } else {
+        cacheUpdates.glb_url = null;
+        Object.assign(cacheUpdates, glbFailure(new RuntimeError(GLB_BUILD_FAILED_MESSAGE)));
+        log.warning("GLB build produced no output path", {
+          event: "converter_glb_no_output",
           session_id: sessionId,
           job_token: jobToken,
-          current_job_token: currentToken,
-          reason: registeredCache === null ? "session_missing" : "superseded",
+          error_type: "missing_output",
+          error_message: "generate_segmented_glb returned no path",
         });
-        return;
       }
-      latestCache = registeredCache;
-      cacheUpdates.glb_url = `/api/files/${registeredGlbId}`;
-      cacheUpdates.glb_error = null;
-      cacheUpdates.glb_renderer = result.renderer;
-      cacheUpdates.glb_fallback_reason = result.fallback_reason;
-      if (result.has_color_contours) cacheUpdates.color_contours = result.color_contours;
-    } else {
-      cacheUpdates.glb_url = null;
-      cacheUpdates.glb_error = GLB_BUILD_FAILED_MESSAGE;
-      log.warning("GLB build produced no output path", {
-        event: "converter_glb_no_output",
-        session_id: sessionId,
-        job_token: jobToken,
-        error_type: "missing_output",
-        error_message: "generate_segmented_glb returned no path",
-      });
-    }
-    cacheUpdates.glb_completed_at = now();
-    const completedCache = withCacheMetadata(latestCache, cacheUpdates);
-    if (!store.compareAndSet(sessionId, "preview_cache", completedCache, {
-      revisionPath: guard[0], expectedRevision: guard[1],
-    })) {
-      log.debug("GLB result discarded during atomic publication", {
-        event: "converter_glb_discarded_during_publish",
-        session_id: sessionId,
-        job_token: jobToken,
-        reason: "session_or_revision_changed",
-      });
-      return;
-    }
-    adopted = true;
+      cacheUpdates.glb_completed_at = now();
+      const completedCache = withCacheMetadata(currentCache, cacheUpdates);
+      if (!store.compareAndSet(sessionId, "preview_cache", completedCache, {
+        revisionPath: claim[0], expectedRevision: claim[1],
+      })) {
+        log.debug("GLB result discarded during atomic publication", {
+          event: "converter_glb_discarded_during_publish",
+          session_id: sessionId,
+          job_token: jobToken,
+          reason: "session_or_revision_changed",
+        });
+        return null;
+      }
+      adopted = true;
+      return cacheUpdates;
+    });
+    if (published === null) return;
     const executionMs = Math.max(0, performance.now() - started);
     const timings: Record<string, number> = {};
     const raw = result.segmented_glb_timings;
@@ -373,10 +416,10 @@ async function runGlbBuildJob(
       queue_wait_ms: Math.round(queueWaitMs * 1000) / 1000,
       execution_ms: Math.round(executionMs * 1000) / 1000,
       segmented_glb_timings: timings,
-      renderer: (cacheUpdates.glb_renderer as PreviewGlbRenderer | undefined) ?? null,
+      renderer: (published.glb_renderer as PreviewGlbRenderer | undefined) ?? null,
       fallback_reason: result.fallback_reason,
       mesh_reused: result.reused,
-      glb_url_set: cacheUpdates.glb_url !== null,
+      glb_url_set: published.glb_url !== null,
     });
   } catch (error) {
     if (error instanceof TaskCancelled) {
@@ -385,13 +428,15 @@ async function runGlbBuildJob(
       });
       return;
     }
-    if (!isGlbBuildError(error)) throw error;
+    const failure = glbFailure(error);
     log.warning("GLB build failed", {
       event: "converter_glb_build_failed",
       session_id: sessionId,
       job_token: jobToken,
-      error_type: error.name,
-      error_message: error.message,
+      request_id: failure.glb_failure.detail.request_id,
+      error_type: error instanceof Error ? error.name : typeof error,
+      error_message: error instanceof Error ? error.message : String(error),
+      error,
     });
     const sessionData = store.get(sessionId);
     const latestCache = sessionData ? sessionData.preview_cache ?? null : null;
@@ -401,7 +446,7 @@ async function runGlbBuildJob(
       return;
     }
     const failedCache = withCacheMetadata(latestCache, {
-      glb_url: null, glb_error: glbStatusErrorText(error), glb_completed_at: now(),
+      glb_url: null, ...failure, glb_completed_at: now(),
     });
     store.compareAndSet(sessionId, "preview_cache", failedCache, { revisionPath: guard[0], expectedRevision: guard[1] });
   } finally {
@@ -410,6 +455,28 @@ async function runGlbBuildJob(
       await cleanupUnregisteredGlb(glbPath ?? targetPath, { sessionId, jobToken, reason: "preview_not_published" });
     }
   }
+}
+
+export interface RegisteredGlb {
+  file_id: string;
+  url: string;
+  path: string;
+}
+
+/** The current preview GLB that this session owns. `includePrevious` also accepts the one before a rebuild. */
+export async function resolveRegisteredPreviewGlb(
+  cache: Cache, sessionId: string, registry: FileRegistry, { includePrevious = false } = {},
+): Promise<RegisteredGlb | null> {
+  let url = cacheValue(cache, "glb_url");
+  if (includePrevious && !url) url = cacheValue(cache, "previous_glb_url");
+  if (typeof url !== "string" || !url.trim()) return null;
+  const urlPath = url.split("?", 1)[0]!.replace(/\/+$/, "");
+  const fileId = urlPath.includes("/api/files/") ? urlPath.split("/").at(-1)! : "";
+  if (!fileId) return null;
+  const entry = await registry.getEntry(fileId);
+  if (entry === null || entry.session_id !== sessionId || !entry.is_public) return null;
+  const resolved = await registry.resolve(fileId);
+  return resolved === null ? null : { file_id: fileId, url, path: resolved.path };
 }
 
 export interface GlbStatus {
@@ -422,15 +489,23 @@ export interface GlbStatus {
   fallback_reason: string | null;
 }
 
-/** Translate a session's cache into the public GLB build status. */
-export function getGlbStatus(cache: Cache): GlbStatus {
+/**
+ * Translate a session's cache into the public GLB build status. A published URL must still resolve to a file of
+ * the session. Call it with `sessionAssetLock(sessionId)` held.
+ */
+export async function getGlbStatus(cache: Cache, sessionId: string, registry: FileRegistry): Promise<GlbStatus> {
   const state = cacheState(cache);
   const token = state.glb_job_token ?? null;
   const url = state.glb_url ?? null;
-  const err = state.glb_error ?? null;
+  let err = state.glb_error ?? null;
   let status: GlbStatus["status"];
-  if (typeof url === "string" && url) status = "ready";
-  else if (typeof err === "string" && err) status = "error";
+  if (typeof url === "string" && url) {
+    if (await resolveRegisteredPreviewGlb(cache, sessionId, registry) !== null) status = "ready";
+    else {
+      status = "error";
+      err = GLB_CACHE_UNAVAILABLE_MESSAGE;
+    }
+  } else if (typeof err === "string" && err) status = "error";
   else if (typeof token === "string" && token) status = "pending";
   else status = "idle";
   return {

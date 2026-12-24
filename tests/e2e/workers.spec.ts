@@ -22,11 +22,11 @@ import { appendFileSync, cpSync, mkdtempSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  E2E_DIST, PRODUCTION_DIST, Site, registryPath, api, createNextVersion, expect, openApp, test, type Page,
+  E2E_DIST, PRODUCTION_DIST, Site, WORKER_STOPPED, registryPath, api, createNextVersion, expect, openApp, test,
+  type Page,
 } from "./fixtures";
 
 const DATA = `GET ${registryPath(E2E_DIST)}`;
-const FAILED = { status: 500, text: '{"detail":"Internal server error"}' };
 
 function runTask(page: Page, task: string, payload: unknown, threads = 1) {
   return api(page, "POST", "/api/e2e/task", { task, payload, threads });
@@ -167,7 +167,7 @@ for (const kind of ["missing", "missing-late", "throw", "messageerror", "repeate
       runTask(page, "e2e.threadFailure", { kind }, 4),
       runTask(page, "e2e.spin", { ms: 500 }),
     ]);
-    expect(failed).toMatchObject(FAILED);
+    expect(failed).toMatchObject(WORKER_STOPPED);
     expect(Date.now() - started).toBeLessThan(10_000);
     expect(other.status).toBe(200);
     await expectPoolWorks(page);
@@ -180,7 +180,7 @@ test("threads that fail together only end their own task", async ({ page, site }
   for (let round = 0; round < 3; round++) {
     // The first task starts the Worker, so the failing task uses a Worker that ran a task before.
     expect((await runTask(page, "e2e.spin", { ms: 1 })).status).toBe(200);
-    expect(await runTask(page, "e2e.threadFailure", { kind: "missing", count: 3 }, 4)).toMatchObject(FAILED);
+    expect(await runTask(page, "e2e.threadFailure", { kind: "missing", count: 3 }, 4)).toMatchObject(WORKER_STOPPED);
     expect(await runTask(page, "e2e.spin", { ms: 1 }), `round ${round}`).toMatchObject({ status: 200 });
   }
   await expectPoolWorks(page);
@@ -220,7 +220,7 @@ for (const problem of ["missing", "changed"] as const) {
         .find((entry) => entry.name === "e2e_other.js")!;
       appendFileSync(join(path.parentPath, path.name), "\n// changed\n");
     }
-    expect(await runTask(page, "e2e.moduleThreads", { count: 3, ms: 2000 }, 4)).toMatchObject(FAILED);
+    expect(await runTask(page, "e2e.moduleThreads", { count: 3, ms: 2000 }, 4)).toMatchObject(WORKER_STOPPED);
     if (problem === "missing") await site.start();
     site.directory = original;
     for (let round = 0; round < 3; round++) {
@@ -287,7 +287,7 @@ for (const name of ["compute_entry", "compute_worker"]) {
         appendFileSync(join(site.directory, "assets", file), "\n// changed\n");
       }
       const started = Date.now();
-      expect(await runTask(page, "e2e.spin", { ms: 50 })).toMatchObject(FAILED);
+      expect(await runTask(page, "e2e.spin", { ms: 50 })).toMatchObject(WORKER_STOPPED);
       expect(Date.now() - started).toBeLessThan(10_000);
 
       site.directory = original;
@@ -328,6 +328,6 @@ test("the development server controls Workers and reports failed threads in the 
   await page.goto(process.env.LUMINA_DEV_URL!);
   await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
   for (let round = 0; round < 3; round++) await runTogether(page);
-  expect(await runTask(page, "e2e.threadFailure", { kind: "missing-late" }, 4)).toMatchObject(FAILED);
+  expect(await runTask(page, "e2e.threadFailure", { kind: "missing-late" }, 4)).toMatchObject(WORKER_STOPPED);
   await expectPoolWorks(page);
 });

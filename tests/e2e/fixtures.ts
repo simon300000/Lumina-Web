@@ -183,8 +183,16 @@ export const test = siteTest.extend<{ externalRequests: string[] }, { localProxy
   },
 });
 
-/** Open the app and wait for the main interface. */
-export async function openApp(page: Page, site: Site): Promise<void> {
+/**
+ * Open the app and wait for the main interface. The beginner tutorial counts as completed: on a first visit it
+ * covers the page after the announcement and cannot be skipped. `tutorial.spec.ts` tests it with `firstVisit`.
+ */
+export async function openApp(page: Page, site: Site, { firstVisit = false } = {}): Promise<void> {
+  if (!firstVisit) {
+    await page.addInitScript(() => {
+      localStorage.setItem("lumina-beginner-tutorial", JSON.stringify({ outcome: "completed", updatedAt: "" }));
+    });
+  }
   await page.goto(site.url);
   await expect(page.getByRole("button").first()).toBeVisible({ timeout: 30_000 });
   await page.waitForFunction(() => window.crossOriginIsolated && navigator.serviceWorker.controller !== null);
@@ -195,6 +203,15 @@ export interface ApiResult {
   headers: Record<string, string>;
   text: string;
 }
+
+/** The answer to an unexpected error, as upstream's to_http_exception gives it (for toMatchObject). */
+function errorAnswer(status: number, code: string) {
+  return { status, text: expect.stringContaining(`"code":"${code}"`) as unknown as string };
+}
+/** The Worker of the task stopped, or one of its threads failed (BrokenProcessPool). */
+export const WORKER_STOPPED = errorAnswer(503, "processing_worker_unavailable");
+export const OUT_OF_MEMORY = errorAnswer(507, "processing_out_of_memory");
+export const CORE_VALIDATION = errorAnswer(422, "core_validation_error");
 
 /** Send a request from the page. It goes through the same fetch that upstream uses. */
 export function api(page: Page, method: string, url: string, json?: unknown): Promise<ApiResult> {

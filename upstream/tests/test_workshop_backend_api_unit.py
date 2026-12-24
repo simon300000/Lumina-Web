@@ -18,7 +18,6 @@ from fastapi.testclient import TestClient
 import api.workshop_runtime_service as runtime_service
 from api.app import _run_cleanup_pass, create_app
 from api.routers import workshop as workshop_router
-from core.workshop.backend.tooling import locate_uv_executable
 from core.workshop.models import RegistryIndex, RegistryRefreshResult
 from workshop_backend_fixture import (
     backend_manifest,
@@ -29,10 +28,6 @@ from workshop_backend_fixture import (
     write_backend_package,
 )
 
-pytestmark = pytest.mark.skipif(
-    locate_uv_executable() is None,
-    reason="pinned uv from requirements.txt is not installed",
-)
 MODULE = "fixture.api-backend"
 
 
@@ -47,11 +42,6 @@ class EmptyRegistry:
         )
 
 
-class NoReviews:
-    def refresh(self) -> None:
-        return None
-
-
 @pytest.fixture
 def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):  # noqa: ANN201
     wheels = build_fixture_wheelhouse(tmp_path / "wheelhouse")
@@ -60,7 +50,6 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):  # noqa: ANN201
     monkeypatch.setenv("LUMINA_WORKSHOP_WHEELHOUSE", str(tmp_path / "wheelhouse"))
     monkeypatch.setenv("LUMINA_WORKSHOP_OFFLINE", "1")
     monkeypatch.setattr(workshop_router, "get_workshop_registry_client", lambda: EmptyRegistry())
-    monkeypatch.setattr(runtime_service, "get_review_attestation_client", lambda _data_dir: NoReviews())
     manifest = backend_manifest(
         MODULE,
         "1.0.0",

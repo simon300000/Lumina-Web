@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/generate.py (lines 4445-5453) @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/generate.py (batch conversion) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// POST /batch and the batch helpers defined after line 2898 of generate.py. The helpers before that line
+// POST /batch and the batch helpers of generate.py. The helpers shared with /generate
 // (normalize/parse of form values, constants, removeTempPath, safeLog) come from generate.ts.
 // Differences:
 // - Each item runs as the compute task "converter.batch_item" (worker_batch_convert_item) with its arguments
@@ -10,35 +10,37 @@
 // - A cancelled request waits for its running group, deletes that group's outputs, then stops with
 //   TaskCancelled, as Python re-raises CancelledError after waiting.
 // - NotImplementedError (a module that is not ported yet) answers 501 instead of counting as a failed item.
+// - The error list of invalid cloisonné options has no `url` entries (links to the Pydantic documentation).
 // - Embedding a project revision writes a new file; the old one is deleted.
 import { layoutShelfByRow, type LayoutResult, type XYBBox } from "../../../core/batch_layout";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
 import { generatePreservedUpload3mfFilename } from "../../../core/naming";
+import { MAX_COATING_HEIGHT_MM, MIN_COATING_HEIGHT_MM } from "../../../core/print_layers";
 import { TaskCancelled } from "../../../core/task_cancellation";
-import { WIPE_TOWER_MANUAL_WARNING_CODE } from "../../../core/wipe_tower_placement";
+import { isFiveColorExtendedMode } from "../../../core/color_modes";
+import { materialOutputNames } from "../../../core/material_lut_synthesis";
 import { BrokenProcessPool } from "../../../engine/compute_client";
-import { FileNotFoundError, IndexError, KeyError, NotImplementedError, OSError, ValueError } from "../../../engine/errors";
-import { HTTPException } from "../../../engine/http";
+import { FileNotFoundError, IndexError, KeyError, NotImplementedError, OSError, UnidentifiedImageError, ValueError } from "../../../engine/errors";
+import { HTTPException, withCause } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import { fileExists, getEngineId, newTempPath, readFile, readFileBytes, removeFile, writeFile } from "../../../engine/storage";
 import { PrinterConfig } from "../../../config/printer_config";
 import { pyFloatValue, pyLower, pyStr, pyStrip } from "../../../lib/py_builtins";
 import { openZipFile } from "../../../lib/zip_file";
-import { readWipeTowerPlacementWarnings } from "../../../utils/bambu_3mf_writer";
 import { type MetadataTarget, readSourceMetadata, selectMetadataTarget } from "../../../utils/fatcat_metadata";
 import { LUTManager, type SourceSelection } from "../../../utils/lut_manager";
 import { type MergedItem, MergedBambu3MFWriter } from "../../../utils/merged_bambu_3mf_writer";
 import { loadFatcat } from "../../../wasm/fatcat";
 import { fileRegistry, workerPool } from "../../dependencies";
-import { toHttpException } from "../../errors";
+import { resourceError, toHttpException } from "../../errors";
 import { validateExportDeviceSelection } from "../../export_device_validation";
 import { ensurePngTempfile } from "../../file_bridge";
 import { ensureMachineRegistrySource } from "../../machine_registry_source";
-import { embedGeneratedProject, revisionBytes } from "../../project_export";
+import { embedProjectRevision, revisionBytes } from "../../project_export";
 import { type ProjectResources, discardProjectResources, stageProjectResources } from "../../project_resources";
 import {
-  ColorMode, CoatingMaterialReference, ModelingMode, SVG_PIXELS_PER_MM_DEFAULT, SVG_PIXELS_PER_MM_MAX,
+  CloisonneOptions, CoatingMaterialReference, ModelingMode, SVG_PIXELS_PER_MM_DEFAULT, SVG_PIXELS_PER_MM_MAX,
   SVG_PIXELS_PER_MM_MIN, StructureMode, normalizeSvgPixelsPerMm,
 } from "../../schemas/converter";
 import { LutSourceSelection } from "../../schemas/lut";
@@ -46,16 +48,17 @@ import { BatchItemResult, type BatchPreviewItem, BatchResponse, type WarningEntr
 import type { BatchItemWorkerArgs, BatchItemWorkerResult } from "../../workers/converter_workers_extra";
 import {
   BATCH_DOWNLOAD_TTL_SECONDS, LUT_SOURCE_SELECTION_INVALID_DETAIL, handleCoreError, isRouterHandledError,
-  resolveMaterialBackingIndex, validateDynamicMaterialSettings, validateMaterialArchiveReliefMinimumHeight,
+  resolveMaterialBacking, validateDynamicMaterialSettings, validateMaterialArchiveReliefMinimumHeight,
   validateMaterialSource, validateSvgHoleCompensation, validateUniqueDynamicMaterialSelection,
 } from "./common";
 import { requireMaterialSelection } from "./export_materials";
 import {
-  BATCH_GENERATION_FAILED_DETAIL, BATCH_ITEM_FAILED_DETAIL, BATCH_PLATE_OVERFLOW_FALLBACK_MESSAGE,
+  BATCH_ITEM_FAILED_DETAIL, BATCH_PLATE_OVERFLOW_FALLBACK_MESSAGE,
   BATCH_PREVIEW_BROWSER_SAFE_LIMIT, BATCH_PREVIEW_LIMIT_FALLBACK_MESSAGE, BATCH_PREVIEW_UNAVAILABLE_MESSAGE,
-  BATCH_WIPE_TOWER_MANUAL_ADJUSTMENT_MESSAGE, EXPORT_INPUT_ERRORS, normalizeBatchStringList,
+  EXPORT_INPUT_ERRORS, batchExportNotices, normalizeBatchStringList,
   parseBatchColorHeightMap, recordMaterialArchiveUsageSafe, removeTempPath, safeLog,
 } from "./generate";
+import { buildCloisonneOptions, validateCloisonneOptions } from "./generation_params";
 
 export const router = new APIRouter();
 
@@ -238,6 +241,7 @@ const BatchForm = {
   material_delta_e00_tolerance: t.float().default(0.5),
   material_layer_height_mm: t.float().gt(0.0).le(1.0).nullable().default(null),
   material_grid_resolution: t.int().nullable().default(null),
+  material_backing_material_dir_name: optionalStr(),
   material_backing_material_index: t.int().ge(0).nullable().default(null),
   target_width_mm: t.float().default(60.0),
   spacer_thick: t.float().ge(0.2).le(PrinterConfig.MAX_BACKING_THICKNESS_MM).default(1.2),
@@ -246,6 +250,7 @@ const BatchForm = {
     .le(PrinterConfig.BACKING_INFILL_DENSITY_MAX_PERCENT)
     .default(PrinterConfig.BACKING_INFILL_DENSITY_DEFAULT_PERCENT),
   separate_backing: t.bool().default(false),
+  face_orientation: t.literal("down", "up").nullable().default(null),
   structure_mode: t.str().default("Double-sided"),
   color_mode: t.str().default("4-Color (RYBW)"),
   modeling_mode: t.str().default("high-fidelity"),
@@ -281,13 +286,51 @@ const BatchForm = {
   enable_base_layer_height_modifier: t.bool().default(true),
   enable_wipe_tower_auto_placement: t.bool().default(true),
   enable_coating: t.bool().default(false),
-  coating_height_mm: t.float().ge(0.04).le(0.12).default(0.08),
+  coating_height_mm: t.float().ge(MIN_COATING_HEIGHT_MM).le(MAX_COATING_HEIGHT_MM).default(0.08),
   coating_material: optionalStr(),
   backing_output: t.literal("same_project", "separate_project").default("same_project"),
   enable_outline: t.bool().default(false),
+  outline_through_backing: t.bool().default(false),
   outline_width: t.float().ge(0.5).le(10.0).finite().default(2.0),
+  enable_inner_outline: t.bool().nullable().default(null),
+  inner_outline_width: t.float().ge(0.5).le(10.0).finite().default(2.0),
+  enable_cloisonne: t.bool().default(false),
+  cloisonne_wire_width_mm: t.float().default(0.4),
+  cloisonne_wire_height_mm: t.float().default(0.4),
+  cloisonne_wire_source: t.str().default("palette"),
+  cloisonne_wire_map_invert: t.bool().default(false),
+  cloisonne_fill_mode: t.str().default("printed"),
+  cloisonne_enamel_mode: t.str().default("auto"),
+  cloisonne_wire_profile: t.str().default("bevel"),
 };
 type BatchFormValues = { [K in keyof typeof BatchForm]: t.Infer<(typeof BatchForm)[K]> };
+
+/** The cloisonné parameters of the items, or null. */
+function batchCloisonneOptions(form: BatchFormValues): Record<string, unknown> | null {
+  if (!form.enable_cloisonne) return null;
+  let request: CloisonneOptions;
+  try {
+    request = CloisonneOptions.parse({
+      enable_cloisonne: true, wire_width_mm: form.cloisonne_wire_width_mm,
+      wire_height_mm: form.cloisonne_wire_height_mm, nozzle_size: form.nozzle_size,
+      cloisonne_fill_mode: form.cloisonne_fill_mode, cloisonne_wire_source: form.cloisonne_wire_source,
+      cloisonne_wire_profile: form.cloisonne_wire_profile, cloisonne_enamel_mode: form.cloisonne_enamel_mode,
+      svg_hole_compensation_enabled: form.svg_hole_compensation_enabled,
+    });
+  } catch (error) {
+    if (!(error instanceof t.ValidationError)) throw error;
+    throw withCause(new HTTPException(422, error.issues.map(({ type, loc, msg }) => ({ type, loc, msg }))), error);
+  }
+  validateCloisonneOptions(request, form.images.map((upload) => upload.name || ""));
+  if (request.cloisonne_wire_source === "custom") {
+    throw new HTTPException(422, {
+      code: "cloisonne_custom_wire_map_batch_unsupported",
+      message: "自定义掐丝图请使用单图生成。 / Switch to a single image to use a custom wire map.",
+      recoverable: true,
+    });
+  }
+  return buildCloisonneOptions(request);
+}
 
 const MODELING_MODES: readonly string[] = Object.values(ModelingMode);
 
@@ -304,7 +347,8 @@ router.post("/batch", { form: BatchForm, response: BatchResponse }, async ({ for
 async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise<BatchResponse> {
   const registry = fileRegistry;
   const images = form.images;
-  await revisionBytes(form.project_revision_file_id, registry);
+  const cloisonneOptions = batchCloisonneOptions(form);
+  const projectRevision = await revisionBytes(form.project_revision_file_id, registry);
   if (form.backing_output !== "same_project") {
     throw new HTTPException(422,
       "Independent backing projects are available for single-model generation, not batch merging.");
@@ -323,7 +367,10 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
 
   // Resolve the color source: classic LUT, native reverse-LUT bundle or material archives, as in preview.
   const materialSource = validateMaterialSource(form.material_source);
+  const layerHeightMm = form.layer_height_mm ?? form.material_layer_height_mm;
   let selectedMaterialNames: string[] = [];
+  /** The backing material, when it is not one of the colour materials. */
+  let independentBacking: string | null = null;
   let resolvedMaterialBackingIndex = 0;
   let tempNativeBundlePath: string | null = null;
   let lutPath: string;
@@ -334,7 +381,9 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
     if (!selectedMaterialNames.length) {
       throw new HTTPException(422, "Batch material archive mode requires selected_materials");
     }
-    resolvedMaterialBackingIndex = resolveMaterialBackingIndex(selectedMaterialNames, form.material_backing_material_index);
+    [resolvedMaterialBackingIndex, independentBacking] = resolveMaterialBacking(
+      selectedMaterialNames, form.material_backing_material_index, form.material_backing_material_dir_name,
+    );
     lutPath = "__material_archive__";
     resolvedLutName = "__material_archive__";
     resolvedSourceKind = "legacy_single";
@@ -399,7 +448,9 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
     ) {
       throw new HTTPException(422, "Project resources do not match the selected color source");
     }
-    projectResources = await stageProjectResources(form.project_lut, form.project_materials, selectedMaterialNames);
+    projectResources = await stageProjectResources(
+      form.project_lut, form.project_materials, materialOutputNames(selectedMaterialNames, independentBacking),
+    );
     if (projectResources?.lut_path) lutPath = projectResources.lut_path;
     try {
       selectedNativeProfiles = { ...t.dict(t.str()).parseJson(form.native_filament_profiles || "{}") };
@@ -421,6 +472,8 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
       material_type: form.material_type, vendor: form.vendor,
       db_names: normalizeBatchStringList(form.db_names),
       material_source: materialSource, selected_materials: selectedMaterialNames,
+      material_backing_material_dir_name: independentBacking,
+      material_backing_material_index: resolvedMaterialBackingIndex,
       materials_dir: projectResources ? projectResources.materials_dir : null,
       printer_id: form.printer_id, slicer: form.slicer, nozzle_size: form.nozzle_size,
       device_profile_id: form.device_profile_id, build_plate_id: form.build_plate_id,
@@ -479,7 +532,7 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
         "Sparse backing infill is not supported with relief mode; use 100% backing infill.");
     }
     if (form.enable_relief && resolvedModelingMode === ModelingMode.VECTOR) {
-      if (form.structure_mode !== StructureMode.SINGLE_SIDED || form.color_mode === ColorMode.FIVE_COLOR_EXT) {
+      if (form.structure_mode !== StructureMode.SINGLE_SIDED || isFiveColorExtendedMode(form.color_mode, materialSource)) {
         throw new HTTPException(422, "Native SVG relief supports only single-sided, non-5-Color Extended models.");
       }
     }
@@ -489,6 +542,7 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
       heightMode: resolvedHeightMode,
       colorHeightMap: parsedColorHeightMap,
       heightmapMaxHeight: form.heightmap_max_height,
+      layerHeightMm,
       materialLayerCount: dynamicSettings[0] ? dynamicSettings[2] : form.material_layer_count,
       requestedColorLayers: form.color_layers,
     });
@@ -516,7 +570,7 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
     color_mode: form.color_mode,
     modeling_mode_value: form.modeling_mode,
     color_layers: form.color_layers,
-    layer_height_mm: form.layer_height_mm,
+    layer_height_mm: layerHeightMm,
     quantize_colors: form.quantize_colors,
     enable_cleanup: form.enable_cleanup,
     artifact_prefix: artifactPrefix,
@@ -538,7 +592,7 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
     material_source: materialSource,
     selected_materials: selectedMaterialNames,
     material_layer_count: form.material_layer_count,
-    material_layer_height_mm: form.material_layer_height_mm,
+    material_layer_height_mm: layerHeightMm,
     material_grid_resolution: form.material_grid_resolution,
     material_backing_material_index: resolvedMaterialBackingIndex,
     use_lut_constrained: form.use_lut_constrained,
@@ -564,6 +618,13 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
     outline_width: form.outline_width,
     external_spool_material: form.external_spool_material,
     materials_dir: projectResources ? projectResources.materials_dir : null,
+    cloisonne_options: cloisonneOptions,
+    face_orientation: form.face_orientation,
+    material_backing_material_dir_name: independentBacking,
+    outline_through_backing: (form.enable_outline || form.enable_inner_outline === true) && form.separate_backing &&
+      form.outline_through_backing,
+    enable_inner_outline: form.enable_inner_outline,
+    inner_outline_width: form.inner_outline_width,
   };
   const batchSize = Math.max(1, Math.trunc(workerPool.maxWorkers));
   let workersCompleted = false;
@@ -583,7 +644,7 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
           if (threemfPath && (await pathExists(threemfPath))) {
             successfulEntries.push(result);
             results.push(BatchItemResult.create({ filename, status: "success" }));
-            if (materialSource === "material_archive") {
+            if (materialSource === "material_archive" && !projectResources) {
               await recordMaterialArchiveUsageSafe({ selectedMaterials: selectedMaterialNames, colorMode: form.color_mode });
             }
           } else {
@@ -603,8 +664,13 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
           ) {
             throw error;
           }
-          // A module that is not ported yet is not a failed item (see the header).
-          if (error instanceof NotImplementedError || !isRouterHandledError(error)) throw error;
+          // Only an invalid input is a failed item; other errors would also affect the next items.
+          const cause = error instanceof HTTPException ? error.cause ?? null : error;
+          const mapped = cause === null ? null : resourceError(cause, "batch");
+          if (mapped !== null) throw withCause(mapped, cause);
+          const invalidInput = error instanceof ValueError || error instanceof UnidentifiedImageError ||
+            (error instanceof HTTPException && [400, 415, 422].includes(error.status_code));
+          if (!invalidInput) throw error;
           logBatchItemFailure({
             batchRunId,
             filename,
@@ -618,7 +684,7 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
     }
     workersCompleted = true;
   } catch (error) {
-    if (error instanceof BrokenProcessPool) throw new HTTPException(503, BATCH_GENERATION_FAILED_DETAIL);
+    if (error instanceof BrokenProcessPool) throw withCause(toHttpException(error, "batch"), error);
     if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
       handleCoreError(error, "batch material generation");
     }
@@ -722,12 +788,9 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
     });
     if (!mergedOutputs.includes(mergedPath)) mergedOutputs.push(mergedPath);
 
-    for (const warningCode of await readWipeTowerPlacementWarnings(mergedPath)) {
-      if (warningCode !== WIPE_TOWER_MANUAL_WARNING_CODE) continue;
-      warnings.push({ code: warningCode, message: BATCH_WIPE_TOWER_MANUAL_ADJUSTMENT_MESSAGE });
-    }
+    warnings.push(...await batchExportNotices([mergedPath]));
 
-    mergedPath = await embedGeneratedProject(mergedPath, form.project_revision_file_id, registry);
+    mergedPath = await embedProjectRevision(mergedPath, projectRevision);
     if (!mergedOutputs.includes(mergedPath)) mergedOutputs.push(mergedPath);
     // Step 4: FileRegistry registration
     stage = "file_registry";
@@ -774,7 +837,7 @@ async function convertBatch(form: BatchFormValues, signal: AbortSignal): Promise
       warnings: [{
         code: "merge-unavailable",
         message: "The merged project could not be written. Completed models are available individually.",
-      }],
+      }, ...await batchExportNotices([...retainedPaths])],
     });
   }
 

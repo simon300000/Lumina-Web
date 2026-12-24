@@ -1,17 +1,21 @@
+import asyncio
 import io
 import os
 import tempfile
+import warnings
 import zlib
 from contextlib import suppress
-from typing import Optional
+from typing import Callable, Optional, TypeVar
 from urllib.parse import quote
 
+import anyio
 import numpy as np
 from fastapi import HTTPException, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
 from PIL import Image, ImageOps
 from PIL import UnidentifiedImageError
 from api.structured_logging import get_logger
+from core.errors import SourceImageTooLargeError
 
 log = get_logger(__name__)
 
@@ -110,6 +114,101 @@ class UploadTooLargeError(ValueError):
     """Raised when an upload exceeds a caller-specified byte limit."""
 
 
+_UPLOAD_IMAGE_TOO_LARGE_DETAIL = (
+    "The image dimensions are too large to process safely. "
+    "Reduce the image resolution and upload it again."
+)
+
+
+class UploadedImageTooLargeError(UploadTooLargeError, SourceImageTooLargeError):
+    """Raised when an uploaded image exceeds safe pixel dimensions."""
+
+    status_code: int = 413
+
+    def __init__(self, message: str = _UPLOAD_IMAGE_TOO_LARGE_DETAIL) -> None:
+        super().__init__(message)
+        self.public_message = message
+
+    def __reduce__(self) -> tuple[type["UploadedImageTooLargeError"], tuple[str]]:
+        return type(self), (self.public_message,)
+
+    @property
+    def http_detail(self) -> dict[str, str]:
+        """Return the stable structured HTTP 413 error detail."""
+        return {
+            "error": self.error_type,
+            "code": self.error_type,
+            "message": self.public_message,
+        }
+
+
+_FileWorkResult = TypeVar("_FileWorkResult")
+
+
+async def _finish_file_work(operation: asyncio.Task[_FileWorkResult]) -> _FileWorkResult:
+    while not operation.done():
+        try:
+            await asyncio.shield(operation)
+        except asyncio.CancelledError:
+            continue
+    return operation.result()
+
+
+async def run_file_work(
+    work: Callable[[], _FileWorkResult],
+    *,
+    discard: Callable[[_FileWorkResult], object] | None = None,
+) -> _FileWorkResult:
+    """Wait for a worker to release its files before propagating cancellation."""
+    operation = asyncio.create_task(anyio.to_thread.run_sync(work))
+    try:
+        return await asyncio.shield(operation)
+    except asyncio.CancelledError:
+        with anyio.CancelScope(shield=True):
+            try:
+                result = await _finish_file_work(operation)
+            except (asyncio.CancelledError, Exception):
+                pass  # The worker owns cleanup on failure.
+            else:
+                if discard is not None:
+                    cleanup = asyncio.create_task(anyio.to_thread.run_sync(discard, result))
+                    try:
+                        await _finish_file_work(cleanup)
+                    except Exception:
+                        log.exception("Cancelled file work cleanup failed", extra={"event": "file_work_cleanup_failed"})
+        raise
+
+
+async def run_file_transaction(work: Callable[[Callable[[], bool]], _FileWorkResult]) -> _FileWorkResult:
+    """Let a worker hold its transaction open until the request accepts publication."""
+    loop = asyncio.get_running_loop()
+    ready = loop.create_future()
+    accepted = loop.create_future()
+
+    async def await_acceptance() -> bool:
+        ready.set_result(None)
+        return await accepted
+
+    def accept() -> bool:
+        return anyio.from_thread.run(await_acceptance)
+
+    operation = asyncio.create_task(anyio.to_thread.run_sync(work, accept))
+    try:
+        await asyncio.wait((ready, operation), return_when=asyncio.FIRST_COMPLETED)
+    except asyncio.CancelledError:
+        accepted.set_result(False)
+        with anyio.CancelScope(shield=True):
+            try:
+                await _finish_file_work(operation)
+            except asyncio.CancelledError:
+                pass
+            except Exception:
+                log.exception("Cancelled file transaction failed", extra={"event": "file_transaction_cancel_failed"})
+        raise
+    accepted.set_result(True)
+    return await asyncio.shield(operation)
+
+
 def _write_all(fd: int, data: bytes) -> None:
     """Write every byte to ``fd``, retrying POSIX short writes."""
 
@@ -163,6 +262,7 @@ async def upload_to_ndarray(file: UploadFile) -> np.ndarray:
         np.ndarray: shape (H, W, 3), dtype uint8, RGB 格式（已归一化 EXIF 方向）
 
     Raises:
+        UploadedImageTooLargeError: 图像像素尺寸超过安全阈值
         ValueError: 文件格式无效或无法解码
     """
     contents = await file.read()
@@ -171,11 +271,23 @@ async def upload_to_ndarray(file: UploadFile) -> np.ndarray:
         img = _decode_raw_to_pil(contents)
         return np.array(img, dtype=np.uint8)
     try:
-        img = Image.open(io.BytesIO(contents))
-        img = _normalize_pil_orientation(img)
-        if img.mode != "RGB":
-            img = img.convert("RGB")
-        return np.array(img, dtype=np.uint8)
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            with Image.open(io.BytesIO(contents)) as opened:
+                img = _normalize_pil_orientation(opened)
+                try:
+                    if img.mode != "RGB":
+                        rgb_img = img.convert("RGB")
+                        try:
+                            return np.array(rgb_img, dtype=np.uint8)
+                        finally:
+                            rgb_img.close()
+                    return np.array(img, dtype=np.uint8)
+                finally:
+                    if img is not opened:
+                        img.close()
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning) as e:
+        raise UploadedImageTooLargeError() from e
     except (UnidentifiedImageError, OSError, ValueError) as e:
         if ext in HEIC_EXTENSIONS and not HAS_HEIF:
             raise ValueError(_HEIC_UNSUPPORTED_DETAIL)
@@ -186,12 +298,16 @@ async def upload_to_tempfile(
     file: UploadFile,
     suffix: Optional[str] = None,
     max_bytes: int | None = None,
+    *,
+    offload: bool = False,
 ) -> str:
     """将 UploadFile 保存为临时文件，返回路径。
 
     Args:
         file: FastAPI UploadFile 对象
         suffix: 文件后缀（如 ".png"、".svg"）
+        max_bytes: 可选上传大小限制。
+        offload: 在线程中分块复制上传文件。
 
     Returns:
         str: 临时文件绝对路径
@@ -199,6 +315,28 @@ async def upload_to_tempfile(
     if suffix is None:
         suffix = os.path.splitext(file.filename or "")[1] or ".tmp"
     from config import TEMP_DIR
+
+    if offload:
+        def copy_upload() -> str:
+            fd, path = tempfile.mkstemp(suffix=suffix, dir=TEMP_DIR)
+            try:
+                with os.fdopen(fd, "wb") as output:
+                    total_bytes = 0
+                    while chunk := file.file.read(_UPLOAD_CHUNK_SIZE):
+                        total_bytes += len(chunk)
+                        if max_bytes is not None and total_bytes > max_bytes:
+                            raise UploadTooLargeError(f"Uploaded file exceeds maximum size: {max_bytes} bytes")
+                        _write_all(output.fileno(), chunk)
+                return path
+            except BaseException:
+                discard_upload(path)
+                raise
+
+        def discard_upload(path: str) -> None:
+            with suppress(OSError):
+                os.unlink(path)
+
+        return await run_file_work(copy_upload, discard=discard_upload)
 
     fd, path = tempfile.mkstemp(suffix=suffix, dir=TEMP_DIR)
     try:
@@ -220,7 +358,7 @@ async def upload_to_tempfile(
                 )
             _write_all(fd, chunk)
         os.close(fd)
-    except (OSError, RuntimeError, ValueError):
+    except (OSError, RuntimeError, ValueError, asyncio.CancelledError):
         with suppress(OSError):
             os.close(fd)
         with suppress(OSError):
@@ -269,25 +407,42 @@ async def ensure_png_tempfile(file: UploadFile) -> str:
         )
 
     png_path: str | None = None
+    opened_img: Image.Image | None = None
+    img: Image.Image | None = None
     try:
-        if ext in RAW_EXTENSIONS:
-            with open(raw_path, "rb") as f:
-                data = f.read()
-            img = _decode_raw_to_pil(data)
-        else:
-            img = Image.open(raw_path)
-        img = _normalize_pil_orientation(img)
-        if img.mode != "RGB":
-            img = img.convert("RGB")
-        from config import TEMP_DIR
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            if ext in RAW_EXTENSIONS:
+                with open(raw_path, "rb") as f:
+                    data = f.read()
+                img = _decode_raw_to_pil(data)
+            else:
+                opened_img = Image.open(raw_path)
+                img = _normalize_pil_orientation(opened_img)
+            if img.mode != "RGB":
+                converted_img = img.convert("RGB")
+                if img is not opened_img:
+                    img.close()
+                img = converted_img
+            from config import TEMP_DIR
 
-        fd, png_path = tempfile.mkstemp(suffix=".png", dir=TEMP_DIR)
-        os.close(fd)
-        img.save(png_path, "PNG")
+            fd, png_path = tempfile.mkstemp(suffix=".png", dir=TEMP_DIR)
+            os.close(fd)
+            img.save(png_path, "PNG")
         os.unlink(raw_path)
         converted_path = png_path
         png_path = None
         return converted_path
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning) as e:
+        with suppress(OSError):
+            os.unlink(raw_path)
+        if png_path is not None:
+            with suppress(OSError):
+                os.unlink(png_path)
+        raise HTTPException(
+            status_code=413,
+            detail=UploadedImageTooLargeError().http_detail,
+        ) from e
     except HTTPException:
         with suppress(OSError):
             os.unlink(raw_path)
@@ -306,6 +461,13 @@ async def ensure_png_tempfile(file: UploadFile) -> str:
             status_code=422,
             detail=detail,
         ) from e
+    finally:
+        if img is not None and img is not opened_img:
+            with suppress(Exception):
+                img.close()
+        if opened_img is not None:
+            with suppress(Exception):
+                opened_img.close()
 
 
 def pil_to_png_bytes(img: Image.Image) -> bytes:

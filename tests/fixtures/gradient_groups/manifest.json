@@ -1,6 +1,6 @@
 {
  "generator": "gen_gradient_groups.py",
- "source": "Upstream ec3df716 outputs for inputs made by gen_gradient_groups.py",
+ "source": "Upstream e31d78c8 outputs for inputs made by gen_gradient_groups.py",
  "license": "AGPL-3.0-only",
  "files": {
   "arrays.npz": {

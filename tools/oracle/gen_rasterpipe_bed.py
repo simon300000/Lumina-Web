@@ -4,7 +4,7 @@ s11_glb_preview.generate_empty_bed_glb (the /bed-sizes and /bed-preview routes).
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_bed.py
 
-Runs upstream ec3df716. generate_empty_bed_glb writes to a temporary OUTPUT_DIR (only the file name is
+Runs upstream e31d78c8. generate_empty_bed_glb writes to a temporary OUTPUT_DIR (only the file name is
 recorded). Writes tests/fixtures/rasterpipe/bed/:
   cases.json  BedManager results, bed rectangles, bed meshes (vertex count, faces, the PNG texture size)
               and the GLB of each empty bed (bytes in arrays.npz, with SHA-256)
@@ -88,5 +88,5 @@ save_json(OUT / "cases.json", {
     "trimesh": trimesh.__version__, "bed_manager": bed_manager, "rects": rects, "meshes": meshes, "glbs": glbs,
 })
 save_npz(OUT / "arrays.npz", **arrays)
-write_manifest(OUT, source="Upstream ec3df716 results (BedManager, bed rectangles, bed meshes, empty bed GLBs)",
+write_manifest(OUT, source="Upstream e31d78c8 results (BedManager, bed rectangles, bed meshes, empty bed GLBs)",
                license="AGPL-3.0-only")

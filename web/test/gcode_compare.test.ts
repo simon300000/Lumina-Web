@@ -107,11 +107,10 @@ describe("G-code comparison", () => {
     ["missing setting", change("; layer_height = 0.08\n", "")],
     ["time", change("1m 2s", "1m 3s")],
     ["filament length in the header", change("20.00", "20.01")],
-    ["remaining time", change("M73 P0 R8", "M73 P0 R9")],
     ["version", change(VERSION, "02.09.02.63")],
     ["missing line", change("G1 X40 Y30 E.5\n", "")],
     ["added line", change("M73 P0 R8\n", "M73 P0 R8\nM400\n")],
-    ["order of lines", change("M73 P0 R8\nT1000", "T1000\nM73 P0 R8")],
+    ["order of lines", change("T1000\nT255", "T255\nT1000")],
     ["order of colours", GOOD.replace(
       `${printed(1, [0, 0, 20, 30])}\n${printed(2, [20, 0, 40, 30], "Top surface")}`,
       `${printed(2, [20, 0, 40, 30], "Top surface")}\n${printed(1, [0, 0, 20, 30])}`,
@@ -119,6 +118,53 @@ describe("G-code comparison", () => {
   ])("finds a different %s", (_name, text) => {
     expect(text).not.toBe(GOOD);
     expect(compare(text)).not.toEqual([]);
+  });
+
+  it("ignores the progress lines", () => {
+    expect(compare(change("M73 P0 R8", "M73 P0 R9"))).toEqual([]);
+    expect(compare(change("M73 P0 R8\nT1000", "T1000\nM73 P0 R8"))).toEqual([]);
+    expect(compare(change("M73 P0 R8\n", ""))).toEqual([]);
+  });
+
+  describe("patches of one tool in one layer", () => {
+    /** Travels, retractions and wipes depend on the patch that was printed before. */
+    const patch = (x: number, hop: number, options: { e?: string; speed?: number; start?: number; accel?: number } = {}): string => [
+      `G1 X${x + hop} Y5 Z.4 F9000`, `G1 X${options.start ?? x} Y0 Z.4`, "G1 Z.08", "G1 E.8 F1800",
+      `G1 F${options.speed ?? 1200}`, `M204 S${options.accel ?? 5000}`,
+      `G1 X${x + 4} Y0 E${options.e ?? ".1"}`, `G1 X${x + 4} Y4 E.1`, `G1 X${x} Y4 E.1`,
+      "; WIPE_START", "M204 S10000", `G1 X${x + hop / 10} Y4 E-.76`, "; WIPE_END", "G1 E-.04 F1800",
+    ].join("\n");
+    const tower = (x: number): string => `; FEATURE: Prime tower\nG1 X${x} Y100 F9000\nG1 X${x + 9} Y100 E.5`;
+    const file = (patches: string[], { towers = [200, 220], time = "8m 2s", fan = "M106 S9", tail = "" } = {}): string => GOOD
+      .replace("8m 2s", time)
+      .replace("; EXECUTABLE_BLOCK_END", `${layer(0.4, 0.08, "T0", ...towers.map(tower), "; OBJECT_ID: 1", "; FEATURE: Outer wall",
+        ...patches, fan, tail, "T1", tower(240))}\n; EXECUTABLE_BLOCK_END`);
+    const [a, b, c] = [patch(0, 3), patch(10, -5), patch(20, 1)];
+    const first = file([a, b, c]);
+    const differences = (text: string): string[] => compareGcode(parseGcode(first, 3), parseGcode(text, 3));
+
+    it("may be in another order, with other travels, wipes and total time", () => {
+      expect(differences(file([patch(20, 7), patch(0, -2), patch(10, 4)], { time: "8m 3s" }))).toEqual([]);
+    });
+
+    it.each([
+      ["amount", file([c, a, patch(10, -5, { e: ".101" })])],
+      ["speed", file([c, a, patch(10, -5, { speed: 1300 })])],
+      ["acceleration", file([c, a, patch(10, -5, { accel: 6000 })])],
+      ["start", file([c, a, patch(10, -5, { start: 11 })])],
+      ["feature", file([c, a, `; FEATURE: Top surface\n${b}`])],
+      ["missing patch", file([c, a])],
+      ["repeated patch", file([c, a, a])],
+      ["direction", file([c, a, b!.replace("G1 X14 Y0 E.1\nG1 X14 Y4 E.1", "G1 X14 Y4 E.1\nG1 X14 Y0 E.1")])],
+      ["fan line", file([c, a, b], { fan: "M106 S10" })],
+      ["order in the prime tower", file([c, a, b], { towers: [220, 200] })],
+      ["much longer time", file([c, a, b], { time: "9m 2s" })],
+      ["layer", file([a, b], { tail: "" }).replace("; EXECUTABLE_BLOCK_END", `${layer(0.48, 0.08, "; OBJECT_ID: 1", "; FEATURE: Outer wall", c)}\n; EXECUTABLE_BLOCK_END`)],
+      ["time in the same order", file([a, b, c], { time: "8m 3s" })],
+      ["travel in the same order", file([patch(0, 4), b, c])],
+    ])("still finds a different %s", (_name, text) => {
+      expect(differences(text)).not.toEqual([]);
+    });
   });
 
   it("finds many small differences in the same direction", () => {

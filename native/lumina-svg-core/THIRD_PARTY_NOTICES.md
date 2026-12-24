@@ -103,3 +103,14 @@ the existing pinned Clipper2 dependency described above.
 The complete upstream license is retained in
 `THIRD_PARTY_LICENSES/ChromaPrint3D.txt`. No upstream `NOTICE` file was present
 at the inspected revision.
+
+## mapbox/earcut.hpp
+
+- Upstream: https://github.com/mapbox/earcut.hpp
+- Version: `v2.2.4`
+- License: ISC
+- Copyright: 2015, Mapbox
+
+`include/lumina_svg_core/third_party/earcut.hpp` is used for single-ring
+simple-polygon cap triangulation. Its complete ISC license is distributed as
+`THIRD_PARTY_LICENSES/mapbox-earcut.txt`.

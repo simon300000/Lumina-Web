@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/material_seed.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/material_seed.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Lumina-Web has no offline collection (plan §2.2), and `LUMINA_MATERIALS_SEED_*` cannot be set in a browser.

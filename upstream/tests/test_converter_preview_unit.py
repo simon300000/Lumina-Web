@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 from concurrent.futures.process import BrokenProcessPool
+from subprocess import CalledProcessError
 import errno
 import inspect
 import io
@@ -22,7 +23,9 @@ import pickle
 import tempfile
 from contextlib import nullcontext
 from pathlib import Path
+from struct import pack
 from unittest.mock import AsyncMock, MagicMock, patch
+from zlib import crc32
 
 import numpy as np
 from fastapi import UploadFile
@@ -54,6 +57,7 @@ from config import TEMP_DIR
 from core.pipeline._input_validation_common import (
     VECTOR_NATIVE_REQUIRES_SVG_DETAIL,
 )
+from tests.structured_error_assertions import assert_internal_error
 
 # Isolated store/registry per test module to avoid cross-test pollution
 _test_store: SessionStore = SessionStore(ttl=1800)
@@ -77,26 +81,19 @@ class _InlineRealWorkerPool:
         return fn(*args), {}
 
 
-def setup_module(module):
-    """Re-apply dependency overrides before this module's tests run.
-    在本模块测试运行前重新设置依赖覆盖，确保跨文件测试隔离。
-    """
+@pytest.fixture(autouse=True, scope="module")
+def _app_dependency_overrides():
+    """Install this module's dependencies and restore the shared app afterwards."""
+    original = dict(app.dependency_overrides)
     app.dependency_overrides[get_session_store] = lambda: _test_store
     app.dependency_overrides[get_file_registry] = lambda: _test_registry
     app.dependency_overrides[get_worker_pool] = lambda: _mock_pool
+    try:
+        yield
+    finally:
+        app.dependency_overrides.clear()
+        app.dependency_overrides.update(original)
 
-
-def teardown_module(module):
-    """Remove this module's dependency overrides after all tests complete.
-    本模块所有测试完成后移除依赖覆盖。
-    """
-    app.dependency_overrides.pop(get_session_store, None)
-    app.dependency_overrides.pop(get_file_registry, None)
-    app.dependency_overrides.pop(get_worker_pool, None)
-
-
-# Apply overrides immediately for module-level client creation
-setup_module(None)
 
 client: TestClient = TestClient(app)
 
@@ -261,6 +258,22 @@ class _FailingRegisterBytesRegistry(FileRegistry):
         if filename == self.fail_filename:
             raise OSError(f"simulated {filename} registration failure")
         file_id = super().register_bytes(session_id, data, filename, **kwargs)
+        entry = self.get_entry(file_id)
+        if entry is not None:
+            self.registered_file_ids.append(file_id)
+            self.registered_paths.append(str(entry["path"]))
+        return file_id
+
+    def register_path(  # type: ignore[override]
+        self,
+        session_id: str,
+        path: str,
+        filename: str | None = None,
+        **kwargs,
+    ) -> str:
+        if filename == self.fail_filename:
+            raise OSError(f"simulated {filename} registration failure")
+        file_id = super().register_path(session_id, path, filename=filename, **kwargs)
         entry = self.get_entry(file_id)
         if entry is not None:
             self.registered_file_ids.append(file_id)
@@ -1103,7 +1116,8 @@ class TestSessionContainsPreviewCache:
             for value in cache_ref["metadata"].values()
         )
 
-    def test_preview_compacts_material_matrix_before_externalizing(self) -> None:
+    @pytest.mark.parametrize("independent", [False, True])
+    def test_preview_compacts_material_matrix_before_externalizing(self, independent: bool) -> None:
         """Material matrices should not keep int32 when a smaller signed dtype fits."""
         buf = _make_test_image_buf()
         material_matrix = np.full((80, 120, 9), 17, dtype=np.int32)
@@ -1140,7 +1154,8 @@ class TestSessionContainsPreviewCache:
                     "material_min_layer_count": "6",
                     "material_max_layer_count": "9",
                     "material_delta_e00_tolerance": "0.4",
-                    "material_backing_material_index": "1",
+                    "material_backing_material_index": "18" if independent else "1",
+                    **({"material_backing_material_dir_name": "Backing/White"} if independent else {}),
                 },
             )
 
@@ -1149,7 +1164,9 @@ class TestSessionContainsPreviewCache:
         submitted = dict(
             zip(inspect.signature(worker_generate_preview).parameters, call_args[1:])
         )
-        assert submitted["material_backing_material_index"] == 1
+        assert submitted["material_backing_material_index"] == (18 if independent else 1)
+        assert submitted["material_backing_material_dir_name"] == ("Backing/White" if independent else None)
+        assert len(submitted["selected_materials"]) == 18
         assert submitted["material_dynamic_layer_count_enabled"] is True
         assert submitted["material_min_layer_count"] == 6
         assert submitted["material_max_layer_count"] == 9
@@ -2447,26 +2464,28 @@ class TestGeneralExceptionReturns500:
                 },
             )
         assert response.status_code == 500
-        assert response.json()["detail"] == (
-            "Preview generation failed. Re-run preview and try again."
-        )
+        assert_internal_error(response.json()['detail'], "preview")
         assert private_path not in response.text
         assert "Worker crashed" not in response.text
         assert _mock_pool.submit.await_count == 1
         log_exception.assert_called_once()
         log_extra = log_exception.call_args.kwargs["extra"]
         assert log_extra["error_type"] == "RuntimeError"
-        assert log_extra["error_message"] == response.json()["detail"]
+        assert log_extra["error_message"] == "Preview generation failed. Re-run preview and try again."
         assert private_path not in log_extra["error_message"]
 
+    @pytest.mark.parametrize("crash", [
+        BrokenProcessPool("worker was killed"),
+        CalledProcessError(3221225477, "preview"),
+    ])
     def test_preview_worker_crash_returns_503_without_replay(
-        self, tmp_path: Path,
+        self, tmp_path: Path, crash: Exception,
     ) -> None:
         buf = _make_test_image_buf()
         source = tmp_path / "uploaded.png"
         source.write_bytes(buf.getvalue())
         _mock_pool.submit = AsyncMock(
-            side_effect=BrokenProcessPool("worker was killed")
+            side_effect=crash
         )
 
         with (
@@ -2488,9 +2507,8 @@ class TestGeneralExceptionReturns500:
         assert response.status_code == 503
         assert _mock_pool.submit.await_count == 1
         assert not source.exists()
-        assert response.json()["detail"] == (
-            "Preview generation failed. Re-run preview and try again."
-        )
+        assert response.json()["detail"]["code"] == "preview_worker_crashed"
+        assert response.json()["detail"]["recoverable"] is True
 
     def test_preview_vector_source_mismatch_returns_actionable_422(self) -> None:
         """Known VECTOR + raster validation errors must remain user-visible."""
@@ -2565,9 +2583,7 @@ class TestGeneralExceptionReturns500:
             )
 
         assert response.status_code == 500
-        assert response.json()["detail"] == (
-            "Preview generation failed. Re-run preview and try again."
-        )
+        assert_internal_error(response.json()['detail'], "preview")
 
     @pytest.mark.parametrize(
         ("diagnostic", "expected_error"),
@@ -2696,9 +2712,7 @@ class TestGeneralExceptionReturns500:
             )
 
         assert response.status_code == 500
-        assert response.json()["detail"] == (
-            "Preview generation failed. Re-run preview and try again."
-        )
+        assert_internal_error(response.json()['detail'], "preview")
 
     @pytest.mark.parametrize(
         "diagnostic",
@@ -2747,9 +2761,7 @@ class TestGeneralExceptionReturns500:
             )
 
         assert response.status_code == 500
-        assert response.json()["detail"] == (
-            "Preview generation failed. Re-run preview and try again."
-        )
+        assert_internal_error(response.json()['detail'], "preview")
 
     def test_preview_missing_worker_output_uses_public_error_language(self) -> None:
         """Worker status_msg should not leak local paths when no PNG is returned."""
@@ -2783,9 +2795,7 @@ class TestGeneralExceptionReturns500:
             )
 
         assert response.status_code == 500
-        assert response.json()["detail"] == (
-            "Preview generation failed. Re-run preview and try again."
-        )
+        assert_internal_error(response.json()['detail'], "preview")
         assert private_path not in response.text
         assert "permission denied" not in response.text
 
@@ -2907,13 +2917,29 @@ class TestConverterSourceUploadValidation:
         pool.submit_timed.assert_not_awaited()
         assert not source.exists()
 
-    def test_generic_mime_and_raster_extension_mismatch_remain_accepted(
+    @pytest.mark.parametrize(
+        ("upload_name", "modeling_mode", "image_bytes"),
+        [
+            ("png-content.jpg", "high-fidelity", _make_test_image_buf().getvalue()),
+            (
+                "many-paths.svg",
+                "vector",
+                b'<svg xmlns="http://www.w3.org/2000/svg">'
+                + b'<path d="M0 0L1 0L0 1Z"/>' * 30_300
+                + b"</svg>",
+            ),
+        ],
+        ids=["generic-mime-mismatched-raster-extension", "svg-with-30300-paths"],
+    )
+    def test_valid_source_reaches_preview_worker(
         self,
         tmp_path: Path,
+        upload_name: str,
+        modeling_mode: str,
+        image_bytes: bytes,
     ) -> None:
         worker_result = _create_worker_result_files()
         _mock_pool.submit = AsyncMock(return_value=worker_result)
-        image_bytes = _make_test_image_buf().getvalue()
         session_id = None
 
         with (
@@ -2936,17 +2962,22 @@ class TestConverterSourceUploadValidation:
                 "/api/convert/preview",
                 files={
                     "image": (
-                        "png-content.jpg",
+                        upload_name,
                         image_bytes,
                         "application/octet-stream",
                     )
                 },
-                data={"lut_name": "test_lut", "color_mode": "4-Color"},
+                data={
+                    "lut_name": "test_lut",
+                    "color_mode": "4-Color",
+                    "modeling_mode": modeling_mode,
+                },
             )
 
         try:
             assert response.status_code == 200, response.text
             session_id = response.json()["session_id"]
+            _mock_pool.submit.assert_awaited_once()
         finally:
             if session_id is not None:
                 _test_store.close(session_id)
@@ -3000,9 +3031,7 @@ class TestConverterSourceUploadValidation:
         )
 
         assert response.status_code == 500
-        assert response.json()["detail"] == (
-            "Preview generation failed. Re-run preview and try again."
-        )
+        assert_internal_error(response.json()['detail'], "preview")
         pool.submit_timed.assert_not_awaited()
 
     def test_decompression_bomb_returns_structured_413(
@@ -3010,12 +3039,9 @@ class TestConverterSourceUploadValidation:
         tmp_path: Path,
     ) -> None:
         source = tmp_path / "source.png"
-        source.write_bytes(b"opened-before-pillow")
+        Image.new("RGB", (64, 64)).save(source)
 
-        with patch(
-            "api.routers.converter.source_validation.Image.open",
-            side_effect=Image.DecompressionBombError("private diagnostic"),
-        ):
+        with patch.object(Image, "MAX_IMAGE_PIXELS", 1024):
             response, pool = self._post_with_persisted_source(
                 source,
                 upload_name="source.png",
@@ -3024,7 +3050,26 @@ class TestConverterSourceUploadValidation:
 
         assert response.status_code == 413
         assert response.json()["detail"]["error"] == "source_image_too_large"
-        assert "private diagnostic" not in response.text
+        assert "Reduce the image resolution" in response.json()["detail"]["message"]
+        assert "4096 pixels" not in response.text
+        pool.submit_timed.assert_not_awaited()
+        assert not source.exists()
+
+    def test_raster_with_zero_width_returns_structured_422(self, tmp_path: Path) -> None:
+        source = tmp_path / "zero-width.png"
+        buffer = io.BytesIO()
+        Image.new("RGB", (3, 3)).save(buffer, format="PNG")
+        png = buffer.getvalue()
+        # Keep the IHDR checksum valid so Pillow rejects the dimensions.
+        ihdr = png[12:16] + pack(">I", 0) + png[20:29]
+        source.write_bytes(png[:12] + ihdr + pack(">I", crc32(ihdr)) + png[33:])
+        response, pool = self._post_with_persisted_source(
+            source, upload_name=source.name, content_type="image/png",
+        )
+        assert response.status_code == 422
+        detail = response.json()["detail"]
+        assert detail["error"] == "source_image_unreadable"
+        assert "re-export it as PNG" in detail["message"]
         pool.submit_timed.assert_not_awaited()
         assert not source.exists()
 

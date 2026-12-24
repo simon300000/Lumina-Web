@@ -61,11 +61,21 @@ export const TASKS = {
   "converter.large_format_canvas": async () => (await import("../api/workers/converter_workers_extra")).rasterizeCanvasTask,
   "converter.model_surface": async () =>
     (await import("../api/workers/converter_workers")).workerGenerateModelSurfaceOverlay,
+  "converter.model_surface_candidates": async () => (await import("../core/model_surface/analysis")).analyzeModelSurface,
+  "converter.model_surface_face": async () => (await import("../core/model_surface/analysis")).selectModelSurfaceFace,
+  "converter.surface_artwork": async () => (await import("../core/model_surface/artwork")).renderSurfaceArtwork,
   "converter.preview_glb": async () => (await import("../api/workers/converter_workers")).workerBuildPreviewGlb,
   "converter.layer_images": async () => (await import("../api/workers/converter_workers")).workerLayerImages,
   "converter.prepare_material_catalog": async () =>
     (await import("../api/workers/converter_workers")).workerPrepareMaterialCatalog,
   "converter.visible_regions": async () => (await import("../api/visible_region_cache")).buildVisibleRegionsWorker,
+  "converter.svg_requires_raster": async () =>
+    (await import("../api/workers/preview_inputs")).workerSvgRequiresRaster,
+  "converter.wire_map_thumbnail": async () => (await import("../api/workers/wire_map_worker")).workerWireMapThumbnail,
+  "converter.relief_wall_layers": async () =>
+    (await import("../api/workers/relief_preview_worker")).workerReliefWallLayers,
+  "converter.outline_preview": async () =>
+    (await import("../api/workers/relief_preview_worker")).workerOutlinePreview,
   "converter.keychain_anchor": async () => (await import("../api/workers/keychain")).workerKeychainAnchor,
   "vector.material": async () => (await import("../core/vector_material_meshing")).buildMaterialMesh,
   "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,

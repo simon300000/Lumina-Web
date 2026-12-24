@@ -242,6 +242,52 @@
      255
     ]
    },
+   "height_identity_rgb": {
+    "dtype": "uint8",
+    "shape": [
+     3,
+     4,
+     3
+    ],
+    "data": [
+     255,
+     255,
+     255,
+     18,
+     52,
+     86,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     255,
+     0,
+     0,
+     1,
+     255,
+     0,
+     0
+    ]
+   },
    "display_image": {
     "dtype": "uint8",
     "shape": [
@@ -382,6 +428,13 @@
    },
    "preview_colors": null,
    "slot_names": null,
+   "svg_hole_compensation_enabled": true,
+   "selected_material_revisions": [
+    {
+     "directory_name": "Mat A",
+     "revision": "r1"
+    }
+   ],
    "lut_match_info": {
     "match_mode": "material_archive",
     "note": "fixture"
@@ -622,6 +675,133 @@
      }
     ]
    }
+  },
+  {
+   "name": "inner_outline_low",
+   "form": {
+    "inner_outline_width": "0.4"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "greater_than_equal",
+      "loc": [
+       "body",
+       "inner_outline_width"
+      ],
+      "msg": "Input should be greater than or equal to 0.5"
+     }
+    ]
+   }
+  },
+  {
+   "name": "inner_outline_inf",
+   "form": {
+    "inner_outline_width": "inf"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "finite_number",
+      "loc": [
+       "body",
+       "inner_outline_width"
+      ],
+      "msg": "Input should be a finite number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "workshop_not_json",
+   "form": {
+    "workshop_form_plan": "{"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "Invalid workshop_form_plan JSON payload."
+   }
+  },
+  {
+   "name": "workshop_not_object",
+   "form": {
+    "workshop_form_plan": "[1]"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "workshop_form_plan must be a JSON object."
+   }
+  },
+  {
+   "name": "independent_backing_other_slot",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_index": "0",
+    "selected_materials": "[\"a\", \"b\"]",
+    "material_backing_material_dir_name": "c"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "Backing material does not match the requested slot."
+   }
+  },
+  {
+   "name": "independent_backing_without_materials",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_dir_name": "c"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "Backing material does not match the requested slot."
+   }
+  },
+  {
+   "name": "hole_compensation_png",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_index": "0",
+    "svg_hole_compensation_enabled": "true"
+   },
+   "files": null,
+   "status": 422,
+   "body": {
+    "detail": "SVG hole compensation requires an SVG in vector mode / SVG 孔洞补偿需要矢量模式的 SVG 输入"
+   }
+  },
+  {
+   "name": "project_editor_damaged",
+   "form": {
+    "material_source": "material_archive",
+    "material_backing_material_index": "0"
+   },
+   "files": {
+    "image": [
+     "a.png",
+     "image/png"
+    ],
+    "project_editor": [
+     "e.lumedit",
+     "application/octet-stream"
+    ]
+   },
+   "status": 422,
+   "body": {
+    "detail": {
+     "code": "editor_project_invalid",
+     "message": "Project edit asset is damaged or unsupported",
+     "recoverable": false,
+     "stage": "project"
+    }
+   }
   }
  ],
  "preview_ok": {
@@ -647,6 +827,7 @@
    "message": "Preview fixture done",
    "preview_url": "<file>",
    "preview_glb_url": null,
+   "svg_hole_compensation_enabled": true,
    "lut_match_mode": "material_archive",
    "lut_match_info": {
     "match_mode": "material_archive",
@@ -656,18 +837,40 @@
     {
      "quantized_hex": "#fafafa",
      "matched_hex": "#ffffff",
+     "height_keys": [
+      "ffffff"
+     ],
+     "height_key_counts": {
+      "ffffff": 4
+     },
      "pixel_count": 4,
      "percentage": 36.36
     },
     {
      "quantized_hex": "#e61414",
      "matched_hex": "#ff0000",
+     "height_keys": [
+      "123456",
+      "ff0000"
+     ],
+     "height_key_counts": {
+      "123456": 1,
+      "ff0000": 3
+     },
      "pixel_count": 4,
      "percentage": 36.36
     },
     {
      "quantized_hex": "#0a0af0",
      "matched_hex": "#0000ff",
+     "height_keys": [
+      "000001",
+      "0000ff"
+     ],
+     "height_key_counts": {
+      "000001": 1,
+      "0000ff": 2
+     },
      "pixel_count": 3,
      "percentage": 27.27
     }
@@ -739,7 +942,10 @@
    false,
    0.5,
    0.1,
-   null
+   null,
+   null,
+   null,
+   2.0
   ],
   "session": {
    "color_layers": null,
@@ -768,6 +974,7 @@
    "lut_path": "__material_archive__",
    "lut_source_kind": "legacy_single",
    "lut_vendor": null,
+   "material_backing_material_dir_name": null,
    "material_backing_material_index": 0,
    "material_delta_e00_tolerance": 0.5,
    "material_dynamic_layer_count_enabled": false,
@@ -840,8 +1047,8 @@
       "nbytes": 48,
       "revision": 1
      },
-     "original_matched_rgb": {
-      "path": "<path1>",
+     "height_identity_rgb": {
+      "path": "<path6>",
       "shape": [
        3,
        4,
@@ -851,7 +1058,7 @@
       "nbytes": 36,
       "revision": 1
      },
-     "height_identity_rgb": {
+     "original_matched_rgb": {
       "path": "<path1>",
       "shape": [
        3,
@@ -966,6 +1173,13 @@
      },
      "preview_colors": null,
      "slot_names": null,
+     "svg_hole_compensation_enabled": true,
+     "selected_material_revisions": [
+      {
+       "directory_name": "Mat A",
+       "revision": "r1"
+      }
+     ],
      "lut_match_info": {
       "match_mode": "material_archive",
       "note": "fixture"
@@ -973,8 +1187,19 @@
      "preview_cache_revision": "<random>",
      "enable_smooth_vector_preview": false,
      "glb_job_token": "<random>",
+     "previous_glb_url": null,
      "glb_url": null,
      "glb_error": "3D preview could not be updated. Re-run preview and try again.",
+     "glb_failure": {
+      "status": 500,
+      "detail": {
+       "code": "internal_processing_error",
+       "stage": "preview_3d",
+       "message": "Processing failed. Use the request ID to locate the error.",
+       "recoverable": false,
+       "request_id": "<random>"
+      }
+     },
      "glb_renderer": null,
      "glb_fallback_reason": null,
      "glb_started_at": "<time>",
@@ -987,6 +1212,12 @@
    "replacement_redo_stack": [],
    "replacement_regions": [],
    "replacement_undo_stack": [],
+   "selected_material_revisions": [
+    {
+     "directory_name": "Mat A",
+     "revision": "r1"
+    }
+   ],
    "selected_materials": [
     "Mat A",
     "Mat B",
@@ -1000,22 +1231,96 @@
    "<path3>",
    "<path4>",
    "<path5>",
-   "<path0>",
    "<path6>",
+   "<path0>",
    "<path7>",
    "<path8>",
-   "<path9>"
+   "<path9>",
+   "<path10>"
   ],
   "glb_status": {
-   "session_id": "<session>",
-   "status": "error",
-   "glb_url": null,
-   "job_token": "<random>",
-   "error": "3D preview could not be updated. Re-run preview and try again.",
-   "requested_renderer": "segmented",
-   "renderer": null,
-   "fallback_reason": null,
-   "color_contours": null
+   "status": 500,
+   "body": {
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "preview_3d",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false,
+     "request_id": "<random>",
+     "job_token": "<random>"
+    }
+   }
+  }
+ },
+ "preview_independent_backing": {
+  "form": {
+   "material_source": "material_archive",
+   "selected_materials": "[\"Mat A\", \"Mat B\"]",
+   "material_backing_material_dir_name": "Mat C",
+   "material_backing_material_index": "2",
+   "enable_inner_outline": "true",
+   "inner_outline_width": "1.5",
+   "target_width_mm": "40.5"
+  },
+  "status": 200,
+  "worker_args": [
+   "<path0>",
+   "__material_archive__",
+   40.5,
+   "4-Color (RYBW)",
+   "high-fidelity",
+   null,
+   null,
+   48,
+   true,
+   false,
+   2.0,
+   true,
+   false,
+   false,
+   null,
+   null,
+   0.0,
+   15.0,
+   false,
+   "material_archive",
+   [
+    "Mat A",
+    "Mat B"
+   ],
+   null,
+   null,
+   null,
+   false,
+   false,
+   10.0,
+   null,
+   2,
+   false,
+   5,
+   10,
+   0.5,
+   false,
+   0.5,
+   0.1,
+   null,
+   "Mat C",
+   true,
+   1.5
+  ],
+  "session": {
+   "selected_materials": [
+    "Mat A",
+    "Mat B"
+   ],
+   "material_backing_material_index": 2,
+   "material_backing_material_dir_name": "Mat C",
+   "selected_material_revisions": [
+    {
+     "directory_name": "Mat A",
+     "revision": "r1"
+    }
+   ]
   }
  },
  "layer_images_preview": {
@@ -1025,27 +1330,27 @@
    "layers": [
     {
      "layer_index": 0,
-     "name": "White",
+     "name": "Optical layer 1",
      "url": "<file>"
     },
     {
      "layer_index": 1,
-     "name": "Red",
+     "name": "Optical layer 2",
      "url": "<file>"
     },
     {
      "layer_index": 2,
-     "name": "Blue",
+     "name": "Optical layer 3",
      "url": "<file>"
     },
     {
      "layer_index": 3,
-     "name": "Layer 3",
+     "name": "Optical layer 4",
      "url": "<file>"
     },
     {
      "layer_index": 4,
-     "name": "Layer 4",
+     "name": "Optical layer 5",
      "url": "<file>"
     }
    ]
@@ -1053,7 +1358,7 @@
   "decoded": [
    {
     "layer_index": 0,
-    "name": "White",
+    "name": "Optical layer 1",
     "mode": "RGBA",
     "size": [
      4,
@@ -1064,7 +1369,7 @@
    },
    {
     "layer_index": 1,
-    "name": "Red",
+    "name": "Optical layer 2",
     "mode": "RGBA",
     "size": [
      4,
@@ -1075,7 +1380,7 @@
    },
    {
     "layer_index": 2,
-    "name": "Blue",
+    "name": "Optical layer 3",
     "mode": "RGBA",
     "size": [
      4,
@@ -1086,7 +1391,7 @@
    },
    {
     "layer_index": 3,
-    "name": "Layer 3",
+    "name": "Optical layer 4",
     "mode": "RGBA",
     "size": [
      4,
@@ -1097,7 +1402,7 @@
    },
    {
     "layer_index": 4,
-    "name": "Layer 4",
+    "name": "Optical layer 5",
     "mode": "RGBA",
     "size": [
      4,
@@ -1112,27 +1417,27 @@
    "layers": [
     {
      "layer_index": 0,
-     "name": "White",
+     "name": "Optical layer 1",
      "url": "<file>"
     },
     {
      "layer_index": 1,
-     "name": "Red",
+     "name": "Optical layer 2",
      "url": "<file>"
     },
     {
      "layer_index": 2,
-     "name": "Blue",
+     "name": "Optical layer 3",
      "url": "<file>"
     },
     {
      "layer_index": 3,
-     "name": "Layer 3",
+     "name": "Optical layer 4",
      "url": "<file>"
     },
     {
      "layer_index": 4,
-     "name": "Layer 4",
+     "name": "Optical layer 5",
      "url": "<file>"
     }
    ]
@@ -1140,7 +1445,7 @@
   "again_decoded": [
    {
     "layer_index": 0,
-    "name": "White",
+    "name": "Optical layer 1",
     "mode": "RGBA",
     "size": [
      4,
@@ -1151,7 +1456,7 @@
    },
    {
     "layer_index": 1,
-    "name": "Red",
+    "name": "Optical layer 2",
     "mode": "RGBA",
     "size": [
      4,
@@ -1162,7 +1467,7 @@
    },
    {
     "layer_index": 2,
-    "name": "Blue",
+    "name": "Optical layer 3",
     "mode": "RGBA",
     "size": [
      4,
@@ -1173,7 +1478,7 @@
    },
    {
     "layer_index": 3,
-    "name": "Layer 3",
+    "name": "Optical layer 4",
     "mode": "RGBA",
     "size": [
      4,
@@ -1184,7 +1489,7 @@
    },
    {
     "layer_index": 4,
-    "name": "Layer 4",
+    "name": "Optical layer 5",
     "mode": "RGBA",
     "size": [
      4,
@@ -1204,6 +1509,53 @@
   }
  },
  "small": {
+  "glb_status_unavailable": [
+   {
+    "cache": {
+     "glb_url": "/api/files/unknown"
+    },
+    "status": 409,
+    "body": {
+     "detail": {
+      "code": "preview_session_expired",
+      "message": "Preview data has expired. Run preview again.",
+      "recoverable": true,
+      "action": "rerun_preview",
+      "job_token": "<random>"
+     }
+    }
+   },
+   {
+    "cache": {
+     "glb_error": "3D preview cache is unavailable. Re-run preview before updating the 3D preview."
+    },
+    "status": 409,
+    "body": {
+     "detail": {
+      "code": "preview_session_expired",
+      "message": "Preview data has expired. Run preview again.",
+      "recoverable": true,
+      "action": "rerun_preview",
+      "job_token": "<random>"
+     }
+    }
+   },
+   {
+    "cache": {
+     "glb_error": "3D preview could not be updated. Re-run preview and try again."
+    },
+    "status": 500,
+    "body": {
+     "detail": {
+      "code": "internal_processing_error",
+      "stage": "preview_3d",
+      "message": "Processing failed. Use the request ID to locate the error.",
+      "recoverable": false,
+      "job_token": "<random>"
+     }
+    }
+   }
+  ],
   "glb_status_no_cache": {
    "session_id": "<session>",
    "status": "idle",
@@ -1216,27 +1568,47 @@
    "color_contours": null
   },
   "glb_status_missing": {
-   "status": 404,
+   "status": 409,
    "body": {
-    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data has expired. Run preview again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    }
   },
   "layer_images_no_cache": {
    "status": 409,
    "body": {
-    "detail": "Preview data is unavailable. Re-run preview and try again."
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data is unavailable. Re-run preview and try again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    }
   },
   "layer_images_not_dict": {
-   "status": 400,
+   "status": 409,
    "body": {
-    "detail": "Invalid preview cache"
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Invalid preview cache",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    }
   },
   "layer_images_no_color_conf": {
-   "status": 400,
+   "status": 409,
    "body": {
-    "detail": "Preview cache missing required data"
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview cache missing required data",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    }
   },
   "layer_images_no_matrix": {
@@ -1250,27 +1622,27 @@
     "layers": [
      {
       "layer_index": 0,
-      "name": "White",
+      "name": "Optical layer 1",
       "url": "<file>"
      },
      {
       "layer_index": 1,
-      "name": "Red",
+      "name": "Optical layer 2",
       "url": "<file>"
      },
      {
       "layer_index": 2,
-      "name": "Blue",
+      "name": "Optical layer 3",
       "url": "<file>"
      },
      {
       "layer_index": 3,
-      "name": "Extra",
+      "name": "Optical layer 4",
       "url": "<file>"
      },
      {
       "layer_index": 4,
-      "name": "Layer 4",
+      "name": "Optical layer 5",
       "url": "<file>"
      }
     ]
@@ -1278,7 +1650,7 @@
    "decoded": [
     {
      "layer_index": 0,
-     "name": "White",
+     "name": "Optical layer 1",
      "mode": "RGBA",
      "size": [
       4,
@@ -1289,7 +1661,7 @@
     },
     {
      "layer_index": 1,
-     "name": "Red",
+     "name": "Optical layer 2",
      "mode": "RGBA",
      "size": [
       4,
@@ -1300,7 +1672,7 @@
     },
     {
      "layer_index": 2,
-     "name": "Blue",
+     "name": "Optical layer 3",
      "mode": "RGBA",
      "size": [
       4,
@@ -1311,7 +1683,7 @@
     },
     {
      "layer_index": 3,
-     "name": "Extra",
+     "name": "Optical layer 4",
      "mode": "RGBA",
      "size": [
       4,
@@ -1322,7 +1694,7 @@
     },
     {
      "layer_index": 4,
-     "name": "Layer 4",
+     "name": "Optical layer 5",
      "mode": "RGBA",
      "size": [
       4,
@@ -1334,9 +1706,14 @@
    ]
   },
   "layer_images_missing": {
-   "status": 404,
+   "status": 409,
    "body": {
-    "detail": "Session 00000000-0000-0000-0000-000000000000 not found"
+    "detail": {
+     "code": "preview_session_expired",
+     "message": "Preview data has expired. Run preview again.",
+     "recoverable": true,
+     "action": "rerun_preview"
+    }
    }
   },
   "gradient_groups_none": {
@@ -1347,6 +1724,122 @@
     "groups": []
    }
   }
+ },
+ "palette_identity": {
+  "matched_rgb": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "height_identity_rgb": [
+   255,
+   0,
+   0,
+   0,
+   0,
+   9,
+   255,
+   0,
+   0,
+   2,
+   2,
+   2,
+   7,
+   7,
+   7
+  ],
+  "mask_solid": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "shape": [
+   1,
+   5,
+   3
+  ],
+  "color_palette": [
+   {
+    "hex": "#010101",
+    "count": 3,
+    "percentage": 60.0
+   },
+   {
+    "hex": "#020202",
+    "count": 2,
+    "percentage": 40.0
+   }
+  ],
+  "output": [
+   {
+    "quantized_hex": "#010101",
+    "matched_hex": "#010101",
+    "height_keys": [
+     "000009",
+     "ff0000"
+    ],
+    "height_key_counts": {
+     "000009": 1,
+     "ff0000": 2
+    },
+    "pixel_count": 3,
+    "percentage": 60.0
+   },
+   {
+    "quantized_hex": "#020202",
+    "matched_hex": "#020202",
+    "height_keys": [
+     "020202"
+    ],
+    "height_key_counts": {
+     "020202": 1
+    },
+    "pixel_count": 2,
+    "percentage": 40.0
+   }
+  ],
+  "same": [
+   {
+    "quantized_hex": "#010101",
+    "matched_hex": "#010101",
+    "pixel_count": 3,
+    "percentage": 60.0
+   },
+   {
+    "quantized_hex": "#020202",
+    "matched_hex": "#020202",
+    "pixel_count": 2,
+    "percentage": 40.0
+   }
+  ],
+  "other_shape": [
+   {
+    "quantized_hex": "#010101",
+    "matched_hex": "#010101",
+    "pixel_count": 3,
+    "percentage": 60.0
+   },
+   {
+    "quantized_hex": "#020202",
+    "matched_hex": "#020202",
+    "pixel_count": 2,
+    "percentage": 40.0
+   }
+  ]
  },
  "palette": {
   "input": {
@@ -1452,7 +1945,7 @@
   "status": 200,
   "response": {
    "status": "success",
-   "cleaned": 10
+   "cleaned": 9
   },
   "remaining": [
    "<path1>",
@@ -1460,6 +1953,7 @@
    "<path3>",
    "<path4>",
    "<path5>",
+   "<path6>",
    "<path0>"
   ]
  }

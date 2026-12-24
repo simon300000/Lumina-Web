@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/export_device_validation.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/export_device_validation.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import { CoreValidationError } from "../core/errors.ts";
@@ -12,7 +12,7 @@ import {
   validateDeviceProfileSelection,
 } from "../core/machine_registry.ts";
 import { FileNotFoundError, KeyError, OSError, PyTypeError, ValueError } from "../engine/errors.ts";
-import { HTTPException } from "../engine/http.ts";
+import { HTTPException, withCause } from "../engine/http.ts";
 import { pyStrip } from "../lib/py_builtins.ts";
 import { loadFatcat } from "../wasm/fatcat.ts";
 import { toHttpException } from "./errors.ts";
@@ -52,7 +52,7 @@ async function loadRegistry(): Promise<MachineRegistry> {
  *
  * Legacy clients that send neither registry field stay compatible; an explicit device is checked strictly.
  * Throws `HTTPException`: 422 for invalid combinations, 503 when the registry cannot be loaded; custom
- * templates give 400 when unsupported or mismatched and 404 when missing.
+ * templates give 400 when unsupported, 404 when missing and 422 for another device or layout.
  */
 export async function validateExportDeviceSelection(selection: ExportDeviceSelection): Promise<void> {
   const {
@@ -66,7 +66,7 @@ export async function validateExportDeviceSelection(selection: ExportDeviceSelec
     const { loadExportProjectSettings } = await import("../utils/bambu_3mf_writer.ts");
     try {
       await loadExportProjectSettings(printerId, slicer, nozzleSize, deviceProfileId ?? null, {
-        custom3mfTemplateId,
+        custom3mfTemplateId, prepareMaterials: false,
       });
     } catch (exc) {
       if (exc instanceof CoreValidationError) throw toHttpException(exc, "Custom 3MF template");
@@ -89,7 +89,7 @@ export async function validateExportDeviceSelection(selection: ExportDeviceSelec
     registry = await loadRegistry();
   } catch (exc) {
     if (exc instanceof OSError || exc instanceof ValueError || exc instanceof KeyError || exc instanceof PyTypeError) {
-      throw new HTTPException(503, "Machine registry is unavailable.");
+      throw withCause(new HTTPException(503, "Machine registry is unavailable."), exc);
     }
     throw exc;
   }

@@ -20,37 +20,42 @@ import json
 import os
 import time
 import traceback
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 import numpy as np
-import trimesh
-from shapely import STRtree, box as shapely_box, get_num_coordinates
+from shapely import (
+    GeometryType, STRtree, box as shapely_box, from_ragged_array,
+    get_num_coordinates, to_ragged_array,
+)
 from shapely.affinity import scale as shapely_scale
 from shapely.affinity import translate as shapely_translate
-from shapely.errors import ShapelyError
-from shapely.geometry import MultiPolygon, Polygon, shape as shapely_shape
+from shapely.errors import GEOSException, ShapelyError
+from shapely.geometry import MultiPolygon, Polygon
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 from shapely.validation import make_valid
-from trimesh.visual.material import PBRMaterial
 
 from api.structured_logging import get_logger
 from config import PrinterConfig
-from core.vector_engine import (
-    _load_vector_parse_clip_cache_artifact_by_provenance,
-    _rasterize_geometry_roi_mask,
-)
 from core.pipeline.s11_glb_preview import (
     PREVIEW_CANVAS_BOUNDS_NODE_NAME,
     _build_color_extruded_mesh_v2,
     _build_preview_canvas_bounds_mesh,
 )
-from core.vector_structure import resolve_structure_plan, _prepare_footprint
+from core.vector_structure import (
+    _prepare_footprint,
+    resolve_structure_plan,
+    safe_union_geometries,
+)
+
+if TYPE_CHECKING:
+    import trimesh
 
 
 log = get_logger(__name__)
 
 _VECTOR_GLB_KERNEL_ENV_VAR = "LUMINA_VECTOR_GLB_KERNEL"
+_GLTF_UINT8_COMPONENT_TYPE = 5121
 _GLTF_UINT16_COMPONENT_TYPE = 5123
 _GLTF_UINT32_COMPONENT_TYPE = 5125
 _GLTF_FLOAT_COMPONENT_TYPE = 5126
@@ -97,6 +102,7 @@ class VectorQuickPreviewSourceV1:
     scale_factor: float
     bbox: tuple[float, float, float, float]
     svg_coordinate_domain: object | None = None
+    prepared_raw_footprint: BaseGeometry | None = None
 
 
 def _quick_preview_fallback(
@@ -141,6 +147,8 @@ def load_vector_quick_preview_source(
     从会话持有的 provenance 校验并加载有资源上限的 Vector 预览源；不会仅凭
     工件自报身份接受复用。
     """
+
+    from core.vector_engine import _load_vector_parse_clip_cache_artifact_by_provenance
 
     if not path or max_bytes <= 0 or max_shapes <= 0 or max_coordinates <= 0:
         return _quick_preview_fallback(on_fallback, "invalid_source")
@@ -206,6 +214,21 @@ def load_vector_quick_preview_source(
     ):
         return _quick_preview_fallback(on_fallback, "invalid_bounds")
 
+    svg_domain = entry.get("svg_coordinate_domain")
+    prepared_raw_footprint = None
+    body_cache = entry.get("structure_body_cache")
+    if isinstance(body_cache, dict):
+        su = (
+            float(getattr(svg_domain, "source_units_per_unit", 1.0))
+            if svg_domain is not None
+            else 1.0
+        )
+        candidate_prepared = body_cache.get(("prepared", "raw", su))
+        if candidate_prepared is not None:
+            validated_prepared = _validate_quick_preview_geometry(candidate_prepared)
+            if validated_prepared is not None:
+                prepared_raw_footprint = validated_prepared[0]
+
     return VectorQuickPreviewSourceV1(
         provenance=expected_provenance,
         clipped_shapes=tuple(clipped_shapes),
@@ -213,7 +236,8 @@ def load_vector_quick_preview_source(
         image_vectorizer_bounds=image_bounds,
         scale_factor=scale_factor,
         bbox=(bbox[0], bbox[1], bbox[2], bbox[3]),
-        svg_coordinate_domain=entry.get("svg_coordinate_domain"),
+        svg_coordinate_domain=svg_domain,
+        prepared_raw_footprint=prepared_raw_footprint,
     )
 
 
@@ -258,18 +282,18 @@ def resolve_vector_glb_kernel_choice() -> str:
     """Return the requested SVG GLB kernel.
 
     Returns:
-        ``"rasterio_manifold3d"`` for the default V2 path, or
+        ``"native_v2"`` for the default V2 path, or
         ``"trimesh_v1"`` for the explicit V1 fallback path.
 
-    返回当前 SVG GLB kernel 选择：默认 ``rasterio_manifold3d``；显式
+    返回当前 SVG GLB kernel 选择：默认 ``native_v2``；显式
     配置 V1 时返回 ``trimesh_v1``。
     """
 
     raw = (os.environ.get(_VECTOR_GLB_KERNEL_ENV_VAR) or "").strip().lower()
     if raw in {"v1", "trimesh", "trimesh_v1"}:
         return "trimesh_v1"
-    if raw in {"", "v2", "rasterio_manifold3d", "rasterio+manifold3d"}:
-        return "rasterio_manifold3d"
+    if raw in {"", "v2", "native_v2", "rasterio_manifold3d", "rasterio+manifold3d"}:
+        return "native_v2"
     log.warning(
         "Unknown LUMINA_VECTOR_GLB_KERNEL value, falling back to V1",
         extra={
@@ -367,6 +391,8 @@ def _mesh_with_rgba(
     mesh: trimesh.Trimesh,
     rgba: tuple[int, int, int, int],
 ) -> trimesh.Trimesh:
+    import trimesh
+
     vertices = np.asarray(mesh.vertices, dtype=np.float64)
     faces = np.asarray(mesh.faces, dtype=np.int64)
     geom = trimesh.Trimesh(vertices=vertices.copy(), faces=faces.copy(), process=False)
@@ -379,6 +405,8 @@ def _mesh_with_rgba(
 
 
 def _mesh_geometry_only_copy(mesh: trimesh.Trimesh) -> trimesh.Trimesh:
+    import trimesh
+
     vertices = np.asarray(mesh.vertices, dtype=np.float64)
     faces = np.asarray(mesh.faces, dtype=np.int64)
     return trimesh.Trimesh(vertices=vertices.copy(), faces=faces.copy(), process=False)
@@ -390,6 +418,9 @@ def _mesh_with_material_rgba(
     *,
     material_name: str,
 ) -> trimesh.Trimesh:
+    import trimesh
+    from trimesh.visual.material import PBRMaterial
+
     rgba_list = [int(value) for value in rgba]
     mesh.visual = trimesh.visual.TextureVisuals(
         material=PBRMaterial(
@@ -470,6 +501,8 @@ def _build_mesh_chunk(
     source_vertices: np.ndarray,
     source_faces: np.ndarray,
 ) -> trimesh.Trimesh:
+    import trimesh
+
     unique_indices, inverse = np.unique(source_faces.reshape(-1), return_inverse=True)
     chunk_vertices = source_vertices[unique_indices]
     chunk_faces = inverse.reshape((-1, 3)).astype(np.int64, copy=False)
@@ -491,6 +524,8 @@ def _pack_meshes_for_uint16_indices(
     vertex_count = 0
 
     def flush() -> None:
+        import trimesh
+
         nonlocal vertex_batches, face_batches, vertex_count
         if not vertex_batches:
             return
@@ -547,9 +582,63 @@ def _scene_reuse_chunks_for_uint16_indices(
 
 def _ordered_key_at(mapping: dict, index: object) -> object | None:
     try:
-        return list(mapping.keys())[int(index)]
-    except (IndexError, TypeError, ValueError):
+        idx = int(index)
+    except (TypeError, ValueError):
         return None
+    if idx < 0:
+        return None
+    keys = list(mapping.keys())
+    if idx >= len(keys):
+        return None
+    return keys[idx]
+
+
+def _buffer_view_has_byte_stride(tree: dict, buffer_view: int) -> bool:
+    buffer_views = tree.get("bufferViews")
+    if isinstance(buffer_views, list):
+        if 0 <= buffer_view < len(buffer_views):
+            view = buffer_views[buffer_view]
+            return isinstance(view, dict) and bool(view.get("byteStride"))
+        return False
+    if isinstance(buffer_views, dict):
+        view_key = _ordered_key_at(buffer_views, buffer_view)
+        if view_key is not None:
+            view = buffer_views.get(view_key)
+            return isinstance(view, dict) and bool(view.get("byteStride"))
+    return False
+
+
+def _accessor_buffer_key(buffer_items: dict, accessor: object) -> object | None:
+    if not isinstance(accessor, dict):
+        return None
+    try:
+        buffer_view = int(accessor["bufferView"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return _ordered_key_at(buffer_items, buffer_view)
+
+
+def _index_accessor_dtype(accessor: dict) -> str | None:
+    component_type = accessor.get("componentType")
+    if component_type == _GLTF_UINT8_COMPONENT_TYPE:
+        return "<u1"
+    if component_type == _GLTF_UINT16_COMPONENT_TYPE:
+        return "<u2"
+    if component_type == _GLTF_UINT32_COMPONENT_TYPE:
+        return "<u4"
+    return None
+
+
+def _byte_ranges_overlap(ranges: set[tuple[int, int]]) -> bool:
+    if len(ranges) <= 1:
+        return False
+    ordered = sorted(ranges)
+    prev_end = ordered[0][1]
+    for start, end in ordered[1:]:
+        if start < prev_end:
+            return True
+        prev_end = max(prev_end, end)
+    return False
 
 
 def _downcast_v2_index_buffers_to_uint16(buffer_items: dict, tree: dict) -> None:
@@ -557,9 +646,44 @@ def _downcast_v2_index_buffers_to_uint16(buffer_items: dict, tree: dict) -> None
     if not isinstance(accessors, dict):
         return
 
+    accessor_keys_by_buffer_key: dict[object, set[object]] = {}
+    for accessor_key, accessor in accessors.items():
+        buffer_key = _accessor_buffer_key(buffer_items, accessor)
+        if buffer_key is not None:
+            accessor_keys_by_buffer_key.setdefault(buffer_key, set()).add(accessor_key)
+
+    index_accessor_keys: set[object] = set()
+    unsafe_buffer_keys: set[object] = set()
+    for mesh in tree.get("meshes", []) or []:
+        if not isinstance(mesh, dict):
+            continue
+        for primitive in mesh.get("primitives", []) or []:
+            if not isinstance(primitive, dict):
+                continue
+            indices_key = _ordered_key_at(accessors, primitive.get("indices"))
+            if indices_key is not None:
+                index_accessor_keys.add(indices_key)
+            for attr_index in (primitive.get("attributes") or {}).values():
+                attr_key = _ordered_key_at(accessors, attr_index)
+                attr_buffer_key = _accessor_buffer_key(buffer_items, accessors.get(attr_key))
+                if attr_buffer_key is not None:
+                    unsafe_buffer_keys.add(attr_buffer_key)
+            for target in primitive.get("targets") or []:
+                if not isinstance(target, dict):
+                    continue
+                for attr_index in target.values():
+                    attr_key = _ordered_key_at(accessors, attr_index)
+                    attr_buffer_key = _accessor_buffer_key(buffer_items, accessors.get(attr_key))
+                    if attr_buffer_key is not None:
+                        unsafe_buffer_keys.add(attr_buffer_key)
+
     converted_views: dict[int, tuple[list[int], list[int]]] = {}
     for mesh in tree.get("meshes", []) or []:
+        if not isinstance(mesh, dict):
+            continue
         for primitive in mesh.get("primitives", []) or []:
+            if not isinstance(primitive, dict):
+                continue
             accessor_index = primitive.get("indices")
             if accessor_index is None:
                 continue
@@ -569,13 +693,21 @@ def _downcast_v2_index_buffers_to_uint16(buffer_items: dict, tree: dict) -> None
             accessor = accessors.get(accessor_key)
             if not isinstance(accessor, dict):
                 continue
-            if accessor.get("componentType") != _GLTF_UINT32_COMPONENT_TYPE:
+            if (
+                accessor.get("componentType") != _GLTF_UINT32_COMPONENT_TYPE
+                or accessor.get("type") != "SCALAR"
+                or accessor.get("sparse") is not None
+            ):
                 continue
             try:
                 min_index = int(accessor.get("min", [0])[0])
                 max_index = int(accessor.get("max", [0])[0])
                 buffer_view = int(accessor["bufferView"])
+                byte_offset = int(accessor.get("byteOffset", 0) or 0)
+                count = int(accessor.get("count", 0) or 0)
             except (KeyError, TypeError, ValueError, IndexError):
+                continue
+            if byte_offset != 0 or count <= 0 or _buffer_view_has_byte_stride(tree, buffer_view):
                 continue
             if buffer_view in converted_views:
                 accessor["componentType"] = _GLTF_UINT16_COMPONENT_TYPE
@@ -584,13 +716,25 @@ def _downcast_v2_index_buffers_to_uint16(buffer_items: dict, tree: dict) -> None
             if min_index < 0 or max_index > _GLTF_UINT16_MAX_INDEX:
                 continue
             buffer_key = _ordered_key_at(buffer_items, buffer_view)
-            if buffer_key is None:
+            if buffer_key is None or buffer_key in unsafe_buffer_keys:
+                continue
+            sharing_keys = accessor_keys_by_buffer_key.get(buffer_key, set())
+            if not sharing_keys or any(
+                key not in index_accessor_keys
+                or not isinstance(accessors.get(key), dict)
+                or accessors[key].get("componentType") != _GLTF_UINT32_COMPONENT_TYPE
+                or accessors[key].get("type") != "SCALAR"
+                or accessors[key].get("sparse") is not None
+                or int(accessors[key].get("byteOffset", 0) or 0) != 0
+                or int(accessors[key].get("count", 0) or 0) != count
+                for key in sharing_keys
+            ):
                 continue
             raw = buffer_items.get(buffer_key)
-            if raw is None:
+            if not isinstance(raw, (bytes, bytearray)):
                 continue
             try:
-                data = np.frombuffer(raw, dtype="<u4", count=int(accessor.get("count", 0)))
+                data = np.frombuffer(raw, dtype="<u4", count=count)
             except ValueError:
                 continue
             if data.size == 0 or int(data.max(initial=0)) > _GLTF_UINT16_MAX_INDEX:
@@ -612,6 +756,75 @@ def _sort_v2_triangle_index_buffers_for_gzip(buffer_items: dict, tree: dict) -> 
     if not isinstance(accessors, dict):
         return
 
+    unsafe_buffer_keys: set[object] = set()
+    used_accessor_keys: set[object] = set()
+    index_views_by_buffer_key: dict[object, set[tuple[int, int, str]]] = {}
+
+    for mesh in tree.get("meshes", []) or []:
+        if not isinstance(mesh, dict):
+            continue
+        for primitive in mesh.get("primitives", []) or []:
+            if not isinstance(primitive, dict):
+                continue
+            mode = int(primitive.get("mode", 4) or 4)
+            for attr_index in (primitive.get("attributes") or {}).values():
+                attr_key = _ordered_key_at(accessors, attr_index)
+                if attr_key is not None:
+                    used_accessor_keys.add(attr_key)
+                    attr_bk = _accessor_buffer_key(buffer_items, accessors.get(attr_key))
+                    if attr_bk is not None:
+                        unsafe_buffer_keys.add(attr_bk)
+            for target in primitive.get("targets") or []:
+                if not isinstance(target, dict):
+                    continue
+                for attr_index in target.values():
+                    attr_key = _ordered_key_at(accessors, attr_index)
+                    if attr_key is not None:
+                        used_accessor_keys.add(attr_key)
+                        attr_bk = _accessor_buffer_key(buffer_items, accessors.get(attr_key))
+                        if attr_bk is not None:
+                            unsafe_buffer_keys.add(attr_bk)
+            idx_key = _ordered_key_at(accessors, primitive.get("indices"))
+            if idx_key is None:
+                continue
+            used_accessor_keys.add(idx_key)
+            idx_accessor = accessors.get(idx_key)
+            idx_bk = _accessor_buffer_key(buffer_items, idx_accessor)
+            if idx_bk is None:
+                continue
+            dtype = _index_accessor_dtype(idx_accessor) if isinstance(idx_accessor, dict) else None
+            if (
+                mode != 4
+                or not isinstance(idx_accessor, dict)
+                or idx_accessor.get("type") != "SCALAR"
+                or idx_accessor.get("sparse") is not None
+                or dtype is None
+            ):
+                unsafe_buffer_keys.add(idx_bk)
+                continue
+            try:
+                count = int(idx_accessor.get("count", 0) or 0)
+                buffer_view = int(idx_accessor["bufferView"])
+                byte_offset = int(idx_accessor.get("byteOffset", 0) or 0)
+            except (KeyError, TypeError, ValueError):
+                unsafe_buffer_keys.add(idx_bk)
+                continue
+            if count <= 0 or count % 3 != 0 or byte_offset < 0 or _buffer_view_has_byte_stride(tree, buffer_view):
+                unsafe_buffer_keys.add(idx_bk)
+                continue
+            index_views_by_buffer_key.setdefault(idx_bk, set()).add((byte_offset, count, dtype))
+
+    for acc_key, acc in accessors.items():
+        if acc_key not in used_accessor_keys:
+            bk = _accessor_buffer_key(buffer_items, acc)
+            if bk is not None:
+                unsafe_buffer_keys.add(bk)
+
+    for bk, views in index_views_by_buffer_key.items():
+        ranges = {(offset, offset + count * np.dtype(dtype).itemsize) for offset, count, dtype in views}
+        if _byte_ranges_overlap(ranges):
+            unsafe_buffer_keys.add(bk)
+
     sorted_views: set[tuple[object, int, int, str]] = set()
     for mesh in tree.get("meshes", []) or []:
         if not isinstance(mesh, dict):
@@ -628,14 +841,14 @@ def _sort_v2_triangle_index_buffers_for_gzip(buffer_items: dict, tree: dict) -> 
             if accessor_key is None:
                 continue
             accessor = accessors.get(accessor_key)
-            if not isinstance(accessor, dict) or accessor.get("type") != "SCALAR":
+            if (
+                not isinstance(accessor, dict)
+                or accessor.get("type") != "SCALAR"
+                or accessor.get("sparse") is not None
+            ):
                 continue
-            component_type = accessor.get("componentType")
-            if component_type == _GLTF_UINT16_COMPONENT_TYPE:
-                dtype = "<u2"
-            elif component_type == _GLTF_UINT32_COMPONENT_TYPE:
-                dtype = "<u4"
-            else:
+            dtype = _index_accessor_dtype(accessor)
+            if dtype is None:
                 continue
             try:
                 count = int(accessor.get("count", 0) or 0)
@@ -646,7 +859,7 @@ def _sort_v2_triangle_index_buffers_for_gzip(buffer_items: dict, tree: dict) -> 
             if count <= 0 or count % 3 != 0:
                 continue
             buffer_key = _ordered_key_at(buffer_items, buffer_view)
-            if buffer_key is None:
+            if buffer_key is None or buffer_key in unsafe_buffer_keys:
                 continue
             raw = buffer_items.get(buffer_key)
             if not isinstance(raw, (bytes, bytearray)):
@@ -681,6 +894,37 @@ def _quantize_v2_position_buffers_to_uint16(buffer_items: dict, tree: dict) -> N
         return
     meshes = tree.get("meshes") or []
     nodes = tree.get("nodes") or []
+
+    accessor_count_by_buffer_key: dict[object, int] = {}
+    for accessor in accessors.values():
+        buffer_key = _accessor_buffer_key(buffer_items, accessor)
+        if buffer_key is not None:
+            accessor_count_by_buffer_key[buffer_key] = (
+                accessor_count_by_buffer_key.get(buffer_key, 0) + 1
+            )
+
+    mesh_indices_by_buffer_key: dict[object, set[int]] = {}
+    primitive_refs_by_buffer_key: dict[object, int] = {}
+    for mesh_index, mesh in enumerate(meshes):
+        if not isinstance(mesh, dict):
+            continue
+        for primitive in mesh.get("primitives") or []:
+            if not isinstance(primitive, dict):
+                continue
+            ref_indices: list[object] = []
+            if primitive.get("indices") is not None:
+                ref_indices.append(primitive.get("indices"))
+            ref_indices.extend((primitive.get("attributes") or {}).values())
+            for target in primitive.get("targets") or []:
+                if isinstance(target, dict):
+                    ref_indices.extend(target.values())
+            for acc_index in ref_indices:
+                acc_key = _ordered_key_at(accessors, acc_index)
+                bk = _accessor_buffer_key(buffer_items, accessors.get(acc_key))
+                if bk is not None:
+                    mesh_indices_by_buffer_key.setdefault(bk, set()).add(mesh_index)
+                    primitive_refs_by_buffer_key[bk] = primitive_refs_by_buffer_key.get(bk, 0) + 1
+
     converted_any = False
 
     for mesh_index, mesh in enumerate(meshes):
@@ -703,6 +947,22 @@ def _quantize_v2_position_buffers_to_uint16(buffer_items: dict, tree: dict) -> N
             continue
         accessor = accessors.get(position_accessor_key)
         if not _is_quantizable_position_accessor(accessor):
+            continue
+        if accessor.get("sparse") is not None:
+            continue
+        try:
+            position_buffer_view = int(accessor["bufferView"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if _buffer_view_has_byte_stride(tree, position_buffer_view):
+            continue
+        position_buffer_key = _ordered_key_at(buffer_items, position_buffer_view)
+        if (
+            position_buffer_key is None
+            or accessor_count_by_buffer_key.get(position_buffer_key, 0) != 1
+            or mesh_indices_by_buffer_key.get(position_buffer_key) != {mesh_index}
+            or primitive_refs_by_buffer_key.get(position_buffer_key, 0) != 1
+        ):
             continue
         mesh_nodes = [
             node
@@ -737,47 +997,311 @@ def _sort_quantized_position_buffers_for_gzip(buffer_items: dict, tree: dict) ->
     if not isinstance(accessors, dict):
         return
 
-    position_orders: dict[tuple[object, int, int], tuple[np.ndarray, np.ndarray]] = {}
-    remapped_index_views: set[tuple[object, int, int, str]] = set()
-    sorted_attribute_views: set[tuple[object, int, int, str, int]] = set()
+    unsafe_buffer_keys: set[object] = set()
+    unsafe_pos_views: set[tuple[object, int, int]] = set()
+    used_accessor_keys: set[object] = set()
+
+    pos_views_by_buffer_key: dict[object, set[tuple[object, int, int]]] = {}
+    index_buffer_owners: dict[object, set[tuple[object, int, int]]] = {}
+    attr_buffer_owners: dict[object, set[tuple[object, int, int]]] = {}
+    index_ranges_by_buffer_key: dict[object, set[tuple[int, int]]] = {}
+    attr_ranges_by_buffer_key: dict[object, set[tuple[int, int]]] = {}
+
+    # Per pos_view: list of (index_accessor, idx_view, [(attr_view)])
+    candidates_by_pos_view: dict[
+        tuple[object, int, int],
+        list[
+            tuple[
+                dict,
+                tuple[object, int, int, str],
+                list[tuple[object, int, int, str, int]],
+            ]
+        ],
+    ] = {}
+
+    def _mark_primitive_buffers_unsafe(primitive: dict) -> None:
+        refs: list[object] = []
+        if primitive.get("indices") is not None:
+            refs.append(primitive.get("indices"))
+        refs.extend((primitive.get("attributes") or {}).values())
+        for target in primitive.get("targets") or []:
+            if isinstance(target, dict):
+                refs.extend(target.values())
+        for acc_index in refs:
+            acc_key = _ordered_key_at(accessors, acc_index)
+            if acc_key is not None:
+                used_accessor_keys.add(acc_key)
+                bk = _accessor_buffer_key(buffer_items, accessors.get(acc_key))
+                if bk is not None:
+                    unsafe_buffer_keys.add(bk)
+
     for mesh in tree.get("meshes") or []:
         if not isinstance(mesh, dict):
             continue
         for primitive in mesh.get("primitives", []) or []:
             if not isinstance(primitive, dict):
                 continue
-            if int(primitive.get("mode", 4) or 4) != 4:
+            attributes = primitive.get("attributes")
+            if not isinstance(attributes, dict):
+                _mark_primitive_buffers_unsafe(primitive)
                 continue
-            position_accessor = _quantized_position_accessor_for_primitive(
-                primitive,
-                accessors,
-            )
-            if position_accessor is None:
+            if int(primitive.get("mode", 4) or 4) != 4 or primitive.get("targets"):
+                _mark_primitive_buffers_unsafe(primitive)
                 continue
-            index_accessor = _index_accessor_for_primitive(primitive, accessors)
-            if index_accessor is None:
+
+            pos_accessor_key = _ordered_key_at(accessors, attributes.get("POSITION"))
+            pos_accessor = _quantized_position_accessor_for_primitive(primitive, accessors)
+            idx_accessor_key = _ordered_key_at(accessors, primitive.get("indices"))
+            idx_accessor = _index_accessor_for_primitive(primitive, accessors)
+            if (
+                pos_accessor_key is None
+                or pos_accessor is None
+                or idx_accessor_key is None
+                or idx_accessor is None
+                or pos_accessor.get("sparse") is not None
+                or idx_accessor.get("sparse") is not None
+            ):
+                _mark_primitive_buffers_unsafe(primitive)
                 continue
-            sort_result = _sort_quantized_position_accessor(
-                buffer_items,
-                position_accessor,
-                position_orders,
-            )
-            if sort_result is None:
+
+            idx_dtype = _index_accessor_dtype(idx_accessor)
+            if idx_dtype is None:
+                _mark_primitive_buffers_unsafe(primitive)
                 continue
-            order, remap = sort_result
-            _sort_vertex_attribute_accessors_for_position_order(
-                buffer_items,
-                primitive,
-                accessors,
-                order,
-                sorted_attribute_views,
+
+            try:
+                pos_count = int(pos_accessor.get("count", 0) or 0)
+                pos_buffer_view = int(pos_accessor["bufferView"])
+                pos_byte_offset = int(pos_accessor.get("byteOffset", 0) or 0)
+                idx_count = int(idx_accessor.get("count", 0) or 0)
+                idx_buffer_view = int(idx_accessor["bufferView"])
+                idx_byte_offset = int(idx_accessor.get("byteOffset", 0) or 0)
+            except (KeyError, TypeError, ValueError):
+                _mark_primitive_buffers_unsafe(primitive)
+                continue
+
+            pos_buffer_key = _ordered_key_at(buffer_items, pos_buffer_view)
+            idx_buffer_key = _ordered_key_at(buffer_items, idx_buffer_view)
+            if (
+                pos_count <= 0
+                or pos_byte_offset < 0
+                or idx_count <= 0
+                or idx_byte_offset < 0
+                or pos_buffer_key is None
+                or idx_buffer_key is None
+                or _buffer_view_has_byte_stride(tree, pos_buffer_view)
+                or _buffer_view_has_byte_stride(tree, idx_buffer_view)
+                or pos_count - 1 > int(np.iinfo(np.dtype(idx_dtype)).max)
+            ):
+                _mark_primitive_buffers_unsafe(primitive)
+                continue
+
+            pos_view = (pos_buffer_key, pos_byte_offset, pos_count)
+            idx_view = (idx_buffer_key, idx_byte_offset, idx_count, idx_dtype)
+
+            used_accessor_keys.add(pos_accessor_key)
+            used_accessor_keys.add(idx_accessor_key)
+            pos_views_by_buffer_key.setdefault(pos_buffer_key, set()).add(pos_view)
+            index_buffer_owners.setdefault(idx_buffer_key, set()).add(pos_view)
+            idx_byte_length = idx_count * np.dtype(idx_dtype).itemsize
+            index_ranges_by_buffer_key.setdefault(idx_buffer_key, set()).add(
+                (idx_byte_offset, idx_byte_offset + idx_byte_length)
             )
-            _remap_index_accessor_for_sorted_positions(
-                buffer_items,
-                index_accessor,
-                remap,
-                remapped_index_views,
+
+            attr_views: list[tuple[object, int, int, str, int]] = []
+            attrs_valid = True
+            for attr_name, attr_acc_index in attributes.items():
+                if attr_name == "POSITION":
+                    continue
+                attr_acc_key = _ordered_key_at(accessors, attr_acc_index)
+                attr_accessor = accessors.get(attr_acc_key) if attr_acc_key is not None else None
+                if attr_acc_key is not None:
+                    used_accessor_keys.add(attr_acc_key)
+                if not isinstance(attr_accessor, dict) or attr_accessor.get("sparse") is not None:
+                    attrs_valid = False
+                    break
+                attr_dtype, attr_components = _vertex_attribute_accessor_layout(attr_accessor)
+                if attr_dtype is None or attr_components <= 0:
+                    attrs_valid = False
+                    break
+                try:
+                    attr_count = int(attr_accessor.get("count", 0) or 0)
+                    attr_buffer_view = int(attr_accessor["bufferView"])
+                    attr_byte_offset = int(attr_accessor.get("byteOffset", 0) or 0)
+                except (KeyError, TypeError, ValueError):
+                    attrs_valid = False
+                    break
+                attr_buffer_key = _ordered_key_at(buffer_items, attr_buffer_view)
+                if (
+                    attr_count != pos_count
+                    or attr_byte_offset < 0
+                    or attr_buffer_key is None
+                    or _buffer_view_has_byte_stride(tree, attr_buffer_view)
+                ):
+                    attrs_valid = False
+                    break
+                attr_byte_length = attr_count * attr_components * np.dtype(attr_dtype).itemsize
+                attr_raw = buffer_items.get(attr_buffer_key)
+                if (
+                    not isinstance(attr_raw, (bytes, bytearray))
+                    or attr_byte_offset + attr_byte_length > len(attr_raw)
+                ):
+                    attrs_valid = False
+                    break
+                attr_views.append(
+                    (attr_buffer_key, attr_byte_offset, attr_count, attr_dtype, attr_components)
+                )
+                attr_buffer_owners.setdefault(attr_buffer_key, set()).add(pos_view)
+                attr_ranges_by_buffer_key.setdefault(attr_buffer_key, set()).add(
+                    (attr_byte_offset, attr_byte_offset + attr_byte_length)
+                )
+
+            if not attrs_valid:
+                unsafe_pos_views.add(pos_view)
+                _mark_primitive_buffers_unsafe(primitive)
+                continue
+
+            candidates_by_pos_view.setdefault(pos_view, []).append(
+                (idx_accessor, idx_view, attr_views)
             )
+
+    for acc_key, acc in accessors.items():
+        if acc_key not in used_accessor_keys:
+            bk = _accessor_buffer_key(buffer_items, acc)
+            if bk is not None:
+                unsafe_buffer_keys.add(bk)
+
+    for bk, ranges in index_ranges_by_buffer_key.items():
+        if _byte_ranges_overlap(ranges):
+            unsafe_buffer_keys.add(bk)
+    for bk, ranges in attr_ranges_by_buffer_key.items():
+        if _byte_ranges_overlap(ranges):
+            unsafe_buffer_keys.add(bk)
+
+    for pos_view, primitive_entries in candidates_by_pos_view.items():
+        pos_buffer_key, pos_byte_offset, pos_count = pos_view
+        if (
+            pos_view in unsafe_pos_views
+            or pos_buffer_key in unsafe_buffer_keys
+            or pos_views_by_buffer_key.get(pos_buffer_key) != {pos_view}
+            or pos_buffer_key in index_buffer_owners
+            or pos_buffer_key in attr_buffer_owners
+        ):
+            continue
+
+        pos_raw = buffer_items.get(pos_buffer_key)
+        pos_byte_length = pos_count * 3 * np.dtype("<u2").itemsize
+        if (
+            not isinstance(pos_raw, (bytes, bytearray))
+            or pos_byte_offset + pos_byte_length > len(pos_raw)
+        ):
+            continue
+
+        try:
+            positions = np.frombuffer(
+                pos_raw[pos_byte_offset : pos_byte_offset + pos_byte_length],
+                dtype="<u2",
+            ).reshape((pos_count, 3))
+        except ValueError:
+            continue
+
+        all_safe = True
+        validated_index_arrays: dict[tuple[object, int, int, str], np.ndarray] = {}
+        unique_attr_views: list[tuple[object, int, int, str, int]] = []
+        seen_attr_views: set[tuple[object, int, int, str, int]] = set()
+
+        for _, idx_view, attr_views in primitive_entries:
+            idx_buffer_key, idx_byte_offset, idx_count, idx_dtype = idx_view
+            if (
+                idx_buffer_key in unsafe_buffer_keys
+                or idx_buffer_key in pos_views_by_buffer_key
+                or idx_buffer_key in attr_buffer_owners
+                or index_buffer_owners.get(idx_buffer_key) != {pos_view}
+            ):
+                all_safe = False
+                break
+            if idx_view not in validated_index_arrays:
+                idx_raw = buffer_items.get(idx_buffer_key)
+                idx_byte_length = idx_count * np.dtype(idx_dtype).itemsize
+                if (
+                    not isinstance(idx_raw, (bytes, bytearray))
+                    or idx_byte_offset + idx_byte_length > len(idx_raw)
+                ):
+                    all_safe = False
+                    break
+                try:
+                    idx_arr = np.frombuffer(
+                        idx_raw[idx_byte_offset : idx_byte_offset + idx_byte_length],
+                        dtype=idx_dtype,
+                    )
+                except ValueError:
+                    all_safe = False
+                    break
+                if idx_arr.size == 0 or int(idx_arr.max(initial=0)) >= pos_count:
+                    all_safe = False
+                    break
+                validated_index_arrays[idx_view] = idx_arr
+
+            for attr_view in attr_views:
+                attr_buffer_key = attr_view[0]
+                if (
+                    attr_buffer_key in unsafe_buffer_keys
+                    or attr_buffer_key in pos_views_by_buffer_key
+                    or attr_buffer_key in index_buffer_owners
+                    or attr_buffer_owners.get(attr_buffer_key) != {pos_view}
+                ):
+                    all_safe = False
+                    break
+                if attr_view not in seen_attr_views:
+                    seen_attr_views.add(attr_view)
+                    unique_attr_views.append(attr_view)
+            if not all_safe:
+                break
+
+        if not all_safe:
+            continue
+
+        order = np.lexsort((positions[:, 2], positions[:, 1], positions[:, 0]))
+        if np.array_equal(order, np.arange(pos_count, dtype=np.int64)):
+            continue
+        remap = np.empty(pos_count, dtype=np.int64)
+        remap[order] = np.arange(pos_count, dtype=np.int64)
+
+        sorted_positions = positions[order].astype("<u2", copy=False)
+        updated_pos = bytearray(pos_raw)
+        updated_pos[pos_byte_offset : pos_byte_offset + pos_byte_length] = sorted_positions.tobytes()
+        buffer_items[pos_buffer_key] = bytes(updated_pos)
+
+        for attr_buffer_key, attr_byte_offset, attr_count, attr_dtype, attr_components in unique_attr_views:
+            attr_raw = buffer_items[attr_buffer_key]
+            attr_byte_length = attr_count * attr_components * np.dtype(attr_dtype).itemsize
+            attr_data = np.frombuffer(
+                attr_raw[attr_byte_offset : attr_byte_offset + attr_byte_length],
+                dtype=attr_dtype,
+            ).reshape((attr_count, attr_components))
+            sorted_attr = attr_data[order].astype(attr_dtype, copy=False)
+            updated_attr = bytearray(attr_raw)
+            updated_attr[attr_byte_offset : attr_byte_offset + attr_byte_length] = sorted_attr.tobytes()
+            buffer_items[attr_buffer_key] = bytes(updated_attr)
+
+        remapped_bounds: dict[tuple[object, int, int, str], tuple[list[int], list[int]]] = {}
+        for idx_view, idx_arr in validated_index_arrays.items():
+            idx_buffer_key, idx_byte_offset, idx_count, idx_dtype = idx_view
+            idx_raw = buffer_items[idx_buffer_key]
+            idx_byte_length = idx_count * np.dtype(idx_dtype).itemsize
+            remapped = remap[idx_arr].astype(idx_dtype, copy=False)
+            updated_idx = bytearray(idx_raw)
+            updated_idx[idx_byte_offset : idx_byte_offset + idx_byte_length] = remapped.tobytes()
+            buffer_items[idx_buffer_key] = bytes(updated_idx)
+            remapped_bounds[idx_view] = (
+                [int(remapped.min(initial=0))],
+                [int(remapped.max(initial=0))],
+            )
+
+        for idx_accessor, idx_view, _ in primitive_entries:
+            min_vals, max_vals = remapped_bounds[idx_view]
+            idx_accessor["min"] = list(min_vals)
+            idx_accessor["max"] = list(max_vals)
 
 
 def _quantized_position_accessor_for_primitive(
@@ -813,128 +1337,10 @@ def _index_accessor_for_primitive(primitive: dict, accessors: dict) -> dict | No
     return accessor
 
 
-def _sort_quantized_position_accessor(
-    buffer_items: dict,
-    accessor: dict,
-    position_orders: dict[tuple[object, int, int], tuple[np.ndarray, np.ndarray]],
-) -> tuple[np.ndarray, np.ndarray] | None:
-    try:
-        count = int(accessor.get("count", 0) or 0)
-        buffer_view = int(accessor["bufferView"])
-        byte_offset = int(accessor.get("byteOffset", 0) or 0)
-    except (KeyError, TypeError, ValueError):
-        return None
-    if count <= 0 or byte_offset < 0:
-        return None
-    buffer_key = _ordered_key_at(buffer_items, buffer_view)
-    if buffer_key is None:
-        return None
-    view_key = (buffer_key, byte_offset, count)
-    if view_key in position_orders:
-        return position_orders[view_key]
-    raw = buffer_items.get(buffer_key)
-    if not isinstance(raw, (bytes, bytearray)):
-        return None
-    byte_length = count * 3 * np.dtype("<u2").itemsize
-    if byte_offset + byte_length > len(raw):
-        return None
-    try:
-        positions = np.frombuffer(
-            raw[byte_offset : byte_offset + byte_length],
-            dtype="<u2",
-        ).reshape((count, 3))
-    except ValueError:
-        return None
-    order = np.lexsort((positions[:, 2], positions[:, 1], positions[:, 0]))
-    inverse = np.empty(len(order), dtype=np.int64)
-    inverse[order] = np.arange(len(order), dtype=np.int64)
-    if not np.array_equal(order, np.arange(len(order), dtype=np.int64)):
-        sorted_positions = positions[order].astype("<u2", copy=False)
-        updated = bytearray(raw)
-        updated[byte_offset : byte_offset + byte_length] = sorted_positions.tobytes()
-        buffer_items[buffer_key] = bytes(updated)
-    result = (order, inverse)
-    position_orders[view_key] = result
-    return result
-
-
-def _sort_vertex_attribute_accessors_for_position_order(
-    buffer_items: dict,
-    primitive: dict,
-    accessors: dict,
-    order: np.ndarray,
-    sorted_attribute_views: set[tuple[object, int, int, str, int]],
-) -> None:
-    attributes = primitive.get("attributes")
-    if not isinstance(attributes, dict):
-        return
-    for attribute_name, accessor_index in attributes.items():
-        if attribute_name == "POSITION":
-            continue
-        accessor_key = _ordered_key_at(accessors, accessor_index)
-        if accessor_key is None:
-            continue
-        accessor = accessors.get(accessor_key)
-        if not isinstance(accessor, dict):
-            continue
-        _sort_vertex_attribute_accessor_for_position_order(
-            buffer_items,
-            accessor,
-            order,
-            sorted_attribute_views,
-        )
-
-
-def _sort_vertex_attribute_accessor_for_position_order(
-    buffer_items: dict,
-    accessor: dict,
-    order: np.ndarray,
-    sorted_attribute_views: set[tuple[object, int, int, str, int]],
-) -> None:
-    if accessor.get("sparse") is not None:
-        return
-    dtype, component_count = _vertex_attribute_accessor_layout(accessor)
-    if dtype is None or component_count <= 0:
-        return
-    try:
-        count = int(accessor.get("count", 0) or 0)
-        buffer_view = int(accessor["bufferView"])
-        byte_offset = int(accessor.get("byteOffset", 0) or 0)
-    except (KeyError, TypeError, ValueError):
-        return
-    if count != len(order) or count <= 0 or byte_offset < 0:
-        return
-    buffer_key = _ordered_key_at(buffer_items, buffer_view)
-    if buffer_key is None:
-        return
-    raw = buffer_items.get(buffer_key)
-    if not isinstance(raw, (bytes, bytearray)):
-        return
-    itemsize = np.dtype(dtype).itemsize
-    byte_length = count * component_count * itemsize
-    if byte_offset + byte_length > len(raw):
-        return
-    view_key = (buffer_key, byte_offset, count, dtype, component_count)
-    if view_key in sorted_attribute_views:
-        return
-    try:
-        data = np.frombuffer(
-            raw[byte_offset : byte_offset + byte_length],
-            dtype=dtype,
-        ).reshape((count, component_count))
-    except ValueError:
-        return
-    sorted_data = data[order].astype(dtype, copy=False)
-    updated = bytearray(raw)
-    updated[byte_offset : byte_offset + byte_length] = sorted_data.tobytes()
-    buffer_items[buffer_key] = bytes(updated)
-    sorted_attribute_views.add(view_key)
-
-
 def _vertex_attribute_accessor_layout(accessor: dict) -> tuple[str | None, int]:
     component_type_to_dtype = {
         5120: "<i1",
-        5121: "<u1",
+        _GLTF_UINT8_COMPONENT_TYPE: "<u1",
         5122: "<i2",
         _GLTF_UINT16_COMPONENT_TYPE: "<u2",
         _GLTF_UINT32_COMPONENT_TYPE: "<u4",
@@ -949,58 +1355,6 @@ def _vertex_attribute_accessor_layout(accessor: dict) -> tuple[str | None, int]:
     dtype = component_type_to_dtype.get(accessor.get("componentType"))
     component_count = type_to_component_count.get(accessor.get("type"), 0)
     return dtype, component_count
-
-
-def _remap_index_accessor_for_sorted_positions(
-    buffer_items: dict,
-    accessor: dict,
-    remap: np.ndarray,
-    remapped_index_views: set[tuple[object, int, int, str]],
-) -> None:
-    component_type = accessor.get("componentType")
-    if component_type == _GLTF_UINT16_COMPONENT_TYPE:
-        dtype = "<u2"
-    elif component_type == _GLTF_UINT32_COMPONENT_TYPE:
-        dtype = "<u4"
-    else:
-        return
-    try:
-        count = int(accessor.get("count", 0) or 0)
-        buffer_view = int(accessor["bufferView"])
-        byte_offset = int(accessor.get("byteOffset", 0) or 0)
-    except (KeyError, TypeError, ValueError):
-        return
-    if count <= 0 or byte_offset < 0:
-        return
-    buffer_key = _ordered_key_at(buffer_items, buffer_view)
-    if buffer_key is None:
-        return
-    view_key = (buffer_key, byte_offset, count, dtype)
-    if view_key in remapped_index_views:
-        return
-    raw = buffer_items.get(buffer_key)
-    if not isinstance(raw, (bytes, bytearray)):
-        return
-    itemsize = np.dtype(dtype).itemsize
-    byte_length = count * itemsize
-    if byte_offset + byte_length > len(raw):
-        return
-    try:
-        indices = np.frombuffer(
-            raw[byte_offset : byte_offset + byte_length],
-            dtype=dtype,
-        )
-    except ValueError:
-        return
-    if indices.size == 0 or int(indices.max(initial=0)) >= len(remap):
-        return
-    remapped = remap[indices].astype(dtype, copy=False)
-    updated = bytearray(raw)
-    updated[byte_offset : byte_offset + byte_length] = remapped.tobytes()
-    buffer_items[buffer_key] = bytes(updated)
-    accessor["min"] = [int(remapped.min(initial=0))]
-    accessor["max"] = [int(remapped.max(initial=0))]
-    remapped_index_views.add(view_key)
 
 
 def _is_quantizable_position_accessor(accessor: object) -> bool:
@@ -1242,6 +1596,8 @@ def export_vector_glb_preview_v1(
     复制 descriptor 中的 V1 fallback mesh，保持现有 GLB 行为。
     """
 
+    import trimesh
+
     glb_scene = trimesh.Scene()
     for part in parts:
         check_task_cancelled()
@@ -1273,6 +1629,8 @@ def export_vector_glb_preview_v2_scene_reuse(
     changes GLB serialization details such as material colors and buffer
     post-processing.
     """
+
+    import trimesh
 
     t0 = time.perf_counter()
     glb_scene = trimesh.Scene()
@@ -1323,12 +1681,11 @@ def export_vector_glb_preview_v2_scene_reuse(
 
 
 @lru_cache(maxsize=1)
-def _get_vector_v2_rasterizer_modules():
-    """Return cached rasterio helpers for vector V2 footprint rasterization."""
-    from rasterio.features import rasterize
-    from rasterio.transform import from_origin
+def _get_vector_v2_rasterizer() -> Callable[..., np.ndarray]:
+    """Return cached native rasterize helper for vector V2 footprint rasterization."""
+    from lumina_kernels import rasterize_touched
 
-    return rasterize, from_origin
+    return rasterize_touched
 
 
 def _valid_geometry(geometry: BaseGeometry | None) -> BaseGeometry | None:
@@ -1438,10 +1795,10 @@ def _dominant_preview_code(codes: np.ndarray) -> np.uint64 | None:
 
 
 @lru_cache(maxsize=1)
-def _get_preview_mask_polygonizer():
-    from rasterio.features import shapes
+def _get_preview_mask_polygonizer() -> Callable[..., tuple[np.ndarray, np.ndarray, np.ndarray]]:
+    from lumina_kernels import trace_mask
 
-    return shapes
+    return trace_mask
 
 
 @lru_cache(maxsize=1)
@@ -1469,7 +1826,7 @@ def _propagate_preview_codes(
             return_indices=True,
         )
         propagated = np.asarray(codes)[tuple(nearest_indices)]
-    except (ImportError, RuntimeError, TypeError, ValueError, MemoryError):
+    except (ImportError, RuntimeError, TypeError, ValueError):
         return None
     if propagated.shape != target_mask.shape:
         return None
@@ -1489,23 +1846,22 @@ def _polygonize_preview_classification(
     if not np.any(mask):
         return ()
     try:
-        rio_shapes = _get_preview_mask_polygonizer()
-        pixel_geometries = [
-            shapely_shape(mapping)
-            for mapping, value in rio_shapes(
-                np.asarray(mask, dtype=np.uint8),
-                mask=np.asarray(mask, dtype=bool),
-                connectivity=4,
-            )
-            if int(value) == 1
-        ]
-    except (ImportError, RuntimeError, TypeError, ValueError, AttributeError):
+        trace_mask = _get_preview_mask_polygonizer()
+        xy, rings, polygons = trace_mask(np.ascontiguousarray(mask, dtype=bool), flip_y=False)
+        pixel_geometries = from_ragged_array(GeometryType.POLYGON, xy, (rings, polygons))
+    except (ImportError, RuntimeError, TypeError, ValueError, AttributeError, GEOSException):
         return None
-    if not pixel_geometries:
+    if pixel_geometries.size == 0:
         return None
 
     try:
-        pixel_geometry = _valid_geometry(unary_union(pixel_geometries))
+        pixel_geometry = _valid_geometry(
+            safe_union_geometries(
+                pixel_geometries,
+                context="glb_preview_pixels",
+                polygonal_only=True,
+            )
+        )
         if pixel_geometry is None:
             return None
         source_geometry = shapely_translate(
@@ -1519,7 +1875,7 @@ def _polygonize_preview_classification(
             yoff=float(y_offset) / coord_scale,
         )
         clipped = _valid_geometry(source_geometry.intersection(component))
-    except (ValueError, TypeError, AttributeError):
+    except (ValueError, TypeError, AttributeError, GEOSException):
         return None
     return _polygon_components(clipped)
 
@@ -1625,6 +1981,8 @@ def build_vector_quick_preview_parts(
     SVG 原始外轮廓始终保持解析几何；空间编辑在单个形状内部产生多种
     分类时，仅新增的内部边界来自预览网格，并裁剪在平滑的源轮廓内。
     """
+
+    from core.vector_engine import _rasterize_geometry_roi_mask
 
     display = np.asarray(matched_rgb)
     identity = (
@@ -1814,14 +2172,18 @@ def build_vector_quick_preview_parts(
             if not has_interior_solid_hole and not preserve_entire_component:
                 try:
                     classified_coverage = _valid_geometry(
-                        unary_union(classified_source_components)
+                        safe_union_geometries(
+                            classified_source_components,
+                            context="glb_preview_coverage",
+                            polygonal_only=True,
+                        )
                     )
                     missing_area = (
                         float(component.difference(classified_coverage).area)
                         if classified_coverage is not None
                         else float(component.area)
                     )
-                except (ValueError, TypeError, AttributeError):
+                except (ValueError, TypeError, AttributeError, GEOSException):
                     return _quick_preview_fallback(on_fallback, "incomplete_coverage")
                 coverage_tolerance = max(1e-12, float(component.area) * 1e-9)
                 if missing_area > coverage_tolerance:
@@ -1872,12 +2234,18 @@ def build_vector_quick_preview_parts(
             )
         )
 
-    backing = _visible_backing_footprint(
-        source.silhouette,
-        source.scale_factor,
-        (source.svg_coordinate_domain.source_units_per_unit
-         if source.svg_coordinate_domain is not None else 1.0),
-    )
+    if source.prepared_raw_footprint is not None:
+        backing = _scaled_geometry_mm(
+            source.prepared_raw_footprint,
+            source.scale_factor,
+        )
+    else:
+        backing = _visible_backing_footprint(
+            source.silhouette,
+            source.scale_factor,
+            (source.svg_coordinate_domain.source_units_per_unit
+             if source.svg_coordinate_domain is not None else 1.0),
+        )
     backing = _screen_geometry_to_preview_world_y(backing, canvas_height_mm)
     if backing is not None:
         try:
@@ -1982,6 +2350,7 @@ def build_vector_preview_parts_from_analysis(
     include_backing: bool,
     include_outline: bool,
     outline_width_mm: float,
+    outline_through_backing: bool = False,
 ) -> list[VectorPreviewPart]:
     """Build V2 footprint descriptors from vector analysis geometry.
 
@@ -2055,15 +2424,21 @@ def build_vector_preview_parts_from_analysis(
     structure = resolve_structure_plan(
         analysis, float(outline_width_mm) if include_outline else 0.0,
     )
+    through = not separate_backing or outline_through_backing
+    is_double = "双面" in str(structure_mode) or "Double" in str(structure_mode)
+    base_layers = max(1, round(thickness_mm / layer_h))
+    backing_height = base_layers * layer_h
+    backing_source_geom = (
+        structure.envelope
+        if (not through and include_outline and not structure.envelope.is_empty)
+        else structure.body
+    )
     backing_footprint = (
-        _scaled_geometry_mm(structure.body, structure.mm_per_unit)
-        if not structure.body.is_empty else None
+        _scaled_geometry_mm(backing_source_geom, structure.mm_per_unit)
+        if not backing_source_geom.is_empty else None
     )
     if include_backing and backing_footprint is not None:
-        backing_height = max(float(thickness_mm or 0.0), layer_h)
-        is_double = "双面" in str(structure_mode or "") or "Double" in str(structure_mode or "")
-        z_min = -backing_height if separate_backing or not is_double else 0.0
-        z_max = 0.0 if separate_backing or not is_double else backing_height
+        z_min, z_max = -backing_height, 0.
         rgba = _color_for_geometry(
             "Board",
             preview_colors=preview_colors,
@@ -2097,10 +2472,15 @@ def build_vector_preview_parts_from_analysis(
             if not structure.outline.is_empty else None
         )
         if outline is not None:
-            max_z = max(
-                (extrusion.z_max for part in parts for extrusion in part.extrusions),
-                default=layer_h,
-            )
+            from core.outline_backing_policy import plan_frame_layers
+
+            depth = int(analysis.num_layers)
+            top = base_layers + depth
+            intervals = [(base_layers, top)]
+            if is_double:
+                intervals = [(0, depth), (top, top + depth)]
+            bands = plan_frame_layers(intervals[-1][1], intervals, through=through)
+            origin = top if is_double else base_layers
             rgba = _color_for_geometry(
                 "Outline",
                 preview_colors=preview_colors,
@@ -2118,12 +2498,13 @@ def build_vector_preview_parts_from_analysis(
                     role="outline",
                     rgba=rgba,
                     is_recolorable=False,
-                    extrusions=(
+                    extrusions=tuple(
                         VectorPreviewExtrusion(
                             footprint=outline,
-                            z_min=0.0,
-                            z_max=float(max_z),
-                        ),
+                            z_min=(band.start - origin) * layer_h,
+                            z_max=(band.stop - origin) * layer_h,
+                        )
+                        for band in bands if band.owner == "outline"
                     ),
                 )
             )
@@ -2150,7 +2531,7 @@ def _mesh_from_extrusion_v2(
     height = max(1, int(np.ceil((maxy - miny) * pixels_per_mm)))
 
     try:
-        rasterize, from_origin = _get_vector_v2_rasterizer_modules()
+        rasterize_touched = _get_vector_v2_rasterizer()
     except TaskCancelled:
         raise
     except MemoryError:
@@ -2158,15 +2539,21 @@ def _mesh_from_extrusion_v2(
     except Exception as exc:  # noqa: BLE001
         raise RuntimeError(f"V2 vector GLB rasterizer unavailable: {exc}") from exc
 
-    transform = from_origin(minx, maxy, 1.0 / pixels_per_mm, 1.0 / pixels_per_mm)
-    mask = rasterize(
-        [(footprint, 1) for footprint in footprints],
-        out_shape=(height, width),
-        transform=transform,
-        fill=0,
-        all_touched=True,
-        dtype=np.uint8,
-    ).astype(bool)
+    # The kernel uses the same flat XY, ring and polygon offsets as Shapely.
+    polygons = [poly for footprint in footprints for poly in _polygon_components(footprint)]
+    if not polygons:
+        raise RuntimeError("V2 vector GLB extrusion has no polygonal footprints")
+    _, xy, (rings, offsets) = to_ragged_array(polygons, include_z=False, include_m=False)
+    mask = rasterize_touched(
+        np.ascontiguousarray(xy, dtype=np.float64),
+        np.ascontiguousarray(rings, dtype=np.int64),
+        np.ascontiguousarray(offsets, dtype=np.int64),
+        height,
+        width,
+        minx,
+        maxy,
+        1.0 / pixels_per_mm,
+    )
     if not np.any(mask):
         raise RuntimeError("V2 vector GLB footprint rasterized to an empty mask")
 
@@ -2200,6 +2587,8 @@ def _mesh_from_analytic_extrusion(
     extrusion: VectorPreviewExtrusion,
 ) -> trimesh.Trimesh:
     """Extrude parsed Polygon footprints directly without a pixel grid."""
+
+    import trimesh
 
     footprints = (
         tuple(extrusion.footprints or (extrusion.footprint,))
@@ -2336,6 +2725,8 @@ def export_vector_glb_preview_v2(
 ) -> str:
     """Export GLB by generating meshes from descriptor footprints."""
 
+    import trimesh
+
     t0 = time.perf_counter()
     glb_scene = trimesh.Scene()
     for part in parts:
@@ -2399,8 +2790,11 @@ def export_vector_quick_preview_glb(
     parts: list[VectorPreviewPart],
     *,
     output_path: str,
+    post_process_scene: Callable[[trimesh.Scene], None] | None = None,
 ) -> str:
     """Export a display-only GLB from analytic Vector footprints."""
+
+    import trimesh
 
     t0 = time.perf_counter()
     glb_scene = trimesh.Scene()
@@ -2451,6 +2845,8 @@ def export_vector_quick_preview_glb(
 
     if not glb_scene.geometry:
         raise RuntimeError("Analytic Vector GLB export has no geometry")
+    if post_process_scene is not None:
+        post_process_scene(glb_scene)
     result = _write_glb_scene(
         glb_scene,
         output_path,

@@ -1,0 +1,15 @@
+{
+ "generator": "gen_keychain_fit.py",
+ "source": "Upstream e31d78c8 results for synthetic boxes and prisms",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "arrays.npz": {
+   "bytes": 91357,
+   "sha256": "8451502dd70c143db2993319bffd92260608486a59bc5b64fdf362098a8f6f70"
+  },
+  "cases.json": {
+   "bytes": 15193,
+   "sha256": "f796ebd01b51f0b34ccac8fd09a48e31910239758c1212cd7eda0a965af82fee"
+  }
+ }
+}

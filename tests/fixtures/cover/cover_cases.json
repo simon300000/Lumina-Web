@@ -1,4 +1,1147 @@
 {
+ "svg": [
+  {
+   "file": "common/svg/basic_shapes.svg",
+   "isPlaceholder": false,
+   "warning": null,
+   "outputs": {
+    "thumbnail_3mf": {
+     "mode": "RGB",
+     "size": [
+      240,
+      180
+     ],
+     "sha256": "166cf7387ecd276f41581f41bc19c82f6f50f71a600138379f987b24c20ff8e9"
+    },
+    "thumbnail_middle": {
+     "mode": "RGB",
+     "size": [
+      680,
+      510
+     ],
+     "sha256": "e4c1c2753629e4f595e2b4c1b8b07af24479410b82bb1397039d4fa82f1c041b"
+    },
+    "thumbnail_small": {
+     "mode": "RGB",
+     "size": [
+      251,
+      188
+     ],
+     "sha256": "4dc983f2ae2c5fe300f6c6240f3a1bc5e14e7a4573ea0fe09bff08bae039008b"
+    },
+    "plate_main": {
+     "mode": "RGB",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "d01a63201f975129deb1570fdd6ba9dc96112d722a41f1cae8aa49addd0ab9a8"
+    },
+    "plate_no_light": {
+     "mode": "RGB",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "d01a63201f975129deb1570fdd6ba9dc96112d722a41f1cae8aa49addd0ab9a8"
+    }
+   }
+  },
+  {
+   "file": "common/svg/gradient.svg",
+   "isPlaceholder": false,
+   "warning": null,
+   "outputs": {
+    "thumbnail_3mf": {
+     "mode": "RGB",
+     "size": [
+      240,
+      180
+     ],
+     "sha256": "d90e973d03953c5bb61b57d7e661d24663a01f7f32c0e879cea786951d3a0f08"
+    },
+    "thumbnail_middle": {
+     "mode": "RGB",
+     "size": [
+      680,
+      510
+     ],
+     "sha256": "956bdfc2cfcf2b73731655f47777927f594b4b3304b31ad3845e0e05d7baf43d"
+    },
+    "thumbnail_small": {
+     "mode": "RGB",
+     "size": [
+      251,
+      188
+     ],
+     "sha256": "3ac078a72180db31917805ff2356a87e4855a3e7bc298bfece8331ef9a7fc145"
+    },
+    "plate_main": {
+     "mode": "RGB",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "a776e7e10508942cc7c57a8cf01c4bc3708d101bb479e6d8611ff85827cbeb5d"
+    },
+    "plate_no_light": {
+     "mode": "RGB",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "a776e7e10508942cc7c57a8cf01c4bc3708d101bb479e6d8611ff85827cbeb5d"
+    }
+   }
+  },
+  {
+   "file": "common/svg/bad_not_svg.svg",
+   "isPlaceholder": true,
+   "warning": {
+    "error_type": "source_decode_error",
+    "error_message": "SVG canvas ratio is required for bounded raster rendering",
+    "fallback_action": "placeholder_written"
+   },
+   "outputs": {
+    "thumbnail_3mf": {
+     "mode": "RGB",
+     "size": [
+      240,
+      180
+     ],
+     "sha256": "daf09c8aabb6c5e21639c69da6ec54c3b632c0dbed1d8c9017c03f9ef03a75e2"
+    },
+    "thumbnail_middle": {
+     "mode": "RGB",
+     "size": [
+      680,
+      510
+     ],
+     "sha256": "c4c2797bdaa5bfb015ae4b92ea42ce319af905f1566abc1f7c1cb36699b33460"
+    },
+    "thumbnail_small": {
+     "mode": "RGB",
+     "size": [
+      251,
+      188
+     ],
+     "sha256": "dbe4001971ad973be4e2a7aa90f8d7b5e0a82e70cf249ee579762307d484757a"
+    },
+    "plate_main": {
+     "mode": "RGB",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+    },
+    "plate_no_light": {
+     "mode": "RGB",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+    }
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/tall.svg",
+   "isPlaceholder": false,
+   "warning": null,
+   "outputs": {
+    "thumbnail_3mf": {
+     "mode": "RGB",
+     "size": [
+      240,
+      180
+     ],
+     "sha256": "63b2de4b3be8720389118ee726991fb93fd792e4047866cff681e220976cdec2"
+    },
+    "thumbnail_middle": {
+     "mode": "RGB",
+     "size": [
+      680,
+      510
+     ],
+     "sha256": "9ef488b22ebc1f1c897fbbf201ce0ed0e3e93d3a772bec66a79d4faed91ff9cd"
+    },
+    "thumbnail_small": {
+     "mode": "RGB",
+     "size": [
+      251,
+      188
+     ],
+     "sha256": "7155059dc08a3996f47b86d98728ad6eb6f53f0e0115fc2249bf698afa6684db"
+    },
+    "plate_main": {
+     "mode": "RGB",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "fa300bd3c9ff9589ceaa1622866864d6f6198f7a1b369771827d1334560827a7"
+    },
+    "plate_no_light": {
+     "mode": "RGB",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "fa300bd3c9ff9589ceaa1622866864d6f6198f7a1b369771827d1334560827a7"
+    }
+   }
+  },
+  {
+   "file": "rasterpipe/svg_raster/inputs/wide.svg",
+   "isPlaceholder": false,
+   "warning": null,
+   "outputs": {
+    "thumbnail_3mf": {
+     "mode": "RGB",
+     "size": [
+      240,
+      180
+     ],
+     "sha256": "be6f60cb6f2a5d4a0a552df6000ac0050d57b59335894b69ee0e5d1db080a69d"
+    },
+    "thumbnail_middle": {
+     "mode": "RGB",
+     "size": [
+      680,
+      510
+     ],
+     "sha256": "09b6bafeaa28c8cd8f27c0dd35654473655f8bc5f15cb03d930d65e5bc53e50e"
+    },
+    "thumbnail_small": {
+     "mode": "RGB",
+     "size": [
+      251,
+      188
+     ],
+     "sha256": "767d88ac1f8ad4590d12754b5cb8e4b1b43fb92c2b6adbafe02bcf5faf8229b4"
+    },
+    "plate_main": {
+     "mode": "RGB",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "b34548bbb49d8da7ed444816caebc995cd9f12a6d5f0f0e19bacef457217fc25"
+    },
+    "plate_no_light": {
+     "mode": "RGB",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "b34548bbb49d8da7ed444816caebc995cd9f12a6d5f0f0e19bacef457217fc25"
+    }
+   }
+  }
+ ],
+ "preview": [
+  {
+   "size": [
+    40,
+    30
+   ],
+   "bands": 3,
+   "seed": 30001,
+   "mask": "same",
+   "maxEdge": 1024,
+   "mode": "RGBA",
+   "outSize": [
+    40,
+    30
+   ],
+   "sha256": "5c50c4f42c83b0f2847aa225ea8866e05d0352eb26113ff7a14f89402d4d0165"
+  },
+  {
+   "size": [
+    40,
+    30
+   ],
+   "bands": 3,
+   "seed": 30002,
+   "mask": null,
+   "maxEdge": 1024,
+   "mode": "RGB",
+   "outSize": [
+    40,
+    30
+   ],
+   "sha256": "38423929533c32fb50fda4be5845544b320098aba3c70f1fe968e2affb48fe49"
+  },
+  {
+   "size": [
+    40,
+    30
+   ],
+   "bands": 4,
+   "seed": 30003,
+   "mask": "same",
+   "maxEdge": 1024,
+   "mode": "RGBA",
+   "outSize": [
+    40,
+    30
+   ],
+   "sha256": "62c3e9afe3b483228bdd0088fdb2b9837bc33e94a484373cb318dde50acdc2d7"
+  },
+  {
+   "size": [
+    40,
+    30
+   ],
+   "bands": 3,
+   "seed": 30004,
+   "mask": "wrong",
+   "maxEdge": 1024,
+   "mode": "RGB",
+   "outSize": [
+    40,
+    30
+   ],
+   "sha256": "38423929533c32fb50fda4be5845544b320098aba3c70f1fe968e2affb48fe49"
+  },
+  {
+   "size": [
+    1,
+    1
+   ],
+   "bands": 3,
+   "seed": 30005,
+   "mask": "same",
+   "maxEdge": 1024,
+   "mode": "RGBA",
+   "outSize": [
+    1,
+    1
+   ],
+   "sha256": "9a2c9bcd401ab69ff8a52a66ec004096276b34e8b5adb32b2692c75935787b67"
+  },
+  {
+   "size": [
+    300,
+    200
+   ],
+   "bands": 3,
+   "seed": 30006,
+   "mask": "same",
+   "maxEdge": 128,
+   "mode": "RGBA",
+   "outSize": [
+    128,
+    85
+   ],
+   "sha256": "86cda35fa91502f56d9447d2adb0cf2d69c224621c554bc304865e00e3b7c93f"
+  },
+  {
+   "size": [
+    200,
+    300
+   ],
+   "bands": 3,
+   "seed": 30007,
+   "mask": null,
+   "maxEdge": 128,
+   "mode": "RGB",
+   "outSize": [
+    85,
+    128
+   ],
+   "sha256": "cf1619afbcf1a3cbc1d6f398f8f2d6aa3670ad94bf46eb69fe3c27a6c6c2f096"
+  },
+  {
+   "size": [
+    257,
+    129
+   ],
+   "bands": 4,
+   "seed": 30008,
+   "mask": null,
+   "maxEdge": 128,
+   "mode": "RGBA",
+   "outSize": [
+    128,
+    64
+   ],
+   "sha256": "9460319f56ed1009ba714db05c5c14079b6da3fea76f165fc547cd667342a8e9"
+  },
+  {
+   "size": [
+    129,
+    3
+   ],
+   "bands": 3,
+   "seed": 30009,
+   "mask": "same",
+   "maxEdge": 128,
+   "mode": "RGBA",
+   "outSize": [
+    128,
+    3
+   ],
+   "sha256": "96498e4bbf090db3b68c2a5a7dfcc3d92280a4517fee491ceaed04b15980f395"
+  },
+  {
+   "size": [
+    3,
+    129
+   ],
+   "bands": 3,
+   "seed": 30010,
+   "mask": "same",
+   "maxEdge": 128,
+   "mode": "RGBA",
+   "outSize": [
+    3,
+    128
+   ],
+   "sha256": "a91812716c9b93edfc77ddfe6121400312e3aff4c7498dbfdfe600621295eb29"
+  },
+  {
+   "size": [
+    333,
+    100
+   ],
+   "bands": 3,
+   "seed": 30011,
+   "mask": "same",
+   "maxEdge": 100,
+   "mode": "RGBA",
+   "outSize": [
+    100,
+    30
+   ],
+   "sha256": "ffed393f6b2daf25638c8db633782919c6c8bc935e42346b7ffc860c89a6b668"
+  },
+  {
+   "size": [
+    100,
+    333
+   ],
+   "bands": 3,
+   "seed": 30012,
+   "mask": "same",
+   "maxEdge": 100,
+   "mode": "RGBA",
+   "outSize": [
+    30,
+    100
+   ],
+   "sha256": "951c9a84119bb45cb27fbf43203631a9bedbcf38c687b00d021afe3602700096"
+  },
+  {
+   "size": [
+    40,
+    30
+   ],
+   "bands": 3,
+   "seed": 30013,
+   "mask": "same",
+   "maxEdge": 0,
+   "mode": "RGBA",
+   "outSize": [
+    40,
+    30
+   ],
+   "sha256": "c9688b1bf8c1fb0da0ad9ccf11a2a695fb430201a85f331f7ba638cafd6a37be"
+  },
+  {
+   "size": [
+    1500,
+    1100
+   ],
+   "bands": 3,
+   "seed": 30014,
+   "mask": "same",
+   "maxEdge": 1024,
+   "mode": "RGBA",
+   "outSize": [
+    1024,
+    751
+   ],
+   "sha256": "95c6f8e1362f1dc5bdb2373f65f5ec148c8927029fba7f13edceae99a7f7ecd3"
+  }
+ ],
+ "previewNone": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "renderer": [
+  {
+   "name": "empty",
+   "area": [
+    [
+     0,
+     0
+    ],
+    [
+     256,
+     0
+    ],
+    [
+     256,
+     256
+    ],
+    [
+     0,
+     256
+    ]
+   ],
+   "meshes": [],
+   "images": [
+    {
+     "mode": "RGBA",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+    },
+    {
+     "mode": "RGBA",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+    }
+   ]
+  },
+  {
+   "name": "ring",
+   "area": [
+    [
+     0,
+     0
+    ],
+    [
+     256,
+     0
+    ],
+    [
+     256,
+     256
+    ],
+    [
+     0,
+     256
+    ]
+   ],
+   "meshes": [
+    [
+     [
+      [
+       -20,
+       -20,
+       1
+      ],
+      [
+       20,
+       -20,
+       1
+      ],
+      [
+       20,
+       20,
+       1
+      ],
+      [
+       -20,
+       20,
+       1
+      ],
+      [
+       -8,
+       -8,
+       1
+      ],
+      [
+       8,
+       -8,
+       1
+      ],
+      [
+       8,
+       8,
+       1
+      ],
+      [
+       -8,
+       8,
+       1
+      ]
+     ],
+     [
+      [
+       0,
+       1,
+       5
+      ],
+      [
+       0,
+       5,
+       4
+      ],
+      [
+       1,
+       2,
+       6
+      ],
+      [
+       1,
+       6,
+       5
+      ],
+      [
+       2,
+       3,
+       7
+      ],
+      [
+       2,
+       7,
+       6
+      ],
+      [
+       3,
+       0,
+       4
+      ],
+      [
+       3,
+       4,
+       7
+      ]
+     ],
+     [
+      10,
+      20,
+      30
+     ],
+     66051,
+     [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      128,
+      128,
+      0
+     ]
+    ]
+   ],
+   "images": [
+    {
+     "mode": "RGBA",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "ea85c3984614c09f92e0d63c4ac8360ab9cf0fcb43bde9d7517b8611ad27deb9"
+    },
+    {
+     "mode": "RGBA",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "b81e8ef0bd01f5d5e7a032a94b078c19a711ced623d85bc6654a23c8d1cd1cd2"
+    }
+   ]
+  },
+  {
+   "name": "occlusion",
+   "area": [
+    [
+     0,
+     0
+    ],
+    [
+     350,
+     0
+    ],
+    [
+     350,
+     320
+    ],
+    [
+     0,
+     320
+    ]
+   ],
+   "meshes": [
+    [
+     [
+      [
+       -30.3,
+       -10.1,
+       0
+      ],
+      [
+       25.7,
+       -3.3,
+       6
+      ],
+      [
+       2.1,
+       31.9,
+       3
+      ],
+      [
+       0,
+       0,
+       9
+      ]
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       2,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     [
+      200,
+      100,
+      50
+     ],
+     1,
+     [
+      0.6,
+      0.8,
+      0.0,
+      -0.8,
+      0.6,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      130.25,
+      121.5,
+      0.4
+     ]
+    ],
+    [
+     [
+      [
+       -20,
+       -20,
+       1
+      ],
+      [
+       20,
+       -20,
+       1
+      ],
+      [
+       20,
+       20,
+       1
+      ],
+      [
+       -20,
+       20,
+       1
+      ],
+      [
+       -8,
+       -8,
+       1
+      ],
+      [
+       8,
+       -8,
+       1
+      ],
+      [
+       8,
+       8,
+       1
+      ],
+      [
+       -8,
+       8,
+       1
+      ]
+     ],
+     [
+      [
+       0,
+       1,
+       5
+      ],
+      [
+       0,
+       5,
+       4
+      ],
+      [
+       1,
+       2,
+       6
+      ],
+      [
+       1,
+       6,
+       5
+      ],
+      [
+       2,
+       3,
+       7
+      ],
+      [
+       2,
+       7,
+       6
+      ],
+      [
+       3,
+       0,
+       4
+      ],
+      [
+       3,
+       4,
+       7
+      ]
+     ],
+     [
+      0,
+      255,
+      7
+     ],
+     16777215,
+     [
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      140,
+      130,
+      3
+     ]
+    ],
+    [
+     [
+      [
+       -20,
+       -20,
+       1
+      ],
+      [
+       20,
+       -20,
+       1
+      ],
+      [
+       20,
+       20,
+       1
+      ],
+      [
+       -20,
+       20,
+       1
+      ],
+      [
+       -8,
+       -8,
+       1
+      ],
+      [
+       8,
+       -8,
+       1
+      ],
+      [
+       8,
+       8,
+       1
+      ],
+      [
+       -8,
+       8,
+       1
+      ]
+     ],
+     [
+      [
+       0,
+       1,
+       5
+      ],
+      [
+       0,
+       5,
+       4
+      ],
+      [
+       1,
+       2,
+       6
+      ],
+      [
+       1,
+       6,
+       5
+      ],
+      [
+       2,
+       3,
+       7
+      ],
+      [
+       2,
+       7,
+       6
+      ],
+      [
+       3,
+       0,
+       4
+      ],
+      [
+       3,
+       4,
+       7
+      ]
+     ],
+     [
+      9,
+      9,
+      9
+     ],
+     7,
+     [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      340,
+      10,
+      0
+     ]
+    ]
+   ],
+   "images": [
+    {
+     "mode": "RGBA",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "cf2b424cdd4e58ccffac55f6caf5f44c6c57f5ddef253c9eb08d4506129c6181"
+    },
+    {
+     "mode": "RGBA",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "809590c90749a671871ae8a0baa4b79dc63429f72aa3c993db7a0db150ff60e7"
+    }
+   ]
+  },
+  {
+   "name": "round bed no transform",
+   "area": [
+    [
+     -50,
+     0
+    ],
+    [
+     0,
+     50
+    ],
+    [
+     50,
+     0
+    ],
+    [
+     0,
+     -50
+    ]
+   ],
+   "meshes": [
+    [
+     [
+      [
+       -30.3,
+       -10.1,
+       0
+      ],
+      [
+       25.7,
+       -3.3,
+       6
+      ],
+      [
+       2.1,
+       31.9,
+       3
+      ],
+      [
+       0,
+       0,
+       9
+      ]
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       2,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     [
+      1,
+      2,
+      3
+     ],
+     5,
+     null
+    ]
+   ],
+   "images": [
+    {
+     "mode": "RGBA",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "a24cc5e36e244f7f26bb23f3356f5748aa7be0d908d81bed4ba93cf4feb146ba"
+    },
+    {
+     "mode": "RGBA",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "758fa534a438aa785fc2a1e918bd4f2a282f2af3ba96228f88e1a5e3162fd61f"
+    }
+   ]
+  }
+ ],
+ "rendererErrors": [
+  {
+   "area": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "message": "Preview requires a finite XY printable area"
+  },
+  {
+   "area": [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "message": "Preview requires a non-empty printable area"
+  },
+  {
+   "area": [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     5,
+     5
+    ]
+   ],
+   "message": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+  }
+ ],
+ "emptyPlate": {
+  "mode": "RGBA",
+  "size": [
+   512,
+   512
+  ],
+  "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+ },
  "ops": {
   "alphaComposite": [
    {
@@ -11080,7 +12223,7 @@
    "isPlaceholder": true,
    "warning": {
     "error_type": "source_decode_error",
-    "error_message": "cannot identify image file <_io.BytesIO object at 0x10d221c10>",
+    "error_message": "cannot identify image file <_io.BytesIO object at 0x1094042c0>",
     "fallback_action": "placeholder_written"
    },
    "outputs": {
@@ -11182,7 +12325,7 @@
    "isPlaceholder": true,
    "warning": {
     "error_type": "source_decode_error",
-    "error_message": "cannot identify image file <_io.BytesIO object at 0x10d221c10>",
+    "error_message": "cannot identify image file <_io.BytesIO object at 0x1094042c0>",
     "fallback_action": "placeholder_written"
    },
    "outputs": {

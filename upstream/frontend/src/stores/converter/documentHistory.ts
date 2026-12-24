@@ -2,7 +2,7 @@ import { createStore, type StoreApi } from "zustand/vanilla";
 import { tRuntime } from "../../i18n/runtime";
 import { captureConverterDocument, equalDocumentValue, sameConverterDocument } from "./document";
 import { captureEditorRuntime, captureSourceRuntime, editorMutationPending, type EditorRuntime, type SourceRuntimeSnapshot } from "./editorRuntime";
-import { currentDocumentGesture } from "./documentGestures";
+import { currentDocumentGesture, publishOnGestureFrame } from "./documentGestures";
 import type { DocumentCommandOptions } from "./documentCommands";
 import { resolveSourceFile } from "../../utils/sourceFileOrigins";
 import { getSvgImageRotation } from "../../utils/imageRotation";
@@ -62,7 +62,7 @@ export function installConverterDocumentHistory(store: StoreApi<Store>, restore:
     const sessions = new Set(snapshots.map(item => item.editor.value.sessionId).filter(Boolean));
     const files = new Set(snapshots.flatMap(({ document: doc, editor }) => [
       ...[doc.imageFile, ...doc.batchFiles].flatMap(file => [file, resolveSourceFile(file), getSvgImageRotation(file)?.source]),
-      doc.heightmapFile, doc.modelSurfaceFile, doc.projectLutFile, doc.projectMaterialArchiveFile, editor.value.pendingEditorProject,
+      doc.cloisonneWireMapFile, doc.heightmapFile, doc.modelSurfaceFile, doc.projectLutFile, doc.projectMaterialArchiveFile, editor.value.pendingEditorProject,
     ]));
     return sessions.size > 4 || [...files].reduce((size, file) => size + (file?.size ?? 0), 0) > 256 * 1024 * 1024;
   };
@@ -90,13 +90,18 @@ export function installConverterDocumentHistory(store: StoreApi<Store>, restore:
         && last.before.editor.value.pendingEditorProject === next.editor.value.pendingEditorProject);
       if (sameConverterDocument(last.before.document, next.document) && sameEditor) {
         past.pop(); current = last.before;
-      } else current = next;
+      } else {
+        current = next;
+        // The live store still updates for every input. Only coalesce notifications
+        // for the changing endpoint of an already visible undo entry.
+        if (group === currentDocumentGesture()) return true;
+      }
     } else {
       past.push({ kind, before: current, after: next, group });
       current = next;
     }
     future = [];
-    publish();
+    return false;
   };
   const finishNavigation = () => {
     if (!navigation) return;
@@ -122,14 +127,16 @@ export function installConverterDocumentHistory(store: StoreApi<Store>, restore:
       || commit.contentRevision > (handle.confirmed?.contentRevision ?? 0));
     const settled = !next.historyBusy && !next.replacePreviewLoading
       && next.contentCommitStatus !== "pending" && next.contentCommitStatus !== "unknown";
+    let mergedGesture = false;
     if (acknowledged && settled && !next.isLoading) {
       handle.confirmed = commit;
       if (navigation) finishNavigation();
       else record("editor", next, Symbol("editor commit"));
     } else {
       const group = syncGroup ?? [...asyncGroups.keys()].at(-1);
-      if (group && (!sameConverterDocument(previous, next) || (!next.sessionId && localEditorChanged(previous, next)))) record("document", next, group);
-      else {
+      if (group && (!sameConverterDocument(previous, next) || (!next.sessionId && localEditorChanged(previous, next)))) {
+        mergedGesture = record("document", next, group);
+      } else {
         // Source decoding/catalog normalization completes the same user command,
         // but still advances save ownership if it changes persisted inputs.
         if (!sameConverterDocument(previous, next)) current.id = `converter:${++serial}`;
@@ -139,7 +146,8 @@ export function installConverterDocumentHistory(store: StoreApi<Store>, restore:
       }
     }
     if (next.isLoading && acknowledged) handle.confirmed = commit;
-    publish();
+    if (mergedGesture) publishOnGestureFrame(publish);
+    else publish();
   });
 
   const raw = store.getState();
@@ -218,6 +226,36 @@ export function installConverterDocumentHistory(store: StoreApi<Store>, restore:
     reset() {
       past = []; future = []; navigation = null; checkpoint = null; asyncGroups.clear();
       current = node(store.getState()); publish();
+    },
+    captureSnapshot() {
+      return {
+        serial,
+        past: [...past],
+        future: [...future],
+        current,
+        checkpoint,
+        navigation,
+        storeState: { ...history.getState() },
+      };
+    },
+    restoreSnapshot(snapshot: {
+      serial: number;
+      past: Entry[];
+      future: Entry[];
+      current: Node;
+      checkpoint: string | null;
+      navigation: { entry: Entry; direction: "undo" | "redo" } | null;
+      storeState: DocumentHistoryState;
+    }) {
+      serial = snapshot.serial;
+      past = [...snapshot.past];
+      future = [...snapshot.future];
+      current = snapshot.current;
+      checkpoint = snapshot.checkpoint;
+      navigation = snapshot.navigation;
+      asyncGroups.clear();
+      history.setState(snapshot.storeState);
+      publish();
     },
   };
 }

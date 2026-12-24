@@ -1,6 +1,9 @@
 ﻿import { beforeEach, describe, expect, it, vi } from "vitest";
+import "./communityTestMocks";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
+import * as communityApi from "../api/community";
+import { workshopV3Runtime } from "../workshop/v3/loader";
 import MaterialLibraryPanel from "../components/MaterialLibraryPanel";
 import {
   deleteGradientCardMaterial,
@@ -53,6 +56,53 @@ describe("MaterialLibraryPanel", () => {
       verificationTargetDirectoryName: null,
       verificationTargetCount: 0,
     });
+  });
+
+  it("remeasures the selected directory against its immutable backing pair", async () => {
+    const backing_ref = { white: { id: "w", revision: "v1" }, black: { id: "b", revision: "v2" } };
+    vi.mocked(listGradientCardMaterials).mockResolvedValue({
+      status: "ok", message: "ok", materials: [{
+        material_name: "Blue", directory_name: "blue-2", material_type: "PETG", brand: "Lab",
+        backing_ref, material_file_url: null, estimated_rgb: [1, 2, 3],
+      }],
+    });
+    const onJobOffer = vi.fn();
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({
+      verified: true,
+      installed: {
+        "lab.meter": {
+          module_id: "lab.meter", source: "registry", version: "1.0.0", entry: "index.js",
+          enabled: true, intact: true, package_sha256: "pkg", manifest_sha256: "man",
+        },
+      },
+      index: {
+        modules: [{
+          moduleId: "lab.meter",
+          versions: [{
+            version: "1.0.0", sha256: "pkg", manifestSha256: "man",
+            requiredCapabilities: ["serial", "materials"], state: "active",
+          }],
+        }],
+      },
+    })));
+    await workshopV3Runtime.activate({
+      id: "lab.meter", manifestVersion: 3, version: "1.0.0", entry: "index.js", source: "registry",
+      nativeApi: { min: "1.0.0", maxExclusive: "2.0.0" }, requiredCapabilities: ["serial", "materials"],
+    }, { moduleLoader: async () => ({ activate() {}, onJobOffer }) });
+    try {
+      render(<MaterialLibraryPanel />);
+      fireEvent.click(await screen.findByTestId("material-library-brand-group-toggle"));
+      fireEvent.click(screen.getByTestId("material-library-item"));
+      expect(screen.getByTestId("material-library-details")).toHaveTextContent("白背板 · v1 / 黑背板 · v2");
+      fireEvent.click(screen.getByRole("button", { name: "用原背板复测耗材" }));
+      await waitFor(() => expect(onJobOffer).toHaveBeenCalledWith({
+        job_id: expect.any(String), kind: "material_capture", backing_ref,
+        material: { name: "Blue", directory_name: "blue-2", brand: "Lab", material_type: "PETG" },
+      }));
+    } finally {
+      vi.unstubAllGlobals();
+      await workshopV3Runtime.dispose("lab.meter");
+    }
   });
 
   it("renders saved materials from the material library API", async () => {
@@ -634,7 +684,7 @@ describe("MaterialLibraryPanel", () => {
       directory_name: "pla-basic",
       material_name: "PLA Basic",
     });
-    vi.spyOn(window, "confirm").mockReturnValue(true);
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
 
     render(<MaterialLibraryPanel />);
 
@@ -649,12 +699,31 @@ describe("MaterialLibraryPanel", () => {
     });
 
     fireEvent.click(screen.getAllByTestId("material-library-item")[0]);
-    fireEvent.click(screen.getByRole("button", { name: /删除耗材|delete material/i }));
+    const search = screen.getByRole("searchbox");
+    const open = () => {
+      fireEvent.click(screen.getByRole("button", { name: /删除耗材|delete material/i }));
+      return within(screen.getByRole("dialog", { name: /删除耗材|delete material/i }));
+    };
+    const dialog = open();
+    fireEvent.click(dialog.getByRole("button", { name: /取消|cancel/i }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(search).toHaveFocus();
+    open();
+    fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(search).toHaveFocus();
+    expect(deleteGradientCardMaterial).not.toHaveBeenCalled();
 
+    fireEvent.click(open().getByRole("button", { name: /删除耗材|delete material/i }));
+    expect(confirmSpy).not.toHaveBeenCalled();
     await waitFor(() => {
       expect(deleteGradientCardMaterial).toHaveBeenCalledWith("pla-basic");
     });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(screen.queryByText("PLA Basic")).not.toBeInTheDocument();
+    expect(search).toHaveFocus();
+    fireEvent.change(search, { target: { value: "蓝" } });
+    expect(search).toHaveValue("蓝");
   });
 
   it("shows duplicate dates and fit error while keeping directories in details and delete confirmation", async () => {
@@ -724,7 +793,7 @@ describe("MaterialLibraryPanel", () => {
       directory_name: "Brand/PLA Basic_20260521_161941",
       material_name: "PLA Basic",
     });
-    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
 
     render(<MaterialLibraryPanel />);
 
@@ -756,10 +825,14 @@ describe("MaterialLibraryPanel", () => {
     fireEvent.click(cards[1]);
     fireEvent.click(screen.getByRole("button", { name: /删除耗材|delete material/i }));
 
+    const dialog = screen.getByRole("dialog", { name: /删除耗材|delete material/i });
+    const confirmMessage = dialog.textContent;
+    expect(confirmSpy).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole("button", { name: /删除耗材|delete material/i }));
     await waitFor(() => {
       expect(deleteGradientCardMaterial).toHaveBeenCalledWith("Brand/PLA Basic_20260521_161941");
     });
-    const confirmMessage = String(confirmSpy.mock.calls[0]?.[0] ?? "");
+
     expect(confirmMessage).toContain("PLA Basic");
     expect(confirmMessage).toContain("Brand/PLA Basic_20260521_161941");
     expect(confirmMessage).toMatch(/最近更新|Last updated/);
@@ -988,6 +1061,127 @@ describe("MaterialLibraryPanel", () => {
     });
     expect(screen.getByTestId("material-library-success")).toBeInTheDocument();
     expect(screen.getByTestId("material-library-item")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("renders real contributor once in LibraryCardIdentity without duplicating it in card meta", async () => {
+    vi.mocked(listGradientCardMaterials).mockResolvedValue({
+      status: "ok",
+      message: "Loaded 2 saved materials",
+      materials: [
+        {
+          material_name: "PLA Basic Jade White",
+          brand: "Bambu Lab",
+          material_type: "PLA",
+          directory_name: "Bambu/jade-white",
+          contributor_name: "Cat-By-Cat",
+          sync_material_id: "mat_jade",
+          sync_channel: "community",
+          usage_total: 3,
+          estimated_rgb: [240, 240, 238],
+          layer_height_mm: 0.08,
+          created_at: "2026-04-16T10:00:00Z",
+          updated_at: "2026-04-16T11:00:00Z",
+          material_file_url: "/api/files/material-json",
+          display: { color_code: "10100", contributor_name: "Cat-By-Cat" },
+        },
+        {
+          material_name: "PLA Basic Charcoal",
+          brand: "Bambu Lab",
+          material_type: "PLA",
+          directory_name: "Bambu/charcoal",
+          contributor_name: "原作者未留署名",
+          estimated_rgb: [36, 36, 38],
+          layer_height_mm: 0.08,
+          created_at: "2026-04-16T10:00:00Z",
+          updated_at: "2026-04-16T11:00:00Z",
+          material_file_url: "/api/files/material-json",
+        },
+      ],
+    });
+
+    render(<MaterialLibraryPanel />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId("material-library-brand-group")).toBeInTheDocument();
+    });
+    expandAllMaterialLibraryGroups();
+
+    const cards = await screen.findAllByTestId("material-library-item");
+    const namedCard = cards.find((card) => card.textContent?.includes("玉石白") || card.textContent?.includes("Jade White"))!;
+    expect(within(namedCard).getByTestId("library-card-contributor")).toHaveTextContent("Cat-By-Cat");
+    expect(within(namedCard).getByTestId("material-library-card-meta")).not.toHaveTextContent("Cat-By-Cat");
+    expect(within(namedCard).getByTestId("material-library-card-meta")).toHaveTextContent("#10100");
+
+    const anonCard = cards.find((card) => card !== namedCard)!;
+    expect(within(anonCard).queryByTestId("library-card-contributor")).not.toBeInTheDocument();
+  });
+
+  it("shows community activity actions on cloud-linked local material cards without nesting buttons or showing placeholders on pure local cards", async () => {
+    const ref = { resource_id: "mat_jade", revision_id: "rev_1", content_hash: "sha256:abc" };
+    vi.mocked(communityApi.fetchLocalResourceReferences).mockResolvedValue({ "Bambu/jade-white": ref });
+    vi.mocked(communityApi.fetchResourceStats).mockResolvedValue({
+      subject: null,
+      items: [{
+        resource_id: "mat_jade",
+        liked: false,
+        saved: false,
+        downloaded: false,
+        likes: 42,
+        saves: 19,
+        downloads: 128,
+        revisions: [{ revision_id: "rev_1", content_hash: "sha256:abc" }],
+      }],
+    });
+    vi.mocked(listGradientCardMaterials).mockResolvedValue({
+      status: "ok",
+      message: "Loaded 2 saved materials",
+      materials: [
+        {
+          material_name: "PLA Basic 玉石白",
+          brand: "Bambu Lab",
+          material_type: "PLA",
+          directory_name: "Bambu/jade-white",
+          contributor_name: "Cat-By-Cat",
+          estimated_rgb: [240, 240, 238],
+          layer_height_mm: 0.08,
+          created_at: "2026-04-16T10:00:00Z",
+          updated_at: "2026-04-16T11:00:00Z",
+          material_file_url: "/api/files/material-json",
+          display: { color_code: "10100", contributor_name: "Cat-By-Cat" },
+        },
+        {
+          material_name: "PLA 自测灰",
+          brand: "Bambu Lab",
+          material_type: "PLA",
+          directory_name: "Bambu/local-gray",
+          estimated_rgb: [120, 120, 120],
+          layer_height_mm: 0.08,
+          created_at: "2026-04-16T10:00:00Z",
+          updated_at: "2026-04-16T11:00:00Z",
+          material_file_url: "/api/files/material-json",
+          stage_a_params_url: "/api/files/stage-a-json",
+        },
+      ],
+    });
+
+    render(<MaterialLibraryPanel />);
+    await waitFor(() => expect(screen.getByTestId("material-library-brand-group")).toBeInTheDocument());
+    expandAllMaterialLibraryGroups();
+
+    const cards = await screen.findAllByTestId("material-library-item");
+    const linkedArticle = cards.find((card) => card.textContent?.includes("玉石白"))!.closest("article")!;
+    const localArticle = cards.find((card) => card.textContent?.includes("自测灰"))!.closest("article")!;
+
+    const likeButton = await within(linkedArticle).findByRole("button", { name: /点赞|Like/i });
+    await waitFor(() => expect(likeButton).toHaveTextContent("42"));
+    expect(within(linkedArticle).getByRole("button", { name: /收藏|Save/i })).toHaveTextContent("19");
+    expect(linkedArticle.textContent).toContain("128");
+    expect(linkedArticle.querySelector("button button")).toBeNull();
+
+    fireEvent.click(likeButton);
+    expect(screen.queryByTestId("material-library-details")).not.toBeInTheDocument();
+
+    expect(within(localArticle).queryByRole("button", { name: /点赞|Like/i })).not.toBeInTheDocument();
   });
 
 });

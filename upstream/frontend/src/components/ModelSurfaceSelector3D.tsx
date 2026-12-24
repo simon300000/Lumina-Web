@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -17,7 +18,9 @@ import { useSettingsStore } from "../stores/settingsStore";
 import type { ModelSurfaceModelRotation, ModelSurfacePlacement } from "../stores/converter";
 import { disposeMaterial, disposeObjectTree } from "../utils/threeDisposal";
 import { useThemeConfig } from "../hooks/useThemeConfig";
+import { MODEL_SURFACE_3D_TOKENS } from "../theme/uiTokens";
 import { computeFitDistance } from "./ModelViewer";
+import type { ThemeColors } from "./themeConfig";
 import {
   getModelSurfaceArtworkAssetKey,
   resolveModelSurfaceArtworkSourceDimensions,
@@ -82,40 +85,21 @@ import {
   type SurfaceTool,
   type ViewDisplayOptions,
 } from "./modelSurface/ModelSurfaceToolbar";
+import {
+  MAX_FEATURE_EDGE_TRIANGLES,
+  countGeometryTriangles,
+  createModelFeatureEdgesGeometry,
+  createObjectFeatureEdgesGroup,
+  disposeFeatureEdgesGroup,
+} from "./modelSurface/featureEdges";
 import { ModelViewNavigator } from "./modelSurface/ModelViewNavigator";
 import WikiTooltip from "./ui/WikiTooltip";
 
-export {
-  computeArtworkCoverDrawSize,
-  computeArtworkPlacementDragUpdate,
-  computeSurfaceArtworkCanvasSize,
-  computeSurfaceArtworkPreviewBudget,
-  computeSurfacePreviewOffsetMm,
-} from "./modelSurface/artworkPlacement";
-export {
-  getViewCubeCameraTransform,
-  getViewCubeCornerHitZones,
-  getViewCubeEdgeHitZones,
-  getViewCubeFaceHitZones,
-} from "./modelSurface/viewCube";
-export {
-  computeModelRotationDragDegrees,
-  ensureCameraDepthClipping,
-  findNearestRotationAxisScreenHit,
-  getReadableSurfaceCameraDirection,
-  getReadableSurfaceCameraUp,
-  getRotationGizmoRadius,
-  getRotationHitTargetTubeRadius,
-  getRotationPointerResultFromPointOrRay,
-  getSurfaceFocusRadius,
-  rotateModelPointAroundPivot,
-} from "./modelSurface/rotationMath";
+const { lighting } = MODEL_SURFACE_3D_TOKENS;
 
 interface ModelSurfaceSelector3DProps {
   file: File;
   artworkAsset?: ModelSurfaceArtworkAsset | null;
-  /** @deprecated Use an explicit source-image artworkAsset. This fallback is source-only. */
-  artworkUrl?: string | null;
   footprint?: SurfaceFootprintPayload | null;
   surfaceCandidates?: ModelSurfaceCandidate[];
   placement?: ModelSurfacePlacement;
@@ -124,6 +108,8 @@ interface ModelSurfaceSelector3DProps {
   bedGridVisible?: boolean;
   selectionReady: boolean;
   selecting: boolean;
+  planeToleranceMm?: number;
+  expectedFaceCount?: number | null;
   onSelectFace: (faceIndex: number, candidateId?: string) => void;
   onUpdatePlacement?: (updates: Partial<ModelSurfacePlacement>) => void;
   onUpdateModelRotation?: (rotation: ModelSurfaceModelRotation) => void;
@@ -135,11 +121,13 @@ interface ModelSurfaceSelector3DProps {
 type LoadedSurfaceModel =
   | {
       kind: "stl";
+      triangleCount: number;
       geometry: THREE.BufferGeometry;
       offset: THREE.Vector3;
     }
   | {
       kind: "object";
+      triangleCount: number;
       object: THREE.Group;
       offset: THREE.Vector3;
     };
@@ -213,8 +201,14 @@ interface ModelRotatePointerEvent {
   clientY?: number;
   pointerId?: number;
   faceIndex?: number;
+  object?: THREE.Object3D;
+  intersections?: Array<{
+    object?: THREE.Object3D;
+    faceIndex?: number;
+  }>;
   nativeEvent?: {
     faceIndex?: number;
+    object?: THREE.Object3D;
     point?: THREE.Vector3;
     ray?: THREE.Ray;
   };
@@ -253,6 +247,7 @@ const DEFAULT_PLACEMENT: ModelSurfacePlacement = {
   inset_mm: 0,
 };
 
+const ZERO_MODEL_OFFSET = new THREE.Vector3();
 const DEFAULT_MODEL_ROTATION: ModelRotation = { x: 0, y: 0, z: 0 };
 const DEFAULT_MODEL_RELATIVE_ROTATION_INPUT: ModelRotationDegrees = { x: 0, y: 0, z: 0 };
 const MODEL_ROTATION_DRAG_SENSITIVITY = 0.01;
@@ -261,23 +256,15 @@ const TRIANGLE_HOVER_NORMAL_BIAS_MM = 0.05;
 const STL_PREVIEW_CREASE_ANGLE_RADIANS = THREE.MathUtils.degToRad(35);
 const SURFACE_CANDIDATE_RENDER_ORDER = 20;
 const SURFACE_SELECTED_RENDER_ORDER = 30;
-export const SURFACE_OVERLAY_MATERIAL_DEPTH_FLAGS = {
-  depthTest: false,
-  depthWrite: false,
-} as const;
-export const SURFACE_ARTWORK_MATERIAL_DEPTH_FLAGS = {
-  depthTest: true,
-  depthWrite: false,
-} as const;
-export const SURFACE_MARKER_MATERIAL_DEPTH_FLAGS = {
+const SURFACE_DEPTH_FLAGS = {
   depthTest: true,
   depthWrite: false,
 } as const;
 const SURFACE_CANDIDATE_MIN_AREA_RATIO = 0.01;
 const SURFACE_CANDIDATE_PICK_LIMIT = 254;
-const SURFACE_CANDIDATE_VISUAL_INSET_RATIO = 0.9;
 const SURFACE_PICK_PLANE_TOLERANCE_MM = 1.5;
 const DEFAULT_VIEW_DISPLAY: ViewDisplayOptions = {
+  featureEdges: true,
   navigator: true,
   zoomButton: true,
   axes: true,
@@ -317,10 +304,6 @@ function isArtworkTransformTool(tool: SurfaceTool): boolean {
   return tool === "move" || tool === "rotate" || tool === "scale";
 }
 
-function shouldLockOrbitControls(_tool: SurfaceTool): boolean {
-  return false;
-}
-
 function disposeLoadedModel(model: LoadedSurfaceModel): void {
   if (model.kind === "stl") {
     model.geometry.dispose();
@@ -354,7 +337,6 @@ export function updateSurfaceMaterialColor(
     for (const ownedMaterial of materials) {
       if ("color" in ownedMaterial && ownedMaterial.color instanceof THREE.Color) {
         ownedMaterial.color.copy(color);
-        ownedMaterial.needsUpdate = true;
       }
     }
   });
@@ -382,6 +364,7 @@ export function prepareStlPreviewGeometry(geometry: THREE.BufferGeometry): THREE
 function cloneCachedStlPreviewModel(cached: CachedStlPreviewModel): LoadedSurfaceModel {
   return {
     kind: "stl",
+    triangleCount: countGeometryTriangles(cached.geometry),
     geometry: cached.geometry.clone(),
     offset: cached.offset.clone(),
   };
@@ -545,23 +528,85 @@ function filterSelectableSurfaceCandidates(
   );
 }
 
-function getPointerFaceIndex(event: ModelRotatePointerEvent): number | null {
+const OBJ_MESH_DIRECTIVES = new Set([
+  "v",
+  "vt",
+  "vn",
+  "f",
+  "o",
+  "g",
+  "usemtl",
+  "mtllib",
+  "s",
+]);
+
+/**
+ * Normalize Wavefront OBJ text before passing to Three.js OBJLoader so the
+ * frontend triangle stream stays 1:1 aligned with backend `_load_obj_preserving_face_order`:
+ * - strips leading UTF-8 BOM
+ * - joins backslash line continuations
+ * - removes inline `#` comments (which Three.js OBJLoader misparses as NaN vertices)
+ * - drops non-triangle primitive directives such as `l` (lines) and `p` (points)
+ *   that cause OBJLoader to convert/split objects into LineSegments/Points.
+ */
+export function sanitizeObjForTrianglePicking(rawText: string): string {
+  const withoutBom = rawText.replace(/^\uFEFF/, "");
+  const unwrapped = withoutBom.replace(/\\\r?\n/g, " ");
+  const lines = unwrapped.split(/\r?\n/);
+  const output: string[] = [];
+
+  for (const rawLine of lines) {
+    const hashIdx = rawLine.indexOf("#");
+    const stripped = (hashIdx >= 0 ? rawLine.slice(0, hashIdx) : rawLine).trim();
+    if (!stripped) {
+      continue;
+    }
+    const spaceIdx = stripped.search(/\s/);
+    const directive = spaceIdx >= 0 ? stripped.slice(0, spaceIdx) : stripped;
+    if (!OBJ_MESH_DIRECTIVES.has(directive)) {
+      continue;
+    }
+    output.push(stripped);
+  }
+  return output.join("\n");
+}
+
+const GLOBAL_TRIANGLE_OFFSET_KEY = "luminaGlobalTriangleOffset";
+
+export function assignObjectGlobalTriangleOffsets(root: THREE.Object3D): number {
+  let offset = 0;
+  root.traverse((child) => {
+    if (child instanceof THREE.Mesh && child.geometry instanceof THREE.BufferGeometry) {
+      child.userData[GLOBAL_TRIANGLE_OFFSET_KEY] = offset;
+      offset += countGeometryTriangles(child.geometry);
+    }
+  });
+  return offset;
+}
+
+export function getPointerFaceIndex(event: ModelRotatePointerEvent): number | null {
+  let localFaceIndex: number | null = null;
   if (typeof event.faceIndex === "number" && Number.isFinite(event.faceIndex)) {
-    return event.faceIndex;
+    localFaceIndex = event.faceIndex;
+  } else {
+    const nativeFaceIndex = event.nativeEvent?.faceIndex;
+    if (typeof nativeFaceIndex === "number" && Number.isFinite(nativeFaceIndex)) {
+      localFaceIndex = nativeFaceIndex;
+    }
   }
-  const nativeFaceIndex = event.nativeEvent?.faceIndex;
-  return typeof nativeFaceIndex === "number" && Number.isFinite(nativeFaceIndex) ? nativeFaceIndex : null;
+  if (localFaceIndex === null) {
+    return null;
+  }
+  const hitObject =
+    event.object ?? event.nativeEvent?.object ?? event.intersections?.[0]?.object;
+  const globalOffset = hitObject?.userData?.[GLOBAL_TRIANGLE_OFFSET_KEY];
+  if (typeof globalOffset === "number" && Number.isFinite(globalOffset)) {
+    return globalOffset + localFaceIndex;
+  }
+  return localFaceIndex;
 }
 
-function getPointerPoint(event: ModelRotatePointerEvent): THREE.Vector3 | null {
-  if (event.point instanceof THREE.Vector3) {
-    return event.point;
-  }
-  const nativePoint = event.nativeEvent?.point;
-  return nativePoint instanceof THREE.Vector3 ? nativePoint : null;
-}
-
-function getSurfacePointerPoint(event: SurfacePointerEvent): THREE.Vector3 | null {
+function getPointerPoint(event: SurfacePointerEvent): THREE.Vector3 | null {
   if (event.point instanceof THREE.Vector3) {
     return event.point;
   }
@@ -595,10 +640,10 @@ function getTriangleVertex(
   );
 }
 
-function createTriangleFacetHoverGeometries(
+function createTriangleFacetHoverOutline(
   geometry: THREE.BufferGeometry,
   faceIndex: number,
-): { outline: THREE.BufferGeometry } | null {
+): THREE.BufferGeometry | null {
   const a = getTriangleVertex(geometry, faceIndex, 0);
   const b = getTriangleVertex(geometry, faceIndex, 1);
   const c = getTriangleVertex(geometry, faceIndex, 2);
@@ -619,7 +664,7 @@ function createTriangleFacetHoverGeometries(
   const outline = new THREE.BufferGeometry();
   outline.setAttribute("position", new THREE.Float32BufferAttribute(outlinePositions, 3));
 
-  return { outline };
+  return outline;
 }
 
 function formatRotationTooltip(axis: RotationAxis, angleRadians: number): string {
@@ -638,70 +683,32 @@ export function getRotationTickSegmentRadii(
   };
 }
 
-export function insetRingTowardPoint(
-  ring: Numeric2[],
-  center: Numeric2,
-  ratio: number,
-): Numeric2[] {
-  const safeRatio = Number.isFinite(ratio) ? THREE.MathUtils.clamp(ratio, 0, 1) : 1;
-  return ring.map(([x, y]) => [
-    center[0] + (x - center[0]) * safeRatio,
-    center[1] + (y - center[1]) * safeRatio,
-  ] as Numeric2);
-}
-
-function getSurfaceCandidateVisualOuterRing(surface: ResolvedSurfaceFootprint): Numeric2[] {
-  return insetRingTowardPoint(
-    getSurfaceOuterRing(surface),
-    getSurfaceCenterLocal(surface),
-    SURFACE_CANDIDATE_VISUAL_INSET_RATIO,
-  );
-}
-
 function createSurfaceShape(
   surface: ResolvedSurfaceFootprint,
-  outerRing = getSurfaceOuterRing(surface),
   includeHoles = true,
 ): THREE.Shape {
   const [centerU, centerV] = getSurfaceCenterLocal(surface);
-  const shape = new THREE.Shape();
-
-  outerRing.forEach(([x, y], index) => {
-    const localX = x - centerU;
-    const localY = y - centerV;
-    if (index === 0) {
-      shape.moveTo(localX, localY);
-    } else {
-      shape.lineTo(localX, localY);
-    }
-  });
-  shape.closePath();
-
-  if (includeHoles) {
-    surface.holes.forEach((ring) => {
-      if (ring.length < 3) {
-        return;
+  const traceRing = (path: THREE.Path, ring: Numeric2[]) => {
+    ring.forEach(([x, y], index) => {
+      if (index === 0) {
+        path.moveTo(x - centerU, y - centerV);
+      } else {
+        path.lineTo(x - centerU, y - centerV);
       }
-      const hole = new THREE.Path();
-      ring.forEach(([x, y], index) => {
-        const localX = x - centerU;
-        const localY = y - centerV;
-        if (index === 0) {
-          hole.moveTo(localX, localY);
-        } else {
-          hole.lineTo(localX, localY);
-        }
-      });
-      hole.closePath();
-      shape.holes.push(hole);
     });
+    path.closePath();
+  };
+
+  const shape = new THREE.Shape();
+  traceRing(shape, getSurfaceOuterRing(surface));
+  if (includeHoles) {
+    for (const ring of surface.holes) {
+      const hole = new THREE.Path();
+      traceRing(hole, ring);
+      shape.holes.push(hole);
+    }
   }
-
   return shape;
-}
-
-export function createSurfaceHitShape(surface: ResolvedSurfaceFootprint): THREE.Shape {
-  return createSurfaceShape(surface, getSurfaceOuterRing(surface), false);
 }
 
 export function createSurfaceArtworkGeometry(surface: ResolvedSurfaceFootprint): THREE.BufferGeometry {
@@ -728,7 +735,7 @@ export function createSurfaceArtworkInteractionGeometry(
   surface: ResolvedSurfaceFootprint,
 ): THREE.BufferGeometry {
   const geometry = new THREE.ShapeGeometry(
-    createSurfaceShape(surface, getSurfaceOuterRing(surface), false),
+    createSurfaceShape(surface, false),
   );
   geometry.computeVertexNormals();
   return geometry;
@@ -776,16 +783,9 @@ function createSurfaceOutlineGeometry(surface: ResolvedSurfaceFootprint): THREE.
   return createSurfaceRingOutlineGeometry(getSurfaceOuterRing(surface), centerU, centerV);
 }
 
-function createCandidateSurfaceOutlineGeometry(surface: ResolvedSurfaceFootprint): THREE.BufferGeometry {
-  const [centerU, centerV] = getSurfaceCenterLocal(surface);
-  return createSurfaceRingOutlineGeometry(getSurfaceCandidateVisualOuterRing(surface), centerU, centerV);
-}
-
 function createSurfaceHoleOutlineGeometries(surface: ResolvedSurfaceFootprint): THREE.BufferGeometry[] {
   const [centerU, centerV] = getSurfaceCenterLocal(surface);
-  return surface.holes
-    .filter((ring) => ring.length >= 3)
-    .map((ring) => createSurfaceRingOutlineGeometry(ring, centerU, centerV));
+  return surface.holes.map((ring) => createSurfaceRingOutlineGeometry(ring, centerU, centerV));
 }
 
 function getSurfaceNormalIndicatorDimensions(surface: ResolvedSurfaceFootprint) {
@@ -800,13 +800,9 @@ function getSurfaceNormalIndicatorDimensions(surface: ResolvedSurfaceFootprint) 
   };
 }
 
-function createSurfaceNormalIndicatorGeometry(surface: ResolvedSurfaceFootprint): THREE.BufferGeometry {
-  const {
-    baseZ,
-    headLength,
-    headSpread,
-    length,
-  } = getSurfaceNormalIndicatorDimensions(surface);
+function createSurfaceNormalIndicatorGeometry({
+  baseZ, headLength, headSpread, length,
+}: ReturnType<typeof getSurfaceNormalIndicatorDimensions>): THREE.BufferGeometry {
   const tipZ = baseZ + length;
   const headBaseZ = tipZ - headLength;
   const positions = [
@@ -1086,7 +1082,7 @@ function getArtworkRotationPointerLocal(
       new THREE.Vector3(),
     );
   }
-  point ??= getSurfacePointerPoint(event);
+  point ??= getPointerPoint(event);
   return point
     ? pointToSurfaceLocal(point, surface, modelOffset, modelEuler, modelPivot)
     : null;
@@ -1142,11 +1138,16 @@ export function findSelectableCandidateFromModelPoint(
   modelOffset: THREE.Vector3,
   modelEuler: THREE.Euler,
   modelPivot = new THREE.Vector3(),
+  planeToleranceMm = SURFACE_PICK_PLANE_TOLERANCE_MM,
 ): ResolvedSurfaceCandidate | null {
   if (candidates.length === 0) {
     return null;
   }
 
+  const effectivePlaneTolerance =
+    Number.isFinite(planeToleranceMm) && planeToleranceMm > 0
+      ? planeToleranceMm
+      : SURFACE_PICK_PLANE_TOLERANCE_MM;
   const modelPoint = inverseRotateModelPointAroundPivot(worldPoint, modelPivot, modelEuler);
   let bestCandidate: ResolvedSurfaceCandidate | null = null;
   let bestScore = Number.POSITIVE_INFINITY;
@@ -1157,7 +1158,7 @@ export function findSelectableCandidateFromModelPoint(
       .sub(modelOffset)
       .sub(candidate.surface.frame.origin);
     const planeDistance = Math.abs(relative.dot(candidate.surface.frame.normal));
-    if (planeDistance > SURFACE_PICK_PLANE_TOLERANCE_MM) {
+    if (planeDistance > effectivePlaneTolerance) {
       continue;
     }
     const localPoint: Numeric2 = [
@@ -1165,6 +1166,9 @@ export function findSelectableCandidateFromModelPoint(
       relative.dot(candidate.surface.frame.vAxis),
     ];
     if (!isPointInRing(localPoint, getSurfaceOuterRing(candidate.surface))) {
+      continue;
+    }
+    if (candidate.surface.holes.some((hole) => isPointInRing(localPoint, hole))) {
       continue;
     }
     const [centerU, centerV] = getSurfaceCenterLocal(candidate.surface);
@@ -1185,6 +1189,7 @@ export function findSelectableCandidateFromPointerRay(
   modelOffset: THREE.Vector3,
   modelEuler: THREE.Euler,
   modelPivot = new THREE.Vector3(),
+  planeToleranceMm = SURFACE_PICK_PLANE_TOLERANCE_MM,
 ): ResolvedSurfaceCandidate | null {
   if (candidates.length === 0) {
     return null;
@@ -1213,6 +1218,7 @@ export function findSelectableCandidateFromPointerRay(
       modelOffset,
       modelEuler,
       modelPivot,
+      planeToleranceMm,
     );
     if (!mappedCandidate) {
       continue;
@@ -1388,14 +1394,13 @@ export function configureSurfaceArtworkTextureForPreview(texture: THREE.Texture)
 
 function useSurfaceArtworkTexture(
   artworkAsset: ModelSurfaceArtworkAsset | null | undefined,
-  surface: ResolvedSurfaceFootprint | null,
+  surface: ResolvedSurfaceFootprint,
   placement: ModelSurfacePlacement,
   budget: SurfaceArtworkPreviewBudget,
   invalidate: () => void,
   onReadyChange?: (ready: boolean) => void,
 ): THREE.Texture | null {
   const loadedArtwork = useSurfaceArtworkImage(artworkAsset, onReadyChange);
-  const image = loadedArtwork?.image ?? null;
   const artworkKey = getModelSurfaceArtworkAssetKey(artworkAsset);
   const hasArtwork = Boolean(artworkAsset);
   useEffect(() => {
@@ -1407,27 +1412,17 @@ function useSurfaceArtworkTexture(
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
 
   useEffect(() => {
-    if (!loadedArtwork || !surface) {
+    const sourceDimensions = loadedArtwork &&
+      resolveModelSurfaceArtworkSourceDimensions(loadedArtwork.asset, loadedArtwork.image);
+    if (!loadedArtwork || !sourceDimensions) {
       textureRef.current?.dispose();
       textureRef.current = null;
       canvasRef.current = null;
       setTexture(null);
       invalidate();
-      return;
-    }
-
-    const image = loadedArtwork.image;
-    const sourceDimensions = resolveModelSurfaceArtworkSourceDimensions(
-      loadedArtwork.asset,
-      image,
-    );
-    if (!sourceDimensions) {
-      textureRef.current?.dispose();
-      textureRef.current = null;
-      canvasRef.current = null;
-      setTexture(null);
-      invalidate();
-      onReadyChange?.(true);
+      if (loadedArtwork) {
+        onReadyChange?.(true);
+      }
       return;
     }
     const insetMm = placement.mode === "inset" ? Math.max(0, placement.inset_mm) : 0;
@@ -1460,7 +1455,7 @@ function useSurfaceArtworkTexture(
     nextTexture.needsUpdate = true;
     invalidate();
     onReadyChange?.(true);
-  }, [artworkKey, budget, image, invalidate, loadedArtwork, onReadyChange, placement, surface]);
+  }, [budget, invalidate, loadedArtwork, onReadyChange, placement, surface]);
 
   useEffect(() => {
     return () => {
@@ -1477,24 +1472,12 @@ function CandidateSurfacePlane({
   candidate,
   modelOffset,
   highlighted,
+  palette,
 }: {
   candidate: ResolvedSurfaceCandidate;
   modelOffset: THREE.Vector3;
   highlighted: boolean;
-}) {
-  if (!highlighted) {
-    return null;
-  }
-
-  return <CandidateSurfaceHighlight candidate={candidate} modelOffset={modelOffset} />;
-}
-
-function CandidateSurfaceHighlight({
-  candidate,
-  modelOffset,
-}: {
-  candidate: ResolvedSurfaceCandidate;
-  modelOffset: THREE.Vector3;
+  palette: ThemeColors["modelSurface"];
 }) {
   const { surface } = candidate;
   const position = useMemo(
@@ -1502,9 +1485,58 @@ function CandidateSurfaceHighlight({
     [modelOffset, surface],
   );
   const quaternion = useMemo(() => getSurfaceQuaternion(surface), [surface]);
-  const outlineGeometry = useMemo(() => createCandidateSurfaceOutlineGeometry(surface), [surface]);
-  const normalGeometry = useMemo(() => createSurfaceNormalIndicatorGeometry(surface), [surface]);
+  const fillGeometry = useMemo(
+    () => new THREE.ShapeGeometry(createSurfaceShape(surface)),
+    [surface],
+  );
+
+  useEffect(() => () => fillGeometry.dispose(), [fillGeometry]);
+
+  return (
+    <group
+      name={`model-surface-candidate-${highlighted ? "group" : "hint-group"}-${candidate.id}`}
+      position={position}
+      quaternion={quaternion}
+    >
+      <mesh
+        name={`model-surface-candidate-${highlighted ? "fill" : "hint"}-${candidate.id}`}
+        geometry={fillGeometry}
+        position={[0, 0, SURFACE_EPSILON_MM * (highlighted ? 0.6 : 0.45)]}
+        {...DISABLED_RAYCAST_PROPS}
+        renderOrder={SURFACE_CANDIDATE_RENDER_ORDER + (highlighted ? 1 : 0)}
+      >
+        <meshBasicMaterial
+          color={highlighted ? palette.hoverFill : palette.candidateHintFill}
+          transparent
+          opacity={highlighted ? 0.28 : palette.candidateHintOpacity}
+          side={THREE.DoubleSide}
+          polygonOffset
+          polygonOffsetFactor={-1}
+          polygonOffsetUnits={-1}
+          {...SURFACE_DEPTH_FLAGS}
+        />
+      </mesh>
+      {highlighted && (
+        <CandidateSurfaceOutline candidate={candidate} outlineColor={palette.hoverOutline} />
+      )}
+    </group>
+  );
+}
+
+function CandidateSurfaceOutline({
+  candidate,
+  outlineColor,
+}: {
+  candidate: ResolvedSurfaceCandidate;
+  outlineColor: string;
+}) {
+  const { surface } = candidate;
+  const outlineGeometry = useMemo(() => createSurfaceOutlineGeometry(surface), [surface]);
   const normalIndicator = useMemo(() => getSurfaceNormalIndicatorDimensions(surface), [surface]);
+  const normalGeometry = useMemo(
+    () => createSurfaceNormalIndicatorGeometry(normalIndicator),
+    [normalIndicator],
+  );
   const holeOutlineGeometries = useMemo(() => createSurfaceHoleOutlineGeometries(surface), [surface]);
 
   useEffect(() => {
@@ -1516,21 +1548,18 @@ function CandidateSurfaceHighlight({
   }, [holeOutlineGeometries, normalGeometry, outlineGeometry]);
 
   return (
-    <group
-      name={`model-surface-candidate-group-${candidate.id}`}
-      position={position}
-      quaternion={quaternion}
-    >
+    <>
       <lineSegments
         name={`model-surface-candidate-outline-${candidate.id}`}
         geometry={outlineGeometry}
+        position={[0, 0, SURFACE_EPSILON_MM]}
         renderOrder={SURFACE_CANDIDATE_RENDER_ORDER + 2}
       >
         <lineBasicMaterial
-          color="#facc15"
+          color={outlineColor}
           transparent
-          opacity={0.95}
-          {...SURFACE_MARKER_MATERIAL_DEPTH_FLAGS}
+          opacity={0.96}
+          {...SURFACE_DEPTH_FLAGS}
         />
       </lineSegments>
       <lineSegments
@@ -1539,25 +1568,25 @@ function CandidateSurfaceHighlight({
         renderOrder={SURFACE_CANDIDATE_RENDER_ORDER + 2}
       >
         <lineBasicMaterial
-          color="#facc15"
+          color={outlineColor}
           transparent
           opacity={0.95}
-          {...SURFACE_MARKER_MATERIAL_DEPTH_FLAGS}
+          {...SURFACE_DEPTH_FLAGS}
         />
       </lineSegments>
       <mesh
         name={`model-surface-candidate-normal-tip-${candidate.id}`}
         position={[0, 0, normalIndicator.baseZ + normalIndicator.length]}
-        raycast={() => undefined}
+        {...DISABLED_RAYCAST_PROPS}
         renderOrder={SURFACE_CANDIDATE_RENDER_ORDER + 2}
       >
         <circleGeometry args={[normalIndicator.tipRadius, 32]} />
         <meshBasicMaterial
-          color="#facc15"
+          color={outlineColor}
           transparent
-          opacity={0.88}
+          opacity={0.9}
           side={THREE.DoubleSide}
-          {...SURFACE_MARKER_MATERIAL_DEPTH_FLAGS}
+          {...SURFACE_DEPTH_FLAGS}
         />
       </mesh>
       {holeOutlineGeometries.map((geometry, index) => (
@@ -1565,17 +1594,18 @@ function CandidateSurfaceHighlight({
           key={`${candidate.id}-hole-${index}`}
           name={`model-surface-candidate-hole-outline-${candidate.id}-${index}`}
           geometry={geometry}
+          position={[0, 0, SURFACE_EPSILON_MM]}
           renderOrder={SURFACE_CANDIDATE_RENDER_ORDER + 2}
         >
           <lineBasicMaterial
-            color="#facc15"
+            color={outlineColor}
             transparent
-            opacity={0.78}
-            {...SURFACE_MARKER_MATERIAL_DEPTH_FLAGS}
+            opacity={0.85}
+            {...SURFACE_DEPTH_FLAGS}
           />
         </lineSegments>
       ))}
-    </group>
+    </>
   );
 }
 
@@ -1589,15 +1619,11 @@ function TriangleFacetHover({
   modelOffset: THREE.Vector3;
 }) {
   const hoverGeometry = useMemo(
-    () => createTriangleFacetHoverGeometries(geometry, faceIndex),
+    () => createTriangleFacetHoverOutline(geometry, faceIndex),
     [faceIndex, geometry],
   );
 
-  useEffect(() => {
-    return () => {
-      hoverGeometry?.outline.dispose();
-    };
-  }, [hoverGeometry]);
+  useEffect(() => () => hoverGeometry?.dispose(), [hoverGeometry]);
 
   if (!hoverGeometry) {
     return null;
@@ -1607,15 +1633,15 @@ function TriangleFacetHover({
     <group name="model-surface-triangle-hover-group" position={modelOffset}>
       <lineSegments
         name="model-surface-triangle-hover-outline"
-        geometry={hoverGeometry.outline}
-        raycast={() => undefined}
+        geometry={hoverGeometry}
+        {...DISABLED_RAYCAST_PROPS}
         renderOrder={31}
       >
         <lineBasicMaterial
           color="#facc15"
           transparent
           opacity={0.95}
-          {...SURFACE_MARKER_MATERIAL_DEPTH_FLAGS}
+          {...SURFACE_DEPTH_FLAGS}
         />
       </lineSegments>
     </group>
@@ -1700,8 +1726,8 @@ function ArtworkPlacementReadout({
         className="pointer-events-none absolute bottom-4 right-4 z-20 flex max-w-[calc(100%-32px)] flex-wrap items-center justify-end gap-x-2 gap-y-1 rounded-[22px] border border-slate-200/80 bg-slate-100/92 px-3 py-1.5 text-[11px] font-semibold text-slate-800 shadow-lg backdrop-blur-md dark:border-slate-700/80 dark:bg-slate-950/88 dark:text-slate-100"
       >
         <span>{t("model_surface_artwork_readout_offset")}</span>
-        <span className="font-mono">X {formatPlacementMm(placement.offset_x_mm)}</span>
-        <span className="font-mono">Y {formatPlacementMm(placement.offset_y_mm)}</span>
+        <span className="font-mono">{t("common_axis_x")} {formatPlacementMm(placement.offset_x_mm)}</span>
+        <span className="font-mono">{t("common_axis_y")} {formatPlacementMm(placement.offset_y_mm)}</span>
         <span>{t("model_surface_artwork_readout_rotation")}</span>
         <span className="font-mono">{formatPlacementDegrees(placement.rotation_deg)}</span>
         <span>{t("model_surface_artwork_readout_scale")}</span>
@@ -2088,6 +2114,7 @@ function ModelRotationTooltip({
   point: ScreenPoint | null;
   rotation: ModelRotation;
 }) {
+  const { t } = useI18n();
   if (!axis || !point) {
     return null;
   }
@@ -2096,7 +2123,7 @@ function ModelRotationTooltip({
       {(frame) => (
       <div
         role="status"
-        aria-label="旋转角度提示"
+        aria-label={t("model_surface_rotation_tooltip")}
         className="pointer-events-none absolute z-20 rounded-xl border border-slate-300/80 bg-slate-100/94 px-2 py-1 text-[11px] font-semibold text-slate-900 shadow-lg backdrop-blur-md dark:border-slate-600/70 dark:bg-slate-950/88 dark:text-slate-100"
         style={{ left: point.x - frame.canvasLeft + 12, top: point.y - frame.canvasTop + 12 }}
       >
@@ -2580,6 +2607,7 @@ function SurfaceArtworkPlane({
   artworkAsset,
   placement,
   activeTool,
+  palette,
   onUpdatePlacement,
   onReadyChange,
 }: {
@@ -2590,6 +2618,7 @@ function SurfaceArtworkPlane({
   artworkAsset?: ModelSurfaceArtworkAsset | null;
   placement: ModelSurfacePlacement;
   activeTool: SurfaceTool;
+  palette: ThemeColors["modelSurface"];
   onUpdatePlacement?: (updates: Partial<ModelSurfacePlacement>) => void;
   onReadyChange?: (ready: boolean) => void;
 }) {
@@ -2755,7 +2784,7 @@ function SurfaceArtworkPlane({
       if (!onUpdatePlacement || activeTool === "select" || activeTool === "modelRotate") {
         return;
       }
-      const point = getSurfacePointerPoint(event);
+      const point = getPointerPoint(event);
       if (!point) {
         return;
       }
@@ -2789,7 +2818,7 @@ function SurfaceArtworkPlane({
       if (!drag || !onUpdatePlacement) {
         return;
       }
-      const point = getSurfacePointerPoint(event);
+      const point = getPointerPoint(event);
       if (!point) {
         return;
       }
@@ -2978,6 +3007,26 @@ function SurfaceArtworkPlane({
           onFinishAxisDrag={finishArtworkRotationDrag}
         />
       ) : null}
+      {texture ? null : (
+        <mesh
+          name="model-surface-selected-fill"
+          geometry={geometry}
+          position={[0, 0, SURFACE_EPSILON_MM * 0.15]}
+          {...DISABLED_RAYCAST_PROPS}
+          renderOrder={SURFACE_SELECTED_RENDER_ORDER}
+        >
+          <meshBasicMaterial
+            color={palette.selectedFill}
+            transparent
+            opacity={palette.selectedFillOpacity}
+            side={THREE.DoubleSide}
+            polygonOffset
+            polygonOffsetFactor={-1}
+            polygonOffsetUnits={-1}
+            {...SURFACE_DEPTH_FLAGS}
+          />
+        </mesh>
+      )}
       <lineSegments
         name="model-surface-selected-outline"
         geometry={outlineGeometry}
@@ -2985,10 +3034,10 @@ function SurfaceArtworkPlane({
         renderOrder={SURFACE_SELECTED_RENDER_ORDER + 1}
       >
         <lineBasicMaterial
-          color="#0ea5e9"
+          color={palette.selectedOutline}
           transparent
           opacity={0.92}
-          {...SURFACE_MARKER_MATERIAL_DEPTH_FLAGS}
+          {...SURFACE_DEPTH_FLAGS}
         />
       </lineSegments>
       {texture && (
@@ -3030,7 +3079,7 @@ function SurfaceArtworkPlane({
               opacity={1}
               transparent
               side={THREE.DoubleSide}
-              {...SURFACE_ARTWORK_MATERIAL_DEPTH_FLAGS}
+              {...SURFACE_DEPTH_FLAGS}
               polygonOffset
               polygonOffsetFactor={-2}
             />
@@ -3044,15 +3093,16 @@ function SurfaceArtworkPlane({
 export default function ModelSurfaceSelector3D({
   file,
   artworkAsset = null,
-  artworkUrl = null,
   footprint = null,
-  surfaceCandidates = [],
+  surfaceCandidates,
   placement = DEFAULT_PLACEMENT,
   modelRotation: storedModelRotation,
   selectionId = null,
   bedGridVisible = true,
   selectionReady,
   selecting,
+  planeToleranceMm = SURFACE_PICK_PLANE_TOLERANCE_MM,
+  expectedFaceCount = null,
   onSelectFace,
   onUpdatePlacement,
   onUpdateModelRotation,
@@ -3060,14 +3110,6 @@ export default function ModelSurfaceSelector3D({
   onBedGridVisibleChange,
   onReadyChange,
 }: ModelSurfaceSelector3DProps) {
-  const resolvedArtworkAsset = artworkAsset ?? (
-    artworkUrl
-      ? {
-          kind: "source-image" as const,
-          url: artworkUrl,
-        }
-      : null
-  );
   const { t } = useI18n();
   const [model, setModel] = useState<LoadedSurfaceModel | null>(null);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
@@ -3088,6 +3130,7 @@ export default function ModelSurfaceSelector3D({
   const [reverseView, setReverseView] = useState(false);
   const [forceReselect, setForceReselect] = useState(false);
   const [surfaceSelectionMode, setSurfaceSelectionMode] = useState<SurfaceSelectionMode>("grouped");
+  const [showAllSelectableFaces, setShowAllSelectableFaces] = useState(false);
   const [viewDisplay, setViewDisplay] = useState<ViewDisplayOptions>(DEFAULT_VIEW_DISPLAY);
   const [lastRequestedView, setLastRequestedView] = useState<ViewDirection | null>(null);
   const [hoveredCandidateId, setHoveredCandidateId] = useState<string | null>(null);
@@ -3137,9 +3180,7 @@ export default function ModelSurfaceSelector3D({
   const controls = useThree((state) => state.controls);
   const invalidate = useThree((state) => state.invalidate);
   const gl = useThree((state) => state.gl as { domElement?: HTMLCanvasElement } | undefined);
-  const themeColors = useThemeConfig();
-  const modelBodyColor = themeColors.modelSurfaceBody;
-  const initialModelBodyColorRef = useRef(modelBodyColor);
+  const { modelSurface: palette, keyLightColor } = useThemeConfig();
   const defaultCameraFovRef = useRef<number | null>(null);
   const initialCameraUpRef = useRef(camera.up.clone());
   const cameraControlsRef = useRef(controls);
@@ -3193,30 +3234,79 @@ export default function ModelSurfaceSelector3D({
   }, [camera, getPerspectiveCameraFov]);
   const material = useMemo(
     () =>
-      new THREE.MeshBasicMaterial({
-        color: initialModelBodyColorRef.current,
-        transparent: false,
-        opacity: 1,
-        depthTest: true,
-        depthWrite: true,
+      new THREE.MeshStandardMaterial({
+        ...MODEL_SURFACE_3D_TOKENS.material,
         side: THREE.DoubleSide,
-        toneMapped: false,
+        polygonOffset: true,
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 1,
       }),
     [],
   );
+  const featureEdgeMaterial = useMemo(
+    () =>
+      new THREE.LineBasicMaterial({
+        transparent: true,
+        depthWrite: false,
+      }),
+    [],
+  );
+  useLayoutEffect(() => {
+    material.color.set(palette.body);
+    featureEdgeMaterial.color.set(palette.edge);
+    featureEdgeMaterial.opacity = palette.edgeOpacity;
+    if (model?.kind === "object") {
+      updateSurfaceMaterialColor(model.object, material.color);
+    }
+    invalidate();
+  }, [featureEdgeMaterial, invalidate, material, model, palette]);
+
+  useEffect(() => () => {
+    material.dispose();
+    featureEdgeMaterial.dispose();
+  }, [material, featureEdgeMaterial]);
+
+  const modelTriangleCount = model?.triangleCount ?? 0;
+  const featureEdgesAutoDisabled =
+    viewDisplay.featureEdges && modelTriangleCount > MAX_FEATURE_EDGE_TRIANGLES;
+  const toolbarDisplay = useMemo(
+    () =>
+      featureEdgesAutoDisabled
+        ? { ...viewDisplay, featureEdges: false }
+        : viewDisplay,
+    [featureEdgesAutoDisabled, viewDisplay],
+  );
+
+  const stlFeatureEdgesGeometry = useMemo(
+    () =>
+      viewDisplay.featureEdges && model?.kind === "stl"
+        ? createModelFeatureEdgesGeometry(model.geometry)
+        : null,
+    [model, viewDisplay.featureEdges],
+  );
+  useEffect(() => () => {
+    stlFeatureEdgesGeometry?.dispose();
+  }, [stlFeatureEdgesGeometry]);
+
+  const objectFeatureEdgesGroup = useMemo(
+    () =>
+      viewDisplay.featureEdges && model?.kind === "object"
+        ? createObjectFeatureEdgesGroup(model.object, featureEdgeMaterial, model.triangleCount)
+        : null,
+    [featureEdgeMaterial, model, viewDisplay.featureEdges],
+  );
+  useEffect(() => () => {
+    disposeFeatureEdgesGroup(objectFeatureEdgesGroup);
+  }, [objectFeatureEdgesGroup]);
   const resolvedSurface = useMemo(
     () => resolveSurfaceFootprint(footprint),
     [footprint],
   );
-  const resolvedCandidates = useMemo(
-    () => resolveSurfaceCandidates(surfaceCandidates),
+  const selectableCandidates = useMemo(
+    () => filterSelectableSurfaceCandidates(resolveSurfaceCandidates(surfaceCandidates)),
     [surfaceCandidates],
   );
-  const selectableCandidates = useMemo(
-    () => filterSelectableSurfaceCandidates(resolvedCandidates),
-    [resolvedCandidates],
-  );
-  const modelOffset = model?.offset ?? new THREE.Vector3();
+  const modelOffset = model?.offset ?? ZERO_MODEL_OFFSET;
   const modelBounds = useMemo(() => getModelBounds(model), [model]);
   const modelEuler = useMemo(() => toModelEuler(modelRotation), [modelRotation]);
   const modelRotationTuple = useMemo(
@@ -3238,7 +3328,7 @@ export default function ModelSurfaceSelector3D({
   );
   const canFocusSurface = Boolean(resolvedSurface);
   const canTransform = Boolean(
-    resolvedSurface && resolvedArtworkAsset && onUpdatePlacement && !forceReselect,
+    resolvedSurface && artworkAsset && onUpdatePlacement && !forceReselect,
   );
   const showSurfaceCandidates = activeTool === "select" && (!resolvedSurface || forceReselect);
   const artworkVisible = Boolean(resolvedSurface && !forceReselect);
@@ -3259,6 +3349,10 @@ export default function ModelSurfaceSelector3D({
         : null,
     [hoveredCandidateId, selectableCandidates, showGroupedSurfaceCandidates],
   );
+
+  const visibleCandidates = showGroupedSurfaceCandidates && showAllSelectableFaces
+    ? selectableCandidates
+    : hoveredCandidate ? [hoveredCandidate] : [];
 
   useEffect(() => {
     if (storedModelRotation) {
@@ -3416,8 +3510,7 @@ export default function ModelSurfaceSelector3D({
       (typeof document !== "undefined" ? document.querySelector("canvas") : null);
     if (
       !canvas ||
-      !showSurfaceCandidates ||
-      surfaceSelectionMode !== "grouped" ||
+      !showGroupedSurfaceCandidates ||
       selectableCandidates.length === 0 ||
       selecting
     ) {
@@ -3449,6 +3542,7 @@ export default function ModelSurfaceSelector3D({
         modelOffset,
         modelEuler,
         modelPivot,
+        planeToleranceMm,
       );
     };
 
@@ -3500,10 +3594,10 @@ export default function ModelSurfaceSelector3D({
     modelEuler,
     modelOffset,
     modelPivot,
+    planeToleranceMm,
     selectableCandidates,
     selecting,
-    showSurfaceCandidates,
-    surfaceSelectionMode,
+    showGroupedSurfaceCandidates,
   ]);
 
   const handleChangeRotationAxis = useCallback(
@@ -3680,32 +3774,10 @@ export default function ModelSurfaceSelector3D({
   }, [invalidate, setOrbitControlsEnabled]);
 
   useEffect(() => {
-    material.color.set(modelBodyColor);
-    material.needsUpdate = true;
-    if (model?.kind === "object") {
-      updateSurfaceMaterialColor(model.object, material.color);
-    }
-    invalidate();
-  }, [invalidate, material, model, modelBodyColor]);
-
-  useEffect(() => {
-    return () => {
-      material.dispose();
-    };
-  }, [material]);
-
-  useEffect(() => {
-    if (hoveredCandidateId === null) {
-      return;
-    }
-    if (
-      !showSurfaceCandidates ||
-      !showGroupedSurfaceCandidates ||
-      !selectableCandidates.some((candidate) => candidate.id === hoveredCandidateId)
-    ) {
+    if (hoveredCandidateId !== null && !hoveredCandidate) {
       setHoveredCandidateId(null);
     }
-  }, [hoveredCandidateId, selectableCandidates, showGroupedSurfaceCandidates, showSurfaceCandidates]);
+  }, [hoveredCandidate, hoveredCandidateId]);
 
   useEffect(() => {
     if (hoveredTriangleFaceIndex === null) {
@@ -3717,6 +3789,15 @@ export default function ModelSurfaceSelector3D({
   }, [hoveredTriangleFaceIndex, model, showSurfaceCandidates, surfaceSelectionMode]);
 
   useEffect(() => {
+    if (!model) {
+      return undefined;
+    }
+    return () => {
+      disposeLoadedModel(model);
+    };
+  }, [model]);
+
+  useEffect(() => {
     let canceled = false;
     const lowerName = file.name.toLowerCase();
     const handleLoaded = (nextModel: LoadedSurfaceModel) => {
@@ -3724,12 +3805,7 @@ export default function ModelSurfaceSelector3D({
         disposeLoadedModel(nextModel);
         return;
       }
-      setModel((previous) => {
-        if (previous) {
-          disposeLoadedModel(previous);
-        }
-        return nextModel;
-      });
+      setModel(nextModel);
       setLoadState("ready");
       invalidate();
     };
@@ -3743,24 +3819,24 @@ export default function ModelSurfaceSelector3D({
     setFocusedRotationAxis(null);
     setRotationTooltipPoint(null);
     setSurfaceSelectionMode("grouped");
+    setShowAllSelectableFaces(false);
+    setHoveredCandidateId(null);
     setHoveredTriangleFaceIndex(null);
     modelRotateReturnForceReselectRef.current = false;
-    setModel((previous) => {
-      if (previous) {
-        disposeLoadedModel(previous);
-      }
-      return null;
-    });
+    setModel(null);
 
     async function loadFile(): Promise<void> {
       try {
         if (lowerName.endsWith(".obj")) {
           const text = await file.text();
-          const root = new OBJLoader().parse(text);
+          const sanitizedText = sanitizeObjForTrianglePicking(text);
+          const root = new OBJLoader().parse(sanitizedText);
+          const triangleCount = assignObjectGlobalTriangleOffsets(root);
           applySurfaceMaterial(root, material);
           const centered = centerModel(root);
           handleLoaded({
             kind: "object",
+            triangleCount,
             object: centered.group,
             offset: centered.offset,
           });
@@ -3781,12 +3857,6 @@ export default function ModelSurfaceSelector3D({
 
     return () => {
       canceled = true;
-      setModel((previous) => {
-        if (previous) {
-          disposeLoadedModel(previous);
-        }
-        return null;
-      });
     };
   }, [file, invalidate, material]);
 
@@ -3817,12 +3887,7 @@ export default function ModelSurfaceSelector3D({
   }, [commitModelRotation, invalidate, modelRotation, resolvedSurface, surfaceSelectionKey]);
 
   useEffect(() => {
-    if (shouldLockOrbitControls(activeTool)) {
-      setOrbitControlsEnabled(false);
-      return () => setOrbitControlsEnabled(true);
-    }
     setOrbitControlsEnabled(true);
-    return undefined;
   }, [activeTool, setOrbitControlsEnabled]);
 
   useEffect(() => {
@@ -3860,26 +3925,32 @@ export default function ModelSurfaceSelector3D({
     invalidate();
   }, [camera, invalidate, model, restoreDefaultCameraFov]);
 
+  const isFaceIndexAligned =
+    !model ||
+    !isFiniteNumber(expectedFaceCount) ||
+    expectedFaceCount <= 0 ||
+    modelTriangleCount === expectedFaceCount;
+
+  const candidateAtPointer = useCallback((event: ModelRotatePointerEvent) => {
+    const point = getPointerPoint(event);
+    return point && selectableCandidates.length > 0
+      ? findSelectableCandidateFromModelPoint(
+          point, selectableCandidates, modelOffset, modelEuler, modelPivot, planeToleranceMm,
+        )
+      : null;
+  }, [modelEuler, modelOffset, modelPivot, planeToleranceMm, selectableCandidates]);
+
   const handleSelectPointerDown = useCallback(
     (event: ModelRotatePointerEvent) => {
       if (!showSurfaceCandidates || selecting) {
         return;
       }
 
-      if (surfaceSelectionMode === "grouped" && selectableCandidates.length > 0) {
-        const point = getPointerPoint(event);
-        if (point) {
-          const candidate = findSelectableCandidateFromModelPoint(
-            point,
-            selectableCandidates,
-            modelOffset,
-            modelEuler,
-            modelPivot,
-          );
-          if (candidate) {
-            event.stopPropagation();
-            handleSelectCandidate(candidate.faceIndex, candidate.id);
-          }
+      if (!isFaceIndexAligned || (surfaceSelectionMode === "grouped" && selectableCandidates.length > 0)) {
+        const candidate = candidateAtPointer(event);
+        if (candidate) {
+          event.stopPropagation();
+          handleSelectCandidate(candidate.faceIndex, candidate.id);
         }
         return;
       }
@@ -3894,9 +3965,8 @@ export default function ModelSurfaceSelector3D({
     },
     [
       handleSelectCandidate,
-      modelEuler,
-      modelOffset,
-      modelPivot,
+      isFaceIndexAligned,
+      candidateAtPointer,
       onSelectFace,
       selectableCandidates,
       selecting,
@@ -3920,17 +3990,7 @@ export default function ModelSurfaceSelector3D({
       }
 
       if (surfaceSelectionMode === "grouped") {
-        const point = getPointerPoint(event);
-        const candidate =
-          point && selectableCandidates.length > 0
-            ? findSelectableCandidateFromModelPoint(
-                point,
-                selectableCandidates,
-                modelOffset,
-                modelEuler,
-                modelPivot,
-              )
-            : null;
+        const candidate = candidateAtPointer(event);
         const nextCandidateId = candidate?.id ?? null;
         if (nextCandidateId !== hoveredCandidateId) {
           setHoveredCandidateId(nextCandidateId);
@@ -3946,11 +4006,7 @@ export default function ModelSurfaceSelector3D({
         return;
       }
 
-      if (model?.kind !== "stl") {
-        return;
-      }
-
-      const faceIndex = getPointerFaceIndex(event);
+      const faceIndex = model?.kind === "stl" && isFaceIndexAligned ? getPointerFaceIndex(event) : null;
       if (faceIndex === null) {
         if (hoveredTriangleFaceIndex !== null) {
           setHoveredTriangleFaceIndex(null);
@@ -3967,11 +4023,9 @@ export default function ModelSurfaceSelector3D({
       hoveredCandidateId,
       hoveredTriangleFaceIndex,
       invalidate,
+      isFaceIndexAligned,
       model,
-      modelEuler,
-      modelOffset,
-      modelPivot,
-      selectableCandidates,
+      candidateAtPointer,
       selecting,
       showSurfaceCandidates,
       surfaceSelectionMode,
@@ -4296,7 +4350,7 @@ export default function ModelSurfaceSelector3D({
     if (loadState === "loading") {
       return (
         <Html center>
-          <div className="rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
+          <div className="rounded-xl border border-slate-200 bg-[var(--viewer-loading-surface)] px-3 py-2 text-xs font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:text-slate-200">
             {t("model_surface_viewer_loading")}
           </div>
         </Html>
@@ -4361,6 +4415,22 @@ export default function ModelSurfaceSelector3D({
 
   return (
     <group>
+      <hemisphereLight
+        name="model-surface-hemi-light"
+        args={[palette.hemiSky, palette.hemiGround, lighting.hemisphereIntensity]}
+      />
+      <directionalLight
+        name="model-surface-key-light"
+        position={[...lighting.keyPosition]}
+        intensity={lighting.keyIntensity}
+        color={keyLightColor}
+      />
+      <directionalLight
+        name="model-surface-fill-light"
+        position={[...lighting.fillPosition]}
+        intensity={lighting.fillIntensity}
+        color={keyLightColor}
+      />
       <ModelSurfaceToolbar
         activeTool={activeTool}
         selectionReady={selectionReady}
@@ -4370,14 +4440,16 @@ export default function ModelSurfaceSelector3D({
         selecting={selecting}
         candidateCount={showSurfaceCandidates ? selectableCandidates.length : 0}
         selectionMode={surfaceSelectionMode}
+        showAllSelectableFaces={showAllSelectableFaces}
         placement={placement}
-        display={viewDisplay}
+        display={toolbarDisplay}
         contextualPanel={contextualRotationPanel}
         onSetTool={handleSetTool}
         onFitArtwork={onFitArtwork}
         onUpdatePlacement={onUpdatePlacement}
         onFlipView={handleFlipView}
         onSelectionModeChange={handleSelectionModeChange}
+        onToggleShowAllSelectableFaces={() => setShowAllSelectableFaces((current) => !current)}
         onToggleDisplay={handleToggleDisplay}
         onView={handleViewCommand}
         onFitView={() => fitModelView()}
@@ -4394,6 +4466,18 @@ export default function ModelSurfaceSelector3D({
         <ArtworkPlacementReadout placement={placement} />
       ) : null}
       <CandidateSurfaceHoverReadout candidate={hoveredCandidate} />
+      {featureEdgesAutoDisabled ? (
+        <CanvasOverlayHtml>
+          <div
+            role="status"
+            data-tone="warning"
+            data-testid="feature-edges-auto-disabled-notice"
+            className="status-banner pointer-events-none fixed bottom-4 left-4 z-20 rounded-lg px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] shadow-sm backdrop-blur-sm"
+          >
+            {t("model_surface_edges_disabled_high_poly")}
+          </div>
+        </CanvasOverlayHtml>
+      ) : null}
       {activeTool === "modelRotate" ? (
         <ModelRotationTooltip
           axis={activeRotationAxis ?? hoveredRotationAxis}
@@ -4447,6 +4531,23 @@ export default function ModelSurfaceSelector3D({
             onPointerLeave={activeTool === "modelRotate" ? undefined : handleModelPointerLeave}
           />
         )}
+        {model.kind === "stl" && stlFeatureEdgesGeometry ? (
+          <lineSegments
+            name="model-surface-feature-edges"
+            geometry={stlFeatureEdgesGeometry}
+            material={featureEdgeMaterial}
+            position={model.offset}
+            {...DISABLED_RAYCAST_PROPS}
+            renderOrder={2}
+          />
+        ) : null}
+        {objectFeatureEdgesGroup ? (
+          <primitive
+            name="model-surface-feature-edges"
+            object={objectFeatureEdgesGroup}
+            {...DISABLED_RAYCAST_PROPS}
+          />
+        ) : null}
         {showTriangleFacetHover && model.kind === "stl" ? (
           <TriangleFacetHover
             geometry={model.geometry}
@@ -4454,25 +4555,25 @@ export default function ModelSurfaceSelector3D({
             modelOffset={modelOffset}
           />
         ) : null}
-        {showGroupedSurfaceCandidates
-          ? selectableCandidates.map((candidate) => (
-              <CandidateSurfacePlane
-                key={candidate.id}
-                candidate={candidate}
-                modelOffset={modelOffset}
-                highlighted={hoveredCandidateId === candidate.id}
-              />
-            ))
-          : null}
+        {visibleCandidates.map((candidate) => (
+          <CandidateSurfacePlane
+            key={candidate.id}
+            candidate={candidate}
+            modelOffset={modelOffset}
+            highlighted={candidate === hoveredCandidate}
+            palette={palette}
+          />
+        ))}
         {resolvedSurface && !forceReselect ? (
           <SurfaceArtworkPlane
             surface={resolvedSurface}
             modelOffset={modelOffset}
             modelEuler={modelEuler}
             modelPivot={modelPivot}
-            artworkAsset={resolvedArtworkAsset}
+            artworkAsset={artworkAsset}
             placement={placement}
             activeTool={activeTool}
+            palette={palette}
             onUpdatePlacement={onUpdatePlacement}
             onReadyChange={setArtworkReady}
           />

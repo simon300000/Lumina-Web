@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 from importlib.machinery import EXTENSION_SUFFIXES
+import importlib.metadata
 import json
 from pathlib import Path
 import shutil
@@ -13,12 +14,8 @@ import sys
 import pytest
 
 
-pytestmark = pytest.mark.skipif(
-    sys.version_info < (3, 12),
-    reason="FatCat's native dependency requires Python 3.12 or newer",
-)
 
-
+@pytest.mark.slow
 @pytest.mark.parametrize("directory_name", ["ascii", "临时"], ids=["ascii", "chinese"])
 def test_metadata_resources_load_from_relocated_extension(
     tmp_path: Path, directory_name: str,
@@ -35,6 +32,10 @@ def test_metadata_resources_load_from_relocated_extension(
         module_path.parent / "fatcat_metadata_data",
         extension_dir / "fatcat_metadata_data",
     )
+    # The Windows wheel vendors its C++ runtime DLL beside the extension.
+    for record in importlib.metadata.files("fatcat-metadata") or ():
+        if record.suffix.lower() == ".dll" and len(record.parts) == 1:
+            shutil.copy2(module_path.parent / record.name, extension_dir / record.name)
 
     child = subprocess.run(
         [

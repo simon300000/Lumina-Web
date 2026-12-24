@@ -18,6 +18,9 @@ import { compareCodePoints } from "./python_support";
 
 type Bytes = Uint8Array<ArrayBuffer>;
 
+/** The list of a project's materials. `load()` reads it at once, because names are resolved without waiting. */
+export const PROJECT_MATERIALS_INDEX = "project_materials_index.json";
+
 class FileNode {
   constructor(
     readonly data: Blob | Bytes,
@@ -74,6 +77,15 @@ function nextTime(): number {
   return lastTime;
 }
 
+async function readBlob(blob: Blob, path: string): Promise<Bytes> {
+  try {
+    return new Uint8Array(await blob.arrayBuffer());
+  } catch (error) {
+    // A failed disk read is an `OSError` upstream.
+    throw new OSError(`Cannot read ${path}`, { cause: error });
+  }
+}
+
 export class MaterialTree {
   private readonly top = new DirectoryNode();
   /** The saved files, as they were when the tree was loaded or last committed. */
@@ -84,7 +96,8 @@ export class MaterialTree {
     const tree = new MaterialTree();
     const { files, directoryTimes } = await readUserDirectory(directory);
     for (const file of files) {
-      const node = new FileNode(file.blob, file.mtime);
+      const data = baseName(file.path) === PROJECT_MATERIALS_INDEX ? await readBlob(file.blob, file.path) : file.blob;
+      const node = new FileNode(data, file.mtime);
       tree.makeDirectories(parentPath(file.path)).children.set(baseName(file.path), node);
       tree.saved.set(file.path, node);
     }
@@ -157,13 +170,14 @@ export class MaterialTree {
 
   async read(path: string): Promise<Bytes> {
     const { data } = this.file(path);
-    if (!(data instanceof Blob)) return data;
-    try {
-      return new Uint8Array(await data.arrayBuffer());
-    } catch (error) {
-      // A failed disk read is an `OSError` upstream.
-      throw new OSError(`Cannot read ${path}`, { cause: error });
-    }
+    return data instanceof Blob ? readBlob(data, path) : data;
+  }
+
+  /** The contents of a file that is already in memory: a new file, or `PROJECT_MATERIALS_INDEX`. */
+  readLoaded(path: string): Bytes {
+    const { data } = this.file(path);
+    if (data instanceof Blob) throw new OSError(`${path} is not in memory`);
+    return data;
   }
 
   write(path: string, data: string | Bytes, mtime = nextTime()): void {

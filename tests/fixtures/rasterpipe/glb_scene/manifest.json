@@ -1,15 +1,15 @@
 {
  "generator": "gen_rasterpipe_glb_scene.py",
- "source": "Upstream ec3df716 results for synthetic input (formulas and a fixed seed)",
+ "source": "Upstream e31d78c8 results for synthetic input (formulas and a fixed seed)",
  "license": "AGPL-3.0-only",
  "files": {
   "arrays.npz": {
-   "bytes": 423410,
-   "sha256": "7978d7fef38ea045da56aef40e0c949ead75a4b982cab8d52849201445ddd69f"
+   "bytes": 480251,
+   "sha256": "4877505b24bc5fd0c3a4b20a8a112925d578898d25b9acfd87b954a4f2946499"
   },
   "cases.json": {
-   "bytes": 316854,
-   "sha256": "1431dfea07fb9e7e9ba1640e9ede32878a4c74e0cd8da33404b8fe01e6d1c8e3"
+   "bytes": 301101,
+   "sha256": "ed289e45563c0e921ad7e91094cc47cbc1f7792f0922f5ff95550887f7f4e585"
   }
  }
 }

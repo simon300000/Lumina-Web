@@ -21,8 +21,9 @@ import {
   linearToSrgbUint8, predictMaterialRecipeSrgb, rgbToLab, srgbToLinear,
 } from "../src/core/material_color_solver";
 import {
-  buildMaterialPreviewColors, buildMaterialSlotNames, inferMaterialArchiveBaseChannelIdx, loadMaterialParams,
-  loadMultipleMaterials, validateStageASolverParameters,
+  buildMaterialPreviewColors, buildMaterialSlotNames, captureLockedMaterialRevisions, inferMaterialArchiveBaseChannelIdx,
+  loadMaterialParams, loadMultipleMaterials, materialOutputNames, validateStageASolverParameters,
+  verifyLockedMaterialRevisions, withIndependentBacking,
 } from "../src/core/material_lut_synthesis";
 import { nativeOpenCV } from "../src/core/native_reference";
 import { changeUserFiles } from "../src/engine/user_files";
@@ -73,6 +74,7 @@ function paramsJson(p: MaterialParams): unknown {
     name: p.name, directory_name: p.directory_name, E: [...p.E], k: [...p.k], C0_white: [...p.C0_white],
     estimated_rgb: [...p.estimated_rgb],
     estimated_rgb_dtype: p.estimated_rgb instanceof Uint8Array ? "uint8" : "?", material_type: p.material_type,
+    backing_only: p.backing_only, material_id: p.material_id, revision_id: p.revision_id, content_hash: p.content_hash,
   };
 }
 
@@ -206,6 +208,18 @@ describe("material_lut_synthesis", () => {
     const loaded = await loadMultipleMaterials(["PLA White", "PLA Red", "Brand/PLA Blue"]);
     expect(buildMaterialSlotNames(loaded)).toEqual(Y.slot_names);
     expect(buildMaterialPreviewColors(loaded)).toEqual(Y.preview_colors);
+  });
+
+  it("slot order, independent backing and locked revisions", async () => {
+    const { output_names: names, backing_only: backings, locked, verify } = Y.slots;
+    for (const [selected, backing, value] of names) expect(materialOutputNames(selected, backing)).toEqual(value);
+    const palette = await loadMultipleMaterials(["PLA White", "PLA Red", "custom params"]);
+    for (const [backing, flags] of backings) {
+      expect(withIndependentBacking(palette, backing).map((material) => material.backing_only)).toEqual(flags);
+    }
+    expect(palette.some((material) => material.backing_only)).toBe(false);
+    expect(captureLockedMaterialRevisions(palette)).toEqual(locked);
+    for (const c of verify) expect(verifyLockedMaterialRevisions(c.locked, palette)).toBe(c.expected);
   });
 
   it("infer_material_archive_base_channel_idx", async () => {

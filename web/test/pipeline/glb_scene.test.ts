@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// S11 (s11_glb_preview.ts) against upstream's run(), as a standard installation without rasterio runs it
-// (the Shapely v1 kernel): the scene, and the GLB.
+// S11 (s11_glb_preview.ts) against upstream's run() with its default (v2) mesh kernel: the scene, and the GLB.
 //
 // Everything is level E: the geometry names and their order, node names, vertices (float64 bytes, so also
 // the sign of zero), faces, metadata, the visual (face colours, or the name and base colour of the PBR
 // material), color_contours (order of colours, contours and points, and every coordinate), whether a GLB
 // is exported, the warnings with their fields, in order, and every byte of the GLB, which is written with
-// the index-buffer sorting (buffer_postprocessor). The kernel warnings come once per process, in the first
-// case. The sorting is also compared on its own with synthetic blocks and trees.
+// the index-buffer sorting (buffer_postprocessor). The sorting is also compared on its own with synthetic
+// blocks and trees.
 // glb_path is a storage path; glb_filename is the name of upstream's file, which has the time in it.
 // Reference data: tools/oracle/gen_rasterpipe_glb_scene.py (macOS arm64). It must not be changed to make a
 // test pass.
@@ -16,7 +15,8 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { type LogLevel, setLogSink } from "../../src/api/structured_logging.ts";
 import {
-  type GlbPreviewContext, buildColorExtrudedMesh, buildGlbPreviewScene, generateSegmentedGlb, run,
+  type GlbPreviewContext, buildColorExtrudedMesh, buildColorExtrudedMeshShapelyV1, buildGlbPreviewScene,
+  generateSegmentedGlb, run,
   sortTriangleIndexBuffersForGzip,
 } from "../../src/core/pipeline/s11_glb_preview.ts";
 import { readFileBytes, writeFile } from "../../src/engine/storage.ts";
@@ -25,6 +25,7 @@ import { type PBRMaterial, TextureVisuals, Trimesh } from "../../src/lib/trimesh
 import { checkWatertight, meshVolume } from "../../src/lib/trimesh_ops.ts";
 import { initEarcut } from "../../src/wasm/earcut.ts";
 import { initGeos } from "../../src/wasm/geos.ts";
+import { initManifold } from "../../src/wasm/manifold.ts";
 import { loadOpenCV } from "../../src/wasm/opencv.ts";
 
 const root = new URL("../../../tests/fixtures/rasterpipe/glb_scene/", import.meta.url);
@@ -37,7 +38,7 @@ const numbers = (values: ArrayLike<number | bigint>): number[] => Array.from(val
 
 let warnings: Record<string, unknown>[] = [];
 beforeAll(async () => {
-  await Promise.all([initGeos(), initEarcut()]);
+  await Promise.all([initGeos(), initEarcut(), initManifold()]);
   setLogSink((text: string, level: LogLevel) => {
     const { timestamp, level: _, module, event, ...fields } = JSON.parse(text);
     if (level === "WARNING" && module === "lumina.core.pipeline.s11_glb_preview") {
@@ -106,25 +107,50 @@ describe("S11 scene", () => {
   });
 });
 
-// The meshes of kernels.json (tools/oracle/gen_rasterpipe_glb.py), for the rules in glb_helpers.test.ts:
-// "fallback" is what a standard installation does. Vertices, faces and face colours are E here, stricter
-// than those rules; the closed state is E and the volume is within 1e-12, relative (another order of sums).
+// Upstream e31d78c8: `backing_mesh = backing_part if backing_part is not None else _build_backing_plate_mesh(...)`.
+test("a batch preview shows the backing of S08 instead of a plate", async () => {
+  const c = reference.cases.find((item: any) => item.outline && item.exported);
+  const plain = (await buildGlbPreviewScene(context(c), cv))!.scene;
+  const backing = new Trimesh(
+    Float64Array.of(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1), Uint32Array.of(0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3), {},
+  );
+  const ctx = { ...context(c), preview_backing_mesh: backing };
+  const { scene } = (await buildGlbPreviewScene(ctx, cv))!;
+  expect([...scene.geometry.keys()]).toEqual([...plain.geometry.keys()]);
+  const name = scene.nodes.get("backing_plate")!;
+  for (const [key, mesh] of scene.geometry) {
+    expect(numbers(mesh.vertices), key).toEqual(numbers((key === name ? backing : plain.geometry.get(key)!).vertices));
+  }
+  // Only batch previews use it.
+  const single = (await buildGlbPreviewScene({ ...ctx, batch_preview: false }, cv))!.scene;
+  expect(numbers(single.geometry.get(name)!.vertices)).toEqual(numbers(plain.geometry.get(name)!.vertices));
+});
+
+// The meshes of kernels.json (tools/oracle/gen_rasterpipe_glb.py). "default" is the v2 kernel; "v1" and "fallback" (v2
+// cannot be imported) are the Shapely v1 kernel, which a failure of v2 selects (glb_kernel_fallback.test.ts). Vertices,
+// faces and face colours are E; the closed state is E and the volume is within 1e-12, relative (another order of sums).
 describe("kernel meshes", () => {
   const glbRoot = new URL("../../../tests/fixtures/rasterpipe/glb/", import.meta.url);
   const kernels = JSON.parse(readFileSync(new URL("kernels.json", glbRoot), "utf8"));
   const glbArrays = loadNpz(new Uint8Array(readFileSync(new URL("arrays.npz", glbRoot))));
-  const fallback = kernels.runs.find((r: any) => r.setting === "fallback");
-  const v1 = kernels.runs.find((r: any) => r.setting === "v1");
-  test("v1 and the fallback have the same reference meshes", () => {
-    expect(fallback.meshes.map((m: any) => m.mesh)).toEqual(v1.meshes.map((m: any) => m.mesh));
-    expect(fallback.meshes.every((m: any) => m.used.join() === "shapely_v1")).toBe(true);
+  const run = (setting: string) => kernels.runs.find((r: any) => r.setting === setting);
+  test("the settings use the expected kernels", () => {
+    expect(run("fallback").meshes.map((m: any) => m.mesh)).toEqual(run("v1").meshes.map((m: any) => m.mesh));
+    expect(run("fallback").meshes.every((m: any) => m.used.join() === "shapely_v1")).toBe(true);
+    expect(run("default").meshes.every((m: any) => m.used.join() === "native_v2")).toBe(true);
+    expect(run("default").meshes.length).toBe(9);
   });
-  test.each(fallback.meshes.map((m: any) => [m.name, m]) as [string, any][])("%s", (_, m) => {
+  const kernelCases: [string, typeof buildColorExtrudedMesh, any][] = [
+    ...run("default").meshes.map((m: any) => [`v2, ${m.name}`, buildColorExtrudedMesh, m]),
+    ...run("v1").meshes.map((m: any) => [`v1, ${m.name}`, buildColorExtrudedMeshShapelyV1, m]),
+  ];
+  test.each(kernelCases)("%s", (_, build, m) => {
     const { data, shape } = glbArrays.get(m.mask.array) as any;
-    const mesh = buildColorExtrudedMesh(
-      { data: data.slice(), height: shape[0], width: shape[1], channels: 1 }, kernels.height, kernels.total_layers,
-      kernels.rgba,
+    warnings = [];
+    const mesh = build(
+      { data: data.slice(), height: shape[0], width: shape[1], channels: 1 }, shape[0], kernels.total_layers, kernels.rgba,
     );
+    expect(warnings).toEqual([]);
     if (m.mesh === null) {
       expect(mesh).toBe(null);
       return;

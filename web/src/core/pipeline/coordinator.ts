@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/coordinator.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/coordinator.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Runs the raster pipeline (S01-S12) and the preview pipeline (P01-P06). Steps whose port is not in main
@@ -9,10 +9,11 @@
 
 import { getLogger } from "../../api/structured_logging";
 import {
-  AttributeError, IndexError, KeyError, ModuleNotFoundError, OSError, PyTypeError, RuntimeError, ValueError,
+  AttributeError, IndexError, KeyError, MemoryError, ModuleNotFoundError, OSError, PyTypeError, RuntimeError, ValueError,
 } from "../../engine/errors";
 import { Cv2Error } from "../../wasm/opencv";
-import { CachedPreviewAnalysisError } from "../errors";
+import { CoreError, isAllocationError } from "../errors";
+import { validateSvgCompensationScope } from "../svg_hole_compensation";
 import type { TaskContext } from "../../engine/tasks";
 import { run as runP04 } from "./p04_cache_building";
 import { run as runP05 } from "./p05_palette_extraction";
@@ -43,7 +44,9 @@ const s05: Step = async (ctx) => {
   return runS05(ctx);
 };
 
-const s06: Step = (ctx, env) => runS06(ctx as VoxelContext, { reserve: env.context?.reserve });
+const s06: Step = (ctx, env) => runS06(ctx as VoxelContext, {
+  reserve: env.context?.reserve, threads: env.context?.threads,
+});
 const s07: Step = (ctx, env) => runS07(ctx as MeshContext, { context: env.context });
 const s08: Step = (ctx, env) => runS08(ctx as AuxiliaryContext, { reserve: env.context?.reserve });
 const s09: Step = (ctx) => runS09(ctx, {
@@ -80,16 +83,9 @@ const isHandledError = (error: unknown): boolean =>
   [ValueError, PyTypeError, KeyError, IndexError, AttributeError, OSError, RuntimeError, ModuleNotFoundError, Cv2Error]
     .some((type) => error instanceof type);
 
-/**
- * core/svg_hole_compensation.validate_svg_compensation_scope. To do: import it from svgcore's port once that
- * is in main.
- */
-function validateSvgCompensationScope(enabled: unknown, imagePath: string, modelingMode: unknown): void {
-  if (!enabled) return;
-  const suffix = /\.[^./\\]*$/.exec(imagePath.replace(/[/\\]+$/, ""))?.[0] ?? "";
-  if (suffix.toLowerCase() !== ".svg" || modelingMode !== "vector") {
-    throw new ValueError("SVG hole compensation requires an SVG in vector mode / SVG 孔洞补偿需要矢量模式的 SVG 输入");
-  }
+/** Raises an allocation failure as MemoryError, like upstream; the task then ends as out of memory. */
+function rethrowAllocationError(error: unknown): void {
+  if (isAllocationError(error)) throw new MemoryError("Allocation failed during conversion.", { cause: error });
 }
 
 export interface StepDefinition {
@@ -128,8 +124,8 @@ export function setVectorBranches(branches: VectorBranches | null): void {
   vectorBranches = branches ?? VECTOR_NOT_PORTED;
 }
 
-export const S01: Step = (ctx) => runS01(ctx);
-export const P01: Step = (ctx) => runP01(ctx);
+export const S01: Step = (ctx, env) => runS01(ctx, { context: env.context });
+export const P01: Step = (ctx, env) => runP01(ctx, { context: env.context });
 
 /** S01 runs on its own, before the check for the vector branch. */
 export const RASTER_STEPS: StepDefinition[] = [
@@ -193,10 +189,16 @@ export async function runRasterPipeline(
   reportProgress(ctx, 0.0, "输入验证中... | Validating inputs...");
   let t0 = performance.now();
   try {
-    validateSvgCompensationScope(ctx.svg_hole_compensation_enabled ?? false, ctx.image_path ?? "", ctx.modeling_mode);
+    validateSvgCompensationScope({
+      enabled: Boolean(ctx.svg_hole_compensation_enabled),
+      enableCloisonne: Boolean(ctx.enable_cloisonne),
+      imagePath: ctx.image_path ?? "",
+      modelingMode: ctx.modeling_mode,
+    });
     ctx = await s01(ctx, env);
   } catch (error) {
-    if (!isHandledError(error)) throw error;
+    if (error instanceof CoreError || !isHandledError(error)) throw error;
+    rethrowAllocationError(error);
     ctx.error = `[S01] ${message(error)}`;
     return ctx;
   }
@@ -217,7 +219,8 @@ export async function runRasterPipeline(
     try {
       ctx = await run(ctx, env);
     } catch (error) {
-      if (error instanceof CachedPreviewAnalysisError || !isHandledError(error)) throw error;
+      if (error instanceof CoreError || !isHandledError(error)) throw error;
+      rethrowAllocationError(error);
       const fields = {
         step: label, error_type: (error as Error).name, error_message: message(error),
       };
@@ -267,10 +270,15 @@ export async function runPreviewPipeline(
   reportProgress(ctx, 0.0, "预览验证中... | Validating preview inputs...");
   let t0 = performance.now();
   try {
-    validateSvgCompensationScope(ctx.svg_hole_compensation_enabled ?? false, String(ctx.image_path ?? ""), ctx.modeling_mode);
+    validateSvgCompensationScope({
+      enabled: Boolean(ctx.svg_hole_compensation_enabled),
+      imagePath: String(ctx.image_path ?? ""),
+      modelingMode: ctx.modeling_mode,
+    });
     ctx = await p01(ctx, env);
   } catch (error) {
-    if (!isHandledError(error)) throw error;
+    if (error instanceof CoreError || !isHandledError(error)) throw error;
+    rethrowAllocationError(error);
     ctx.error = `[P01] ${message(error)}`;
     return ctx;
   }
@@ -302,7 +310,8 @@ export async function runPreviewPipeline(
     try {
       ctx = await run(ctx, env);
     } catch (error) {
-      if (!isHandledError(error)) throw error;
+      if (error instanceof CoreError || !isHandledError(error)) throw error;
+      rethrowAllocationError(error);
       const fields = { step: label, error_type: (error as Error).name, error_message: message(error) };
       if (optional) {
         log.warning(`Optional step ${label} failed: ${message(error)}`, { event: "preview_optional_step_failed", ...fields });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/processing_ops/dynamic_range_compressor.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/processing_ops/dynamic_range_compressor.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import { truncToUint8 } from "../../../lib/np_round";

@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/model_surface/assembly.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/model_surface/assembly.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Needs `await initGeos()` and `await initManifold()` first. Meshes are transformed by replacing them in
 // their scene (the shared trimesh port returns new meshes), keeping face colours and metadata.
 
 import { BuiltinError, PyTypeError, ValueError } from "../../engine/errors.ts";
-import { fma } from "../../lib/fma.ts";
-import { linspace } from "../../lib/np_math.ts";
 import { formatFixed, pyFloatValue } from "../../lib/py_builtins.ts";
 import { Scene, Trimesh } from "../../lib/trimesh.ts";
 import type { Matrix4 } from "../../lib/trimesh_ops.ts";
-import {
-  type Geometry, GeometryCollection, MultiPolygon, Point, Polygon, affineTransform, box, unionAll,
-} from "../../wasm/geos.ts";
-import { CrossSection, Manifold } from "../../wasm/manifold.ts";
+import { type Geometry, Polygon, affineTransform, box } from "../../wasm/geos.ts";
+import { Manifold, extrudeContours } from "../../wasm/manifold.ts";
 import { type LayeredCoordinateDomain, readLayeredCoordinateDomain } from "../layered_coordinate_domain.ts";
 import { transformMesh } from "../pipeline/s07_mesh_generation.ts";
+import { polygonComponents, validPolygonalArea } from "./footprint.ts";
+import {
+  availableSurfaceDepthMm, cutterEpsilonMm, cutterOutwardReachMm, validatePatternComponentEmbedment,
+} from "./surface_depth.ts";
 import { ModelSurfaceError, type SurfaceFootprint, isModelSurfaceFatalError } from "./types.ts";
 import {
-  MODEL_SURFACE_INSUFFICIENT_THICKNESS, MODEL_SURFACE_THICKNESS_UNKNOWN, prepareModelSurfaceMeshForBoolean,
+  MODEL_SURFACE_CONCAVITY_UNSUPPORTED, MODEL_SURFACE_INSUFFICIENT_THICKNESS, prepareModelSurfaceMeshForBoolean,
 } from "./validation.ts";
 
 export const MODEL_SURFACE_DISPLAY_Z_BOUNDS_KEY = "model_surface_display_z_bounds_mm";
@@ -90,11 +90,16 @@ export function buildEmbeddedOverlayScene({
   const printableScene = prepared.scene;
   const resultScene = new Scene();
   const embedDepthMm = patternDepthMm(printableScene);
-  const availableDepthMm = availableSurfaceDepthMm(baseMesh, footprint);
-  if (embedDepthMm > availableDepthMm + 1e-6) {
+  const pocketPolygon = allowUncutBase ? null : patternFootprintInSurfaceCoordinates(prepared, footprint);
+  if (pocketPolygon !== null) validatePatternComponentEmbedment(baseMesh, footprint, pocketPolygon, embedDepthMm);
+  const availableDepthMm = availableSurfaceDepthMm(
+    baseMesh, footprint, { pocketDepthMm: embedDepthMm, polygon: pocketPolygon },
+  );
+  const requiredDepthMm = allowUncutBase ? embedDepthMm : embedDepthMm + cutterEpsilonMm(embedDepthMm);
+  if (embedDepthMm > availableDepthMm + 1e-6 || (!allowUncutBase && requiredDepthMm >= availableDepthMm - 1e-6)) {
     throw new ModelSurfaceError(
       `${MODEL_SURFACE_INSUFFICIENT_THICKNESS}: pattern=${formatFixed(embedDepthMm, 6)}, ` +
-      `available=${formatFixed(availableDepthMm, 6)}`,
+      `required=${formatFixed(requiredDepthMm, 6)}, available=${formatFixed(availableDepthMm, 6)}`,
     );
   }
   const displayLayerHeightsMm = patternLayerHeightsMm(printableScene);
@@ -199,16 +204,18 @@ function cutSurfacePolygonPocket(
 ): Trimesh {
   if (pocketDepthMm <= 0.0) throw new ModelSurfaceError("Pocket depth must be positive.");
   const polygon = coercePolygonalGeometry(polygonInput, "Selected surface footprint is empty.");
-  const epsilon = Math.min(0.02, Math.max(0.002, pocketDepthMm * 0.05));
+  const epsilon = cutterEpsilonMm(pocketDepthMm);
+  const topExtension = cutterOutwardReachMm(baseMesh, footprint, polygon, pocketDepthMm);
   const prepared = prepareModelSurfaceMeshForBoolean(baseMesh, { takeOwnership: true });
   const created: Manifold[] = [];
   let resultMesh: Trimesh;
   try {
-    const cutter = buildPolygonPrism(polygon, pocketDepthMm + epsilon * 2.0);
+    const cutter = buildPolygonPrism(polygon, pocketDepthMm + epsilon + topExtension);
     created.push(cutter);
     const transform = footprintPrismToSurfaceTransform(footprint, -(pocketDepthMm + epsilon));
     const base = Manifold.fromMesh64(Float64Array.from(prepared.vertices), Uint32Array.from(prepared.faces));
     created.push(base);
+    const baseVolume = base.volume();
     // Export only the final solid: exporting/reimporting the intermediate cutter loses native topology
     // at tiny holes and coincident vertices.
     const moved = cutter.transform(transform.slice(0, 12));
@@ -216,6 +223,10 @@ function cutSurfacePolygonPocket(
     const result = base.subtract(moved);
     created.push(result);
     if (result.status() !== "NoError" || result.isEmpty()) throw new ModelSurfaceError("model_surface_boolean_failed");
+    const removedVolume = baseVolume - result.volume();
+    if (Number.isFinite(removedVolume) && removedVolume <= 1e-9) {
+      throw new ModelSurfaceError(MODEL_SURFACE_CONCAVITY_UNSUPPORTED);
+    }
     const data = result.toMesh64();
     const count = data.vertProperties.length / data.numProp;
     const vertices = new Float64Array(count * 3);
@@ -236,7 +247,7 @@ function cutSurfacePolygonPocket(
 function buildPolygonPrism(polygon: Geometry, heightMm: number): Manifold {
   if (!Number.isFinite(heightMm) || heightMm <= 0.0) throw new ModelSurfaceError("Pocket depth must be positive.");
   const contours: Float64Array[] = [];
-  for (const component of iterPolygonComponents(polygon)) {
+  for (const component of polygonComponents(polygon)) {
     for (const ring of [component.exterior, ...component.interiors]) {
       const coordinates = ring.coords;
       if (coordinates.length < 4) continue;
@@ -248,7 +259,7 @@ function buildPolygonPrism(polygon: Geometry, heightMm: number): Manifold {
   }
   if (contours.length === 0) throw new ModelSurfaceError("Selected surface footprint is empty.");
   try {
-    const solid = new CrossSection(contours, "EvenOdd").extrude(heightMm);
+    const solid = extrudeContours(contours, "EvenOdd", heightMm);
     if (solid.isEmpty() || solid.status() !== "NoError") {
       solid.delete();
       throw new ModelSurfaceError("model_surface_boolean_failed");
@@ -310,36 +321,17 @@ function isPythonError(error: unknown): boolean {
 }
 
 function coercePolygonalGeometry(geometry: Geometry | null, emptyError: string): Geometry {
-  if (geometry === null || geometry === undefined) throw new ModelSurfaceError(emptyError);
-  let candidate = geometry;
+  let polygonal: Geometry | null;
   try {
-    if (!candidate.isValid) candidate = candidate.buffer(0);
+    polygonal = validPolygonalArea(geometry);
   } catch (error) {
     if (isModelSurfaceFatalError(error) || !isPythonError(error)) throw error;
     throw new ModelSurfaceError(emptyError);
   }
-  const components = iterPolygonComponents(candidate);
-  if (components.length === 0) throw new ModelSurfaceError(emptyError);
-  let polygonal: Geometry;
-  try {
-    polygonal = components.length === 1 ? components[0]! : unionAll(components);
-  } catch (error) {
-    if (isModelSurfaceFatalError(error) || !isPythonError(error)) throw error;
-    throw new ModelSurfaceError(emptyError);
-  }
-  if (polygonal.isEmpty || !Number.isFinite(polygonal.area) || polygonal.area <= 0.0) {
+  if (polygonal === null || polygonal.isEmpty || !Number.isFinite(polygonal.area) || polygonal.area <= 0.0) {
     throw new ModelSurfaceError(emptyError);
   }
   return polygonal;
-}
-
-function iterPolygonComponents(geometry: Geometry | null): Polygon[] {
-  if (geometry === null || geometry.isEmpty) return [];
-  if (geometry instanceof Polygon) return geometry.area > 0.0 ? [geometry] : [];
-  if (geometry instanceof MultiPolygon || geometry instanceof GeometryCollection) {
-    return geometry.geoms.flatMap((child) => iterPolygonComponents(child as Geometry));
-  }
-  return [];
 }
 
 function patternToSurfaceTransform(patternScene: Scene, footprint: SurfaceFootprint, pocketDepthMm: number): number[] {
@@ -442,106 +434,6 @@ function rotationMatrix(angle: number, direction: readonly number[], point: read
 function patternDepthMm(patternScene: Scene): number {
   const [minZ, maxZ] = patternZBoundsMm(patternScene);
   return maxZ - minZ;
-}
-
-function availableSurfaceDepthMm(baseMesh: Trimesh, footprint: SurfaceFootprint): number {
-  const vertices = baseMesh.vertices;
-  let normal = [...footprint.frame.normal];
-  const origin = footprint.frame.origin;
-  const normalLength = Math.sqrt(normal[0]! ** 2 + normal[1]! ** 2 + normal[2]! ** 2);
-  if (vertices.length === 0 || normalLength <= 1e-9) throw new ModelSurfaceError(MODEL_SURFACE_THICKNESS_UNKNOWN);
-  normal = normal.map((value) => value / normalLength);
-  const u = footprint.frame.u_axis;
-  const v = footprint.frame.v_axis;
-  let polygon: Geometry = new Polygon(footprint.outer as [number, number][], footprint.holes as [number, number][][]);
-  if (!polygon.isValid) polygon = polygon.buffer(0);
-  if (polygon.isEmpty) throw new ModelSurfaceError(MODEL_SURFACE_THICKNESS_UNKNOWN);
-
-  const [minX, minY, maxX, maxY] = polygon.bounds;
-  const samplePoints: Point[] = [polygon.representativePoint()];
-  if (polygon.contains(polygon.centroid)) samplePoints.push(polygon.centroid);
-  const xs = linspace(minX, maxX, 6).slice(1, -1);
-  const ys = linspace(minY, maxY, 6).slice(1, -1);
-  for (const x of xs) {
-    for (const y of ys) {
-      const point = new Point(x, y);
-      if (polygon.contains(point)) samplePoints.push(point);
-    }
-  }
-
-  const triangles = new Float64Array(baseMesh.faces.length * 3);
-  for (let corner = 0; corner < baseMesh.faces.length; corner += 1) {
-    triangles.set(vertices.subarray(3 * baseMesh.faces[corner]!, 3 * baseMesh.faces[corner]! + 3), 3 * corner);
-  }
-  let surfaceFaceMask: Uint8Array | null = null;
-  if (footprint.face_indices.length > 0) {
-    const count = baseMesh.faceCount;
-    if (footprint.face_indices.some((index) => typeof index !== "number" || !Number.isInteger(index) || index < 0 || index >= count)) {
-      throw new ModelSurfaceError(MODEL_SURFACE_THICKNESS_UNKNOWN);
-    }
-    surfaceFaceMask = new Uint8Array(count);
-    for (const index of footprint.face_indices) surfaceFaceMask[index] = 1;
-  }
-  const inward = normal.map((value) => -value);
-  const depths: number[] = [];
-  for (const point of samplePoints) {
-    const surfacePoint = [0, 1, 2].map((axis) => (origin[axis]! + u[axis]! * point.x) + v[axis]! * point.y);
-    const depth = surfaceRayDepthMm(triangles, surfacePoint, inward, surfaceFaceMask);
-    if (depth === null) throw new ModelSurfaceError(MODEL_SURFACE_THICKNESS_UNKNOWN);
-    depths.push(depth);
-  }
-  if (depths.length === 0) throw new ModelSurfaceError(MODEL_SURFACE_THICKNESS_UNKNOWN);
-  return depths.reduce((best, value) => (value < best ? value : best));
-}
-
-/** einsum("ij,ij->i") of one row of three: values 0 and 2 (fused), then value 1. */
-const dot3 = (a: readonly number[], b: readonly number[]): number => fma(a[2]!, b[2]!, a[0]! * b[0]!) + a[1]! * b[1]!;
-const cross3 = (a: readonly number[], b: readonly number[]): number[] =>
-  [a[1]! * b[2]! - a[2]! * b[1]!, a[2]! * b[0]! - a[0]! * b[2]!, a[0]! * b[1]! - a[1]! * b[0]!];
-
-/**
- * Pair the selected surface entry with its first exit. Signed distances allow the actual surface to lie
- * on either side of the fitted plane. Triangle winding distinguishes entering solid from leaving it,
- * including exits into cavities; an entry is never a back wall.
- */
-function surfaceRayDepthMm(
-  triangles: Float64Array, rayOrigin: readonly number[], rayDirection: readonly number[], surfaceFaceMask: Uint8Array | null,
-): number | null {
-  const count = triangles.length / 9;
-  const entries: number[] = [];
-  const hits: { distance: number; determinant: number }[] = [];
-  for (let face = 0; face < count; face += 1) {
-    const p0 = [triangles[9 * face]!, triangles[9 * face + 1]!, triangles[9 * face + 2]!];
-    const p1 = [triangles[9 * face + 3]!, triangles[9 * face + 4]!, triangles[9 * face + 5]!];
-    const p2 = [triangles[9 * face + 6]!, triangles[9 * face + 7]!, triangles[9 * face + 8]!];
-    const edgeA = [p1[0]! - p0[0]!, p1[1]! - p0[1]!, p1[2]! - p0[2]!];
-    const edgeB = [p2[0]! - p0[0]!, p2[1]! - p0[1]!, p2[2]! - p0[2]!];
-    const crossDirectionEdgeB = cross3(rayDirection, edgeB);
-    const determinant = dot3(edgeA, crossDirectionEdgeB);
-    let valid = Math.abs(determinant) > 1e-10;
-    const inverse = valid ? 1.0 / determinant : 0.0;
-    const originDelta = [rayOrigin[0]! - p0[0]!, rayOrigin[1]! - p0[1]!, rayOrigin[2]! - p0[2]!];
-    const barycentricU = inverse * dot3(originDelta, crossDirectionEdgeB);
-    const originCrossEdgeA = cross3(originDelta, edgeA);
-    const barycentricV = inverse * dot3(rayDirection, originCrossEdgeA);
-    const distance = inverse * dot3(edgeB, originCrossEdgeA);
-    valid = valid && barycentricU >= -1e-9 && barycentricV >= -1e-9 && barycentricU + barycentricV <= 1.0 + 1e-9 &&
-      Number.isFinite(distance);
-    if (!valid) continue;
-    hits.push({ distance, determinant });
-    if (determinant > 0.0 && (surfaceFaceMask === null || surfaceFaceMask[face])) entries.push(distance);
-  }
-  if (entries.length === 0) return null;
-  // A legacy hand-built footprint without provenance uses the first exterior entry conservatively; a later
-  // solid must never substitute for this wall.
-  const entry = Math.min(...entries);
-  const exits = hits.filter((hit) => hit.determinant < 0.0 && hit.distance >= entry - 1e-9).map((hit) => hit.distance);
-  if (exits.length === 0) return null;
-  const exitDistance = Math.min(...exits);
-  // Exclude empty space above the true surface and material above an inset fitted plane. The overlay is
-  // embedded starting at that fitted plane.
-  const depth = exitDistance - Math.max(entry, 0.0);
-  return exitDistance - entry > 1e-6 ? Math.max(0.0, depth) : 0.0;
 }
 
 const toFloats = (raw: unknown, error: string): number[] => {

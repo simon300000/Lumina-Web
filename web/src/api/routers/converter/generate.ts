@@ -1,50 +1,52 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/generate.py (lines 1-2897) @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/generate.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// POST /generate and the helpers it uses, plus the large-format and batch helpers that appear before line 2898
-// (kept with their original interfaces for the puzzle, large-format and batch routes, which are not ported
-// yet). `_require_heightmap_for_relief` and `_safe_log`, defined later in the file, are included because
-// /generate calls them. Differences:
+// POST /generate and the helpers it shares with the large-format, batch and puzzle routes. The large-format and
+// batch routes of generate.py are in large_format.ts and batch.ts. Differences:
 // - Python's RLocks are `replacementHistoryLock` → `selectionLock` (pass `held` when nesting); the snapshot is
 //   taken without an `await` inside both locks.
 // - The override masks file is an .npz with one bool array per region id instead of a pickle.
 // - `pool.submit_timed` does not exist: queue_wait_ms, worker_execution_ms and result_delivery_ms are 0.
 // - Embedding a project revision writes a new file; the old one is deleted.
-// - A missing module answers 501 with its name (NotImplementedError): core.color_card.generate_color_card_svg,
-//   infer_material_archive_base_channel_idx, and the worker's
-//   core.converter.generate_final_model.
+// - The worker's input files are locked against deletion instead of linked into a workspace (export_inputs.ts).
+// - There is no desktop print library, so there are no library previews of the exports.
+// - A missing module answers 501 with its name (NotImplementedError).
 import { PrinterConfig } from "../../../config/printer_config";
-import {
-  CachedPreviewAnalysisError, CoatingLayerHeightError, ExternalSpoolSelectionError, KeychainPlacementError,
-  MaterialArchiveUnavailableError, NativeMaterialSelectionError, TemplateLayoutError, TemplateMaterialMappingError,
-  TemplateSlotCapacityError, WipeTowerLayoutError,
-} from "../../../core/errors";
+import { isFiveColorExtendedMode } from "../../../core/color_modes";
+import { CachedPreviewAnalysisError, CoreValidationError, ExportStorageError } from "../../../core/errors";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
 import { generatePreservedUpload3mfFilename } from "../../../core/naming";
 import { type NdArray, copyArray, isNdArray } from "../../../core/ndarray";
 import { REQUIRED_PREVIEW_ANALYSIS_REUSE } from "../../../core/preview_analysis_cache";
 import { convertRecipeBetweenOrders } from "../../../core/recipe_order";
-import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
   BadZipFile, EOFError, FileNotFoundError, IndexError, KeyError, NotImplementedError, OSError, OverflowError,
   PyTypeError, ValueError,
 } from "../../../engine/errors";
-import { HTTPException } from "../../../engine/http";
+import { HTTPException, withCause } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
+import { ResourceLoadError } from "../../../engine/site_files";
 import * as t from "../../../engine/schema";
 import type { LockToken } from "../../../engine/session_lock";
 import { fileExists, readFile, removeFile, writeFile } from "../../../engine/storage";
 import { readNpyArrayHeader, readNpyMagic, saveNpy } from "../../../lib/npy";
 import { saveRecipeOverrideMasks } from "../../../core/recipe_override_masks";
 import { generateColorCardSvg } from "../../../core/color_card";
-import { inferMaterialArchiveBaseChannelIdx } from "../../../core/material_lut_synthesis";
+import { loadMaterials } from "../../../core/material_lut_provider";
+import {
+  inferMaterialArchiveBaseChannelIdx, materialOutputNames, verifyLockedMaterialRevisions,
+} from "../../../core/material_lut_synthesis";
 import { pyBool, pyFloatValue, pyInt, pyIntNumber, pyRound, pyStr, pyStrip } from "../../../lib/py_builtins";
 import { nativeFileExists } from "../../../core/native_reference";
-import { readWipeTowerPlacementWarnings } from "../../../utils/bambu_3mf_writer";
+import {
+  ANYCUBIC_FINE_LAYER_NOTICE, COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE, formatCoatingAlignmentWarningMessage,
+  readExportWarnings,
+} from "../../../utils/bambu_3mf_writer";
+import { WIPE_TOWER_MANUAL_WARNING_CODE } from "../../../core/wipe_tower_placement";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
 import { getEditorContentRevision } from "../../editor_commit";
-import { toHttpException } from "../../errors";
+import { internalProcessingError, previewSessionExpired, toHttpException } from "../../errors";
 import { recordMaterialUsage } from "../../../core/single_stage/material_files";
 import { validateExportDeviceSelection } from "../../export_device_validation";
 import type { FileRegistry } from "../../file_registry";
@@ -52,16 +54,16 @@ import {
   type PreviewCacheRef, deepCopy, getPreviewCacheFieldPath, getPreviewCacheMetadata, hydratePreviewCache, isDict,
   isPreviewCacheArtifactRef,
 } from "../../preview_cache_artifacts";
-import { embedGeneratedProject, revisionBytes } from "../../project_export";
+import { embedProjectRevision, revisionBytes } from "../../project_export";
 import {
   type RecipeOverride, backfillRecipeOverrideVirtualMaterials, normalizeRecipeOverrides, resolveRecipeOverrides,
 } from "../../recipe_override_resolution";
 import { replacementHistoryLock } from "../../replacement_history";
 import {
-  type ConvertGenerateRequest, ColorMode, ConvertGenerateRequest as ConvertGenerateRequestSchema, ModelingMode,
+  type ConvertGenerateRequest, ConvertGenerateRequest as ConvertGenerateRequestSchema, ModelingMode,
   StructureMode,
 } from "../../schemas/converter";
-import { GenerateResponse } from "../../schemas/responses";
+import { GenerateResponse, type WarningEntry } from "../../schemas/responses";
 import { getSelectionRevision, resolveRecipeOverrideMasks, selectionLock } from "../../selection_state";
 import type { SessionData, SessionStore } from "../../session_store";
 import { getLogger } from "../../structured_logging";
@@ -69,14 +71,17 @@ import type { ModelWorkerResult } from "../../workers/converter_workers";
 import {
   BATCH_DOWNLOAD_TTL_SECONDS, LUT_DATA_UNAVAILABLE_DETAIL, PREVIEW_CACHE_INVALID_DETAIL,
   PREVIEW_CACHE_UNAVAILABLE_DETAIL, PREVIEW_COLOR_PALETTE_UNAVAILABLE_DETAIL, RECIPE_OVERRIDE_APPLIED_MASKS_KEY,
-  SOURCE_IMAGE_UNAVAILABLE_DETAIL, ensureMaterialMatrixSignedCapacity, handleCoreError, imageToPngBytes,
-  isRouterHandledError, publicModelSurfaceErrorDetail, publicPipelineValidationDetail, requireSession, resolveMaterialBackingIndex,
-  resolveSessionDynamicMaterialSettings, validateMaterialArchiveReliefMinimumHeight, validateSvgHoleCompensation,
+  SOURCE_IMAGE_UNAVAILABLE_DETAIL, applySvgPreviewRasterMode, ensureMaterialMatrixSignedCapacity, handleCoreError, imageToPngBytes,
+  isRouterHandledError, publicModelSurfaceErrorDetail, publicPipelineValidationDetail, requireSession,
+  resolveSessionDynamicMaterialSettings, resolveSessionMaterialBackingIndex, validateMaterialArchiveReliefMinimumHeight, validateSvgHoleCompensation,
   validateUniqueDynamicMaterialSelection,
 } from "./common";
+import { resolveRegisteredPreviewGlb } from "./async_glb";
+import { holdExportInputs } from "./export_inputs";
 import { requireMaterialSelection } from "./export_materials";
 import { ModelSurfaceError } from "../../../core/model_surface/types";
-import { buildGenerationWorkerParams } from "./generation_params";
+import { buildGenerationWorkerParams, validateCloisonneOptions } from "./generation_params";
+import { pinSessionWireMap } from "./wire_map_assets";
 
 export const router = new APIRouter();
 const log = getLogger("api.routers.converter.generate");
@@ -152,7 +157,7 @@ export async function assertEditorSnapshotCurrent(
     const latestSession = store.get(sessionId);
     if (latestSession === null) {
       if (allowMissingSession) return;
-      throw new HTTPException(404, "Session not found");
+      throw previewSessionExpired("Session not found");
     }
     if (getEditorContentRevision(latestSession) !== expectedRevision) {
       throw new HTTPException(409,
@@ -174,8 +179,7 @@ export function snapshotGenerationSession(sessionData: SessionData): SessionData
   } catch (error) {
     // Python's deepcopy raises TypeError for values it cannot copy; deepCopy raises a plain Error.
     if (error instanceof Error) {
-      throw new HTTPException(409,
-        "Generation inputs could not be snapshotted safely; refresh preview and try again.");
+      throw previewSessionExpired("Generation inputs could not be snapshotted safely; refresh preview and try again.");
     }
     throw error;
   }
@@ -213,11 +217,7 @@ export async function captureGenerationSnapshot(
 
 // ---------------------------------------------------------------- constants
 
-export const EXPORT_INPUT_ERRORS = [
-  CoatingLayerHeightError, ExternalSpoolSelectionError, KeychainPlacementError, MaterialArchiveUnavailableError,
-  NativeMaterialSelectionError, TemplateLayoutError, TemplateMaterialMappingError, TemplateSlotCapacityError,
-  WipeTowerLayoutError,
-];
+export const EXPORT_INPUT_ERRORS = [CoreValidationError, ExportStorageError];
 
 // Batch merge constants (not exposed via API / UI / settings)
 export const BATCH_PREVIEW_BROWSER_SAFE_LIMIT = 96;
@@ -234,8 +234,11 @@ export const BATCH_PREVIEW_UNAVAILABLE_MESSAGE =
 export const BATCH_WIPE_TOWER_MANUAL_ADJUSTMENT_MESSAGE =
   "文件已继续生成，但当前模型和擦料塔无法在所选热床上同时安全摆放。" +
   "请务必在切片软件中手动移动模型，或调整擦料塔的宽度和位置后再打印。";
-export const LARGE_FORMAT_GENERATION_FAILED_DETAIL =
-  "Large-format generation failed. Try again or check the server log for details.";
+export const BATCH_EXPORT_NOTICE_MESSAGES: Readonly<Record<string, string>> = {
+  [WIPE_TOWER_MANUAL_WARNING_CODE]: BATCH_WIPE_TOWER_MANUAL_ADJUSTMENT_MESSAGE,
+  [ANYCUBIC_FINE_LAYER_NOTICE]:
+    "请保留并直接切片 Lumina 原始 3MF。AnycubicSlicerNext 另存的副本重开后可能恢复系统最低层高。",
+};
 export const LARGE_FORMAT_RECIPE_OVERRIDE_LOAD_FAILED_DETAIL =
   "Large-format recipe override data could not be loaded. Re-run preview and try again.";
 export const LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL =
@@ -244,9 +247,6 @@ export const STANDARD_CACHED_ANALYSIS_INVALID_DETAIL =
   "Cached preview data is unavailable or invalid. Re-run preview and try again.";
 export const BATCH_ITEM_FAILED_DETAIL =
   "This file could not be converted. Re-upload it or check the server log for details.";
-export const BATCH_GENERATION_FAILED_DETAIL = "Batch generation worker became unavailable. Try the batch again.";
-export const MODEL_GENERATION_FAILED_DETAIL =
-  "3MF generation failed. Re-run preview and try generating the model again.";
 export const MODEL_SURFACE_SOURCE_UNAVAILABLE_DETAIL =
   "Surface model is unavailable. Re-upload the model, run preview, and try again.";
 export const MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL =
@@ -257,6 +257,28 @@ export const LARGE_FORMAT_MODEL_SURFACE_UNSUPPORTED_DETAIL =
 const MODEL_SURFACE_DEFAULT_POCKET_DEPTH_MM = 0.4;
 const SELECT_ALL_COLOR_REGION_PREFIX = "__select_all_color__:";
 
+/** The texts of the export warnings of these 3MF files, one for each warning. */
+export async function batchExportNotices(paths: readonly string[]): Promise<WarningEntry[]> {
+  const codes = new Set<string>();
+  for (const path of paths) for (const code of await readExportWarnings(path)) codes.add(code);
+  const entries: WarningEntry[] = [];
+  for (const code of codes) {
+    if (Object.hasOwn(BATCH_EXPORT_NOTICE_MESSAGES, code)) {
+      entries.push({ code, message: BATCH_EXPORT_NOTICE_MESSAGES[code]! } as WarningEntry);
+    } else if (code.startsWith(COATING_STEPPED_ROOF_ALIGNMENT_WARNING_CODE)) {
+      entries.push({ code, message: formatCoatingAlignmentWarningMessage(code) } as WarningEntry);
+    }
+  }
+  return entries;
+}
+
+export function failureLogMessage(error: unknown): string {
+  if (error instanceof HTTPException) {
+    return pyStr(isDict(error.detail) ? error.detail.message ?? error.detail : error.detail);
+  }
+  return error instanceof Error ? error.message : String(error);
+}
+
 /** Map known public validation failures without exposing internal errors. */
 export function modelGenerationFailureException(
   statusMsg: unknown,
@@ -264,7 +286,7 @@ export function modelGenerationFailureException(
 ): HTTPException {
   const publicDetail = publicPipelineValidationDetail(statusMsg, options);
   if (publicDetail !== null) return new HTTPException(422, publicDetail);
-  return new HTTPException(500, MODEL_GENERATION_FAILED_DETAIL);
+  return internalProcessingError("export");
 }
 
 /** Wrapper combining session_id with generate parameters. */
@@ -286,10 +308,10 @@ export async function prepareModelSurfaceOverlayWorkerParams(
 ): Promise<Record<string, unknown>> {
   const modelPath = sessionData.surface_model_path;
   if (typeof modelPath !== "string" || !modelPath || !(await pathExists(modelPath))) {
-    throw new HTTPException(409, MODEL_SURFACE_SOURCE_UNAVAILABLE_DETAIL);
+    throw previewSessionExpired(MODEL_SURFACE_SOURCE_UNAVAILABLE_DETAIL);
   }
   const footprint = sessionData.surface_footprint;
-  if (!isDict(footprint)) throw new HTTPException(409, MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
+  if (!isDict(footprint)) throw previewSessionExpired(MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
 
   const workerParams: Record<string, unknown> = { ...params };
   workerParams.surface_model_path = modelPath;
@@ -304,11 +326,11 @@ export async function prepareModelSurfaceOverlayWorkerParams(
     );
   } catch (error) {
     if (error instanceof PyTypeError || error instanceof ValueError) {
-      throw new HTTPException(409, MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
+      throw previewSessionExpired(MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
     }
     throw error;
   }
-  if (pocketDepthMm <= 0.0) throw new HTTPException(409, MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
+  if (pocketDepthMm <= 0.0) throw previewSessionExpired(MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
   workerParams.surface_pocket_depth_mm = pocketDepthMm;
   workerParams.converter_params = prepareModelSurfaceConverterParams(sessionData, params);
   return workerParams;
@@ -321,6 +343,7 @@ export function prepareModelSurfaceConverterParams(
 ): Record<string, unknown> {
   const converterParams: Record<string, unknown> = { ...params };
   // A surface overlay has exactly one viewing side.
+  converterParams.face_orientation = "down";
   converterParams.structure_mode = StructureMode.SINGLE_SIDED;
   const targetWidthMm = sessionData.surface_target_width_mm ?? null;
   if (targetWidthMm !== null) {
@@ -328,7 +351,7 @@ export function prepareModelSurfaceConverterParams(
       converterParams.target_width_mm = pyFloatValue(targetWidthMm);
     } catch (error) {
       if (error instanceof PyTypeError || error instanceof ValueError) {
-        throw new HTTPException(409, MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
+        throw previewSessionExpired(MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
       }
       throw error;
     }
@@ -340,7 +363,9 @@ export function prepareModelSurfaceConverterParams(
   converterParams.fridge_magnets = [];
   converterParams.enable_relief = false;
   converterParams.enable_cloisonne = false;
-  converterParams.enable_coating = false;
+  converterParams.enable_outline = false;
+  converterParams.enable_inner_outline = false;
+  converterParams.outline_through_backing = false;
   converterParams.enable_base_layer_height_modifier = false;
   converterParams.backing_infill_density_percent = PrinterConfig.BACKING_INFILL_DENSITY_DEFAULT_PERCENT;
   return converterParams;
@@ -388,27 +413,10 @@ export async function removeTempPaths(paths: string[] | null | undefined): Promi
 /** Return the metadata view and optional artifact ref for generate routes. */
 export function requirePreviewCacheForGenerate(sessionData: SessionData): [Cache, PreviewCacheRef | null] {
   const cache = sessionData.preview_cache ?? null;
-  if (cache === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
-  if (!isDict(cache)) throw new HTTPException(409, PREVIEW_CACHE_INVALID_DETAIL);
+  if (cache === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (!isDict(cache)) throw previewSessionExpired(PREVIEW_CACHE_INVALID_DETAIL);
   if (isPreviewCacheArtifactRef(cache)) return [getPreviewCacheMetadata(cache), cache];
   return [cache, null];
-}
-
-/** Return the current session-owned preview GLB URL and path. */
-export async function resolveRegisteredPreviewGlb(
-  { cache, sid, registry }: { cache: Cache; sid: string; registry: FileRegistry },
-): Promise<[string, string] | null> {
-  const glbUrl = cache.glb_url;
-  if (typeof glbUrl !== "string" || !pyStrip(glbUrl)) return null;
-  const urlPath = glbUrl.split("?", 1)[0].replace(/\/+$/, "");
-  const fileId = urlPath.includes("/api/files/") ? urlPath.split("/").at(-1)! : "";
-  if (!fileId) return null;
-  const entry = await registry.getEntry(fileId);
-  if (entry === null || entry.session_id !== sid) return null;
-  const resolved = await registry.resolve(fileId);
-  if (resolved === null) return null;
-  if (!(await pathExists(resolved.path))) return null;
-  return [glbUrl, resolved.path];
 }
 
 /** Return a ready preview GLB path when generate can reuse that asset. */
@@ -421,8 +429,7 @@ export async function resolveReusablePreviewGlbPath(
   if (!reusePreviewGlb) return null;
   const previewHighPrecision = pyBool(cache.high_precision_3d_preview ?? false);
   if (previewHighPrecision !== pyBool(request.high_precision_3d_preview)) return null;
-  const resolved = await resolveRegisteredPreviewGlb({ cache, sid, registry });
-  return resolved !== null ? resolved[1] : null;
+  return (await resolveRegisteredPreviewGlb(cache, sid, registry))?.path ?? null;
 }
 
 /** Whether two non-empty paths identify the same file (storage paths are canonical). */
@@ -557,7 +564,7 @@ export async function resolveValidatedLargeFormatCachedAnalysisPaths(
     }
     return [matchedRgbPath, maskSolidPath, materialMatrixPath, quantizedImagePath];
   } catch (error) {
-    if (isAnalysisError(error)) throw new HTTPException(409, invalidDetail);
+    if (isAnalysisError(error)) throw previewSessionExpired(invalidDetail);
     throw error;
   }
 }
@@ -597,7 +604,7 @@ export async function resolveValidatedEditProjectionPaths(
     }
     return [originalMatchedRgbPath, originalMaterialMatrixPath, sourceShape];
   } catch (error) {
-    if (isAnalysisError(error)) throw new HTTPException(409, invalidDetail);
+    if (isAnalysisError(error)) throw previewSessionExpired(invalidDetail);
     throw error;
   }
 }
@@ -626,27 +633,25 @@ export function buildEditProjectionMetadata(
       error instanceof KeyError || error instanceof PyTypeError || error instanceof ValueError ||
       error instanceof IndexError || error instanceof OverflowError
     ) {
-      throw new HTTPException(409, invalidDetail);
+      throw previewSessionExpired(invalidDetail);
     }
     throw error;
   }
   if (sourceH <= 0 || sourceW <= 0 || (mode !== "delta" && mode !== "recipe_masks")) {
-    throw new HTTPException(409, invalidDetail);
+    throw previewSessionExpired(invalidDetail);
   }
   return { mode, source_shape: [sourceH, sourceW] };
 }
 
 export async function requireLoadableMaterialArchiveCachePath(path: string | null, fieldName: string): Promise<string> {
   if (path === null) {
-    throw new HTTPException(409,
-      `Preview cache missing ${fieldName}. Re-run preview before generating material-archive models.`);
+    throw previewSessionExpired(`Preview cache missing ${fieldName}. Re-run preview before generating material-archive models.`);
   }
   try {
     await loadLargeFormatCacheArraySpec(path);
   } catch (error) {
     if (error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError) {
-      throw new HTTPException(409,
-        `Preview cache ${fieldName} artifact is unavailable or unreadable. Re-run preview before generating ` +
+      throw previewSessionExpired(`Preview cache ${fieldName} artifact is unavailable or unreadable. Re-run preview before generating ` +
         "material-archive models.");
     }
     throw error;
@@ -760,7 +765,9 @@ export function previewAnalysisParamsMatch(
     cache, "layer_height_mm", request.layer_height_mm, previewLayerHeightMm, { kind: "float" },
   );
   const checks: [string, unknown, Kind][] = [
-    ["color_mode", request.color_mode, "enum"],
+    // The palette of a material archive comes from its materials, not from the colour mode.
+    ...(sessionMaterialSource === "material_archive"
+      ? [] : [["color_mode", request.color_mode, "enum"] satisfies [string, unknown, Kind]]),
     ["modeling_mode", coreModelingMode, "enum"],
     ["color_layers", colorLayersExpected, colorLayersKind],
     ["layer_height_mm", layerHeightExpected, layerHeightKind],
@@ -814,7 +821,7 @@ export function requireLargeFormatCachedAnalysisSemantics(
     cache, request, coreModelingMode: request.modeling_mode, sessionMaterialSource, targetWidthMm: totalWidthMm,
     previewColorLayers, previewLayerHeightMm,
   });
-  if (!matches) throw new HTTPException(409, LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
+  if (!matches) throw previewSessionExpired(LARGE_FORMAT_CACHED_ANALYSIS_INVALID_DETAIL);
 }
 
 /** Reject explicit standard cache reuse with mismatched semantics. */
@@ -833,7 +840,7 @@ export function requireStandardCachedAnalysisSemantics(
     targetWidthMm: analysisTargetWidthMm === null ? request.target_width_mm : analysisTargetWidthMm,
     previewColorLayers, previewLayerHeightMm, compareTargetWidth: false,
   });
-  if (!matches) throw new HTTPException(409, STANDARD_CACHED_ANALYSIS_INVALID_DETAIL);
+  if (!matches) throw previewSessionExpired(STANDARD_CACHED_ANALYSIS_INVALID_DETAIL);
 }
 
 /** Decide whether generate can skip S02 and load the preview analysis arrays (plain LUT raster path only). */
@@ -858,7 +865,7 @@ export async function canReusePreviewAnalysis(
   if (request.enable_relief) return [false, "relief_enabled"];
   if (request.enable_cloisonne) return [false, "cloisonne_enabled"];
   if (request.enable_fridge_magnet) return [false, "fridge_magnet_enabled"];
-  if (request.enable_outline) return [false, "outline_enabled"];
+  if (request.enable_outline || request.enable_inner_outline) return [false, "outline_enabled"];
   if (request.enable_coating) return [false, "coating_enabled"];
   if (request.add_loop) return [false, "keychain_loop_enabled"];
   return previewAnalysisParamsMatch({
@@ -878,6 +885,7 @@ export function canReusePlanarVectorPreviewGlb(
     previewEditStateReason: string; previewColorLayers?: Maybe<unknown>; previewLayerHeightMm?: Maybe<unknown>;
   },
 ): [boolean, string] {
+  if (request.enable_cloisonne) return [false, "cloisonne_enabled"];
   if (coreModelingMode !== ModelingMode.VECTOR) return [false, "modeling_mode_not_vector"];
   if (!isNativeSvg) return [false, "source_not_native_svg"];
   if (usesModelSurfaceOverlay) return [false, "model_surface_overlay_enabled"];
@@ -984,8 +992,7 @@ export async function cacheFieldArray(
       error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError ||
       error instanceof KeyError || error instanceof EOFError
     ) {
-      throw new HTTPException(409,
-        `Preview cache ${fieldName} artifact is unavailable or unreadable. Re-run preview before generating ` +
+      throw previewSessionExpired(`Preview cache ${fieldName} artifact is unavailable or unreadable. Re-run preview before generating ` +
         "with recipe overrides.");
     }
     throw error;
@@ -1132,14 +1139,6 @@ export function serializeRecipeOverrideForWorker(item: RecipeOverride): RecipeOv
   return payload;
 }
 
-export function resolveSessionMaterialBackingIndex(sessionData: SessionData, request: ConvertGenerateRequest): number {
-  const selectedMaterials = sessionData.selected_materials || [];
-  const requestedIndex = request.material_backing_material_index !== null
-    ? request.material_backing_material_index
-    : (sessionData.material_backing_material_index ?? null);
-  return resolveMaterialBackingIndex(selectedMaterials, requestedIndex);
-}
-
 /** `array[mask] = values` (or a scalar) along the last axis. */
 function setPixels(matrix: NdArray, mask: Uint8Array, values: number[]): void {
   const layers = matrix.shape[2];
@@ -1179,7 +1178,7 @@ export async function prepareRecipeOverrideWorkerInputs(
   const cachedMaterialMatrix = await cacheFieldArray({ cache, cacheRef, fieldName: "material_matrix", mmapMode: "r" });
   let regionMasks: unknown = pyBool(sessionData.selected_region_masks) ? sessionData.selected_region_masks : new Map();
   const lutMetadata = cache.lut_metadata ?? null;
-  if (cachedMaterialMatrix === null) throw new HTTPException(409, "Preview cache missing material_matrix");
+  if (cachedMaterialMatrix === null) throw previewSessionExpired("Preview cache missing material_matrix");
   if (!(regionMasks instanceof Map)) regionMasks = new Map();
   const liveRegionMasks = regionMasks as Map<string, unknown>;
   sessionData.selected_region_masks = liveRegionMasks;
@@ -1195,7 +1194,9 @@ export async function prepareRecipeOverrideWorkerInputs(
   let baseChannelIdx: number;
   if (lutMetadata === null && pyStr(sessionData.material_source || "lut") === "material_archive") {
     const selectedMaterials = sessionData.selected_materials || [];
-    if (Array.isArray(selectedMaterials) && selectedMaterials.length) {
+    if ((sessionData.material_backing_material_index ?? null) !== null) {
+      baseChannelIdx = resolveSessionMaterialBackingIndex(sessionData, request);
+    } else if (Array.isArray(selectedMaterials) && selectedMaterials.length) {
       const slotNamesSrc = cache.slot_names || (cache.color_conf || {}).slots || [];
       const slotNames = Array.isArray(slotNamesSrc) ? [...slotNamesSrc] : [];
       let previewColors = cache.preview_colors;
@@ -1213,13 +1214,11 @@ export async function prepareRecipeOverrideWorkerInputs(
     // stays continuous with the backing. Override regions are overwritten below.
     const cachedMaskSolid = await cacheFieldArray({ cache, cacheRef, fieldName: "mask_solid", mmapMode: "r" });
     if (cachedMaskSolid === null) {
-      throw new HTTPException(409,
-        "Preview cache missing mask_solid; re-run preview before generating with recipe overrides.");
+      throw previewSessionExpired("Preview cache missing mask_solid; re-run preview before generating with recipe overrides.");
     }
     const maskSolid = cachedMaskSolid as NdArray;
     if (!sameShape(maskSolid.shape, materialMatrixOverride.shape.slice(0, 2))) {
-      throw new HTTPException(409,
-        "mask_solid shape does not match material_matrix; re-run preview before generating with recipe overrides.");
+      throw previewSessionExpired("mask_solid shape does not match material_matrix; re-run preview before generating with recipe overrides.");
     }
     materialMatrixOverride = ensureMaterialMatrixSignedCapacity(materialMatrixOverride, -1, baseChannelIdx);
     const [h, w] = materialMatrixOverride.shape;
@@ -1317,14 +1316,17 @@ export function hasRequestedFridgeMagnetCavities(request: ConvertGenerateRequest
 }
 
 /** Reject native SVG relief branches that would otherwise export flat. */
-export function validateNativeVectorReliefCompatibility(request: ConvertGenerateRequest): void {
+export function validateNativeVectorReliefCompatibility(
+  request: ConvertGenerateRequest, materialSource: unknown = "lut",
+): void {
   if (!request.enable_relief || request.modeling_mode !== ModelingMode.VECTOR) return;
-  if (request.structure_mode !== StructureMode.SINGLE_SIDED || request.color_mode === ColorMode.FIVE_COLOR_EXT) {
+  if (request.structure_mode !== StructureMode.SINGLE_SIDED ||
+    isFiveColorExtendedMode(request.color_mode, materialSource)) {
     throw new HTTPException(422, "Native SVG relief supports only single-sided, non-5-Color Extended models.");
   }
 }
 
-/** Reject heightmap relief generation when the session heightmap is gone (generate.py:2974). */
+/** Reject heightmap relief generation when the session heightmap is gone (`_require_heightmap_for_relief`). */
 export function requireHeightmapForRelief(
   sessionData: SessionData, request: { enable_relief: boolean; height_mode: string | null },
 ): void {
@@ -1335,7 +1337,7 @@ export function requireHeightmapForRelief(
   }
 }
 
-/** Emit a structured log entry; a logging failure never reaches the response (generate.py:4511). */
+/** Emit a structured log entry; a logging failure never reaches the response (`_safe_log`). */
 export function safeLog(level: "debug" | "info" | "warning" | "error", event: string, fields: Record<string, unknown>): void {
   try {
     (log[level] ?? log.info)(event, { event, ...fields });
@@ -1344,26 +1346,57 @@ export function safeLog(level: "debug" | "info" | "warning" | "error", event: st
   }
 }
 
+/** `model_dump(exclude_none=True)` of a flat model. */
+export function withoutNulls(value: object): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(value).filter(([, item]) => item !== null && item !== undefined));
+}
+
+/** The material revisions of the preview, or null when the session has none. Throws when a material has changed. */
+async function requireLockedMaterialRevisions(sessionData: SessionData): Promise<unknown> {
+  const locked: unknown = sessionData.selected_material_revisions ?? null;
+  if (!Array.isArray(locked) || !locked.length) return locked;
+  const names = materialOutputNames(
+    sessionData.selected_materials || [], sessionData.material_backing_material_dir_name ?? null,
+  );
+  let materials: Awaited<ReturnType<typeof loadMaterials>>;
+  try {
+    materials = await loadMaterials(names, { materialsDir: sessionData.project_materials_dir || undefined });
+  } catch (error) {
+    if (!(error instanceof Error) || error instanceof ResourceLoadError) throw error;
+    throw withCause(new HTTPException(409,
+      `Selected materials are no longer available or valid since preview: ${error.message}`), error);
+  }
+  const mismatch = verifyLockedMaterialRevisions(locked, materials);
+  if (mismatch !== null) throw new HTTPException(409, mismatch);
+  return locked;
+}
+
 // ---------------------------------------------------------------- POST /generate
 
 /** Generate a printable 3MF model in a compute task. */
 router.post("/generate", { body: GenerateBody, response: GenerateResponse }, async ({ body, request: httpRequest }) => {
+  const releases: (() => void)[] = [];
   try {
-    return await convertGenerate(body, httpRequest.signal);
+    return await convertGenerate(body, httpRequest.signal, releases);
   } catch (error) {
     if (error instanceof NotImplementedError) throw new HTTPException(501, error.message);
     throw error;
+  } finally {
+    for (const release of releases) release();
   }
 });
 
-async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: AbortSignal): Promise<GenerateResponse> {
+/** `releases` gets the functions that end the protection of the input files. */
+async function convertGenerate(
+  body: t.Infer<typeof GenerateBody>, signal: AbortSignal, releases: (() => void)[],
+): Promise<GenerateResponse> {
   const store = sessionStore;
   const registry = fileRegistry;
   const apiStarted = performance.now();
 
   // 1. Session validation and immutable input snapshot.
   let request: ConvertGenerateRequest = body.params;
-  await revisionBytes(request.project_revision_file_id, registry);
+  const projectRevision = await revisionBytes(request.project_revision_file_id, registry);
   const [sessionData, committedContentRevision, committedSelectionRevision] = await captureGenerationSnapshot(
     store, body.session_id, {
       requestedRevision: request.editor_content_revision,
@@ -1373,25 +1406,29 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
         "refresh the editor state and try again.",
     },
   );
+  validateCloisonneOptions(request, [pyStr(sessionData.image_path || "")]);
+  const wireMap = await pinSessionWireMap(request, store, body.session_id);
+  releases.push(wireMap.release);
   const [cache, cacheRef] = requirePreviewCacheForGenerate(sessionData);
+  request = applySvgPreviewRasterMode(request, sessionData, cache);
   await validateExportDeviceSelection({
     printerId: request.printer_id, slicer: request.slicer, nozzleSize: request.nozzle_size,
     deviceProfileId: request.device_profile_id, buildPlateId: request.build_plate_id,
     custom3mfTemplateId: request.custom_3mf_template_id, supportsCustomTemplate: true,
   });
-  validateNativeVectorReliefCompatibility(request);
+  validateNativeVectorReliefCompatibility(request, sessionData.material_source ?? "lut");
   await requireMaterialSelection(request, sessionData);
 
   // Paths stored during preview.
   let imagePath: string | null = sessionData.image_path ?? null;
   let lutPath: string | null = sessionData.lut_path ?? null;
   const sessionMaterialSource: string = sessionData.material_source ?? "lut";
-  if (!imagePath || !(await pathExists(imagePath))) throw new HTTPException(409, SOURCE_IMAGE_UNAVAILABLE_DETAIL);
+  if (!imagePath || !(await pathExists(imagePath))) throw previewSessionExpired(SOURCE_IMAGE_UNAVAILABLE_DETAIL);
   validateSvgHoleCompensation({
     enabled: request.svg_hole_compensation_enabled, imagePath, modelingMode: request.modeling_mode,
   });
   if (sessionMaterialSource !== "material_archive") {
-    if (!lutPath || !(await nativeFileExists(lutPath))) throw new HTTPException(409, LUT_DATA_UNAVAILABLE_DETAIL);
+    if (!lutPath || !(await nativeFileExists(lutPath))) throw previewSessionExpired(LUT_DATA_UNAVAILABLE_DETAIL);
   } else {
     lutPath = "__material_archive__";
   }
@@ -1419,9 +1456,7 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
   let replacementRegions: Record<string, unknown>[] | null = pyBool(sessionData.replacement_regions)
     ? sessionData.replacement_regions : null;
   if (request.replacement_regions !== null) {
-    replacementRegions = request.replacement_regions.map((r) => ({
-      quantized_hex: r.quantized_hex, matched_hex: r.matched_hex, replacement_hex: r.replacement_hex,
-    }));
+    replacementRegions = request.replacement_regions.map(withoutNulls);
   }
   const recipeOverrides = resolveRecipeOverrides(sessionData, request);
   const previewRecipeOverrides = backfillRecipeOverrideVirtualMaterials(
@@ -1443,9 +1478,9 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
   let generatedColorCardSvg = false;
   if (coreModelingMode === ModelingMode.COLOR_CARD) {
     const colorPalette = pyBool(cache.color_card_source_palette) ? cache.color_card_source_palette : cache.color_palette;
-    if (!pyBool(colorPalette)) throw new HTTPException(409, PREVIEW_COLOR_PALETTE_UNAVAILABLE_DETAIL);
+    if (!pyBool(colorPalette)) throw previewSessionExpired(PREVIEW_COLOR_PALETTE_UNAVAILABLE_DETAIL);
     const hexColors = (colorPalette as Record<string, unknown>[]).filter((e) => "hex" in e).map((e) => e.hex as string);
-    if (!hexColors.length) throw new HTTPException(409, "color_palette has no hex entries.");
+    if (!hexColors.length) throw previewSessionExpired("color_palette has no hex entries.");
     const svgPath = await generateColorCardSvg(hexColors, { showLabels: true });
     store.registerTempFile(body.session_id, svgPath);
     imagePath = svgPath;
@@ -1468,6 +1503,7 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
     heightMode,
     colorHeightMap: request.color_height_map,
     heightmapMaxHeight: request.heightmap_max_height,
+    layerHeightMm: request.layer_height_mm,
     sessionData,
     cache,
     cacheRef,
@@ -1501,12 +1537,12 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
         generationAnalysisTargetWidthMm = pyFloatValue(surfaceTargetWidthMm);
       } catch (error) {
         if (error instanceof PyTypeError || error instanceof ValueError || error instanceof OverflowError) {
-          throw new HTTPException(409, MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
+          throw previewSessionExpired(MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
         }
         throw error;
       }
       if (!Number.isFinite(generationAnalysisTargetWidthMm) || generationAnalysisTargetWidthMm <= 0) {
-        throw new HTTPException(409, MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
+        throw previewSessionExpired(MODEL_SURFACE_CONFIG_UNAVAILABLE_DETAIL);
       }
     }
   }
@@ -1673,6 +1709,7 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
     recipe_override_masks_path: recipeOverrideMasksPath,
     height_mode: heightMode,
     heightmap_path: heightmapPath,
+    ...wireMap.params,
     free_color_set: freeColorSet,
     matched_rgb_path: matchedRgbPath,
     original_matched_rgb_path: originalMatchedRgbPath,
@@ -1692,6 +1729,7 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
     material_min_layer_count: dynamicMaterialSettings[1],
     material_max_layer_count: dynamicMaterialSettings[2],
     material_delta_e00_tolerance: dynamicMaterialSettings[3],
+    ...(generatedColorCardSvg ? { embed_lumina_materials_metadata: false } : {}),
   };
   const cachedScale = cache.pixel_scale;
   if (
@@ -1703,7 +1741,10 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
     params.cached_raster_pixel_scale = Number(cachedScale);
   }
   if (sessionMaterialSource === "material_archive") {
+    const lockedRevisions = await requireLockedMaterialRevisions(sessionData);
+    params.material_backing_material_dir_name = sessionData.material_backing_material_dir_name ?? null;
     params.selected_materials = sessionData.selected_materials || [];
+    if (lockedRevisions !== null) params.selected_material_revisions = lockedRevisions;
     params.material_layer_count = sessionData.material_layer_count ?? null;
     params.material_layer_height_mm = sessionData.material_layer_height_mm ?? null;
     // The exhaustive-cache grid resolution chosen at preview time; null keeps the low-tier default.
@@ -1727,6 +1768,10 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
 
   // Detach worker scalars and nested edit metadata from the session snapshot.
   workerParams = deepCopy(workerParams);
+  releases.push(await holdExportInputs(
+    imagePath, lutPath, workerParams,
+    projectRevision === null ? null : (await registry.getEntry(request.project_revision_file_id!))?.path,
+  ));
 
   // Re-read the editor revision after every path was assembled; reject a mixed snapshot.
   await assertEditorSnapshotCurrent(store, body.session_id, committedContentRevision, {
@@ -1745,16 +1790,15 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
     if (EXPORT_INPUT_ERRORS.some((cls) => error instanceof cls)) throw toHttpException(error, "3MF inputs");
     if (error instanceof ModelSurfaceError) {
       const detail = publicModelSurfaceErrorDetail(error);
-      if (detail === null) throw new HTTPException(500, MODEL_GENERATION_FAILED_DETAIL);
+      if (detail === null) throw withCause(toHttpException(error, "model_surface"), error);
       throw new HTTPException(422, detail);
     }
     if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
       handleCoreError(error, "3MF generation");
     }
-    if (error instanceof CachedPreviewAnalysisError) throw new HTTPException(409, STANDARD_CACHED_ANALYSIS_INVALID_DETAIL);
-    if (error instanceof BrokenProcessPool) throw new HTTPException(503, MODEL_GENERATION_FAILED_DETAIL);
+    if (error instanceof CachedPreviewAnalysisError) throw previewSessionExpired(STANDARD_CACHED_ANALYSIS_INVALID_DETAIL);
     if (error instanceof NotImplementedError) throw error;
-    if (isRouterHandledError(error)) throw new HTTPException(500, MODEL_GENERATION_FAILED_DETAIL);
+    if (isRouterHandledError(error)) throw withCause(toHttpException(error, "export"), error);
     throw error;
   }
   const workerElapsed = performance.now() - workerStarted;
@@ -1791,26 +1835,23 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
     throw error;
   }
 
-  const placementWarnings = await readWipeTowerPlacementWarnings(threemfPath);
+  const exportWarnings = await readExportWarnings(threemfPath);
 
   // Register the download (not owned by the session, so it outlives it until its TTL).
   const sid = body.session_id;
   let preview3dUrl: string | null = null;
   let downloadId: string | null = null;
+  let generatedGlbId: string | null = null;
   let registrationComplete = false;
   try {
     try {
-      let downloadFilename: string | null = null;
+      // The storage name is random, so the worker reports the name of the file.
+      let downloadFilename: string | null = result.threemf_filename ?? null;
       if (body.preserve_upload_filename_for_3mf && !generatedColorCardSvg) {
-        downloadFilename = generatePreservedUpload3mfFilename(sessionData.source_basename ?? null);
-        // `Path(None)` raises TypeError, as in Python.
-        if (downloadFilename === null) throw new PyTypeError("expected str, bytes or os.PathLike object, not NoneType");
-        downloadFilename = withSuffix(downloadFilename, pathSuffix(threemfPath));
+        const preservedName = generatePreservedUpload3mfFilename(sessionData.source_basename ?? null);
+        if (preservedName) downloadFilename = withSuffix(preservedName, pathSuffix(threemfPath));
       }
-      threemfPath = await embedGeneratedProject(threemfPath, request.project_revision_file_id, registry);
-      // Python's default name is os.path.basename(threemf_path); the Web's storage name is random, so the
-      // worker reports the name Python's file has.
-      downloadFilename ??= result.threemf_filename ?? null;
+      threemfPath = await embedProjectRevision(threemfPath, projectRevision);
       downloadId = await registry.registerPath(crypto.randomUUID(), threemfPath, downloadFilename ?? undefined, {
         ttlSeconds: BATCH_DOWNLOAD_TTL_SECONDS,
       });
@@ -1823,7 +1864,7 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
         error_message: error.message,
         path: threemfPath,
       });
-      throw new HTTPException(500, MODEL_GENERATION_FAILED_DETAIL);
+      throw withCause(toHttpException(error, "export"), error);
     }
 
     if (glbReusesPreviewPath) {
@@ -1832,18 +1873,23 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
       if (isDict(latestCacheValue)) {
         const latestCache = isPreviewCacheArtifactRef(latestCacheValue)
           ? getPreviewCacheMetadata(latestCacheValue) : latestCacheValue;
-        const currentPreview = await resolveRegisteredPreviewGlb({ cache: latestCache, sid, registry });
-        if (currentPreview !== null && pathsReferToSameFile(currentPreview[1], glbPath)) preview3dUrl = currentPreview[0];
+        const currentPreview = await resolveRegisteredPreviewGlb(latestCache, sid, registry);
+        if (currentPreview !== null && pathsReferToSameFile(currentPreview.path, glbPath)) preview3dUrl = currentPreview.url;
       }
       log.debug("Generated model reused the registered preview GLB", {
         event: "converter_generate_glb_reused", session_id: sid, preview_url_current: preview3dUrl !== null,
       });
+    } else if (request.enable_cloisonne && glbPath && (await pathExists(glbPath))) {
+      generatedGlbId = await registry.registerPath(crypto.randomUUID(), glbPath, undefined, {
+        ttlSeconds: BATCH_DOWNLOAD_TTL_SECONDS,
+      });
+      preview3dUrl = `/api/files/${generatedGlbId}`;
     }
     registrationComplete = true;
   } finally {
     if (downloadId === null) await removeTempPath(threemfPath);
     else if (!registrationComplete) await registry.cleanupFile(downloadId).catch(() => 0);
-    if (glbPath && !glbReusesPreviewPath) await removeTempPath(glbPath);
+    if (glbPath && !glbReusesPreviewPath && generatedGlbId === null) await removeTempPath(glbPath);
   }
 
   const apiTotal = performance.now() - apiStarted;
@@ -1872,7 +1918,7 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
     overhead_ms: performanceTiming.overhead_ms,
   });
 
-  if (sessionMaterialSource === "material_archive") {
+  if (sessionMaterialSource === "material_archive" && !sessionData.project_materials_dir) {
     await recordMaterialArchiveUsageSafe({ selectedMaterials: sessionData.selected_materials, colorMode: request.color_mode });
   }
 
@@ -1882,7 +1928,7 @@ async function convertGenerate(body: t.Infer<typeof GenerateBody>, signal: Abort
     download_url: `/api/files/${downloadId}`,
     preview_3d_url: preview3dUrl,
     threemf_disk_path: null,
-    warnings: placementWarnings,
+    warnings: exportWarnings,
     // Missing timing fields get their defaults, as in PerformanceTimingResponse.
     performance_timing: performanceTiming as never,
     editor_content_revision: committedContentRevision,

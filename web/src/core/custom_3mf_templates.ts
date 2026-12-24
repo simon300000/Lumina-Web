@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/custom_3mf_templates.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/custom_3mf_templates.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -15,10 +15,14 @@
 import {
   BadZipFile, FileNotFoundError, JSONDecodeError, KeyError, OSError, PyTypeError, UnicodeDecodeError, ValueError,
 } from "../engine/errors.ts";
+import { withCause } from "../engine/http.ts";
 import { SUPPORTED_SLICERS, normalizeSlicerSoftwareId } from "../config/printers.ts";
-import { compareCodePoints, PyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json.ts";
-import { pyBool, pyGet, pyGetItem, pyInt, pyStr, pyTypeName, pyStrip } from "../lib/py_builtins.ts";
-import { ZipReader } from "../lib/zip.ts";
+import { compareCodePoints, PyFloat, pyFloat, pyJsonDumps, pyJsonLoads } from "../lib/python_json.ts";
+import {
+  pyBool, pyFloatValue, pyGet, pyGetItem, pyInt, pyLower, pyRound, pyStr, pyTypeName, pyStrip,
+} from "../lib/py_builtins.ts";
+import { openZipFile } from "../lib/zip_file.ts";
+import { DEFAULT_EXPORT_SETTINGS, exportProcessSettings } from "../utils/slicer_3mf_support.ts";
 import {
   type MetadataTarget,
   detectTemplateSource,
@@ -26,13 +30,23 @@ import {
   nativeProjectSourceCatalog,
   processSettingAliases,
   projectSourceHints,
+  readProjectLayout,
   readProjectMaterialSlots,
+  resolveTemplateBuildPlate,
   selectUserTemplateMetadataTarget,
   templateImportParts,
 } from "../utils/fatcat_metadata.ts";
 import { BrowserTemplateStore } from "./custom_3mf_template_store.ts";
-import { TemplateLayoutError, TemplateSlotCapacityError } from "./errors.ts";
+import { InvalidSavedTemplateError, TemplateLayoutError, TemplateSlotCapacityError } from "./errors.ts";
+import { type ExportPlan, resolveExportPlan, resolveVectorLineWidthMm } from "./print_layers.ts";
 import { prepareTemplateForExport } from "./template_material_mapping.ts";
+import { ZipBudget, checkZipArchiveSize, preflightZipDirectory } from "./zip_budget.ts";
+
+export const TEMPLATE_MAX_ARCHIVE_BYTES = 512 * 1024 ** 2;
+export const TEMPLATE_MAX_ENTRIES = 4096;
+export const TEMPLATE_MAX_PART_BYTES = 128 * 1024 ** 2;
+export const TEMPLATE_MAX_EXPANDED_BYTES = 2 * 1024 ** 3;
+const IMPORT_PART_KEYS = ["project_settings", "source_model", "slice_info", "model_settings", "plate_sidecar"];
 
 /** `user`: the persistent user templates; `project`: per-project templates in temp storage. */
 export type TemplateScope = "user" | "project";
@@ -138,9 +152,31 @@ function decodeUtf8(bytes: Uint8Array): string {
   }
 }
 
-function optionalText(package_: ZipReader, part: string): string | null {
-  if (package_.get(part) === undefined) return null;
-  return decodeUtf8(package_.read(part));
+/** Read the parts that an import needs from a package within the template limits. Each part is read once. */
+async function openTemplateParts(
+  file: Blob, partsBySlicer: ReadonlyMap<string, Readonly<Record<string, string>>>,
+): Promise<{ read(part: string): Promise<string>; optional(part: string): Promise<string | null> }> {
+  await preflightZipDirectory(file, TEMPLATE_MAX_ENTRIES);
+  const archive = await openZipFile(file);
+  const budget = new ZipBudget(TEMPLATE_MAX_ENTRIES, TEMPLATE_MAX_PART_BYTES, TEMPLATE_MAX_EXPANDED_BYTES);
+  budget.preflight(archive.entries, new Set(
+    [...partsBySlicer.values()].flatMap((paths) => IMPORT_PART_KEYS.map((key) => paths[key]!)),
+  ));
+  const parts = new Map<string, string>();
+  const read = async (part: string): Promise<string> => {
+    const known = parts.get(part);
+    if (known !== undefined) return known;
+    // As in zipfile, the last entry with a name wins.
+    const member = archive.entries.findLast((entry) => entry.name === part);
+    if (member === undefined) throw new KeyError(part);
+    if (member.method !== 0 && member.method !== 8) throw new BadZipFile("Unsupported 3MF part compression");
+    const chunks: Uint8Array<ArrayBuffer>[] = [];
+    for await (const chunk of budget.chunks(archive, member)) chunks.push(chunk);
+    const text = decodeUtf8(new Uint8Array(await new Blob(chunks).arrayBuffer()));
+    parts.set(part, text);
+    return text;
+  };
+  return { read, optional: async (part) => (archive.has(part) ? read(part) : null) };
 }
 
 /** The Python exception types `import_template` turns into one friendly `ValueError`. */
@@ -153,13 +189,17 @@ function newTemplateId(): string {
   return crypto.randomUUID().replaceAll("-", "");
 }
 
-/** Store project settings, excluding source geometry. / 保存项目配置，不保存来源模型。 */
+/**
+ * `import_template_stream`: store project settings, excluding source geometry. The package is not trusted: it is
+ * read from the file in chunks and within limits. / 保存项目配置，不保存来源模型。
+ */
 export async function importTemplate(
-  payload: Uint8Array,
+  file: Blob,
   name: string,
   options: { slicerHint?: string | null; store?: TemplateStore; idFactory?: () => string } = {},
 ): Promise<Record<string, any>> {
   const { slicerHint = null } = options;
+  checkZipArchiveSize(file.size, TEMPLATE_MAX_ARCHIVE_BYTES);
   let selected: string | null = null;
   if (slicerHint) {
     selected = normalizeSlicerSoftwareId(slicerHint);
@@ -170,24 +210,25 @@ export async function importTemplate(
   let result: Record<string, any>;
   let settings: Record<string, any>;
   try {
-    const package_ = new ZipReader(payload);
-    const sourcePaths = templateImportParts("BambuStudio");
-    const sourceModel = optionalText(package_, sourcePaths["source_model"]!);
-    const sliceInfo = optionalText(package_, sourcePaths["slice_info"]!);
+    const partsBySlicer = new Map(SUPPORTED_SLICERS.map(({ id }) => [id, templateImportParts(id)]));
+    const { read, optional } = await openTemplateParts(file, partsBySlicer);
+    const sourcePaths = partsBySlicer.get("BambuStudio")!;
+    const sourceModel = await optional(sourcePaths["source_model"]!);
+    const sliceInfo = await optional(sourcePaths["slice_info"]!);
     const source = detectTemplateSource(sourceModel, sliceInfo);
     const sourceSlicer = source["source_slicer"];
     const targetSlicer = selected || sourceSlicer;
     if (targetSlicer === null || targetSlicer === undefined) {
       throw new ValueError("Save the template as a project in a supported slicer first");
     }
-    const paths = templateImportParts(targetSlicer);
-    if (package_.get(paths["project_settings"]!) === undefined) throw new KeyError(paths["project_settings"]);
+    const paths = partsBySlicer.get(targetSlicer);
+    if (paths === undefined) throw new KeyError(targetSlicer);
     result = importTemplateMetadata(
-      decodeUtf8(package_.read(paths["project_settings"]!)),
-      optionalText(package_, paths["source_model"]!),
-      optionalText(package_, paths["slice_info"]!),
-      optionalText(package_, paths["model_settings"]!),
-      optionalText(package_, paths["plate_sidecar"]!),
+      await read(paths["project_settings"]!),
+      await optional(paths["source_model"]!),
+      await optional(paths["slice_info"]!),
+      await optional(paths["model_settings"]!),
+      await optional(paths["plate_sidecar"]!),
       { slicerId: targetSlicer, explicitSlicerHint: selected !== null },
     );
     settings = result["settings"];
@@ -209,6 +250,7 @@ export async function importTemplate(
     filament_count: result["filament_count"],
     source_slicer: result["source_slicer"],
     source_version: result["source_version"],
+    print_process: extractPrintProcess(settings, { nozzleDiameter: result["nozzle_diameter"] }),
   };
 
   const target = selectUserTemplateMetadataTarget({ slicer: metadata["slicer"], buildPlateId: null });
@@ -219,7 +261,19 @@ export async function importTemplate(
   return metadata;
 }
 
-/** List saved templates. / 列出已保存模板。 */
+/** `dict(value)` of a saved JSON value. */
+function pyDict(value: any): Record<string, any> {
+  if (value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof PyFloat)) {
+    return { ...value };
+  }
+  if ((Array.isArray(value) || typeof value === "string") && value.length === 0) return {};
+  throw new PyTypeError(`cannot convert '${pyTypeName(value)}' object to a dictionary`);
+}
+
+/**
+ * List saved templates. The process summary is always made from the settings, so templates that were saved
+ * without one have it too. / 列出已保存模板。
+ */
 export async function listTemplates(options: { store?: TemplateStore } = {}): Promise<any[]> {
   const store = resolveStore(options.store);
   const result: any[] = [];
@@ -232,7 +286,11 @@ export async function listTemplates(options: { store?: TemplateStore } = {}): Pr
       if (document === null || typeof document !== "object" || Array.isArray(document) || !hasOwn(document, "metadata")) {
         continue;
       }
-      result.push(document["metadata"]);
+      const metadata = pyDict(document["metadata"]);
+      metadata["print_process"] = extractPrintProcess(pyGet(document, "settings"), {
+        nozzleDiameter: pyGet(metadata, "nozzle_diameter"),
+      });
+      result.push(metadata);
     } catch (error) {
       if (!(error instanceof OSError || error instanceof ValueError || error instanceof KeyError ||
         error instanceof PyTypeError)) throw error;
@@ -242,29 +300,100 @@ export async function listTemplates(options: { store?: TemplateStore } = {}): Pr
   return result;
 }
 
-async function readDocument(location: TemplateLocation, store: TemplateStore): Promise<any> {
-  const text = await store.read(location.scope, location.id);
-  if (text === null) {
-    throw new FileNotFoundError(2, "No such file or directory", documentPath(location));
-  }
-  return pyJsonLoads(text);
-}
-
-const documentItem = pyGetItem;
-
 /** Load saved settings with source slicer identity. / 加载配置及来源切片软件标识。 */
 export async function loadTemplate(
   templateId: string,
   options: { store?: TemplateStore } = {},
 ): Promise<Record<string, any>> {
-  const document = await readDocument(templateLocation(templateId), resolveStore(options.store));
-  return settingsWithSource(documentItem(document, "settings"), documentItem(document, "metadata"));
+  const location = templateLocation(templateId);
+  const store = resolveStore(options.store);
+  try {
+    const text = await store.read(location.scope, location.id);
+    if (text === null) throw new FileNotFoundError(2, "No such file or directory", documentPath(location));
+    const document = pyJsonLoads(text);
+    const settings = pyGetItem(document, "settings");
+    const metadata = pyGetItem(document, "metadata");
+    if (!isMapping(settings) || !isMapping(metadata)) {
+      throw new PyTypeError("Saved 3MF template settings and metadata must be objects");
+    }
+    return settingsWithSource(settings, metadata);
+  } catch (error) {
+    if (!(error instanceof ValueError || error instanceof KeyError || error instanceof PyTypeError)) throw error;
+    throw withCause(new InvalidSavedTemplateError(
+      "The saved 3MF template is damaged. Import the original template again.",
+    ), error);
+  }
 }
 
-function settingsWithSource(settings: any, metadata: any): Record<string, any> {
-  if (settings === null || typeof settings !== "object" || Array.isArray(settings) || settings instanceof PyFloat) {
-    throw new PyTypeError(`'${pyTypeName(settings)}' object is not a mapping`);
+const isMapping = (value: unknown): value is Record<string, any> =>
+  value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof PyFloat);
+
+const firstSettingValue = (raw: unknown): unknown => (Array.isArray(raw) ? raw[0] ?? null : raw ?? null);
+
+const removeSuffix = (text: string, suffix: string): string =>
+  (text.endsWith(suffix) ? text.slice(0, -suffix.length) : text);
+
+/** `float(text)`, or null unless it is finite and greater than 0. */
+function positiveFloat(text: string): number | null {
+  let value: number;
+  try {
+    value = pyFloatValue(text);
+  } catch (error) {
+    if (error instanceof ValueError) return null;
+    throw error;
   }
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+function templateNozzleMm(settings: Readonly<Record<string, any>>, nozzleDiameter: unknown): number {
+  const raw = firstSettingValue(pyGet(settings, "nozzle_diameter")) ?? firstSettingValue(nozzleDiameter);
+  if (raw === null) return 0.4;
+  return positiveFloat(pyStrip(removeSuffix(pyLower(pyStrip(pyStr(raw))), "mm"))) ?? 0.4;
+}
+
+function parsePercentSetting(raw: unknown): number | PyFloat | null {
+  const value = firstSettingValue(raw);
+  if (value === null) return null;
+  const text = pyStrip(pyStr(value));
+  const hadPercent = text.endsWith("%");
+  let parsed = positiveFloat(hadPercent ? pyStrip(text.slice(0, -1)) : text);
+  if (parsed === null) return null;
+  if (!hadPercent && parsed <= 1) parsed *= 100;
+  return pyFloat(pyRound(parsed, 3));
+}
+
+function parseLengthMmSetting(raw: unknown, nozzleMm: number): number | PyFloat | null {
+  const value = firstSettingValue(raw);
+  if (value === null) return null;
+  const text = pyLower(pyStrip(pyStr(value)));
+  if (text.endsWith("%")) {
+    const percent = positiveFloat(pyStrip(text.slice(0, -1)));
+    return percent === null ? null : pyFloat(pyRound((nozzleMm * percent) / 100, 4));
+  }
+  const parsed = positiveFloat(pyStrip(removeSuffix(text, "mm")));
+  return parsed === null ? null : pyFloat(pyRound(parsed, 4));
+}
+
+/** Read the optional first-layer process settings of a saved or imported template. */
+export function extractPrintProcess(
+  settings: unknown, options: { nozzleDiameter?: unknown } = {},
+): Record<string, any> {
+  const data = isMapping(settings) ? settings : {};
+  const nozzleMm = templateNozzleMm(data, options.nozzleDiameter ?? null);
+  const wall = firstSettingValue(pyGet(data, "wall_generator"));
+  const wallText = pyLower(pyStrip(pyStr(pyBool(wall) ? wall : "arachne")));
+  return {
+    wall_generator: ["classic", "classicwall", "classic_wall"].includes(wallText) ? "classic" : "arachne",
+    initial_layer_line_width_mm: parseLengthMmSetting(pyGet(data, "initial_layer_line_width"), nozzleMm) ??
+      parseLengthMmSetting(pyGet(data, "line_width"), nozzleMm),
+    min_feature_size_pct: parsePercentSetting(pyGet(data, "min_feature_size")),
+    min_bead_width_pct: parsePercentSetting(pyGet(data, "min_bead_width")),
+  };
+}
+
+function settingsWithSource(
+  settings: Readonly<Record<string, any>>, metadata: Readonly<Record<string, any>>,
+): Record<string, any> {
   const result: Record<string, any> = { ...settings };
   Object.defineProperty(result, "_lumina_template_slicer", {
     value: pyGetItem(metadata, "slicer"), writable: true, enumerable: true, configurable: true,
@@ -283,8 +412,45 @@ export function requireTemplateSlotCapacity(
   options: { target: MetadataTarget },
 ): number {
   const availableSlots = readProjectMaterialSlots(template, { target: options.target }).length;
-  if (requiredSlots > availableSlots) throw new TemplateSlotCapacityError(requiredSlots, availableSlots);
+  if (requiredSlots > availableSlots) {
+    throw new TemplateSlotCapacityError(requiredSlots, availableSlots, projectSourceHints(template));
+  }
   return availableSlots;
+}
+
+/** Resolve the imported bed using the native sidecar and project precedence. */
+export function importedTemplateBuildPlate(
+  template: Readonly<Record<string, any>>, target: MetadataTarget,
+): Record<string, string> {
+  return resolveTemplateBuildPlate({
+    slicerId: target.slicerId,
+    defaultBuildPlateUid: target.buildPlateUid,
+    modelPlateValue: pyGet(template, "_lumina_template_plate_value"),
+    sidecarBedValue: pyGet(template, "_lumina_template_sidecar_bed"),
+    projectBedValue: pyGetItem(readProjectLayout(template, { slicerId: target.slicerId }), "bed_type"),
+  });
+}
+
+/** The process settings that an export writes into a template. */
+export async function templateExportProcessSettings(
+  params: Readonly<Record<string, any>>,
+  options: { slicer: string; backingHeightMm?: number | null; plan?: ExportPlan | null },
+): Promise<Record<string, any>> {
+  const { slicer, backingHeightMm = null } = options;
+  const plan = options.plan ?? resolveExportPlan(
+    backingHeightMm === null ? params : { ...params, bambu_base_height_mm: backingHeightMm },
+  );
+  let vectorLineWidth: string | null = null;
+  if (!plan.surface && params["modeling_mode"] === "vector") {
+    // Loaded only here: other users of this module do not need the SVG code.
+    const { svgVectorRequiresRasterCompositing } = await import("./native_svg_adapter.ts");
+    if (!(await svgVectorRequiresRasterCompositing(params["image_path"], "vector"))) {
+      vectorLineWidth = resolveVectorLineWidthMm(params["nozzle_size"] ?? null);
+    }
+  }
+  return exportProcessSettings(
+    slicer, DEFAULT_EXPORT_SETTINGS, plan.layerSettings({ vectorLineWidth }), plan.backing.density,
+  );
 }
 
 const isPyInt = (value: unknown): boolean =>

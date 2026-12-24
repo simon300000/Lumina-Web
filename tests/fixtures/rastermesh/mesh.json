@@ -4553,8 +4553,52 @@
    },
    "material_id": 1,
    "height_px": 2,
-   "error": "ValueError",
-   "message": "Layered mesh grid is too large for compact topology keys"
+   "mesh": {
+    "vertices": {
+     "dtype": "float64",
+     "shape": [
+      28462,
+      3
+     ],
+     "sha256": "e7993e81589f511bc9246527d9278b60987f84c81a96b6a9a4fa982c501bf282"
+    },
+    "faces": {
+     "dtype": "int64",
+     "shape": [
+      56920,
+      3
+     ],
+     "sha256": "0056b3e7d6ed5149be392d680de060d5cd4193a9809d3798df3bdeb13ed541a1"
+    },
+    "metadata": {
+     "layered_mesh_stats": {
+      "source_voxel_count": 46239,
+      "component_count": 1,
+      "exposed_unit_face_count": 149390,
+      "merged_patch_count": 21346,
+      "component_chunk_count": 1,
+      "peak_component_patch_count": 21346,
+      "vertex_count": 28462,
+      "face_count": 56920,
+      "lattice_float32_bytes": 1024584,
+      "materialized_bytes": 2049168,
+      "source_contact_edge_pair_count": 0,
+      "source_contact_point_pair_count": 0,
+      "source_contact_normalized_edge_count": 0
+     },
+     "integer_topology_scale": 2
+    },
+    "ranges": {
+     "dtype": "int64",
+     "shape": [
+      1,
+      4
+     ],
+     "sha256": "c883abf990a08dafae43c2c73c75a86eda98c32e683f98fc19aef8b2a6e042bc",
+     "array": "c883abf990a08daf"
+    },
+    "conditional": true
+   }
   },
   "long_cuboid": {
    "volume": {

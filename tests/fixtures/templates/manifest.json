@@ -1,11 +1,15 @@
 {
  "generator": "gen_templates.py",
- "source": "upstream core/custom_3mf_templates.py @ ec3df716 with faked FatCat bindings; two real projects copied from upstream tests/fixtures/fatcat",
+ "source": "upstream core/custom_3mf_templates.py @ e31d78c8 with faked FatCat bindings; two real projects copied from upstream tests/fixtures/fatcat",
  "license": "AGPL-3.0-only (upstream test fixtures and generated reference data)",
  "files": {
   "template_cases.json": {
-   "bytes": 156820,
-   "sha256": "b6107cc6bb620686870633c3fad6e89dc9ad5cc7c214a23bade31993c1f55972"
+   "bytes": 245205,
+   "sha256": "d692156a2a5d3464623dd3711bf3fcc039f8bf37124f892ac3a9bbf0b24e859e"
+  },
+  "zips/bad-crc.3mf": {
+   "bytes": 877,
+   "sha256": "e04976c728575759f32530b235b827eb69fd60cbad762404a91494844cdaecc3"
   },
   "zips/bad-json.3mf": {
    "bytes": 702,
@@ -39,9 +43,21 @@
    "bytes": 706,
    "sha256": "4fc49bddd1994a7d6dd14d36b95081e467be58d6913107f952f5f676ef65f8a8"
   },
+  "zips/bzip2.3mf": {
+   "bytes": 1065,
+   "sha256": "5b89633de46a6cc5f6555a25ed8e5ef2fea4bd69b985e876b522f7dea0f43fc4"
+  },
+  "zips/declared-smaller.3mf": {
+   "bytes": 877,
+   "sha256": "31e659120b83b361a70d83b5c4364fa2688c43eee384821af0edd793b92a4e25"
+  },
   "zips/dir-entries.3mf": {
    "bytes": 1057,
    "sha256": "096299cb38e56e38d58463785ca849c5c1b514564e4ee3e0392633df196cd970"
+  },
+  "zips/directory-too-large.3mf": {
+   "bytes": 877,
+   "sha256": "b219fefe5f41b2698ad2ab778b8d71b41ed70003e60c86b96b315b177bc1f99f"
   },
   "zips/duplicate-members.3mf": {
    "bytes": 956,
@@ -50,6 +66,18 @@
   "zips/empty.3mf": {
    "bytes": 22,
    "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+  },
+  "zips/encrypted.3mf": {
+   "bytes": 877,
+   "sha256": "d5a1c9569f43b071f12229fba3c046827b8afa13f93d6dcd7f55b736fbf5449d"
+  },
+  "zips/expanded-too-large.3mf": {
+   "bytes": 1107,
+   "sha256": "c8a3c2f81f27524b1ee90727f2e8df81d0ac63c949872ebb9b414beee50074f5"
+  },
+  "zips/extra-parts.3mf": {
+   "bytes": 1107,
+   "sha256": "4ef3c563a60baf17d628b09a573efc7469cd1687a192bcf48ff1a893563f28d7"
   },
   "zips/geometry-only.3mf": {
    "bytes": 143,
@@ -83,6 +111,18 @@
    "bytes": 908,
    "sha256": "8b09c92b28e2e6530490b2cee4fce94d9d7eb89ce41bd66f85109c6d5d69e2d1"
   },
+  "zips/other-part-large.3mf": {
+   "bytes": 1107,
+   "sha256": "8e42ec0c072e2f08da070b2140939e740b9af3176e4c3f16281425298693e91e"
+  },
+  "zips/part-at-limit.3mf": {
+   "bytes": 1107,
+   "sha256": "081748c11fb6ac7ef4843e1aebbfb0697be744666e29fa7d1125e0b4bc98851c"
+  },
+  "zips/part-too-large.3mf": {
+   "bytes": 1107,
+   "sha256": "3d98d92187820df3d7acee011d7f88b8a4c5dba486292f0f2164b08884a9e85b"
+  },
   "zips/project.3mf": {
    "bytes": 877,
    "sha256": "7331070cc26d94b87272f8c3105ed33429acf9cac6746e3859db505655ed42d2"
@@ -90,6 +130,10 @@
   "zips/stored.3mf": {
    "bytes": 938,
    "sha256": "a7b47ef8c8ba0c98549a10a665935669a7acbfcc66e70f830c581eef9722dd95"
+  },
+  "zips/too-many-entries.3mf": {
+   "bytes": 877,
+   "sha256": "a0a9645a35b3bc2f6432f26dc9dea49b442ae8fe5e0f54279a2c123cd43696a9"
   },
   "zips/truncated.3mf": {
    "bytes": 847,

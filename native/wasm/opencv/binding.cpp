@@ -150,6 +150,18 @@ API(void) lcv_GaussianBlur(Mat *src, Mat *dst, int kw, int kh, double sigmaX, do
 API(void) lcv_dilate(Mat *src, Mat *dst, Mat *kernel, int iterations) {
   guard([&] { dilate(*src, *dst, *kernel, Point(-1, -1), iterations); });
 }
+API(void) lcv_erode(Mat *src, Mat *dst, Mat *kernel, int iterations) {
+  guard([&] { erode(*src, *dst, *kernel, Point(-1, -1), iterations); });
+}
+API(void) lcv_Sobel(Mat *src, Mat *dst, int ddepth, int dx, int dy, int ksize) {
+  guard([&] { Sobel(*src, *dst, ddepth, dx, dy, ksize); });
+}
+API(void) lcv_distanceTransform(Mat *src, Mat *dst, int distanceType, int maskSize) {
+  guard([&] { distanceTransform(*src, *dst, distanceType, maskSize); });
+}
+API(void) lcv_watershed(Mat *image, Mat *markers) {
+  guard([&] { watershed(*image, *markers); });
+}
 API(void) lcv_morphologyEx(Mat *src, Mat *dst, int op, Mat *kernel, int iterations) {
   guard([&] { morphologyEx(*src, *dst, op, *kernel, Point(-1, -1), iterations); });
 }
@@ -187,8 +199,8 @@ API(void) lcv_findContours(Mat *image, Mat *points, Mat *lengths, Mat *hierarchy
     flatten(contours, *points, *lengths);
   });
 }
-API(void) lcv_fillPoly(Mat *img, Mat *points, Mat *lengths, COLOR) {
-  guard([&] { fillPoly(*img, unflatten(*points, *lengths), COLOR_VALUE); });
+API(void) lcv_fillPoly(Mat *img, Mat *points, Mat *lengths, COLOR, int shift, int offsetX, int offsetY) {
+  guard([&] { fillPoly(*img, unflatten(*points, *lengths), COLOR_VALUE, LINE_8, shift, Point(offsetX, offsetY)); });
 }
 API(void) lcv_drawContours(Mat *img, Mat *points, Mat *lengths, int index, COLOR, int thickness) {
   guard([&] { drawContours(*img, unflatten(*points, *lengths), index, COLOR_VALUE, thickness); });

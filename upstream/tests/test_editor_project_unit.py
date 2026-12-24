@@ -15,6 +15,18 @@ from api.selection_state import pack_applied_region_mask, resolve_recipe_overrid
 from api.session_store import SessionStore
 from config import LUTMetadata, PaletteEntry
 
+def _legacy_document(payload: bytes) -> dict:
+    from api.editor_snapshot_archive import read_snapshot
+    from api.session_value_codec import encode_session_value
+    if payload.startswith(b"PK"):
+        document = read_snapshot(payload)
+        document["checkpoint"] = encode_session_value(document["checkpoint"])
+        document["version"] = 1
+        document.pop("arrays")
+        return document
+    return json.loads(gzip.decompress(payload))
+
+
 
 @pytest.fixture
 def source_image(tmp_path: Path) -> Path:
@@ -82,7 +94,7 @@ def test_portable_editor_restores_disjoint_pixels_selection_and_recipe(source_im
     resolved = resolve_recipe_override_masks(checkpoint["session_fields"], source["recipe_overrides"], mask.shape)
     np.testing.assert_array_equal(resolved["region-8"], mask)
     assert checkpoint["preview_cache_arrays"]["vector_parse_clip_cache_path"] == "/tmp/new-geometry.pkl"
-    assert b"/tmp/old-" not in gzip.decompress(payload)
+    assert b"/tmp/old-" not in json.dumps(_legacy_document(payload)).encode()
 
 
 def test_editor_asset_survives_artifact_source_session_cleanup(source_image: Path) -> None:
@@ -159,13 +171,13 @@ def test_lut_binding_is_stable_when_recipe_edit_adds_cache_metadata(source_image
     # The recipe dialog populates an initially absent vector metadata cache.
     source["preview_cache"]["lut_metadata"] = LUTMetadata(palette=[PaletteEntry("Virtual", "User material")])
     after = build_editor_project(source)
-    assert json.loads(gzip.decompress(before))["binding"] == json.loads(gzip.decompress(after))["binding"]
+    assert _legacy_document(before)["binding"] == _legacy_document(after)["binding"]
     fresh = _session(source_image)
     fresh["lut_path"] = str(lut)
     fresh["preview_cache"].pop("lut_metadata")
     decode_editor_project(after, fresh)
     # Archives written before source metadata was bound remain readable.
-    legacy = json.loads(gzip.decompress(before))
+    legacy = _legacy_document(before)
     legacy["binding"]["palette"] = {}
     decode_editor_project(gzip.compress(json.dumps(legacy).encode()), fresh)
 
@@ -332,6 +344,8 @@ def test_editor_routes_restore_a_fresh_session_with_committed_selection(
     try:
         exported = client.get(f"/api/convert/editor-project/{original}", params={"selection_revision": 8})
         assert exported.status_code == 200, exported.text
+        assert exported.content.startswith(b"PK")
+        assert exported.headers["content-type"] == "application/zip"
         store.close(original)
         restored = client.post(
             f"/api/convert/editor-project/{fresh}/restore",
@@ -452,6 +466,8 @@ def test_imported_project_recipe_masks_survive_next_recipe_application(
         saved_selection = mutate("point-toggle", x=0, y=3)
         exported = client.get(f"/api/convert/editor-project/{original}")
         assert exported.status_code == 200, exported.text
+        assert exported.content.startswith(b"PK")
+        assert exported.headers["content-type"] == "application/zip"
         restored = client.post(
             f"/api/convert/editor-project/{fresh}/restore",
             files={"file": ("editor.json.gz", exported.content, "application/gzip")},
@@ -609,7 +625,7 @@ def test_svg_preview_restores_sampling_density_independently_of_cropped_pixel_sc
     payload = build_editor_project(source)
     params = editor_project_preview_params(payload, image_path=str(image), modeling_mode="high-fidelity")
     assert params == {"target_width_mm": 0.6, "svg_pixels_per_mm": 18.1}
-    legacy = json.loads(gzip.decompress(payload))
+    legacy = _legacy_document(payload)
     legacy["binding"].pop("svg_pixels_per_mm")
     params = editor_project_preview_params(gzip.compress(json.dumps(legacy).encode()), image_path=str(image), modeling_mode="high-fidelity")
     assert params == {"target_width_mm": 0.6}
@@ -623,7 +639,7 @@ def test_raster_checkpoint_recovers_scale_from_physical_width(source_image: Path
     payload = build_editor_project(source)
     assert editor_project_preview_params(payload, image_path=str(source_image), modeling_mode="high-fidelity") == {"target_width_mm": 0.6}
     decode_editor_project(payload, source)
-    legacy = json.loads(gzip.decompress(payload))
+    legacy = _legacy_document(payload)
     legacy["binding"]["pixel_scale"] = None
     payload = gzip.compress(json.dumps(legacy).encode())
     decode_editor_project(payload, source)
@@ -640,7 +656,7 @@ def test_preview_basis_rejects_incompatible_or_invalid_checkpoint(source_image: 
     elif mismatch == "mode":
         mode = "vector"
     else:
-        document = json.loads(gzip.decompress(payload))
+        document = _legacy_document(payload)
         document["binding"]["pixel_scale" if mismatch == "scale" else "width"] = 0
         payload = gzip.compress(json.dumps(document).encode())
     with pytest.raises(ValueError):
@@ -664,7 +680,7 @@ def test_resize_still_rejects_incompatible_or_malformed_bindings(
     elif mismatch == "material":
         fresh["preview_cache"]["lut_metadata"].palette[0].material = "PLA"
     else:
-        document = json.loads(gzip.decompress(payload))
+        document = _legacy_document(payload)
         document["binding"]["width" if mismatch == "grid" else "pixel_scale"] = 7 if mismatch == "grid" else 0
         payload = gzip.compress(json.dumps(document).encode())
     before = encode_session_value(fresh)
@@ -701,10 +717,121 @@ def test_editor_restore_route_rejects_different_source_before_session_mutation(s
             data={"operation_id": "wrong-source"},
         )
         assert response.status_code == 422, response.text
-        assert "source" in response.json()["detail"]
+        assert response.json()["detail"]["code"] == "editor_project_invalid"
+        assert "source" in response.json()["detail"]["message"]
         assert encode_session_value(store.get(sid)) == before
     finally:
         app.dependency_overrides.clear()
         app.dependency_overrides.update(previous)
         store.close(sid)
         client.close()
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_gradient_fallback_binding_uses_effective_render_mode(tmp_path: Path, legacy: bool) -> None:
+    from api.editor_project import build_editor_project, editor_project_preview_params
+
+    image = tmp_path / "gradient.svg"
+    image.write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fill">'
+        '<stop stop-color="red"/><stop offset="1" stop-color="blue"/>'
+        '</linearGradient></defs><rect width="6" height="4" fill="url(#fill)"/></svg>'
+    )
+    source = _session(image)
+    source["preview_cache"]["svg_pixels_per_mm"] = 18.1
+    payload = build_editor_project(source)
+    if legacy:
+        payload = gzip.compress(json.dumps(_legacy_document(payload)).encode())
+    params = editor_project_preview_params(payload, image_path=str(image), modeling_mode="vector")
+    assert params["svg_pixels_per_mm"] == 18.1
+    with pytest.raises(ValueError, match="source or mode"):
+        editor_project_preview_params(payload, image_path=str(image), modeling_mode="pixel")
+    solid = tmp_path / "solid.svg"
+    solid.write_text('<svg xmlns="http://www.w3.org/2000/svg"><rect width="6" height="4" opacity="0.5"/></svg>')
+    with pytest.raises(ValueError, match="source or mode"):
+        editor_project_preview_params(payload, image_path=str(solid), modeling_mode="vector")
+    solid_raster_payload = build_editor_project(_session(solid))
+    with pytest.raises(ValueError, match="source or mode"):
+        editor_project_preview_params(solid_raster_payload, image_path=str(solid), modeling_mode="vector")
+
+
+def _backing_session(image, *, independent):
+    session = _session(image)
+    session.update(material_source="material_archive", selected_materials=["Brand/Red", "Blue"],
+                   material_backing_material_index=2 if independent else 0,
+                   material_backing_material_dir_name="Backing/White" if independent else None)
+    cache = session["preview_cache"]
+    cache.pop("lut_metadata")
+    cache["slot_names"] = ["Red", "Blue", "White"] if independent else ["Red", "Blue"]
+    return session
+
+
+@pytest.mark.parametrize("edited", [False, True])
+def test_main_only_checkpoint_restores_selection_and_repads_only_below_recipe(source_image, edited):
+    from api.editor_project import build_editor_project, decode_editor_project
+
+    old = _backing_session(source_image, independent=False)
+    mask = old["editor_selection_mask"]
+    if edited:
+        old["recipe_overrides"] = [{"region_id": "r", "recipe": [0, 1], "layer_order": "Bottom2Top"}]
+        old["recipe_override_applied_masks"] = {"r": pack_applied_region_mask(mask)}
+        old["preview_cache"]["material_matrix"][mask] = [1, 0, 0]
+    fresh = _backing_session(source_image, independent=True)
+    restored = decode_editor_project(build_editor_project(old), fresh, allow_resize=True)
+    fields, cache = restored["session_fields"], restored["preview_cache_arrays"]
+    np.testing.assert_array_equal(fields["editor_selection_mask"], mask)
+    assert fields["recipe_overrides"] == old["recipe_overrides"]
+    assert cache["slot_names"] == ["Red", "Blue", "White"]
+    assert np.all(cache["material_matrix"][~mask] == 0)
+    assert np.all(cache["material_matrix"][mask] == ([1, 0, 2] if edited else [0, 0, 0]))
+
+
+@pytest.mark.parametrize("change", [
+    {"source_sha256": "different"}, {"selected_materials": ["Blue", "Brand/Red"]},
+    {"palette": {"Red": {"material": "Blue"}, "Blue": {"material": "Brand/Red"}}},
+    {"palette": {}}, {"target_width_mm": 1.2}, {"width": 12}, {"base_channel_idx": False},
+    {"base_channel_idx": 1}, {"base_channel_idx": "0"}, {"pixel_scale": 0.2},
+    {"palette": {"Red": {"material": "Brand/Red"}, "Blue": {"material": "Blue"},
+                 "Black": {"material": "Backing/White"}}, "base_channel_idx": 2},
+])
+def test_backing_migration_rejects_changed_identity_or_grid(source_image, change):
+    from api.editor_project import build_editor_project, decode_editor_project
+
+    document = _legacy_document(build_editor_project(_backing_session(source_image, independent=False)))
+    document["binding"].update(change)
+    fresh = _backing_session(source_image, independent=True)
+    with pytest.raises(ValueError):
+        decode_editor_project(gzip.compress(json.dumps(document).encode()), fresh, allow_resize=True)
+
+
+def test_collision_repair_requires_matching_virtual_declaration_and_pixels(source_image):
+    from api.editor_project import build_editor_project, decode_editor_project
+
+    old = _backing_session(source_image, independent=True)
+    mask = old["editor_selection_mask"]
+    old["preview_cache"]["slot_names"][-1] = "Black"
+    old["recipe_overrides"] = [{"region_id": "r", "recipe": [2] * 3, "layer_order": "Top2Bottom",
+                                "virtual_materials": [{"name": "Black", "hex": "#111111"}]}]
+    old["recipe_override_applied_masks"] = {"r": pack_applied_region_mask(mask)}
+    fresh = _backing_session(source_image, independent=True)
+    with pytest.raises(ValueError, match="pixels"):
+        decode_editor_project(build_editor_project(old), fresh)
+    old["preview_cache"]["material_matrix"][mask] = 2
+    cache = decode_editor_project(build_editor_project(old), fresh)["preview_cache_arrays"]
+    assert cache["slot_names"] == ["Red", "Blue", "White", "Black"]
+    assert np.all(cache["material_matrix"][mask] == 3)
+
+
+def test_legacy_dynamic_padding_uses_recorded_optical_depth(source_image):
+    from api.editor_project import build_editor_project, decode_editor_project
+
+    old = _backing_session(source_image, independent=False)
+    option = {"actual_recipe_top_to_bottom": [0, 0], "print_recipe_top_to_bottom": [0, 0, 0]}
+    old["preview_cache"]["material_dynamic_layer_info"] = {
+        "colors": [{**option, "target_srgb": [210, 20, 30], "layer_cap_options": [option]}],
+    }
+    fresh = _backing_session(source_image, independent=True)
+    cache = decode_editor_project(build_editor_project(old), fresh)["preview_cache_arrays"]
+    assert np.all(cache["material_matrix"] == [0, 0, 2])
+    color = cache["material_dynamic_layer_info"]["colors"][0]
+    assert color["print_recipe_top_to_bottom"] == color["layer_cap_options"][0]["print_recipe_top_to_bottom"] == [0, 0, 2]

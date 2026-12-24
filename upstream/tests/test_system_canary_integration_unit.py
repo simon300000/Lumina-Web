@@ -15,14 +15,9 @@ from api.app import create_app
 from api.dependencies import get_file_registry
 from api.file_registry import FileRegistry
 from api.schemas.system import UserSettings
+from tests.structured_error_assertions import assert_internal_error
 
 
-_IMAGE_PREVIEW_PREPARATION_FAILED_DETAIL = (
-    "Image preview could not be prepared. Please try again."
-)
-_COLORCHECKER_PREVIEW_PREPARATION_FAILED_DETAIL = (
-    "ColorChecker preview could not be prepared. Please try again."
-)
 
 
 def _client_with_registry() -> tuple[TestClient, FileRegistry]:
@@ -124,7 +119,7 @@ class TestSystemImagePreviewCanary:
     """Sessionless endpoint canary verifies session_id is not bound."""
 
     def test_preview_decodes_actual_format_instead_of_trusting_png_filename(self) -> None:
-        pillow_heif = pytest.importorskip("pillow_heif")
+        import pillow_heif
         buffer = io.BytesIO()
         pillow_heif.from_pillow(Image.new("RGB", (24, 16), "red")).save(buffer)
         client, registry = _client_with_registry()
@@ -221,7 +216,7 @@ class TestSystemImagePreviewCanary:
             app_logger.removeHandler(caplog.handler)
 
         assert response.status_code == 500
-        assert response.json()["detail"] == _IMAGE_PREVIEW_PREPARATION_FAILED_DETAIL
+        assert_internal_error(response.json()["detail"], "preview")
         assert "preview registry unavailable" not in response.text
         assert "/Users/min/private" not in response.text
         assert len(registry.paths) == 1
@@ -266,7 +261,7 @@ class TestSystemImagePreviewCanary:
             app_logger.removeHandler(caplog.handler)
 
         assert response.status_code == 500
-        assert response.json()["detail"] == _IMAGE_PREVIEW_PREPARATION_FAILED_DETAIL
+        assert_internal_error(response.json()["detail"], "preview")
         assert "stat failed" not in response.text
         assert "/Users/min/private" not in response.text
         assert len(registry.file_ids) == 1
@@ -300,7 +295,7 @@ class TestSystemImagePreviewCanary:
             app_logger.removeHandler(caplog.handler)
 
         assert response.status_code == 500
-        assert response.json()["detail"] == _COLORCHECKER_PREVIEW_PREPARATION_FAILED_DETAIL
+        assert_internal_error(response.json()["detail"], "preview")
         assert "preview registry unavailable" not in response.text
         assert "/Users/min/private" not in response.text
         assert len(registry.paths) == 1

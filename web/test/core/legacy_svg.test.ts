@@ -470,14 +470,16 @@ test("step 8: occlusion and the steps after it", () => {
   check("occlusion", steps.occlusion!, (item, index) => `${index} (${item.shapes.length} shapes)`, (item, report) => {
     const shapes = item.shapes.map(objectOf) as OcclusionInput[];
     logs.length = 0;
+    let recorded: unknown[][] = logs;
     const wanted = item.error ? item : { value: item.out };
     compareOutcome(report, "clipped", () => clipOcclusion(shapes, true), wanted, (value, expected) => {
+      recorded = [...logs]; // Of this call only, as in the reference.
       compareShapes(report, "clipped", value.clipped, expected, pool, item.mm, true);
       compareGeometry(report, "silhouette", value.silhouette, at(item.silhouette), item.mm);
       compareValue(report, "without silhouette", clipOcclusion(shapes, false).silhouette, null);
     });
     const valid = shapes.filter(({ poly }) => poly !== null && !poly.isEmpty).length;
-    compareValue(report, "log", logs, (valid > 512 ? item.parallel_log : item.log) ?? []);
+    compareValue(report, "log", recorded, (valid > 512 ? item.parallel_log : item.log) ?? []);
   });
   check("postprocess", steps.postprocess!, (_, index) => String(index), (item, report) =>
     compareShapes(report, "shape", postprocessClippedShapes(item.shapes.map(objectOf)), item.out, pool, item.mm, true));
@@ -547,7 +549,7 @@ const KNOWN_DIFFERENCES: Record<string, readonly string[]> = {
     "M0 0A1e8 1e8 0 0 1 1 1 10",
   ],
   "postprocess": [
-    "453",
+    "456",
   ],
   "documents": [
     "gap/exact {\"expand\":true,\"width\":40}",

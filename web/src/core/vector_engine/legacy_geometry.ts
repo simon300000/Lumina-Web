@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** The geometry functions of the legacy SVG parser: flattened paths, polygons, fill rules and strokes. */
@@ -11,10 +11,11 @@ import {
   Subpath, abs, add, eq, le, max, mul, pointsEqual, pyFloat, sub, toReal,
 } from "../../lib/svgelements/index.ts";
 import {
-  type Geometry, GeometryCollection, LineString, type MaybeGeometry, MultiPolygon, Polygon, disjointSubsetUnionAll,
-  getParts, makeValidIfNeeded, pointOnSurface, polygonize, predicate, symmetricDifferenceAll, unionAll, withPrepared,
+  type Geometry, GeometryCollection, LineString, type MaybeGeometry, MultiPolygon, Polygon, getParts,
+  makeValidIfNeeded, pointOnSurface, polygonize, predicate, symmetricDifferenceAll, unionAll, withPrepared,
   withSTRtree,
 } from "../../wasm/geos.ts";
+import { safeUnionGeometries } from "../vector_structure.ts";
 import { isVectorHandledError } from "./legacy_normalize.ts";
 import { isException, linspace01, truncate } from "./legacy_support.ts";
 
@@ -37,12 +38,7 @@ const exists = (geometry: MaybeGeometry | undefined): geometry is Geometry =>
 
 /** `_union_occluder_geometries`. */
 export function unionOccluders(geometries: readonly Geometry[]): Geometry {
-  try {
-    return disjointSubsetUnionAll(geometries);
-  } catch (error) {
-    if (!isVectorHandledError(error)) throw error;
-  }
-  return unionAll(geometries);
+  return safeUnionGeometries(geometries, { context: "occluder", allowDisjointFastPath: true, polygonalOnly: true });
 }
 
 /** `_geometries_have_pairwise_intersections`: also true after an error. */
@@ -68,7 +64,10 @@ export function unionDisjoint(items: readonly Geometry[]): Geometry | null {
   for (const geometry of items) {
     if (geometry instanceof Polygon) polygons.push(geometry);
     else if (geometry instanceof MultiPolygon) polygons.push(...geometry.geoms.filter((part) => !part.isEmpty));
-    else return unionAll(items);
+    else {
+      const merged = safeUnionGeometries(items, { context: "disjoint_polygonal_items", polygonalOnly: true });
+      return merged.isEmpty ? null : merged;
+    }
   }
   if (polygons.length === 0) return null;
   return polygons.length === 1 ? polygons[0]! : new MultiPolygon(polygons);

@@ -6,8 +6,7 @@ Replaces six string-matching dispatch sites previously scattered across
 ``_MODE_PRIORITY`` / ``_MODE_MAX_MATERIAL``), ``core.extractor._generate_recipes``,
 ``core.pipeline.processing_ops.lut_loader``, and
 ``core.pipeline.pipeline_utils.detect_lut_color_mode``. See
-``progress/pipeline-refactor-design.md`` §2.1 + §5 for the diagnosis and
-target architecture.
+``tests/test_lut_pipeline_orthogonality_unit.py`` for cross-pipeline regression coverage.
 
 Phase 1 scope (this commit):
 - Single ``ColorMode`` value object capturing per-mode invariants.
@@ -31,6 +30,17 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 from typing import Any, Iterator, Optional
+
+
+def is_five_color_extended_mode(color_mode: object, material_source: object = "lut") -> bool:
+    """The face-up five-color stack belongs to LUTs, including legacy mode aliases."""
+    if material_source == "material_archive":
+        return False
+    name = str(getattr(color_mode, "value", color_mode) or "")
+    if "5-Color Extended" in name:
+        return True
+    mode = ColorMode.from_name(name)
+    return mode is not None and mode.display_names[0] == "5-Color Extended"
 
 
 def _normalize_lookup_name(name: str) -> str:
@@ -227,7 +237,7 @@ class ColorMode:
 #   core/lut_merger.py::_MODE_PRIORITY  (priority)
 #   core/lut_merger.py::_MODE_MAX_MATERIAL (n_materials - 1)
 #   core/pipeline/pipeline_utils.py::detect_lut_color_mode (size ranges)
-# See ``progress/pipeline-refactor-design.md`` §2.1 for cross-file diagnosis.
+# Cross-pipeline coverage: ``tests/test_lut_pipeline_orthogonality_unit.py``.
 _REGISTRY: tuple[ColorMode, ...] = (
     ColorMode(
         name="bw",

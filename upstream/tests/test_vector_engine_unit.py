@@ -478,7 +478,11 @@ class TestVectorPublicApiCompatibility:
             "color_height_map",
             "heightmap_path",
             "heightmap_max_height",
+            "separate_backing", "outline_through_backing", "split_backing", "frame_bands",
         ]
+        for key in ("separate_backing", "outline_through_backing", "split_backing", "frame_bands"):
+            assert params[key].kind is inspect.Parameter.KEYWORD_ONLY
+            assert not params[key].default
         assert params["backing_color_id"].default == 0
         assert params["enable_relief"].default is False
         assert params["height_mode"].default == "color"
@@ -539,9 +543,13 @@ class TestVectorPublicApiCompatibility:
 
 class TestVectorFridgeMagnetBuildMeshRegression:
 
-    def test_build_mesh_reduces_board_volume_when_fridge_magnet_mode_enabled(self):
+    @pytest.mark.parametrize("face", ["up", "down"])
+    @pytest.mark.parametrize(("layer_height", "shell", "depth"), [(.08, .40, .80), (.06, .42, .84), (.12, .48, .84)])
+    def test_build_mesh_seals_the_magnet_inside_the_backing(self, face, layer_height, shell, depth):
         processor = _make_parse_only_processor()
         processor.color_mode = "4-Color"
+        processor.face_orientation = face
+        processor.layer_height_mm = layer_height
         analysis = VectorAnalysis(
             shape_data=[],
             clipped_shapes=[{"geometry": box(0, 0, 20, 20), "color": (255, 0, 0), "draw_order": 0}],
@@ -559,7 +567,7 @@ class TestVectorFridgeMagnetBuildMeshRegression:
 
         processor.enable_fridge_magnet = False
         processor.fridge_magnets = []
-        scene_without_cavity = processor.build_mesh(analysis=analysis, thickness_mm=1.2, structure_mode="Single-sided")
+        scene_without_cavity = processor.build_mesh(analysis=analysis, thickness_mm=1.6, structure_mode="Single-sided")
         board_without_cavity = scene_without_cavity.geometry["Board"]
 
         processor.enable_fridge_magnet = True
@@ -571,17 +579,25 @@ class TestVectorFridgeMagnetBuildMeshRegression:
                 "diameter_mm": 8.0,
                 "width_mm": None,
                 "height_mm": None,
-                "thickness_mm": 0.4,
+                "thickness_mm": 0.8,
                 "center_x_mm": 0.0,
                 "center_y_mm": 0.0,
             }
         ]
-        scene_with_cavity = processor.build_mesh(analysis=analysis, thickness_mm=1.2, structure_mode="Single-sided")
+        scene_with_cavity = processor.build_mesh(analysis=analysis, thickness_mm=1.6, structure_mode="Single-sided")
         board_with_cavity = scene_with_cavity.geometry["Board"]
 
         assert board_with_cavity.volume < board_without_cavity.volume
         assert board_with_cavity.bounds[0][0] == pytest.approx(board_without_cavity.bounds[0][0])
         assert board_with_cavity.bounds[1][0] == pytest.approx(board_without_cavity.bounds[1][0])
+
+        base_z = board_with_cavity.bounds[0, 2]
+        base_height = board_with_cavity.extents[2]
+        floor = shell if face == "up" else base_height - shell - depth
+        roof = floor + depth
+        for height, expected_contours in [(floor-.01, 1), (floor+.01, 2), (roof-.01, 2), (roof+.01, 1)]:
+            section = board_with_cavity.section(plane_origin=[0, 0, base_z + height], plane_normal=[0, 0, 1])
+            assert len(section.discrete) == expected_contours
 
     @pytest.mark.parametrize(
         ("magnet", "expected_footprint_area"),
@@ -1087,11 +1103,16 @@ class TestVectorPreviewBackingMaskRegression:
 
 class TestVectorCoatingBuildMeshRegression:
 
-    @pytest.mark.parametrize("enable_relief", [False, True])
+    @pytest.mark.parametrize(("color_mode", "enable_relief"), [
+        ("4-Color", True), ("5-Color Extended", False), ("4-Color", False),
+        ("6-Color", False), ("8-Color", False), ("Material Archive", False),
+    ])
     @pytest.mark.parametrize("with_outline", [False, True])
-    def test_face_up_coating_follows_the_optical_surface(self, with_outline: bool, enable_relief: bool) -> None:
+    def test_face_up_coating_follows_the_optical_surface(self, with_outline: bool, color_mode: str, enable_relief: bool) -> None:
         processor = _make_parse_only_processor()
-        processor.color_mode = "4-Color" if enable_relief else "5-Color Extended"
+        processor.color_mode = color_mode
+        processor.material_source = "material_archive" if color_mode == "Material Archive" else "lut"
+        processor.face_orientation = "up" if not enable_relief and color_mode != "5-Color Extended" else None
         processor.enable_coating = True
         processor.coating_height_mm = PrinterConfig.LAYER_HEIGHT
         processor.enable_outline = with_outline
@@ -1316,7 +1337,6 @@ class TestVectorSingleSidedMirrorRegression:
         from PIL import Image
         from shapely import affinity
         from shapely.ops import unary_union
-        from core.pipeline.vector_branch import _generate_vector_outline_mesh
 
         processor = _make_parse_only_processor()
         processor.color_mode = color_mode
@@ -1345,22 +1365,15 @@ class TestVectorSingleSidedMirrorRegression:
             heightmap = tmp_path / "heightmap.png"
             Image.fromarray(np.arange(64, dtype=np.uint8).reshape(8, 8) * 4).save(heightmap)
             relief_options.update(heightmap_path=str(heightmap), heightmap_max_height=3.0)
+        processor.enable_outline = True
+        processor.outline_width_mm = 1.
         scene = processor.build_mesh(
             analysis=analysis,
             thickness_mm=1.2,
             structure_mode=structure_mode,
             **relief_options,
         )
-        outline = _generate_vector_outline_mesh(
-            analysis, 1.0, [255, 255, 255, 255], "White",
-            {
-                "structure_mode": structure_mode,
-                "spacer_thick": 1.2,
-                "color_mode": "5-Color Extended",
-                **relief_options,
-            },
-            export_color_mode=color_mode,
-        )
+        outline = scene.geometry["Outline"]
         assert outline is not None
 
         def footprint(mesh):
@@ -1701,3 +1714,158 @@ class TestRenderPreview:
         img = VectorProcessor.render_preview(analysis, pixels_per_mm=2.0)
         assert img.dtype == np.uint8
         assert img.shape[2] == 4
+
+
+class TestBuildPreviewCacheIdentity:
+    """Verify build_preview_cache preserves array identity and hole clearing."""
+
+    def test_pristine_snapshot_aliases_identity_and_clears_holes(self):
+        from shapely.geometry import Polygon
+
+        outer = Polygon([(1, 1), (9, 1), (9, 9), (1, 9)], holes=[[(3, 3), (7, 3), (7, 7), (3, 7)]])
+        shape = {
+            "geometry": outer,
+            "recipe": [1, 1, 0, 0],
+            "color": (255, 0, 0),
+        }
+        analysis = VectorAnalysis(
+            shape_data=[],
+            clipped_shapes=[],
+            matched_shapes=[shape],
+            silhouette=outer,
+            scale_factor=1.0,
+            bbox=(0, 0, 10, 10),
+            color_conf={},
+            slot_names=["White", "Red"],
+            num_channels=2,
+            num_layers=4,
+            preview_colors={0: [255, 255, 255, 255], 1: [255, 0, 0, 255]},
+        )
+        cache = VectorProcessor.build_preview_cache(analysis, pixels_per_mm=10.0)
+        assert cache["matched_rgb"] is cache["height_identity_rgb"]
+        assert cache["material_matrix"] is cache["original_material_matrix"]
+        assert cache["mask_solid"][20, 20]
+        assert not cache["mask_solid"][50, 50]
+        assert cache["preview_rgba"][50, 50, 3] == 0
+        assert cache["preview_rgba"][20, 20, 3] == 255
+
+
+class TestNativeLayerMeshesIntegration:
+    """Verify lumina_svg_core.build_layer_meshes integration and safe fallback."""
+
+    def test_print_grid_run_length_extrude_uses_native_layer_meshes(self):
+        from core.svg_coordinate_domain import PRINT_GRID_KEY
+
+        grid_mm = 0.001
+        left = box(0, 0, 1000, 1000)
+        right = box(1000, 0, 2000, 1000)
+        matched = [
+            {
+                "geometry": left,
+                "print_geometry": left,
+                PRINT_GRID_KEY: grid_mm,
+                "recipe": [0, 0, 1, 1],
+            },
+            {
+                "geometry": right,
+                "print_geometry": right,
+                PRINT_GRID_KEY: grid_mm,
+                "recipe": [0, 0, 1, 1],
+            },
+        ]
+        result = VectorProcessor._run_length_extrude(
+            matched_shapes=matched,
+            num_layers=4,
+            layer_h=0.08,
+            num_channels=2,
+            slot_names=["White", "Red"],
+            scale_factor=1.0,
+        )
+        assert set(result) == {"White", "Red"}
+        for slot_name in ("White", "Red"):
+            mesh = result[slot_name]["meshes"][0]
+            assert mesh.is_watertight
+            assert mesh.volume == pytest.approx(0.32, rel=1e-5)
+            assert mesh.metadata["vector_layer_geometry"]["grid_mm"] == pytest.approx(grid_mm)
+            assert mesh.metadata["vector_layer_geometry"]["component_count"] == 1
+
+    def test_out_of_range_integer_coords_fall_back_cleanly(self):
+        from core.svg_coordinate_domain import PRINT_GRID_KEY
+        from core.vector_engine import _materialize_native_layer_meshes
+
+        huge = box(0, 0, (1 << 28) + 10, 100)
+        slabs_by_slot = {
+            "White": {
+                "mat_id": 0,
+                "slabs": [{
+                    "geometry": huge,
+                    "z_offset": 0.0,
+                    "height": 0.24,
+                    PRINT_GRID_KEY: 0.001,
+                }],
+            }
+        }
+        assert _materialize_native_layer_meshes(slabs_by_slot) is None
+
+    def test_missing_print_grid_falls_back_to_python_materializer(self):
+        from core.vector_engine import _materialize_native_layer_meshes
+
+        slabs_by_slot = {
+            "White": {
+                "mat_id": 0,
+                "slabs": [{
+                    "geometry": box(0, 0, 10, 10),
+                    "z_offset": 0.0,
+                    "height": 0.24,
+                }],
+            }
+        }
+        assert _materialize_native_layer_meshes(slabs_by_slot) is None
+        result = VectorProcessor._materialize_vector_slabs(
+            slabs_by_slot, scale_factor=1.0,
+        )
+        assert len(result["White"]["meshes"]) == 1
+        assert result["White"]["meshes"][0].is_watertight
+
+    def test_policy_grid_mismatch_falls_back_cleanly(self):
+        from core.svg_coordinate_domain import PRINT_GRID_KEY
+        from core.vector_engine import _materialize_native_layer_meshes
+        from core.vector_layer_geometry import VectorLayerGeometryPolicy
+
+        slabs_by_slot = {
+            "White": {
+                "mat_id": 0,
+                "slabs": [{
+                    "geometry": box(0, 0, 100, 100),
+                    "z_offset": 0.0,
+                    "height": 0.24,
+                    PRINT_GRID_KEY: 0.001,
+                }],
+            }
+        }
+        assert _materialize_native_layer_meshes(
+            slabs_by_slot,
+            geometry_policy=VectorLayerGeometryPolicy(grid_mm=0.002),
+        ) is None
+
+    def test_floating_point_adjacent_z_planes_coalesce_natively(self):
+        from core.svg_coordinate_domain import PRINT_GRID_KEY
+        from core.vector_engine import _materialize_native_layer_meshes
+
+        square = box(0, 0, 1000, 1000)
+        slabs_by_slot = {
+            "White": {
+                "mat_id": 0,
+                "slabs": [
+                    {"geometry": square, "z_offset": 0.0, "height": 0.08 + 0.08 + 0.08, PRINT_GRID_KEY: 0.001},
+                    {"geometry": square, "z_offset": 0.24, "height": 0.08, PRINT_GRID_KEY: 0.001},
+                ],
+            }
+        }
+        result = _materialize_native_layer_meshes(slabs_by_slot)
+        assert result is not None
+        mesh = result["White"]["meshes"][0]
+        assert mesh.is_watertight
+        assert mesh.metadata["vector_layer_geometry"]["component_count"] == 1
+        assert mesh.volume == pytest.approx(0.32, rel=1e-5)
+

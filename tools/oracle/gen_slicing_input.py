@@ -17,7 +17,7 @@ from oracle_common import DATA, FIXTURES, LOCAL, deterministic
 
 deterministic()
 
-from threemf_common import build_scene, describe, fixed_uuids  # noqa: E402
+from threemf_common import build_scene, describe, fix_metadata_date, fixed_uuids  # noqa: E402
 from utils.slicer_3mf_writer import export_scene_with_slicer_metadata  # noqa: E402
 
 # Each box is x0, y0, z0, x1, y1, z1 in millimetres.
@@ -41,6 +41,7 @@ FILE_NAME = "slicing-test.3mf"
 work = DATA / "slicing"
 work.mkdir(parents=True, exist_ok=True)
 arguments = {**OPTIONS, "preview_colors": {key: tuple(value) for key, value in OPTIONS["preview_colors"]}}
+fix_metadata_date()
 with fixed_uuids() as uuids:
     export_scene_with_slicer_metadata(build_scene(SCENE), str(work / FILE_NAME), **arguments)
 payload = (work / FILE_NAME).read_bytes()

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/material_recipe_swatch.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/material_recipe_swatch.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Material-Archive Recipe Swatch 3MF Generator: one coloured swatch block per material-archive recipe, laid out in
@@ -154,6 +154,8 @@ export interface MaterialRecipeSwatchOptions {
   nozzleSize?: string;
   deviceProfileId?: string | null;
   buildPlateId?: string | null;
+  /** "up" prints a single-sided swatch with the colours on top. */
+  faceOrientation?: "down" | "up" | null;
 }
 
 /**
@@ -168,6 +170,7 @@ export async function generateMaterialRecipeSwatch(
   const {
     blockSizeMm = 15.0, gapMm = 2.0, structureMode = "Single-sided", printerId = "bambu-h2d",
     slicer = "BambuStudio", nozzleSize = "0.4", deviceProfileId = null, buildPlateId = null,
+    faceOrientation = null,
   } = options;
   let cols = options.cols ?? 0;
   if (recipes.length === 0) return [null, null, "No recipes provided", null];
@@ -258,8 +261,11 @@ export async function generateMaterialRecipeSwatch(
   }
   if (validSlotNames.length === 0) return [null, null, "No valid meshes generated", null];
 
+  const faceUp = !isDouble && faceOrientation === "up";
   if (!isDouble) {
-    const mirror = [-1, 0, 0, boardW, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    const mirror = faceUp
+      ? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, colorH + backingH, 0, 0, 0, 1]
+      : [-1, 0, 0, boardW, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
     for (const [geomName, mesh] of scene.geometry) {
       const mirrored = applyTransform(mesh, mirror);
       mirrored.visual = mesh.visual.copy(mirrored);
@@ -282,7 +288,8 @@ export async function generateMaterialRecipeSwatch(
         layer_height: pyRepr(new PyFloat(layerH)),
         initial_layer_height: pyRepr(new PyFloat(layerH)),
         wall_loops: "1",
-        top_shell_layers: "0",
+        top_shell_layers: faceUp ? "1" : "0",
+        ...(faceUp ? { top_surface_pattern: "monotonicline" } : {}),
         bottom_shell_layers: "1",
         bottom_surface_pattern: "monotonicline",
         elefant_foot_compensation: "0",
@@ -290,6 +297,7 @@ export async function generateMaterialRecipeSwatch(
         sparse_infill_pattern: "zig-zag",
       },
       colorMode: "Merged",
+      faceOrientation: isDouble ? "double" : faceUp ? "up" : "down",
       printerId,
       slicer,
       nozzleSize,

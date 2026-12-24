@@ -881,7 +881,7 @@ def test_analytic_extrusion_skips_degenerate_repair_artifacts(
         return _box_mesh(z_min=0.0, z_max=1.0)
 
     monkeypatch.setattr(
-        vector_glb_preview.trimesh.creation,
+        trimesh.creation,
         "extrude_polygon",
         fake_extrude,
     )
@@ -905,7 +905,7 @@ def test_analytic_extrusion_raster_fallback_is_local_to_rejected_polygon(
 ) -> None:
     accepted = box(0.0, 0.0, 1.0, 1.0)
     rejected = box(2.0, 0.0, 3.0, 1.0)
-    original_extrude = vector_glb_preview.trimesh.creation.extrude_polygon
+    original_extrude = trimesh.creation.extrude_polygon
     fallback_calls: list[tuple[float, tuple[int, int, int, int], float]] = []
 
     def selective_extrude(polygon, *args, **kwargs):
@@ -914,7 +914,7 @@ def test_analytic_extrusion_raster_fallback_is_local_to_rejected_polygon(
         return original_extrude(polygon, *args, **kwargs)
 
     monkeypatch.setattr(
-        vector_glb_preview.trimesh.creation,
+        trimesh.creation,
         "extrude_polygon",
         selective_extrude,
     )
@@ -980,17 +980,17 @@ def test_vector_glb_kernel_defaults_to_v2(monkeypatch) -> None:
 
     assert (
         vector_glb_preview.resolve_vector_glb_kernel_choice()
-        == "rasterio_manifold3d"
+        == "native_v2"
     )
 
 
 def test_vector_glb_kernel_accepts_v2_aliases(monkeypatch) -> None:
-    for value in ("v2", "V2", "rasterio_manifold3d", "rasterio+manifold3d"):
+    for value in ("v2", "V2", "native_v2", "rasterio_manifold3d", "rasterio+manifold3d"):
         monkeypatch.setenv("LUMINA_VECTOR_GLB_KERNEL", value)
 
         assert (
             vector_glb_preview.resolve_vector_glb_kernel_choice()
-            == "rasterio_manifold3d"
+            == "native_v2"
         )
 
 
@@ -1811,199 +1811,6 @@ def test_v2_exporter_quantizes_position_buffers_and_preserves_bounds(
     )
 
 
-def test_v2_postprocessor_sorts_triangle_indices_for_gzip() -> None:
-    original = np.asarray(
-        [
-            [5, 4, 3],
-            [0, 2, 1],
-            [2, 3, 0],
-        ],
-        dtype="<u2",
-    )
-    buffer_items = {0: original.reshape(-1).tobytes()}
-    tree = {
-        "accessors": {
-            0: {
-                "componentType": vector_glb_preview._GLTF_UINT16_COMPONENT_TYPE,
-                "count": int(original.size),
-                "bufferView": 0,
-                "type": "SCALAR",
-            }
-        },
-        "meshes": [
-            {
-                "primitives": [
-                    {
-                        "indices": 0,
-                        "mode": 4,
-                    }
-                ]
-            }
-        ],
-    }
-
-    vector_glb_preview._sort_v2_triangle_index_buffers_for_gzip(buffer_items, tree)
-
-    sorted_indices = np.frombuffer(buffer_items[0], dtype="<u2").reshape((-1, 3))
-    expected = np.asarray(
-        [
-            [0, 2, 1],
-            [2, 3, 0],
-            [5, 4, 3],
-        ],
-        dtype=np.uint16,
-    )
-    np.testing.assert_array_equal(sorted_indices, expected)
-    assert {tuple(row) for row in sorted_indices.tolist()} == {
-        tuple(row) for row in original.tolist()
-    }
-
-
-def test_v2_postprocessor_sorts_quantized_positions_and_remaps_indices() -> None:
-    positions = np.asarray(
-        [
-            [10, 0, 0],
-            [0, 0, 0],
-            [5, 0, 0],
-        ],
-        dtype="<u2",
-    )
-    indices = np.asarray([0, 1, 2], dtype="<u2")
-    buffer_items = {
-        0: indices.tobytes(),
-        1: positions.reshape(-1).tobytes(),
-    }
-    tree = {
-        "accessors": {
-            0: {
-                "componentType": vector_glb_preview._GLTF_UINT16_COMPONENT_TYPE,
-                "count": int(indices.size),
-                "bufferView": 0,
-                "type": "SCALAR",
-                "min": [0],
-                "max": [2],
-            },
-            1: {
-                "componentType": vector_glb_preview._GLTF_UINT16_COMPONENT_TYPE,
-                "normalized": True,
-                "count": int(len(positions)),
-                "bufferView": 1,
-                "type": "VEC3",
-                "min": [0, 0, 0],
-                "max": [10, 0, 0],
-            },
-        },
-        "meshes": [
-            {
-                "primitives": [
-                    {
-                        "indices": 0,
-                        "attributes": {"POSITION": 1},
-                        "mode": 4,
-                    }
-                ]
-            }
-        ],
-    }
-
-    vector_glb_preview._sort_quantized_position_buffers_for_gzip(buffer_items, tree)
-
-    sorted_positions = np.frombuffer(buffer_items[1], dtype="<u2").reshape((-1, 3))
-    remapped_indices = np.frombuffer(buffer_items[0], dtype="<u2")
-    np.testing.assert_array_equal(
-        sorted_positions,
-        np.asarray(
-            [
-                [0, 0, 0],
-                [5, 0, 0],
-                [10, 0, 0],
-            ],
-            dtype=np.uint16,
-        ),
-    )
-    np.testing.assert_array_equal(remapped_indices, np.asarray([2, 0, 1], dtype=np.uint16))
-    assert tree["accessors"][0]["min"] == [0]
-    assert tree["accessors"][0]["max"] == [2]
-
-
-def test_v2_postprocessor_sorts_vertex_attributes_with_quantized_positions() -> None:
-    positions = np.asarray(
-        [
-            [10, 0, 0],
-            [0, 0, 0],
-            [5, 0, 0],
-        ],
-        dtype="<u2",
-    )
-    normals = np.asarray(
-        [
-            [1.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0],
-            [0.0, 0.0, 1.0],
-        ],
-        dtype="<f4",
-    )
-    indices = np.asarray([0, 1, 2], dtype="<u2")
-    buffer_items = {
-        0: indices.tobytes(),
-        1: positions.reshape(-1).tobytes(),
-        2: normals.reshape(-1).tobytes(),
-    }
-    tree = {
-        "accessors": {
-            0: {
-                "componentType": vector_glb_preview._GLTF_UINT16_COMPONENT_TYPE,
-                "count": int(indices.size),
-                "bufferView": 0,
-                "type": "SCALAR",
-                "min": [0],
-                "max": [2],
-            },
-            1: {
-                "componentType": vector_glb_preview._GLTF_UINT16_COMPONENT_TYPE,
-                "normalized": True,
-                "count": int(len(positions)),
-                "bufferView": 1,
-                "type": "VEC3",
-                "min": [0, 0, 0],
-                "max": [10, 0, 0],
-            },
-            2: {
-                "componentType": vector_glb_preview._GLTF_FLOAT_COMPONENT_TYPE,
-                "count": int(len(normals)),
-                "bufferView": 2,
-                "type": "VEC3",
-            },
-        },
-        "meshes": [
-            {
-                "primitives": [
-                    {
-                        "indices": 0,
-                        "attributes": {"POSITION": 1, "NORMAL": 2},
-                        "mode": 4,
-                    }
-                ]
-            }
-        ],
-    }
-
-    vector_glb_preview._sort_quantized_position_buffers_for_gzip(buffer_items, tree)
-
-    sorted_normals = np.frombuffer(buffer_items[2], dtype="<f4").reshape((-1, 3))
-    np.testing.assert_array_equal(
-        sorted_normals,
-        np.asarray(
-            [
-                [0.0, 1.0, 0.0],
-                [0.0, 0.0, 1.0],
-                [1.0, 0.0, 0.0],
-            ],
-            dtype=np.float32,
-        ),
-    )
-
-
 def test_v2_uint16_mesh_split_keeps_shared_vertex_chunks_compact() -> None:
     vertex_count = 70_000
     vertices = np.column_stack(
@@ -2210,7 +2017,7 @@ def test_v2_exporter_packs_batched_color_meshes_without_trimesh_concatenate(
         fake_mesh_from_extrusion,
     )
     monkeypatch.setattr(
-        vector_glb_preview.trimesh.util,
+        trimesh.util,
         "concatenate",
         lambda _meshes: pytest.fail("V2 color export should not concatenate batched meshes"),
     )
@@ -2276,10 +2083,8 @@ def test_v2_batch_keeps_same_z_footprints_without_union(
     monkeypatch,
 ) -> None:
     monkeypatch.setattr(
-        vector_glb_preview,
-        "disjoint_subset_union_all",
+        "core.vector_structure.disjoint_subset_union_all",
         lambda _footprints: pytest.fail("same-Z V2 batching should not call fast union"),
-        raising=False,
     )
     monkeypatch.setattr(
         vector_glb_preview,
@@ -2363,11 +2168,17 @@ def test_v2_batched_extrusions_skip_revalidating_footprints(monkeypatch) -> None
 def test_v2_vector_rasterizer_imports_are_cached(monkeypatch) -> None:
     import builtins as _builtins
 
-    vector_glb_preview._get_vector_v2_rasterizer_modules.cache_clear()
+    from core.pipeline import s11_glb_preview
+
+    vector_glb_preview._get_vector_v2_rasterizer.cache_clear()
+    vector_glb_preview._get_preview_mask_polygonizer.cache_clear()
+    s11_glb_preview._get_v2_mesh_kernel_modules.cache_clear()
     original_import = _builtins.__import__
-    import_counts = {"rasterio.features": 0, "rasterio.transform": 0}
+    import_counts = {"lumina_kernels": 0, "rasterio": 0}
 
     def counted_import(name, *args, **kwargs):
+        if name.startswith("rasterio."):
+            pytest.fail(f"unexpected import: {name}")
         if name in import_counts:
             import_counts[name] += 1
         return original_import(name, *args, **kwargs)
@@ -2384,7 +2195,8 @@ def test_v2_vector_rasterizer_imports_are_cached(monkeypatch) -> None:
         rgba=(255, 0, 0, 255),
         pixels_per_mm=4.0,
     )
-    counts_after_first = dict(import_counts)
+    tracer = vector_glb_preview._get_preview_mask_polygonizer()
+    assert import_counts == {"lumina_kernels": 3, "rasterio": 0}
     second = vector_glb_preview._mesh_from_extrusion_v2(
         extrusion,
         rgba=(255, 0, 0, 255),
@@ -2393,17 +2205,16 @@ def test_v2_vector_rasterizer_imports_are_cached(monkeypatch) -> None:
 
     assert first is not None
     assert second is not None
-    assert import_counts == counts_after_first
+    assert vector_glb_preview._get_preview_mask_polygonizer() is tracer
+    assert import_counts == {"lumina_kernels": 3, "rasterio": 0}
 
 
 def test_v2_batch_preserves_overlapping_footprints_without_union(
     monkeypatch,
 ) -> None:
     monkeypatch.setattr(
-        vector_glb_preview,
-        "disjoint_subset_union_all",
+        "core.vector_structure.disjoint_subset_union_all",
         lambda _footprints: pytest.fail("same-Z V2 batching should not call fast union"),
-        raising=False,
     )
     monkeypatch.setattr(
         vector_glb_preview,
@@ -2491,3 +2302,93 @@ def test_v2_multi_footprint_mesh_matches_union_reference(
     assert len(multi_mesh.faces) == len(union_mesh.faces)
     assert len(multi_mesh.vertices) == len(union_mesh.vertices)
     assert multi_mesh.volume == pytest.approx(union_mesh.volume)
+
+
+def _decode_glb_mesh_triangles(
+    gltf: dict,
+    bin_chunk: bytes,
+    mesh_name: str,
+) -> tuple[np.ndarray, np.ndarray]:
+    mesh_index, mesh = next(
+        (index, item)
+        for index, item in enumerate(gltf["meshes"])
+        if item["name"] == mesh_name
+    )
+    primitive = mesh["primitives"][0]
+    node = next(item for item in gltf["nodes"] if item.get("mesh") == mesh_index)
+
+    def _read_acc(acc_index: int) -> np.ndarray:
+        acc = gltf["accessors"][acc_index]
+        bv = gltf["bufferViews"][acc["bufferView"]]
+        offset = bv.get("byteOffset", 0) + acc.get("byteOffset", 0)
+        dtype = {5121: "<u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}[acc["componentType"]]
+        width = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[acc["type"]]
+        arr = np.frombuffer(
+            bin_chunk,
+            dtype=dtype,
+            count=acc["count"] * width,
+            offset=offset,
+        )
+        if width > 1:
+            arr = arr.reshape((acc["count"], width))
+        if acc.get("normalized") and acc["componentType"] == 5123:
+            arr = arr.astype(np.float64) / vector_glb_preview._GLTF_UINT16_MAX_INDEX
+        return arr
+
+    positions = _read_acc(primitive["attributes"]["POSITION"]).astype(np.float64)
+    if "scale" in node:
+        positions = positions * np.asarray(node["scale"], dtype=np.float64)
+    if "translation" in node:
+        positions = positions + np.asarray(node["translation"], dtype=np.float64)
+    indices = _read_acc(primitive["indices"]).astype(np.int64).reshape((-1, 3))
+    return positions, indices
+
+
+def test_v2_scene_reuse_exporter_preserves_geometry_when_meshes_share_deduplicated_index_buffer(
+    tmp_path: Path,
+) -> None:
+    # Two slightly tilted quads whose vertices sort in opposite (x, y) order
+    # yet share identical 12-triangle topology, triggering trimesh index buffer
+    # deduplication during GLB export.
+    quad_a = Polygon([(0.0, 0.0), (15.0, 0.0), (14.99, 15.0), (0.01, 15.0)])
+    quad_b = Polygon([(20.01, 0.0), (35.0, 0.0), (34.99, 15.0), (20.0, 15.0)])
+    mesh_a = trimesh.creation.extrude_polygon(quad_a, height=0.08)
+    mesh_b = trimesh.creation.extrude_polygon(quad_b, height=0.08)
+    assert np.array_equal(mesh_a.faces, mesh_b.faces)
+    parts = [
+        vector_glb_preview.VectorPreviewPart(
+            source_name="Red",
+            export_name="color_ed2723",
+            role="color",
+            rgba=(237, 39, 35, 255),
+            is_recolorable=True,
+            fallback_mesh=mesh_a,
+        ),
+        vector_glb_preview.VectorPreviewPart(
+            source_name="Cyan",
+            export_name="color_5bb5c0",
+            role="color",
+            rgba=(91, 181, 192, 255),
+            is_recolorable=True,
+            fallback_mesh=mesh_b,
+        ),
+    ]
+
+    out_path = tmp_path / "shared_indices.glb"
+    vector_glb_preview.export_vector_glb_preview_v2_scene_reuse(
+        parts,
+        output_path=str(out_path),
+    )
+
+    gltf, bin_chunk = _load_glb_json_and_bin(out_path)
+    idx_views = [
+        gltf["accessors"][mesh["primitives"][0]["indices"]]["bufferView"]
+        for mesh in gltf["meshes"]
+    ]
+    assert len(set(idx_views)) == 1
+    for name, expected_poly in (("color_ed2723", quad_a), ("color_5bb5c0", quad_b)):
+        positions, faces = _decode_glb_mesh_triangles(gltf, bin_chunk, name)
+        top_faces = [face for face in faces if positions[face, 2].min() > 0.04]
+        assert len(top_faces) == 2
+        top_union = unary_union([Polygon(positions[face, :2]) for face in top_faces])
+        assert top_union.area == pytest.approx(expected_poly.area, rel=0.01)

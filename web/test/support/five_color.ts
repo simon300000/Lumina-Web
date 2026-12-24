@@ -118,6 +118,7 @@ export function exporterKwargs(options: any): Record<string, unknown> {
     device_profile_id: options.deviceProfileId,
     build_plate_id: options.buildPlateId,
     cover_source: options.coverSource,
+    ...(options.faceOrientation === undefined ? {} : { face_orientation: options.faceOrientation }),
   };
 }
 

@@ -8,7 +8,7 @@ import { readFileBytes } from "../src/engine/storage";
 import { exportSceneWithSlicerMetadata } from "../src/utils/slicer_3mf_writer.ts";
 import { loadFatcat } from "../src/wasm/fatcat.ts";
 import { fixtureText } from "./support/threemf.ts";
-import { buildScene, describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
+import { METADATA_DATE, buildScene, describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
 
 it("exports the same slicing input as the original", async () => {
   const item = JSON.parse(fixtureText("slicing/input.json"));
@@ -31,7 +31,7 @@ it("exports the same slicing input as the original", async () => {
     colorHeightMm: options.color_height_mm,
     faceOrientation: options.face_orientation,
     settings: options.settings,
-    uuid4: uuids.next,
+    uuid4: uuids.next, metadataDate: METADATA_DATE,
   });
   const payload = await readFileBytes(path);
   expect(await describePackage(payload)).toEqual(item.expected);

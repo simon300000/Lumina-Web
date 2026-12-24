@@ -1,429 +1,640 @@
 #include "pipeline.h"
 
-#include "boundary/aa_detector.h"
-#include "boundary/boundary_graph.h"
-#include "boundary/subpixel_refine.h"
-#include "contour/assembly.h"
-#include "contour/thin_line.h"
-#include "curve/bezier.h"
-#include "detail/cv_utils.h"
-#include "output/shape_merge.h"
-#include "output/svg_writer.h"
-#include "preprocess/preprocess.h"
-#include "segment/color_segment.h"
-#include "segment/morphology.h"
-#include "segment/slic.h"
-#include "trace/coverage.h"
-#include "trace/potrace.h"
+#include "detail/thread_pool.h"
+#include "detail/types.h"
 
+#include <neroued/vectorizer/error.h>
 #include <opencv2/imgproc.hpp>
-#include <spdlog/spdlog.h>
 
 #include <algorithm>
 #include <chrono>
 #include <cmath>
-#include <stdexcept>
+#include <set>
 #include <vector>
 
-#ifdef _OPENMP
-#    include <omp.h>
-#endif
-
 namespace neroued::vectorizer::detail {
+namespace {
 
-VectorizerResult RunPipeline(cv::Mat bgr, const VectorizerConfig& cfg, cv::Mat opaque_mask) {
-    const cv::Size input_size = bgr.size();
-    const auto pipeline_start = std::chrono::steady_clock::now();
-    int resolved_colors       = (cfg.num_colors == 0) ? EstimateOptimalColors(bgr) : cfg.num_colors;
+void ValidateConfig(const VectorizerConfig& cfg) {
+    if (cfg.max_colors < 2 || cfg.max_colors > 256)
+        throw InputError("max_colors must be in [2, 256]");
+    if (!std::isfinite(cfg.color_detail) || cfg.color_detail < 0.0 || cfg.color_detail > 100.0)
+        throw InputError("color_detail must be in [0, 100]");
+    if (cfg.threshold < 0 || cfg.threshold > 255) throw InputError("threshold must be in [0, 255]");
+    if (!std::isfinite(cfg.path_fidelity) || cfg.path_fidelity < 0.0 || cfg.path_fidelity > 100.0)
+        throw InputError("path_fidelity must be in [0, 100]");
+    if (!std::isfinite(cfg.corners) || cfg.corners < 0.0 || cfg.corners > 100.0)
+        throw InputError("corners must be in [0, 100]");
+    if (cfg.noise_min_area < 0) throw InputError("noise_min_area must be >= 0");
+    if (!std::isfinite(cfg.max_stroke_width) || cfg.max_stroke_width < 0.0)
+        throw InputError("max_stroke_width must be >= 0");
+    if (!cfg.create_fills && !cfg.create_strokes)
+        throw InputError("at least one of create_fills or create_strokes must be enabled");
+    if (cfg.max_anchors <= 0) throw InputError("max_anchors must be > 0");
+    if (cfg.max_threads < 0) throw InputError("max_threads must be >= 0");
+}
 
-    const int short_edge = std::min(bgr.cols, bgr.rows);
-    const bool is_small  = short_edge <= 128;
+/// Fast strided probe on large inputs (> 1280px) to distinguish flat/B&W artwork from shaded art.
+bool QuickProbeLooksFlatOrBw(const cv::Mat& input) {
+    if (input.empty() || (input.depth() != CV_8U && input.depth() != CV_16U)) return false;
+    const int w = input.cols, h = input.rows, ch = input.channels();
+    const int step  = std::max(2, std::max(w, h) / 256);
+    const double s8 = (input.depth() == CV_16U) ? (1.0 / 257.0) : 1.0;
 
-    float adaptive_smoothing_spatial = cfg.smoothing_spatial;
-    float adaptive_smoothing_color   = cfg.smoothing_color;
-    int adaptive_min_region          = cfg.min_region_area;
-    int adaptive_upscale_short_edge  = cfg.upscale_short_edge;
-
-    if (is_small) {
-        if (cfg.num_colors == 0) resolved_colors = std::min(resolved_colors, 8);
-        adaptive_smoothing_spatial  = std::min(cfg.smoothing_spatial, 8.0f);
-        adaptive_smoothing_color    = std::min(cfg.smoothing_color, 15.0f);
-        adaptive_min_region         = std::max(cfg.min_region_area, short_edge * short_edge / 50);
-        adaptive_upscale_short_edge = std::min(cfg.upscale_short_edge, 400);
-        spdlog::info(
-            "V1: small image adaptation: short_edge={}, colors={}, smoothing=({:.0f},{:.0f}), "
-            "min_region={}, upscale_target={}",
-            short_edge, resolved_colors, adaptive_smoothing_spatial, adaptive_smoothing_color,
-            adaptive_min_region, adaptive_upscale_short_edge);
-    }
-
-    spdlog::info("V1: start: input={}x{}, num_colors={}{}, "
-                 "min_region_area={}, curve_fit_error={:.2f}, contour_simplify={:.2f}, "
-                 "svg_stroke={}, coverage_fix={}, max_working_pixels={}",
-                 bgr.cols, bgr.rows, resolved_colors, cfg.num_colors == 0 ? " (auto)" : "",
-                 adaptive_min_region, cfg.curve_fit_error, cfg.contour_simplify,
-                 cfg.svg_enable_stroke, cfg.enable_coverage_fix, cfg.max_working_pixels);
-    const bool multicolor = resolved_colors > 2;
-    auto preproc          = PreprocessForVectorize(bgr, multicolor, adaptive_smoothing_spatial,
-                                                   adaptive_smoothing_color, adaptive_upscale_short_edge,
-                                                   cfg.max_working_pixels);
-    cv::Mat working       = std::move(preproc.bgr);
-    cv::Mat unsmoothed    = std::move(preproc.unsmoothed_bgr);
-    bgr.release();
-    const cv::Size working_size = working.size();
-    const float scale           = preproc.scale;
-    const bool scaled     = std::abs(scale - 1.0f) > 1e-6f;
-
-    cv::Mat working_mask = std::move(opaque_mask);
-    if (scaled && !working_mask.empty()) {
-        cv::Mat resized;
-        cv::resize(working_mask, resized, working.size(), 0, 0, cv::INTER_NEAREST);
-        working_mask = std::move(resized);
-    }
-    spdlog::debug("V1: preprocess done: working={}x{}, scale={:.3f}, mask_present={}", working.cols,
-                  working.rows, scale, !working_mask.empty());
-
-    cv::Mat edge_map;
-    if (multicolor && !unsmoothed.empty()) {
-        edge_map = ComputeEdgeMap(unsmoothed);
-        spdlog::debug("V1: edge map computed: size={}x{}", edge_map.cols, edge_map.rows);
-    }
-
-    cv::Mat lab = BgrToLab(working);
-    SegmentationResult seg =
-        multicolor ? SegmentMultiColor(lab, resolved_colors, cfg.slic_region_size,
-                                       cfg.slic_compactness, edge_map, cfg.edge_sensitivity)
-                   : SegmentBinary(working, lab);
-    edge_map.release();
-    // The Lab images are large and cheap to recreate, so only one is kept at a time from here on.
-    lab.release();
-    seg.lab.release();
-    if (seg.labels.empty()) {
-        spdlog::error("V1: segmentation failed: empty labels");
-        throw std::runtime_error("RunPipeline: segmentation failed");
-    }
-    spdlog::info("V1: segmentation completed: mode={}, centers={}, label_map={}x{}",
-                 multicolor ? "multicolor" : "binary", seg.centers_lab.size(), seg.labels.cols,
-                 seg.labels.rows);
-
-    if (!working_mask.empty()) {
-        if (working_mask.type() != CV_8UC1 || working_mask.size() != seg.labels.size()) {
-            spdlog::error(
-                "V1: mask invalid: expected type=CV_8UC1 size={}x{}, got type={} size={}x{}",
-                seg.labels.cols, seg.labels.rows, working_mask.type(), working_mask.cols,
-                working_mask.rows);
-            throw std::runtime_error("RunPipeline: invalid opaque mask");
-        }
-        cv::Mat transparent;
-        cv::compare(working_mask, 0, transparent, cv::CMP_EQ);
-        const int transparent_px = cv::countNonZero(transparent);
-        seg.labels.setTo(cv::Scalar(-1), transparent);
-        working_mask.release();
-        spdlog::debug("V1: transparent mask applied: transparent_pixels={}", transparent_px);
-    }
-
-    if (multicolor && cfg.refine_passes > 0 && !unsmoothed.empty() && !seg.centers_lab.empty()) {
-        RefineLabelsBoundary(seg.labels, BgrToLab(unsmoothed), seg.centers_lab, cfg.refine_passes);
-        spdlog::info("V1: label refinement applied: passes={}", cfg.refine_passes);
-    }
-
-    int area_proportional_min =
-        std::min(200, static_cast<int>(working.rows * working.cols * 0.0005f));
-    int effective_min_region = std::max(adaptive_min_region, area_proportional_min);
-    spdlog::debug("V1: MergeSmallComponents min_region: cfg={}, adaptive={}, proportional={}, "
-                  "effective={}",
-                  cfg.min_region_area, adaptive_min_region, area_proportional_min,
-                  effective_min_region);
-    MergeSmallComponents(seg.labels, BgrToLab(working), seg.centers_lab,
-                         std::max(2, effective_min_region), cfg.max_merge_color_dist);
-    if (multicolor) {
-        MorphologicalCleanup(seg.labels, static_cast<int>(seg.centers_lab.size()), 1);
-    }
-    int num_labels = CompactLabels(seg.labels, seg.centers_lab);
-    auto palette   = ComputePalette(working, seg.labels, num_labels);
-    spdlog::info("V1: labels compacted: num_labels={}, palette_size={}", num_labels,
-                 palette.size());
-
-    // Only subpixel refinement still needs pixels.
-    if (unsmoothed.empty()) unsmoothed = working;
-    working.release();
-    if (!(cfg.enable_subpixel_refine && multicolor && num_labels > 2)) unsmoothed.release();
-
-    // Masks are made one label at a time instead of keeping num_labels full-size images.
-    std::vector<int> label_pixels(num_labels, 0);
-    for (int r = 0; r < seg.labels.rows; ++r) {
-        const int* lrow = seg.labels.ptr<int>(r);
-        for (int c = 0; c < seg.labels.cols; ++c) {
-            int lid = lrow[c];
-            if (lid >= 0 && lid < num_labels) label_pixels[lid]++;
-        }
-    }
-    auto make_label_mask = [&](int rid) {
-        cv::Mat mask;
-        cv::compare(seg.labels, rid, mask, cv::CMP_EQ);
-        return mask;
+    auto read_u8 = [&](int x, int y, int c) -> int {
+        if (input.depth() == CV_8U) return input.ptr<uint8_t>(y)[x * ch + c];
+        return static_cast<int>(std::lround(input.ptr<uint16_t>(y)[x * ch + c] * s8));
     };
 
-    float effective_curve_fit_error  = cfg.curve_fit_error;
-    float effective_contour_simplify = cfg.contour_simplify;
-    if (cfg.detail_level >= 0.0f) {
-        static const VectorizerConfig kDefaults;
-        float dl = std::clamp(cfg.detail_level, 0.0f, 1.0f);
-        if (cfg.curve_fit_error == kDefaults.curve_fit_error)
-            effective_curve_fit_error = 2.0f - 1.7f * dl;
-        if (cfg.contour_simplify == kDefaults.contour_simplify)
-            effective_contour_simplify = 0.8f - 0.6f * dl;
-        spdlog::info("V1: detail_level={:.2f}: derived curve_fit_error={:.2f}, "
-                     "contour_simplify={:.2f}",
-                     dl, effective_curve_fit_error, effective_contour_simplify);
+    int total = 0, flat = 0, chrom = 0;
+    for (int y = 0; y + 1 < h; y += step) {
+        for (int x = 0; x + 1 < w; x += step) {
+            if (ch == 4 && read_u8(x, y, 3) < 128) continue;
+            ++total;
+            const int b = read_u8(x, y, 0);
+            const int g = (ch >= 3) ? read_u8(x, y, 1) : b;
+            const int r = (ch >= 3) ? read_u8(x, y, 2) : b;
+            if (std::max({r, g, b}) - std::min({r, g, b}) > 5) ++chrom;
+
+            const int br = read_u8(x + 1, y, 0);
+            const int gr = (ch >= 3) ? read_u8(x + 1, y, 1) : br;
+            const int rr = (ch >= 3) ? read_u8(x + 1, y, 2) : br;
+            const int bd = read_u8(x, y + 1, 0);
+            const int gd = (ch >= 3) ? read_u8(x, y + 1, 1) : bd;
+            const int rd = (ch >= 3) ? read_u8(x, y + 1, 2) : bd;
+            if (std::max({std::abs(r - rr), std::abs(g - gr), std::abs(b - br), std::abs(r - rd),
+                          std::abs(g - gd), std::abs(b - bd)}) <= 3) {
+                ++flat;
+            }
+        }
+    }
+    if (total < 32) return true;
+    const double flat_ratio = static_cast<double>(flat) / total;
+    const bool gray         = chrom * 200 <= total;
+    return flat_ratio >= 0.72 || (gray && flat_ratio >= 0.55);
+}
+
+/// Downsample an input Mat to (tw, th) using premultiplied INTER_AREA for 4-channel alpha safety.
+cv::Mat DownsamplePremul(const cv::Mat& input, int tw, int th) {
+    if (input.channels() != 4) {
+        cv::Mat out;
+        cv::resize(input, out, {tw, th}, 0, 0, cv::INTER_AREA);
+        return out;
     }
 
-    auto tp                   = DeriveTraceParams(effective_contour_simplify);
-    const float trace_eps     = tp.trace_eps;
-    const int turdsize        = tp.turdsize;
-    const double opttolerance = tp.opttolerance;
-    spdlog::debug("V1: trace params: trace_eps={:.3f}, turdsize={}, opttolerance={:.3f}", trace_eps,
-                  turdsize, opttolerance);
+    const double scale = (input.depth() == CV_16U) ? (1.0 / 65535.0) : (1.0 / 255.0);
+    cv::Mat f4;
+    input.convertTo(f4, CV_32FC4, scale);
+    for (int y = 0; y < f4.rows; ++y) {
+        auto* row = f4.ptr<cv::Vec4f>(y);
+        for (int x = 0; x < f4.cols; ++x) {
+            const float a = std::clamp(row[x][3], 0.0f, 1.0f);
+            row[x][0] *= a;
+            row[x][1] *= a;
+            row[x][2] *= a;
+            row[x][3] = a;
+        }
+    }
+    cv::Mat small_f4;
+    cv::resize(f4, small_f4, {tw, th}, 0, 0, cv::INTER_AREA);
 
-    std::vector<VectorizedShape> shapes;
-
-    if (multicolor && num_labels > 2) {
-        spdlog::info("V1: contour mode: BoundaryGraph+CurveFit");
-        auto boundary_graph = BuildBoundaryGraph(seg.labels);
-        spdlog::debug("V1: BoundaryGraph built: nodes={}, edges={}", boundary_graph.nodes.size(),
-                      boundary_graph.edges.size());
-
-        if (cfg.enable_subpixel_refine) {
-            const cv::Mat refine_lab = BgrToLab(unsmoothed);
-            unsmoothed.release();
-            SubpixelRefineConfig sp_cfg;
-            sp_cfg.max_displacement = cfg.subpixel_max_displacement;
-
-            if (cfg.enable_antialias_detect) {
-                AADetectConfig aa_cfg;
-                aa_cfg.tolerance = cfg.aa_tolerance;
-                auto aa_map      = DetectAAPixels(refine_lab, seg.labels, seg.centers_lab, aa_cfg);
-                RefineEdgesSubpixelAA(boundary_graph, refine_lab, aa_map.is_aa, aa_map.alpha,
-                                      sp_cfg);
+    const bool is16 = (input.depth() == CV_16U);
+    cv::Mat out(th, tw, is16 ? CV_16UC4 : CV_8UC4);
+    const double maxv = is16 ? 65535.0 : 255.0;
+    for (int y = 0; y < th; ++y) {
+        const auto* src = small_f4.ptr<cv::Vec4f>(y);
+        for (int x = 0; x < tw; ++x) {
+            const float a = std::clamp(src[x][3], 0.0f, 1.0f);
+            float b = 0.0f, g = 0.0f, r = 0.0f;
+            if (a > 1e-6f) {
+                b = std::clamp(src[x][0] / a, 0.0f, 1.0f);
+                g = std::clamp(src[x][1] / a, 0.0f, 1.0f);
+                r = std::clamp(src[x][2] / a, 0.0f, 1.0f);
+            }
+            if (is16) {
+                out.at<cv::Vec4w>(y, x) = {static_cast<uint16_t>(std::lround(b * maxv)),
+                                           static_cast<uint16_t>(std::lround(g * maxv)),
+                                           static_cast<uint16_t>(std::lround(r * maxv)),
+                                           static_cast<uint16_t>(std::lround(a * maxv))};
             } else {
-                RefineEdgesSubpixel(boundary_graph, refine_lab, sp_cfg);
+                out.at<cv::Vec4b>(y, x) = {static_cast<uint8_t>(std::lround(b * maxv)),
+                                           static_cast<uint8_t>(std::lround(g * maxv)),
+                                           static_cast<uint8_t>(std::lround(r * maxv)),
+                                           static_cast<uint8_t>(std::lround(a * maxv))};
             }
         }
+    }
+    return out;
+}
 
-        CurveFitConfig fit_cfg;
-        fit_cfg.error_threshold            = std::clamp(effective_curve_fit_error, 0.05f, 10.0f);
-        fit_cfg.corner_angle_threshold_deg = std::clamp(cfg.corner_angle_threshold, 60.0f, 179.0f);
-        auto smooth_cfg                    = ContourSmoothFromLevel(cfg.smoothness);
-        shapes = AssembleContoursFromGraph(boundary_graph, num_labels, palette,
-                                           cfg.min_contour_area, cfg.min_hole_area, &fit_cfg,
-                                           smooth_cfg, cfg.merge_segment_tolerance);
-        spdlog::info("V1: BoundaryGraph contour assembly done: shapes={}", shapes.size());
-
-        std::vector<double> label_pixel_count(num_labels, 0.0);
-        std::vector<double> label_shape_area(num_labels, 0.0);
-        for (int r = 0; r < seg.labels.rows; ++r) {
-            const int* lrow = seg.labels.ptr<int>(r);
-            for (int c = 0; c < seg.labels.cols; ++c) {
-                int lid = lrow[c];
-                if (lid >= 0 && lid < num_labels) label_pixel_count[lid] += 1.0;
-            }
+/// Exact integer block-center sampling for clean nearest-neighbor upscaled pixel art.
+cv::Mat DownsamplePixelArtGrid(const cv::Mat& input, int block) {
+    const int gw = input.cols / block;
+    const int gh = input.rows / block;
+    cv::Mat out(gh, gw, input.type());
+    const int half  = block / 2;
+    const int px_sz = static_cast<int>(input.elemSize());
+    for (int y = 0; y < gh; ++y) {
+        const uint8_t* src_row = input.ptr<uint8_t>(y * block + half);
+        uint8_t* dst_row       = out.ptr<uint8_t>(y);
+        for (int x = 0; x < gw; ++x) {
+            std::copy_n(src_row + static_cast<size_t>(x * block + half) * px_sz, px_sz,
+                        dst_row + static_cast<size_t>(x) * px_sz);
         }
-        constexpr float kCoverageColorThreshold = 5.0f;
-        std::vector<Lab> palette_lab(num_labels);
-        for (int rid = 0; rid < num_labels; ++rid) palette_lab[rid] = palette[rid].ToLab();
+    }
+    return out;
+}
 
-        for (const auto& s : shapes) {
-            if (s.is_stroke) continue;
-            Lab shape_lab = s.color.ToLab();
-            for (int rid = 0; rid < num_labels; ++rid) {
-                if (Lab::DeltaE76(shape_lab, palette_lab[rid]) < kCoverageColorThreshold) {
-                    label_shape_area[rid] += s.area;
+void RescalePoint(Point& p, double sx, double sy) {
+    p.x *= sx;
+    p.y *= sy;
+}
+
+void RescaleCubic(Cubic& c, double sx, double sy) {
+    RescalePoint(c.p0, sx, sy);
+    RescalePoint(c.p1, sx, sy);
+    RescalePoint(c.p2, sx, sy);
+    RescalePoint(c.p3, sx, sy);
+}
+
+void RescalePaint(Paint& p, double sx, double sy) {
+    if (p.IsSolid()) return;
+    RescalePoint(p.origin, sx, sy);
+    if (p.kind == PaintKind::LinearGradient) {
+        RescalePoint(p.axis, sx, sy);
+    } else if (p.kind == PaintKind::RadialGradient) {
+        p.radii.x *= sx;
+        p.radii.y *= sy;
+    }
+}
+
+void RescalePrimitive(PrimitiveShape& pr, double sx, double sy) {
+    if (!pr.Valid()) return;
+    RescalePoint(pr.center, sx, sy);
+    pr.width *= sx;
+    pr.height *= sy;
+    pr.radius *= 0.5 * (sx + sy);
+    if (pr.kind == PrimitiveKind::Circle && std::abs(sx - sy) > 1e-3 * std::max(sx, sy)) {
+        pr.kind = PrimitiveKind::Ellipse;
+    }
+}
+
+void RescaleShape(SvgShape& sh, double sx, double sy) {
+    RescalePaint(sh.paint, sx, sy);
+    for (auto& sp : sh.subpaths)
+        for (auto& c : sp) RescaleCubic(c, sx, sy);
+    RescalePrimitive(sh.primitive, sx, sy);
+    if (sh.is_stroke) sh.stroke_width *= 0.5 * (sx + sy);
+}
+
+void RescaleScene(SvgScene& scene, int orig_w, int orig_h) {
+    if (scene.width == orig_w && scene.height == orig_h) return;
+    const double sx = static_cast<double>(orig_w) / std::max(1, scene.width);
+    const double sy = static_cast<double>(orig_h) / std::max(1, scene.height);
+    scene.width     = orig_w;
+    scene.height    = orig_h;
+    if (scene.has_background) RescalePaint(scene.background_paint, sx, sy);
+    for (auto& st : scene.seam_strokes) RescaleShape(st, sx, sy);
+    for (auto& sp : scene.opaque_clip)
+        for (auto& c : sp) RescaleCubic(c, sx, sy);
+    for (auto& sh : scene.shapes) RescaleShape(sh, sx, sy);
+    for (auto& msh : scene.alpha_mask_shapes) RescaleShape(msh, sx, sy);
+}
+
+ImageData BuildQualityRefImage(const cv::Mat& input, bool preserve_alpha) {
+    ImageData ref;
+    ref.width  = input.cols;
+    ref.height = input.rows;
+    ref.rgba.create(ref.height, ref.width, CV_32FC4);
+    cv::Mat norm;
+    input.convertTo(norm, CV_32F, input.depth() == CV_8U ? 1.0 / 255.0 : 1.0 / 65535.0);
+    const int ch = input.channels();
+    for (int y = 0; y < ref.height; ++y) {
+        const float* src = norm.ptr<float>(y);
+        auto* dst        = ref.rgba.ptr<cv::Vec4f>(y);
+        for (int x = 0; x < ref.width; ++x) {
+            const float* p = src + x * ch;
+            const float a  = (ch == 4 && preserve_alpha) ? std::clamp(p[3], 0.0f, 1.0f) : 1.0f;
+            float r = 0.0f, g = 0.0f, b = 0.0f;
+            if (a > 0.0f) {
+                r         = std::clamp(ch == 1 ? p[0] : p[2], 0.0f, 1.0f);
+                g         = std::clamp(ch == 1 ? p[0] : p[1], 0.0f, 1.0f);
+                b         = std::clamp(p[0], 0.0f, 1.0f);
+                ref.empty = false;
+            }
+            dst[x] = {r, g, b, a};
+        }
+    }
+    return ref;
+}
+
+/// Fast-path check for a uniform solid color canvas (opaque or constant alpha).
+bool TryUniformSolidScene(const ImageData& img, const VectorizerConfig& config, SvgScene& out) {
+    if (img.alpha_kind == AlphaKind::CutoutAA) return false;
+    const Color4 ref = img.PixelAt(0, 0);
+    double max_diff  = 0.0;
+    double max_adiff = 0.0;
+    Color4 sum(0, 0, 0, 0);
+    const int n = img.width * img.height;
+    for (int y = 0; y < img.height; ++y) {
+        const auto* row = img.rgba.ptr<cv::Vec4f>(y);
+        for (int x = 0; x < img.width; ++x) {
+            const Color4 c(row[x][0], row[x][1], row[x][2], row[x][3]);
+            max_adiff = std::max(max_adiff, std::abs(c[3] - ref[3]));
+            for (int k = 0; k < 3; ++k) max_diff = std::max(max_diff, std::abs(c[k] - ref[k]));
+            sum += c;
+            if (max_diff > 2.5 / 255.0) return false;
+        }
+    }
+    if (config.ignore_background) {
+        out.width  = img.width;
+        out.height = img.height;
+        out.empty  = true;
+        return true;
+    }
+
+    const Color4 avg = sum * (1.0 / std::max(1, n));
+    out.width        = img.width;
+    out.height       = img.height;
+    out.empty        = false;
+
+    const Point tl(0, 0), tr(img.width, 0), br(img.width, img.height), bl(0, img.height);
+    SvgShape rect;
+    rect.paint =
+        Paint::MakeSolid({avg[0], avg[1], avg[2]}, (max_adiff <= 2.5 / 255.0) ? avg[3] : 1.0);
+    rect.subpaths = {{Cubic::MakeLine(tl, tr), Cubic::MakeLine(tr, br), Cubic::MakeLine(br, bl),
+                      Cubic::MakeLine(bl, tl)}};
+    out.shapes.push_back(std::move(rect));
+    if (max_adiff > 2.5 / 255.0) ComposeAlphaLayer(img, out, config);
+    return true;
+}
+
+void PopulateResultStats(const SvgScene& scene, int num_regions, VectorizerResult& res) {
+    int n_fills      = 0;
+    int n_strokes    = 0;
+    int n_anchors    = 0;
+    int n_primitives = 0;
+    std::set<std::string> grad_keys;
+    std::vector<Color3> unique_srgb;
+
+    auto record_color = [&](const Color3& c) {
+        for (const auto& u : unique_srgb) {
+            if (std::abs(u[0] - c[0]) < 1.5 / 255.0 && std::abs(u[1] - c[1]) < 1.5 / 255.0 &&
+                std::abs(u[2] - c[2]) < 1.5 / 255.0)
+                return;
+        }
+        unique_srgb.push_back(c);
+    };
+
+    auto record_paint = [&](const Paint& p) {
+        if (p.IsSolid()) {
+            if (!p.stops.empty()) record_color(p.stops.front().color);
+        } else {
+            // Count unique gradients approximately by kind + origin + stop count
+            std::string key = std::to_string(static_cast<int>(p.kind)) + ":" +
+                              std::to_string(std::lround(p.origin.x * 10.0)) + "," +
+                              std::to_string(std::lround(p.origin.y * 10.0)) + ":" +
+                              std::to_string(p.stops.size());
+            grad_keys.insert(key);
+            for (const auto& s : p.stops) record_color(s.color);
+        }
+    };
+
+    if (scene.has_background) record_paint(scene.background_paint);
+
+    for (const auto& sh : scene.shapes) {
+        if (sh.is_stroke)
+            ++n_strokes;
+        else
+            ++n_fills;
+        if (sh.primitive.Valid()) ++n_primitives;
+        record_paint(sh.paint);
+        for (const auto& sp : sh.subpaths) n_anchors += static_cast<int>(sp.size());
+    }
+
+    res.num_shapes          = n_fills;
+    res.num_strokes         = n_strokes;
+    res.num_anchors         = n_anchors;
+    res.num_regions         = num_regions;
+    res.num_gradients       = static_cast<int>(grad_keys.size());
+    res.num_primitives      = n_primitives;
+    res.uses_alpha_mask     = scene.uses_alpha_mask;
+    res.resolved_num_colors = static_cast<int>(unique_srgb.size());
+    res.palette.reserve(unique_srgb.size());
+    for (const auto& c : unique_srgb) {
+        res.palette.push_back({
+            static_cast<uint8_t>(
+                std::clamp<int>(static_cast<int>(std::lround(c[0] * 255.0)), 0, 255)),
+            static_cast<uint8_t>(
+                std::clamp<int>(static_cast<int>(std::lround(c[1] * 255.0)), 0, 255)),
+            static_cast<uint8_t>(
+                std::clamp<int>(static_cast<int>(std::lround(c[2] * 255.0)), 0, 255)),
+        });
+    }
+}
+
+QualityMetrics MaybeEvaluateQuality(const ImageData& ref, const std::string& svg) {
+#ifdef NV_ENABLE_QUALITY_EVAL
+    return EvaluateSvgQuality(ref, svg);
+#else
+    (void)ref;
+    (void)svg;
+    throw InputError("quality evaluation (LunaSVG) was disabled at build time");
+#endif
+}
+
+} // namespace
+
+VectorizerResult RunPipeline(const cv::Mat& input, const VectorizerConfig& config) {
+    const auto t_start = std::chrono::steady_clock::now();
+    auto finish        = [&](VectorizerResult&& r) -> VectorizerResult {
+        r.elapsed_ms =
+            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t_start)
+                .count();
+        return std::move(r);
+    };
+
+    ValidateConfig(config);
+    ScopedMaxThreads thread_guard(config.max_threads);
+    if (input.empty()) throw InputError("image must not be empty");
+    if (input.dims != 2 ||
+        (input.channels() != 1 && input.channels() != 3 && input.channels() != 4))
+        throw InputError("image must be a 2D gray, BGR, or BGRA image");
+    if (input.depth() != CV_8U && input.depth() != CV_16U)
+        throw InputError("image samples must be uint8 or uint16");
+
+    const int orig_w = input.cols;
+    const int orig_h = input.rows;
+
+    // Smart working-resolution cap + clean upscaled pixel-art grid reduction.
+    cv::Mat work_input   = input;
+    bool work_scaled     = false;
+    bool pixel_art_exact = false;
+    {
+        int px = 0, py = 0;
+        const int block = (config.mode == TraceMode::Auto || config.mode == TraceMode::FlatGraphic)
+                              ? DetectUpscaledPixelArt(input, &px, &py)
+                              : 1;
+        if (block >= 3 && px == 0 && py == 0 && (orig_w % block) == 0 && (orig_h % block) == 0) {
+            work_input      = DownsamplePixelArtGrid(input, block);
+            work_scaled     = true;
+            pixel_art_exact = true;
+        } else if (config.max_working_dim >= 0) {
+            const int max_dim = std::max(orig_w, orig_h);
+            int cap           = 0;
+            if (config.max_working_dim > 0) {
+                cap = std::max(64, config.max_working_dim);
+            } else if (max_dim > 1280) {
+                if (config.mode == TraceMode::FlatGraphic ||
+                    config.mode == TraceMode::BlackAndWhite || config.mode == TraceMode::LineArt) {
+                    cap = 2048;
+                } else if (config.mode == TraceMode::Photo ||
+                           config.mode == TraceMode::Illustration ||
+                           config.mode == TraceMode::Grayscale) {
+                    cap = 1280;
+                } else {
+                    cap = QuickProbeLooksFlatOrBw(input) ? 2048 : 1280;
                 }
             }
-        }
-        std::vector<bool> label_covered(num_labels, false);
-        for (int rid = 0; rid < num_labels; ++rid) {
-            if (label_pixel_count[rid] < 1.0) {
-                label_covered[rid] = true;
-            } else if (label_shape_area[rid] > label_pixel_count[rid] * 0.3) {
-                label_covered[rid] = true;
+            if (cap > 0 && max_dim > cap) {
+                const double scale = static_cast<double>(cap) / static_cast<double>(max_dim);
+                const int tw       = std::max(1, static_cast<int>(std::lround(orig_w * scale)));
+                const int th       = std::max(1, static_cast<int>(std::lround(orig_h * scale)));
+                work_input         = DownsamplePremul(input, tw, th);
+                work_scaled        = true;
             }
         }
-        int uncovered_labels = 0;
-        for (int rid = 0; rid < num_labels; ++rid) {
-            if (!label_covered[rid]) ++uncovered_labels;
-        }
-        if (uncovered_labels > 0) {
-            spdlog::warn("V1: fallback triggered: uncovered_labels={} (BoundaryGraph -> Potrace)",
-                         uncovered_labels);
-        }
-        int fallback_labels     = 0;
-        int fallback_shapes_add = 0;
-        for (int rid = 0; rid < num_labels; ++rid) {
-            if (label_covered[rid]) continue;
-            ++fallback_labels;
-            if (label_pixels[rid] <= 0) continue;
-            const cv::Mat mask = make_label_mask(rid);
+    }
 
-            auto traced = TraceMaskWithPotraceBezier(mask, turdsize, opttolerance);
-            for (auto& g : traced) {
-                if (g.area < static_cast<double>(cfg.min_contour_area)) continue;
-                VectorizedShape shape;
-                shape.color = palette[rid];
-                shape.area  = g.area;
-                shape.contours.push_back(std::move(g.outer));
-                for (auto& hole : g.holes) {
-                    double hole_area = std::abs(BezierContourSignedArea(hole));
-                    if (hole_area < static_cast<double>(cfg.min_hole_area)) continue;
-                    hole.is_hole = true;
-                    shape.contours.push_back(std::move(hole));
-                }
-                if (!shape.contours.empty()) {
-                    shapes.push_back(std::move(shape));
-                    ++fallback_shapes_add;
-                }
+    // Stage 0: Input normalization, color analysis & adaptive pre-filtering
+    VectorizerConfig norm_cfg = config;
+    if (pixel_art_exact) {
+        norm_cfg.mode           = TraceMode::FlatGraphic;
+        norm_cfg.noise_min_area = 0;
+    }
+    ImageData img = NormalizeAndAnalyze(work_input, norm_cfg);
+
+    VectorizerResult res;
+    res.width  = orig_w;
+    res.height = orig_h;
+
+    // Resolve TraceMode via 6-class ImageProfile
+    TraceMode resolved_mode = config.mode;
+    if (resolved_mode == TraceMode::Auto) {
+        if (pixel_art_exact || img.profile == ImageProfile::UpscaledPixelArt) {
+            resolved_mode = TraceMode::FlatGraphic;
+        } else if (img.profile == ImageProfile::BlackAndWhite || img.is_grayscale) {
+            resolved_mode = TraceMode::Grayscale;
+        } else if (img.profile == ImageProfile::FlatLogo) {
+            resolved_mode = TraceMode::FlatGraphic;
+        } else if (img.profile == ImageProfile::Illustration) {
+            resolved_mode = TraceMode::Illustration;
+        } else {
+            resolved_mode = TraceMode::Photo;
+        }
+    }
+    res.resolved_mode = resolved_mode;
+
+    // Resolve TraceMethod (Auto selects Overlapping for flat/illustration/photo/gray, Abutting for
+    // B&W/line-art and exact pixel-art grids; explicit user Abutting/Overlapping is strictly
+    // respected).
+    TraceMethod resolved_method = config.method;
+    if (resolved_method == TraceMethod::Auto) {
+        resolved_method =
+            (pixel_art_exact || img.profile == ImageProfile::BlackAndWhite ||
+             resolved_mode == TraceMode::BlackAndWhite || resolved_mode == TraceMode::LineArt)
+                ? TraceMethod::Abutting
+                : TraceMethod::Overlapping;
+    }
+    res.resolved_method = resolved_method;
+
+    // Empty / fully transparent fast path
+    if (img.empty) {
+        SvgScene empty_scene;
+        empty_scene.width  = orig_w;
+        empty_scene.height = orig_h;
+        empty_scene.empty  = true;
+        res.svg            = WriteSvg(empty_scene);
+        if (config.compute_quality) {
+            res.quality = MaybeEvaluateQuality(
+                work_scaled ? BuildQualityRefImage(input, config.preserve_alpha) : img, res.svg);
+        }
+        return finish(std::move(res));
+    }
+
+    // Uniform solid color fast path (e.g. solid swatch or solid RGB + alpha gradient!)
+    {
+        SvgScene solid_scene;
+        if (!config.create_strokes && TryUniformSolidScene(img, config, solid_scene)) {
+            if (work_scaled) RescaleScene(solid_scene, orig_w, orig_h);
+            res.svg = WriteSvg(solid_scene);
+            PopulateResultStats(solid_scene, solid_scene.empty ? 0 : 1, res);
+            if (config.compute_quality) {
+                res.quality = MaybeEvaluateQuality(
+                    work_scaled ? BuildQualityRefImage(input, config.preserve_alpha) : img,
+                    res.svg);
+            }
+            return finish(std::move(res));
+        }
+    }
+
+    // Effective configuration adjustments for resolved mode & auto parameter linkage
+    VectorizerConfig eff_cfg = config;
+    eff_cfg.method           = resolved_method;
+    if (resolved_mode == TraceMode::LineArt) { eff_cfg.create_strokes = true; }
+    if (pixel_art_exact || img.profile == ImageProfile::UpscaledPixelArt) {
+        eff_cfg.noise_min_area     = 0;
+        eff_cfg.detect_gradients   = false;
+        eff_cfg.analytic_polish    = false;
+        eff_cfg.refine_face_colors = false;
+        if (pixel_art_exact && config.method == TraceMethod::Auto) {
+            eff_cfg.seam_strategy = SeamStrategy::None;
+        }
+    } else if (config.mode == TraceMode::Auto && config.noise_min_area > 0 &&
+               (resolved_mode == TraceMode::Illustration || resolved_mode == TraceMode::Photo)) {
+        // Scale minimum speck area gently with working canvas area so high-res artwork stays clean
+        // (high-contrast micro-features like eye catchlights remain protected in DenoiseRegions).
+        const double px_area     = static_cast<double>(img.width) * static_cast<double>(img.height);
+        const double area_factor = std::clamp(px_area / (640.0 * 640.0), 1.0, 2.5);
+        eff_cfg.noise_min_area =
+            std::max(config.noise_min_area,
+                     static_cast<int>(std::lround(config.noise_min_area * area_factor)));
+    }
+
+    const FitStyle fit_style = BuildFitStyle(eff_cfg);
+
+    // Track A: Continuous Multi-Class Subpixel Soft-Unmix (Flat logos, icons, clean AA art)
+    const bool allow_soft_unmix =
+        !pixel_art_exact &&
+        (resolved_mode == TraceMode::FlatGraphic ||
+         (config.mode == TraceMode::Auto && resolved_mode == TraceMode::Grayscale &&
+          img.flat_fraction >= 0.72)) &&
+        eff_cfg.create_fills && !eff_cfg.create_strokes && eff_cfg.palette == PaletteMode::Auto;
+
+    PlanarMap map;
+    std::vector<StrokePath> strokes;
+    bool used_soft_track  = false;
+    bool has_probed_grads = false;
+    GradientExtraction probed_grads;
+
+    if (allow_soft_unmix) {
+        bool has_major_gradient = false;
+        if (eff_cfg.detect_gradients && resolved_mode != TraceMode::BlackAndWhite) {
+            const bool gray_mode = (resolved_mode == TraceMode::Grayscale);
+            probed_grads         = ExtractGradients(img, eff_cfg, gray_mode);
+            has_probed_grads     = true;
+            if (!probed_grads.gradients.empty()) has_major_gradient = true;
+        }
+
+        if (!has_major_gradient) {
+            SoftField soft;
+            if (TrySoftUnmix(img, eff_cfg, soft)) {
+                map             = BuildSoftPlanarMap(img, soft, eff_cfg);
+                used_soft_track = true;
             }
         }
-        if (fallback_labels > 0) {
-            spdlog::info("V1: fallback completed: labels={}, shapes_added={}", fallback_labels,
-                         fallback_shapes_add);
+    }
+
+    // Track B / C: Gradient-Aware Perceptual Palette Quantization + Edge Settling + Crack Map
+    if (!used_soft_track) {
+        const bool is_gray =
+            (resolved_mode == TraceMode::Grayscale || resolved_mode == TraceMode::BlackAndWhite);
+
+        GradientExtraction grads;
+        const bool run_grads = eff_cfg.detect_gradients &&
+                               resolved_mode != TraceMode::BlackAndWhite &&
+                               resolved_mode != TraceMode::LineArt;
+        if (run_grads) {
+            grads = has_probed_grads ? std::move(probed_grads)
+                                     : ExtractGradients(img, eff_cfg, is_gray);
         }
+
+        const TraceMode quant_mode =
+            (resolved_mode == TraceMode::LineArt) ? TraceMode::BlackAndWhite : resolved_mode;
+        LabelField field = QuantizeImage(img, eff_cfg, run_grads ? &grads : nullptr, quant_mode);
+
+        if (run_grads && !grads.gradients.empty()) {
+            SettleGradientEdges(img, grads, field, is_gray);
+        }
+
+        SettleCutEdgesAndBlends(img, field, eff_cfg, quant_mode);
+        if (eff_cfg.noise_min_area > 0) {
+            RegularizeLabelsSpatial(img, field, quant_mode);
+            const bool contrast_denoise =
+                (quant_mode == TraceMode::Illustration || quant_mode == TraceMode::Photo ||
+                 (quant_mode == TraceMode::Grayscale && img.is_continuous_tone));
+            DenoiseRegions(img, field, eff_cfg.noise_min_area, is_gray, contrast_denoise);
+        }
+
+        if (eff_cfg.create_strokes) {
+            std::vector<uint8_t> claimed;
+            strokes = ExtractCenterlines(img, field, eff_cfg, claimed);
+        }
+
+        if (eff_cfg.create_fills) {
+            map = BuildCrackPlanarMap(img, field, eff_cfg, quant_mode);
+            if (eff_cfg.refine_face_colors) { RefineFacePaints(img, map, eff_cfg, resolved_mode); }
+        }
+    }
+
+    // Stage 3 & 4: Junction Analysis, DP Optimal Bézier Fitting & Differentiable Analytical Polish
+    int num_regions = 0;
+    if (eff_cfg.create_fills && !map.faces.empty()) {
+        for (const auto& f : map.faces)
+            if (!f.is_transparent && !f.is_ignored) ++num_regions;
+
+        if (!pixel_art_exact) { AnalyzeAndRefineJunctions(img, map); }
+        FitPlanarCurves(img, map, fit_style);
+
+        // Safety guard: if fitted anchor count exceeds max_anchors, re-fit with relaxed tolerance
+        int total_anchors = 0;
+        for (const auto& ch : map.chains) total_anchors += static_cast<int>(ch.curves.size());
+        if (total_anchors > eff_cfg.max_anchors) {
+            FitStyle relaxed        = fit_style;
+            const double ratio      = static_cast<double>(total_anchors) / eff_cfg.max_anchors;
+            relaxed.tol             = std::min(4.0, fit_style.tol * std::max(1.5, ratio));
+            relaxed.analytic_polish = false;
+            FitPlanarCurves(img, map, relaxed);
+        } else if (fit_style.analytic_polish) {
+            PolishPlanarCurves(img, map, fit_style);
+        }
+    }
+
+    // Stage 5: Composition (Abutting 水密法 vs Overlapping 覆盖叠层法) + Alpha Layer
+    SvgScene scene;
+    if (!eff_cfg.create_fills) {
+        scene.width  = img.width;
+        scene.height = img.height;
+        for (const auto& sp : strokes) {
+            SvgShape sh;
+            sh.paint        = sp.paint;
+            sh.is_stroke    = true;
+            sh.stroke_width = sp.width;
+            sh.square_caps  = sp.square_caps;
+            sh.subpaths.push_back(sp.curves);
+            scene.shapes.push_back(std::move(sh));
+        }
+        scene.empty = scene.shapes.empty();
+    } else if (eff_cfg.method == TraceMethod::Overlapping) {
+        scene = ComposeOverlapping(img, map, strokes, eff_cfg);
     } else {
-        spdlog::info("V1: contour mode: per-label Potrace");
-        int labels_traced       = 0;
-        int dilate_retry_count  = 0;
-        int direct_shapes_added = 0;
-        std::vector<std::vector<VectorizedShape>> per_label_shapes(num_labels);
-
-#pragma omp parallel for schedule(dynamic) reduction(+ : labels_traced, dilate_retry_count)
-        for (int rid = 0; rid < num_labels; ++rid) {
-            if (label_pixels[rid] <= 0) continue;
-            const cv::Mat mask = make_label_mask(rid);
-            ++labels_traced;
-
-            auto traced = TraceMaskWithPotraceBezier(mask, turdsize, opttolerance);
-            if (traced.empty()) {
-                ++dilate_retry_count;
-                cv::Mat dilated;
-                cv::dilate(mask, dilated,
-                           cv::getStructuringElement(cv::MORPH_RECT, cv::Size(3, 3)));
-                traced = TraceMaskWithPotraceBezier(dilated, std::max(0, turdsize - 1),
-                                                    std::max(0.2, opttolerance * 0.8));
-            }
-
-            for (auto& g : traced) {
-                if (g.area < static_cast<double>(cfg.min_contour_area)) continue;
-                VectorizedShape shape;
-                shape.color = palette[rid];
-                shape.area  = g.area;
-                shape.contours.push_back(std::move(g.outer));
-                for (auto& hole : g.holes) {
-                    double hole_area = std::abs(BezierContourSignedArea(hole));
-                    if (hole_area < static_cast<double>(cfg.min_hole_area)) continue;
-                    hole.is_hole = true;
-                    shape.contours.push_back(std::move(hole));
-                }
-                if (!shape.contours.empty()) { per_label_shapes[rid].push_back(std::move(shape)); }
-            }
-        }
-        for (int rid = 0; rid < num_labels; ++rid) {
-            for (auto& s : per_label_shapes[rid]) {
-                shapes.push_back(std::move(s));
-                ++direct_shapes_added;
-            }
-        }
-        if (dilate_retry_count > 0) {
-            spdlog::warn("V1: Potrace retry with dilation: labels_retried={}", dilate_retry_count);
-        }
-        spdlog::info("V1: per-label Potrace done: labels_traced={}, shapes_added={}", labels_traced,
-                     direct_shapes_added);
+        scene = ComposeAbutting(img, map, strokes, eff_cfg);
     }
 
-    if (cfg.svg_enable_stroke && multicolor && num_labels > 1) {
-        const int fill_count       = static_cast<int>(shapes.size());
-        const int max_stroke_count = fill_count * 2;
+    if (eff_cfg.preserve_alpha) { ComposeAlphaLayer(img, scene, eff_cfg); }
 
-        const int working_short_edge = std::min(working_size.width, working_size.height);
-        const float adaptive_thin_radius =
-            (working_short_edge <= 400) ? std::clamp(cfg.thin_line_max_radius * 0.6f, 0.1f, 50.0f)
-                                        : std::clamp(cfg.thin_line_max_radius, 0.1f, 50.0f);
+    if (work_scaled) { RescaleScene(scene, orig_w, orig_h); }
 
-        int labels_with_thin = 0;
-        int stroke_added     = 0;
-        for (int rid = 0; rid < num_labels && stroke_added < max_stroke_count; ++rid) {
-            if (label_pixels[rid] <= 0) continue;
-            const cv::Mat mask = make_label_mask(rid);
+    // Stage 6: Serialize SVG & Optional Diagnostics
+    res.svg = WriteSvg(scene);
+    PopulateResultStats(scene, num_regions, res);
 
-            cv::Mat thin = DetectThinRegion(mask, adaptive_thin_radius);
-            if (cv::countNonZero(thin) < 3) continue;
-            ++labels_with_thin;
-
-            cv::Mat dist;
-            cv::distanceTransform(mask, dist, cv::DIST_L2, cv::DIST_MASK_PRECISE);
-            cv::Mat skel = ZhangSuenThinning(thin);
-            if (cv::countNonZero(skel) < 3) continue;
-
-            auto strokes = ExtractStrokePaths(skel, dist, palette[rid], 3.0f);
-            for (auto& s : strokes) {
-                if (stroke_added >= max_stroke_count) break;
-                shapes.push_back(std::move(s));
-                ++stroke_added;
-            }
-        }
-        spdlog::info("V1: thin-line enhancement: labels={}, strokes_added={} (cap={})",
-                     labels_with_thin, stroke_added, max_stroke_count);
-    } else if (cfg.svg_enable_stroke) {
-        spdlog::debug("V1: thin-line enhancement skipped: multicolor={}, num_labels={}", multicolor,
-                      num_labels);
+    if (config.compute_quality) {
+        res.quality = MaybeEvaluateQuality(
+            work_scaled ? BuildQualityRefImage(input, config.preserve_alpha) : img, res.svg);
     }
 
-    std::sort(shapes.begin(), shapes.end(), [](const auto& a, const auto& b) {
-        if (a.is_stroke != b.is_stroke) return !a.is_stroke;
-        return a.area > b.area;
-    });
-
-    MergeAdjacentSameColorShapes(shapes);
-
-    if (cfg.enable_coverage_fix) {
-        float effective_coverage_ratio = cfg.min_coverage_ratio;
-        if (multicolor && num_labels > 2) {
-            effective_coverage_ratio = std::min(cfg.min_coverage_ratio, 0.995f);
-        }
-        const auto before = shapes.size();
-        ApplyCoverageGuard(shapes, seg.labels, palette, effective_coverage_ratio, trace_eps,
-                           std::max(1.0f, cfg.min_contour_area * 0.5f), cfg.max_unpatched_gap_area);
-        const auto added = shapes.size() >= before ? (shapes.size() - before) : 0;
-        if (added > 0) {
-            std::rotate(shapes.begin(), shapes.begin() + static_cast<ptrdiff_t>(before),
-                        shapes.end());
-        }
-        spdlog::info("V1: coverage guard applied: added_shapes={}", added);
-    }
-
-    if (scaled) {
-        RescaleShapes(shapes, 1.0f / scale);
-        spdlog::debug("V1: output rescaled by inverse factor={:.4f}", 1.0f / scale);
-    }
-    ClampShapesToBounds(shapes, static_cast<float>(input_size.width),
-                        static_cast<float>(input_size.height), true);
-
-    VectorizerResult result;
-    result.width               = input_size.width;
-    result.height              = input_size.height;
-    result.num_shapes          = static_cast<int>(shapes.size());
-    result.resolved_num_colors = resolved_colors;
-    result.palette             = std::move(palette);
-    result.svg_content =
-        WriteSvg(shapes, input_size.width, input_size.height, cfg.svg_enable_stroke,
-                 cfg.svg_stroke_width);
-    const auto elapsed_ms =
-        std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - pipeline_start)
-            .count();
-    spdlog::info("V1: completed: elapsed_ms={:.2f}, width={}, height={}, "
-                 "num_shapes={}, palette_size={}, svg_bytes={}",
-                 elapsed_ms, result.width, result.height, result.num_shapes, result.palette.size(),
-                 result.svg_content.size());
-    return result;
+    return finish(std::move(res));
 }
 
 } // namespace neroued::vectorizer::detail

@@ -1082,7 +1082,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1113,7 +1114,8 @@
      "BambuStudio",
      "0.4",
      "missing-device",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1141,7 +1143,8 @@
      "BambuStudio",
      "0.4",
      null,
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1169,7 +1172,8 @@
      "BambuStudio",
      "0.4",
      " BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1194,7 +1198,11 @@
    "result": {
     "http": [
      422,
-     "template is invalid"
+     {
+      "code": "core_validation_error",
+      "message": "template is invalid",
+      "recoverable": true
+     }
     ]
    },
    "template_calls": [
@@ -1203,7 +1211,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1230,7 +1239,8 @@
      422,
      {
       "code": "material_registry_package_invalid",
-      "message": "耗材包完整性校验失败，请重新下载。 / Material package validation failed; download it again."
+      "message": "耗材包完整性校验失败，请重新下载。 / Material package validation failed; download it again.",
+      "recoverable": true
      }
     ]
    },
@@ -1240,7 +1250,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1283,7 +1294,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1317,7 +1329,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1351,7 +1364,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1385,7 +1399,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1419,7 +1434,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1453,7 +1469,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1487,7 +1504,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   },
@@ -1521,7 +1539,8 @@
      "BambuStudio",
      "0.4",
      "BambuStudio:bbl:bambu-lab-h2d:0.4",
-     "tpl-1"
+     "tpl-1",
+     false
     ]
    ]
   }

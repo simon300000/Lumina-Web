@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Reference: tools/oracle/gen_registry.py, which runs core/resource_sources.py, core/public_resources.py and
-// core/registry_transport.py of upstream ec3df716, and httpx for the error texts.
+// core/registry_transport.py of upstream e31d78c8, and httpx for the error texts.
 //
 // Tolerance (set before any web result was seen): none. Every field must be identical, including error types and
 // error texts, the int or float type of numbers, and the text of the saved settings file. Objects are compared by

@@ -2,7 +2,7 @@
 /**
  * Custom 3MF templates in the browser: importing a real project through /api/system/3mf-templates (fatcat in
  * the engine Worker), the template kept in IndexedDB after a reload, a damaged file refused with the
- * original 400, and deleting it (a second delete is the original 404).
+ * original 422, and deleting it (a second delete is the original 404).
  *
  * Acceptance, committed before the first browser run: the import gives the name and slicer of the file and a
  * new id, and the list after the reload is exactly that metadata. The metadata itself is compared with Python
@@ -39,7 +39,7 @@ test("a custom 3MF template is imported, kept after a reload and deleted", async
   expect(await apiJson(page, "GET", "/api/system/3mf-templates")).toEqual({ templates: [imported.body] });
 
   const damaged = await upload(page, Buffer.from("not a zip").toString("base64"), "bad.3mf");
-  expect(damaged.status).toBe(400);
+  expect(damaged.status).toBe(422);
 
   expect((await api(page, "DELETE", `/api/system/3mf-templates/${imported.body.id}`)).status).toBe(200);
   expect(await apiJson(page, "GET", "/api/system/3mf-templates")).toEqual({ templates: [] });

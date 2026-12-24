@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/extractor.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/extractor.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Extractor domain API router: the ordinary LUT extraction routes, in upstream's order: /rotate, /preview-wb,
@@ -28,7 +28,7 @@ import { LUTMetadata, paletteEntry } from "../../config/lut_metadata";
 import {
   AttributeError, IndexError, JSONDecodeError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
 } from "../../engine/errors";
-import { HTTPException } from "../../engine/http";
+import { HTTPException, withCause } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { getEngineId, openFileWriter, readFileBytes, removeFile, writeFile } from "../../engine/storage";
@@ -56,10 +56,11 @@ import { sharedOpenCV } from "../../core/colorchecker/image_io";
 import {
   DEFAULT_REFERENCE_ID, ReferenceValidationError, listBrandSummaries, normalizeReference,
 } from "../../core/colorchecker/reference";
+import { SourceImageTooLargeError } from "../../core/errors";
 import type { NdArray } from "../../core/ndarray";
 import { COLOR_RGB2BGR, Cv2Error } from "../../wasm/opencv";
-import { toHttpException } from "../errors";
-import { uploadToNdarray } from "../file_bridge";
+import { internalProcessingError, toHttpException } from "../errors";
+import { UploadedImageTooLargeError, uploadToNdarray } from "../file_bridge";
 import type { FileRegistry } from "../file_registry";
 import { extractorPagesDir } from "../project_workflows";
 import {
@@ -77,14 +78,9 @@ export const EPHEMERAL_PREVIEW_TTL_SECONDS = 600;
 export const EXTRACTOR_LUT_DOWNLOAD_TTL_SECONDS = 8 * 60 * 60;
 const log = getLogger("api.routers.extractor");
 
-export const EXTRACTOR_LUT_DOWNLOAD_REGISTRATION_FAILED_DETAIL =
-  "Extractor LUT download could not be prepared. Try the extraction again.";
-export const EXTRACTOR_EXTRACT_FAILED_DETAIL =
-  "Color extraction failed. Recheck the source image or calibration corners and try again.";
 export const MANUAL_FIX_TARGET_OUT_OF_RANGE_DETAIL =
   "Manual correction target is outside the current LUT. Refresh the preview and try again.";
 export const MANUAL_FIX_INVALID_COLOR_DETAIL = "Manual correction color is invalid. Use a valid hex or RGB color.";
-export const MANUAL_FIX_FAILED_DETAIL = "Manual fix failed";
 
 /** `except EXTRACTOR_HANDLED_ERRORS` (JSONDecodeError is a ValueError). */
 export const isExtractorHandledError = (error: unknown): error is Error =>
@@ -172,7 +168,7 @@ export async function registerFinalLutDownload(registry: FileRegistry, lutPath: 
       event: "extractor_lut_download_registration_failed", status_code: 500, ...fields, lut_filename: filename, suffix,
       ttl_seconds: EXTRACTOR_LUT_DOWNLOAD_TTL_SECONDS,
     });
-    throw new HTTPException(500, EXTRACTOR_LUT_DOWNLOAD_REGISTRATION_FAILED_DETAIL);
+    throw withCause(toHttpException(error, "extractor"), error);
   }
 }
 
@@ -341,6 +337,7 @@ async function uploadedImage(file: File): Promise<Image> {
   try {
     return await uploadToNdarray(file);
   } catch (error) {
+    if (error instanceof UploadedImageTooLargeError) throw withCause(new HTTPException(413, error.http_detail), error);
     if (error instanceof ValueError) throw new HTTPException(422, error.message);
     throw error;
   }
@@ -360,7 +357,7 @@ router.post("/rotate", {
 
   const rotateStart = performance.now();
   const rotated = await rotateImage(imgArr, rotationLabel);
-  if (rotated === null) throw new HTTPException(500, "Image rotation failed");
+  if (rotated === null) throw internalProcessingError("extractor");
   const rotatedBytes = await imageToPngBytes(rotated);
   const { height: h, width: w } = rotated;
   const fileId = await fileRegistry.registerBytes(crypto.randomUUID(), rotatedBytes, "rotated.png", {
@@ -399,12 +396,20 @@ export const COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL =
 /** config.COLORCHECKER_TEMP_TTL_SECONDS */
 const COLORCHECKER_TEMP_TTL_SECONDS = 600;
 
-/** `except ColorCheckerUnavailableError` (500) and `except ColorCheckerCalibrationError` (422) around a step. */
+const colorcheckerUnavailable = (error: Error) => withCause(new HTTPException(503, {
+  code: "colorchecker_unavailable", message: COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL, recoverable: true,
+}), error);
+
+/**
+ * `except ColorCheckerUnavailableError` (503), `except SourceImageTooLargeError` (413) and
+ * `except ColorCheckerCalibrationError` (422) around a step.
+ */
 async function colorcheckerStep<T>(body: () => Promise<T>): Promise<T> {
   try {
     return await body();
   } catch (error) {
-    if (error instanceof ColorCheckerUnavailableError) throw new HTTPException(500, COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL);
+    if (error instanceof ColorCheckerUnavailableError) throw colorcheckerUnavailable(error);
+    if (error instanceof SourceImageTooLargeError) throw toHttpException(error, "extractor");
     if (error instanceof ColorCheckerCalibrationError) throw new HTTPException(422, COLORCHECKER_PROCESSING_FAILED_DETAIL);
     throw error;
   }
@@ -712,15 +717,16 @@ router.post("/colorchecker-calibrate", {
     [overlayBytes] = await encodePreviewJpeg(imageAsNd(result.overlay_image));
   } catch (error) {
     if (fullPngPath !== null) await removeFile(fullPngPath).catch(() => false);
+    if (error instanceof SourceImageTooLargeError) throw toHttpException(error, "extractor");
     const unavailable = error instanceof ColorCheckerUnavailableError;
     if (unavailable || error instanceof ColorCheckerCalibrationError) {
       log.warning(unavailable ? "ColorChecker calibration failed because the service is unavailable"
         : "ColorChecker calibration failed", {
-        event: "extractor_colorchecker_calibrate_failed", status_code: unavailable ? 500 : 422,
+        event: "extractor_colorchecker_calibrate_failed", status_code: unavailable ? 503 : 422,
         error_type: error.name, error_message: error.message,
       });
       throw unavailable
-        ? new HTTPException(500, COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL)
+        ? colorcheckerUnavailable(error)
         : new HTTPException(422, COLORCHECKER_PROCESSING_FAILED_DETAIL);
     }
     if (fullFileId && (error instanceof Cv2Error || error instanceof OSError || error instanceof RuntimeError ||
@@ -952,7 +958,7 @@ router.post("/extract", {
       error_message: errorMessage, color_mode: requestedColorMode, page: form.page,
       eight_color_full_export: form.eight_color_full_export, extract_ms: extractMs,
     });
-    throw new HTTPException(500, EXTRACTOR_EXTRACT_FAILED_DETAIL);
+    throw internalProcessingError("extractor");
   }
   let lutPath = extractedPath;
 
@@ -1095,7 +1101,7 @@ router.post("/manual-fix", { body: ExtractorManualFixRequest, response: ManualFi
   if (previewResult === null) {
     const validationDetail = manualFixValidationDetail(statusMsg);
     if (validationDetail) throw new HTTPException(422, validationDetail);
-    throw new HTTPException(500, MANUAL_FIX_FAILED_DETAIL);
+    throw internalProcessingError("extractor");
   }
 
   // Register updated preview

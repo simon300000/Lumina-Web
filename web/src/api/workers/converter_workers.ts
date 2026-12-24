@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/workers/converter_workers.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/workers/converter_workers.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Only worker_generate_preview, worker_generate_model and their helpers, plus the body of the preview GLB
@@ -13,15 +13,16 @@ import { renderColorCardImage } from "../../core/color_card";
 import { generateFinalModel, generatePreviewCached } from "../../core/converter";
 import { BrowserTemplateStore } from "../../core/custom_3mf_template_store";
 import { setTemplateStore } from "../../core/custom_3mf_templates";
-import { CachedPreviewAnalysisError } from "../../core/errors";
+import { CachedPreviewAnalysisError, CoreError, isAllocationError } from "../../core/errors";
+import { outlineWidths } from "../../core/outline_geometry";
+import { resolveExportPlan } from "../../core/print_layers";
+import { resourceError } from "../errors";
 import { ensureMachineRegistrySource } from "../machine_registry_source";
-import {
-  formatGeneral, pyBool, pyFloatValue, pyGetItem, pyIntNumber, pyIterate, pyLower, pyStr,
-} from "../../lib/py_builtins";
+import { pyBool, pyFloatValue, pyGetItem, pyIntNumber, pyLower, pyRoundInt, pyStr } from "../../lib/py_builtins";
 import { MODEL_SURFACE_DISPLAY_LAYER_HEIGHTS_KEY } from "../../core/model_surface/assembly";
 import { buildSurfaceOverlayScene } from "../../core/model_surface/pipeline";
 import { surfaceFootprintFromPayload } from "../../core/model_surface/serialization";
-import { rasterizeSvg } from "../../core/pipeline/processing_ops/svg_rasterizer";
+import { renderSvgCover } from "../../utils/bambu_3mf_cover";
 import { exportSceneWithBambuMetadata } from "../../utils/bambu_3mf_writer";
 import { initManifold } from "../../wasm/manifold";
 import type { TaskContext } from "../../engine/tasks";
@@ -64,7 +65,6 @@ import { getLogger } from "../structured_logging";
 
 const log = getLogger("api.workers.converter_workers");
 
-const HIGH_FIDELITY_PIXELS_PER_MM = 10.0;
 const MODELING_MODES = new Set(["high-fidelity", "pixel", "vector", "color-card"]);
 /** Fields that hold NumPy bool masks. */
 const BOOL_FIELDS = new Set(["mask_solid", "backing_mask", "keychain_vector_body"]);
@@ -78,7 +78,8 @@ export const PREVIEW_WORKER_ARGS = [
   "auto_dynamic_range", "high_precision_3d_preview", "svg_pixels_per_mm", "replacement_regions",
   "material_backing_material_index", "material_dynamic_layer_count_enabled", "material_min_layer_count",
   "material_max_layer_count", "material_delta_e00_tolerance", "svg_hole_compensation_enabled",
-  "svg_hole_max_area_mm2", "svg_hole_max_width_mm", "materials_dir",
+  "svg_hole_max_area_mm2", "svg_hole_max_width_mm", "materials_dir", "material_backing_material_dir_name",
+  "enable_inner_outline", "inner_outline_width",
 ] as const;
 
 export interface PreviewWorkerParams {
@@ -119,6 +120,10 @@ export interface PreviewWorkerParams {
   svg_hole_max_area_mm2: number;
   svg_hole_max_width_mm: number;
   materials_dir: string | null;
+  /** The backing material when it has its own slot after the colour materials. */
+  material_backing_material_dir_name?: string | null;
+  enable_inner_outline?: boolean | null;
+  inner_outline_width?: number;
 }
 
 export interface PreviewWorkerResult {
@@ -131,6 +136,8 @@ export interface PreviewWorkerResult {
   response_palette: Record<string, unknown>[] | null;
   gradient_groups: Record<string, unknown>[] | null;
   gradient_region_id_map_path: string | null;
+  /** The revisions of the materials that the preview used. */
+  selected_material_revisions: Record<string, unknown>[] | null;
 }
 
 function isImageArray(value: unknown): value is ImageArray<any> {
@@ -250,6 +257,9 @@ export async function workerGeneratePreview(
       material_max_layer_count: params.material_max_layer_count,
       material_delta_e00_tolerance: params.material_delta_e00_tolerance,
       replacement_regions: params.replacement_regions,
+      material_backing_material_dir_name: params.material_backing_material_dir_name ?? null,
+      enable_inner_outline: params.enable_inner_outline ?? null,
+      inner_outline_width: params.inner_outline_width ?? 2.0,
     }, { context })) as [unknown, Record<string, any> | null, string];
   } catch (error) {
     if (
@@ -290,6 +300,7 @@ export async function workerGeneratePreview(
     response_palette: null,
     gradient_groups: null,
     gradient_region_id_map_path: null,
+    selected_material_revisions: null,
   };
   const written: string[] = [];
   try {
@@ -316,6 +327,7 @@ export async function workerGeneratePreview(
 
     if (cacheData !== null) {
       const cache = normalizeCacheArrays(cacheData);
+      result.selected_material_revisions = cache.selected_material_revisions ?? null;
       const blob = cache.vector_parse_clip_cache_blob;
       delete cache.vector_parse_clip_cache_blob;
       if (blob instanceof Uint8Array || blob instanceof ArrayBuffer) {
@@ -380,7 +392,7 @@ async function normalizePuzzlePieceTargetWidth(
   const pieceBoundaryGeometryPath = params.piece_boundary_geometry_path;
   const targetWidthMm = params.target_width_mm;
   if (!pieceBoundaryGeometryPath || targetWidthMm === null || targetWidthMm === undefined ||
-    params.modeling_mode !== "high-fidelity") {
+    (params.modeling_mode !== "high-fidelity" && params.modeling_mode !== "pixel")) {
     return params;
   }
   let sourceWidthPx: number;
@@ -391,11 +403,21 @@ async function normalizePuzzlePieceTargetWidth(
     if (error instanceof OSError || error instanceof ValueError) return params;
     throw error;
   }
+  const { HIGH_FIDELITY_PIXELS_PER_MM, puzzlePiecePixelScale } = await import("../../core/puzzle");
+  const pixelScale = puzzlePiecePixelScale(params.modeling_mode, params.material_source as string | null);
   const value = Number(targetWidthMm);
-  const truncated = Math.max(1, Math.trunc(value * HIGH_FIDELITY_PIXELS_PER_MM));
-  const rounded = Math.max(1, Math.trunc(Math.round(value * HIGH_FIDELITY_PIXELS_PER_MM)));
+  let truncated: number;
+  let normalizedWidthMm: number;
+  if (params.modeling_mode === "high-fidelity" || params.material_source === "material_archive") {
+    truncated = Math.max(1, Math.trunc(value * HIGH_FIDELITY_PIXELS_PER_MM));
+    normalizedWidthMm = (sourceWidthPx + 1e-6) / HIGH_FIDELITY_PIXELS_PER_MM;
+  } else {
+    truncated = Math.max(1, Math.trunc(value / pixelScale));
+    normalizedWidthMm = (sourceWidthPx + 1e-6) * pixelScale;
+  }
+  const rounded = Math.max(1, pyRoundInt(value / pixelScale));
   if (truncated === rounded || sourceWidthPx !== rounded) return params;
-  return { ...params, target_width_mm: (sourceWidthPx + 1e-6) / HIGH_FIDELITY_PIXELS_PER_MM };
+  return { ...params, target_width_mm: normalizedWidthMm };
 }
 
 export interface ModelWorkerResult {
@@ -445,16 +467,28 @@ export async function workerGenerateModel(
     fridge_magnet_count: count("fridge_magnets"),
     enable_relief: normalized.enable_relief,
     enable_outline: normalized.enable_outline,
+    outline_width: normalized.outline_width,
+    enable_inner_outline: normalized.enable_inner_outline,
+    inner_outline_width: normalized.inner_outline_width,
     enable_cloisonne: normalized.enable_cloisonne,
   });
-  if (normalized.modeling_mode === "vector" && pyBool(normalized.enable_outline)) {
-    const width = Number(normalized.outline_width);
+  if (normalized.modeling_mode === "vector" &&
+    (pyBool(normalized.enable_outline) || pyBool(normalized.enable_inner_outline))) {
+    let outer = 0.0;
+    let inner = 0.0;
+    try {
+      [outer, inner] = outlineWidths(normalized);
+    } catch (error) {
+      // The converter validates its parameters itself.
+      if (!(error instanceof PyTypeError || error instanceof ValueError)) throw error;
+    }
     log.debug("Vector outline normalized", {
       event: "vector_outline_normalized",
       modeling_mode: "vector",
-      enable_outline: true,
-      outline_width: normalized.outline_width === null || normalized.outline_width === undefined ||
-          Number.isNaN(width) ? null : width,
+      enable_outline: Boolean(outer),
+      outline_width: outer || null,
+      enable_inner_outline: Boolean(inner),
+      inner_outline_width: inner || null,
     });
   }
   await ensureMachineRegistrySource();
@@ -504,13 +538,6 @@ export async function workerGenerateModel(
 
 // ---------------------------------------------------------------- model surface
 
-/** `tempfile.mkstemp(suffix=".3mf")`-style name: the download name upstream gives the 3MF. */
-function mkstempName(suffix: string): string {
-  const letters = "abcdefghijklmnopqrstuvwxyz0123456789_";
-  const random = crypto.getRandomValues(new Uint8Array(8));
-  return `tmp${Array.from(random, (value) => letters[value % letters.length]).join("")}${suffix}`;
-}
-
 /**
  * Generate a 3MF by embedding image-converter layers into a model surface. `image_path` is the already
  * rendered surface artwork (PNG or SVG); `params` holds the model path, footprint payload, pocket depth and
@@ -531,10 +558,10 @@ export async function workerGenerateModelSurfaceOverlay(
   }
   // Keep the worker entry point safe when called outside the HTTP router. A model surface has one display
   // side; a second colour stack would be embedded behind the uploaded body and reappear in upper slicer layers.
+  converterParams.face_orientation = "down";
   converterParams.structure_mode = "Single-sided";
   converterParams.enable_relief = false;
   converterParams.enable_cloisonne = false;
-  converterParams.enable_coating = false;
   if (pyIntNumber(Object.hasOwn(converterParams, "backing_infill_density_percent")
     ? converterParams.backing_infill_density_percent : 100) < 100) {
     throw new ValueError("Sparse backing infill is not supported for model surface generation.");
@@ -570,15 +597,17 @@ export async function workerGenerateModelSurfaceOverlay(
       modelTransform: modelTransform as Record<string, unknown> | null,
     }, { context });
     slotCount = overlay.slotNames.length;
-    const displayLayerHeightMm = resolveModelSurfaceDisplayLayerHeightMm(converterParams, {
-      actualLayerHeightsMm: overlay.scene.metadata[MODEL_SURFACE_DISPLAY_LAYER_HEIGHTS_KEY],
+    const plan = resolveExportPlan({
+      ...converterParams, surface_overlay_enabled: true,
+      display_layer_heights_mm: overlay.scene.metadata[MODEL_SURFACE_DISPLAY_LAYER_HEIGHTS_KEY] ??
+        converterParams.display_layer_heights_mm,
     });
     const coverSource = await resolveModelSurfaceCoverSource(imagePath, {
       targetWidthMm: pyFloatValue(Object.hasOwn(converterParams, "target_width_mm") ? converterParams.target_width_mm : 60.0),
     });
     await ensureMachineRegistrySource();
     setTemplateStore(new BrowserTemplateStore());
-    threemfFilename = mkstempName(".3mf");
+    threemfFilename = `surface-${crypto.randomUUID().replaceAll("-", "")}.3mf`;
     const materialTypes = overlay.scene.metadata.material_types as ReadonlyMap<string, string | null> | undefined;
     const nativeProfiles = normalizedParams.native_filament_profiles;
     outPath = await exportSceneWithBambuMetadata({
@@ -592,7 +621,7 @@ export async function workerGenerateModelSurfaceOverlay(
       nativeFilamentProfiles: nativeProfiles instanceof Map ? nativeProfiles
         : nativeProfiles ? new Map(Object.entries(nativeProfiles as Record<string, string>)) : null,
       preserveTemplateFilamentSlots: converterParams.material_source === "material_archive" ? false : null,
-      settings: { layer_height: formatGeneral(displayLayerHeightMm) },
+      settings: plan.layerSettings(),
       colorMode: pyStr(Object.hasOwn(converterParams, "color_mode") ? converterParams.color_mode : "4-Color"),
       printerId: pyStr(Object.hasOwn(normalizedParams, "printer_id") ? normalizedParams.printer_id : "bambu-h2d"),
       custom3mfTemplateId: (normalizedParams.custom_3mf_template_id as string | null | undefined) ?? null,
@@ -601,16 +630,21 @@ export async function workerGenerateModelSurfaceOverlay(
       coverSource,
       deviceProfileId: (normalizedParams.device_profile_id as string | undefined) || null,
       buildPlateId: (normalizedParams.build_plate_id as string | undefined) || null,
-      enableBaseLayerHeightModifier: false,
+      enableBaseLayerHeightModifier: plan.backing.layerModifier,
       enableWipeTowerAutoPlacement: pyBool(Object.hasOwn(converterParams, "enable_wipe_tower_auto_placement")
         ? converterParams.enable_wipe_tower_auto_placement : true),
+      coatingHeightMm: plan.coatingHeightMm,
+      faceOrientation: "down",
+      baseHeightMm: plan.baseHeightMm,
+      colorHeightMm: plan.colorHeightMm,
     });
   } catch (error) {
-    if (error instanceof ValueError || error instanceof PyTypeError || error instanceof KeyError ||
-      error instanceof OSError || error instanceof RuntimeError) {
+    if (error instanceof CoreError || isAllocationError(error) || error instanceof ValueError ||
+      error instanceof PyTypeError || error instanceof KeyError || error instanceof OSError ||
+      error instanceof RuntimeError) {
       if (outPath !== null) await cleanupWorkerTempPaths([outPath]);
       log.error("Worker model-surface generation failed", {
-        event: "worker_model_surface_failed", error_type: error.name, error_message: error.message, error,
+        event: "worker_model_surface_failed", error_type: (error as Error).name, error_message: (error as Error).message, error,
       });
     }
     throw error;
@@ -635,10 +669,8 @@ export async function resolveModelSurfaceCoverSource(
   const dot = name.lastIndexOf(".");
   if (pyLower(dot > 0 ? name.slice(dot) : "") !== ".svg") return imagePath;
   try {
-    const coverRgba = await rasterizeSvg(imagePath, targetWidthMm, 2.0, {
-      cropToContent: false, _minQualityPx: 1, _maxLongestPx: 512, _cacheResult: false,
-    });
-    return encodePng(Image.fromArray(coverRgba), { optimize: false });
+    const { data, width, height } = await renderSvgCover(imagePath, await readFileBytes(imagePath), targetWidthMm);
+    return encodePng(Image.fromArray({ data: data as Uint8Array, width, height, channels: 4 }), { optimize: false });
   } catch (error) {
     if (error instanceof OSError || error instanceof ValueError || error instanceof RuntimeError ||
       error instanceof ImportError) {
@@ -649,53 +681,6 @@ export async function resolveModelSurfaceCoverSource(
     }
     throw error;
   }
-}
-
-/** Resolve the uniform slicer layer height for a surface display stack. */
-export function resolveModelSurfaceDisplayLayerHeightMm(
-  converterParams: Record<string, unknown>, { actualLayerHeightsMm = null }: { actualLayerHeightsMm?: unknown } = {},
-): number {
-  let rawSchedule = actualLayerHeightsMm;
-  if (rawSchedule === null || rawSchedule === undefined) rawSchedule = converterParams.display_layer_heights_mm ?? null;
-  if (rawSchedule !== null && rawSchedule !== undefined) {
-    let schedule: number[];
-    try {
-      schedule = Array.from(pyIterate(rawSchedule), (value) => pyFloatValue(value));
-    } catch (error) {
-      if (error instanceof PyTypeError || error instanceof ValueError) {
-        throw new ValueError("Model-surface display layer heights are invalid.");
-      }
-      throw error;
-    }
-    if (schedule.length === 0 || schedule.some((value) => !Number.isFinite(value) || value <= 0.0)) {
-      throw new ValueError("Model-surface display layer heights must be positive and finite.");
-    }
-    if (schedule.slice(1).some((value) => Math.abs(value - schedule[0]!) > 1e-9)) {
-      throw new ValueError("Model-surface non-uniform display layer heights require slicer range metadata support.");
-    }
-    return schedule[0]!;
-  }
-
-  const materialSource = pyStr(converterParams.material_source || "lut");
-  let rawHeight = converterParams.layer_height_mm ?? null;
-  if (materialSource === "material_archive") {
-    const archiveHeight = converterParams.material_layer_height_mm ?? null;
-    if (archiveHeight !== null) rawHeight = archiveHeight;
-  }
-  if (rawHeight === null) rawHeight = PrinterConfig.LAYER_HEIGHT;
-  let heightMm: number;
-  try {
-    heightMm = pyFloatValue(rawHeight);
-  } catch (error) {
-    if (error instanceof PyTypeError || error instanceof ValueError) {
-      throw new ValueError("Model-surface display layer height must be a number.");
-    }
-    throw error;
-  }
-  if (!Number.isFinite(heightMm) || heightMm <= 0.0) {
-    throw new ValueError("Model-surface display layer height must be positive and finite.");
-  }
-  return heightMm;
 }
 
 // ---------------------------------------------------------------- preview GLB (async_glb.py)
@@ -891,6 +876,7 @@ export async function workerBuildPreviewGlb(payload: GlbBuildPayload, context?: 
       error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError ||
       error instanceof KeyError || error instanceof EOFError
     ) {
+      if (resourceError(error, "preview_3d") !== null) throw error;
       throw new GlbPreviewCacheUnavailableError(GLB_CACHE_UNAVAILABLE_MESSAGE, { cause: error });
     }
     throw error;
@@ -917,6 +903,7 @@ export async function workerBuildPreviewGlb(payload: GlbBuildPayload, context?: 
       }
       fallbackReason = "empty_geometry";
     } catch (error) {
+      if (isAllocationError(error)) throw error;
       if (error instanceof AnalyticPreviewUnavailable) fallbackReason = error.message;
       else if (isGlbBuildError(error)) {
         log.debug("Analytic Vector GLB unavailable; using segmented fallback", {
@@ -1041,6 +1028,8 @@ export interface PrepareMaterialCatalogPayload {
   min_layers: number;
   max_layers: number;
   materials_dir: string | null;
+  /** The backing material when it is not one of `names`. */
+  independent?: string | null;
 }
 
 /**
@@ -1051,8 +1040,11 @@ export async function workerPrepareMaterialCatalog(
   payload: PrepareMaterialCatalogPayload, context?: TaskContext,
 ): Promise<boolean> {
   const { DynamicMaterialSolveConfig, prepareDynamicMaterialCatalog } = await import("../../core/material_dynamic_solver");
-  const { loadMultipleMaterials } = await import("../../core/material_lut_synthesis");
-  const materials = await loadMultipleMaterials(payload.names, { materialsDir: payload.materials_dir });
+  const { loadMultipleMaterials, materialOutputNames, withIndependentBacking } =
+    await import("../../core/material_lut_synthesis");
+  const materials = withIndependentBacking(await loadMultipleMaterials(
+    materialOutputNames(payload.names, payload.independent ?? null), { materialsDir: payload.materials_dir },
+  ), payload.independent);
   const catalog = await prepareDynamicMaterialCatalog(
     await loadOpenCV(), materials, payload.backing_index, payload.layer_height_mm, "white",
     new DynamicMaterialSolveConfig(payload.min_layers, payload.max_layers, 0.0), { context },

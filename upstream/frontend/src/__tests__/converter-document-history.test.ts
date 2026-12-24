@@ -15,6 +15,7 @@ import { rememberDerivedImageSource } from "../utils/sourceFileOrigins";
 import { getSvgImageRotation, rotateImageFile } from "../utils/imageRotation";
 
 let stopTracking: (() => void) | undefined;
+let objectUrlCount = 0;
 const selection = (revision: number) => ({ selection_revision: revision, content_revision: revision, editor_content_revision: revision, selected_pixel_count: 0, selected_component_count: 0, selected_color_hexes: [], region_ids: [], components: [], contours: [], can_undo: revision > 0, can_redo: false });
 async function commitSelection(revision: number) {
   vi.mocked(mutateEditorSelection).mockResolvedValueOnce(selection(revision));
@@ -22,7 +23,8 @@ async function commitSelection(revision: number) {
 }
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.spyOn(URL, "createObjectURL").mockImplementation(() => `blob:${Math.random()}`);
+  objectUrlCount = 0;
+  vi.spyOn(URL, "createObjectURL").mockImplementation(() => `blob:object-${++objectUrlCount}`);
   vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
   useSettingsStore.setState({ ...DEFAULT_SETTINGS });
   converter.setState({ ...DEFAULT_STATE, target_width_mm: 100, target_height_mm: 100, imageFile: new File(["art"], "art.png"), imagePreviewUrl: "blob:source" });
@@ -388,5 +390,32 @@ it("undoes locking fixed colour layers without changing the dynamic range", asyn
   await history.redo();
   expect(converter.getState()).toMatchObject({
     materialLayersUnlocked: false, materialLayerCount: 10, materialMinLayerCount: 12, materialMaxLayerCount: 20,
+  });
+});
+
+it("restores manual wire dimensions and the matching mode across history and legacy imports", async () => {
+  converter.getState().setEnableCloisonne(true);
+  converter.getState().setWireWidthMm(.58);
+  converter.getState().setWireHeightMm(.36);
+  converter.getState().resetCloisonneWireToProcessMatch();
+  expect(converter.getState()).toMatchObject({ wire_width_mm: .74, wire_height_mm: .4, cloisonne_wire_auto_match: true });
+  await history.undo();
+  expect(converter.getState()).toMatchObject({ wire_width_mm: .58, wire_height_mm: .36, cloisonne_wire_auto_match: false });
+  await history.redo();
+  expect(converter.getState()).toMatchObject({ wire_width_mm: .74, wire_height_mm: .4, cloisonne_wire_auto_match: true });
+  converter.getState().importRecipeState({ enable_cloisonne: true, wire_width_mm: .62, wire_height_mm: .52 },
+    new File(["old"], "previous.png"));
+  converter.getState().setCloisonneFillMode("empty");
+  expect(converter.getState()).toMatchObject({ wire_width_mm: .62, wire_height_mm: .52, cloisonne_wire_auto_match: false });
+});
+
+it.each([
+  [.58, .36, false], [.4, .4, true],
+] as const)("restores inactive legacy wire settings at %s by %s mm", (width, height, auto) => {
+  converter.getState().importRecipeState({ enable_cloisonne: false, wire_width_mm: width, wire_height_mm: height },
+    new File(["old"], "previous.png"));
+  converter.getState().setEnableCloisonne(true);
+  expect(converter.getState()).toMatchObject({
+    wire_width_mm: auto ? .74 : width, wire_height_mm: auto ? .4 : height, cloisonne_wire_auto_match: auto,
   });
 });

@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/image_io.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/colorchecker/image_io.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Only what api/preview_resources needs (rules: tests/fixtures/colorchecker_io/rules.json): decoding a file,
 // image_to_uint8_display and encode_jpeg_bytes. The bytes and data URL functions and the PNG functions are not
 // ported yet. Images are NumPy-like arrays in BGR order, as OpenCV returns them.
+import { SourceImageTooLargeError } from "../errors";
 import type { NdArray } from "../ndarray";
-import { OSError, RuntimeError, ValueError } from "../../engine/errors";
+import { DecompressionBombError, DecompressionBombWarning, OSError, RuntimeError, ValueError } from "../../engine/errors";
 import { readFileBytes } from "../../engine/storage";
+import { withBombWarningAsError } from "../../lib/pillow_core";
 import { initImageCodec, openImageAsync } from "../../lib/pillow_open";
 import type { ImageArray, NumberArray } from "../../lib/types";
 import { LibRawError, ColorSpace, DemosaicAlgorithm, loadLibRaw, withRaw } from "../../wasm/libraw";
@@ -59,7 +61,10 @@ function toNdArray(image: ImageArray<NumberArray>): NdArray<"uint8"> {
   return { dtype: "uint8", shape: [image.height, image.width, image.channels], data: image.data as Uint8Array };
 }
 
-/** decode_standard_image_file: Pillow, then cv2.imread. Null where upstream returns None. */
+/**
+ * decode_standard_image_file: Pillow, then cv2.imread. Null where upstream returns None. An image over the
+ * pixel limit is a SourceImageTooLargeError.
+ */
 export async function decodeStandardImageFile(path: string): Promise<NdArray<"uint8"> | null> {
   if (!path) return null;
   const bytes = await readFileBytes(path);
@@ -68,8 +73,12 @@ export async function decodeStandardImageFile(path: string): Promise<NdArray<"ui
     await initImageCodec();
     const extension = /\.[^./]*$/.exec(path)?.[0] ?? "";
     // _pil_image_to_rgb_array: ImageOps.exif_transpose, then convert("RGB").
-    rgb = (await openImageAsync(bytes, { filename: path, extension })).exifTranspose().convert("RGB").toUint8Array();
+    const opened = await openImageAsync(bytes, { filename: path, extension, bombWarningIsError: true });
+    rgb = withBombWarningAsError(() => opened.exifTranspose().convert("RGB").toUint8Array());
   } catch (error) {
+    if (error instanceof DecompressionBombError || error instanceof DecompressionBombWarning) {
+      throw new SourceImageTooLargeError();
+    }
     // UnidentifiedImageError is an OSError.
     if (!(error instanceof OSError || error instanceof ValueError)) throw error;
     const cv = await sharedOpenCV();

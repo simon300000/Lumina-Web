@@ -23,6 +23,7 @@ import os
 import struct
 from pathlib import Path
 
+from gen_vector_branch import svg_path
 from oracle_common import DATA, FIXTURES, ROOT, deterministic, save_json, write_manifest
 
 from api.routers.converter.async_glb import _vector_backing_rgba  # noqa: E402
@@ -34,8 +35,7 @@ from core.pipeline.vector_glb_preview import (  # noqa: E402
 
 OUT = FIXTURES / "vector_glb_preview"
 LUT = FIXTURES / "common" / "luts" / "rybw4.npy"
-SVG = FIXTURES / "common" / "svg"
-CASES = ["basic_shapes", "occlusion", "holes", "mask_pattern", "touching"]
+CASES = ["basic_shapes", "occlusion", "holes", "legacy_shapes", "touching"]
 WORK = DATA / "work"
 
 
@@ -82,10 +82,17 @@ def summarise(tree: dict) -> dict:
     }
 
 
-def run_case(name: str) -> dict:
+def left_half_recoloured(matched_rgb):
+    """One colour in the left half, so that components with two colours are divided along the pixels."""
+    changed = matched_rgb.copy()
+    changed[:, :changed.shape[1] // 2] = (10, 20, 30)
+    return changed
+
+
+def run_case(name: str, split: bool = False) -> dict:
     deterministic()
     image, cache, status = generate_preview_cached(
-        str(SVG / f"{name}.svg"), str(LUT), 60.0, "4-Color (RYBW)", modeling_mode=ModelingMode.VECTOR,
+        str(svg_path(name)), str(LUT), 60.0, "4-Color (RYBW)", modeling_mode=ModelingMode.VECTOR,
         quantize_colors=48,
     )
     case: dict = {"name": name, "preview_status": status, "fallbacks": []}
@@ -102,7 +109,7 @@ def run_case(name: str) -> dict:
         case["source"] = None
         return case
     render_inputs = dict(
-        matched_rgb=cache.get("matched_rgb"),
+        matched_rgb=left_half_recoloured(cache["matched_rgb"]) if split else cache.get("matched_rgb"),
         height_identity_rgb=cache.get("height_identity_rgb"),
         mask_solid=cache.get("mask_solid"),
         backing_rgba=_vector_backing_rgba(cache),

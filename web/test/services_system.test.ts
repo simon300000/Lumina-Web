@@ -339,7 +339,7 @@ describe("routes that use other modules", () => {
       },
     }));
     same(await call("POST", "/api/system/3mf-templates", { form: { file: png("x.3mf") } }),
-      { status: 400, body: { detail: "bad template" } });
+      { status: 422, body: { detail: "bad template" } });
     same(await call("DELETE", "/api/system/3mf-templates/gone"), { status: 404, body: { detail: "Custom 3MF template was not found." } });
     same(await call("DELETE", "/api/system/3mf-templates/odd"), { status: 400, body: { detail: "bad id" } });
     setSystemPorts(basePorts({
@@ -486,6 +486,10 @@ function fakeDir(tree: Record<string, number | null> | null): { dir: OutputDir; 
 describe("cache cleanup", () => {
   const cache = fixture<{
     cleanup: { name: string; tree: Record<string, number | null> | null; deleted: number; freed: number; remaining: string[] }[];
+    referenced: {
+      name: string; files: Record<string, number>; registry: string[]; held: string[];
+      deleted: number; freed: number; remaining: string[];
+    }[];
     endpoint: (Answer & { registry: number; sessions: number; tree: Record<string, number> })[];
     forbidden_origin: Answer;
     constants: { cleanable: string[]; protected: string[]; forbidden_detail: string };
@@ -633,6 +637,19 @@ describe("cache cleanup", () => {
       expect(await fileExists(result)).toBe(true);
       const idle = await storageOutputDir(() => false);
       expect(await cleanupOutputDir(idle)).toEqual([1, 77]);
+    });
+
+    it.each(cache.referenced.map((c) => [c.name, c] as const))("keeps files that are still used: %s", async (_name, expected) => {
+      const paths = new Map<string, string>();
+      for (const [name, size] of Object.entries(expected.files)) {
+        paths.set(name, await make(size, name.slice(name.indexOf("."))));
+      }
+      for (const name of expected.registry) await fileRegistry.registerPath("s", paths.get(name)!, name);
+      const result = await withBusyFiles(expected.held.map((name) => paths.get(name)!), async () =>
+        cleanupOutputDir(await storageOutputDir(() => false)));
+      expect(result).toEqual([expected.deleted, expected.freed]);
+      const left = new Set(await listFilePaths());
+      expect([...paths].filter(([, path]) => left.has(path)).map(([name]) => name)).toEqual(expected.remaining);
     });
 
     it("does not delete a file that got a record after the scan", async () => {
@@ -793,8 +810,10 @@ describe("cache cleanup", () => {
       const body = await withBusyFiles([busy], clearCache);
       const after = await snapshot();
       release();
+      // Upstream e31d78c8: this tab gives up its record of `shared`, which the other tab's record keeps, and the
+      // session ends because the records keep its files.
       expect(body).toMatchObject({
-        deleted_files: 1, freed_bytes: 3, details: { registry_cleaned: 1, sessions_cleaned: 0, output_files_cleaned: 0 },
+        deleted_files: 1, freed_bytes: 3, details: { registry_cleaned: 2, sessions_cleaned: 1, output_files_cleaned: 0 },
       });
       expect(expectExact([body], before.files, after.files)).toEqual([own]);
       await expectNoBrokenEntries();

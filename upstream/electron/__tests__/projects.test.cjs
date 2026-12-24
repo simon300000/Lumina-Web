@@ -18,7 +18,8 @@ async function setup(t, managed = false) {
   const window = { isDestroyed: () => false, webContents: Object.assign(new EventEmitter(), { mainFrame, send: (...args) => sent.push(args) }) };
   const event = { sender: window.webContents, senderFrame: mainFrame };
   const dialog = { showSaveDialog: async () => ({ canceled: true }), showOpenDialog: async () => ({ canceled: true }) };
-  const host = createProjectsHost({ app, ipcMain: { handle: (name, handler) => handlers.set(name, handler) }, dialog, shell: { showItemInFolder() {} }, getWindow: () => window, getTrustedUrl: () => mainFrame.url, env: managed ? { LUMINA_MANAGED_USER_DATA: path.join(root, 'shared'), LUMINA_MANAGED_RUNTIME_KEY: 'test-runtime' } : {} });
+  const dialogDirectories = require('../dialog-directory-store.cjs').createDialogDirectoryStore(root);
+  const host = createProjectsHost({ app, dialogDirectories, ipcMain: { handle: (name, handler) => handlers.set(name, handler) }, dialog, shell: { showItemInFolder() {} }, getWindow: () => window, getTrustedUrl: () => mainFrame.url, env: managed ? { LUMINA_MANAGED_USER_DATA: path.join(root, 'shared'), LUMINA_MANAGED_RUNTIME_KEY: 'test-runtime' } : {} });
   return { root, host, handlers, sent, event, dialog, call: (name, ...args) => handlers.get(name)(event, ...args) };
 }
 
@@ -163,4 +164,104 @@ test('opens queued during a transient renderer stall resume when it responds', a
   s.event.sender.emit('responsive');
   await s.host.broker.entries.get('resume-open').promise;
   assert.equal(s.sent.at(-1)[0], 'project-open');
+});
+
+test('in-place saves reject external changes and Save As preserves both versions', async t => {
+  const s = await setup(t);
+  const target = path.join(s.root, 'original.lum');
+  const copy = path.join(s.root, 'copy.lum');
+  s.dialog.showSaveDialog = async () => ({ filePath: target });
+  const first = await s.call('projects-save', { bytes });
+  const external = new Uint8Array([...bytes, 8]);
+  const edited = new Uint8Array([...bytes, 9]);
+  await fs.writeFile(target, external);
+  s.dialog.showSaveDialog = () => assert.fail('conflict must not silently open a dialog');
+  await assert.rejects(s.call('projects-save', { bytes: edited, fileEntryId: first.entry.fileEntryId }), /changed outside Lumina/);
+  assert.deepEqual(new Uint8Array(await fs.readFile(target)), external);
+  s.dialog.showSaveDialog = async () => ({ filePath: copy });
+  const saved = await s.call('projects-save', { bytes: edited });
+  assert.notEqual(saved.entry.fileEntryId, first.entry.fileEntryId);
+  assert.deepEqual(new Uint8Array(await fs.readFile(copy)), edited);
+  assert.deepEqual(new Uint8Array(await fs.readFile(target)), external);
+});
+
+test('opening establishes the save baseline from the opened bytes', async t => {
+  const s = await setup(t);
+  const target = path.join(s.root, 'opened.lum');
+  await fs.writeFile(target, bytes);
+  await s.call('projects-ready');
+  s.dialog.showOpenDialog = async () => ({ filePaths: [target] });
+  const opened = await s.call('projects-open', 'test-baseline');
+  assert.equal(opened.state, 'opening');
+  const entry = await s.call('projects-complete', 'test-baseline', 'opened', {});
+  const changed = new Uint8Array([...bytes, 4]);
+  s.dialog.showSaveDialog = () => assert.fail('in-place save must not open a dialog');
+  await s.call('projects-save', { bytes: changed, fileEntryId: entry.fileEntryId });
+  assert.deepEqual(new Uint8Array(await fs.readFile(target)), changed);
+  await fs.unlink(target);
+  await assert.rejects(s.call('projects-save', { bytes, fileEntryId: entry.fileEntryId }), /missing or unreadable/);
+});
+
+test('catalog read returns a complete A or B version when catalog.json is replaced during open', async t => {
+  const s = await setup(t);
+  const catalogFile = path.join(s.root, 'projects', 'catalog.json');
+  await fs.mkdir(path.dirname(catalogFile), { recursive: true });
+  const versionA = [{ fileEntryId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', path: path.join(s.root, 'a.lum'), name: 'A' }];
+  const versionB = [{ fileEntryId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', path: path.join(s.root, 'b.lum'), name: 'B' }];
+  await fs.writeFile(catalogFile, JSON.stringify(versionA));
+  const originalOpen = fs.open;
+  fs.open = async (...args) => {
+    const handle = await originalOpen(...args);
+    if (String(args[0]).endsWith('catalog.json')) {
+      const replacement = `${catalogFile}.next`;
+      await fs.writeFile(replacement, JSON.stringify(versionB));
+      await fs.rename(replacement, catalogFile);
+    }
+    return handle;
+  };
+  try {
+    const rows = await s.call('projects-catalog');
+    assert.equal(rows.length, 1);
+    assert.ok(rows[0].name === 'A' || rows[0].name === 'B');
+  } finally {
+    fs.open = originalOpen;
+  }
+});
+
+test('a corrupt catalog degrades without denying an already opened project or overwriting the damaged file', async t => {
+  const s = await setup(t);
+  const catalogFile = path.join(s.root, 'projects', 'catalog.json');
+  await fs.mkdir(path.dirname(catalogFile), { recursive: true });
+  await fs.writeFile(catalogFile, '{not-json');
+  const target = path.join(s.root, 'opened.lum');
+  await fs.writeFile(target, bytes);
+  await s.call('projects-ready');
+  s.dialog.showOpenDialog = async () => ({ filePaths: [target] });
+  const opened = await s.call('projects-open', 'corrupt-catalog-open');
+  assert.equal(opened.state, 'opening');
+  const entry = await s.call('projects-complete', 'corrupt-catalog-open', 'opened', { name: 'Opened' });
+  assert.equal(entry.path, await fs.realpath(target));
+  assert.ok(entry.catalogWarning);
+  assert.equal(await fs.readFile(catalogFile, 'utf8'), '{not-json');
+  s.dialog.showSaveDialog = () => assert.fail('in-place save must keep the opened path');
+  await s.call('projects-save', { bytes: new Uint8Array([...bytes, 7]), fileEntryId: entry.fileEntryId });
+  assert.deepEqual(new Uint8Array(await fs.readFile(target)), new Uint8Array([...bytes, 7]));
+});
+
+test('Save As, bundle export and open share the last chosen project directory', async t => {
+  const s = await setup(t);
+  const dir = path.join(s.root, 'art');
+  await fs.mkdir(dir);
+  s.dialog.showSaveDialog = async () => ({ filePath: path.join(dir, 'a.lum') });
+  await s.call('projects-save', { bytes, metadata: { name: 'A' } });
+  s.dialog.showSaveDialog = async (_, options) => {
+    assert.equal(options.defaultPath, path.join(dir, 'art.lumina.zip'));
+    return { filePath: path.join(s.root, 'art.lumina.zip') };
+  };
+  await s.call('projects-save', { bytes, bundle: true, suggestedName: 'art.lumina.zip' });
+  s.dialog.showOpenDialog = async (_, options) => {
+    assert.equal(options.defaultPath, s.root);
+    return { canceled: true };
+  };
+  assert.equal((await s.call('projects-open')).state, 'cancelled');
 });

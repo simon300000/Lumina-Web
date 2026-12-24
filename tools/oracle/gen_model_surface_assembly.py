@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Reference data for core/model_surface/{assembly,pipeline}.py from upstream at ec3df716
+"""Reference data for core/model_surface/{assembly,pipeline}.py from upstream at e31d78c8
 (trimesh 5.2.2, shapely 2.2.0, manifold3d 3.5.5).
 
 Run: tools/oracle/run.sh python tools/oracle/gen_model_surface_assembly.py
 Needs tests/fixtures/model_surface/core (gen_model_surface.py) and tests/fixtures/common.
 Writes tests/fixtures/model_surface/assembly/:
-- models/: extra synthetic models written here (a thin plate);
+- models/: extra synthetic models written here (thin, sloped, hollow and overhanging parts);
 - assembly.json: summaries of overlay scenes (level N per part, exact names, colours,
-  materials and metadata) and errors.
+  materials and metadata), available depths, cutter reaches and errors.
 
 Paths given to upstream are relative to tests/fixtures (the working directory), as in
 gen_raster.py, so colour-mode names never come from the checkout path.
@@ -19,6 +19,7 @@ import os
 
 import manifold3d as m3d
 import numpy as np
+import shapely.geometry as sg
 import trimesh
 
 from oracle_common import FIXTURES, deterministic, save_json, write_manifest
@@ -31,6 +32,9 @@ MODELS = OUT / "models"
 CORE_MODELS = "model_surface/core/models"
 
 from core.model_surface.assembly import (  # noqa: E402
+    _available_surface_depth_mm,
+    _cutter_outward_reach_mm,
+    _validate_pattern_component_embedment,
     apply_model_transform_to_overlay_scene,
     build_embedded_overlay_scene,
     cut_surface_pocket,
@@ -202,6 +206,87 @@ def assembly_cases():
     return cases
 
 
+def write_solid(name, solid):
+    data = solid.to_mesh64()
+    lines = [f"v {x!r} {y!r} {z!r}" for x, y, z in np.asarray(data.vert_properties)[:, :3].tolist()]
+    lines += [f"f {a + 1} {b + 1} {c + 1}" for a, b, c in np.asarray(data.tri_verts).tolist()]
+    (MODELS / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_depth_models():
+    def block(lo, hi):
+        size = np.subtract(hi, lo).tolist()
+        return m3d.Manifold.cube(size).translate(lo)
+
+    base = block((0, 0, 0), (24, 16, 5))
+    for name, gap in (("overhang_near", 0.01), ("overhang_far", 2.0)):
+        roof = block((0, 0, 5 + gap), (10, 16, 8 + gap))
+        write_solid(f"{name}.obj", base + block((0, 0, 4), (2, 16, 7 + gap)) + roof)
+    write_solid("slit.obj", base - block((11.99, 2, -1), (12.01, 14, 4.8)))
+    write_solid("cave.obj", base - m3d.Manifold.cylinder(18, 2.0, 2.0, 24).rotate((90, 0, 0)).translate((12, 17, 2.7)))
+    section = m3d.CrossSection([np.array([[0.0, 0.0], [24.0, 4.7], [24.0, 5.0], [0.0, 5.0]])])
+    write_solid("wedge.obj", section.extrude(16).rotate((90, 0, 0)).translate((0, 16, 0)))
+    for name, depth in (("trough", 0.2), ("trough_deep", 1.5)):
+        x = np.linspace(0, 24, 25)
+        top = np.stack([x, 5 - depth * np.sin(np.pi * x / 24)], axis=1)
+        outline = np.vstack([[[0, 0], [24, 0]], top[::-1]])
+        write_solid(f"{name}.obj", m3d.CrossSection([outline]).extrude(16).rotate((90, 0, 0)).translate((0, 16, 0)))
+        ridge = np.stack([x, 5 + depth * np.sin(np.pi * x / 24)], axis=1)
+        outline = np.vstack([[[0, 0], [24, 0]], ridge[::-1]])
+        write_solid(f"{name.replace('trough', 'ridge')}.obj",
+                    m3d.CrossSection([outline]).extrude(16).rotate((90, 0, 0)).translate((0, 16, 0)))
+
+
+def pocket_polygons(footprint):
+    """The whole surface, a smaller rectangle, and two separate parts."""
+    polygon = sg.Polygon(footprint.outer, footprint.holes)
+    x0, y0, x1, y1 = polygon.bounds
+    at = lambda a, b, c, d: sg.box(x0 + a * (x1 - x0), y0 + b * (y1 - y0), x0 + c * (x1 - x0), y0 + d * (y1 - y0))  # noqa: E731
+    parts = [at(0.31, 0.22, 0.83, 0.71),
+             sg.MultiPolygon([at(0.05, 0.1, 0.2, 0.9), at(0.61, 0.35, 0.93, 0.6)])]
+    return [None, *(part.intersection(polygon) for part in parts)]
+
+
+def depth_cases():
+    write_depth_models()
+    models = [(CORE_MODELS, name) for name in (
+        "cube_binary.stl", "cavity.stl", "frame_hole.stl", "stepped.stl", "cylinder.stl", "cube_ascii.stl",
+        "overlap_flush.obj", "overlap_hollow.obj", "overlap_cross.obj", "touching.obj", "small_hole.stl",
+        "wavy_small.obj", "wavy_large.obj", "sphere.obj", "nested_three.obj", "cavity_outward.obj")]
+    models += [("model_surface/assembly/models", name) for name in (
+        "thin_plate.stl", "overhang_near.obj", "overhang_far.obj", "slit.obj", "cave.obj", "wedge.obj",
+        "trough.obj", "trough_deep.obj", "ridge.obj", "ridge_deep.obj")]
+    cases = []
+    for directory, name in models:
+        mesh = load(name, directory)
+        # A deep trough is one surface only with wide tolerances.
+        tolerances = {"angle_tolerance_deg": 15.0, "plane_tolerance_mm": 1.0} if "deep" in name else {}
+        candidates = list_planar_surface_candidates(mesh, **tolerances)
+        results = []
+        for candidate in candidates[:10]:
+            footprint = candidate.footprint
+            for polygon in pocket_polygons(footprint):
+                target = sg.Polygon(footprint.outer, footprint.holes) if polygon is None else polygon
+                results.append({
+                    "id": candidate.id,
+                    "polygon": None if polygon is None else polygon.wkb_hex,
+                    "reach": outcome(lambda: _cutter_outward_reach_mm(mesh, footprint, target, pocket_depth_mm=0.4)),
+                    "embedment": outcome(lambda: _validate_pattern_component_embedment(
+                        mesh, footprint, target, embed_depth_mm=0.4)),
+                    "depth": outcome(lambda: _available_surface_depth_mm(
+                        mesh, footprint, pocket_depth_mm=0.4, polygon=polygon)),
+                })
+
+        def embedded(candidates=candidates, name=name, directory=directory):
+            return overlay_summary(build_embedded_overlay_scene(
+                base_mesh=load(name, directory), pattern_scene=pattern_scene(),
+                footprint=candidates[0].footprint, pocket_depth_mm=0.4,
+                base_slot_name="surface_base", base_color=(1, 2, 3)))
+
+        cases.append({"name": name, "model": f"{directory}/{name}", "tolerances": tolerances, "results": results, "result": outcome(embedded)})
+    return cases
+
+
 CONVERTER = dict(
     spacer_thick=1.2, structure_mode="双面", add_loop=False, loop_width=4.0, loop_length=8.0,
     loop_hole=2.5, loop_pos=None, quantize_colors=48,
@@ -218,11 +303,18 @@ def pipeline_cases():
          "4-Color (RYBW)", "vector", 12.0, None),
         ("pixel_thin_plate", "thin_plate.stl", top_footprint, "common/images/pixel_art.png", "rybw4.npy",
          "4-Color (RYBW)", "pixel", 13.6, None),
+        ("pixel_coating", "cube_binary.stl", top_footprint, "common/images/pixel_art.png", "rybw4.npy",
+         "4-Color (RYBW)", "pixel", 13.6, None, {"enable_coating": True, "coating_height_mm": 0.16}),
+        ("hifi_coating_holes", "frame_hole.stl", top_footprint, "common/images/alpha.png", "cmyw4.npy",
+         "4-Color (CMYW)", "high-fidelity", 9.6, None, {"enable_coating": True}),
+        ("vector_coating", "stepped.stl", top_footprint, "common/svg/basic_shapes.svg", "rybw4.npy",
+         "4-Color (RYBW)", "vector", 12.0, None, {"enable_coating": True, "coating_height_mm": 0.08}),
     ]
     cases = []
-    for name, model, pick, image, lut, color_mode, mode, width, transform in specs:
+    for name, model, pick, image, lut, color_mode, mode, width, transform, *extra in specs:
         directory = "model_surface/assembly/models" if model == "thin_plate.stl" else CORE_MODELS
-        params = {**CONVERTER, "target_width_mm": width, "color_mode": color_mode, "modeling_mode": mode}
+        params = {**CONVERTER, "target_width_mm": width, "color_mode": color_mode, "modeling_mode": mode,
+                  **(extra[0] if extra else {})}
 
         def run(model=model, directory=directory, pick=pick, image=image, lut=lut, params=params,
                 transform=transform):
@@ -251,9 +343,9 @@ def main():
     MODELS.mkdir(parents=True, exist_ok=True)
     plate = trimesh.creation.box(bounds=[(0.0, 0.0, 0.0), (30.0, 20.0, 0.25)])
     plate.export(MODELS / "thin_plate.stl")
-    data = {"assembly": assembly_cases(), "pipeline": pipeline_cases()}
+    data = {"assembly": assembly_cases(), "depth": depth_cases(), "pipeline": pipeline_cases()}
     save_json(OUT / "assembly.json", data)
-    write_manifest(OUT, source="generated by tools/oracle/gen_model_surface_assembly.py from upstream ec3df716",
+    write_manifest(OUT, source="generated by tools/oracle/gen_model_surface_assembly.py from upstream e31d78c8",
                    license="AGPL-3.0-only (generated test data)")
     for group in data.values():
         for case in group:

@@ -49,7 +49,8 @@ vi.mock("../src/core/converter", async (importOriginal) => ({
 }));
 
 type Json = any;
-const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-preview/cases.json", import.meta.url), "utf8"));
+const cases = JSON.parse(
+  readFileSync(new URL("../../tests/fixtures/converter-preview/cases.json", import.meta.url), "utf8"));
 
 // ---------------------------------------------------------------- the fixed pipeline result
 
@@ -77,6 +78,7 @@ function fixedPreview(): [unknown, Record<string, unknown>, string] {
     mask_solid: image("mask_solid"),
     material_matrix: arrays.material_matrix,
     preview_rgba: image("preview_rgba"),
+    height_identity_rgb: image("height_identity_rgb"),
   };
   return [arrays.display_image, cache, cases.inputs.status_msg];
 }
@@ -105,7 +107,7 @@ function previewEntries(
   const content = (field: string): Uint8Array =>
     caseName === "unreadable_png" ? new TextEncoder().encode("not a png")
       : caseName === "unsupported_extension" ? new TextEncoder().encode("hello")
-      : field === "project_lut" ? new TextEncoder().encode("x")
+      : field === "project_lut" || field === "project_editor" ? new TextEncoder().encode("x")
       : png;
   for (const [field, [name, type]] of Object.entries(files ?? { image: ["a.png", "image/png"] })) {
     entries.push([field, new File([content(field).slice()], name, { type })]);
@@ -113,7 +115,7 @@ function previewEntries(
   return entries;
 }
 
-const RANDOM_KEYS = new Set(["preview_cache_revision", "glb_job_token"]);
+const RANDOM_KEYS = new Set(["preview_cache_revision", "glb_job_token", "request_id"]);
 const TIME_KEYS = new Set(["glb_started_at", "glb_completed_at"]);
 
 class Aliases {
@@ -154,7 +156,7 @@ function norm(value: unknown, aliases: Aliases, key: string | null = null): unkn
 function normResponse(body: Json, sessionId: string | null): Json {
   const walk = (value: Json, key: string | null = null): Json => {
     if (key === "performance_timing" && value !== null && typeof value === "object") return { $keys: Object.keys(value).sort() };
-    if (key === "job_token" && typeof value === "string") return "<random>";
+    if ((key === "job_token" || key === "request_id") && typeof value === "string") return "<random>";
     if (typeof value === "string") {
       if (sessionId && value === sessionId) return "<session>";
       return value.startsWith("/api/files/") ? "<file>" : value;
@@ -243,7 +245,7 @@ describe("compared with the original", () => {
     const temps = sessionStore.getTempFilePaths(sessionId).map((p) => aliases.get(p));
     expect(temps).toEqual(expected.temp_files.slice(0, expected.temp_files.length - KNOWN_MISSING_TEMP_FILES));
     const glb = await request("GET", `/api/convert/glb-status/${sessionId}`);
-    expect(normResponse(json(glb), sessionId)).toEqual(expected.glb_status);
+    expect({ status: glb.status, body: normResponse(json(glb), sessionId) }).toEqual(expected.glb_status);
 
     const layers = await request("GET", `/api/convert/layer-images/${sessionId}`);
     const first = json(layers);
@@ -261,6 +263,30 @@ describe("compared with the original", () => {
     expect(json(cleanup).cleaned).toBe(cases.cleanup.response.cleaned - KNOWN_MISSING_TEMP_FILES);
     expect(sessionStore.getTempFilePaths(sessionId).map((p) => aliases.get(p))).toEqual(cases.cleanup.remaining);
     await sessionStore.close(sessionId);
+  });
+
+  test("a preview with an independent backing and an inner outline", async () => {
+    const expected = cases.preview_independent_backing;
+    mocked.mockImplementation(async () => fixedPreview() as never);
+    const submit = vi.spyOn(workerPool, "submit");
+    const response = await request("POST", "/api/convert/preview", { entries: previewEntries(expected.form, null) });
+    expect(response.status).toBe(expected.status);
+    const payload = submit.mock.calls.find(([name]) => name === "converter.preview")![1] as Record<string, unknown>;
+    expect(norm(PREVIEW_WORKER_ARGS.map((name) => payload[name]), new Aliases())).toEqual(expected.worker_args);
+    const sessionId = json(response).session_id as string;
+    const session = sessionStore.get(sessionId)!;
+    for (const [key, value] of Object.entries(expected.session)) expect(session[key], key).toEqual(value);
+    await waitForGlbJobs();
+    await sessionStore.close(sessionId);
+  });
+
+  test("a workshop form is refused before the preview starts", async () => {
+    const response = await request("POST", "/api/convert/preview", {
+      entries: previewEntries({ ...cases.preview_ok.form, workshop_form_plan: '{"schema_version":1}' }, null),
+    });
+    expect(response.status).toBe(422);
+    expect(json(response).detail.code).toBe("workshop_form_unsupported");
+    expect(mocked).not.toHaveBeenCalled();
   });
 
   test.skip("known differences: temp files and cleanup count are identical", () => {});
@@ -285,6 +311,12 @@ describe("compared with the original", () => {
     const sid = sessionStore.create();
     const get = (path: string) => request("GET", path);
     expect(normResponse(json(await get(`/api/convert/glb-status/${sid}`)), sid)).toEqual(small.glb_status_no_cache);
+    for (const item of small.glb_status_unavailable) {
+      sessionStore.put(sid, "preview_cache", { glb_job_token: "token", ...item.cache });
+      const answer = await get(`/api/convert/glb-status/${sid}`);
+      expect([answer.status, normResponse(json(answer), sid)]).toEqual([item.status, item.body]);
+    }
+    sessionStore.put(sid, "preview_cache", null);
     let r = await get(`/api/convert/glb-status/${missing}`);
     expect([r.status, json(r)]).toEqual([small.glb_status_missing.status, small.glb_status_missing.body]);
     r = await get(`/api/convert/layer-images/${sid}`);
@@ -327,6 +359,16 @@ describe("compared with the original", () => {
     };
     expect(buildPreviewResponsePalette(cache)).toEqual(cases.palette.output);
     expect(buildPreviewResponsePalette({ ...cache, quantized_image: null })).toEqual(cases.palette.without_quantized);
+    const id = cases.palette_identity;
+    const base = {
+      matched_rgb: array(id.matched_rgb, id.shape, "uint8"), mask_solid: array(id.mask_solid, id.shape.slice(0, 2), "bool"),
+      color_palette: id.color_palette,
+    };
+    const build = (values: number[], shape: number[]) =>
+      buildPreviewResponsePalette({ ...base, height_identity_rgb: array(values, shape, "uint8") });
+    expect(build(id.height_identity_rgb, id.shape)).toEqual(id.output);
+    expect(build(id.matched_rgb, id.shape)).toEqual(id.same);
+    expect(build(id.height_identity_rgb.slice(0, 9), [1, 3, 3])).toEqual(id.other_shape);
   });
 });
 
@@ -341,7 +383,7 @@ describe("sessions, cancellation and late results", () => {
     mocked.mockImplementation(async () => fixedPreview() as never);
     const create = vi.spyOn(sessionStore, "create");
     const submit = vi.spyOn(workerPool, "submit");
-    vi.spyOn(fileRegistry, "registerBytes").mockRejectedValueOnce(new OSError("disk full"));
+    vi.spyOn(fileRegistry, "registerPath").mockRejectedValueOnce(new OSError("disk full"));
     const response = await request("POST", "/api/convert/preview", { entries: previewEntries(form, null) });
     expect(response.status).toBe(500);
     const sessionId = create.mock.results[0].value as string;
@@ -382,8 +424,8 @@ describe("sessions, cancellation and late results", () => {
     mocked.mockImplementation(async () => fixedPreview() as never);
     const create = vi.spyOn(sessionStore, "create");
     const controller = new AbortController();
-    const original = fileRegistry.registerBytes.bind(fileRegistry);
-    vi.spyOn(fileRegistry, "registerBytes").mockImplementation(async (...args) => {
+    const original = fileRegistry.registerPath.bind(fileRegistry);
+    vi.spyOn(fileRegistry, "registerPath").mockImplementation(async (...args) => {
       controller.abort();
       return original(...args);
     });

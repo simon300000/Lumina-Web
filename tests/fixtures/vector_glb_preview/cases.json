@@ -1686,7 +1686,7 @@
    }
   },
   {
-   "name": "mask_pattern",
+   "name": "legacy_shapes",
    "preview_status": "[OK] Preview (600x300px, 2 colors) | Click image to place loop",
    "fallbacks": [],
    "render_inputs": {
@@ -1717,21 +1717,26 @@
        0.0,
        0.08,
        1
+      ],
+      [
+       0.0,
+       0.08,
+       1
       ]
      ]
     },
     {
-     "source_name": "color_814091",
-     "export_name": "color_814091",
+     "source_name": "color_4b54bd",
+     "export_name": "color_4b54bd",
      "role": "color",
      "rgba": [
-      129,
-      64,
-      145,
+      75,
+      84,
+      189,
       255
      ],
      "is_recolorable": true,
-     "height_key": "814091",
+     "height_key": "4b54bd",
      "extrusions": [
       [
        0.0,
@@ -1807,7 +1812,7 @@
       ],
       "rotation": null,
       "scale": [
-       30.0,
+       52.5,
        30.0,
        0.07999999821186066
       ],
@@ -1815,7 +1820,7 @@
       "extras": null
      },
      {
-      "name": "color_814091",
+      "name": "color_4b54bd",
       "mesh": 1,
       "matrix": null,
       "translation": [
@@ -1869,7 +1874,7 @@
         "mode": 4,
         "attributes": {
          "POSITION": {
-          "count": 8,
+          "count": 96,
           "componentType": 5123,
           "type": "VEC3",
           "normalized": true,
@@ -1886,7 +1891,7 @@
          }
         },
         "indices": {
-         "count": 36,
+         "count": 564,
          "componentType": 5123,
          "type": "SCALAR",
          "normalized": null,
@@ -1894,7 +1899,7 @@
           0
          ],
          "max": [
-          7
+          95
          ]
         },
         "material": 0,
@@ -1906,13 +1911,13 @@
       }
      },
      {
-      "name": "color_814091",
+      "name": "color_4b54bd",
       "primitives": [
        {
         "mode": 4,
         "attributes": {
          "POSITION": {
-          "count": 8,
+          "count": 88,
           "componentType": 5123,
           "type": "VEC3",
           "normalized": true,
@@ -1929,7 +1934,7 @@
          }
         },
         "indices": {
-         "count": 36,
+         "count": 528,
          "componentType": 5123,
          "type": "SCALAR",
          "normalized": null,
@@ -1937,7 +1942,7 @@
           0
          ],
          "max": [
-          7
+          87
          ]
         },
         "material": 1,
@@ -1945,7 +1950,7 @@
        }
       ],
       "extras": {
-       "height_key": "814091"
+       "height_key": "4b54bd"
       }
      },
      {
@@ -1955,7 +1960,7 @@
         "mode": 4,
         "attributes": {
          "POSITION": {
-          "count": 8,
+          "count": 16,
           "componentType": 5123,
           "type": "VEC3",
           "normalized": true,
@@ -1972,7 +1977,7 @@
          }
         },
         "indices": {
-         "count": 36,
+         "count": 96,
          "componentType": 5123,
          "type": "SCALAR",
          "normalized": null,
@@ -1980,7 +1985,7 @@
           0
          ],
          "max": [
-          7
+          15
          ]
         },
         "material": 2,
@@ -2047,13 +2052,13 @@
      {
       "pbrMetallicRoughness": {
        "baseColorFactor": [
-        0.5058823529411764,
-        0.25098039215686274,
-        0.5686274509803921,
+        0.29411764705882354,
+        0.32941176470588235,
+        0.7411764705882353,
         1.0
        ]
       },
-      "name": "color_814091_material",
+      "name": "color_4b54bd_material",
       "doubleSided": false
      },
      {

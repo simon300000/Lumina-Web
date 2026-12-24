@@ -1,7 +1,15 @@
+import { generatedSceneInputsChanged } from "./document";
+import { ensureWorkshopV3Bootstrapped } from "../../workshop/v3/bootstrap";
+import {
+  buildWorkflowSnapshotFromConverter,
+  evaluateWorkshopFormExportGuard,
+  generateActiveFormPlan,
+  resolveConverterWorkflowRevision,
+} from "../../workshop/v3/workflowBridge";
 import { trackLuminaEvent } from "../../analytics/umami";
 import { freezeGenerationProject } from "../../project/generationExport";
 import { useProjectSessionStore } from "../projectSessionStore";
-import { apiErrorToVisibleMessage as visibleConverterError } from "../../api/client";
+import { apiErrorToVisibleMessage as visibleConverterError, converterFailure, previewRequiredError } from "../../api/errorDetails";
 import {
   convertBatch as apiConvertBatch,
   convertGenerate as apiConvertGenerate,
@@ -45,10 +53,13 @@ import { buildPuzzlePreviewParams, normalizeStoreResourceUrl } from "./previewAr
 import { buildBatchParams, buildGenerateParams, buildMissingAutoReliefHeightMap } from "./requests";
 import {
   buildConversionSourceParams,
-  normalizePublicColorMode,
+  effectiveCoatingEnabled,
+  effectiveConverterColorMode,
+  exportsSeparateBackingProject,
+  extendOutlineThroughBacking,
   resolveConverterSourceSelection,
 } from "./sources";
-import type { ConverterActions, ConverterState, NativeMaterialSelectionAction } from "./types";
+import type { ConverterActions, ConverterState, GeneratedArtifactHandler, NativeMaterialSelectionAction } from "./types";
 import type { DocumentCommandWrapper } from "./documentCommands";
 
 const BATCH_PREVIEW_BROWSER_SAFE_LIMIT = 96;
@@ -165,8 +176,21 @@ function generationReplacements(state: ConverterState): ColorReplacementItem[] |
   return replacements.length > 0 ? replacements : undefined;
 }
 
+export function generationOutputIdentity(state: ConverterState): string {
+  return JSON.stringify([
+    state.separate_backing, state.backingOutput, state.largeFormatEnabled, state.puzzleEnabled,
+    exportsSeparateBackingProject(state), extendOutlineThroughBacking(state), state.enable_outline, state.outline_width,
+    state.enable_inner_outline, state.inner_outline_width,
+  ]);
+}
+
 function generationSourceIdentity(state: ConverterState): string {
-  return JSON.stringify([buildConversionSourceParams(state), state.color_mode, state.enable_coating]);
+  return JSON.stringify([
+    buildConversionSourceParams(state), effectiveConverterColorMode(state),
+    effectiveCoatingEnabled(state),
+    state.enable_cloisonne && [state.cloisonne_wire_source, state.cloisonne_fill_mode,
+      state.cloisonne_enamel_mode, state.cloisonne_wire_profile, state.wire_width_mm, state.wire_height_mm],
+  ]);
 }
 
 export function createGenerationActions(
@@ -197,14 +221,15 @@ export function createGenerationActions(
     params: ConvertGenerateRequest | BatchConvertParams;
     refreshSequence: number;
     isCurrent: () => boolean;
+    onGenerated?: GeneratedArtifactHandler;
   } | null = null;
 
-  function ownGeneration(run: (sessionId: string) => Promise<string | null>) {
-    return async (): Promise<string | null> => {
+  function ownGeneration(run: (sessionId: string, onGenerated?: GeneratedArtifactHandler) => Promise<string | null>) {
+    return async (onGenerated?: GeneratedArtifactHandler): Promise<string | null> => {
       const { sessionId, isLoading } = _get();
       if (isLoading) return null;
       if (!sessionId) {
-        set({ error: "请先预览图片" });
+        set(previewRequiredError());
         return null;
       }
       if (activeGenerations.has(sessionId)) return null;
@@ -214,7 +239,7 @@ export function createGenerationActions(
       activeGenerations.add(sessionId);
       try {
         set({ isGenerating: true });
-        return await run(sessionId);
+        return await run(sessionId, onGenerated);
       } finally {
         activeGenerations.delete(sessionId);
         const current = _get();
@@ -232,8 +257,9 @@ export function createGenerationActions(
     params: ConvertGenerateRequest | BatchConvertParams,
     action: NativeMaterialSelectionAction,
     isCurrent: () => boolean,
+    onGenerated?: GeneratedArtifactHandler,
   ): void {
-    pendingMaterialSelection = { action, response, sessionId, params, refreshSequence: 0, isCurrent };
+    pendingMaterialSelection = { action, response, sessionId, params, refreshSequence: 0, isCurrent, onGenerated };
     set({
       nativeMaterialSelection: response,
       nativeMaterialSelectionAction: action,
@@ -249,12 +275,13 @@ export function createGenerationActions(
     params: ConvertGenerateRequest | BatchConvertParams,
     action: NativeMaterialSelectionAction,
     isCurrent: () => boolean,
+    onGenerated?: GeneratedArtifactHandler,
   ): Promise<boolean> {
     const response = await fetchExportMaterialSelection(sessionId, params, boundProjectResources(_get()));
     if (!isCurrent()) return false;
     const spool = params.external_spool_material;
     if (action === "edit" || !response.ready || (spool && !selectableExternalSpoolMaterials(response).includes(spool))) {
-      showMaterialSelection(response, sessionId, params, action, isCurrent);
+      showMaterialSelection(response, sessionId, params, action, isCurrent, onGenerated);
       return false;
     }
     return true;
@@ -275,6 +302,8 @@ export function createGenerationActions(
       batchResult: null,
       threemfDiskPath: null,
       downloadUrl: null,
+      downloadFormat: null,
+      generateWarnings: [],
       generatePerformanceTiming: null,
       puzzleWarnings: [],
       puzzleResolvedRows: null,
@@ -292,6 +321,7 @@ export function createGenerationActions(
           batchPreviewItems: [],
           layerImages: [],
           layerImagesSourceKey: null,
+          layerImagesExpiredSourceKey: null,
         }),
     });
   });
@@ -335,6 +365,7 @@ export function createGenerationActions(
       }
       const identity = captureGeneratedArtifactIdentity(settings.deviceProfileId, settings.buildPlateId, !state.projectSettings);
       const sourceIdentity = generationSourceIdentity(state);
+      const outputIdentity = generationOutputIdentity(state);
       const sequence = ++_generateRequestSequence;
       const batchSequence = _batchRequestSequence;
       pendingMaterialSelection = null;
@@ -351,6 +382,7 @@ export function createGenerationActions(
           _get().batchMode === batchMode &&
           (batchMode || _get().sessionId === sessionId) &&
           generationSourceIdentity(_get()) === sourceIdentity &&
+          generationOutputIdentity(_get()) === outputIdentity &&
           isGeneratedArtifactIdentityCurrent(identity, currentSettings.deviceProfileId, currentSettings.buildPlateId);
       };
       let isCurrent = isCurrentInput;
@@ -383,7 +415,7 @@ export function createGenerationActions(
         await preflightMaterials(sessionId, params, "edit", isCurrent);
       } catch (error) {
         if (isCurrent()) {
-          set({ error: visibleConverterError(error, "native_material_load_failed") });
+          set({ ...converterFailure(error, "native_material_load_failed") });
         }
       } finally {
         if (_generateRequestSequence === sequence && (!batchMode || _batchRequestSequence === batchSequence)) {
@@ -444,18 +476,12 @@ export function createGenerationActions(
     applyNativeMaterialSelection: documentCommand(async (profiles, buildPlateId, externalSpool) => {
       const pending = pendingMaterialSelection;
       if (!pending || _get().nativeMaterialSelection !== pending.response) return;
-      if (_get().nativeMaterialSelectionLoading || _get().nativeMaterialSelectionError ||
-        !pending.response.ready) return;
       if (!pending.isCurrent()) {
-        pendingMaterialSelection = null;
-        set({
-          nativeMaterialSelection: null,
-          nativeMaterialSelectionAction: null,
-          nativeMaterialSelectionError: null,
-          batchLoading: false,
-        });
+        _get().cancelNativeMaterialSelection();
         return;
       }
+      if (_get().nativeMaterialSelectionLoading || _get().nativeMaterialSelectionError ||
+        !pending.response.ready) return;
       const plate = pending.response.build_plates.find((row) => row.id === buildPlateId);
       if (!plate?.compatible || plate.build_plate_uid !== pending.response.build_plate_uid) return;
       const selectedProfiles: Record<string, string> = {};
@@ -497,13 +523,15 @@ export function createGenerationActions(
         error: null,
       });
       if (pending.action === "batch") {
-        await _get().submitBatch();
+        await _get().submitBatch(pending.onGenerated);
       } else if (pending.action === "generate") {
-        await _get().submitGenerate();
+        await _get().submitGenerate(pending.onGenerated);
       }
     }, { blocked: () => Promise.resolve() }),
-    submitGenerate: ownGeneration(async function generate(sessionId, canRetryRevision = true) {
+    submitGenerate: ownGeneration(async function generate(sessionId, onGenerated, canRetryRevision = true) {
       let state = _get();
+      const outputIdentity = generationOutputIdentity(state);
+      const isOutputCurrent = () => generationOutputIdentity(_get()) === outputIdentity;
       if (state.sessionId !== sessionId || state.isLoading) return null;
       if (state.contentCommitStatus === "unknown") {
         set({
@@ -530,6 +558,7 @@ export function createGenerationActions(
         }
       }
       state = _get();
+      if (!isOutputCurrent()) return null;
       // Large-format tiles are cut from flat artwork, so the uploaded model
       // would be dropped. Refuse before material preflight or any export call.
       if (state.largeFormatEnabled && state.modelSurfaceEnabled) {
@@ -550,8 +579,14 @@ export function createGenerationActions(
       }
       const autoReliefHeightMap = buildMissingAutoReliefHeightMap(state);
       if (autoReliefHeightMap) {
-        set({ color_height_map: autoReliefHeightMap });
+        set({ color_height_map: autoReliefHeightMap, manualColorHeights: state.manualColorHeights ?? state.color_height_map });
         state = _get();
+      }
+      if (state.enable_cloisonne && state.cloisonne_wire_source === "custom" && !state.cloisonneWireMapFile) {
+        if (state.syncedWireMap?.file || state.cloisonneWireMapUploading) await state.syncCloisonneWireMap();
+        if (_get().sessionId !== sessionId) return null;
+        set({ error: "wire_map_required" });
+        return null;
       }
       const hasCurrentHeightmapUpload =
         state.heightmapUploadSessionId === sessionId &&
@@ -576,6 +611,15 @@ export function createGenerationActions(
           set({ error: "请先设置颜色高度映射后再生成" });
         }
         return null;
+      }
+
+      // Workshop v3 creative form guard: hard-block export if plugin/provider is missing or incompatible.
+      if (state.workshopForm) {
+        const formGuard = evaluateWorkshopFormExportGuard(state.workshopForm);
+        if (!formGuard.allowed) {
+          set({ error: formGuard.message });
+          return null;
+        }
       }
 
       const generateSettings = resolveConverterSettings(state, useSettingsStore.getState());
@@ -616,6 +660,7 @@ export function createGenerationActions(
           ) &&
           editor.getReplacementEpoch() === generateReplacementEpoch &&
           _get().selectionDocument?.selection_revision === generateSelectionRevision &&
+          (!state.enable_cloisonne || !generatedSceneInputsChanged(state, _get())) &&
           generationSourceIdentity(_get()) === sourceIdentity &&
           isGeneratedArtifactIdentityCurrent(
             generateIdentity,
@@ -627,6 +672,10 @@ export function createGenerationActions(
         }
 
         return true;
+      };
+      const isCurrentPreflight = () => isOutputCurrent() && !shouldIgnoreStaleGenerateResponse();
+      const resumeOutput: GeneratedArtifactHandler = (source, format) => {
+        if (isOutputCurrent()) onGenerated?.(source, format);
       };
       _generateStartTime = performance.now();
       (window as Window & { __luminaGenerateStart?: number }).__luminaGenerateStart = _generateStartTime;
@@ -642,6 +691,9 @@ export function createGenerationActions(
         enable_cleanup: state.enable_cleanup,
         enable_relief: state.enable_relief,
         enable_outline: state.enable_outline,
+        outline_width: state.outline_width,
+        enable_inner_outline: state.enable_inner_outline,
+        inner_outline_width: state.inner_outline_width,
         enable_cloisonne: state.enable_cloisonne,
         puzzle_enabled: state.puzzleEnabled,
         large_format_enabled: state.largeFormatEnabled,
@@ -653,7 +705,6 @@ export function createGenerationActions(
         // session preview cache and are selected by use_cached_matched_rgb.
         // 仅合并全局替色映射；空间局部改色保留在会话预览缓存中。
         const mergedReplacements = generationReplacements(state);
-        const colorMode = normalizePublicColorMode(state.color_mode);
         const sourceParams =
           buildConversionSourceParams(state);
         if (!sourceParams) {
@@ -663,6 +714,38 @@ export function createGenerationActions(
           return null;
         }
         const baseParams: ConvertGenerateRequest = buildGenerateParams(state, generateSettings, sourceParams, mergedReplacements, editor.confirmedEditorRevision(sessionId));
+        if (state.workshopForm) {
+          await ensureWorkshopV3Bootstrapped();
+          const revision = resolveConverterWorkflowRevision(state);
+          const snapshot = buildWorkflowSnapshotFromConverter(
+            {
+              imageFile: state.imageFile,
+              target_width_mm: state.target_width_mm,
+              target_height_mm: state.aspectRatio
+                ? state.target_width_mm / state.aspectRatio
+                : state.target_width_mm,
+              face_orientation: state.face_orientation === "up" ? "up" : "down",
+              layer_height_mm: state.layer_height_mm ?? 0.08,
+              workshopForm: state.workshopForm,
+              palette: (state.palette ?? []).map((entry, idx) => ({
+                hex: entry.matched_hex || entry.quantized_hex || "",
+                name: `Slot ${idx + 1}`,
+              })),
+            },
+            revision,
+          );
+          const plan = await generateActiveFormPlan(
+            snapshot,
+            new AbortController().signal,
+            {
+              getCurrentRevision: () => resolveConverterWorkflowRevision(_get()),
+            },
+          );
+          if (plan) {
+            baseParams.workshop_form_plan = plan as unknown as Record<string, unknown>;
+          }
+        }
+        const colorMode = baseParams.color_mode;
         const projectSequence = useProjectSessionStore.getState().changeSequence;
         preparedParams = baseParams;
 
@@ -670,11 +753,17 @@ export function createGenerationActions(
           sessionId,
           baseParams,
           "generate",
-          () => !shouldIgnoreStaleGenerateResponse(),
+          isCurrentPreflight,
+          onGenerated,
         )) return null;
 
         const projectRevision = await freezeGenerationProject(projectSequence);
+        if (!isCurrentPreflight()) return null;
         if (projectRevision) baseParams.project_revision_file_id = projectRevision;
+        if (baseParams.enable_cloisonne && baseParams.cloisonne_wire_source === "custom") {
+          if (!await state.syncCloisonneWireMap() || !isCurrentPreflight()) return null;
+          if (_get().cloisonneWireMapFile !== state.cloisonneWireMapFile) return null;
+        }
 
         _clientLog("generate: request prepared", {
           source_kind: sourceParams.source_kind,
@@ -685,9 +774,13 @@ export function createGenerationActions(
           color_layers: baseParams.color_layers ?? null,
           layer_height_mm: baseParams.layer_height_mm ?? null,
           structure_mode: baseParams.structure_mode,
+          face_orientation: baseParams.face_orientation,
           separate_backing: baseParams.separate_backing,
           enable_relief: baseParams.enable_relief,
           enable_outline: baseParams.enable_outline,
+          outline_width: baseParams.outline_width,
+          enable_inner_outline: baseParams.enable_inner_outline,
+          inner_outline_width: baseParams.inner_outline_width,
           enable_cloisonne: baseParams.enable_cloisonne,
         });
 
@@ -704,6 +797,7 @@ export function createGenerationActions(
             modelUrl: null,
             batchPreviewItems: [],
             downloadUrl,
+            downloadFormat: downloadUrl ? "3mf" : null,
             threemfDiskPath: null,
             generateWarnings: puzzleResponse.warnings ?? [],
             largeFormatWarnings: [],
@@ -736,6 +830,7 @@ export function createGenerationActions(
             warning_count: (puzzleResponse.warnings ?? []).length,
           });
           notifyCompletion("generation");
+          if (downloadUrl) resumeOutput(downloadUrl, "3mf");
           return null;
         }
 
@@ -762,6 +857,7 @@ export function createGenerationActions(
             batchPreviewItems: [],
             threemfDiskPath: null,
             downloadUrl,
+            downloadFormat: downloadUrl ? "zip" : null,
             generateWarnings: [],
             largeFormatWarnings: lfResponse.warnings ?? [],
             largeFormatFailedTiles: lfResponse.failed_tiles ?? [],
@@ -787,6 +883,7 @@ export function createGenerationActions(
           if (lfResponse.status !== "partial" && !lfResponse.failed_tiles?.length) {
             notifyCompletion("generation");
           }
+          if (downloadUrl) resumeOutput(downloadUrl, "zip");
           return null;
         }
 
@@ -816,14 +913,12 @@ export function createGenerationActions(
           response.preview_3d_url,
         );
         const downloadUrl = normalizeStoreResourceUrl(response.download_url);
+        const downloadFormat = baseParams.backing_output === "separate_project" ? "zip" : "3mf";
         set({
-          // Generate owns the exact downloadable 3MF only. Browser geometry
-          // remains preview-owned so async lightweight polling and real-time
-          // Three.js helpers continue without a print-scene GLB takeover.
-          // Generate 只拥有精确 3MF 下载；浏览器几何继续由轻量预览负责。
-          modelUrl: null,
+          modelUrl: state.enable_cloisonne ? responseModelUrl : null,
           batchPreviewItems: [],
           downloadUrl,
+          downloadFormat: downloadUrl ? downloadFormat : null,
           threemfDiskPath: null,
           generatePerformanceTiming: response.performance_timing ?? null,
           generateWarnings: response.warnings ?? [],
@@ -833,7 +928,7 @@ export function createGenerationActions(
         _logGenerateTimer("download ready");
         _clientLog("generate: download ready", {
           response_model_url: responseModelUrl,
-          selected_model_url: null,
+          selected_model_url: state.enable_cloisonne ? responseModelUrl : null,
           download_url: downloadUrl,
           has_legacy_threemf_disk_path: Boolean(response.threemf_disk_path),
           warning_count: (response.warnings ?? []).length,
@@ -850,6 +945,7 @@ export function createGenerationActions(
           warning_count: (response.warnings ?? []).length,
         });
         notifyCompletion("generation");
+        if (downloadUrl) resumeOutput(downloadUrl, downloadFormat);
         return null;
       } catch (err) {
         if (shouldIgnoreStaleGenerateResponse()) {
@@ -857,7 +953,9 @@ export function createGenerationActions(
         }
         const materialSelection = materialSelectionFromExportError(err);
         if (materialSelection && preparedParams) {
-          showMaterialSelection(materialSelection, sessionId, preparedParams, "generate", () => !shouldIgnoreStaleGenerateResponse());
+          if (isCurrentPreflight()) {
+            showMaterialSelection(materialSelection, sessionId, preparedParams, "generate", isCurrentPreflight, onGenerated);
+          }
           return null;
         }
         // The editor revision this client sent was behind the server. All
@@ -867,15 +965,15 @@ export function createGenerationActions(
         // 已提交版本并重试；再次冲突才提示用户。
         if (canRetryRevision && isGenerateRevisionConflict(err)) {
           const refreshed = await refreshConfirmedEditorContentRevision(sessionId);
-          if (refreshed && _get().sessionId === sessionId) {
+          if (refreshed && _get().sessionId === sessionId && isOutputCurrent()) {
             _clientLog("generate: retry after editor revision refresh", {
               session_id: sessionId,
             });
-            return await generate(sessionId, false);
+            return await generate(sessionId, onGenerated, false);
           }
         }
         set({
-          error: visibleConverterError(err, "生成失败"),
+          ...converterFailure(err, "生成失败"),
         });
         trackLuminaEvent("lumina_converter_generate_failed", {
           source_version: state.source_version,
@@ -897,12 +995,26 @@ export function createGenerationActions(
         }
       }
     }),
-    submitBatch: async () => {
+    submitBatch: async (onGenerated) => {
       let state = _get();
       if (state.batchLoading || state.nativeMaterialSelectionLoading) return;
       const settings = resolveConverterSettings(state, useSettingsStore.getState());
       if (settings.custom3mfTemplateId) {
         set({ error: CONVERTER_ERROR_KEYS.batchCustomTemplateUnsupported });
+        return;
+      }
+      if (state.workshopForm) {
+        const formGuard = evaluateWorkshopFormExportGuard(state.workshopForm);
+        if (!formGuard.allowed) {
+          set({ error: formGuard.message });
+          return;
+        }
+        // P1-10: Batch export does not compute per-image form plans; block explicitly
+        // instead of silently sending a batch request without workshop_form_plan.
+        set({
+          error:
+            "批量生成暂不支持工坊创作形态插件，请切换为「基础平面」或使用单图生成 / Batch export does not support Workshop creative form plugins; switch to Flat Base or use single-image generation.",
+        });
         return;
       }
       const batchStartTime =
@@ -922,7 +1034,7 @@ export function createGenerationActions(
       }
       const autoReliefHeightMap = buildMissingAutoReliefHeightMap(state);
       if (autoReliefHeightMap) {
-        set({ color_height_map: autoReliefHeightMap });
+        set({ color_height_map: autoReliefHeightMap, manualColorHeights: state.manualColorHeights ?? state.color_height_map });
         state = _get();
       }
       if (state.enable_relief && state.autoHeightMode === "use-heightmap") {
@@ -945,12 +1057,14 @@ export function createGenerationActions(
       );
       const batchSequence = ++_batchRequestSequence;
       const batchSourceIdentity = generationSourceIdentity(state);
+      const batchOutputIdentity = generationOutputIdentity(state);
       const isCurrentBatchRequest = (): boolean => {
         const latestSettings = resolveConverterSettings(_get(), useSettingsStore.getState());
         const isCurrent = (
           batchSequence === _batchRequestSequence &&
           _get().batchFiles === state.batchFiles &&
           generationSourceIdentity(_get()) === batchSourceIdentity &&
+          generationOutputIdentity(_get()) === batchOutputIdentity &&
           isGeneratedArtifactIdentityCurrent(
             batchIdentity,
             latestSettings.deviceProfileId,
@@ -974,6 +1088,7 @@ export function createGenerationActions(
         modelUrl: null,
         previewGlbUrl: null,
         generatePerformanceTiming: null,
+        generateWarnings: [],
         threemfDiskPath: null,
         downloadUrl: null,
         error: null,
@@ -992,8 +1107,9 @@ export function createGenerationActions(
         const params: BatchConvertParams = buildBatchParams(state, settings, sourceParams);
         const projectSequence = useProjectSessionStore.getState().changeSequence;
         preparedParams = params;
-        if (!await preflightMaterials(null, params, "batch", isCurrentBatchRequest)) return;
+        if (!await preflightMaterials(null, params, "batch", isCurrentBatchRequest, onGenerated)) return;
         const projectRevision = await freezeGenerationProject(projectSequence);
+        if (!isCurrentBatchRequest()) return;
         if (projectRevision) params.project_revision_file_id = projectRevision;
         const resources = boundProjectResources(state);
         const result = resources.lut || resources.materials
@@ -1021,7 +1137,9 @@ export function createGenerationActions(
           previewGlbUrl: null,
           previewPerformanceTiming: null,
           generatePerformanceTiming: null,
+          generateWarnings: [],
           downloadUrl,
+          downloadFormat: downloadUrl ? "3mf" : null,
           threemfDiskPath: null,
         });
         trackLuminaEvent("lumina_batch_convert_done", {
@@ -1033,17 +1151,18 @@ export function createGenerationActions(
           elapsed_ms: getElapsedMsSince(batchStartTime),
           preview_item_count: previewItems.length,
         });
-        notifyCompletion("batch");
+        if (result.results.some((item) => item.status === "success")) notifyCompletion("batch");
+        if (downloadUrl) onGenerated?.(downloadUrl, "3mf");
       } catch (err) {
         if (!isCurrentBatchRequest()) return;
         const materialSelection = materialSelectionFromExportError(err);
         if (materialSelection && preparedParams) {
-          showMaterialSelection(materialSelection, null, preparedParams, "batch", isCurrentBatchRequest);
+          showMaterialSelection(materialSelection, null, preparedParams, "batch", isCurrentBatchRequest, onGenerated);
           return;
         }
         set({
           batchLoading: false,
-          error: visibleConverterError(err, "批量处理失败"),
+          ...converterFailure(err, "批量处理失败"),
         });
         trackLuminaEvent("lumina_batch_convert_failed", {
           source_version: state.source_version,

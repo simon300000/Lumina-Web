@@ -6,11 +6,13 @@ import type { Plugin } from "vite";
 import { REPO_DIR } from "./vite-plugins";
 
 /** upstream file (relative to upstream/frontend/src) → replacement (relative to web/src/overrides). */
-const OVERRIDES: Record<string, string> = {
+export const OVERRIDES: Record<string, string> = {
   "credits/AboutDialog.tsx": "credits/AboutDialog.tsx",
   // The site has no problem reports and no resource feedback: these show nothing.
   "components/BugReportButton.tsx": "feedback/BugReportButton.tsx",
   "components/ErrorTicketPrompt.tsx": "feedback/ErrorTicketPrompt.tsx",
+  // Has two exports: `IssueFeedback` and `IssueFeedbackDialog`.
+  "components/IssueFeedback.tsx": "feedback/IssueFeedback.tsx",
   "components/ResourceFeedback.tsx": "feedback/ResourceFeedback.tsx",
   "components/ResourceReportHistory.tsx": "feedback/ResourceReportHistory.tsx",
 };

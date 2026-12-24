@@ -1,6 +1,6 @@
 {
  "generator": "gen_rastermesh.py",
- "source": "Upstream ec3df716 outputs for inputs made by gen_rastermesh.py",
+ "source": "Upstream e31d78c8 (kernels, validation and the tie_order of mesh: ec3df716) outputs for inputs made by gen_rastermesh.py",
  "license": "AGPL-3.0-only",
  "files": {
   "boundary.json": {
@@ -18,6 +18,14 @@
   "formats.npz": {
    "bytes": 13559,
    "sha256": "54d6d356205ca25c7decb95f090aa39f8c5bfbc2d0c382cb796e15e1f21bc47c"
+  },
+  "frames.json": {
+   "bytes": 285778,
+   "sha256": "6a85ed1cae6486398252b09a04ed5191967ec10c78c306c4aa1939b7277af19e"
+  },
+  "frames.npz": {
+   "bytes": 64491,
+   "sha256": "eac6adcbe186ad2f498e667f4b1f54a4718c9ede944d889fa9f483977e222ff3"
   },
   "heightmap_formats/big_endian16.tiff": {
    "bytes": 3122,
@@ -217,7 +225,7 @@
   },
   "images.json": {
    "bytes": 104029,
-   "sha256": "195e9ae2b8181cf9c8ba23212cff6bbc954984636e1ab87d2cdf9aba124e78af"
+   "sha256": "d940a6f2bb1ff1836d90ad363e32a1b9ac3cc1767d192867848c7cafb8909e22"
   },
   "images.npz": {
    "bytes": 11811,
@@ -233,63 +241,63 @@
   },
   "large.json": {
    "bytes": 16527,
-   "sha256": "95718ca75de3623c5ce5ae60146db239a6bdfec6fd27750cfd8d831d165d2e1a"
+   "sha256": "fd8f981ca4615bb0a260a025cc6cc33160170f8ed7a49ab441fefdc15fa08a7c"
   },
   "large.npz": {
    "bytes": 489,
    "sha256": "5e99e030026a8baedce33a8f21d88c0656e3fa55a37578f4843224a3eca24229"
   },
   "layers.json": {
-   "bytes": 12756,
-   "sha256": "c63ddc78ce96241c6a7c547eb68217daf56d369c1c3eb88d05430c54f5e422be"
+   "bytes": 12752,
+   "sha256": "b841bf3acdceb1a04fbc1caa995df9a44af0347efcd09a71ad47f39c46f939b8"
   },
   "layers.npz": {
    "bytes": 5939,
    "sha256": "85acaed9d241d686fe42ea30da503cda2c63a55a6b20bdb63cb472b6db8005a5"
   },
   "mesh.json": {
-   "bytes": 452168,
-   "sha256": "63cbeba379012958850034f8ae2d7a067d5124c78eabd8bd1f65e3901991da53"
+   "bytes": 453242,
+   "sha256": "9fb26e21d767b17941ffa615f472c7eb707bf58ff9485b6c0794cd1dfbbb6256"
   },
   "mesh.npz": {
-   "bytes": 487907,
-   "sha256": "f7b59eebf2a718c1edc8d40245934d646ac8b1d23e59f8d59d44d40219ae5800"
+   "bytes": 488124,
+   "sha256": "d6cef572b36985cea9fd72322cb6dc54e6ce991fc321269da97fbeb87fdf24dd"
   },
   "negative_scale.json": {
-   "bytes": 64941,
-   "sha256": "d51454186e0df1e6bb56c0b825629cbd29900c1939ecbecf5bd25dacae9251d1"
+   "bytes": 66887,
+   "sha256": "92ddf853d2455a5ff5f3be369f419a0fdd51ef5495678bb9df1864ac6cf65f94"
   },
   "negative_scale.npz": {
-   "bytes": 8705,
-   "sha256": "ccbc9574e00d3f61270267dce208d4fb00539b459a7669cbb776d910a22821e9"
+   "bytes": 8971,
+   "sha256": "50e7a2d0b4b566504e836db7860b2e239daaeb0e65ec24cb4dd35f425b931c15"
   },
   "s06.json": {
-   "bytes": 523289,
-   "sha256": "fdf7fc1707de8ae82cd8a0c72b7e60fe96050615cafdb8a11a881adc993fff6d"
+   "bytes": 670403,
+   "sha256": "052a208775c535e310b6d53f8eddc5721adbbc54345db0169f1a2b71a3c2e7be"
   },
   "s06.npz": {
-   "bytes": 114714,
-   "sha256": "374a95553ae7c644440f9595282f1ce2856a9ab4a5fdee9e25fc3dde56c24522"
+   "bytes": 119999,
+   "sha256": "fb4e0534cefd3002428684a7206580b3263500e2711793fd34663f464430b73d"
   },
   "s07.json": {
-   "bytes": 194663,
-   "sha256": "239e3604a2763ea23b395774a220a48c5950ee91e827f8c91ad84c55c6ebeaae"
+   "bytes": 194842,
+   "sha256": "4a8d1a3c7f47eeeedd9ff779ecf7f6bee691bd36615ce89eb7262a78b0860636"
   },
   "s07.npz": {
    "bytes": 38572,
    "sha256": "d062e83b4a117a17d8b7c862dc395c43eb9d523c8da6d7c429d8515e4e08ef89"
   },
   "s08.json": {
-   "bytes": 195231,
-   "sha256": "6f079e0bbcc5f0ab4221cafb8b5b8b98209e4755d43e9b957d752002895c47ec"
+   "bytes": 830061,
+   "sha256": "28d9a1f5c22e259ede37b2873fb94d815778c3b2afb3a894dc06789b6a3e415a"
   },
   "s08.npz": {
-   "bytes": 39715,
-   "sha256": "4fb1b2c30bd7d79ac18a99f1fb777f21f8224b421632b48b7e7016c7e44bfd86"
+   "bytes": 97696,
+   "sha256": "d9190fa841f1e43a6d078ba8838d6425135e5531f0843baec773164974a80332"
   },
   "text.json": {
-   "bytes": 198546,
-   "sha256": "8f104d4b89da3be8fff4ab05adb1941b0082f357502c379771bdbc79faff1e21"
+   "bytes": 198539,
+   "sha256": "657eb7ade386bf531bbe3ac55670eeb1934da297bf43b9816661662eeb75e258"
   },
   "text.npz": {
    "bytes": 2688,

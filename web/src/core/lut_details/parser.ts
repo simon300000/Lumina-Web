@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/lut_details/parser.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/lut_details/parser.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Parses one LUT file for the details view. Paths are library paths ("lut-preset/...") or the other paths that

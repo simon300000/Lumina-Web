@@ -94,6 +94,84 @@
    "remaining": []
   }
  ],
+ "referenced": [
+  {
+   "name": "registered",
+   "files": {
+    "a.3mf": 10,
+    "b.png": 20,
+    "c.txt": 30,
+    "d.bin": 40
+   },
+   "registry": [
+    "a.3mf",
+    "a.3mf"
+   ],
+   "held": [],
+   "deleted": 2,
+   "freed": 50,
+   "remaining": [
+    "a.3mf",
+    "d.bin"
+   ]
+  },
+  {
+   "name": "held",
+   "files": {
+    "a.3mf": 10,
+    "b.png": 20,
+    "c.txt": 30
+   },
+   "registry": [],
+   "held": [
+    "b.png"
+   ],
+   "deleted": 2,
+   "freed": 40,
+   "remaining": [
+    "b.png"
+   ]
+  },
+  {
+   "name": "registered and held",
+   "files": {
+    "a.3mf": 10,
+    "b.png": 20,
+    "c.txt": 30
+   },
+   "registry": [
+    "a.3mf"
+   ],
+   "held": [
+    "a.3mf",
+    "c.txt"
+   ],
+   "deleted": 1,
+   "freed": 20,
+   "remaining": [
+    "a.3mf",
+    "c.txt"
+   ]
+  },
+  {
+   "name": "all",
+   "files": {
+    "a.3mf": 10,
+    "b.png": 20
+   },
+   "registry": [
+    "a.3mf",
+    "b.png"
+   ],
+   "held": [],
+   "deleted": 0,
+   "freed": 0,
+   "remaining": [
+    "a.3mf",
+    "b.png"
+   ]
+  }
+ ],
  "endpoint": [
   {
    "registry": 0,

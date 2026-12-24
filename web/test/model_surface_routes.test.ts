@@ -14,7 +14,7 @@ import { handleRequest, startApp } from "../src/api/app";
 import { fileRegistry, sessionStore } from "../src/api/dependencies";
 import { waitForGlbJobs } from "../src/api/routers/converter/async_glb";
 import type { HttpResponse } from "../src/engine/http";
-import { openFileWriter, readFileBytes } from "../src/engine/storage";
+import { openFileWriter, readFileBytes, writeFile } from "../src/engine/storage";
 import { openZipFile } from "../src/lib/zip_file";
 import { Trimesh } from "../src/lib/trimesh";
 import { checkWatertight, faceComponents, isVolume, meshVolume, submesh } from "../src/lib/trimesh_ops";
@@ -88,6 +88,7 @@ const upload = (name: string, data?: Uint8Array) => request("POST", "/api/conver
   entries: [["model", new File([(data ?? new Uint8Array(readFileSync(new URL(name, models)))).slice()], name)]],
 }).then(record);
 const select = (json: Json) => request("POST", "/api/convert/model-surface/select", { json }).then(record);
+const candidates = (json: Json) => request("POST", "/api/convert/model-surface/candidates", { json }).then(record);
 const stripes = new Uint8Array(readFileSync(new URL("model_surface/routes/stripes.png", fixtures)));
 const preview = (form: Record<string, string>) => request("POST", "/api/convert/preview", {
   entries: [...Object.entries(form), ["image", new File([stripes.slice()], "stripes.png", { type: "image/png" })]],
@@ -199,6 +200,40 @@ async function runFlow(): Promise<{ actual: Record<string, Json>; summary: Json 
   actual.select_missing_face = await select({ model_file_id: modelId, hit: {} });
   actual.select_unavailable_candidate = await select({ model_file_id: modelId, hit: { candidate_id: "surface-999" } });
 
+  actual.select_tolerances = await select({
+    model_file_id: modelId, hit: { face_index: 3 }, angle_tolerance_deg: 7.123, plane_tolerance_mm: 0.5,
+  });
+  actual.select_disconnected = await select({
+    model_file_id: modelId, hit: { face_index: 3 }, include_same_plane_disconnected: true,
+  });
+  actual.select_face_out_of_range = await select({ model_file_id: modelId, hit: { face_index: 12 } });
+  actual.select_negative_face = await select({ model_file_id: modelId, hit: { face_index: -1 } });
+  actual.select_not_strict = await select({ model_file_id: modelId, hit: { face_index: "3" } });
+  actual.select_bad_tolerances = await select({
+    model_file_id: modelId, hit: { face_index: 3 }, angle_tolerance_deg: 15.5, plane_tolerance_mm: 0.0,
+  });
+  actual.candidates_default = await candidates({ model_file_id: modelId });
+  actual.candidates_unknown_model = await candidates({ model_file_id: "nope" });
+  actual.candidates_bad_tolerance = await candidates({ model_file_id: modelId, plane_tolerance_mm: 99.0 });
+  const cube = await writeFile(new Blob([readFileSync(new URL("cube_binary.stl", models))]), ".stl");
+  const other = await fileRegistry.registerPath("other", cube, "cube.stl");
+  actual.candidates_other_purpose = await candidates({ model_file_id: other });
+  actual.select_other_purpose = await select({ model_file_id: other, hit: { face_index: 3 } });
+  for (const [name, label] of [["wavy_small.obj", "wavy"], ["degenerate_faces.obj", "degenerate"],
+    ["overlap_cross.obj", "joined"]] as const) {
+    actual[`upload_${label}`] = await upload(name);
+    const otherId = ids.models.at(-1)!;
+    const tolerances = { angle_tolerance_deg: 12.0, plane_tolerance_mm: 0.8 };
+    const listed = await candidates({ model_file_id: otherId, ...tolerances });
+    actual[`candidates_${label}`] = listed;
+    actual[`select_${label}_candidate`] = await select({
+      model_file_id: otherId, hit: { candidate_id: listed.body.surface_candidates[0].id }, ...tolerances,
+    });
+    const faces: Json = {};
+    for (const face of [0, 1, 4, 5]) faces[face] = await select({ model_file_id: otherId, hit: { face_index: face } });
+    actual[`select_${label}_faces`] = faces;
+  }
+
   const selection = JSON.parse((await request("POST", "/api/convert/model-surface/select", {
     json: { model_file_id: modelId, hit: { candidate_id: top.id } },
   })).body as string);
@@ -213,6 +248,7 @@ async function runFlow(): Promise<{ actual: Record<string, Json>; summary: Json 
     surface_placement_json: JSON.stringify({ mode: "edge_to_edge" }),
   };
   actual.preview_incomplete = await preview({ ...baseForm, surface_model_file_id: modelId });
+  actual.preview_unknown_model = await preview({ ...baseForm, ...surface, surface_model_file_id: "nope" });
   actual.preview_foreign_selection = await preview({
     ...baseForm, ...surface, surface_selection_json: JSON.stringify({ face_indices: [0, 1] }),
   });

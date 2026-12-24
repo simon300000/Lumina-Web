@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) utils/merged_bambu_3mf_writer.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) utils/merged_bambu_3mf_writer.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -12,19 +12,22 @@
 import {
   formatNativeNozzleSize, getPrinterProfile, listPrinterProfiles, normalizeSlicerSoftwareId,
 } from "../config/printers.ts";
+import { disableBambuMixedColorSublayer } from "../core/machine_process_overlay.ts";
 import { loadMachineRegistry, registryPrinterSlug } from "../core/machine_registry.ts";
 import { checkTaskCancelled } from "../core/task_cancellation";
 import {
-  Rect, type WipeTowerPlacementResult, solveWipeTowerPlacement,
+  Rect, type WipeTowerPlacementResult, placeModelAroundFixedTower, solveWipeTowerPlacement,
 } from "../core/wipe_tower_placement.ts";
 import {
   BadZipFile, FileNotFoundError, IndexError, KeyError, OSError, ParseError, PyTypeError, ValueError, registerError,
 } from "../engine/errors.ts";
 import { newTempPath, readFile } from "../engine/storage";
 import {
-  isPySpace, pyBool, pyCasefold, pyFloatFromString, pyGet, pyGetItem, pyInt, pyRepr, pyStr, pyStrip, pyTypeName,
+  formatGeneral, isPySpace, pyBool, pyCasefold, pyFloatFromString, pyFloatValue, pyGet, pyGetItem, pyInt, pyRepr,
+  pyRound, pyStr, pyStrip, pyTypeName,
 } from "../lib/py_builtins.ts";
 import { compareCodePoints, pyFloat, pyJsonLoads, toNumber } from "../lib/python_json.ts";
+import { bytesFromHex } from "../lib/pillow_exif.ts";
 import { pathName } from "../lib/python_path.ts";
 import {
   type XmlAttributes, type XmlElement, type XmlHandler, XmlStreamParser, XmlTreeBuilder, parseXml, xmlToString,
@@ -34,16 +37,24 @@ import { decodeUtf8 } from "../wasm/call.ts";
 import { loadFatcat } from "../wasm/fatcat.ts";
 import { applyMetadataComponents, applyRootModelMetadata } from "../wasm/fatcat_neroued.ts";
 import { type DocumentBuilder, createDocumentBuilder } from "../wasm/n3mf.ts";
-import { CoverThumbnailBuilder, buildPlateSmallPreview } from "./bambu_3mf_cover.ts";
+import {
+  CoverThumbnailBuilder, PlatePreviewRenderer, buildEmptyPlatePreview, buildPlateSmallPreview,
+} from "./bambu_3mf_cover.ts";
+import {
+  COATING_ALIGNMENT_METADATA_PATH, attachCoatingAlignmentMetadataPart, mergeCoatingAlignmentMetadataPayloads,
+} from "./bambu_3mf_writer.ts";
 import {
   type JsonObject, type MergeSourceSlot, type MetadataTarget, type ModelComposition, type ProjectComposition,
-  type ProjectLayout, buildMergedModelMetadataRequest, buildMergedProjectSettingsRequest, composeModelMetadata,
-  composeProjectSettings, externalSpoolFilamentMap, metadataResourceSpecs, patchWipeTower, readModelObjectMetadata,
-  readProjectLayout, readSourceMetadataParts, selectMetadataTarget,
+  type ProjectLayout, applyP3cHotendMapping, buildMergedModelMetadataRequest, buildMergedProjectSettingsRequest,
+  composeModelMetadata, composeProjectSettings, externalSpoolFilamentMap, hasMachineLayerMinimum,
+  metadataResourceSpecs, patchWipeTower, readModelObjectMetadata, readProjectLayout, readSourceMetadataParts,
+  registerMachineLayerMinimum, sameJson, selectMetadataTarget,
 } from "./fatcat_metadata.ts";
+import { PUZZLE_CLEARANCE_MM, checkedPuzzleLayout, separatePlateMetadata, xmlDocument } from "./puzzle_plates.ts";
+import { completeNativeMetadata } from "./slicer_3mf_metadata.ts";
 import {
   DEFAULT_EXPORT_SETTINGS, buildWipeTowerPatchSettings, buildWipeTowerPlacementMetadataPayload,
-  buildWipeTowerPlacementRequest, resolveExportDevice,
+  buildWipeTowerPlacementRequest, completeAnycubicPurgeVolumes, resolveExportDevice,
 } from "./slicer_3mf_support.ts";
 import { write3mfDocument } from "./threemf_io.ts";
 
@@ -81,6 +92,8 @@ type Vector = readonly number[];
 // ---------------------------------------------------------------------------
 // Reading source 3MFs
 // ---------------------------------------------------------------------------
+
+const LAYER_RANGES_PATH = "Metadata/layer_config_ranges.xml";
 
 const NS_CORE = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02";
 const NS_PROD = "http://schemas.microsoft.com/3dmanufacturing/production/2015/06";
@@ -390,7 +403,7 @@ async function parseSourceAssembly(
     return await readSourceAssembly(label, await openSource(path), metadataTarget);
   } catch (error) {
     if (error instanceof MergedWriteError) throw error;
-    const problem = error instanceof BadZipFile || error instanceof OSError ? "could not be opened as zip"
+    const problem = error instanceof BadZipFile ? "could not be opened as zip"
       : error instanceof ParseError ? "has invalid XML"
       : error instanceof ValueError ? "has invalid geometry" : null;
     if (problem === null) throw error;
@@ -517,8 +530,9 @@ async function readSourceAssembly(
 
   const metadataParts = new Map([["Metadata/model_settings.config", pyGetItem(sourceParts, "model_settings")]]);
   if ("slice_info" in sourceParts) metadataParts.set("Metadata/slice_info.config", sourceParts["slice_info"]);
-  const layerRangesPath = "Metadata/layer_config_ranges.xml";
-  if (source.has(layerRangesPath)) metadataParts.set(layerRangesPath, await source.read(layerRangesPath));
+  for (const path of [LAYER_RANGES_PATH, COATING_ALIGNMENT_METADATA_PATH]) {
+    if (source.has(path)) metadataParts.set(path, await source.read(path));
+  }
 
   return {
     meshes: referenced.map(({ objectId }) => ({
@@ -859,6 +873,33 @@ function inferPrinterIdFromSettings(
   return [...matches][0]!;
 }
 
+/** Pack each grid row using actual piece bounds and a six-millimeter print gap. */
+function spacePuzzlePieces(
+  items: readonly MergedItem[], assemblies: readonly SourceAssembly[], transforms: readonly Vector[],
+): number[][] {
+  const rows = new Map<string, number[]>();
+  items.forEach((item, index) => {
+    const row = item.sourceFilename.replace(/[0-9]+$/, "");
+    if (rows.has(row)) rows.get(row)!.push(index);
+    else rows.set(row, [index]);
+  });
+  const result = transforms.map((transform) => [...transform]);
+  const offset = (index: number, axis: number): number => element(transforms[index]!, axis);
+  const startX = pyMin(assemblies.map((piece, index) => piece.minX + offset(index, 9)));
+  let y = pyMin(assemblies.map((piece, index) => piece.minY + offset(index, 10)));
+  const rowY = (indexes: readonly number[]): number => pyMin(indexes.map((index) => offset(index, 10)));
+  for (const indexes of [...rows.values()].sort((a, b) => rowY(a) - rowY(b))) {
+    let x = startX;
+    for (const index of [...indexes].sort((a, b) => offset(a, 9) - offset(b, 9))) {
+      const piece = assemblies[index]!;
+      result[index]!.splice(9, 2, x - piece.minX, y - piece.minY);
+      x += piece.maxX - piece.minX + PUZZLE_CLEARANCE_MM;
+    }
+    y += pyMax(indexes.map((index) => assemblies[index]!.maxY - assemblies[index]!.minY)) + PUZZLE_CLEARANCE_MM;
+  }
+  return result;
+}
+
 /** Solve one tower layout around the complete merged model group. */
 function resolveMergedWipeTowerPlacement(
   items: readonly MergedItem[],
@@ -870,6 +911,8 @@ function resolveMergedWipeTowerPlacement(
     slicer: string;
     nozzleSize: string;
     buildTransforms: readonly Vector[] | null;
+    /** Keep the tower of the project and move only the model group. */
+    fixedTower: boolean;
   },
 ): [placement: WipeTowerPlacementResult | null, translation: readonly [number, number]] {
   const { buildTransforms } = options;
@@ -901,7 +944,7 @@ function resolveMergedWipeTowerPlacement(
     const initial: unknown = pyGetItem(layout, "initial_layer_height");
     if (initial !== null) layerHeights.push(toNumber(initial));
     for (const assembly of assemblies) {
-      const layerRanges = assembly.metadataParts.get("Metadata/layer_config_ranges.xml");
+      const layerRanges = assembly.metadataParts.get(LAYER_RANGES_PATH);
       if (layerRanges === undefined) continue;
       for (const option of parseXml(layerRanges).descendants()) {
         if (option.tag === "option" && option.get("opt_key") === "layer_height" && option.text) {
@@ -929,8 +972,93 @@ function resolveMergedWipeTowerPlacement(
     coatingLayerHeightMm: coatingLayerHeight,
   });
   if (request === null) return [null, [0, 0]];
-  const placement = solveWipeTowerPlacement({ ...request, modelTranslationLocked: buildTransforms === null });
+  const solve = options.fixedTower ? placeModelAroundFixedTower : solveWipeTowerPlacement;
+  const placement = solve({ ...request, modelTranslationLocked: buildTransforms === null });
   return [placement, placement.placementAvailable ? placement.modelTranslation : [0, 0]];
+}
+
+type LayerRange = readonly [start: number, end: number, height: number];
+
+/** Compare Z and layer height independently of object IDs and infill settings. */
+function objectLayerRanges(piece: SourceAssembly): LayerRange[] {
+  const xml = piece.metadataParts.get(LAYER_RANGES_PATH);
+  if (xml === undefined || xml.length === 0) return [];
+  const layout = pyGetItem(piece.sourceMetadata, "layout") as JsonObject;
+  const defaultHeight = pyRound(toNumber(pyGetItem(layout, "layer_height")), 7);
+  const edge = (span: XmlElement, name: string): number => {
+    const value = span.get(name);
+    if (value === undefined) throw new KeyError(name);
+    return pyRound(pyFloatFromString(value), 7);
+  };
+  const ranges: LayerRange[] = [];
+  for (const span of parseXml(xml).findAll("object").flatMap((object) => object.findAll("range"))) {
+    const option = span.findAll("option").find((entry) => entry.get("opt_key") === "layer_height");
+    if (option === undefined) continue;
+    const height = pyRound(pyFloatFromString(option.text ?? ""), 7);
+    if (height !== defaultHeight) ranges.push([edge(span, "min_z"), edge(span, "max_z"), height]);
+  }
+  ranges.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+  // Infill-only boundaries may split a continuous run of the same layer height.
+  const result: LayerRange[] = [];
+  for (const [first, end, height] of ranges) {
+    const last = result.at(-1);
+    const continues = last !== undefined && last[1] === first && last[2] === height;
+    if (continues) result.pop();
+    result.push([continues ? last[0] : first, end, height]);
+  }
+  return result;
+}
+
+function checkSharedPlateLayerRanges(assemblies: readonly SourceAssembly[]): void {
+  if (assemblies.length < 2) return;
+  const [first, ...others] = assemblies.map((piece) => JSON.stringify(objectLayerRanges(piece)));
+  if (others.some((ranges) => ranges !== first)) {
+    throw new MergedWriteError(
+      "同一擦料塔盘上的所有对象必须使用相同的变层高区间。请统一层高区间或分盘切片。 / " +
+        "All objects sharing a prime tower must use the same layer height ranges. " +
+        "Match their ranges or slice them on separate plates.",
+    );
+  }
+}
+
+/** Align only the authored machine minimum before the SDK compares source settings. */
+function mergeSourceLayerLimits(assemblies: readonly SourceAssembly[], slicerId: string): JsonObject[] {
+  const projects = assemblies.map((piece) => piece.projectSettings);
+  if (!projects.some((project) => hasMachineLayerMinimum(project, { slicerId }))) return projects;
+
+  const first = projects[0]!;
+  const nozzles: unknown = pyGet(first, "nozzle_diameter");
+  if (!Array.isArray(nozzles) || nozzles.length === 0) return projects;
+  const limits: unknown[][] = [];
+  for (const project of projects) {
+    const values: unknown = pyGet(project, "min_layer_height");
+    if (
+      !sameJson(pyGet(project, "printer_settings_id"), pyGet(first, "printer_settings_id")) ||
+      !sameJson(pyGet(project, "nozzle_diameter"), nozzles) ||
+      !Array.isArray(values) || values.length !== nozzles.length
+    ) return projects;
+    limits.push(values);
+  }
+
+  // Compatible objects can originate from profiles with different machine limits.
+  let numbers: number[][];
+  try {
+    numbers = limits.map((values) => values.map(pyFloatValue));
+  } catch (error) {
+    // Preserve the SDK's native validation for malformed profiles.
+    if (error instanceof PyTypeError || error instanceof ValueError) return projects;
+    throw error;
+  }
+  if (!numbers.flat().every((value) => value > 0 && value < Infinity)) return projects;
+  const minimum = nozzles.map((_, nozzle) => {
+    const smallest = pyMin(numbers.map((values) => values[nozzle]!));
+    return limits[numbers.findIndex((values) => values[nozzle] === smallest)]![nozzle];
+  });
+  return projects.map((project) => {
+    const normalized = { ...project, min_layer_height: minimum };
+    registerMachineLayerMinimum(normalized, { slicerId });
+    return normalized;
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -949,6 +1077,8 @@ interface MergedExportProject {
   slicer: string;
   sourceSlotMappings: Map<string, Map<number, number>>;
   coreLayout: boolean;
+  /** The XY origin of each native plate if every source has its own plate, otherwise empty. */
+  plateOrigins: readonly (readonly [x: number, y: number])[];
 }
 
 /** One source's base material groups and, for a selected palette, the new index of each material. */
@@ -956,6 +1086,7 @@ class BaseMaterialMapping {
   constructor(
     readonly groupIds: ReadonlyMap<string, number>,
     private readonly indexes: ReadonlyMap<string, ReadonlyMap<number, number>> | null,
+    private readonly sourceNames: ReadonlyMap<string, readonly string[]>,
   ) {}
 
   propertyIndex(groupId: string | undefined, value: string | number): number {
@@ -963,12 +1094,58 @@ class BaseMaterialMapping {
     if (this.indexes === null) return index;
     const mapped = groupId === undefined ? undefined : this.indexes.get(groupId)?.get(index);
     if (mapped === undefined) {
-      throw new MergedWriteError("Source base material is absent from the selected palette", {
+      const name = this.sourceNames.get(groupId ?? "")?.[index] ?? null;
+      const detail = groupId === undefined && name === null ? ""
+        : ` (group_id=${pyRepr(groupId ?? null)}, index=${index}, name=${pyRepr(name)})`;
+      throw new MergedWriteError(`Source base material is absent from the selected palette${detail}`, {
         cause: new KeyError(groupId === undefined || !this.indexes.has(groupId) ? groupId : index),
       });
     }
     return mapped;
   }
+}
+
+/** How to draw one source in the plate previews. */
+interface SourcePreview {
+  renderer: PlatePreviewRenderer | null;
+  /** The build transform relative to the source's plate. */
+  transform: Vector;
+  /** The ID in the picking image. */
+  identifyId: number;
+  /** The output color of each source slot. */
+  slotColors: ReadonlyMap<number, string>;
+}
+
+/** The index of each name that occurs once: exact, and without outer spaces and case. */
+function uniqueNameIndexes(names: readonly string[]): [exact: Map<string, number>, normalized: Map<string, number>] {
+  const unique = (values: readonly string[]): Map<string, number> => {
+    const counts = new Map<string, number>();
+    for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+    return new Map(values.flatMap((value, index): [string, number][] => (counts.get(value) === 1 ? [[value, index]] : [])));
+  };
+  const normalized = unique(names.map((name) => pyCasefold(pyStrip(name))));
+  normalized.delete("");
+  return [unique(names), normalized];
+}
+
+function printableArea(layout: ProjectLayout): number[][] {
+  return ((pyGet(layout, "printable_area") ?? []) as unknown[][]).map((point) => point.map(toNumber));
+}
+
+/** `tuple(bytes.fromhex(color.lstrip("#"))[:3])`. */
+function previewColor(color: string): [number, number, number] {
+  const [red, green, blue] = bytesFromHex(color.replace(/^#+/, ""));
+  if (blue === undefined) throw new PyTypeError(`Preview color ${pyRepr(color)} has fewer than 3 channels`);
+  return [red!, green!, blue];
+}
+
+/** The row-vector affine transform that applies `first` and then `second`. */
+function combineTransforms(first: Vector, second: Vector): number[] {
+  return Array.from({ length: 12 }, (_, position) => {
+    const [row, axis] = [Math.floor(position / 3) * 3, position % 3];
+    return first[row]! * second[axis]! + first[row + 1]! * second[axis + 3]! + first[row + 2]! * second[axis + 6]! +
+      (row === 9 ? second[axis + 9]! : 0);
+  });
 }
 
 /** Queued source assemblies and the matching Fat Cat model descriptions. */
@@ -1018,6 +1195,8 @@ export interface MergedWriteOptions {
   storagePath?: string;
   /** `uuid.uuid4`, replaceable for reproducible tests. */
   uuid4?: () => string;
+  /** The day in the package metadata; the default is today. */
+  metadataDate?: string | null;
 }
 
 export interface PuzzleWriteOptions {
@@ -1034,8 +1213,14 @@ export interface PuzzleWriteOptions {
   /** Ordered full palette for sparse sources. */
   sourceMaterials?: readonly SourceMaterial[] | null;
   externalSpoolMaterial?: string | null;
+  /**
+   * Lay the pieces out with print clearance, on several native plates if needed, and keep `buildTransforms`
+   * for the assembly view. Throws `PuzzleLayoutError` if the pieces do not fit. Default: false.
+   */
+  separatePrintPositions?: boolean;
   storagePath?: string;
   uuid4?: () => string;
+  metadataDate?: string | null;
 }
 
 interface DocumentOptions {
@@ -1046,11 +1231,14 @@ interface DocumentOptions {
   deviceProfileId: string | null;
   buildPlateId: string | null;
   buildTransforms: readonly Vector[] | null;
+  /** The placement in the assembly view. Set only if the pieces have separate print positions. */
+  assemblyTransforms: readonly Vector[] | null;
   resourceOverrides: ReadonlyMap<string, Uint8Array> | null;
   sourceMaterials: readonly SourceMaterial[];
   externalSpoolMaterial: string | null;
   storagePath: string;
   uuid4: () => string;
+  metadataDate: string | null;
 }
 
 const randomUuid = (): string => crypto.randomUUID();
@@ -1109,11 +1297,13 @@ export class MergedSlicer3MFWriter {
         enableWipeTowerAutoPlacement: options.enableWipeTowerAutoPlacement ?? true,
         metadataTarget, printerId, nozzleSize, deviceProfileId, buildPlateId,
         buildTransforms: null,
+        assemblyTransforms: null,
         resourceOverrides: null,
         sourceMaterials: [],
         externalSpoolMaterial: options.externalSpoolMaterial ?? null,
         storagePath: options.storagePath ?? newTempPath(".3mf"),
         uuid4: options.uuid4 ?? randomUuid,
+        metadataDate: options.metadataDate ?? null,
       });
     } catch (error) {
       if (!(error instanceof OSError || error instanceof ParseError)) throw error;
@@ -1135,16 +1325,28 @@ export class MergedSlicer3MFWriter {
       validateSlots(item.slots);
       assemblies.push(await parseSourceAssembly(index, item, options.metadataTarget));
     }
+    let { buildTransforms } = options;
+    let assemblyTransforms: Vector[] | null = null;
+    if (options.separatePrintPositions) {
+      assemblyTransforms = items.map((item, index) =>
+        this.sourceBuildTransform(item, assemblies[index]!, buildTransforms[index]!));
+      // Keep the grid order and reserve clearance around the actual printed bounds, including
+      // tabs. The tower solver positions this whole group.
+      buildTransforms = spacePuzzlePieces(items, assemblies, buildTransforms);
+    }
     const overview = options.overviewPngBytes;
     return this.writeFatcatOpc(items, assemblies, outputPath, {
       ...options,
-      resourceOverrides: overview === null ? null : new Map(
-        ["plate_main", "plate_no_light", "top_preview", "pick_preview"].map((role) => [role, overview]),
-      ),
+      buildTransforms,
+      assemblyTransforms,
+      resourceOverrides: overview === null ? null : new Map([
+        ["plate_main", overview], ["plate_no_light", overview],
+      ]),
       sourceMaterials: options.sourceMaterials ?? [],
       externalSpoolMaterial: options.externalSpoolMaterial ?? null,
       storagePath: options.storagePath ?? newTempPath(".3mf"),
       uuid4: options.uuid4 ?? randomUuid,
+      metadataDate: options.metadataDate ?? null,
     });
   }
 
@@ -1160,7 +1362,11 @@ export class MergedSlicer3MFWriter {
         builder.enableProduction();
         builder.setProductionBuildUuid(uuid4());
       }
-      const geometry = await this.queueMergedGeometry(builder, assemblies, project, sourceMaterials, uuid4);
+      const renderer = this.createPlatePreviewRenderer(metadataTarget, project.layout);
+      const plateRenderers = project.plateOrigins.map(() => new PlatePreviewRenderer(printableArea(project.layout)));
+      const geometry = await this.queueMergedGeometry(
+        builder, assemblies, project, sourceMaterials, uuid4, renderer, plateRenderers,
+      );
       const request = this.buildMergedMetadataRequest(
         metadataTarget, assemblies, outputPath, project, geometry, options.enableWipeTowerAutoPlacement,
       );
@@ -1171,9 +1377,25 @@ export class MergedSlicer3MFWriter {
           { slicerId: metadataTarget.slicerId, machineUid: metadataTarget.machineUid },
         );
       }
-      const resources = await this.buildResourceBytes(metadataTarget, options.resourceOverrides);
+      const resources = await this.buildResourceBytes(metadataTarget, options.resourceOverrides, renderer);
       request["resource_roles"] = [...resources.keys()];
+      applyP3cHotendMapping(request, project.settings);
       const metadata = composeModelMetadata(project.settings, request);
+      completeNativeMetadata(metadata, request, Object.fromEntries(resources), {
+        outputPath, metadataDate: options.metadataDate,
+      });
+      if (options.assemblyTransforms !== null) {
+        this.applyAssemblyTransforms(metadata, geometry, options.assemblyTransforms);
+      }
+      if (plateRenderers.length > 0) {
+        const previews: Map<string, Uint8Array>[] = [];
+        for (const plate of plateRenderers) previews.push(await this.buildResourceBytes(metadataTarget, null, plate));
+        separatePlateMetadata(metadata, previews, resources);
+      }
+      const coatingPayloads = assemblies.flatMap(({ metadataParts }) =>
+        metadataParts.get(COATING_ALIGNMENT_METADATA_PATH) ?? []);
+      const mergedCoatingPayload = mergeCoatingAlignmentMetadataPayloads(coatingPayloads);
+      if (mergedCoatingPayload !== null) attachCoatingAlignmentMetadataPart(metadata, mergedCoatingPayload);
       applyRootModelMetadata(builder, pyGetItem(metadata, "root_model"));
       applyMetadataComponents(builder, metadata, resources);
       this.addBuildItems(builder, metadata, geometry, assemblies, project.coreLayout, uuid4);
@@ -1184,15 +1406,48 @@ export class MergedSlicer3MFWriter {
     }
   }
 
+  /** The renderer of the top and picking previews, or null if they are not used or the bed is unknown. */
+  private createPlatePreviewRenderer(target: MetadataTarget, layout: ProjectLayout): PlatePreviewRenderer | null {
+    if (!("top_preview" in metadataResourceSpecs(target.slicerId))) return null;
+    try {
+      return new PlatePreviewRenderer(printableArea(layout));
+    } catch (error) {
+      // Preserve export without inventing a bed for picking coordinates.
+      if (error instanceof ValueError || error instanceof PyTypeError) return null;
+      throw error;
+    }
+  }
+
+  /** Keep the original artwork coordinates in the slicer's assembly view. Changes `metadata`. */
+  private applyAssemblyTransforms(
+    metadata: ModelComposition, geometry: MergedGeometry, transforms: readonly Vector[],
+  ): void {
+    const byId = new Map(transforms.map((transform, index) => [
+      pyStr(geometry.assemblyIds.get(index + 1)), transform,
+    ]));
+    const text = (values: Vector): string => values.map((value) => formatGeneral(value, 17)).join(" ");
+    for (const part of (metadata as JsonObject)["parts"] as JsonObject[]) {
+      if (part["role"] !== "model_settings") continue;
+      const root = parseXml(part["content"]);
+      for (const entry of root.findAll("assemble").flatMap((assemble) => assemble.findAll("assemble_item"))) {
+        const transform = byId.get(entry.get("object_id") ?? "");
+        if (transform === undefined) throw new KeyError(entry.get("object_id") ?? "object_id");
+        entry.attrib.set("transform", text(transform));
+        entry.attrib.set("offset", text(transform.slice(9, 12)));
+      }
+      part["content"] = xmlDocument(root);
+    }
+  }
+
   /** Compose the actual source projects and their material selections once. */
   private composeProject(
     items: readonly MergedItem[], assemblies: readonly SourceAssembly[],
     metadataTarget: MetadataTarget, sourceMaterials: readonly SourceMaterial[],
   ): ProjectComposition {
+    const projects = mergeSourceLayerLimits(assemblies, metadataTarget.slicerId);
     const request = buildMergedProjectSettingsRequest({
       target: metadataTarget,
-      sources: assemblies.map((assembly, index) =>
-        [String(index), assembly.projectSettings, items[index]!.slots] as const),
+      sources: projects.map((project, index) => [String(index), project, items[index]!.slots] as const),
       sourceMetadata: Object.fromEntries(
         assemblies.map((assembly, index) => [String(index), assembly.sourceMetadata]),
       ),
@@ -1204,7 +1459,7 @@ export class MergedSlicer3MFWriter {
         nozzle_uid: metadataTarget.nozzleUid,
       });
     }
-    return composeProjectSettings(assemblies[0]!.projectSettings, request);
+    return composeProjectSettings(projects[0]!, request);
   }
 
   /** Resolve hardware and apply one layout to the composed source project. */
@@ -1212,37 +1467,44 @@ export class MergedSlicer3MFWriter {
     initialItems: readonly MergedItem[], assemblies: readonly SourceAssembly[], options: DocumentOptions,
   ): MergedExportProject {
     const { metadataTarget, enableWipeTowerAutoPlacement } = options;
+    const separatePrintPositions = options.assemblyTransforms !== null;
+    // The merged process requests a prime tower even with automatic placement off.
+    if (!separatePrintPositions) checkSharedPlateLayerRanges(assemblies);
     const composition = this.composeProject(initialItems, assemblies, metadataTarget, options.sourceMaterials);
     let settings = pyJsonLoads(pyGetItem(composition, "project_settings_json")) as JsonObject;
     const slicer = normalizeSlicerSoftwareId(metadataTarget.slicerId);
+    disableBambuMixedColorSublayer(settings, slicer);
+    completeAnycubicPurgeVolumes(settings, slicer);
     const layoutSettings: JsonObject = { ...DEFAULT_EXPORT_SETTINGS, ...settings };
     if (options.buildTransforms !== null && slicer === "OrcaSlicer" && !("prime_volume" in layoutSettings)) {
       // Orca's native default matters for the assembled tower footprint.
       layoutSettings["prime_volume"] = "45";
     }
     let layout = readProjectLayout(layoutSettings, { slicerId: slicer });
-    if (options.buildTransforms !== null) {
-      const minimumOf = (value: JsonObject): number | null => {
-        const minimum: unknown = pyGetItem(value, "min_layer_height");
-        return minimum === null ? null : toNumber(minimum);
-      };
-      const pieceMinimum = (piece: SourceAssembly): number | null =>
-        minimumOf(pyGetItem(piece.sourceMetadata, "layout"));
-      let finestPiece = assemblies[0]!;
-      for (const piece of assemblies) {
-        if ((pieceMinimum(piece) || Infinity) < (pieceMinimum(finestPiece) || Infinity)) finestPiece = piece;
-      }
-      const finestMinimum = pieceMinimum(finestPiece);
-      if (
-        finestMinimum !== null && 0 < finestMinimum && finestMinimum < (minimumOf(layout) || Infinity) &&
-        "min_layer_height" in finestPiece.projectSettings
-      ) {
-        // Keep the native value shape (one setting per nozzle in Bambu/Orca).
-        const nativeMinimum: unknown = finestPiece.projectSettings["min_layer_height"];
-        settings["min_layer_height"] = nativeMinimum;
-        layoutSettings["min_layer_height"] = nativeMinimum;
-        layout = readProjectLayout(layoutSettings, { slicerId: slicer });
-      }
+    const minimumOf = (value: JsonObject): number | null => {
+      const minimum: unknown = pyGetItem(value, "min_layer_height");
+      return minimum === null ? null : toNumber(minimum);
+    };
+    const pieceMinimum = (piece: SourceAssembly): number | null =>
+      minimumOf(pyGetItem(piece.sourceMetadata, "layout"));
+    let finestPiece = assemblies[0]!;
+    for (const piece of assemblies) {
+      if ((pieceMinimum(piece) || Infinity) < (pieceMinimum(finestPiece) || Infinity)) finestPiece = piece;
+    }
+    const finestMinimum = pieceMinimum(finestPiece);
+    const lowerMinimum = finestMinimum !== null && 0 < finestMinimum &&
+      finestMinimum < (minimumOf(layout) || Infinity) && "min_layer_height" in finestPiece.projectSettings;
+    if (lowerMinimum) {
+      // Keep the native value shape (one setting per nozzle in Bambu/Orca).
+      const nativeMinimum: unknown = finestPiece.projectSettings["min_layer_height"];
+      settings["min_layer_height"] = nativeMinimum;
+      layoutSettings["min_layer_height"] = nativeMinimum;
+      layout = readProjectLayout(layoutSettings, { slicerId: slicer });
+    }
+    // Batch and puzzle use one machine profile for all source objects.
+    if (lowerMinimum || assemblies.some((piece) => pieceMinimum(piece) === finestMinimum &&
+      hasMachineLayerMinimum(piece.projectSettings, { slicerId: slicer }))) {
+      registerMachineLayerMinimum(settings, { slicerId: slicer });
     }
     const sourceLayout = pyGetItem(assemblies[0]!.sourceMetadata, "layout") as JsonObject;
     const sourceNozzle = selectNozzle(options.nozzleSize, sourceLayout);
@@ -1254,18 +1516,43 @@ export class MergedSlicer3MFWriter {
       deviceProfileId: pyStrip(options.deviceProfileId || "") || null,
       buildPlateId: pyStrip(options.buildPlateId || "") || null,
     });
-    const [placement, translation] = resolveMergedWipeTowerPlacement(initialItems, assemblies, layout, {
-      enableWipeTowerAutoPlacement, printerId, slicer, nozzleSize, buildTransforms: options.buildTransforms,
-    });
-    const [items, buildTransforms] = this.translateSources(initialItems, options.buildTransforms, translation);
+    const solve = (transforms: readonly Vector[] | null): ReturnType<typeof resolveMergedWipeTowerPlacement> =>
+      resolveMergedWipeTowerPlacement(initialItems, assemblies, layout, {
+        enableWipeTowerAutoPlacement: enableWipeTowerAutoPlacement || separatePrintPositions,
+        printerId, slicer, nozzleSize, buildTransforms: transforms,
+        fixedTower: separatePrintPositions && !enableWipeTowerAutoPlacement,
+      });
+    let items = initialItems;
+    let { buildTransforms } = options;
+    let placement: WipeTowerPlacementResult | null;
+    let plateOrigins: MergedExportProject["plateOrigins"] = [];
+    if (separatePrintPositions) {
+      ({ transforms: buildTransforms, placement, plateOrigins } = checkedPuzzleLayout(
+        assemblies, buildTransforms!, layout, printerId, slicer, solve,
+      ));
+      // The puzzle layout fits on a single shared plate.
+      if (plateOrigins.length === 0) checkSharedPlateLayerRanges(assemblies);
+    } else {
+      const [groupPlacement, translation] = solve(buildTransforms);
+      placement = groupPlacement;
+      [items, buildTransforms] = this.translateSources(items, buildTransforms, translation);
+    }
     const towerChanges = enableWipeTowerAutoPlacement ? buildWipeTowerPatchSettings(placement) : {};
     if (Object.keys(towerChanges).length > 0) {
-      settings = patchWipeTower(settings, towerChanges, pyGetItem(composition, "wipe_tower_dialect"));
+      settings = patchWipeTower(settings, towerChanges, pyGetItem(composition, "wipe_tower_dialect"), {
+        slicerId: slicer,
+      });
+    }
+    if (plateOrigins.length > 0) {
+      // Both native dialects store one local tower origin per physical plate.
+      for (const key of ["wipe_tower_x", "wipe_tower_y"]) {
+        settings[key] = plateOrigins.map(() => pyGetItem(settings, key)[0]);
+      }
     }
     const mappings = pyGetItem(composition, "source_slot_mappings") as
       NonNullable<ProjectComposition["source_slot_mappings"]>;
     return {
-      settings, composition, layout, items, buildTransforms, placement, printerId, slicer,
+      settings, composition, layout, items, buildTransforms, placement, printerId, slicer, plateOrigins,
       sourceSlotMappings: new Map(mappings.map((mapping) => [
         mapping.source_id,
         new Map(mapping.slots.map((slot) => [slot.source_slot_index, slot.output_slot_index])),
@@ -1294,17 +1581,33 @@ export class MergedSlicer3MFWriter {
   private async queueMergedGeometry(
     builder: DocumentBuilder, assemblies: readonly SourceAssembly[], project: MergedExportProject,
     sourceMaterials: readonly SourceMaterial[], uuid4: () => string,
+    renderer: PlatePreviewRenderer | null, plateRenderers: readonly PlatePreviewRenderer[],
   ): Promise<MergedGeometry> {
-    const materialMappings = this.queueMaterialGroups(builder, assemblies, sourceMaterials);
+    const materialMappings = this.queueMaterialGroups(
+      builder, assemblies, sourceMaterials, project.sourceSlotMappings,
+    );
     const geometry: MergedGeometry = { models: [], summaryObjects: [], assemblyIds: new Map() };
-    const outputSlotCount = project.composition.merged_slots!.length;
+    const mergedSlots = project.composition.merged_slots!;
     for (const [index, assembly] of assemblies.entries()) {
       const modelIndex = index + 1;
       const item = project.items[index]!;
+      const slotMapping = project.sourceSlotMappings.get(String(index))!;
+      const buildTransform = this.sourceBuildTransform(item, assembly, project.buildTransforms?.[index] ?? null);
+      const [originX, originY] = project.plateOrigins[index] ?? [0, 0];
+      const previewTransform = [...buildTransform];
+      previewTransform[9]! -= originX;
+      previewTransform[10]! -= originY;
       const [meshIds, faceCount] = await this.queueSourceMeshes(
         builder, item, assembly, materialMappings[index]!, project.coreLayout, uuid4,
+        {
+          renderer: plateRenderers[index] ?? renderer,
+          transform: previewTransform,
+          identifyId: modelIndex,
+          slotColors: new Map(Array.from(slotMapping, ([source, target]) => [
+            source, pyStr(mergedSlots[target]!.preview_color),
+          ])),
+        },
       );
-      const buildTransform = this.sourceBuildTransform(item, assembly, project.buildTransforms?.[index] ?? null);
       const name = item.sourceFilename || `object_${modelIndex}`;
       const groupId = project.coreLayout
         ? builder.addComponentObject(name, meshIds.map((objectId, meshIndex) => ({
@@ -1314,7 +1617,7 @@ export class MergedSlicer3MFWriter {
       geometry.assemblyIds.set(modelIndex, groupId);
       geometry.models.push(this.buildSourceModelInput(
         item, assembly, modelIndex, groupId, meshIds, faceCount, buildTransform,
-        project.sourceSlotMappings.get(String(index))!, outputSlotCount,
+        slotMapping, mergedSlots.length,
       ));
       geometry.summaryObjects.push({
         model_index: modelIndex, name, bbox: transformedAssemblyBbox(assembly, buildTransform),
@@ -1326,18 +1629,20 @@ export class MergedSlicer3MFWriter {
   /** Map each source base-material group onto the selected output palette. */
   private queueMaterialGroups(
     builder: DocumentBuilder, assemblies: readonly SourceAssembly[], sourceMaterials: readonly SourceMaterial[],
+    sourceSlotMappings: ReadonlyMap<string, ReadonlyMap<number, number>>,
   ): BaseMaterialMapping[] {
-    let globalGroup: number | null = null;
-    const paletteIndex = new Map<string, number>();
-    if (sourceMaterials.length > 0) {
-      sourceMaterials.forEach((material, index) => paletteIndex.set(pyStr(pyGetItem(material, "name")), index));
-      globalGroup = builder.addBaseMaterialGroup(sourceMaterials.map((material) => ({
-        name: pyStr(pyGetItem(material, "name")), color: colorFromHex(pyStr(pyGetItem(material, "colour"))),
-      })));
-    }
-    return assemblies.map((assembly) => {
+    const paletteNames = sourceMaterials.map((material) => pyStr(pyGetItem(material, "name")));
+    const [exactPalette, normalizedPalette] = uniqueNameIndexes(paletteNames);
+    const globalGroup = sourceMaterials.length === 0 ? null : builder.addBaseMaterialGroup(
+      sourceMaterials.map((material, index) => ({
+        name: paletteNames[index]!, color: colorFromHex(pyStr(pyGetItem(material, "colour"))),
+      })),
+    );
+    return assemblies.map((assembly, assemblyIndex) => {
       const idsBySource = new Map<string, number>();
       const indexesBySource = new Map<string, Map<number, number>>();
+      const namesBySource = new Map<string, readonly string[]>();
+      const explicitSlots = sourceSlotMappings.get(String(assemblyIndex));
       for (const group of assembly.baseMaterialGroups) {
         const sourceId = group.get("id");
         const materials = group.findAll(core("base")).map((material) => ({
@@ -1346,21 +1651,38 @@ export class MergedSlicer3MFWriter {
         const targetId = globalGroup ?? builder.addBaseMaterialGroup(materials);
         if (sourceId === undefined) continue;
         idsBySource.set(sourceId, targetId);
-        if (globalGroup !== null) {
-          indexesBySource.set(sourceId, new Map(materials.flatMap(({ name }, index): [number, number][] => {
-            const mapped = paletteIndex.get(name);
-            return mapped === undefined ? [] : [[index, mapped]];
-          })));
-        }
+        const names = materials.map(({ name }) => name);
+        namesBySource.set(sourceId, names);
+        if (globalGroup === null) continue;
+        const [exactSource, normalizedSource] = uniqueNameIndexes(names);
+        const resolved = new Map<number, number>();
+        names.forEach((name, index) => {
+          let target: number | undefined;
+          if (explicitSlots?.has(index)) {
+            target = explicitSlots.get(index)!;
+            if (!Number.isInteger(target) || target < 0 || target >= paletteNames.length) {
+              throw new MergedWriteError(
+                `Invalid source slot mapping for base material (group_id=${pyRepr(sourceId)}, index=${index}, ` +
+                  `name=${pyRepr(name)}, target=${pyRepr(target)}, palette_size=${paletteNames.length})`,
+              );
+            }
+          } else {
+            if (exactSource.has(name)) target = exactPalette.get(name);
+            const normalized = pyCasefold(pyStrip(name));
+            if (target === undefined && normalizedSource.has(normalized)) target = normalizedPalette.get(normalized);
+          }
+          if (target !== undefined) resolved.set(index, target);
+        });
+        indexesBySource.set(sourceId, resolved);
       }
-      return new BaseMaterialMapping(idsBySource, globalGroup !== null ? indexesBySource : null);
+      return new BaseMaterialMapping(idsBySource, globalGroup === null ? null : indexesBySource, namesBySource);
     });
   }
 
   /** Preserve one source's meshes, material properties and component identity. */
   private async queueSourceMeshes(
     builder: DocumentBuilder, item: MergedItem, assembly: SourceAssembly,
-    materials: BaseMaterialMapping, coreLayout: boolean, uuid4: () => string,
+    materials: BaseMaterialMapping, coreLayout: boolean, uuid4: () => string, preview: SourcePreview,
   ): Promise<[meshIds: number[], faceCount: number]> {
     const meshIds: number[] = new Array<number>(assembly.meshes.length).fill(0);
     let faceCount = 0;
@@ -1369,6 +1691,13 @@ export class MergedSlicer3MFWriter {
       faceCount += faces.length / 3;
       const sourcePid = object.attributes.get("pid");
       const sourcePindex = object.attributes.get("pindex");
+      if (preview.renderer !== null) {
+        const component = parseTransformMatrix(assembly.componentTransforms[index]!);
+        const colorHex = preview.slotColors.get(Number(pyInt(sourcePindex || "0"))) ?? "#808080";
+        preview.renderer.addMesh(
+          vertices, faces, previewColor(colorHex), preview.identifyId, combineTransforms(component, preview.transform),
+        );
+      }
       const pid = mapBaseMaterialId(sourcePid, materials.groupIds);
       let defaultIndex: number | null = null;
       const triangleProperties = object.triangleProperties((ownPid, values) => {
@@ -1461,7 +1790,7 @@ export class MergedSlicer3MFWriter {
       transform: buildTransform.map(pyFloat),
       offset_mm: buildTransform.slice(9, 12).map(pyFloat),
     });
-    const layerRanges = assembly.metadataParts.get("Metadata/layer_config_ranges.xml");
+    const layerRanges = assembly.metadataParts.get(LAYER_RANGES_PATH);
     if (layerRanges !== undefined) request["source_layer_config_ranges_xml"] = decodeUtf8(layerRanges);
     return request;
   }
@@ -1504,8 +1833,19 @@ export class MergedSlicer3MFWriter {
   /** Build previews of the final geometry. Source previews show their old layout, even for one input. */
   private async buildResourceBytes(
     metadataTarget: MetadataTarget, overrides: ReadonlyMap<string, Uint8Array> | null,
+    renderer: PlatePreviewRenderer | null,
   ): Promise<Map<string, Uint8Array>> {
-    const resources = new Map(overrides ?? []);
+    const resources = new Map<string, Uint8Array>();
+    if (renderer !== null) {
+      const [top, pick] = renderer.pngBytes();
+      resources.set("plate_main", top).set("plate_no_light", top).set("top_preview", top).set("pick_preview", pick);
+    } else if ("top_preview" in metadataResourceSpecs(metadataTarget.slicerId)) {
+      const cover = await new CoverThumbnailBuilder().build(null);
+      const empty = buildEmptyPlatePreview();
+      resources.set("plate_main", cover.plateMain).set("plate_no_light", cover.plateNoLight)
+        .set("top_preview", empty).set("pick_preview", empty);
+    }
+    for (const [role, data] of overrides ?? []) resources.set(role, data);
     const plateMain = resources.get("plate_main");
     if (plateMain !== undefined) {
       const cover = await new CoverThumbnailBuilder().build(plateMain);

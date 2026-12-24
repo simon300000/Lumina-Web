@@ -2046,7 +2046,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -2054,7 +2054,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -2183,7 +2183,8 @@
        }
       ]
      ]
-    }
+    },
+    "flat_tile_layers": null
    }
   },
   {
@@ -4225,7 +4226,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -4233,7 +4234,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -4362,7 +4363,8 @@
        }
       ]
      ]
-    }
+    },
+    "flat_tile_layers": null
    }
   },
   {
@@ -6405,7 +6407,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -6413,7 +6415,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -6542,7 +6544,8 @@
        }
       ]
      ]
-    }
+    },
+    "flat_tile_layers": null
    }
   },
   {
@@ -8582,7 +8585,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -8590,7 +8593,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -8719,7 +8722,8 @@
        }
       ]
      ]
-    }
+    },
+    "flat_tile_layers": null
    }
   },
   {
@@ -10770,7 +10774,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -10778,7 +10782,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -10907,7 +10911,8 @@
        }
       ]
      ]
-    }
+    },
+    "flat_tile_layers": null
    }
   },
   {
@@ -12954,7 +12959,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -12962,7 +12967,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -13091,7 +13096,8 @@
        }
       ]
      ]
-    }
+    },
+    "flat_tile_layers": null
    }
   },
   {
@@ -15152,7 +15158,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -15160,7 +15166,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -15289,7 +15295,8 @@
        }
       ]
      ]
-    }
+    },
+    "flat_tile_layers": null
    }
   },
   {
@@ -17338,7 +17345,7 @@
       ],
       [
        "native_version",
-       "0.3.5"
+       "0.3.6"
       ],
       [
        "native_schema_version",
@@ -17346,7 +17353,7 @@
       ],
       [
        "native_build_identity",
-       "4453cbebed8e8a4bf2d3896b780a19ba0888890a744b170f4a80473485c86855"
+       "5c5ccf14fe175506950aa9250814c255138bfd3cc2fb7e3944c32613f8068bc9"
       ],
       [
        "native_extension_path",
@@ -17475,7 +17482,8 @@
        }
       ]
      ]
-    }
+    },
+    "flat_tile_layers": null
    }
   }
  ]

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/wipe_tower_placement.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/wipe_tower_placement.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import { ValueError } from "../engine/errors.ts";
@@ -540,6 +540,7 @@ function polygonBounds(polygon: Polygon2D): Rect | null {
 }
 
 function pointOnSegment([px, py]: Point2D, [ax, ay]: Point2D, [bx, by]: Point2D): boolean {
+  if (ax === bx && ay === by) return Math.abs(px - ax) <= EPSILON && Math.abs(py - ay) <= EPSILON;
   const cross = (px - ax) * (by - ay) - (py - ay) * (bx - ax);
   if (Math.abs(cross) > EPSILON) return false;
   const dot = (px - ax) * (bx - ax) + (py - ay) * (by - ay);
@@ -584,9 +585,11 @@ function segmentsCross(a: Point2D, b: Point2D, c: Point2D, d: Point2D): boolean 
   );
 }
 
-/** Closed edges of a polygon, in vertex order. */
+/** Closed edges of a polygon, in vertex order, without zero-length edges (a closed ring repeats a point). */
 function polygonEdges(polygon: Polygon2D): [Point2D, Point2D][] {
-  return polygon.map((point, index) => [point, polygon[(index + 1) % polygon.length]!]);
+  return polygon
+    .map((point, index): [Point2D, Point2D] => [point, polygon[(index + 1) % polygon.length]!])
+    .filter(([start, end]) => start[0] !== end[0] || start[1] !== end[1]);
 }
 
 function rectEdges(rect: Rect): [Point2D, Point2D][] {
@@ -599,12 +602,7 @@ function rectEdges(rect: Rect): [Point2D, Point2D][] {
 }
 
 function rectInsidePolygon(rect: Rect, polygon: Polygon2D): boolean {
-  if (
-    !polygonHasArea(polygon)
-    || !rect.samplePoints().every((point) => pointInPolygon(point, polygon))
-  ) {
-    return false;
-  }
+  if (!rect.samplePoints().every((point) => pointInPolygon(point, polygon))) return false;
   // A concave printable polygon can contain all four corners while an edge
   // crosses a notch. Midpoints above catch common notches; this intersection
   // guard covers the remaining cases without rejecting shared boundaries.
@@ -624,7 +622,6 @@ function rectInsidePolygon(rect: Rect, polygon: Polygon2D): boolean {
 }
 
 function rectIntersectsPolygon(rect: Rect, polygon: Polygon2D): boolean {
-  if (!polygonHasArea(polygon)) return false;
   if (polygon.some((point) => rect.containsPoint(point))) return true;
   if (rect.samplePoints().slice(0, 4).some((point) => pointInPolygon(point, polygon))) return true;
   return rectEdges(rect).some(([rectStart, rectEnd]) =>
@@ -632,29 +629,47 @@ function rectIntersectsPolygon(rect: Rect, polygon: Polygon2D): boolean {
       segmentsCross(rectStart, rectEnd, polyStart, polyEnd)));
 }
 
-function effectiveBedBounds(request: WipeTowerPlacementRequest): Rect | null {
-  const bounds = polygonBounds(request.printableArea);
-  if (bounds === null) return null;
-  let { left, bottom, right, top } = bounds;
-  for (const polygon of request.extruderPrintableAreas) {
-    const extruderBounds = polygonBounds(polygon);
-    if (extruderBounds === null) continue;
-    left = pyMax(left, extruderBounds.left);
-    bottom = pyMax(bottom, extruderBounds.bottom);
-    right = pyMin(right, extruderBounds.right);
-    top = pyMin(top, extruderBounds.top);
-  }
-  if (right <= left || top <= bottom) return null;
-  return new Rect(left, bottom, right, top);
+interface BedGeometry {
+  bounds: Rect | null;
+  printable: readonly Polygon2D[];
+  exclusions: readonly Polygon2D[];
+  exclusionBounds: readonly Rect[];
 }
 
-function rectAllowed(rect: Rect, request: WipeTowerPlacementRequest): boolean {
-  if (!rectInsidePolygon(rect, request.printableArea)) return false;
-  for (const polygon of request.extruderPrintableAreas) {
-    if (polygon.length >= 3 && !rectInsidePolygon(rect, polygon)) return false;
+function bedGeometry(request: WipeTowerPlacementRequest): BedGeometry {
+  const printable = [
+    request.printableArea,
+    ...request.extruderPrintableAreas.filter((polygon) => polygon.length >= 3),
+  ];
+  const areas = printable.map(polygonBounds);
+  let bounds = areas[0] ?? null;
+  if (bounds !== null) {
+    let { left, bottom, right, top } = bounds;
+    for (const area of areas) {
+      if (area === null) continue;
+      left = pyMax(left, area.left);
+      bottom = pyMax(bottom, area.bottom);
+      right = pyMin(right, area.right);
+      top = pyMin(top, area.top);
+    }
+    bounds = right <= left || top <= bottom ? null : new Rect(left, bottom, right, top);
   }
-  return !request.bedExclusions.some((polygon) =>
-    polygon.length >= 3 && rectIntersectsPolygon(rect, polygon));
+  const exclusions: Polygon2D[] = [];
+  const exclusionBounds: Rect[] = [];
+  for (const polygon of request.bedExclusions) {
+    const area = polygonBounds(polygon);
+    if (area === null) continue;
+    exclusions.push(polygon);
+    exclusionBounds.push(area);
+  }
+  // A degenerate tool area forbids placement but contributes no bed bounds.
+  return { bounds, printable: areas.includes(null) ? [] : printable, exclusions, exclusionBounds };
+}
+
+function rectAllowed(rect: Rect, geometry: BedGeometry): boolean {
+  return geometry.printable.length > 0
+    && geometry.printable.every((polygon) => rectInsidePolygon(rect, polygon))
+    && !geometry.exclusions.some((polygon) => rectIntersectsPolygon(rect, polygon));
 }
 
 function rotatedTowerBounds(
@@ -701,6 +716,7 @@ function modelPositionCandidates(
   bed: Rect,
   modelMargin: number,
   towerOuter: Rect,
+  exclusionBounds: readonly Rect[],
 ): Point2D[] {
   const model = request.modelBounds;
   const minX = bed.left + modelMargin - model.left;
@@ -720,9 +736,7 @@ function modelPositionCandidates(
     towerOuter.bottom - modelMargin - model.top,
     towerOuter.top + modelMargin - model.bottom,
   ];
-  for (const polygon of request.bedExclusions) {
-    const exclusion = polygonBounds(polygon);
-    if (exclusion === null) continue;
+  for (const exclusion of exclusionBounds) {
     xValues.push(
       exclusion.left - modelMargin - model.right,
       exclusion.right + modelMargin - model.left,
@@ -782,12 +796,10 @@ function towerBoundsAtSide(
   return new Rect(left, bottom, left + footprintWidth, bottom + footprintHeight);
 }
 
-function towerAlongOffsets(request: WipeTowerPlacementRequest, options: TowerSideOptions): number[] {
+function towerAlongOffsets(exclusionBounds: readonly Rect[], options: TowerSideOptions): number[] {
   const { bed, footprintWidth, footprintHeight, margin, side } = options;
   const offsets = [0.0];
-  for (const polygon of request.bedExclusions) {
-    const exclusion = polygonBounds(polygon);
-    if (exclusion === null) continue;
+  for (const exclusion of exclusionBounds) {
     if (side === "top" || side === "bottom") {
       const centeredLeft = bed.center[0] - footprintWidth / 2.0;
       offsets.push(
@@ -853,6 +865,7 @@ export function widthCanStillWin(
 
 function buildResult(
   request: WipeTowerPlacementRequest,
+  bed: Rect | null,
   options: Pick<
     WipeTowerPlacementResultInit,
     | "towerX" | "towerY" | "towerWidth" | "towerDepth" | "towerRotation"
@@ -884,25 +897,25 @@ function buildResult(
     towerBounds,
     towerOuterBounds: towerOuter,
     warningCode: settings.requiresManualAdjustment ? WIPE_TOWER_MANUAL_WARNING_CODE : null,
-    bedBounds: effectiveBedBounds(request),
+    bedBounds: bed,
   });
 }
 
 type RectAllowance = (rect: Rect) => boolean;
 
 /**
- * Memoize `rectAllowed` for the fixed request of one solve.
+ * Memoize `rectAllowed` for the fixed bed of one solve.
  *
  * The candidate search revisits the same model and tower rectangles many
  * times, and the polygon containment test is the solver's hot path.
  */
-function createRectAllowanceCache(request: WipeTowerPlacementRequest): RectAllowance {
+function createRectAllowanceCache(geometry: BedGeometry): RectAllowance {
   const results = new Map<string, boolean>();
   return (rect) => {
     const key = `${rect.left},${rect.bottom},${rect.right},${rect.top}`;
     let allowed = results.get(key);
     if (allowed === undefined) {
-      allowed = rectAllowed(rect, request);
+      allowed = rectAllowed(rect, geometry);
       results.set(key, allowed);
     }
     return allowed;
@@ -915,7 +928,7 @@ function layoutIsSafe(
   isRectAllowed: RectAllowance,
 ): boolean {
   const edgeClearance = pyMax(0.0, request.edgeClearance);
-  const bed = effectiveBedBounds(request);
+  const bed = result.bedBounds;
   const previewGuardMargin = pyMax(0.0, request.towerPreviewXGuardMargin);
   const collisionExpansion = pyMax(0.0, request.modelTowerClearance - 2.0 * edgeClearance);
   const modelBedBounds = request.reserveModelBrimAtBedEdge
@@ -948,8 +961,11 @@ function layoutIsSafe(
  * model, and never scales it or disables the tower. Without a safe solution it
  * returns an exportable best-effort layout marked for manual adjustment.
  */
-function solveTowerBodyPlacement(request: WipeTowerPlacementRequest): WipeTowerPlacementResult {
-  const bed = effectiveBedBounds(request);
+function solveTowerBodyPlacement(
+  request: WipeTowerPlacementRequest,
+  geometry: BedGeometry,
+): WipeTowerPlacementResult {
+  const bed = geometry.bounds;
   const edgeClearance = pyMax(0.0, request.edgeClearance);
   const originalDepth = estimateRequestTowerDepth(request, request.towerWidth);
 
@@ -961,7 +977,7 @@ function solveTowerBodyPlacement(request: WipeTowerPlacementRequest): WipeTowerP
     ];
   }
 
-  const original = buildResult(request, {
+  const original = buildResult(request, bed, {
     translation: centeredTranslation,
     towerX: request.towerX,
     towerY: request.towerY,
@@ -972,7 +988,7 @@ function solveTowerBodyPlacement(request: WipeTowerPlacementRequest): WipeTowerP
     requiresManualAdjustment: false,
     reason: "template_layout_safe",
   });
-  const isRectAllowed = createRectAllowanceCache(request);
+  const isRectAllowed = createRectAllowanceCache(geometry);
   const originalIsSafe = bed !== null && layoutIsSafe(original, request, isRectAllowed);
 
   if (
@@ -984,7 +1000,7 @@ function solveTowerBodyPlacement(request: WipeTowerPlacementRequest): WipeTowerP
         : original.modelBounds.expanded(edgeClearance),
     )
   ) {
-    return buildResult(request, {
+    return buildResult(request, bed, {
       translation: [0.0, 0.0],
       towerX: original.towerX,
       towerY: original.towerY,
@@ -1010,7 +1026,7 @@ function solveTowerBodyPlacement(request: WipeTowerPlacementRequest): WipeTowerP
       maximumPreviewGuardedX,
     );
     if (Math.abs(adjustedPreviewGuardedX - original.towerX) > EPSILON) {
-      const guardedOriginal = buildResult(request, {
+      const guardedOriginal = buildResult(request, bed, {
         translation: centeredTranslation,
         towerX: adjustedPreviewGuardedX,
         towerY: original.towerY,
@@ -1090,7 +1106,7 @@ function solveTowerBodyPlacement(request: WipeTowerPlacementRequest): WipeTowerP
               continue;
             }
             const sideOptions = { bed, footprintWidth, footprintHeight, margin, side };
-            const offsets = towerAlongOffsets(request, sideOptions);
+            const offsets = towerAlongOffsets(geometry.exclusionBounds, sideOptions);
             for (const [offsetIndex, offset] of offsets.entries()) {
               const footprint = towerBoundsAtSide({
                 ...sideOptions,
@@ -1119,7 +1135,7 @@ function solveTowerBodyPlacement(request: WipeTowerPlacementRequest): WipeTowerP
                 requiresManualAdjustment: false,
                 reason: positionReason,
               };
-              const placeholder = buildResult(request, { ...tower, translation: centeredTranslation });
+              const placeholder = buildResult(request, bed, { ...tower, translation: centeredTranslation });
               firstFallback ??= placeholder;
               if (!isRectAllowed(placeholder.towerOuterBounds)) continue;
               const collisionTowerOuter = placeholder.towerOuterBounds.expanded(
@@ -1127,9 +1143,9 @@ function solveTowerBodyPlacement(request: WipeTowerPlacementRequest): WipeTowerP
               );
               const translations: Point2D[] = request.modelTranslationLocked
                 ? [[0.0, 0.0]]
-                : modelPositionCandidates(request, bed, modelMargin, collisionTowerOuter);
+                : modelPositionCandidates(request, bed, modelMargin, collisionTowerOuter, geometry.exclusionBounds);
               for (const translation of translations) {
-                const candidate = buildResult(request, { ...tower, translation });
+                const candidate = buildResult(request, bed, { ...tower, translation });
                 if (!layoutIsSafe(candidate, request, isRectAllowed)) continue;
                 safeCandidates.push({
                   result: candidate,
@@ -1184,7 +1200,7 @@ function solveTowerBodyPlacement(request: WipeTowerPlacementRequest): WipeTowerP
   if (originalIsSafe) return original;
 
   const fallback: WipeTowerPlacementResult = firstFallback ?? original;
-  return buildResult(request, {
+  return buildResult(request, bed, {
     translation: fallback.modelTranslation,
     towerX: fallback.towerX,
     towerY: fallback.towerY,
@@ -1197,8 +1213,11 @@ function solveTowerBodyPlacement(request: WipeTowerPlacementRequest): WipeTowerP
   });
 }
 
-function solveSupportedTowerShapes(request: WipeTowerPlacementRequest): WipeTowerPlacementResult {
-  const current = solveTowerBodyPlacement(request);
+function solveSupportedTowerShapes(
+  request: WipeTowerPlacementRequest,
+  geometry: BedGeometry,
+): WipeTowerPlacementResult {
+  const current = solveTowerBodyPlacement(request, geometry);
   if (
     !current.requiresManualAdjustment
     || !request.towerSquareRibBody
@@ -1211,12 +1230,45 @@ function solveSupportedTowerShapes(request: WipeTowerPlacementRequest): WipeTowe
     ...request,
     towerSquareRibBody: false,
     towerRibWidth: 0.0,
-  });
+  }, geometry);
   if (rectangular.requiresManualAdjustment) return current;
   return rectangular.replace({
     towerWallType: "rectangle",
     reason: `${rectangular.reason}_rectangle`,
   });
+}
+
+/** Fit an unlocked group while retaining the native tower's width, rotation and origin. */
+export function placeModelAroundFixedTower(request: WipeTowerPlacementRequest): WipeTowerPlacementResult {
+  const geometry = bedGeometry(request);
+  const bed = geometry.bounds;
+  const original = buildResult(request, bed, {
+    translation: [0.0, 0.0],
+    towerX: request.towerX,
+    towerY: request.towerY,
+    towerWidth: request.towerWidth,
+    towerDepth: estimateRequestTowerDepth(request, request.towerWidth),
+    towerRotation: request.towerRotation,
+    adapted: false,
+    requiresManualAdjustment: false,
+    reason: "template_layout_safe",
+  });
+  if (bed !== null) {
+    const isRectAllowed = createRectAllowanceCache(geometry);
+    const modelMargin = request.modelBrim + request.edgeClearance;
+    for (const [dx, dy] of modelPositionCandidates(
+      request, bed, modelMargin, original.towerOuterBounds, geometry.exclusionBounds,
+    )) {
+      const candidate = original.replace({
+        modelTranslation: [dx, dy],
+        modelBounds: original.modelBounds.translated(dx, dy),
+        modelOuterBounds: original.modelOuterBounds.translated(dx, dy),
+      });
+      if (layoutIsSafe(candidate, request, isRectAllowed)) return candidate;
+    }
+  }
+  // As upstream: the warning code stays empty, unlike in solveWipeTowerPlacement.
+  return original.replace({ requiresManualAdjustment: true, reason: "no_safe_layout_with_fixed_tower" });
 }
 
 /**
@@ -1230,14 +1282,15 @@ function solveSupportedTowerShapes(request: WipeTowerPlacementRequest): WipeTowe
 export function solveWipeTowerPlacement(
   request: WipeTowerPlacementRequest,
 ): WipeTowerPlacementResult {
-  const current = solveSupportedTowerShapes(request);
+  const geometry = bedGeometry(request);
+  const current = solveSupportedTowerShapes(request, geometry);
   if (!current.requiresManualAdjustment) return current;
   if (request.modelBrim > 0 && request.reserveModelBrimAtBedEdge) {
     // Auto brim is determined by native slicing, not by a full rectangular
     // offset of the model. Keep that offset for model/tower separation, but
     // do not discard a body-safe layout solely for a possible brim at the
     // bed edge. Explicit brims also retain a warning until native review.
-    const bodyLayout = solveSupportedTowerShapes({ ...request, reserveModelBrimAtBedEdge: false });
+    const bodyLayout = solveSupportedTowerShapes({ ...request, reserveModelBrimAtBedEdge: false }, geometry);
     if (!bodyLayout.requiresManualAdjustment) {
       return bodyLayout.replace({
         modelBrimRequiresReview: true,

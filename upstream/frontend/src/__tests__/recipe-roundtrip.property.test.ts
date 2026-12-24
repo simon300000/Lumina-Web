@@ -59,6 +59,7 @@ describe("recipe round-trip properties", () => {
         maxLength: 3,
       }),
       color_layers: fc.option(fc.integer({ min: 1, max: 12 }), { nil: null }),
+      face_orientation: fc.constantFrom("down" as const, "up" as const),
       layer_height_mm: fc.option(fc.constantFrom(0.04, 0.06, 0.08, 0.12), { nil: null }),
       model_enable: fc.boolean(),
       model_only: fc.boolean(),
@@ -88,6 +89,7 @@ describe("recipe round-trip properties", () => {
       loop_angle: fc.integer({ min: -180, max: 180 }),
       enable_relief: fc.boolean(),
       enable_outline: fc.boolean(),
+      outline_through_backing: fc.boolean(),
       outline_width: fc.double({ min: 0.1, max: 2.0, noNaN: true }),
       enable_cloisonne: fc.boolean(),
       enable_coating: fc.boolean(),
@@ -224,6 +226,7 @@ describe("recipe round-trip properties", () => {
         expect(restored.selectedNativeBrandKey).toBe(overrides.selectedNativeBrandKey);
         expect(restored.selectedNativeDbNames).toEqual(overrides.selectedNativeDbNames);
         expect(restored.color_layers).toBe(overrides.color_layers);
+        expect(restored.face_orientation).toBe(overrides.face_orientation);
         expect(restored.layer_height_mm).toBe(overrides.layer_height_mm);
         expect(restored.model_enable).toBe(overrides.model_enable);
         expect(restored.model_only).toBe(overrides.model_only);
@@ -244,6 +247,9 @@ describe("recipe round-trip properties", () => {
         expect(restored.loop_angle).toBe(overrides.loop_angle);
         expect(restored.enable_relief).toBe(overrides.enable_relief);
         expect(restored.enable_outline).toBe(overrides.enable_outline);
+        expect(restored.outline_through_backing).toBe(overrides.outline_through_backing);
+        delete recipe.outline.outline_through_backing;
+        expect(restoreConverterRecipe(fullRecipe, localLuts).state.outline_through_backing).toBe(false);
         expect(restored.enable_cloisonne).toBe(overrides.enable_cloisonne);
         expect(restored.enable_coating).toBe(overrides.enable_coating);
         expect(restored.coating_height_mm).toBe(overrides.coating_height_mm);
