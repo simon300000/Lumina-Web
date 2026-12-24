@@ -1,15 +1,15 @@
 {
  "generator": "gen_rasterpipe_svg_raster.py",
- "source": "Upstream ec3df716 results (resvg-py 0.5.0); inputs/ are synthetic",
+ "source": "Upstream e31d78c8 results (resvg-py 0.5.0); inputs/ are synthetic",
  "license": "AGPL-3.0-only",
  "files": {
   "arrays.npz": {
-   "bytes": 308033,
-   "sha256": "da8f9f55fe2911454f701b8904bbe14f1c00af7668607b5ff520191c2b114ba7"
+   "bytes": 341277,
+   "sha256": "77b015241822b0faabb2ce50753a6f442a425c3be9cd24a643e533d5a639f050"
   },
   "cases.json": {
-   "bytes": 20037,
-   "sha256": "47faa7102e62235618f3c24e91ac4017c64c51b0d3e3b0ec10b32cfb394709e8"
+   "bytes": 33325,
+   "sha256": "be61d9455904d379d2d6bf87c2b98c4b5b89d166dd154f0e97fd1b88ec8d1631"
   },
   "inputs/bad_vb.svg": {
    "bytes": 179,
@@ -18,6 +18,18 @@
   "inputs/bad_xml.svg": {
    "bytes": 4,
    "sha256": "891b1e15b4ec667c0c14f05c3a5f415c3eee32fb15e2204d20cdc0e7a2168e7e"
+  },
+  "inputs/crisp_padding.svg": {
+   "bytes": 193,
+   "sha256": "ea01aed34490a56946f425faa11e2dab4d59662f30d425d0c502b2d17e899a88"
+  },
+  "inputs/crisp_thin_lines.svg": {
+   "bytes": 221,
+   "sha256": "ebc976ec06113f11e9a1c2d4021fc23f66daed8131ceb2c0d924f74b96832b56"
+  },
+  "inputs/crisp_two_colors.svg": {
+   "bytes": 186,
+   "sha256": "c356fa60e73c4585eb29dcd54499ea4d480c9614da3c78d6ba18b05604758ab6"
   },
   "inputs/em_vb.svg": {
    "bytes": 205,

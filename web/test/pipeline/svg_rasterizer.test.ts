@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Tests of processing_ops/svg_rasterizer.ts against tests/fixtures/rasterpipe/svg_raster
-// (tools/oracle/gen_rasterpipe_svg_raster.py, upstream ec3df716 with resvg-py 0.5.0).
+// (tools/oracle/gen_rasterpipe_svg_raster.py, upstream e31d78c8 with resvg-py 0.5.0).
 //
 // Level E, with no tolerance: parseSvgLengthToPx and svgCanvasHeightWidthRatio values; for rasterizeSvg the
 // RGBA pixels and shape (render, alpha crop, INTER_AREA scale-back, thumbnail and pixel-budget bounds), or
@@ -60,5 +60,18 @@ describe("rasterizeSvg", () => {
       expect(Buffer.from(result.data.buffer, result.data.byteOffset, result.data.byteLength)
         .equals(Buffer.from(expected.buffer, expected.byteOffset, expected.byteLength))).toBe(true);
     });
+  }
+});
+
+test("the cache keeps the results with and without anti-aliasing apart", async () => {
+  const options = { cropToContent: false, _minQualityPx: 1 };
+  const draw = async (antiAlias: boolean, cache = true) =>
+    Buffer.from((await rasterizeSvg("svg/crisp_two_colors.svg", 10, 10, { ...options, antiAlias, _cacheResult: cache })).data);
+  const smooth = await draw(true);
+  const crisp = await draw(false);
+  expect(smooth.equals(crisp)).toBe(false);
+  for (const [antiAlias, expected] of [[true, smooth], [false, crisp]] as const) {
+    expect((await draw(antiAlias)).equals(expected)).toBe(true);
+    expect((await draw(antiAlias, false)).equals(expected)).toBe(true);
   }
 });

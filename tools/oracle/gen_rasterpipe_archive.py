@@ -256,7 +256,7 @@ def main() -> None:
         "materials": [i for i in range(len(ALL))], "p03": p03_cases, "s02": s02_cases, "s03": s03_cases,
         "numpy": np.__version__,
     })
-    write_manifest(OUT, source="Upstream ec3df716 results on tests/fixtures/common inputs", license="AGPL-3.0-only")
+    write_manifest(OUT, source="Upstream e31d78c8 results on tests/fixtures/common inputs", license="AGPL-3.0-only")
 
 
 main()

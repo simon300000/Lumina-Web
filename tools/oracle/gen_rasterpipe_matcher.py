@@ -3,7 +3,7 @@
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_matcher.py
 
-Runs the unchanged functions of upstream ec3df716 and also records the types of the values
+Runs the unchanged functions of upstream e31d78c8 and also records the types of the values
 that each path gives to numpy.isclose. For comparison, every case is repeated with the scalar
 distance as a Python float ("weak"). That is NOT upstream's behaviour: it only shows which
 cases notice the difference. All input is synthetic. Writes
@@ -158,7 +158,7 @@ def main() -> None:
 
     save_npz(OUT / "arrays.npz", **arrays)
     save_json(OUT / "cases.json", {"atol": ATOL, "cases": cases})
-    write_manifest(OUT, source="Upstream ec3df716 results for synthetic input (fixed seed)", license="AGPL-3.0-only")
+    write_manifest(OUT, source="Upstream e31d78c8 results for synthetic input (fixed seed)", license="AGPL-3.0-only")
     for case in cases:
         if case["fn"] == "match":
             print(case["name"], case["encoding"], case["isclose"], "weak differs:", case["weak_differs"])

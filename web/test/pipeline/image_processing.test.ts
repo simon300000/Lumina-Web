@@ -131,3 +131,17 @@ describe("the saved steps of the raster cases", () => {
   });
 
 });
+
+test("target_height_mm sets both sides of the pixel grid, rounded half to even", async () => {
+  const p = processor("hifi_rybw4_photo");
+  const path = lutData.hifi_rybw4_photo.process_image.image_path;
+  const image = { bytes: new Uint8Array(readFileSync(new URL(path, fixtures))), filename: path };
+  const size = async (width: number, height: number) => {
+    const { targetW, targetH } = await p.loadAndResizeImage(image, width, "high-fidelity", 0, 10, height);
+    return [targetW, targetH];
+  };
+  // 10 pixels per mm.
+  expect(await size(12.34, 23.15)).toEqual([123, 232]);
+  expect(await size(12.25, 7.75)).toEqual([122, 78]);
+  expect(await size(0.01, 0.01)).toEqual([1, 1]);
+});

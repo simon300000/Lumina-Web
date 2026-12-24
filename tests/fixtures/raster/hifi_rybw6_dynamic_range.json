@@ -10,6 +10,7 @@
      "target_width_mm": 8.0,
      "spacer_thick": 1.2,
      "structure_mode": "双面",
+     "face_orientation": null,
      "color_mode": "6-Color (RYBWGK 1296)",
      "add_loop": false,
      "loop_width": 4.0,
@@ -41,14 +42,27 @@
      "enable_cleanup": true,
      "enable_outline": false,
      "outline_width": 2.0,
+     "enable_inner_outline": null,
+     "inner_outline_width": 2.0,
      "enable_cloisonne": false,
      "wire_width_mm": 0.4,
      "wire_height_mm": 0.4,
+     "cloisonne_fill_mode": "printed",
+     "cloisonne_wire_profile": "bevel",
+     "cloisonne_wire_source": "palette",
+     "cloisonne_wire_map_path": null,
+     "cloisonne_tiled_export": false,
+     "cloisonne_wire_map_box": null,
+     "cloisonne_wire_map_invert": false,
+     "cloisonne_enamel_mode": "auto",
      "free_color_set": null,
      "enable_coating": false,
      "coating_height_mm": 0.08,
      "coating_material": null,
      "backing_output": "same_project",
+     "outline_through_backing": false,
+     "frame_crop": null,
+     "target_height_mm": null,
      "hue_weight": 0.0,
      "chroma_gate": 15.0,
      "matched_rgb_path": null,
@@ -81,7 +95,11 @@
      "fridge_magnets": null,
      "material_source": "lut",
      "selected_materials": null,
+     "selected_material_revisions": null,
+     "embed_lumina_materials_metadata": true,
      "materials_dir": null,
+     "material_backing_material_dir_name": null,
+     "workshop_form_plan": null,
      "material_layer_count": null,
      "material_layer_height_mm": null,
      "material_grid_resolution": null,
@@ -101,6 +119,7 @@
      "cover_source_path": "common/images/photo.png",
      "export_transform_metadata": null,
      "export_only_3mf_path": null,
+     "managed_download": null,
      "material_dynamic_layer_count_enabled": false,
      "material_min_layer_count": 5,
      "material_max_layer_count": 10,
@@ -195,7 +214,9 @@
       "White",
       "Red",
       "Yellow",
-      "Blue"
+      "Blue",
+      "Green",
+      "Black"
      ],
      "preview_colors": {
       "0": [
@@ -221,13 +242,27 @@
        41,
        137,
        255
+      ],
+      "4": [
+       0,
+       174,
+       66,
+       255
+      ],
+      "5": [
+       0,
+       0,
+       0,
+       255
       ]
      },
      "material_types": {
       "White": "PLA Basic",
       "Red": "PLA Basic",
       "Yellow": "PLA Basic",
-      "Blue": "PLA Basic"
+      "Blue": "PLA Basic",
+      "Green": "PLA Basic",
+      "Black": "PLA Basic"
      }
     }
    },
@@ -339,6 +374,12 @@
        },
        "Blue": {
         "material": "PLA Basic"
+       },
+       "Green": {
+        "material": "PLA Basic"
+       },
+       "Black": {
+        "material": "PLA Basic"
        }
       },
       "manufacturer": "",
@@ -349,7 +390,7 @@
       "base_layers": 10,
       "base_channel_idx": 0,
       "layer_order": "Top2Bottom",
-      "color_mode": "4-Color (RYBW)"
+      "color_mode": "6-Color (RYBWGK 1296)"
      },
      "matched_rgb": {
       "array": "97f30a05723e4712",
@@ -785,6 +826,122 @@
          },
          "watertight": true
         }
+       },
+       {
+        "name": "Green",
+        "mesh": {
+         "vertices": {
+          "array": "4307dc4a3cb690fa",
+          "dtype": "<f8",
+          "shape": [
+           2350,
+           3
+          ],
+          "sha256": "4307dc4a3cb690fa7c9a919ec8b5a27d5708f6f1911bc4c8b6db7951c61fc17a"
+         },
+         "faces": {
+          "array": "632f2988a641a844",
+          "dtype": "<i8",
+          "shape": [
+           4532,
+           3
+          ],
+          "sha256": "632f2988a641a844882632c93a92e609776b3e33397ba79fb0804f0eced87e3b"
+         },
+         "face_color": [
+          [
+           0,
+           174,
+           66,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 8482,
+           "component_count": 44,
+           "exposed_unit_face_count": 11432,
+           "merged_patch_count": 1710,
+           "component_chunk_count": 8,
+           "peak_component_patch_count": 218,
+           "vertex_count": 2350,
+           "face_count": 4532,
+           "lattice_float32_bytes": 82584,
+           "materialized_bytes": 165168,
+           "source_contact_edge_pair_count": 196,
+           "source_contact_point_pair_count": 154,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "raster_surface_stats": {
+           "patch_count": 1710,
+           "lattice_patch_count": 1710,
+           "boundary_rasterized": false,
+           "boundary_enabled": false,
+           "material_dilation_applied": false
+          },
+          "name": "Green"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Black",
+        "mesh": {
+         "vertices": {
+          "array": "436861189139da4e",
+          "dtype": "<f8",
+          "shape": [
+           1928,
+           3
+          ],
+          "sha256": "436861189139da4e560fbee02f10d0ce1ed93e6156e48f209dd9259b751d28e2"
+         },
+         "faces": {
+          "array": "b07d41db39dab585",
+          "dtype": "<i8",
+          "shape": [
+           3664,
+           3
+          ],
+          "sha256": "b07d41db39dab58514a22abedd38de15b5cf1907ae4bd907a5edd1463704f7a0"
+         },
+         "face_color": [
+          [
+           0,
+           0,
+           0,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 1928,
+           "component_count": 50,
+           "exposed_unit_face_count": 5220,
+           "merged_patch_count": 1400,
+           "component_chunk_count": 11,
+           "peak_component_patch_count": 136,
+           "vertex_count": 1928,
+           "face_count": 3664,
+           "lattice_float32_bytes": 67104,
+           "materialized_bytes": 134208,
+           "source_contact_edge_pair_count": 220,
+           "source_contact_point_pair_count": 200,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "raster_surface_stats": {
+           "patch_count": 1400,
+           "lattice_patch_count": 1400,
+           "boundary_rasterized": false,
+           "boundary_enabled": false,
+           "material_dilation_applied": false
+          },
+          "name": "Black"
+         },
+         "watertight": true
+        }
        }
       ]
      },
@@ -792,7 +949,9 @@
       "White",
       "Red",
       "Yellow",
-      "Blue"
+      "Blue",
+      "Green",
+      "Black"
      ],
      "transform": {
       "array": "92f32303b7cb6b85",
@@ -1048,6 +1207,122 @@
          },
          "watertight": true
         }
+       },
+       {
+        "name": "Green",
+        "mesh": {
+         "vertices": {
+          "array": "ecf6270ff38472eb",
+          "dtype": "<f8",
+          "shape": [
+           2350,
+           3
+          ],
+          "sha256": "ecf6270ff38472eb11aed3ea32851694cb635bbc2831d89ba806c327a35cac73"
+         },
+         "faces": {
+          "array": "632f2988a641a844",
+          "dtype": "<i8",
+          "shape": [
+           4532,
+           3
+          ],
+          "sha256": "632f2988a641a844882632c93a92e609776b3e33397ba79fb0804f0eced87e3b"
+         },
+         "face_color": [
+          [
+           0,
+           174,
+           66,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 8482,
+           "component_count": 44,
+           "exposed_unit_face_count": 11432,
+           "merged_patch_count": 1710,
+           "component_chunk_count": 8,
+           "peak_component_patch_count": 218,
+           "vertex_count": 2350,
+           "face_count": 4532,
+           "lattice_float32_bytes": 82584,
+           "materialized_bytes": 165168,
+           "source_contact_edge_pair_count": 196,
+           "source_contact_point_pair_count": 154,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "raster_surface_stats": {
+           "patch_count": 1710,
+           "lattice_patch_count": 1710,
+           "boundary_rasterized": false,
+           "boundary_enabled": false,
+           "material_dilation_applied": false
+          },
+          "name": "Green"
+         },
+         "watertight": true
+        }
+       },
+       {
+        "name": "Black",
+        "mesh": {
+         "vertices": {
+          "array": "5ffa32e246dfe27a",
+          "dtype": "<f8",
+          "shape": [
+           1928,
+           3
+          ],
+          "sha256": "5ffa32e246dfe27a2b15073f6b73ff29efeeb801036137f8801bc6bc2a0124df"
+         },
+         "faces": {
+          "array": "b07d41db39dab585",
+          "dtype": "<i8",
+          "shape": [
+           3664,
+           3
+          ],
+          "sha256": "b07d41db39dab58514a22abedd38de15b5cf1907ae4bd907a5edd1463704f7a0"
+         },
+         "face_color": [
+          [
+           0,
+           0,
+           0,
+           255
+          ]
+         ],
+         "metadata": {
+          "layered_mesh_stats": {
+           "source_voxel_count": 1928,
+           "component_count": 50,
+           "exposed_unit_face_count": 5220,
+           "merged_patch_count": 1400,
+           "component_chunk_count": 11,
+           "peak_component_patch_count": 136,
+           "vertex_count": 1928,
+           "face_count": 3664,
+           "lattice_float32_bytes": 67104,
+           "materialized_bytes": 134208,
+           "source_contact_edge_pair_count": 220,
+           "source_contact_point_pair_count": 200,
+           "source_contact_normalized_edge_count": 0
+          },
+          "integer_topology_scale": 2,
+          "raster_surface_stats": {
+           "patch_count": 1400,
+           "lattice_patch_count": 1400,
+           "boundary_rasterized": false,
+           "boundary_enabled": false,
+           "material_dilation_applied": false
+          },
+          "name": "Black"
+         },
+         "watertight": true
+        }
        }
       ]
      },
@@ -1055,7 +1330,9 @@
       "White",
       "Red",
       "Yellow",
-      "Blue"
+      "Blue",
+      "Green",
+      "Black"
      ],
      "preview_colors": {
       "0": [
@@ -1081,26 +1358,50 @@
        41,
        137,
        255
+      ],
+      "4": [
+       0,
+       174,
+       66,
+       255
+      ],
+      "5": [
+       0,
+       0,
+       0,
+       255
       ]
      },
      "project_slot_names": [
       "White",
       "Red",
       "Yellow",
-      "Blue"
+      "Blue",
+      "Green",
+      "Black"
      ],
      "material_types": {
       "White": "PLA Basic",
       "Red": "PLA Basic",
       "Yellow": "PLA Basic",
-      "Blue": "PLA Basic"
+      "Blue": "PLA Basic",
+      "Green": "PLA Basic",
+      "Black": "PLA Basic"
      },
      "backing_output": "same_project",
      "external_spool_material": null,
      "native_filament_profiles": {},
+     "selected_materials": null,
      "settings": {
       "layer_height": "0.08",
-      "initial_layer_height": "0.08"
+      "initial_layer_height": "0.08",
+      "infill_direction": "0",
+      "internal_solid_infill_pattern": "monotonic",
+      "bottom_shell_thickness": "0",
+      "top_shell_thickness": "0",
+      "bottom_shell_layers": "5",
+      "top_shell_layers": "5",
+      "top_surface_pattern": "monotonicline"
      },
      "color_mode": "6-Color (RYBWGK 1296)",
      "printer_id": "bambu-h2d",
@@ -1112,8 +1413,21 @@
      "base_height_mm": 1.2,
      "color_height_mm": 0.4,
      "face_orientation": "double",
+     "backing_planes_mm": [],
      "backing_infill_density_percent": 100,
-     "cover_source": "common/images/photo.png",
+     "cover_source": {
+      "mode": "RGBA",
+      "pixels": {
+       "array": "f45279f956ab7672",
+       "dtype": "|u1",
+       "shape": [
+        60,
+        80,
+        4
+       ],
+       "sha256": "f45279f956ab76720b1a085b7ea8e46a408ebae561351f86fc93bbbb44c352f8"
+      }
+     },
      "coating_height_mm": 0.0,
      "device_profile_id": null,
      "custom_3mf_template_id": null,
@@ -1130,6 +1444,8 @@
     "step": "input",
     "changed": {
      "materials_dir": null,
+     "material_backing_material_dir_name": null,
+     "workshop_form_plan": null,
      "image_path": "common/images/photo.png",
      "lut_path": "common/luts/rybw6.npy",
      "target_width_mm": 8.0,
@@ -1146,6 +1462,8 @@
      "enable_cleanup": true,
      "enable_outline": false,
      "outline_width": 2.0,
+     "enable_inner_outline": null,
+     "inner_outline_width": 2.0,
      "is_dark": true,
      "hue_weight": 0.0,
      "chroma_gate": 15.0,
@@ -1200,13 +1518,27 @@
        41,
        137,
        255
+      ],
+      "4": [
+       0,
+       174,
+       66,
+       255
+      ],
+      "5": [
+       0,
+       0,
+       0,
+       255
       ]
      },
      "slot_names": [
       "White",
       "Red",
       "Yellow",
-      "Blue"
+      "Blue",
+      "Green",
+      "Black"
      ]
     }
    },
@@ -1297,6 +1629,12 @@
        },
        "Blue": {
         "material": "PLA Basic"
+       },
+       "Green": {
+        "material": "PLA Basic"
+       },
+       "Black": {
+        "material": "PLA Basic"
        }
       },
       "manufacturer": "",
@@ -1307,7 +1645,7 @@
       "base_layers": 10,
       "base_channel_idx": 0,
       "layer_order": "Top2Bottom",
-      "color_mode": "4-Color (RYBW)"
+      "color_mode": "6-Color (RYBWGK 1296)"
      }
     }
    },
@@ -1638,6 +1976,12 @@
         },
         "Blue": {
          "material": "PLA Basic"
+        },
+        "Green": {
+         "material": "PLA Basic"
+        },
+        "Black": {
+         "material": "PLA Basic"
         }
        },
        "manufacturer": "",
@@ -1648,7 +1992,7 @@
        "base_layers": 10,
        "base_channel_idx": 0,
        "layer_order": "Top2Bottom",
-       "color_mode": "4-Color (RYBW)"
+       "color_mode": "6-Color (RYBWGK 1296)"
       },
       "lut_match_info": {
        "match_mode": "legacy",
@@ -1688,13 +2032,27 @@
         41,
         137,
         255
+       ],
+       "4": [
+        0,
+        174,
+        66,
+        255
+       ],
+       "5": [
+        0,
+        0,
+        0,
+        255
        ]
       },
       "slot_names": [
        "White",
        "Red",
        "Yellow",
-       "Blue"
+       "Blue",
+       "Green",
+       "Black"
       ],
       "pixel_scale": 0.1,
       "debug_data": {
@@ -1936,6 +2294,12 @@
         },
         "Blue": {
          "material": "PLA Basic"
+        },
+        "Green": {
+         "material": "PLA Basic"
+        },
+        "Black": {
+         "material": "PLA Basic"
         }
        },
        "manufacturer": "",
@@ -1946,7 +2310,7 @@
        "base_layers": 10,
        "base_channel_idx": 0,
        "layer_order": "Top2Bottom",
-       "color_mode": "4-Color (RYBW)"
+       "color_mode": "6-Color (RYBWGK 1296)"
       },
       "lut_match_info": {
        "match_mode": "legacy",
@@ -1986,13 +2350,27 @@
         41,
         137,
         255
+       ],
+       "4": [
+        0,
+        174,
+        66,
+        255
+       ],
+       "5": [
+        0,
+        0,
+        0,
+        255
        ]
       },
       "slot_names": [
        "White",
        "Red",
        "Yellow",
-       "Blue"
+       "Blue",
+       "Green",
+       "Black"
       ],
       "pixel_scale": 0.1,
       "debug_data": {
