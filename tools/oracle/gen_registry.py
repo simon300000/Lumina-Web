@@ -172,6 +172,7 @@ def source_cases() -> dict[str, Any]:
                        public_resources.registry_read_token("LUT", "https://other.test")],
             "static": {url: public_resources.is_static_catalog(url) for url in (
                 "", "/", public_resources.GITHUB_CATALOG_URL, public_resources.GITHUB_CATALOG_URL + "//",
+                public_resources.LEGACY_GITHUB_CATALOG_URL,
                 "https://mirror.test/v1", "https://mirror.test/v1/", "https://mirror.test", public_resources.PUBLIC_REGISTRY_URL)},
         }
 
