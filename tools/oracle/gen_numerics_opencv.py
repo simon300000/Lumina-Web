@@ -12,8 +12,10 @@ TypeScript function; arrays are replaced by references:
   {"cube": 1}                         every RGB color, as a 4096 x 4096 image
 Results are {"a": name} (an array in outputs.npz), {"sha": digest, "shape": ...} or a plain value.
 The calls are repeated with setNumThreads(0) and with setUseOptimized(False); cases.json and the
-output of this script list the cases whose result changes. The wheel uses GCD, where only 0 turns
-threads off: setNumThreads(1) has no effect (getNumThreads() stays at the number of cores).
+output of this script list the cases whose result changes. In this wheel, setNumThreads(1) makes
+cv::parallel_for_ serial, but getNumThreads() still returns the number of cores; it does not limit
+other threads of the process. Only 0 makes getNumThreads() return 1, which changes some one-channel
+INTER_LINEAR results. Measured by probe_cv_threads.py.
 """
 from __future__ import annotations
 
