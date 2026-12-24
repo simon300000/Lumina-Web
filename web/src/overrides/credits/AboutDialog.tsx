@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Modified from Lumina-Layers (Lumina Studio) frontend/src/credits/AboutDialog.tsx @ ec3df716
+// Modified from Lumina-Layers (Lumina Studio) frontend/src/credits/AboutDialog.tsx @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Changes: the About page also shows the original project credit, the source address of this version

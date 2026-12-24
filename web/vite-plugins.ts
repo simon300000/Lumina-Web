@@ -182,6 +182,36 @@ export function entryPlugin(): Plugin {
   };
 }
 
+/** The code of the interface: upstream's modules and our replacements of them. */
+const INTERFACE_DIRS = [join(UPSTREAM_DIR, "frontend/src") + sep, join(WEB_DIR, "src/overrides") + sep];
+
+/**
+ * Check that the page does not run any module of the interface before `bootstrap.ts` has installed the axios adapter.
+ * `api/client.ts` takes axios's adapter when it is loaded. Too early, it would get the network adapter, and uploads
+ * would fail without any error in the build. Chunks can cause this: a static import runs all modules of a chunk.
+ */
+export function entryChunksPlugin(): Plugin {
+  return {
+    name: "lumina-web-entry-chunks",
+    apply: "build",
+    generateBundle(_options, bundle) {
+      const files = new Set(Object.values(bundle)
+        .filter((chunk) => chunk.type === "chunk" && chunk.isEntry).map((chunk) => chunk.fileName));
+      // A set also visits the files that are added during the loop.
+      for (const file of files) {
+        const chunk = bundle[file];
+        if (chunk?.type !== "chunk") continue;
+        const early = chunk.moduleIds.filter((id) => INTERFACE_DIRS.some((directory) => id.includes(directory)));
+        if (early.length > 0) {
+          this.error(`${file} runs before the axios adapter is installed, but contains modules of the interface: ` +
+            early.join(", "));
+        }
+        for (const imported of chunk.imports) files.add(imported);
+      }
+    },
+  };
+}
+
 export const COMPUTE_ENTRY = join(WEB_DIR, "src/engine/compute_entry.ts");
 /** The only file that may use the URL of the entry. It gives it to the worker pool. */
 const COMPUTE_ENTRY_USER = join(WEB_DIR, "src/api/dependencies.ts");
