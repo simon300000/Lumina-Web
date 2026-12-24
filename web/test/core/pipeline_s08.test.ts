@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { NdArray } from "../../src/core/layered_meshing.ts";
 import {
-  type AuxiliaryContext, coercePreviewRgba, dilateMaskWithOutlinePadding, generateOutlineMesh, parseOutlineSlot, run,
+  type AuxiliaryContext, coercePreviewRgba, generateOutlineMesh, parseOutlineSlot, run,
 } from "../../src/core/pipeline/s08_auxiliary_meshes.ts";
 import { run as runMeshes } from "../../src/core/pipeline/s07_mesh_generation.ts";
 import { openFileWriter } from "../../src/engine/storage.ts";
@@ -17,26 +17,8 @@ const s06 = new Fixture("s06");
 const s07 = new Fixture("s07");
 await initGeos();
 
-const SOURCES: Record<string, string> = {
-  double: "structure_双面", single: "structure_单面", relief: "layers_5_relief", separate: "backing_separate_flat",
-  wire: "cloisonne_bool", archive: "archive_height",
-};
-const LOOP = {
-  width_mm: 2.0, length_mm: 3.0, hole_dia_mm: 0.8, attach_x_mm: 1.2, attach_y_mm: 0.4, angle_deg: 30.0, color_id: 1,
-};
 const OPTIONS: Record<string, Json> = {
-  plain: {}, backing: { separate_backing: true }, backing_color: { separate_backing: true, separate_backing_color_id: 2 },
-  archive: { material_source: "material_archive", material_base_channel_idx: 3, separate_backing: true },
-  wire: { enable_cloisonne: true }, free: { free_color_set: new Set(["#112233", "#FF0000", "#abcdef", "", "#zz0000"]) },
-  coating: { enable_coating: true, coating_height_mm: 0.09 },
-  coating_up: { enable_coating: true, bambu_face_orientation: "up" },
-  coating_double: { enable_coating: true, bambu_face_orientation: "double", enable_outline: true },
-  coating_outline: { enable_coating: true, enable_outline: true, outline_width: 0.35 },
-  coating_up_outline: { enable_coating: true, bambu_face_orientation: "up", enable_outline: true },
-  outline: { enable_outline: true }, outline_batch: { enable_outline: true, outline_width: 0.25, batch_preview: true },
-  loop: { add_loop: true, loop_info: LOOP },
-  boundary_outline: { boundary: true, enable_outline: true, outline_width: 0.3, enable_coating: true },
-  boundary_up: { boundary: true, enable_outline: true, enable_coating: true, bambu_face_orientation: "up" },
+  ...s08.index.options,
   // negative_scale.json
   scales: {
     separate_backing: true, enable_coating: true, bambu_face_orientation: "double", enable_outline: true, outline_width: 0.3,
@@ -53,19 +35,10 @@ describe("S08 helpers", () => {
     }
   });
 
-  it("dilates masks with padding", () => {
-    for (const { mask: entry, width, result } of s08.index.dilate) {
-      const { data, shape: [height, columns] } = s08.array(entry);
-      const dilated = dilateMaskWithOutlinePadding(data as Uint8Array, height, columns, width);
-      s08.expectArray(dilated.mask, [dilated.height, dilated.width], result[0], "bool");
-      expect(dilated.pad).toBe(result[1]);
-    }
-  });
-
   it("builds outline meshes", () => {
-    for (const { mask: entry, args: [scale, width, thickness, layer], result } of s08.index.outline) {
+    for (const { mask: entry, args: [scale, width, thickness, layer, inner], result } of s08.index.outline) {
       const mask = s08.array(entry) as NdArray<Uint8Array>;
-      const mesh = generateOutlineMesh(mask, scale, width, thickness, layer);
+      const mesh = generateOutlineMesh(mask, scale, width, thickness, layer, { innerWidthMm: inner });
       if (result === null) expect(mesh).toBeNull();
       else s08.expectTrimesh(mesh!, result);
     }
@@ -75,10 +48,13 @@ describe("S08 helpers", () => {
 async function context(
   source: string, option: string, entry: Json, fixture = s08, changes: Json = {},
 ): Promise<AuxiliaryContext> {
-  const input = { ...s06.value(s06.index.cases[SOURCES[source] ?? source].input), ...changes };
+  const input = { ...s06.value(s06.index.cases[s08.index.sources[source] ?? source].input), ...changes };
   const recorded = fixture.value(entry.input);
   const rgb = input.matched_rgb as NdArray;
-  const { boundary, ...extra } = OPTIONS[option];
+  // S08 writes to loop_info.
+  const { boundary, outline_ring: ring, ...extra } = structuredClone(OPTIONS[option]);
+  if (extra.free_color_set) extra.free_color_set = new Set(extra.free_color_set);
+  if (input.free_color_set) input.free_color_set = new Set(input.free_color_set);
   let path: string | null = null;
   if (boundary) {
     path = "s08/boundary.json";
@@ -97,17 +73,29 @@ async function context(
     structure_mode: recorded.structure_mode,
     mask_solid: input.mask_solid,
     matched_rgb: { data: rgb.data, height: rgb.shape[0], width: rgb.shape[1], channels: 3 },
-    slot_names: ["White", "Red", "Yellow", "Blue"],
+    slot_names: recorded.slot_names,
+    free_colors_in_optical_stack: recorded.free_colors_in_optical_stack ?? undefined,
     modeling_mode: "high-fidelity",
-    preview_colors: Object.fromEntries([0, 1, 2, 3].map((id) => [id, [10 * id, 20, 30, 255]])),
+    preview_colors: Object.fromEntries((recorded.slot_names as string[]).map((_, id) => [id, [10 * id, 20, 30, 255]])),
     target_h: 20,
     target_w: 24,
     resolved_coating_material: { rgb: [12, 34, 56], name: "Clear Coat" },
     color_conf: {},
     piece_boundary_geometry_path: path,
   };
+  // S07 also reads the outline, except in negative_scale.json, where S08 prepares the frame itself.
+  if (option !== "scales") Object.assign(ctx, extra);
+  if (ring) {
+    const { data: solid, shape: [height, width] } = input.mask_solid as NdArray;
+    const data = new Uint8Array((height + 8) * (width + 8));
+    for (let y = 1; y < height + 7; y++) data.fill(1, y * (width + 8) + 1, (y + 1) * (width + 8) - 1);
+    solid.forEach((value, at) => {
+      if (value) data[(Math.floor(at / width) + 4) * (width + 8) + (at % width) + 4] = 0;
+    });
+    ctx.outline_ring = { data, height: height + 8, width: width + 8 };
+  }
   await runMeshes(ctx);
-  return Object.assign(ctx, extra);
+  return Object.assign(ctx, option === "scales" ? extra : {});
 }
 
 /**
@@ -117,7 +105,8 @@ async function context(
  * "known differences:". The last test runs them, requires that only those vertices differ and only by
  * 1e-12, absolute or relative, and that exactly these runs differ.
  */
-const KNOWN_DIFFERENCES = ["double loop", "single loop"];
+const KNOWN_DIFFERENCES = ["double", "single"].flatMap((source) =>
+  ["loop", "loop_coating", "loop_wide_hole"].map((option) => `${source} ${option}`));
 
 /** Runs S08 and compares it with the reference. Returns whether the loop's vertices are identical. */
 async function checkRun(entry: Json, { loopTolerance = false } = {}): Promise<boolean> {
@@ -125,6 +114,11 @@ async function checkRun(entry: Json, { loopTolerance = false } = {}): Promise<bo
   const before = ctx.scene!.geometry.size;
   const bytesBefore = sceneBytes(ctx.scene!);
   const tracker = new MemoryTracker();
+  if (entry.error) {
+    await expect(run(ctx, { reserve: tracker.reserve })).rejects.toMatchObject({ name: entry.error, message: entry.message });
+    expect(tracker.used).toBe(0);
+    return true;
+  }
   await run(ctx, { reserve: tracker.reserve });
   const expected = entry.result;
   const added = [...ctx.scene!.geometry].slice(before);
@@ -132,13 +126,16 @@ async function checkRun(entry: Json, { loopTolerance = false } = {}): Promise<bo
   let identical = true;
   added.forEach(([name, mesh], index) => {
     const reference = expected.added[index].mesh;
-    if (loopTolerance && name === "Keychain_Loop") {
+    // A fitted loop is a result of Manifold, which works in float32 (see keychain_fit.test.ts).
+    const isFitted = mesh.metadata.lumina_print_role === "fitted_keychain_loop";
+    if ((loopTolerance || isFitted) && name === "Keychain_Loop") {
+      const tolerance = isFitted ? 2e-8 : 1e-12;
       const values = s08.array(reference.vertices).data as Float64Array;
       expect([mesh.vertexCount, 3]).toEqual(reference.vertices.shape);
       const wrong = Array.from(mesh.vertices, (value, i) => [i, value, values[i]] as const).filter(([i, value, upstream]) =>
-        !Object.is(value, upstream) && (i % 3 === 2 || !(Math.abs(value - upstream) <= 1e-12 * Math.max(1, Math.abs(upstream)))));
+        !Object.is(value, upstream) && ((i % 3 === 2 && !isFitted) || !(Math.abs(value - upstream) <= tolerance * Math.max(1, Math.abs(upstream)))));
       expect(wrong).toEqual([]);
-      identical = mesh.vertices.every((value, i) => Object.is(value, values[i]));
+      identical = isFitted || mesh.vertices.every((value, i) => Object.is(value, values[i]));
       const copy = new Trimesh(Float64Array.from(values), mesh.faces, mesh.metadata);
       copy.visual.copyFrom(mesh.visual);
       s08.expectTrimesh(copy, reference, expected.added[index].face_color);
@@ -152,6 +149,8 @@ async function checkRun(entry: Json, { loopTolerance = false } = {}): Promise<bo
   expect([ctx.loop_added, ctx.outline_added]).toEqual([expected.loop_added, expected.outline_added]);
   if (expected.preview_outline === null) expect(ctx.preview_outline_mesh).toBeUndefined();
   else s08.expectTrimesh(ctx.preview_outline_mesh!, expected.preview_outline);
+  if (expected.preview_backing === null) expect(ctx.preview_backing_mesh).toBeUndefined();
+  else s08.expectTrimesh(ctx.preview_backing_mesh!, expected.preview_backing);
   expect(tracker.used).toBe(sceneBytes(ctx.scene!) - bytesBefore);
   return identical;
 }
@@ -165,7 +164,7 @@ describe("S08", () => {
 
   it("the known differences are exactly the runs that differ", async () => {
     const differ: string[] = [];
-    for (const entry of (s08.index.runs as Json[]).filter((item) => item.option === "loop")) {
+    for (const entry of (s08.index.runs as Json[]).filter((item) => OPTIONS[item.option].add_loop)) {
       if (!await checkRun(entry, { loopTolerance: true })) differ.push(`${entry.source} ${entry.option}`);
     }
     // The other runs have no loop and are compared exactly above.

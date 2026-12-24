@@ -1,15 +1,15 @@
 {
  "generator": "gen_raster.py",
- "source": "Upstream ec3df716 outputs for the synthetic samples in ../common",
+ "source": "Upstream ec3df716 outputs (hifi_bw_outline_loop: e31d78c8) for the synthetic samples in ../common",
  "license": "AGPL-3.0-only",
  "files": {
   "hifi_bw_outline_loop.json": {
-   "bytes": 49284,
-   "sha256": "3e81549fd08666104d6bbb5943515415ecad70fc69dbfe8d282113f67070b989"
+   "bytes": 51658,
+   "sha256": "af17c865c672c251ef2e678e67a50ba67a4d6558e419d9a41f4759871fbb7655"
   },
   "hifi_bw_outline_loop.npz": {
-   "bytes": 143040,
-   "sha256": "070dbdc29f1abd60629121340c1d8abf124eedb820cf61f3ff7cb826c3514597"
+   "bytes": 143431,
+   "sha256": "3e7655d289553f359334cd9eec1492c0f5284305792e5a0b45386244ae69aa72"
   },
   "hifi_cmyw4_alpha_single.json": {
    "bytes": 54345,

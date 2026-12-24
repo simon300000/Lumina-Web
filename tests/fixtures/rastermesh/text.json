@@ -152,15 +152,15 @@
  "coating_height": [
   {
    "value": " 0.2\n",
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": "\t0.2",
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": "\u000b0.2\f",
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": "\u001c0.2\u001f",
@@ -168,11 +168,11 @@
   },
   {
    "value": "0.2",
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": " 0.2　",
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": "​0.2",
@@ -228,7 +228,7 @@
   },
   {
    "value": "1.",
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": "1e-1",
@@ -264,7 +264,7 @@
   },
   {
    "value": "0_1.0_1",
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": "0.1.",

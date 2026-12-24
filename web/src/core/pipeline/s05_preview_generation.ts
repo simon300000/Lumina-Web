@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s05_preview_generation.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s05_preview_generation.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 import { getLogger } from "../../api/structured_logging";
 import { KeyError, ValueError } from "../../engine/errors";
+import { LoopMaterialError } from "../errors";
 import { Image } from "../../lib/pillow_image";
 import { pyIntNumber } from "../../lib/py_builtins";
 import { keychainLoopFootprint } from "../geometry_utils";
@@ -13,6 +14,8 @@ import { buildMaterialPreviewWarningExtra, resolveMaterialPreview } from "./prev
 import { argsort, negative, unique } from "../../lib/np_sort";
 import type { ImageArray, TypedArray } from "../../lib/types";
 import { LoopProfile, solveRasterLoop } from "../keychain_attachment";
+import { outlineWidths } from "../outline_geometry";
+import { expandedMask, outlineRadiusPx } from "../raster_frame";
 import type { MaterialMatrix } from "../recipe_order";
 
 /** Seats the rotated loop on the outline of the raster, then adds the signed offsets. */
@@ -63,18 +66,22 @@ export interface LoopInfoOptions {
   offsetX?: number;
   offsetY?: number;
   positionPreset?: string;
-  backingMask?: ImageArray | null;
+  /** The physical footprint, with the same padding on every side if it includes the outline. */
+  envelope?: ImageArray | null;
+  /** The model has an outline: a click is a position on the canvas and does not snap to the model. */
+  framed?: boolean;
 }
 
 const clip = (value: number, low: number, high: number) => Math.min(Math.max(value, low), high);
 
 /**
  * Where the loop goes and which material it gets, or null without solid pixels. A click snaps to a solid
- * pixel, a preset seats the rotated loop on the outline; both then add the offsets.
+ * pixel unless the model is framed, a preset seats the rotated loop on the outline; both then add the offsets.
  */
 export function calculateLoopInfo({
   loopPos, loopWidth, loopLength, loopHole, maskSolid, materialMatrix, targetW, targetH, pixelScale,
-  angleDeg = 0.0, offsetX = 0.0, offsetY = 0.0, positionPreset = "top-center", backingMask = null,
+  angleDeg = 0.0, offsetX = 0.0, offsetY = 0.0, positionPreset = "top-center", envelope = null,
+  framed = false,
 }: LoopInfoOptions): LoopInfo | null {
   const { data: solid, width } = maskSolid;
   const isSolid = (row: number, col: number) => solid[row * width + col] !== 0;
@@ -84,7 +91,10 @@ export function calculateLoopInfo({
 
   let attachXMm: number;
   let attachYMm: number;
-  if (loopPos !== null) {
+  if (loopPos !== null && framed) {
+    attachXMm = loopPos[0] * pixelScale + offsetX;
+    attachYMm = (targetH - 1 - loopPos[1]) * pixelScale + offsetY;
+  } else if (loopPos !== null) {
     let attachCol = clip(pyIntNumber(loopPos[0]), 0, targetW - 1);
     const attachRow = clip(pyIntNumber(loopPos[1]), 0, targetH - 1);
     let topRow = -1;
@@ -112,12 +122,10 @@ export function calculateLoopInfo({
     attachXMm = attachCol * pixelScale + offsetX;
     attachYMm = (targetH - 1 - topRow) * pixelScale + offsetY;
   } else {
-    let footprint = maskSolid;
-    if (backingMask !== null) {
-      footprint = { ...maskSolid, data: solid.map((value, i) => (value || backingMask.data[i] ? 1 : 0)) };
-    }
+    const footprint = envelope ?? maskSolid;
+    const padMm = ((footprint.width - targetW) * pixelScale) / 2;
     [attachXMm, attachYMm] = calculateLoopPosition(
-      positionPreset, offsetX, offsetY, footprint, targetW, targetH, pixelScale,
+      positionPreset, offsetX - padMm, offsetY - padMm, footprint, targetW, targetH, pixelScale,
       new LoopProfile(loopWidth, loopLength, loopHole, angleDeg),
     );
   }
@@ -211,6 +219,23 @@ export function run(ctx: Record<string, any>): Record<string, any> {
   let loopInfo: Record<string, any> | null = null;
   const addLoop = ctx.add_loop ?? false;
   if (addLoop) {
+    let envelope = maskSolid;
+    if (ctx.backing_mask) {
+      const backing = toImage(ctx.backing_mask).data;
+      envelope = { ...maskSolid, data: Uint8Array.from(maskSolid.data, (value, i) => (value || backing[i] ? 1 : 0)) };
+    }
+    const widths = outlineWidths(ctx);
+    const framed = widths.some(Boolean);
+    if (framed && (ctx.loop_pos ?? null) === null) {
+      const [outer, inner] = widths.map((width) => outlineRadiusPx(width, pixelScale));
+      const { padded, envelope: expanded } = expandedMask(envelope, outer, inner);
+      envelope = { ...expanded, channels: 1 };
+      // S06 reshapes cloisonné artwork for the nozzle. Only ordinary raster jobs keep the same footprint.
+      if (!ctx.enable_cloisonne) {
+        const data = expanded.data.map((value, i) => value & (padded.data[i] ^ 1));
+        ctx.outline_ring = { data, height: expanded.height, width: expanded.width };
+      }
+    }
     loopInfo = calculateLoopInfo({
       loopPos: ctx.loop_pos ?? null,
       loopWidth: ctx.loop_width ?? 5.0,
@@ -223,7 +248,8 @@ export function run(ctx: Record<string, any>): Record<string, any> {
       offsetX: ctx.loop_offset_x ?? 0.0,
       offsetY: ctx.loop_offset_y ?? 0.0,
       positionPreset: ctx.loop_position_preset || "top-center",
-      backingMask: ctx.backing_mask ? toImage(ctx.backing_mask) : null,
+      envelope,
+      framed,
     }) as Record<string, any> | null;
     if (loopInfo) {
       const slotNames = ctx.slot_names;
@@ -233,7 +259,7 @@ export function run(ctx: Record<string, any>): Record<string, any> {
         log.warning("Loop material preview metadata is unresolved", buildMaterialPreviewWarningExtra(resolution, {
           slotNames, previewColors, colorConf, materialSource: ctx.material_source ?? "lut",
         }));
-        throw new ValueError("Loop material identity or preview color is unavailable");
+        throw LoopMaterialError.unresolved(resolution.material_id, resolution.source);
       }
       loopInfo.material_name = resolution.material_name;
       loopInfo.color_rgba = [...resolution.rgba!];

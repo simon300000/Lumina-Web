@@ -586,7 +586,7 @@
   },
   {
    "value": 1,
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": "0.12",
@@ -594,7 +594,7 @@
   },
   {
    "value": " 0.2 ",
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": "x",
@@ -606,7 +606,7 @@
   },
   {
    "value": "1_0",
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": "nan",
@@ -618,7 +618,7 @@
   },
   {
    "value": true,
-   "result": 0.12
+   "result": 0.2
   },
   {
    "value": false,
@@ -682,7 +682,7 @@
   },
   {
    "value": 0.13,
-   "result": 0.12
+   "result": 0.14
   },
   {
    "value": 0.03,

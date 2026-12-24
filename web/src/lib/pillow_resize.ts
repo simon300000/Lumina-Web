@@ -155,7 +155,7 @@ export function resizeLanczos(src: Raster, width: number, height: number): Raste
 }
 
 /** COORD() over positions that start at `first` and advance by `step`, as ImagingScaleAffine() does. */
-function nearestPositions(outSize: number, inSize: number): Int32Array {
+export function nearestPositions(outSize: number, inSize: number): Int32Array {
   const step = inSize / outSize;
   let position = step * 0.5;
   const out = new Int32Array(outSize);

@@ -1,0 +1,798 @@
+[
+ {
+  "name": "frame through",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a0",
+    "faces": "a1"
+   },
+   {
+    "name": "Backing",
+    "metadata": {
+     "name": "Backing",
+     "lumina_print_role": "backing"
+    },
+    "vertices": "a2",
+    "faces": "a3"
+   },
+   {
+    "name": "Outline",
+    "metadata": {
+     "name": "Outline"
+    },
+    "vertices": "a4",
+    "faces": "a5"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a6",
+    "faces": "a7"
+   }
+  ],
+  "result": {
+   "vertices": "a8",
+   "faces": "a9",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 50.79167786899817
+  },
+  "validation": {
+   "false": null,
+   "true": null
+  }
+ },
+ {
+  "name": "separate backing",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a10",
+    "faces": "a11"
+   },
+   {
+    "name": "Backing",
+    "metadata": {
+     "name": "Backing",
+     "lumina_print_role": "backing"
+    },
+    "vertices": "a12",
+    "faces": "a13"
+   },
+   {
+    "name": "Outline",
+    "metadata": {
+     "name": "Outline"
+    },
+    "vertices": "a14",
+    "faces": "a15"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a16",
+    "faces": "a17"
+   }
+  ],
+  "result": {
+   "vertices": "a18",
+   "faces": "a19",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 49.33579691121818
+  },
+  "validation": {
+   "false": null,
+   "true": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  }
+ },
+ {
+  "name": "separate plate",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a20",
+    "faces": "a21"
+   },
+   {
+    "name": "Backing",
+    "metadata": {
+     "name": "Backing",
+     "lumina_print_role": "backing"
+    },
+    "vertices": "a22",
+    "faces": "a23"
+   },
+   {
+    "name": "Outline",
+    "metadata": {
+     "name": "Outline"
+    },
+    "vertices": "a24",
+    "faces": "a25"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a26",
+    "faces": "a27"
+   }
+  ],
+  "result": {
+   "vertices": "a28",
+   "faces": "a29",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 10.158335573799642
+  },
+  "validation": {
+   "false": null,
+   "true": null
+  }
+ },
+ {
+  "name": "bed coating",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a30",
+    "faces": "a31"
+   },
+   {
+    "name": "Outline",
+    "metadata": {
+     "name": "Outline"
+    },
+    "vertices": "a32",
+    "faces": "a33"
+   },
+   {
+    "name": "Coating",
+    "metadata": {
+     "name": "Coating"
+    },
+    "vertices": "a34",
+    "faces": "a35"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a36",
+    "faces": "a37"
+   }
+  ],
+  "result": {
+   "vertices": "a38",
+   "faces": "a39",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 52.823344983758126
+  },
+  "validation": {
+   "false": null,
+   "true": null
+  }
+ },
+ {
+  "name": "round frame",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a40",
+    "faces": "a41"
+   },
+   {
+    "name": "Outline",
+    "metadata": {
+     "name": "Outline"
+    },
+    "vertices": "a42",
+    "faces": "a43"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a44",
+    "faces": "a45"
+   }
+  ],
+  "result": {
+   "vertices": "a46",
+   "faces": "a47",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 49.94950204958218
+  },
+  "validation": {
+   "false": null,
+   "true": null
+  }
+ },
+ {
+  "name": "bevelled wall",
+  "meshes": [
+   {
+    "name": "Backing",
+    "metadata": {
+     "name": "Backing",
+     "lumina_print_role": "backing"
+    },
+    "vertices": "a48",
+    "faces": "a49"
+   },
+   {
+    "name": "Wire",
+    "metadata": {
+     "name": "Wire"
+    },
+    "vertices": "a50",
+    "faces": "a51"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a52",
+    "faces": "a53"
+   }
+  ],
+  "result": {
+   "vertices": "a54",
+   "faces": "a55",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 50.79167786899817
+  },
+  "validation": {
+   "false": null,
+   "true": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  }
+ },
+ {
+  "name": "levels almost equal",
+  "meshes": [
+   {
+    "name": "Backing",
+    "metadata": {
+     "name": "Backing",
+     "lumina_print_role": "backing"
+    },
+    "vertices": "a56",
+    "faces": "a57"
+   },
+   {
+    "name": "Top",
+    "metadata": {
+     "name": "Top"
+    },
+    "vertices": "a58",
+    "faces": "a59"
+   },
+   {
+    "name": "Step",
+    "metadata": {
+     "name": "Step"
+    },
+    "vertices": "a60",
+    "faces": "a61"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a62",
+    "faces": "a63"
+   }
+  ],
+  "result": {
+   "vertices": "a64",
+   "faces": "a65",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 50.79167786899817
+  },
+  "validation": {
+   "false": null,
+   "true": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  }
+ },
+ {
+  "name": "steps",
+  "meshes": [
+   {
+    "name": "Step 0",
+    "metadata": {
+     "name": "Step 0"
+    },
+    "vertices": "a66",
+    "faces": "a67"
+   },
+   {
+    "name": "Step 1",
+    "metadata": {
+     "name": "Step 1"
+    },
+    "vertices": "a68",
+    "faces": "a69"
+   },
+   {
+    "name": "Step 2",
+    "metadata": {
+     "name": "Step 2"
+    },
+    "vertices": "a70",
+    "faces": "a71"
+   },
+   {
+    "name": "Step 3",
+    "metadata": {
+     "name": "Step 3"
+    },
+    "vertices": "a72",
+    "faces": "a73"
+   },
+   {
+    "name": "Step 4",
+    "metadata": {
+     "name": "Step 4"
+    },
+    "vertices": "a74",
+    "faces": "a75"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a76",
+    "faces": "a77"
+   }
+  ],
+  "result": {
+   "vertices": "a78",
+   "faces": "a79",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 49.96941774612076
+  },
+  "validation": {
+   "false": null,
+   "true": null
+  }
+ },
+ {
+  "name": "far model",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a80",
+    "faces": "a81"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a82",
+    "faces": "a83"
+   }
+  ],
+  "result": {
+   "vertices": "a84",
+   "faces": "a85",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 50.79167786899817
+  },
+  "validation": {
+   "false": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   },
+   "true": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  }
+ },
+ {
+  "name": "same face",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a86",
+    "faces": "a87"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a88",
+    "faces": "a89"
+   }
+  ],
+  "result": {
+   "vertices": "a90",
+   "faces": "a91",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 50.79167786899817
+  },
+  "validation": {
+   "false": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   },
+   "true": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  }
+ },
+ {
+  "name": "covered hole",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a92",
+    "faces": "a93"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a94",
+    "faces": "a95"
+   }
+  ],
+  "error": {
+   "type": "KeychainPlacementError",
+   "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+  }
+ },
+ {
+  "name": "covered in one layer",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a96",
+    "faces": "a97"
+   },
+   {
+    "name": "Lid",
+    "metadata": {
+     "name": "Lid"
+    },
+    "vertices": "a98",
+    "faces": "a99"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a100",
+    "faces": "a101"
+   }
+  ],
+  "error": {
+   "type": "KeychainPlacementError",
+   "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+  }
+ },
+ {
+  "name": "loop inside",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a102",
+    "faces": "a103"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a104",
+    "faces": "a105"
+   }
+  ],
+  "error": {
+   "type": "KeychainPlacementError",
+   "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+  }
+ },
+ {
+  "name": "cut apart",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a106",
+    "faces": "a107"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a108",
+    "faces": "a109"
+   }
+  ],
+  "error": {
+   "type": "KeychainPlacementError",
+   "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+  }
+ },
+ {
+  "name": "hole opened",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a110",
+    "faces": "a111"
+   },
+   {
+    "name": "Post",
+    "metadata": {
+     "name": "Post"
+    },
+    "vertices": "a112",
+    "faces": "a113"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a114",
+    "faces": "a115"
+   }
+  ],
+  "error": {
+   "type": "KeychainPlacementError",
+   "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+  }
+ },
+ {
+  "name": "opened in one layer",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a116",
+    "faces": "a117"
+   },
+   {
+    "name": "Post",
+    "metadata": {
+     "name": "Post"
+    },
+    "vertices": "a118",
+    "faces": "a119"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a120",
+    "faces": "a121"
+   }
+  ],
+  "error": {
+   "type": "KeychainPlacementError",
+   "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+  }
+ },
+ {
+  "name": "islands",
+  "meshes": [
+   {
+    "name": "White",
+    "metadata": {
+     "name": "White"
+    },
+    "vertices": "a122",
+    "faces": "a123"
+   },
+   {
+    "name": "Keychain_Loop",
+    "metadata": {
+     "name": "Keychain_Loop",
+     "bambu_material_name": "White"
+    },
+    "vertices": "a124",
+    "faces": "a125"
+   }
+  ],
+  "result": {
+   "vertices": "a126",
+   "faces": "a127",
+   "metadata": {
+    "name": "Keychain_Loop",
+    "bambu_material_name": "White",
+    "lumina_print_role": "fitted_keychain_loop"
+   },
+   "color": [
+    10,
+    20,
+    30,
+    255
+   ],
+   "volume": 50.79167786899817
+  },
+  "validation": {
+   "false": null,
+   "true": null
+  }
+ }
+]

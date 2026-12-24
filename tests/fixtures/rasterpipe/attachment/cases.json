@@ -4364,6 +4364,2310 @@
      7.5
     ]
    ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-left",
+   "outline_width": 2.0,
+   "result": [
+    [
+     -0.4999999999999998,
+     7.100000000000003
+    ],
+    [
+     4.0,
+     3.0000000000000004
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-center",
+   "outline_width": 2.0,
+   "result": [
+    [
+     3.9999999999999996,
+     7.100000000000003
+    ],
+    [
+     4.0,
+     3.0000000000000004
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-right",
+   "outline_width": 2.0,
+   "result": [
+    [
+     8.5,
+     7.100000000000003
+    ],
+    [
+     4.0,
+     3.0000000000000004
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "left-center",
+   "outline_width": 2.0,
+   "result": [
+    [
+     -1.3,
+     3.0000000000000004
+    ],
+    [
+     4.0,
+     3.0000000000000004
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-left",
+   "outline_width": 1.05,
+   "result": [
+    [
+     2.922303345690006,
+     23.905655859396113
+    ],
+    [
+     16.799999999999997,
+     12.6
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-center",
+   "outline_width": 1.05,
+   "result": [
+    [
+     16.799999999999997,
+     23.939999999999998
+    ],
+    [
+     16.799999999999997,
+     12.6
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-right",
+   "outline_width": 1.05,
+   "result": [
+    [
+     30.699999999999996,
+     23.939999999999998
+    ],
+    [
+     16.799999999999997,
+     12.6
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "left-center",
+   "outline_width": 1.05,
+   "result": [
+    [
+     2.0999999999999996,
+     12.6
+    ],
+    [
+     16.799999999999997,
+     12.6
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.1,
+   "result": [
+    [
+     1.6499900000000005,
+     22.400000000000002
+    ],
+    [
+     16.0,
+     12.0
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.1,
+   "result": [
+    [
+     16.0,
+     25.65001
+    ],
+    [
+     16.0,
+     12.0
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.1,
+   "result": [
+    [
+     30.35001,
+     22.400000000000002
+    ],
+    [
+     16.0,
+     12.0
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.1,
+   "result": [
+    [
+     1.6499900000000005,
+     12.0
+    ],
+    [
+     16.0,
+     12.0
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.25,
+   "result": [
+    [
+     1.3,
+     5.7
+    ],
+    [
+     4.000000000000001,
+     3.0
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.25,
+   "result": [
+    [
+     4.000000000000001,
+     5.7
+    ],
+    [
+     4.000000000000001,
+     3.0
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.25,
+   "result": [
+    [
+     6.700000000000001,
+     5.7
+    ],
+    [
+     4.000000000000001,
+     3.0
+    ]
+   ]
+  },
+  {
+   "mask": "rectangle",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.25,
+   "result": [
+    [
+     0.5,
+     3.0
+    ],
+    [
+     4.000000000000001,
+     3.0
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-left",
+   "outline_width": 2.0,
+   "result": [
+    [
+     0.10000000000000009,
+     7.3000000000000025
+    ],
+    [
+     4.050000000000001,
+     2.9500000000000006
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-center",
+   "outline_width": 2.0,
+   "result": [
+    [
+     4.050000000000001,
+     7.3000000000000025
+    ],
+    [
+     4.050000000000001,
+     2.9500000000000006
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-right",
+   "outline_width": 2.0,
+   "result": [
+    [
+     8.0,
+     7.3000000000000025
+    ],
+    [
+     4.050000000000001,
+     2.9500000000000006
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "left-center",
+   "outline_width": 2.0,
+   "result": [
+    [
+     -0.7,
+     2.9500000000000006
+    ],
+    [
+     4.050000000000001,
+     2.9500000000000006
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-left",
+   "outline_width": 1.05,
+   "result": [
+    [
+     7.647379125755553,
+     21.35013692311706
+    ],
+    [
+     17.009999999999998,
+     12.39
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-center",
+   "outline_width": 1.05,
+   "result": [
+    [
+     17.009999999999998,
+     24.779999999999998
+    ],
+    [
+     17.009999999999998,
+     12.39
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-right",
+   "outline_width": 1.05,
+   "result": [
+    [
+     27.038534829304766,
+     22.872616149437963
+    ],
+    [
+     17.009999999999998,
+     12.39
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "left-center",
+   "outline_width": 1.05,
+   "result": [
+    [
+     4.62,
+     12.39
+    ],
+    [
+     17.009999999999998,
+     12.39
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.1,
+   "result": [
+    [
+     6.175441745799571,
+     22.504727139795893
+    ],
+    [
+     16.2,
+     11.799999999999999
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.1,
+   "result": [
+    [
+     16.2,
+     26.45001
+    ],
+    [
+     16.2,
+     11.799999999999999
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.1,
+   "result": [
+    [
+     26.224558254200435,
+     22.50472713979589
+    ],
+    [
+     16.2,
+     11.799999999999999
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.1,
+   "result": [
+    [
+     4.049990000000001,
+     11.799999999999999
+    ],
+    [
+     16.2,
+     11.799999999999999
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.25,
+   "result": [
+    [
+     1.9000000000000001,
+     5.9
+    ],
+    [
+     4.050000000000001,
+     2.95
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.25,
+   "result": [
+    [
+     4.050000000000001,
+     5.9
+    ],
+    [
+     4.050000000000001,
+     2.95
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.25,
+   "result": [
+    [
+     5.526448327242238,
+     5.226448327242237
+    ],
+    [
+     4.050000000000001,
+     2.95
+    ]
+   ]
+  },
+  {
+   "mask": "ring",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.25,
+   "result": [
+    [
+     1.1,
+     2.95
+    ],
+    [
+     4.050000000000001,
+     2.95
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-left",
+   "outline_width": 2.0,
+   "result": [
+    [
+     -0.4999999999999998,
+     7.100000000000003
+    ],
+    [
+     4.0,
+     3.0000000000000004
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-center",
+   "outline_width": 2.0,
+   "result": [
+    [
+     3.9999999999999996,
+     7.100000000000003
+    ],
+    [
+     4.0,
+     3.0000000000000004
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-right",
+   "outline_width": 2.0,
+   "result": [
+    [
+     8.5,
+     7.100000000000003
+    ],
+    [
+     4.0,
+     3.0000000000000004
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "left-center",
+   "outline_width": 2.0,
+   "result": [
+    [
+     -1.3,
+     3.0000000000000004
+    ],
+    [
+     4.0,
+     3.0000000000000004
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-left",
+   "outline_width": 1.05,
+   "result": [
+    [
+     2.922303345690006,
+     23.905655859396113
+    ],
+    [
+     16.799999999999997,
+     12.6
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-center",
+   "outline_width": 1.05,
+   "result": [
+    [
+     14.532602471678906,
+     22.467534828311013
+    ],
+    [
+     16.799999999999997,
+     12.6
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-right",
+   "outline_width": 1.05,
+   "result": [
+    [
+     30.699999999999996,
+     23.939999999999998
+    ],
+    [
+     16.799999999999997,
+     12.6
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "left-center",
+   "outline_width": 1.05,
+   "result": [
+    [
+     2.0999999999999996,
+     12.6
+    ],
+    [
+     16.799999999999997,
+     12.6
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.1,
+   "result": [
+    [
+     1.6499900000000005,
+     22.400000000000002
+    ],
+    [
+     16.0,
+     12.0
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.1,
+   "result": [
+    [
+     11.900000000000002,
+     22.400000000000002
+    ],
+    [
+     16.0,
+     12.0
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.1,
+   "result": [
+    [
+     30.35001,
+     22.400000000000002
+    ],
+    [
+     16.0,
+     12.0
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.1,
+   "result": [
+    [
+     1.6499900000000005,
+     12.0
+    ],
+    [
+     16.0,
+     12.0
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.25,
+   "result": [
+    [
+     1.3,
+     5.7
+    ],
+    [
+     4.000000000000001,
+     3.0
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.25,
+   "result": [
+    [
+     4.000000000000001,
+     5.7
+    ],
+    [
+     4.000000000000001,
+     3.0
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.25,
+   "result": [
+    [
+     6.700000000000001,
+     5.7
+    ],
+    [
+     4.000000000000001,
+     3.0
+    ]
+   ]
+  },
+  {
+   "mask": "bay",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.25,
+   "result": [
+    [
+     0.5,
+     3.0
+    ],
+    [
+     4.000000000000001,
+     3.0
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-left",
+   "outline_width": 2.0,
+   "result": [
+    [
+     -1.2000000000000002,
+     6.500000000000002
+    ],
+    [
+     4.0,
+     2.9499999999999997
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-center",
+   "outline_width": 2.0,
+   "result": [
+    [
+     4.0,
+     6.500000000000002
+    ],
+    [
+     4.0,
+     2.9499999999999997
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-right",
+   "outline_width": 2.0,
+   "result": [
+    [
+     9.200000000000001,
+     6.500000000000002
+    ],
+    [
+     4.0,
+     2.9499999999999997
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "left-center",
+   "outline_width": 2.0,
+   "result": [
+    [
+     -2.0,
+     2.9499999999999997
+    ],
+    [
+     4.0,
+     2.9499999999999997
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-left",
+   "outline_width": 1.05,
+   "result": [
+    [
+     -0.01769665430999523,
+     21.385655859396113
+    ],
+    [
+     16.799999999999997,
+     12.39
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-center",
+   "outline_width": 1.05,
+   "result": [
+    [
+     11.283040826173808,
+     17.837244821156606
+    ],
+    [
+     16.799999999999997,
+     12.39
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-right",
+   "outline_width": 1.05,
+   "result": [
+    [
+     33.64,
+     21.419999999999998
+    ],
+    [
+     16.799999999999997,
+     12.39
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "left-center",
+   "outline_width": 1.05,
+   "result": [
+    [
+     -0.8400000000000001,
+     12.39
+    ],
+    [
+     16.799999999999997,
+     12.39
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.1,
+   "result": [
+    [
+     -1.1500099999999998,
+     20.0
+    ],
+    [
+     16.0,
+     11.8
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.1,
+   "result": [
+    [
+     7.500000000000001,
+     20.0
+    ],
+    [
+     16.0,
+     11.8
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.1,
+   "result": [
+    [
+     33.15001000000001,
+     20.0
+    ],
+    [
+     16.0,
+     11.8
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.1,
+   "result": [
+    [
+     -1.1500099999999998,
+     11.800000000000002
+    ],
+    [
+     16.0,
+     11.8
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.25,
+   "result": [
+    [
+     0.6,
+     5.1000000000000005
+    ],
+    [
+     4.0,
+     2.95
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.25,
+   "result": [
+    [
+     4.0,
+     5.1000000000000005
+    ],
+    [
+     4.0,
+     2.95
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.25,
+   "result": [
+    [
+     7.4,
+     5.1000000000000005
+    ],
+    [
+     4.0,
+     2.95
+    ]
+   ]
+  },
+  {
+   "mask": "two islands",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.25,
+   "result": [
+    [
+     -0.20000000000000004,
+     2.95
+    ],
+    [
+     4.0,
+     2.95
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-left",
+   "outline_width": 2.0,
+   "result": [
+    [
+     1.8000000000000003,
+     5.600000000000001
+    ],
+    [
+     3.0500000000000003,
+     3.9499999999999997
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-center",
+   "outline_width": 2.0,
+   "result": [
+    [
+     3.0500000000000003,
+     5.600000000000001
+    ],
+    [
+     3.0500000000000003,
+     3.9499999999999997
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-right",
+   "outline_width": 2.0,
+   "result": [
+    [
+     4.300000000000001,
+     5.600000000000001
+    ],
+    [
+     3.0500000000000003,
+     3.9499999999999997
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "left-center",
+   "outline_width": 2.0,
+   "result": [
+    [
+     1.0,
+     3.9499999999999997
+    ],
+    [
+     3.0500000000000003,
+     3.9499999999999997
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-left",
+   "outline_width": 1.05,
+   "result": [
+    [
+     12.582303345690006,
+     17.605655859396112
+    ],
+    [
+     12.81,
+     16.59
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-center",
+   "outline_width": 1.05,
+   "result": [
+    [
+     12.81,
+     17.639999999999997
+    ],
+    [
+     12.81,
+     16.59
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-right",
+   "outline_width": 1.05,
+   "result": [
+    [
+     13.059999999999999,
+     17.639999999999997
+    ],
+    [
+     12.81,
+     16.59
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "left-center",
+   "outline_width": 1.05,
+   "result": [
+    [
+     11.76,
+     16.59
+    ],
+    [
+     12.81,
+     16.59
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.1,
+   "result": [
+    [
+     12.2,
+     16.4
+    ],
+    [
+     12.2,
+     15.8
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.1,
+   "result": [
+    [
+     12.2,
+     16.4
+    ],
+    [
+     12.2,
+     15.8
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.1,
+   "result": [
+    [
+     12.2,
+     16.4
+    ],
+    [
+     12.2,
+     15.8
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.1,
+   "result": [
+    [
+     11.6,
+     15.8
+    ],
+    [
+     12.2,
+     15.8
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.25,
+   "result": [
+    [
+     2.8335786437626904,
+     3.98357864376269
+    ],
+    [
+     3.05,
+     3.95
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.25,
+   "result": [
+    [
+     2.8335786437626904,
+     3.98357864376269
+    ],
+    [
+     3.05,
+     3.95
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.25,
+   "result": [
+    [
+     2.8335786437626904,
+     3.98357864376269
+    ],
+    [
+     3.05,
+     3.95
+    ]
+   ]
+  },
+  {
+   "mask": "one pixel",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.25,
+   "result": [
+    [
+     2.8,
+     3.95
+    ],
+    [
+     3.05,
+     3.95
+    ]
+   ]
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-left",
+   "outline_width": 2.0,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-center",
+   "outline_width": 2.0,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "top-right",
+   "outline_width": 2.0,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    0.0
+   ],
+   "preset": "left-center",
+   "outline_width": 2.0,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-left",
+   "outline_width": 1.05,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-center",
+   "outline_width": 1.05,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "top-right",
+   "outline_width": 1.05,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.42,
+    0.42
+   ],
+   "profile": [
+    4.0,
+    8.0,
+    2.5,
+    33.0
+   ],
+   "preset": "left-center",
+   "outline_width": 1.05,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.1,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.1,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.1,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.4,
+    0.4
+   ],
+   "profile": [
+    3.0,
+    4.0,
+    1.5,
+    180.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.1,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-left",
+   "outline_width": 0.25,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-center",
+   "outline_width": 0.25,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "top-right",
+   "outline_width": 0.25,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
+  },
+  {
+   "mask": "empty",
+   "scale": [
+    0.1,
+    0.1
+   ],
+   "profile": [
+    10.0,
+    14.0,
+    6.0,
+    -45.0
+   ],
+   "preset": "left-center",
+   "outline_width": 0.25,
+   "error": {
+    "type": "KeychainPlacementError",
+    "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
+   }
   }
  ],
  "vector": [
@@ -5640,6 +7944,445 @@
     "type": "KeychainPlacementError",
     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
    }
+  }
+ ],
+ "keychain_body": [
+  {
+   "body": "square",
+   "widths": [
+    0.0,
+    null
+   ],
+   "bounds": [
+    -0.15000000000000005,
+    -20.15,
+    30.15,
+    0.15
+   ],
+   "area": 615.0899999999998
+  },
+  {
+   "body": "square",
+   "widths": [
+    1.5,
+    null
+   ],
+   "bounds": [
+    -1.6500244140625,
+    -21.6500244140625,
+    31.6500244140625,
+    1.6500244140625
+   ],
+   "area": 775.8927636742592
+  },
+  {
+   "body": "square",
+   "widths": [
+    1.5,
+    0.0
+   ],
+   "bounds": [
+    -1.6500244140625,
+    -21.6500244140625,
+    31.6500244140625,
+    1.6500244140625
+   ],
+   "area": 775.8927636742592
+  },
+  {
+   "body": "square",
+   "widths": [
+    0.0,
+    1.0
+   ],
+   "bounds": [
+    -0.1500244140625,
+    -20.1500244140625,
+    30.1500244140625,
+    0.1500244140625
+   ],
+   "area": 615.0924707055092
+  },
+  {
+   "body": "hole",
+   "widths": [
+    0.0,
+    null
+   ],
+   "bounds": [
+    -0.15000000000000005,
+    -20.15,
+    30.15,
+    0.15
+   ],
+   "area": 559.7999999999998
+  },
+  {
+   "body": "hole",
+   "widths": [
+    1.5,
+    null
+   ],
+   "bounds": [
+    -1.6500244140625,
+    -21.6500244140625,
+    31.6500244140625,
+    1.6500244140625
+   ],
+   "area": 757.80322265625
+  },
+  {
+   "body": "hole",
+   "widths": [
+    1.5,
+    0.0
+   ],
+   "bounds": [
+    -1.6500244140625,
+    -21.6500244140625,
+    31.6500244140625,
+    1.6500244140625
+   ],
+   "area": 720.603515625
+  },
+  {
+   "body": "hole",
+   "widths": [
+    0.0,
+    1.0
+   ],
+   "bounds": [
+    -0.1500244140625,
+    -20.1500244140625,
+    30.1500244140625,
+    0.1500244140625
+   ],
+   "area": 586.60302734375
+  },
+  {
+   "body": "notch",
+   "widths": [
+    0.0,
+    null
+   ],
+   "bounds": [
+    -0.15000000000000005,
+    -20.15,
+    30.15,
+    0.15
+   ],
+   "area": 570.6899999999998
+  },
+  {
+   "body": "notch",
+   "widths": [
+    1.5,
+    null
+   ],
+   "bounds": [
+    -1.6500244140625,
+    -21.6500244140625,
+    31.6500244140625,
+    1.6500244140625
+   ],
+   "area": 767.4933496117592
+  },
+  {
+   "body": "notch",
+   "widths": [
+    1.5,
+    0.0
+   ],
+   "bounds": [
+    -1.6500244140625,
+    -21.6500244140625,
+    31.6500244140625,
+    1.6500244140625
+   ],
+   "area": 767.4933496117592
+  },
+  {
+   "body": "notch",
+   "widths": [
+    0.0,
+    1.0
+   ],
+   "bounds": [
+    -0.1500244140625,
+    -20.1500244140625,
+    30.1500244140625,
+    0.1500244140625
+   ],
+   "area": 570.6930566430092
+  },
+  {
+   "body": "triangle",
+   "widths": [
+    0.0,
+    null
+   ],
+   "bounds": [
+    -0.25426450696164155,
+    -17.23770866878004,
+    25.295648395345275,
+    0.17992087258349673
+   ],
+   "area": 208.97079025932183
+  },
+  {
+   "body": "triangle",
+   "widths": [
+    1.5,
+    null
+   ],
+   "bounds": [
+    -1.7542724609375,
+    -18.7376708984375,
+    26.795654296875,
+    1.679931640625
+   ],
+   "area": 317.3434445038438
+  },
+  {
+   "body": "triangle",
+   "widths": [
+    1.5,
+    0.0
+   ],
+   "bounds": [
+    -1.7542724609375,
+    -18.7376708984375,
+    26.795654296875,
+    1.679931640625
+   ],
+   "area": 317.3434445038438
+  },
+  {
+   "body": "triangle",
+   "widths": [
+    0.0,
+    1.0
+   ],
+   "bounds": [
+    -0.2542724609375,
+    -17.2376708984375,
+    25.295654296875,
+    0.179931640625
+   ],
+   "area": 208.97141410410404
+  },
+  {
+   "body": "islands",
+   "widths": [
+    0.0,
+    null
+   ],
+   "bounds": [
+    -0.15,
+    -18.15,
+    66.15,
+    0.15
+   ],
+   "area": 80.38000000000004
+  },
+  {
+   "body": "islands",
+   "widths": [
+    1.5,
+    null
+   ],
+   "bounds": [
+    -1.6500244140625,
+    -19.6500244140625,
+    67.6500244140625,
+    1.6500244140625
+   ],
+   "area": 173.98181641101837
+  },
+  {
+   "body": "islands",
+   "widths": [
+    1.5,
+    0.0
+   ],
+   "bounds": [
+    -1.6500244140625,
+    -19.6500244140625,
+    67.6500244140625,
+    1.6500244140625
+   ],
+   "area": 173.98181641101837
+  },
+  {
+   "body": "islands",
+   "widths": [
+    0.0,
+    1.0
+   ],
+   "bounds": [
+    -0.1500244140625,
+    -18.1500244140625,
+    66.1500244140625,
+    0.1500244140625
+   ],
+   "area": 80.38123047351837
+  }
+ ],
+ "worker": [
+  {
+   "path": "two islands",
+   "backing": null,
+   "unit": null,
+   "options": {},
+   "result": [
+    7.199999999999999,
+    3.9000000000000004
+   ]
+  },
+  {
+   "path": "two islands",
+   "backing": "rectangle",
+   "unit": null,
+   "options": {},
+   "result": [
+    7.199999999999999,
+    5.0
+   ]
+  },
+  {
+   "path": "two islands",
+   "backing": null,
+   "unit": null,
+   "options": {
+    "outline_width": 1.5
+   },
+   "result": [
+    8.8,
+    5.499999999999999
+   ]
+  },
+  {
+   "path": "two islands",
+   "backing": "rectangle",
+   "unit": null,
+   "options": {
+    "outline_width": 2.0
+   },
+   "result": [
+    9.200000000000003,
+    6.999999999999999
+   ]
+  },
+  {
+   "path": "square",
+   "backing": null,
+   "unit": 0.5,
+   "options": {},
+   "result": [
+    6.699999999999999,
+    5.0
+   ]
+  },
+  {
+   "path": "square",
+   "backing": null,
+   "unit": 0.5,
+   "options": {
+    "outline_width": 2.0
+   },
+   "result": [
+    8.7,
+    7.0
+   ]
+  },
+  {
+   "path": "triangle",
+   "backing": null,
+   "unit": 1.0,
+   "options": {
+    "outline_width": 1.0,
+    "preview_mask_path": "disk",
+    "use_raster_preview_center": true
+   },
+   "result": [
+    16.8383966570493,
+    4.919972142077528
+   ]
+  },
+  {
+   "path": "triangle",
+   "backing": "rectangle",
+   "unit": 1.0,
+   "options": {
+    "preview_mask_path": "small hole",
+    "use_raster_preview_center": true
+   },
+   "result": [
+    15.951743549995545,
+    3.931196249962844
+   ]
+  },
+  {
+   "path": "triangle",
+   "backing": "far islands",
+   "unit": 1.0,
+   "options": {
+    "preview_mask_path": "disk",
+    "use_raster_preview_center": true
+   },
+   "result": [
+    15.851743549995545,
+    4.031196249962845
+   ]
+  },
+  {
+   "path": "triangle",
+   "backing": "two islands",
+   "unit": 1.0,
+   "options": {
+    "use_raster_preview_center": true
+   },
+   "result": [
+    15.951743549995545,
+    4.031196249962845
+   ]
+  },
+  {
+   "path": "triangle",
+   "backing": null,
+   "unit": 1.0,
+   "options": {
+    "use_raster_preview_center": true
+   },
+   "result": [
+    11.451743549995545,
+    6.431196249962844
+   ]
+  },
+  {
+   "path": "triangle",
+   "backing": null,
+   "unit": 1.0,
+   "options": {
+    "preview_mask_path": "empty",
+    "use_raster_preview_center": true
+   },
+   "result": [
+    11.451743549995545,
+    6.431196249962844
+   ]
+  },
+  {
+   "path": "triangle",
+   "backing": null,
+   "unit": 1.0,
+   "options": {
+    "preview_mask_path": "disk"
+   },
+   "result": [
+    11.451743549995545,
+    6.431196249962844
+   ]
   }
  ]
 }

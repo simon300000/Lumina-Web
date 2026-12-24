@@ -4,7 +4,7 @@ and draw_keychain_footprint and _draw_loop_on_canvas in p06_bed_rendering.py.
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_loop_info.py
 
-Runs upstream ec3df716 with synthetic input. Writes tests/fixtures/rasterpipe/loop_info/: cases.json and
+Runs upstream e31d78c8 with synthetic input. Writes tests/fixtures/rasterpipe/loop_info/: cases.json and
 arrays.npz. {"array": key, "dtype": type} refers to an array; bool arrays are stored as 0 and 1.
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ from PIL import Image
 deterministic()
 
 from core.geometry_utils import keychain_loop_footprint
+from core.outline_geometry import dilate_raster_outline
 from core.pipeline import p06_bed_rendering as p06
 from core.pipeline import s05_preview_generation as s05
 
@@ -64,18 +65,20 @@ def infos() -> list[dict[str, Any]]:
         "int8": rng.integers(-1, 8, (60, 80, 5)).astype(np.int8),
     }
     backing = (y > 4) & (y < 58) & (x > 3) & (x < 76)
+    envelopes = {"backing": backing | masks["rectangle"], "padded": np.pad(backing, 6), "framed": dilate_raster_outline(masks["rectangle"], 9)[0]}
     cases: list[dict[str, Any]] = []
 
     def add(mask: str, material: str, **options: Any) -> None:
         loop_pos = options.pop("loop_pos", None)
-        use_backing = options.pop("backing", False)
+        envelope = options.pop("envelope", None)
+        framed = options.pop("framed", False)
         scale = options.pop("scale", 0.1)
         result = outcome(lambda: s05._calculate_loop_info(
             loop_pos, 4.0, 8.0, 2.5, masks[mask], materials[material], 80, 60, scale,
-            backing_mask=backing if use_backing else None, **options))
+            envelope=envelopes[envelope] if envelope else None, framed=framed, **options))
         cases.append({
             "mask": mask, "material": material, "loop_pos": None if loop_pos is None else list(map(number, loop_pos)),
-            "scale": scale, "backing": use_backing, "options": {k: number(v) for k, v in options.items()}, **result})
+            "scale": scale, "envelope": envelope, "framed": framed, "options": {k: number(v) for k, v in options.items()}, **result})
 
     for mask in masks:
         for material in materials:
@@ -87,9 +90,14 @@ def infos() -> list[dict[str, Any]]:
             add(mask, "many", loop_pos=point, offset_x=0.25, offset_y=-1.5)
     for preset in ("top-left", "top-right", "left-center", "right-center", "bottom-center", "other"):
         add("rectangle", "many", position_preset=preset, angle_deg=30.0)
-        add("rectangle", "few", position_preset=preset, offset_x=100.0, offset_y=-100.0, backing=True)
-    add("rectangle", "many", scale=0.42, backing=True)
-    return cases, masks, materials, backing
+        add("rectangle", "few", position_preset=preset, offset_x=100.0, offset_y=-100.0, envelope="backing")
+        add("rectangle", "many", position_preset=preset, angle_deg=30.0, envelope="framed", framed=True)
+        add("rectangle", "few", position_preset=preset, offset_y=1.0, envelope="padded", scale=0.42)
+    add("rectangle", "many", scale=0.42, envelope="backing")
+    for point in [(0, 0), (79.99, 59.99), (-5, 200.5), (31.25, 9.75)]:
+        add("rectangle", "many", loop_pos=point, offset_x=0.25, offset_y=-1.5, framed=True)
+        add("empty", "many", loop_pos=point, framed=True)
+    return cases, masks, materials, envelopes
 
 
 def drawings() -> list[dict[str, Any]]:
@@ -123,13 +131,13 @@ def drawings() -> list[dict[str, Any]]:
 
 
 def main() -> None:
-    info, masks, materials, backing = infos()
+    info, masks, materials, envelopes = infos()
     drawn = drawings()
     save_json(OUT / "cases.json", {
         "masks": {k: ref(v) for k, v in masks.items()}, "materials": {k: ref(v) for k, v in materials.items()},
-        "backing": ref(backing), "infos": info, "drawings": drawn})
+        "envelopes": {k: ref(v) for k, v in envelopes.items()}, "infos": info, "drawings": drawn})
     save_npz(OUT / "arrays.npz", **arrays)
-    write_manifest(OUT, source="Upstream ec3df716 results for synthetic input (formulas and a fixed seed)",
+    write_manifest(OUT, source="Upstream e31d78c8 results for synthetic input (formulas and a fixed seed)",
                    license="AGPL-3.0-only")
     print(len(info), "infos,", len(drawn), "drawings,", (OUT / "arrays.npz").stat().st_size, "bytes")
     print("errors:", sorted({f"{c['error']['type']}: {c['error']['message']}" for c in info if "error" in c}))
