@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/model_surface/pipeline.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/model_surface/pipeline.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
+//
+// Not ported yet: the transparent coating film (`enable_coating`), which needs core/print_layers, and
+// `preview_output` of the output library.
 //
 // Paths are storage paths (engine/storage.ts). Run in the engine or a compute Worker.
 

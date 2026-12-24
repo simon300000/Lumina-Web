@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/model_surface/validation.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/model_surface/validation.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Manifold calls need `await initManifold()` first.
 
 import { BuiltinError, ValueError } from "../../engine/errors.ts";
 import { Trimesh } from "../../lib/trimesh.ts";
-import { areaFaces, bodyCount, checkWatertight, faceComponents, isVolume, submesh } from "../../lib/trimesh_ops.ts";
+import { areaFaces, concatenate, isVolume } from "../../lib/trimesh_ops.ts";
 import { Manifold } from "../../wasm/manifold.ts";
+import { analyzeClosedShells, anyNeedsUnion } from "./cleanup.ts";
+import { PartExtractor, cachedFor, meshIsVolume, meshWatertight, takeFaces } from "./mesh_data.ts";
 import { ModelSurfaceError, isModelSurfaceFatalError } from "./types.ts";
 
 export const MODEL_SURFACE_MESH_NOT_WATERTIGHT = "model_surface_mesh_not_watertight";
@@ -17,6 +19,11 @@ export const MODEL_SURFACE_INVALID_FILE = "model_surface_invalid_file";
 export const MODEL_SURFACE_THICKNESS_UNKNOWN = "model_surface_thickness_unknown";
 export const MODEL_SURFACE_INSUFFICIENT_THICKNESS = "model_surface_insufficient_thickness";
 export const MODEL_SURFACE_BOOLEAN_FAILED = "model_surface_boolean_failed";
+export const MODEL_SURFACE_NO_PLANAR_REGION = "model_surface_no_planar_region";
+export const MODEL_SURFACE_AREA_TOO_SMALL = "model_surface_area_too_small";
+export const MODEL_SURFACE_INVALID_FACE_INDEX = "model_surface_invalid_face_index";
+export const MODEL_SURFACE_MULTI_ISLAND_UNSUPPORTED = "model_surface_multi_island_unsupported";
+export const MODEL_SURFACE_CONCAVITY_UNSUPPORTED = "model_surface_concavity_unsupported";
 
 /** `trimesh.iteration.reduce_cascade`. */
 export function reduceCascade<T>(operation: (a: T, b: T) => T, items: readonly T[]): T {
@@ -196,13 +203,16 @@ export function prepareSurfaceBaseForExport(mesh: Trimesh): Trimesh {
 
 /**
  * Validate that a model-surface mesh is safe for solid booleans: it must be closed, non-empty,
- * consistently wound and a volume.
+ * consistently wound and a volume, and so must each of its shells.
  */
 export function validateModelSurfaceMeshForBoolean(mesh: Trimesh): void {
   if (!(mesh instanceof Trimesh) || mesh.faceCount === 0) throw new ModelSurfaceError(MODEL_SURFACE_MESH_NOT_VOLUME);
-  const { isWatertight, isWindingConsistent } = checkWatertight(mesh);
+  const { isWatertight, isWindingConsistent } = meshWatertight(mesh);
   if (!isWatertight) throw new ModelSurfaceError(MODEL_SURFACE_MESH_NOT_WATERTIGHT);
-  if (!isWindingConsistent || !isVolume(mesh)) throw new ModelSurfaceError(MODEL_SURFACE_MESH_NOT_VOLUME);
+  if (!isWindingConsistent || !meshIsVolume(mesh)) throw new ModelSurfaceError(MODEL_SURFACE_MESH_NOT_VOLUME);
+  const { status } = analyzeClosedShells(mesh);
+  if (status === "not_watertight") throw new ModelSurfaceError(MODEL_SURFACE_MESH_NOT_WATERTIGHT);
+  if (status !== "ok") throw new ModelSurfaceError(MODEL_SURFACE_MESH_NOT_VOLUME);
 }
 
 /** `mesh.copy()` with fresh arrays, as trimesh deep-copies them. */
@@ -212,29 +222,84 @@ function copyMesh(mesh: Trimesh): Trimesh {
   return copy;
 }
 
+/** A mesh for booleans in which only the intersecting groups were unioned. */
+export interface PreparedBooleanMesh {
+  mesh: Trimesh;
+  /** Face of the source mesh → face here, -1 for faces of a unioned group. Null: nothing was unioned. */
+  faceMap: Int32Array | null;
+  /** Shell of a unioned group → the `[start, end)` faces of its union. */
+  rebuiltGroupRanges: ReadonlyMap<number, readonly [number, number]>;
+}
+
+function unionIntersectingGroups(mesh: Trimesh): PreparedBooleanMesh {
+  validateModelSurfaceMeshForBoolean(mesh);
+  const analysis = analyzeClosedShells(mesh);
+  const rebuiltGroupRanges = new Map<number, readonly [number, number]>();
+  if (!anyNeedsUnion(analysis)) return { mesh, faceMap: null, rebuiltGroupRanges };
+
+  const { faces } = mesh;
+  const extractor = new PartExtractor(mesh.vertices, mesh.vertexCount);
+  const partOf = (indices: ArrayLike<number>): Trimesh => {
+    const part = extractor.extract(takeFaces(faces, indices));
+    return new Trimesh(part.vertices, part.faces);
+  };
+  const parts: Trimesh[] = [];
+  const faceMap = new Int32Array(mesh.faceCount).fill(-1);
+  let faceCount = 0;
+
+  const isUntouched = new Uint8Array(mesh.faceCount);
+  for (const group of analysis.groups) {
+    if (group.needsUnion) continue;
+    for (const shell of group.shellIndices) for (const face of analysis.components[shell]!) isUntouched[face] = 1;
+  }
+  const untouched: number[] = [];
+  isUntouched.forEach((value, face) => {
+    if (value !== 1) return;
+    faceMap[face] = untouched.length;
+    untouched.push(face);
+  });
+  if (untouched.length > 0) {
+    parts.push(partOf(untouched));
+    faceCount = untouched.length;
+  }
+
+  for (const group of analysis.groups) {
+    if (!group.needsUnion) continue;
+    let unioned: Trimesh;
+    try {
+      unioned = manifoldUnion(group.shellIndices.map((shell) => partOf(analysis.components[shell]!)));
+    } catch (error) {
+      if (isModelSurfaceFatalError(error)) throw error;
+      if (!(error instanceof BuiltinError)) throw error;
+      throw new ModelSurfaceError(MODEL_SURFACE_BOOLEAN_FAILED);
+    }
+    if (!isVolume(unioned)) throw new ModelSurfaceError(MODEL_SURFACE_BOOLEAN_FAILED);
+    const range = [faceCount, faceCount + unioned.faceCount] as const;
+    faceCount = range[1];
+    for (const shell of group.shellIndices) rebuiltGroupRanges.set(shell, range);
+    parts.push(unioned);
+  }
+
+  const result = parts.length === 1 ? parts[0]! : concatenate(parts);
+  if (!meshIsVolume(result)) throw new ModelSurfaceError(MODEL_SURFACE_BOOLEAN_FAILED);
+  Object.assign(result.metadata, structuredClone(mesh.metadata ?? {}));
+  return { mesh: result, faceMap, rebuiltGroupRanges };
+}
+
 /**
- * Return a validated single-volume mesh for model-surface booleans. Independent positive volumes are
- * unioned; reversed inner shells are preserved as cavity geometry. `takeOwnership` (internal) allows an
- * already validated single body to be returned without a copy.
+ * Prepare a validated mesh for booleans, unioning only groups of intersecting positive shells. Other groups,
+ * such as boxes with cavities and separate parts, keep their triangles. The result is cached and shared: do not
+ * change it. Without a union it is `mesh` itself.
+ */
+export const getPreparedBooleanMesh = (mesh: Trimesh): PreparedBooleanMesh => cachedFor(mesh, unionIntersectingGroups);
+
+/**
+ * Return a validated volume mesh for model-surface booleans. `takeOwnership` (internal) allows an already
+ * valid mesh to be returned without a copy.
  */
 export function prepareModelSurfaceMeshForBoolean(
   mesh: Trimesh, { takeOwnership = false }: { takeOwnership?: boolean } = {},
 ): Trimesh {
-  validateModelSurfaceMeshForBoolean(mesh);
-  if (takeOwnership && bodyCount(mesh) <= 1) return mesh;
-  const parts = submesh(mesh, faceComponents(mesh, 4), true);
-  if (parts.length <= 1) return takeOwnership ? mesh : copyMesh(mesh);
-  if (!parts.every(isVolume)) return takeOwnership ? mesh : copyMesh(mesh);
-
-  let result: Trimesh;
-  try {
-    result = manifoldUnion(parts);
-  } catch (error) {
-    if (isModelSurfaceFatalError(error)) throw error;
-    if (!(error instanceof BuiltinError)) throw error;
-    throw new ModelSurfaceError(MODEL_SURFACE_BOOLEAN_FAILED);
-  }
-  if (!isVolume(result)) throw new ModelSurfaceError(MODEL_SURFACE_BOOLEAN_FAILED);
-  Object.assign(result.metadata, structuredClone(mesh.metadata ?? {}));
-  return result;
+  const prepared = unionIntersectingGroups(mesh);
+  return prepared.faceMap === null && !takeOwnership ? copyMesh(mesh) : prepared.mesh;
 }

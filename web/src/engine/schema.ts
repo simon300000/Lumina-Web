@@ -461,9 +461,18 @@ const INT_TEXT = /^[+-]?([0-9]+(?:_[0-9]+)*)(?:\.0+)?$/;
 
 class IntSchema extends NumberSchema {
   protected readonly typeName = "int";
+  private onlyInteger = false;
+
+  /** `StrictInt`. */
+  strict(): this {
+    const copy = this.clone();
+    copy.onlyInteger = true;
+    return copy;
+  }
 
   protected check(value: unknown, loc: Loc, context: Context): Result<number> {
     let result: bigint;
+    const isStrict = context.strict || this.onlyInteger;
     const number = pyNumber(value);
     if (number !== null && "int" in number) {
       result = number.int;
@@ -479,13 +488,13 @@ class IntSchema extends NumberSchema {
         return fail(context, loc, "int_parsing_size",
           "Unable to parse input string as an integer, exceeded maximum size");
       }
-      if (context.strict) return fail(context, loc, "int_type", "Input should be a valid integer");
+      if (isStrict) return fail(context, loc, "int_type", "Input should be a valid integer");
       lower(context, LAX);
       result = BigInt(float);
-    } else if (!context.strict && typeof value === "boolean") {
+    } else if (!isStrict && typeof value === "boolean") {
       lower(context, LAX);
       result = value ? 1n : 0n;
-    } else if (!context.strict && typeof value === "string") {
+    } else if (!isStrict && typeof value === "string") {
       if (hasLoneSurrogate(value)) return unicodeError(context, loc);
       const text = rustTrim(value);
       const match = INT_TEXT.exec(text);
