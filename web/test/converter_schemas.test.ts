@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Reference: tools/oracle/gen_converter_schemas.py, Pydantic 2.14.4 on Lumina-Layers ec3df716, results in
+// Reference: tools/oracle/gen_converter_schemas.py, Pydantic 2.14.4 on Lumina-Layers e31d78c8, results in
 // tests/fixtures/converter-schemas/cases.json (run `tools/oracle/run.sh python tools/oracle/gen_converter_schemas.py`).
 //
 // STANDARD (level E), written before any implementation exists. There is no tolerance. A reference case passes only

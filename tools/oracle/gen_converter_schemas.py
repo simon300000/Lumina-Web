@@ -50,7 +50,7 @@ LUT_FIELDS = ["source_kind", "lut_name", "lut_names", "material_type", "vendor",
 MODEL_NAMES = [
     # converter.py, in file order
     "ColorReplacementItem", "VirtualMaterial", "FridgeMagnetItem", "SvgHoleCompensationOptions",
-    "ConvertPreviewRequest", "RecipeOverrideItem", "CoatingMaterialReference", "ConvertGenerateRequest",
+    "CloisonneOptions", "ConvertPreviewRequest", "RecipeOverrideItem", "CoatingMaterialReference", "ConvertGenerateRequest",
     "LargeFormatGenerateRequest", "LargeFormatConvertGenerateRequest", "PuzzleLayoutPreviewRequest",
     "PuzzleGenerateRequest", "ConvertBatchRequest", "ColorReplaceRequest", "ColorReplacePair",
     "ColorReplaceBatchRequest", "FreeColorMutationRequest", "FreeColorMutationResponse",
@@ -63,7 +63,7 @@ MODEL_NAMES = [
     "ReplacementHistoryRequest", "ReplacementHistoryResponse", "RegionReplaceResponse",
     "CleanupSessionFilesRequest", "CleanupSessionFilesResponse", "KeychainAnchorRequest",
     "KeychainAnchorResponse", "VectorPreviewRendererRequest", "VectorPreviewRendererResponse",
-    "BedSizeItem", "BedSizeListResponse", "GradientMaterialColour", "GradientRegionItem",
+    "OutlineFrameRequest", "BedSizeItem", "BedSizeListResponse", "GradientMaterialColour", "GradientRegionItem",
     "GradientGroupItem", "GradientGroupsResponse",
     # dynamic_material.py
     "DynamicMaterialLayerCapOptionResponse", "DynamicMaterialRecipeResponse",
@@ -73,7 +73,7 @@ MODEL_NAMES = [
     "RegionRecipeEntry", "RegionRecipeResponse", "PerformanceTimingResponse", "PreviewResponse",
     "ColorReplaceResponse", "MergePreviewResponse", "GenerateResponse", "PuzzleLayoutPreviewResponse",
     "PuzzleGenerateResponse", "LargeFormatGenerateResponse", "BatchItemResult", "WarningEntry",
-    "BatchPreviewItem", "BatchResponse", "HeightmapUploadResponse", "CropResponse",
+    "BatchPreviewItem", "BatchResponse", "WireMapUploadResponse", "HeightmapUploadResponse", "CropResponse",
     "AutoDetectColorsResponse", "ResetReplacementsResponse",
 ]
 
@@ -140,6 +140,7 @@ BASES: dict[str, dict[str, Any]] = {
     "VirtualMaterial": {"name": "Black", "hex": "#000000"},
     "FridgeMagnetItem": FRIDGE,
     "SvgHoleCompensationOptions": {},
+    "CloisonneOptions": {},
     "ConvertPreviewRequest": LUT,
     "RecipeOverrideItem": RECIPE_OVERRIDE,
     "CoatingMaterialReference": {"source": "palette", "key": "k"},
@@ -195,6 +196,10 @@ BASES: dict[str, dict[str, Any]] = {
     "KeychainAnchorResponse": {"x": 0.5, "y": 0.5},
     "VectorPreviewRendererRequest": {"session_id": "s"},
     "VectorPreviewRendererResponse": {"session_id": "s", "job_token": "j", "requested_renderer": "segmented"},
+    "OutlineFrameRequest": {
+        "editor_content_revision": 0, "width": 2, "pitch": 0.08, "backing": 1.6, "optical": 0.4, "face": "down",
+        "scale_x": 1, "scale_y": 1,
+    },
     "BedSizeItem": {"label": "b", "width_mm": 256, "height_mm": 256},
     "BedSizeListResponse": {"beds": []},
     "GradientMaterialColour": GRADIENT_COLOUR,
@@ -232,6 +237,7 @@ BASES: dict[str, dict[str, Any]] = {
     "WarningEntry": {"code": "plate-overflow", "message": "m"},
     "BatchPreviewItem": {"url": "u", "filename": "f", "tx_mm": 0.5, "ty_mm": 0.5, "width_mm": 1, "depth_mm": 1},
     "BatchResponse": {**HEADLINE, "results": []},
+    "WireMapUploadResponse": {"thumbnail_url": "t", "original_size": [2, 3], "kind": "raster", "warnings": []},
     "HeightmapUploadResponse": {
         **HEADLINE, "thumbnail_url": "t", "original_size": [2, 3], "color_height_map": {}, "warnings": [],
     },
@@ -366,7 +372,7 @@ def analyze(annotation: Any, metadata: tuple = ()) -> dict[str, Any]:
         info["kind"] = "float"
     elif annotation is str:
         info["kind"] = "str"
-    elif annotation is Any:
+    elif annotation in (Any, object):
         info["kind"] = "any"
     elif origin is Literal:
         info.update(kind="literal", values=list(arguments))
@@ -796,6 +802,65 @@ def direct_special() -> None:
     # The same item twice keeps the lists independent (checked in the test as well).
 
 
+def cloisonne_special() -> None:
+    """The nozzle validator reads other fields, also when they are wrong and when the nozzle is not given."""
+    on = {"enable_cloisonne": True}
+    nozzles = ["0.4", "0.2", "0.6", "0.8", "1", "4", "0.4mm", " 0.4 MM ", "0.4 mm", "0.4mmmm", "mm", "", "x", "0", "-1",
+               "nan", "inf", "1e-1", "1_0", ".4", "4e-1mm", 0.4, None]
+    variants = [
+        *({**on, "nozzle_size": value} for value in nozzles),
+        *({**on, "nozzle_size": nozzle, "wire_width_mm": width}
+          for nozzle in ("0.4", "0.6", "0.8", "1.2") for width in (0.2, 0.25, 0.4, 0.5, 1.2)),
+        on, {**on, "wire_width_mm": 0.2}, {**on, "wire_width_mm": 5, "nozzle_size": "4"},
+        {**on, "wire_width_mm": 5, "nozzle_size": "x"}, {"enable_cloisonne": "maybe", "nozzle_size": "x"},
+        {"enable_cloisonne": "yes", "nozzle_size": "0.6mm"}, {"nozzle_size": "x"}, {"nozzle_size": "0.4mm"},
+        {**on, "nozzle_size": "0.4mm", "svg_hole_compensation_enabled": True, "cloisonne_wire_source": "svg"},
+        {**on, "wire_height_mm": 0.03, "nozzle_size": "0"},
+    ]
+    for changes in variants:
+        add("CloisonneOptions", changes)
+    for name in GENERATE:
+        for changes in variants[::5]:
+            add(name, gen(**changes))
+        add(name, gen(**on, nozzle_size="x", target_width_mm=0, project_revision_file_id="a" * 129))
+        add(name, gen(**on, nozzle_size="0.4mm", backing_output="separate_project"))
+
+
+def outline_and_source_special() -> None:
+    separate = {"backing_output": "separate_project", **SINGLE}
+    five = ["5-Color Extended", "5-Color Extended (1444)", " 5-Color Extended", "5-color extended", "5-Color",
+            "5-Color (Standard)", "8-Color 5-Color Extended"]
+    variants = [
+        {**separate, "outline_through_backing": True}, {"outline_through_backing": True},
+        {**separate, "outline_through_backing": True, "enable_relief": True},
+        {**separate, "enable_fridge_magnet": True, "fridge_magnets": magnets(3), "structure_mode": "Double-sided"},
+        {"enable_fridge_magnet": True, "structure_mode": "Double-sided"},
+        {"enable_fridge_magnet": True, "fridge_magnets": magnets(3), "enable_relief": True,
+         "backing_infill_density_percent": 50},
+        *({"color_mode": mode} for mode in five), *({**separate, "color_mode": mode} for mode in five),
+        {**separate, "color_mode": "5-Color Extended", "material_source": "material_archive"},
+        {**separate, "color_mode": "5-Color Extended", "material_source": "lut"},
+        # The colour layer height sets the magnet backing, under either name.
+        *({"enable_fridge_magnet": True, "fridge_magnets": magnets(3), key: value}
+          for key in ("layer_height_mm", "material_layer_height_mm") for value in (0.04, 0.08, 0.1, 0.12, 0.2, 0.28)),
+        {"layer_height_mm": 0.1, "material_layer_height_mm": 0.2}, {"layer_height_mm": None},
+        {"layer_height_mm": None, "material_layer_height_mm": 0.2}, {"material_layer_height_mm": None},
+        {"material_layer_height_mm": 0}, {"material_layer_height_mm": "x"}, {"material_layer_height_mm": 2},
+        {"layer_height_mm": 0, "material_layer_height_mm": 0.2},
+        {"workshop_form_plan": {"a": [1, None]}}, {"face_orientation": "up"}, {"material_source": "other"},
+        {"enable_inner_outline": True, "inner_outline_width": 10}, {"enable_inner_outline": False},
+        {"inner_outline_width": INF},
+    ]
+    for name in GENERATE:
+        for changes in variants[::4] if name == "LargeFormatConvertGenerateRequest" else variants:
+            add(name, gen(**changes))
+        # Reads lut_name, which the test's model without the LUT fields does not have.
+        add(name, {**separate, "color_mode": "5-Color Extended", "lut_name": "__material_archive__"},
+            pending=True)
+    for mode in five:
+        add("ConvertPreviewRequest", gen(color_mode=mode))
+
+
 def wrapper_special() -> None:
     separate = {"backing_output": "separate_project", **SINGLE}
     params_variants = [
@@ -1168,6 +1233,8 @@ def main() -> None:
     init_defaults()
     generic_cases()
     direct_special()
+    cloisonne_special()
+    outline_and_source_special()
     wrapper_special()
     pending_lut()
     dynamic_special()

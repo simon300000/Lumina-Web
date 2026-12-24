@@ -11,9 +11,7 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
-import { PreviewResponse } from "../src/api/schemas/responses";
 import { fileRegistry, sessionStore } from "../src/api/dependencies";
-import { MODEL_SURFACE_PUBLIC_ERROR_MESSAGES } from "../src/api/routers/converter/common";
 import { waitForGlbJobs } from "../src/api/routers/converter/async_glb";
 import type { HttpResponse } from "../src/engine/http";
 import { openFileWriter, readFileBytes, writeFile } from "../src/engine/storage";
@@ -320,24 +318,7 @@ function negativeZeros(value: unknown, path = ""): string[] {
   return [];
 }
 
-// Upstream answers of e31d78c8 that other parts of the sync add: the public texts of the new error codes
-// (routers/converter/common.ts) and a preview field. Until the parts are here, the first ones have the general
-// answer and the field is absent. Remove this function when both are merged: then it changes nothing.
-function withoutMissingParts(value: Json): Json {
-  if (Array.isArray(value)) return value.map(withoutMissingParts);
-  if (value === null || typeof value !== "object") return value;
-  if (typeof value.error === "string" && value.error.startsWith("model_surface_") &&
-    !Object.hasOwn(MODEL_SURFACE_PUBLIC_ERROR_MESSAGES, value.error)) {
-    return { code: "model_surface_selection_invalid", message: "Select a valid model surface.", recoverable: true };
-  }
-  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withoutMissingParts(item)]));
-}
-
-const { generate_3mf: wanted3mf, ...reference } = expected;
-const wantedRest = withoutMissingParts(reference);
-if (!Object.hasOwn(PreviewResponse.fields, "svg_hole_compensation_enabled")) {
-  delete wantedRest.preview_ok.body.svg_hole_compensation_enabled;
-}
+const { generate_3mf: wanted3mf, ...wantedRest } = expected;
 
 // Known difference: the engine writes the float -0.0 of a response as 0 (JSON.stringify), so normals and
 // axes that are -0.0 in the original are 0 here. No value changes. The strict comparison is skipped.
