@@ -48,9 +48,9 @@ export type ServiceWorkerOutput =
 
 export type ServiceWorkerReply = { response: ApiResponseMessage } | { error: string };
 
-/** API paths whose GET requests the service worker answers from storage or static files. */
-export function isResourcePath(path: string): boolean {
-  return path.startsWith("/api/files/") || path.startsWith("/api/system/machine-registry/assets/");
+/** API paths of static files. The static host also has them, below the same path. */
+export function isStaticApiPath(path: string): boolean {
+  return path.startsWith("/api/system/machine-registry/assets/");
 }
 
 export function isApiPath(path: string): boolean {

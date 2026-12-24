@@ -13,13 +13,14 @@ import { type EngineRequest, HTTPException, HttpResponse, jsonResponse } from ".
 import { STORAGE_PATH_HEADER } from "../engine/protocol";
 import { APIRouter, RequestValidationError, dispatch } from "../engine/router";
 import * as t from "../engine/schema";
-import { cleanupAbandonedFiles } from "../engine/storage";
+import { cleanupAbandonedFiles, getEngineId } from "../engine/storage";
 import { tryLock } from "../engine/db";
 import { startMaterialSyncAutoRefreshTasks } from "./material_sync_scheduler";
 import { activeRequests, fileRegistry, sessionStore, workerPool } from "./dependencies";
 import { internalProcessingError, processingStage, resourceError, toHttpException } from "./errors";
 import { startFeedbackCleanup } from "./feedback_assembler";
 import { serveFile } from "./file_response";
+import { touchSession } from "./session_touch";
 import { router as calibrationRouter } from "./routers/calibration";
 import { router as contributionsRouter } from "./routers/contributions";
 import { router as converterRouter } from "./routers/converter";
@@ -120,11 +121,13 @@ function sanitizeClientLogValue(value: unknown, depth = 0): unknown {
 const appRouter = new APIRouter();
 
 /**
- * Serve a registered file to axios requests and download links. The service worker serves the same URL to
- * all other requests.
+ * Serve a registered file to axios and `fetch` requests and download links. The service worker serves the same
+ * URL to all other requests, such as images.
  */
 appRouter.get("/api/files/{file_id}", {}, async ({ path, request }) => {
-  const touch = (sessionId: string) => sessionStore.touch(sessionId);
+  // Another tab can also read a file. Its engine then renews the session.
+  const touch = (sessionId: string, engineId: string) =>
+    engineId === getEngineId() ? sessionStore.touch(sessionId) : touchSession(sessionId, engineId);
   const file = await serveFile(fileRegistry, touch, path.file_id, request.headers);
   file.response.headers.set(STORAGE_PATH_HEADER, file.path);
   return file.response;

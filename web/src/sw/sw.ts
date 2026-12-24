@@ -6,14 +6,15 @@
  */
 import { FileRegistry, keepSessionFiles } from "../api/file_registry";
 import { serveFile } from "../api/file_response";
+import { touchSession } from "../api/session_touch";
 import { SessionRequest } from "../api/schemas/session";
 import { openExistingDatabase, runTransaction, type transaction } from "../engine/db";
 import { HTTPException, type HttpResponse, jsonResponse } from "../engine/http";
 import {
-  type ServiceWorkerInput, type ServiceWorkerOutput, type ServiceWorkerReply, TOUCH_CHANNEL, type TouchMessage,
+  type ServiceWorkerInput, type ServiceWorkerOutput, type ServiceWorkerReply,
   isApiPath, toBrowserResponse,
 } from "../engine/protocol";
-import { holdFile, runningEngineIds } from "../engine/storage";
+import { streamHeldFile } from "../engine/storage";
 import type { AppManifest } from "./manifest";
 import { trimmedImage } from "./trim";
 
@@ -145,29 +146,6 @@ async function site(event: FetchEvent, url: URL): Promise<Response> {
 // ---------------------------------------------------------------------------------------------------------
 // API resources
 
-/** Ask the engine that owns the session to renew it. Null means that the engine or session is gone. */
-async function touchSession(sessionId: string, engineId: string): Promise<number | null> {
-  const channel = new BroadcastChannel(TOUCH_CHANNEL);
-  const id = crypto.randomUUID();
-  let checkTimer: ReturnType<typeof setInterval> | undefined;
-  try {
-    return await new Promise<number | null>((resolve) => {
-      channel.onmessage = ({ data }: MessageEvent<TouchMessage>) => {
-        if (data.type === "touched" && data.id === id) resolve(data.expiresAt);
-      };
-      const message: TouchMessage = { type: "touch", id, engineId, sessionId };
-      channel.postMessage(message);
-      // The engine may be busy, so only give up when it is no longer running.
-      const check = () => void runningEngineIds().then((ids) => !ids.has(engineId) && resolve(null));
-      check();
-      checkTimer = setInterval(check, 1000);
-    });
-  } finally {
-    clearInterval(checkTimer);
-    channel.close();
-  }
-}
-
 /** Run `fn` with a registry that uses an existing database. */
 async function withRegistry<T>(fn: (registry: FileRegistry) => Promise<T>): Promise<T> {
   const database = await openExistingDatabase();
@@ -186,25 +164,7 @@ async function streamStoredFile(response: HttpResponse, path: string): Promise<R
   if (!(body instanceof Blob) || body.size === 0) {
     return toBrowserResponse({ status: response.status, headers: [...response.headers], body });
   }
-  const release = await holdFile(path);
-  const reader = body.stream().getReader();
-  const stream = new ReadableStream<Uint8Array>({
-    async pull(controller) {
-      try {
-        const { done, value } = await reader.read();
-        if (!done) return controller.enqueue(value);
-        controller.close();
-      } catch (error) {
-        controller.error(error);
-      }
-      release();
-    },
-    async cancel(reason) {
-      release();
-      await reader.cancel(reason);
-    },
-  });
-  return new Response(stream, { status: response.status, headers: response.headers });
+  return new Response(await streamHeldFile(body, path), { status: response.status, headers: response.headers });
 }
 
 async function registeredFile(fileId: string, request: Request): Promise<Response> {
