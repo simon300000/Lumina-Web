@@ -28,6 +28,14 @@ export interface ExportMaterial {
   readonly rgb: Readonly<RGB>;
 }
 
+/** `cloisonne_wire_material_name`: allocate the same dedicated wire identity for a piece and its assembly. */
+export function cloisonneWireMaterialName(slotNames: readonly string[]): string {
+  if (!slotNames.includes("Wire")) return "Wire";
+  let name = "Cloisonne Wire";
+  for (let suffix = 2; slotNames.includes(name); suffix++) name = `Cloisonne Wire (${suffix})`;
+  return name;
+}
+
 /**
  * Follow a uniform source material type; mixed or unknown types use PLA.
  *

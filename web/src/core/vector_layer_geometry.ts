@@ -297,7 +297,7 @@ export function nodeIndexedPolygonRingContacts(polygon: IndexedPolygon): Indexed
 // --------------------------------------------------------------- polygon parts
 
 /** Extract positive-area polygons while discarding dimensional residue. */
-function printablePolygonParts(geometry: Geometry): Polygon[] {
+export function printablePolygonParts(geometry: Geometry): Polygon[] {
   if (geometry instanceof GeometryCollection) return geometry.geoms.flatMap(printablePolygonParts);
   if (!(geometry instanceof Polygon || geometry instanceof MultiPolygon)) return [];
   if (geometry.isEmpty || geometry.area <= 0) return [];
