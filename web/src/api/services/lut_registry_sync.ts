@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/services/lut_registry_sync.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/services/lut_registry_sync.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -11,6 +11,7 @@
  *   entries in those pages for a dynamic registry. These branches of `_fetch_lut_catalog`,
  *   `_resolve_catalog_entry_for_install` and `_download_limited_package` can never run here.
  *   The page functions themselves (`cachedCatalogSlice` and `cachedPreviews`) are kept.
+ * - `LutRegistryProxyError` is not ported: a web page cannot see that the system's proxy failed.
  * - A browser refuses a redirect without saying so. It is reported as a failed connection.
  * - Paths are relative to the user's library, and have no symbolic links. The lock file is a Web Lock, which
  *   the browser releases when its tab closes, so it can never be stale. The LUT and the index are written in

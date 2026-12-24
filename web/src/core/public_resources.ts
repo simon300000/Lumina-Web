@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/public_resources.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/public_resources.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -14,7 +14,9 @@ import { effectivePreferences } from "./resource_sources";
 export const PUBLIC_REGISTRY_URL = "https://materials.luminastudio.com.cn/api/material-registry/v1";
 export const PUBLIC_REGISTRY_FALLBACK_URL = "https://dan5.shmx.top/api/material-registry/v1";
 export const PUBLIC_CHANNELS = ["official", "community"] as const;
-export const GITHUB_CATALOG_URL =
+export const GITHUB_CATALOG_URL = "https://lumina-layer-studio.github.io/Lumina-materials/public/v1";
+/** The earlier address. It still works as a mirror, but its contents are not updated. */
+export const LEGACY_GITHUB_CATALOG_URL =
   "https://raw.githubusercontent.com/lumina-layer-studio/Lumina-materials/master/public/v1";
 
 const rstripSlash = (value: string) => value.replace(/\/+$/, "");
@@ -31,7 +33,9 @@ export function workshopMirrorUrl(): string {
 
 export async function isStaticCatalog(url: string): Promise<boolean> {
   const preferences = await effectivePreferences();
-  return Boolean(url) && [publicCatalogUrl(), GITHUB_CATALOG_URL, preferences.mirror_url].includes(rstripSlash(url));
+  return Boolean(url) && [
+    publicCatalogUrl(), GITHUB_CATALOG_URL, LEGACY_GITHUB_CATALOG_URL, preferences.mirror_url,
+  ].includes(rstripSlash(url));
 }
 
 export async function resourceProvider(family: string): Promise<"github" | "registry" | "disabled"> {
