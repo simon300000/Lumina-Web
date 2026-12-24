@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/lut.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/lut.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // LUT preset listing, information queries, details, recipe prediction and search, project sources, upload, merge
@@ -26,8 +26,8 @@ import { withLock } from "../../engine/db";
 import {
   EOFError, ImportError, KeyError, OSError, PyTypeError, RuntimeError, ValueError, registerError,
 } from "../../engine/errors";
-import { HTTPException, HttpResponse, withCause } from "../../engine/http";
-import { previewSessionExpired } from "../errors";
+import { HTTPException, HttpResponse } from "../../engine/http";
+import { previewSessionExpired, toHttpException } from "../errors";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { getEngineId, removeFile, writeFile } from "../../engine/storage";
@@ -79,17 +79,7 @@ const PROJECT_CONTEXT = { "x-lumina-project-context": t.str().nullable().default
 export const VALID_PRIMARY_MODES = new Set(["6-Color", "8-Color", "8-Color Max"]);
 const LUT_LIST_SIGNATURE_TTL_SECONDS = 5.0;
 export const ALLOWED_LUT_EXTENSIONS = new Set([".npy", ".json", ".npz", ".msgpack"]);
-export const LUT_MERGE_FAILED_DETAIL =
-  "Unable to merge the selected LUTs. Check that each LUT uses a supported format and compatible color mode.";
-export const LUT_COMPARE_FAILED_DETAIL =
-  "Unable to compare the selected LUTs. Check that both LUTs use supported formats with comparable recipes.";
-export const LUT_DETAILS_CATALOG_FAILED_DETAIL =
-  "Unable to load the LUT catalog. Check that LUT presets are available and try again.";
-export const LUT_DETAILS_FAILED_DETAIL =
-  "Unable to load LUT details. Check that the selected LUT is valid and try again.";
 export const LUT_UPLOAD_INVALID_DETAIL = "Invalid LUT file. Use a supported LUT format with readable color entries.";
-export const LUT_UPLOAD_FAILED_DETAIL =
-  "Unable to save the LUT upload. Check server storage permissions and try again.";
 export const LUT_RECIPE_COLOR_PREDICTION_FAILED_DETAIL =
   "Unable to predict the recipe color. Check that the LUT supports recipe prediction and the recipe parameters are valid.";
 export const LUT_RECIPE_SEARCH_FAILED_DETAIL =
@@ -260,7 +250,7 @@ router.get("/details/catalog", { response: LutDetailsCatalogResponse }, async ()
   } catch (error) {
     rethrowSiteErrors(error);
     log.error("LUT details catalog failed", { event: "lut_details_catalog_failed", ...lutErrorFields(error) });
-    throw withCause(new HTTPException(500, LUT_DETAILS_CATALOG_FAILED_DETAIL), error);
+    throw toHttpException(error, "lut");
   }
   return LutDetailsCatalogResponse.create({
     groups: catalog.groups
@@ -583,7 +573,7 @@ export async function uploadLut(file: File): Promise<{ status: string; message: 
       throw new HTTPException(422, LUT_UPLOAD_INVALID_DETAIL);
     }
     log.error("LUT upload failed", { event: "lut_upload_failed", ...fields });
-    throw withCause(new HTTPException(500, LUT_UPLOAD_FAILED_DETAIL), error);
+    throw toHttpException(error, "lut");
   } finally {
     await removeFile(tmpPath);
   }
@@ -694,7 +684,7 @@ router.post("/merge", { body: MergeRequest, headers: PROJECT_CONTEXT, response: 
   } catch (error) {
     if (error instanceof HTTPException) throw error;
     rethrowSiteErrors(error);
-    throw withCause(new HTTPException(500, LUT_MERGE_FAILED_DETAIL), error);
+    throw toHttpException(error, "lut");
   }
 });
 
@@ -772,7 +762,7 @@ router.post("/compare", { body: CompareRequest, headers: PROJECT_CONTEXT, respon
   } catch (error) {
     if (error instanceof HTTPException) throw error;
     rethrowSiteErrors(error);
-    throw withCause(new HTTPException(500, LUT_COMPARE_FAILED_DETAIL), error);
+    throw toHttpException(error, "lut");
   }
 });
 
@@ -980,7 +970,7 @@ router.get("/{lut_name}/details", { headers: PROJECT_CONTEXT, response: LutDetai
     if (error instanceof KeyError) throw new HTTPException(404, LUT_NOT_FOUND_DETAIL);
     rethrowSiteErrors(error);
     log.error("LUT details failed", { event: "lut_details_failed", lut_name: lutName, ...lutErrorFields(error) });
-    throw withCause(new HTTPException(500, LUT_DETAILS_FAILED_DETAIL), error);
+    throw toHttpException(error, "lut");
   }
 
   const stats = detail.coverage_stats;

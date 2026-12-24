@@ -350,6 +350,7 @@ router.post("/extract-gradient-card-stage-a", {
     store.put(sessionId, "gradient_card_source_summary", result.source_summary);
   } catch (error) {
     const options = { context: "Gradient card Stage A extraction", event: "extractor_extract_gradient_card_stage_a_failed", sessionId };
+    if (error instanceof SourceImageTooLargeError) throw toHttpException(error, "calibration");
     if (error instanceof FileNotFoundError) raiseInternalRouteError(error, options);
     if (error instanceof PyTypeError || error instanceof OSError || error instanceof RuntimeError) raiseInternalRouteError(error, options);
     if (error instanceof ValueError) throw new HTTPException(422, error.message);
@@ -948,7 +949,7 @@ router.post("/save-gradient-card-material", {
 // - Integers above 2 ** 53 (total_combinations, estimated_peak_bytes of very large palettes) lose precision in the
 //   JSON answer, like every int field of this engine.
 // ==============================================================================================================
-import { CoreValidationError } from "../../core/errors";
+import { CoreValidationError, SourceImageTooLargeError } from "../../core/errors";
 import {
   ALLOWED_GRID_RESOLUTIONS, DEFAULT_GRID_RESOLUTION, cacheFilePath, deleteCachedEntry, describePalette,
   exhaustiveCacheBuildPolicy, listCachedEntries, loadMaterialSolverCache, loadMaterialSolverCacheWithFallback,
@@ -1281,9 +1282,10 @@ router.post("/generate-material-swatch", {
   let statusMsg: string;
   let outputFilename: string | null;
   try {
+    // `payload.face_orientation` is not used until generateMaterialRecipeSwatch() supports it (upstream #364).
     [outputPath, legendImg, statusMsg, outputFilename] = await generateMaterialRecipeSwatch(items, {
       blockSizeMm: payload.block_size_mm, gapMm: payload.gap_mm, cols: payload.cols,
-      structureMode: payload.structure_mode, faceOrientation: payload.face_orientation, printerId: payload.printer_id, slicer: payload.slicer,
+      structureMode: payload.structure_mode, printerId: payload.printer_id, slicer: payload.slicer,
       nozzleSize: payload.nozzle_size, deviceProfileId: payload.device_profile_id, buildPlateId: payload.build_plate_id,
     });
   } catch (error) {

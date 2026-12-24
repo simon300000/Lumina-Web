@@ -116,7 +116,12 @@
    },
    "status": 500,
    "body": {
-    "detail": "Single-stage dataset extraction failed. Check the server log for details."
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "extractor",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
    }
   },
   {
@@ -130,7 +135,12 @@
    },
    "status": 500,
    "body": {
-    "detail": "Single-stage dataset extraction failed. Check the server log for details."
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "extractor",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
    }
   },
   {
@@ -140,6 +150,112 @@
     "form": {},
     "files": {
      "dataset_zip": "empty.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Dataset zip must contain {substrate_id}/{color_name}/ directories."
+   }
+  },
+  {
+   "label": "unsafe_backslash",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "unsafe_backslash.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Dataset ZIP contains an unsafe file path."
+   }
+  },
+  {
+   "label": "unsafe_drive",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "unsafe_drive.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Dataset ZIP contains an unsafe file path."
+   }
+  },
+  {
+   "label": "unsafe_absolute",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "unsafe_absolute.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Dataset ZIP contains an unsafe file path."
+   }
+  },
+  {
+   "label": "stored_zip",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "stored.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "Dataset zip must contain {substrate_id}/{color_name}/ directories."
+   }
+  },
+  {
+   "label": "unsupported_compression",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "bzip2.zip"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": {
+     "code": "zip_unsupported_compression",
+     "message": "Dataset ZIP supports only Stored or Deflate compression. Recompress the dataset and retry.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "label": "too_many_entries",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "entries.zip"
+    }
+   },
+   "status": 413,
+   "body": {
+    "detail": {
+     "code": "zip_too_many_entries",
+     "message": "ZIP contains more than 4096 entries.",
+     "recoverable": true
+    }
+   }
+  },
+  {
+   "label": "ratio_bomb",
+   "request": {
+    "route": "extract-single-stage",
+    "form": {},
+    "files": {
+     "dataset_zip": "bomb.zip"
     }
    },
    "status": 422,
@@ -220,7 +336,12 @@
    },
    "status": 500,
    "body": {
-    "detail": "Stage A fitting failed. Check the server log for details."
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "extractor",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
    }
   },
   {
@@ -236,7 +357,12 @@
    },
    "status": 500,
    "body": {
-    "detail": "Stage A fitting failed. Check the server log for details."
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "extractor",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
    }
   }
  ]

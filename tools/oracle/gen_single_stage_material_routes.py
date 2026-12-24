@@ -30,9 +30,9 @@ from oracle_common import DATA, FIXTURES, deterministic, write_manifest
 deterministic()
 os.environ["LUMINA_RUNTIME_CACHE_DIR"] = tempfile.mkdtemp(prefix="cache-", dir=DATA)
 
-from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
+from api.app import create_app  # noqa: E402
 from api.routers import single_stage as single_stage_router  # noqa: E402
 from core import material_lut_synthesis  # noqa: E402
 from core.single_stage import material_files  # noqa: E402
@@ -112,9 +112,7 @@ material_files.MATERIALS_DIR = str(MATERIALS)
 material_lut_synthesis.MATERIALS_DIR = str(MATERIALS)
 single_stage_router.MATERIALS_DIR = str(MATERIALS)
 single_stage_router.get_worker_pool = lambda: InlinePool()
-app = FastAPI()
-app.include_router(single_stage_router.router)
-client = TestClient(app, base_url="http://127.0.0.1:8000")
+client = TestClient(create_app(), base_url="http://127.0.0.1:8000")
 
 # ---- /material-recipe-preview (JSON body)
 call("preview", "POST", "/material-recipe-preview",
@@ -232,5 +230,5 @@ call("cache delete again", "POST", "/material-solver-cache/delete", form=combo()
 
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "routes.json").write_text(json.dumps({"records": records}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-write_manifest(OUT, source="Synthetic requests; responses of the original routes (upstream ec3df716, TestClient)",
+write_manifest(OUT, source="Synthetic requests; responses of the original routes (upstream e31d78c8, TestClient)",
                license="AGPL-3.0-only")

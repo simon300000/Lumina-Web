@@ -31,11 +31,12 @@ inputs: dict[str, bytes] = {}
 ids: dict[str, str] = {}
 
 
-def make_zip(files: dict[str, str | bytes]) -> bytes:
+def make_zip(files: dict[str, str | bytes], method: int = zipfile.ZIP_DEFLATED) -> bytes:
     buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+    with zipfile.ZipFile(buffer, "w", method) as archive:
         for name, content in files.items():
             info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = method
             archive.writestr(info, content)
     return buffer.getvalue()
 
@@ -83,6 +84,17 @@ post("valid_dataset_wrapped", "extract-single-stage", {},
      {"dataset_zip": ("wrapped.zip", make_zip({"kit/white/red/a.json": LABELME}))})
 post("empty_zip", "extract-single-stage", {}, {"dataset_zip": ("empty.zip", make_zip({}))})
 
+for label, name in {"unsafe_backslash": "a\\..\\b.json", "unsafe_drive": "C:\\a.json", "unsafe_absolute": "/a.json"}.items():
+    post(label, "extract-single-stage", {}, {"dataset_zip": (f"{label}.zip", make_zip({name: LABELME}))})
+post("stored_zip", "extract-single-stage", {},
+     {"dataset_zip": ("stored.zip", make_zip({"white/red/a.json": LABELME}, zipfile.ZIP_STORED))})
+post("unsupported_compression", "extract-single-stage", {},
+     {"dataset_zip": ("bzip2.zip", make_zip({"white/red/a.json": LABELME}, zipfile.ZIP_BZIP2))})
+post("too_many_entries", "extract-single-stage", {},
+     {"dataset_zip": ("entries.zip", make_zip({f"white/red/{i}": "" for i in range(4097)}, zipfile.ZIP_STORED))})
+post("ratio_bomb", "extract-single-stage", {},
+     {"dataset_zip": ("bomb.zip", make_zip({"white/red/a.json": bytes(4 * 1024 * 1024)}))})
+
 # fit-stage-a
 post("nothing", "fit-stage-a", {}, {})
 post("missing_session", "fit-stage-a", {"session_id": "missing"}, {})
@@ -106,5 +118,5 @@ for name, content in inputs.items():
         (OUT / "inputs").mkdir(parents=True, exist_ok=True)
         (OUT / "inputs" / name).write_bytes(content)
 save_json(OUT / "routes.json", {"records": records})
-write_manifest(OUT, source="Synthetic requests; results from the original server (upstream ec3df716)",
+write_manifest(OUT, source="Synthetic requests; results from the original server (upstream e31d78c8)",
                license="AGPL-3.0-only")

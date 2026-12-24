@@ -17,11 +17,9 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { handleRequest } from '../src/api/app.ts';
 import type { EngineRequest, FormEntry } from '../src/engine/http.ts';
-import { currentErrors } from './support/old_errors';
 
 const root = new URL('../../tests/fixtures/', import.meta.url);
-const { records } = currentErrors(
-  JSON.parse(readFileSync(new URL('single_stage_routes/routes.json', root), 'utf8')) as { records: any[] }, { stage: 'extractor', unchanged: ['missing_session'] });
+const { records } = JSON.parse(readFileSync(new URL('single_stage_routes/routes.json', root), 'utf8')) as { records: any[] };
 const input = (name: string) => {
   for (const dir of ['single_stage_routes/inputs/', 'numerics/gradient_fit/inputs/']) {
     try {
