@@ -1,0 +1,243 @@
+{
+ "faces": [
+  {
+   "labels": "$a388",
+   "pitch": 0.2,
+   "width": 0.64,
+   "tolerance": 0.0,
+   "faces": "$a389"
+  },
+  {
+   "labels": "$a388",
+   "pitch": 0.2,
+   "width": 0.64,
+   "tolerance": 0.02,
+   "faces": "$a390"
+  },
+  {
+   "labels": "$a391",
+   "pitch": 0.2,
+   "width": 0.64,
+   "tolerance": 0.0,
+   "faces": "$a392"
+  },
+  {
+   "labels": "$a391",
+   "pitch": 0.2,
+   "width": 0.64,
+   "tolerance": 0.02,
+   "faces": "$a393"
+  },
+  {
+   "labels": "$a394",
+   "pitch": 0.1,
+   "width": 0.45,
+   "tolerance": 0.0,
+   "faces": "$a395"
+  },
+  {
+   "labels": "$a394",
+   "pitch": 0.1,
+   "width": 0.45,
+   "tolerance": 0.02,
+   "faces": "$a396"
+  },
+  {
+   "labels": "$a394",
+   "pitch": 0.25,
+   "width": 0.3,
+   "tolerance": 0.0,
+   "faces": "$a397"
+  },
+  {
+   "labels": "$a394",
+   "pitch": 0.25,
+   "width": 0.3,
+   "tolerance": 0.02,
+   "faces": "$a398"
+  }
+ ],
+ "measure": [
+  {
+   "wire": "$a399",
+   "width": 0.64,
+   "nodes": [
+    7.0,
+    0.0,
+    0.0,
+    0.0,
+    3.2,
+    3.3
+   ],
+   "result": [
+    1.0994948323567708,
+    1.0994948323567708
+   ]
+  },
+  {
+   "wire": "$a399",
+   "width": 0.64,
+   "nodes": [],
+   "result": [
+    1.0994948323567708,
+    0.0
+   ]
+  },
+  {
+   "wire": "$a400",
+   "width": 0.64,
+   "nodes": [
+    80.35,
+    0.35
+   ],
+   "result": [
+    0.9175813802083334,
+    0.9175813802083334
+   ]
+  }
+ ],
+ "interior": [
+  {
+   "footprint": "$a401",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "result": "$a402"
+  },
+  {
+   "footprint": "$a403",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "result": "$a404"
+  }
+ ],
+ "panes": [
+  {
+   "inset": "$a405",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "pitch": 0.1,
+   "panes": "$a406"
+  },
+  {
+   "inset": "$a407",
+   "width": 0.3,
+   "nozzle": 0.2,
+   "pitch": 0.1,
+   "panes": "$a408"
+  },
+  {
+   "inset": "$a409",
+   "width": 0.64,
+   "nozzle": 0.4,
+   "pitch": 0.1,
+   "panes": "$a239"
+  }
+ ],
+ "silhouette": [
+  {
+   "mask": "$a410",
+   "pitch": 0.2,
+   "nozzle": 0.4,
+   "result": "$a411"
+  },
+  {
+   "mask": "$a412",
+   "pitch": 0.2,
+   "nozzle": 0.4,
+   "result": "$a412"
+  },
+  {
+   "mask": "$a413",
+   "pitch": 0.2,
+   "nozzle": 0.4,
+   "result": "$a413"
+  }
+ ],
+ "wires": [
+  {
+   "name": "A2",
+   "shape": "$a414",
+   "grid": 0.0001,
+   "height": 0.8,
+   "bevel": 0.06,
+   "mesh": {
+    "vertices": "$a415",
+    "faces": "$a416",
+    "metadata": {},
+    "colors": [],
+    "volume": 155.00400942470006,
+    "is_volume": true,
+    "is_manifold": true
+   }
+  },
+  {
+   "name": "D2",
+   "shape": "$a417",
+   "grid": 0.0001,
+   "height": 0.8,
+   "bevel": 0.06,
+   "mesh": {
+    "vertices": "$a418",
+    "faces": "$a419",
+    "metadata": {},
+    "colors": [],
+    "volume": 113.85224586700002,
+    "is_volume": true,
+    "is_manifold": true
+   }
+  },
+  {
+   "name": "crossed",
+   "shape": "$a420",
+   "grid": 0,
+   "height": 0.8,
+   "bevel": 0.06,
+   "error": {
+    "type": "CloisonneSolidError",
+    "message": "掐丝实体无法闭合（Self-intersection[0.5 0.5]）。请简化细小轮廓或调整丝宽。 / The cloisonné solid could not be closed (Self-intersection[0.5 0.5]). Simplify fine contours or adjust the wire width."
+   }
+  },
+  {
+   "name": "thin",
+   "shape": "$a421",
+   "grid": 0,
+   "height": 0.8,
+   "bevel": 0.06,
+   "mesh": {
+    "vertices": "$a422",
+    "faces": "$a423",
+    "metadata": {},
+    "colors": [],
+    "volume": 0.4000000059604645,
+    "is_volume": true,
+    "is_manifold": true
+   }
+  }
+ ],
+ "masks": [
+  {
+   "rgb": "$a424",
+   "pitch": 0.2,
+   "width": 0.6,
+   "mask": "$a425"
+  },
+  {
+   "rgb": "$a68",
+   "pitch": 0.2,
+   "width": 0.6,
+   "mask": "$a426"
+  },
+  {
+   "rgb": "$a427",
+   "pitch": 0.1,
+   "width": 0.6,
+   "mask": "$a428"
+  },
+  {
+   "rgb": "$a0",
+   "pitch": 0.15,
+   "width": 0.3,
+   "mask": "$a429"
+  }
+ ]
+}
