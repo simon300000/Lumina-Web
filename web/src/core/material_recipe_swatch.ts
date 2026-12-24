@@ -154,6 +154,8 @@ export interface MaterialRecipeSwatchOptions {
   nozzleSize?: string;
   deviceProfileId?: string | null;
   buildPlateId?: string | null;
+  /** The viewing side of a single-sided board. Not used yet: the 3MF writer must support it first. */
+  faceOrientation?: "down" | "up" | null;
 }
 
 /**

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/single_stage.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/single_stage.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The /api/extractor routes of the single-stage material workbench. This part: the material library routes
@@ -11,14 +11,15 @@
 // - With include_file_urls, the material files are copied into this engine's temporary files and registered there
 //   (`/api/files/<id>`, 600 s TTL); upstream registers the library files themselves. The same for PATCH.
 // - The library functions change the library in one transaction (core/single_stage/material_library.ts), so a failed
-//   change writes nothing and upstream's directory backups and rollbacks are not needed. One case is not undone: if
+//   change writes nothing and upstream's directory backups and rollbacks are not needed. An import of several
+//   archives is one change. The library lock is held for one change, not for the whole request. One case is not undone: if
 //   registering the files of an updated material fails after the update was saved, the update stays (upstream
 //   restores the backup); the response is the same 500.
 import { canonicalizeLutManufacturer } from "../../core/lut_details/identity";
 import { rethrowSiteErrors } from "../../core/native_reference";
 import * as materialFiles from "../../core/single_stage/material_files";
 import {
-  deleteSavedStageAMaterialArchive, exportSavedStageAMaterialArchives, importSavedStageAMaterialArchives,
+  deleteSavedStageAMaterialArchive, exportSavedStageAMaterialArchives, importMaterialArchives,
   listSavedStageAMaterialArchives, saveStageAMaterialArchive, updateSavedStageAMaterialArchiveMetadata,
 } from "../../core/single_stage/material_library";
 import { MaterialTree, baseName, joinPath } from "../../core/single_stage/material_tree";
@@ -43,10 +44,7 @@ export const router = new APIRouter("/api/extractor");
 const log = getLogger("api.routers.single_stage");
 
 export const MATERIAL_LIBRARY_FILE_TTL_SECONDS = 600;
-export const GRADIENT_CARD_MATERIAL_LIBRARY_LIST_FAILED_DETAIL =
-  "Gradient-card material library could not be loaded. Check saved material storage and try again.";
 export const GRADIENT_CARD_MATERIAL_IMPORT_UNSAFE_PATH_DETAIL = "Material import ZIP contains an unsafe file path.";
-export const GRADIENT_CARD_MATERIAL_IMPORT_FAILED_DETAIL = "Material import failed. Check the server log for details.";
 export const GRADIENT_CARD_MATERIAL_SAVE_FAILED_DETAIL =
   "Gradient card material save failed. Check the server log for details.";
 
@@ -89,7 +87,7 @@ router.get("/gradient-card-materials", {
         include_file_urls: includeFileUrls,
         ...errorFields(error),
       });
-      throw withCause(new HTTPException(500, GRADIENT_CARD_MATERIAL_LIBRARY_LIST_FAILED_DETAIL), error);
+      throw toHttpException(error, "calibration");
     }
     throw error;
   }
@@ -118,7 +116,7 @@ router.get("/gradient-card-materials", {
       material_count: materials.length,
       ...errorFields(error),
     });
-    throw withCause(new HTTPException(500, GRADIENT_CARD_MATERIAL_LIBRARY_LIST_FAILED_DETAIL), error);
+    throw toHttpException(error, "calibration");
   }
 
   return {
@@ -250,7 +248,7 @@ function raiseLogged(message: string, error: unknown, { context, event, sessionI
   const extra: Record<string, unknown> = { event, context, ...errorFields(error) };
   if (sessionId) extra.session_id = sessionId;
   log.error(message, { ...extra, error });
-  throw withCause(new HTTPException(500, `${context} failed. Check the server log for details.`), error);
+  throw toHttpException(error, "calibration");
 }
 
 /** `_raise_internal_route_error` */
@@ -414,7 +412,10 @@ router.post("/extract-gradient-card-stage-a", {
 // which the user decided not to port, both end where the standard install ends (HTTP 500 after the input
 // checks); see core/single_stage/processing.ts. The code after that point is not ported.
 // ==============================================================================================================
-import { extractSingleStageDataset, fitStageAFromStageJson } from "../../core/single_stage/processing";
+import {
+  DATASET_MAX_ARCHIVE_BYTES, UnsupportedDatasetCompressionError, extractSingleStageDataset, fitStageAFromStageJson,
+} from "../../core/single_stage/processing";
+import { ZipBudgetError, checkZipArchiveSize } from "../../core/zip_budget";
 import { fileExists } from "../../engine/storage";
 import { BadZipFile } from "../../engine/errors";
 
@@ -460,7 +461,7 @@ function singleStageDatasetInputErrorDetail(error: ValueError): string | null {
   return null;
 }
 
-/** Extract a single-stage dataset zip into stage JSON. */
+/** Extract a single-stage dataset ZIP using Stored or Deflate compression into stage JSON. */
 router.post("/extract-single-stage", {
   form: { dataset_zip: t.file() },
 }, async ({ form }) => {
@@ -470,10 +471,14 @@ router.post("/extract-single-stage", {
   const options = { context: "Single-stage dataset extraction", event: "extractor_extract_single_stage_failed", sessionId: null };
   let zipPath: string | null = null;
   try {
+    checkZipArchiveSize(form.dataset_zip.size, DATASET_MAX_ARCHIVE_BYTES);
     zipPath = await uploadToTempfile(form.dataset_zip, ".zip");
     // Always throws: see processing.ts. Upstream then creates the session and registers the stage JSON.
     return await extractSingleStageDataset(zipPath);
   } catch (error) {
+    if (error instanceof ZipBudgetError || error instanceof UnsupportedDatasetCompressionError) {
+      throw toHttpException(error, "calibration");
+    }
     if (error instanceof FileNotFoundError) raiseInternalRouteError(error, options);
     if (error instanceof BadZipFile) throw new HTTPException(422, SINGLE_STAGE_DATASET_MALFORMED_ZIP_DETAIL);
     if (error instanceof ValueError) {
@@ -524,12 +529,8 @@ router.post("/fit-stage-a", {
     // Always throws: see processing.ts. Upstream then registers the parameters and returns the fit summary.
     return await fitStageAFromStageJson(stageJsonPath);
   } catch (error) {
-    if (error instanceof FileNotFoundError) {
-      if (sourceMode === "session" && (await isMissingStageJsonPath(stageJsonPath))) throw expiredStageJsonException();
-      if (createdSessionForUpload) await closeSessionSafely(store, sidForRegistry);
-      raiseInternalRouteError(error, options);
-    }
     if (error instanceof ValueError || error instanceof PyTypeError || error instanceof OSError || error instanceof RuntimeError) {
+      if (sourceMode === "session" && (await isMissingStageJsonPath(stageJsonPath))) throw expiredStageJsonException();
       if (createdSessionForUpload) await closeSessionSafely(store, sidForRegistry);
       raiseInternalRouteError(error, options);
     }
@@ -710,22 +711,6 @@ router.post("/gradient-card-materials/export", {
   };
 });
 
-/** `_rollback_imported_materials()`: delete what an import added, newest first; errors are ignored. */
-async function rollbackImportedMaterials(directoryNames: readonly string[]): Promise<void> {
-  for (const directoryName of [...directoryNames].reverse()) {
-    try {
-      await deleteSavedStageAMaterialArchive({ directoryName });
-    } catch (error) {
-      if (
-        !(error instanceof FileNotFoundError || error instanceof ValueError || error instanceof PyTypeError ||
-          error instanceof OSError || error instanceof RuntimeError)
-      ) {
-        throw error;
-      }
-    }
-  }
-}
-
 /** `_gradient_card_material_import_error_detail()`: the safe detail of an unsafe archive path, or null. */
 function gradientCardMaterialImportErrorDetail(error: ValueError): string | null {
   const message = pyStrip(error.message);
@@ -744,57 +729,37 @@ router.post("/gradient-card-materials/import", {
   response: GradientCardMaterialBulkImportResponse,
 }, async ({ form: { archives } }) => {
   if (archives.length === 0) throw new HTTPException(422, "At least one archive must be uploaded");
-  const importedMaterials: Item[] = [];
-  const importedDirectoryNames: string[] = [];
   const failed = (status: number, error: unknown) => log.warning("Gradient card materials import failed", {
     event: "extractor_import_gradient_card_materials_failed",
     status_code: status,
     ...errorFields(error),
     archives_received: archives.length,
-    imported_directory_names_count: importedDirectoryNames.length,
   });
+  for (const { name } of archives) {
+    if (!name.toLowerCase().endsWith(".zip")) {
+      throw new HTTPException(422, `Uploaded file must be a ZIP archive: ${name || "<unnamed>"}`);
+    }
+  }
+  let importedMaterials: Item[];
   try {
-    for (const archive of archives) {
-      const filename = archive.name;
-      if (!filename.toLowerCase().endsWith(".zip")) {
-        throw new HTTPException(422, `Uploaded file must be a ZIP archive: ${filename || "<unnamed>"}`);
-      }
-      const result = await importSavedStageAMaterialArchives({ archiveBytes: new Uint8Array(await archive.arrayBuffer()) });
-      importedMaterials.push(...result.imported_materials);
-      for (const item of result.imported_materials) {
-        const name = item.directory_name;
-        if (typeof name === "string" && pyStrip(name)) importedDirectoryNames.push(name);
-      }
-    }
+    importedMaterials = await importMaterialArchives(archives);
   } catch (error) {
-    if (error instanceof HTTPException) {
-      await rollbackImportedMaterials(importedDirectoryNames);
-      throw error;
-    }
-    if (error instanceof FileNotFoundError) {
-      await rollbackImportedMaterials(importedDirectoryNames);
-      throw new HTTPException(404, error.message);
-    }
+    if (error instanceof FileNotFoundError) throw new HTTPException(404, error.message);
     if (error instanceof ValueError) {
-      await rollbackImportedMaterials(importedDirectoryNames);
       const safeDetail = gradientCardMaterialImportErrorDetail(error);
-      if (safeDetail !== null) {
-        failed(422, error);
-        throw new HTTPException(422, safeDetail);
-      }
-      throw new HTTPException(422, error.message);
+      if (safeDetail === null) throw new HTTPException(422, error.message);
+      failed(422, error);
+      throw new HTTPException(422, safeDetail);
     }
     if (error instanceof PyTypeError || error instanceof OSError || error instanceof RuntimeError) {
-      await rollbackImportedMaterials(importedDirectoryNames);
       failed(500, error);
-      throw withCause(new HTTPException(500, GRADIENT_CARD_MATERIAL_IMPORT_FAILED_DETAIL), error);
+      throw toHttpException(error, "calibration");
     }
     throw error;
   }
   log.info("Gradient card materials imported", {
     event: "extractor_import_gradient_card_materials_done",
     imported_count: importedMaterials.length,
-    imported_directory_names_count: importedDirectoryNames.length,
     archives_received: archives.length,
   });
   return {
@@ -1019,7 +984,7 @@ import { readLargeFile } from "../../engine/large_files";
 import { formatFixed, pyBool, pyFloatValue, pyIntNumber, pyRepr } from "../../lib/py_builtins";
 import { floatRepr, pyJsonDumps } from "../../lib/python_json";
 import { workerPool } from "../dependencies";
-import { previewSessionExpired, toHttpException } from "../errors";
+import { internalProcessingError, previewSessionExpired, toHttpException } from "../errors";
 import { validateExportDeviceSelection } from "../export_device_validation";
 import {
   MaterialCacheOverviewResponse, MaterialColorSuggestionsResponse, MaterialDynamicCacheDeleteResponse,
@@ -1036,14 +1001,6 @@ import type { MaterialWorkbenchParams } from "../workers/material_workbench_work
 import { MATERIALS_DIR as WORKBENCH_MATERIALS_DIR } from "../../core/single_stage/material_files";
 
 export const MATERIAL_SWATCH_EXPORT_TTL_SECONDS = 8 * 60 * 60;
-export const MATERIAL_SOLVER_CACHE_LIST_FAILED_DETAIL =
-  "Material solver caches could not be listed. Check cache storage and try again.";
-export const MATERIAL_SOLVER_CACHE_BUILD_FAILED_DETAIL =
-  "Material solver cache could not be built. Check material inputs and cache storage, then try again.";
-export const MATERIAL_SOLVER_RUNTIME_BUILD_FAILED_DETAIL =
-  "Material solver runtime could not be built. Check material inputs and cache storage, then try again.";
-export const MATERIAL_SWATCH_EXPORT_FAILED_DETAIL =
-  "Material swatch export failed. Check the selected material recipes and export settings, then try again.";
 export const MATERIAL_GAMUT_FAILED_DETAIL =
   "Gamut coverage could not be computed. Check the selected materials and cache storage, then try again.";
 export const MATERIAL_DYNAMIC_CACHE_FAILED_DETAIL =
@@ -1326,7 +1283,7 @@ router.post("/generate-material-swatch", {
   try {
     [outputPath, legendImg, statusMsg, outputFilename] = await generateMaterialRecipeSwatch(items, {
       blockSizeMm: payload.block_size_mm, gapMm: payload.gap_mm, cols: payload.cols,
-      structureMode: payload.structure_mode, printerId: payload.printer_id, slicer: payload.slicer,
+      structureMode: payload.structure_mode, faceOrientation: payload.face_orientation, printerId: payload.printer_id, slicer: payload.slicer,
       nozzleSize: payload.nozzle_size, deviceProfileId: payload.device_profile_id, buildPlateId: payload.build_plate_id,
     });
   } catch (error) {
@@ -1338,7 +1295,7 @@ router.post("/generate-material-swatch", {
       event: "extractor_material_swatch_failed", recipe_count: items.length, status_code: 500,
       error_type: "MaterialSwatchGenerationFailed", error_message: statusMsg || "Material swatch generation failed",
     });
-    throw new HTTPException(500, MATERIAL_SWATCH_EXPORT_FAILED_DETAIL);
+    throw internalProcessingError("calibration");
   }
 
   const requestId = request.headers.get("x-request-id");
@@ -1399,7 +1356,7 @@ router.get("/material-solver-caches", { response: MaterialSolverCacheListRespons
       log.error("Material solver cache list failed", {
         event: "material_solver_cache_list_failed", ...workbenchErrorFields(error),
       });
-      throw withCause(new HTTPException(500, MATERIAL_SOLVER_CACHE_LIST_FAILED_DETAIL), error);
+      throw toHttpException(error, "calibration");
     }
     throw error;
   }
@@ -1484,7 +1441,7 @@ router.post("/material-solver-cache/build", {
         layer_count: form.layer_count, layer_height_mm: form.layer_height_mm, substrate: form.substrate,
         grid_resolution: form.grid_resolution,
       });
-      throw withCause(new HTTPException(500, MATERIAL_SOLVER_CACHE_BUILD_FAILED_DETAIL), error);
+      throw toHttpException(error, "calibration");
     }
     throw error;
   }
@@ -1622,7 +1579,7 @@ router.post("/material-solver-runtime/build", {
         layer_count: form.layer_count, layer_height_mm: form.layer_height_mm, substrate: form.substrate,
         candidate_budget: form.candidate_budget,
       });
-      throw withCause(new HTTPException(500, MATERIAL_SOLVER_RUNTIME_BUILD_FAILED_DETAIL), error);
+      throw toHttpException(error, "calibration");
     }
     throw error;
   }
