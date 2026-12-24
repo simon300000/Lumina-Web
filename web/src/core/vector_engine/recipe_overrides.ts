@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Part of Lumina-Web, a port of Lumina-Layers (Lumina Studio)
+// Ported from Lumina-Layers (Lumina Studio) core/vector_engine.py (apply_recipe_overrides_to_analysis) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
-// apply_recipe_overrides_to_analysis of core/vector_engine.py: the per-region recipes of the custom recipe dialog
+// The per-region recipes of the custom recipe dialog
 // (and appended layers and virtual materials), projected from the preview-grid region masks onto the vector shapes
 // before build_mesh.
 
@@ -13,7 +13,7 @@ import { type Geometry, GeometryCollection, MultiPolygon, Polygon } from "../../
 import type { OpenCV } from "../../wasm/opencv.ts";
 import { hexToRgbTuple } from "../pipeline/pipeline_utils.ts";
 import { convertRecipeBetweenOrders, padRecipeToLayerCount } from "../recipe_order.ts";
-import { buildVirtualMaterialRegistry } from "../recipe_virtual_materials.ts";
+import { buildVirtualMaterialRegistry, extendVirtualPalette } from "../recipe_virtual_materials.ts";
 import type { MatchedShape, VectorAnalysis } from "./analysis.ts";
 
 const log = getLogger("core.vector_engine");
@@ -23,6 +23,8 @@ export interface RecipeOverrideOptions {
   /** region_id -> boolean mask on the preview grid (NumPy-like, 2-D). */
   regionMasks: ReadonlyMap<string, NpyArray> | null;
   targetLayers?: unknown;
+  /** Editable recipe channels before the virtual materials, without backing-only slots; default: all channels. */
+  recipeChannels?: number | null;
   baseChannelIdx?: number;
   pixelsPerMm?: number;
   maxWidthPx?: number;
@@ -71,7 +73,8 @@ const toInt32 = (value: number): number => {
 /** `apply_recipe_overrides_to_analysis`: mutates `analysis`. */
 export function applyRecipeOverridesToAnalysis(cv: OpenCV, analysis: VectorAnalysis, options: RecipeOverrideOptions): void {
   const {
-    recipeOverrides, regionMasks, targetLayers = null, baseChannelIdx = 0, pixelsPerMm = 10.0, maxWidthPx = 1600,
+    recipeOverrides, regionMasks, targetLayers = null, recipeChannels = null, baseChannelIdx = 0,
+    pixelsPerMm = 10.0, maxWidthPx = 1600,
     minOverlapRatio = 0.5, lutRgb = null, sourceGridShape = null,
   } = options;
   if (!recipeOverrides || recipeOverrides.length === 0 || !regionMasks || regionMasks.size === 0) return;
@@ -133,7 +136,9 @@ export function applyRecipeOverridesToAnalysis(cv: OpenCV, analysis: VectorAnaly
 
   // --- Virtual materials, deduplicated by name and colour ---
   const lutPaletteLength = toInt(analysis.num_channels);
-  const [virtualRegistry, perRegionVirtualMaps] = buildVirtualMaterialRegistry(recipeOverrides, lutPaletteLength);
+  const [virtualRegistry, perRegionVirtualMaps] = buildVirtualMaterialRegistry(
+    recipeOverrides, lutPaletteLength, { recipeChannels: recipeChannels ?? undefined },
+  );
 
   // --- Effective layer count ---
   const recipeMaxLen = Math.max(0, ...recipeOverrides.filter(isRecord).map((item) => {
@@ -152,37 +157,14 @@ export function applyRecipeOverridesToAnalysis(cv: OpenCV, analysis: VectorAnaly
 
   // --- slot_names / preview_colors / color_conf with the virtual materials ---
   if (virtualRegistry.length > 0) {
-    const newSlotNames = [...analysis.slot_names];
-    const newPreviewColors = new Map(analysis.preview_colors);
-    const newColorConf: Record<string, unknown> = { ...analysis.color_conf };
-    const confPreview: Record<number, number[]> = { ...((analysis.color_conf.preview as Record<number, number[]> | undefined) || {}) };
-    const confSlots: string[] = [...((analysis.color_conf.slots as string[] | undefined) || [])];
-    newColorConf.preview = confPreview;
-    newColorConf.slots = confSlots;
-    virtualRegistry.forEach((material, offset) => {
-      const cacheIndex = lutPaletteLength + offset;
-      let rgb: [number, number, number];
-      try {
-        rgb = hexToRgbTuple(material.hex);
-      } catch (error) {
-        if (error instanceof ValueError) return;
-        throw error;
-      }
-      const rgba = [...rgb, 255];
-      const name = String(material.name || `Virtual_${offset}`);
-      while (newSlotNames.length < cacheIndex) newSlotNames.push(`Slot_${newSlotNames.length}`);
-      if (newSlotNames.length === cacheIndex) newSlotNames.push(name);
-      else newSlotNames[cacheIndex] = name;
-      while (confSlots.length < cacheIndex) confSlots.push(`Slot_${confSlots.length}`);
-      if (confSlots.length === cacheIndex) confSlots.push(name);
-      else confSlots[cacheIndex] = name;
-      newPreviewColors.set(cacheIndex, rgba);
-      confPreview[cacheIndex] = rgba;
-    });
-    analysis.slot_names = newSlotNames;
-    analysis.preview_colors = newPreviewColors;
-    analysis.color_conf = newColorConf as VectorAnalysis["color_conf"];
-    analysis.num_channels = Math.max(toInt(analysis.num_channels), lutPaletteLength + virtualRegistry.length);
+    const palette = {
+      slot_names: analysis.slot_names, preview_colors: analysis.preview_colors, color_conf: analysis.color_conf,
+    };
+    extendVirtualPalette(palette, lutPaletteLength, virtualRegistry);
+    analysis.slot_names = palette.slot_names;
+    analysis.preview_colors = palette.preview_colors;
+    analysis.color_conf = palette.color_conf;
+    analysis.num_channels = lutPaletteLength + virtualRegistry.length;
   }
 
   // --- Rasterise shapes onto the preview grid ---

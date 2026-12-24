@@ -6,7 +6,7 @@ vector branch's edit_projection / reuse_preview_analysis handling (core/pipeline
 
     tools/oracle/run.sh python tools/oracle/gen_vector_edit_projection.py
 
-Writes tests/fixtures/vector_edit_projection/{cases.json,arrays.npz,manifest.json}. Generated once.
+Writes tests/fixtures/vector_edit_projection/{cases.json,arrays.npz,manifest.json}. Generated once per upstream version (e31d78c8).
 
 As gen_vector_matched_rgb_overrides.py: the preview cache of the original generate_preview_cached at 60 mm, with
 synthetic region edits on matched_rgb / material_matrix (original_matched_rgb and original_material_matrix stay

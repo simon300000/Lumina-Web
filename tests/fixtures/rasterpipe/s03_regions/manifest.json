@@ -1,6 +1,6 @@
 {
  "generator": "gen_rasterpipe_s03_regions.py",
- "source": "Upstream ec3df716 results for synthetic input (formulas and fixed seeds)",
+ "source": "Upstream e31d78c8 results for synthetic input (formulas and fixed seeds)",
  "license": "AGPL-3.0-only",
  "files": {
   "arrays.npz": {

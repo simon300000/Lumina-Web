@@ -1,0 +1,288 @@
+{
+ "materials": [
+  0,
+  1,
+  2
+ ],
+ "matched": {
+  "array": "dd3e845533eaffc3",
+  "dtype": "uint8"
+ },
+ "solid": {
+  "array": "a734ca62a238c8cd",
+  "dtype": "bool"
+ },
+ "cases": [
+  {
+   "name": "a masked region",
+   "given": true,
+   "layers": 5,
+   "edits": {
+    "replacement_regions": [
+     {
+      "mask": {
+       "array": "18a7ae02c670f1eb",
+       "dtype": "bool"
+      },
+      "replacement": "#14c814"
+     }
+    ]
+   },
+   "loads": [],
+   "result": {
+    "matched_rgb": {
+     "array": "e6b7e0cf6fc0e408",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "3b974ec33098d99d",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "dd3e845533eaffc3",
+     "dtype": "uint8"
+    }
+   }
+  },
+  {
+   "name": "later regions win",
+   "given": true,
+   "layers": 5,
+   "edits": {
+    "replacement_regions": [
+     {
+      "mask": {
+       "array": "18a7ae02c670f1eb",
+       "dtype": "bool"
+      },
+      "replacement": "#14c814"
+     },
+     {
+      "mask": {
+       "array": "16753529251c313a",
+       "dtype": "bool"
+      },
+      "replacement": "#c80000"
+     },
+     {
+      "mask": {
+       "array": "9d2b0d804b9d9a57",
+       "dtype": "bool"
+      },
+      "replacement": ""
+     },
+     {
+      "mask": {
+       "array": "b2b604fedda105b8",
+       "dtype": "bool"
+      },
+      "replacement": "#ffffff"
+     }
+    ]
+   },
+   "loads": [],
+   "result": {
+    "matched_rgb": {
+     "array": "6b0708e089a1c83b",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "2c09d62da874b744",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "dd3e845533eaffc3",
+     "dtype": "uint8"
+    }
+   }
+  },
+  {
+   "name": "regions, records and colours",
+   "given": true,
+   "layers": 5,
+   "edits": {
+    "color_replacements": {
+     "#c86432": "#3232c8"
+    },
+    "replacement_regions": [
+     {
+      "matched": "#3246c8",
+      "replacement": "#808080"
+     },
+     {
+      "mask": {
+       "array": "18a7ae02c670f1eb",
+       "dtype": "bool"
+      },
+      "replacement": "#14c814"
+     },
+     {
+      "mask": null,
+      "replacement": "#000000"
+     }
+    ]
+   },
+   "loads": [],
+   "result": {
+    "matched_rgb": {
+     "array": "39d95e64b7df4399",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "836f1a6ed04265be",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "dd3e845533eaffc3",
+     "dtype": "uint8"
+    }
+   }
+  },
+  {
+   "name": "records without a selection",
+   "given": true,
+   "layers": 5,
+   "edits": {
+    "replacement_regions": [
+     {
+      "matched": "#010203",
+      "replacement": "#ffffff"
+     }
+    ]
+   },
+   "loads": [],
+   "result": {
+    "matched_rgb": {
+     "array": "dd3e845533eaffc3",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "3b974ec33098d99d",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "dd3e845533eaffc3",
+     "dtype": "uint8"
+    }
+   }
+  },
+  {
+   "name": "materials from the directory names",
+   "given": false,
+   "layers": 5,
+   "edits": {
+    "replacement_regions": [
+     {
+      "mask": {
+       "array": "18a7ae02c670f1eb",
+       "dtype": "bool"
+      },
+      "replacement": "#14c814"
+     }
+    ]
+   },
+   "loads": [
+    [
+     [
+      "Brand/PLA White",
+      "Brand/PLA Red",
+      "Brand/PLA Blue"
+     ],
+     {}
+    ]
+   ],
+   "result": {
+    "matched_rgb": {
+     "array": "e6b7e0cf6fc0e408",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "3b974ec33098d99d",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "dd3e845533eaffc3",
+     "dtype": "uint8"
+    }
+   }
+  },
+  {
+   "name": "materials from a directory",
+   "given": false,
+   "layers": 5,
+   "edits": {
+    "replacement_regions": [
+     {
+      "mask": {
+       "array": "18a7ae02c670f1eb",
+       "dtype": "bool"
+      },
+      "replacement": "#14c814"
+     }
+    ],
+    "materials_dir": "session/materials"
+   },
+   "loads": [
+    [
+     [
+      "Brand/PLA White",
+      "Brand/PLA Red",
+      "Brand/PLA Blue"
+     ],
+     {
+      "materials_dir": "session/materials"
+     }
+    ]
+   ],
+   "result": {
+    "matched_rgb": {
+     "array": "e6b7e0cf6fc0e408",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "3b974ec33098d99d",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "dd3e845533eaffc3",
+     "dtype": "uint8"
+    }
+   }
+  },
+  {
+   "name": "dynamic layers",
+   "given": true,
+   "layers": 6,
+   "edits": {
+    "replacement_regions": [
+     {
+      "mask": {
+       "array": "18a7ae02c670f1eb",
+       "dtype": "bool"
+      },
+      "replacement": "#14c814"
+     }
+    ],
+    "material_dynamic_layer_count_enabled": true,
+    "material_min_layer_count": 5,
+    "material_max_layer_count": 6,
+    "material_backing_material_index": 0
+   },
+   "loads": [],
+   "result": {
+    "matched_rgb": {
+     "array": "f0365d42d93939cd",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "98be33d0817e2c2b",
+     "dtype": "int32"
+    },
+    "height_identity_rgb": {
+     "array": "dd3e845533eaffc3",
+     "dtype": "uint8"
+    }
+   }
+  }
+ ]
+}

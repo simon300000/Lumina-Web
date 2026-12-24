@@ -113,6 +113,7 @@ describe("S03 with edits", async () => {
     expect(ctx.material_matrix).toEqual(array(result.material_matrix));
     expect(ctx.material_matrix === materialIn).toBe(result.material_is_input);
     expect(materialIn).toEqual(array(result.input_material_after));
+    expect(ctx.cloisonne_recipe_mask).toEqual(result.cloisonne_recipe_mask && image(array(result.cloisonne_recipe_mask)));
   });
 
   test("the mask items of replacement_regions are not replayed as colours", () => {

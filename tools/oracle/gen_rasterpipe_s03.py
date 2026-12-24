@@ -5,7 +5,7 @@ authoritative final material matrix (with and without an authority mask).
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_s03.py
 
-Runs upstream ec3df716 with synthetic input and the processor of tests/fixtures/common/luts/rybw4.npy. Writes
+Runs upstream e31d78c8 with synthetic input and the processor of tests/fixtures/common/luts/rybw4.npy. Writes
 tests/fixtures/rasterpipe/s03/: cases.json and arrays.npz. {"array": key, "dtype": type} refers to an array;
 bool arrays are stored as 0 and 1. "files" are the .npy files that the paths of the ctx name ("missing" is a
 path to a file that does not exist).
@@ -103,6 +103,8 @@ def add(name: str, edits: dict[str, Any], files: dict[str, np.ndarray | None] | 
             "material_is_input": out["material_matrix"] is material_in,
             "input_material_after": ref(material_in),
         }
+        if "cloisonne_recipe_mask" in out:
+            case["result"]["cloisonne_recipe_mask"] = ref(out["cloisonne_recipe_mask"])
     except Exception as error:
         case["error"] = {"type": type(error).__name__, "message": str(error).replace(str(scratch), "<scratch>")}
     cases.append(case)
@@ -178,6 +180,10 @@ def main() -> None:
         {"material_matrix_path": other, "final_material_matrix_authority_mask_path": mask[:H, :W - 1]})
     add("authoritative 2D", auth, {"material_matrix_path": other[:, :, 0]})
 
+    cloisonne = {**auth, "enable_cloisonne": True}
+    add("authoritative, cloisonne", cloisonne, {"material_matrix_path": other})
+    add("authoritative with a mask, cloisonne", {**cloisonne, "cloisonne_recipe_mask": solid & (x >= 7)}, {
+        "material_matrix_path": other, "final_material_matrix_authority_mask_path": mask[:H, :W]})
     add("material of 4 layers", {"color_replacements": {c3: "#ff0000"}}, material_input=material[:, :, :4])
     add("material of int32", {"color_replacements": {c3: "#ff0000"}, "replacement_regions": [
         {"mask": top, "replacement": "#00ff00"}]}, material_input=material.astype(np.int32))
@@ -185,7 +191,7 @@ def main() -> None:
     inputs = {"matched": ref(matched), "solid": ref(solid), "quantized": ref(quantized)}
     save_npz(OUT / "arrays.npz", **arrays)
     save_json(OUT / "cases.json", {"lut": LUT, "color_mode": COLOR_MODE, **inputs, "cases": cases})
-    write_manifest(OUT, source="Upstream ec3df716 results for synthetic input (fixed seeds) and common/luts/rybw4.npy",
+    write_manifest(OUT, source="Upstream e31d78c8 results for synthetic input (fixed seeds) and common/luts/rybw4.npy",
                    license="AGPL-3.0-only")
     print(len(cases), "cases,", len(arrays), "arrays,", (OUT / "arrays.npz").stat().st_size, "bytes")
     for c in cases:

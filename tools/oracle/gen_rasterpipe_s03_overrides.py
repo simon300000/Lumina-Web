@@ -112,6 +112,8 @@ def add(name: str, overrides: Any, masks: Any, *, lut: str | None = "rybw4.npy",
             "slot_names": plain(ctx.get("slot_names")), "preview_colors": plain(ctx.get("preview_colors")),
             "color_conf": plain(ctx.get("color_conf")),
         }
+        if "cloisonne_recipe_mask" in ctx:
+            case["result"]["cloisonne_recipe_mask"] = ref(ctx["cloisonne_recipe_mask"])
     except Exception as e:  # noqa: BLE001 - recorded
         case["error"] = {"type": type(e).__name__, "message": str(e)}
     cases.append(case)
@@ -136,6 +138,29 @@ add("virtual_wide", [{"region_id": "top", "recipe": [4, 0], "virtual_materials":
     masks_main, extra={"slot_names": ["A"] * 300}, lut=None)
 add("no_metadata", [{"region_id": "left", "recipe": [2, 2]}], masks_main, lut=None,
     extra={"material_base_channel_idx": 1, "selected_materials": ["a", "b", "c"]})
+# Material archives: recipes number the virtual materials after the selected materials, the matrix after all
+# physical slots (with the backing-only one).
+archive = {"material_source": "material_archive", "selected_materials": ["a", "b", "c"],
+           "slot_names": ["A", "B", "C", "Backing"], "material_backing_material_dir_name": "d"}
+archive_overrides = [
+    {"region_id": "left", "recipe": [3, 1, 0, 4, 2], "virtual_materials": [{"name": "Gold", "hex": "#d4af37"},
+                                                                          {"name": "Teal", "hex": "008080"}]},
+    {"region_id": "top", "recipe": [2, 3], "virtual_materials": [{"name": "teal", "hex": "008080"}]},
+]
+add("archive_backing_only", archive_overrides, masks_main, lut=None, extra=archive)
+add("archive_backing_selected", archive_overrides, masks_main, lut=None,
+    extra={**archive, "material_backing_material_dir_name": "b"})
+add("archive_no_virtual", [{"region_id": "left", "recipe": [2, 1]}], masks_main, lut=None, extra=archive)
+dynamic = {**archive, "material_dynamic_layer_count_enabled": True, "material_min_layer_count": 5,
+           "material_max_layer_count": 7, "material_backing_material_index": 3}
+add("archive_dynamic_padding", [{
+    "region_id": "left", "recipe": [3, 1, 0, 2, 1], "virtual_materials": [{"name": "Gold", "hex": "#d4af37"}],
+    "actual_recipe_top_to_bottom": [3, 1, 0, 2, 1], "print_recipe_top_to_bottom": [3, 1, 0, 2, 1, 3, 3],
+    "actual_layer_count": 5, "padding_layer_count": 2,
+}], masks_main, lut=None, matrix=np.zeros((H, W, 7), np.uint8), extra=dynamic)
+add("cloisonne", [{"region_id": "left", "recipe": [2, 1]}, {"region_id": "out", "recipe": [1]},
+                  {"region_id": "top", "recipe": [3]}], {**masks_main, "out": outside},
+    extra={"enable_cloisonne": True})
 add("keyed_json", [{"region_id": "left", "recipe": [1, 2, 3, 0, 1]}], masks_main, lut="rybw4_keyed.json")
 if model_recipe is not None:
     add("model_package", [{"region_id": "left", "recipe": model_recipe}, {"region_id": "top", "recipe": [9, 9]}],
@@ -148,5 +173,5 @@ add("empty_masks", [{"region_id": "left", "recipe": [3]}], {})
 
 save_json(OUT / "cases.json", {"cases": cases})
 save_npz(OUT / "arrays.npz", **arrays)
-write_manifest(OUT, source="Upstream ec3df716 results for synthetic input (fixed seed) and fixture LUTs",
+write_manifest(OUT, source="Upstream e31d78c8 results for synthetic input (fixed seed) and fixture LUTs",
                license="AGPL-3.0-only")

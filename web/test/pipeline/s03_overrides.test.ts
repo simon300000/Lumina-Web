@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Tests of the recipe overrides of run() in core/pipeline/s03_color_replacement.ts against
-// tests/fixtures/rasterpipe/s03_overrides (tools/oracle/gen_rasterpipe_s03_overrides.py, upstream ec3df716).
+// tests/fixtures/rasterpipe/s03_overrides (tools/oracle/gen_rasterpipe_s03_overrides.py, upstream e31d78c8).
 //
 // Level E, with no tolerance: matched_rgb, material_matrix (values, shape and dtype), slot_names,
-// preview_colors and color_conf (keys and order), or the error class and message.
+// preview_colors, color_conf (keys and order) and cloisonne_recipe_mask, or the error class and message.
 // Upstream reads the masks from a pickle; here the same masks are written with converterapi's
 // saveRecipeOverrideMasks (.npz). "missing" is a path that does not exist and "corrupt" a file that is not an
 // npz; both give no masks. The LUT metadata comes from LUTManager.loadLutWithMetadata of the fixture LUT.
@@ -82,5 +82,6 @@ for (const c of cases as any[]) {
     expect(ctx.slot_names).toEqual(r.slot_names);
     expect(pairs(ctx.preview_colors)).toEqual(r.preview_colors);
     expect({ ...ctx.color_conf, preview: pairs(ctx.color_conf.preview) }).toEqual(r.color_conf);
+    expect(ctx.cloisonne_recipe_mask).toEqual(r.cloisonne_recipe_mask && image(array(r.cloisonne_recipe_mask)));
   });
 }

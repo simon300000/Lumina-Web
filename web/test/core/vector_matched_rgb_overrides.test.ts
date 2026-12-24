@@ -73,7 +73,8 @@ describe("vector matched RGB overrides", () => {
       "noop_basic", "recolor_basic", "minority_majority_basic", "rgb_only_no_matrix", "matrix_only", "ties",
       "compound_one_part", "compound_both_parts", "holes_recolor", "occlusion_recolor", "mask_pattern_recolor",
       "matrix_int32_air_clamp", "matrix_int64_wide", "rgb_int16", "grid_mismatch_50mm", "matrix_identity_mask_ignored",
-      "empty_shapes",
+      "empty_shapes", "supersample_basic", "supersample_holes", "supersample_occlusion", "supersample_compound",
+      "combination_votes", "combination_votes_supersample", "identity_ties",
     ]);
     expect(reference.generate.map((c: { name: string }) => c.name)).toEqual(["3mf_recolor_basic"]);
   });
@@ -98,7 +99,7 @@ describe("vector matched RGB overrides", () => {
         result = applyMatchedRgbOverridesToAnalysis(cv, analysis, {
           matchedRgb: input(wanted, "matched_rgb"), heightIdentityRgb: input(wanted, "height_identity_rgb"),
           materialMatrix: input(wanted, "material_matrix"), maskSolid: input(wanted, "mask_solid"),
-          imgProcessor: processor.img_processor, pixelsPerMm: 10.0,
+          imgProcessor: processor.img_processor, pixelsPerMm: 10.0, maskSupersample: wanted.supersample,
         });
       } catch (caught) {
         error = caught;

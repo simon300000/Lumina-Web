@@ -4,7 +4,7 @@
 
     tools/oracle/run.sh python tools/oracle/gen_vector_recipe_overrides.py
 
-Writes tests/fixtures/vector_recipe_overrides/{cases.json,masks.npz,manifest.json}. Generated once.
+Writes tests/fixtures/vector_recipe_overrides/{cases.json,masks.npz,manifest.json}. Generated once per upstream version (e31d78c8).
 
 Function cases: VectorProcessor(rybw4.npy, "4-Color (RYBW)").analyze_svg(svg, 60 mm), then
 apply_recipe_overrides_to_analysis with synthetic region masks on the preview grid of the function (10 px/mm, at
@@ -146,6 +146,20 @@ def function_cases() -> list[dict]:
         return ([{"region_id": "bad", "recipe": [1, 1, 1, 1, 1, 1, 1, 1]}], {"bad": np.ones((h, w + 2), dtype=bool)}, 9, 0)
     specs.append(("all_masks_wrong_size", "basic_shapes", all_wrong))
 
+    # A material archive with a backing-only slot: the recipes number the virtual materials from recipe_channels.
+    def backing_only(analysis, h, w, s):
+        analysis.slot_names = [*analysis.slot_names, "Backing"]
+        analysis.num_channels += 1
+        return ([{"region_id": "left", "recipe": [4, 0, 5, 1, 4], "virtual_materials": [GOLD, {"name": "Teal", "hex": "008080"}]},
+                 {"region_id": "box", "recipe": [4, 2], "virtual_materials": [{"name": "teal", "hex": "008080"}]}],
+                {"left": left_half(h, w), "box": centre_box(h, w)}, None, 4)
+    specs.append(("backing_only_slot", "basic_shapes", backing_only))
+
+    def bad_hex(analysis, h, w, s):
+        return ([{"region_id": "left", "recipe": [4], "virtual_materials": [{"name": "X", "hex": "zz"}]}],
+                {"left": left_half(h, w)}, None, 0)
+    specs.append(("bad_hex", "basic_shapes", bad_hex))
+
     cases = []
     for name, svg, build in specs:
         deterministic()
@@ -162,12 +176,13 @@ def function_cases() -> list[dict]:
         overrides, masks, target, base = spec
         for rid, mask in masks.items():
             masks_out[f"{name}/{rid}"] = mask
-        case = {"name": name, "svg": svg, "grid": [h, w], "recipe_overrides": overrides, "target_layers": target,
+        channels = 4 if name == "backing_only_slot" else None
+        case = {"name": name, "recipe_channels": channels, "svg": svg, "grid": [h, w], "recipe_overrides": overrides, "target_layers": target,
                 "base_channel_idx": base, "masks": list(masks), "merged": merged}
         try:
             apply_recipe_overrides_to_analysis(
                 analysis, recipe_overrides=overrides, region_masks=masks, target_layers=target,
-                base_channel_idx=base, img_processor=processor.img_processor, pixels_per_mm=10.0,
+                recipe_channels=channels, base_channel_idx=base, img_processor=processor.img_processor, pixels_per_mm=10.0,
             )
             case["analysis"] = {field: enc(getattr(analysis, field)) for field in FIELDS}
         except Exception as exc:  # an error is also a result

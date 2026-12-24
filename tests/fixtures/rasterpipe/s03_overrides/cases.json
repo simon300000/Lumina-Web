@@ -1202,60 +1202,9 @@
      }
     ]
    ],
-   "result": {
-    "matched_rgb": {
-     "array": "ef73cac19e8df30d",
-     "dtype": "uint8"
-    },
-    "material_matrix": {
-     "array": "9483d4c335ddda7b",
-     "dtype": "uint8"
-    },
-    "slot_names": [
-     "White",
-     "Red",
-     "Yellow",
-     "Blue"
-    ],
-    "preview_colors": [
-     [
-      0,
-      [
-       255,
-       255,
-       255,
-       255
-      ]
-     ],
-     [
-      1,
-      [
-       220,
-       20,
-       60,
-       255
-      ]
-     ]
-    ],
-    "color_conf": {
-     "preview": [
-      [
-       0,
-       [
-        255,
-        255,
-        255,
-        255
-       ]
-      ]
-     ],
-     "slots": [
-      "White",
-      "Red",
-      "Yellow",
-      "Blue"
-     ]
-    }
+   "error": {
+    "type": "ValueError",
+    "message": "Invalid virtual material colour"
    }
   },
   {
@@ -2467,6 +2416,969 @@
       "Yellow",
       "Blue"
      ]
+    }
+   }
+  },
+  {
+   "name": "archive_backing_only",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "recipe_overrides": [
+     {
+      "region_id": "left",
+      "recipe": [
+       3,
+       1,
+       0,
+       4,
+       2
+      ],
+      "virtual_materials": [
+       {
+        "name": "Gold",
+        "hex": "#d4af37"
+       },
+       {
+        "name": "Teal",
+        "hex": "008080"
+       }
+      ]
+     },
+     {
+      "region_id": "top",
+      "recipe": [
+       2,
+       3
+      ],
+      "virtual_materials": [
+       {
+        "name": "teal",
+        "hex": "008080"
+       }
+      ]
+     }
+    ],
+    "slot_names": [
+     "A",
+     "B",
+     "C",
+     "Backing"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ]
+     ],
+     "slots": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ]
+    },
+    "material_source": "material_archive",
+    "selected_materials": [
+     "a",
+     "b",
+     "c"
+    ],
+    "material_backing_material_dir_name": "d"
+   },
+   "material": {
+    "array": "1e58fedc83ce4c8c",
+    "dtype": "uint8"
+   },
+   "masks_file": "pickle",
+   "matched": {
+    "array": "ef73cac19e8df30d",
+    "dtype": "uint8"
+   },
+   "solid": {
+    "array": "4adaf98b1947a359",
+    "dtype": "bool"
+   },
+   "masks": [
+    [
+     "left",
+     {
+      "array": "06d11faca5242e6d",
+      "dtype": "bool"
+     }
+    ],
+    [
+     "top",
+     {
+      "array": "d7993b005ae16f71",
+      "dtype": "bool"
+     }
+    ]
+   ],
+   "result": {
+    "matched_rgb": {
+     "array": "50d4b5b42d7e1235",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c0cff964df647e7e",
+     "dtype": "uint8"
+    },
+    "slot_names": [
+     "A",
+     "B",
+     "C",
+     "Backing",
+     "Gold",
+     "Teal"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      4,
+      [
+       212,
+       175,
+       55,
+       255
+      ]
+     ],
+     [
+      5,
+      [
+       0,
+       128,
+       128,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       4,
+       [
+        212,
+        175,
+        55,
+        255
+       ]
+      ],
+      [
+       5,
+       [
+        0,
+        128,
+        128,
+        255
+       ]
+      ]
+     ],
+     "slots": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue",
+      "Gold",
+      "Teal"
+     ]
+    }
+   }
+  },
+  {
+   "name": "archive_backing_selected",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "recipe_overrides": [
+     {
+      "region_id": "left",
+      "recipe": [
+       3,
+       1,
+       0,
+       4,
+       2
+      ],
+      "virtual_materials": [
+       {
+        "name": "Gold",
+        "hex": "#d4af37"
+       },
+       {
+        "name": "Teal",
+        "hex": "008080"
+       }
+      ]
+     },
+     {
+      "region_id": "top",
+      "recipe": [
+       2,
+       3
+      ],
+      "virtual_materials": [
+       {
+        "name": "teal",
+        "hex": "008080"
+       }
+      ]
+     }
+    ],
+    "slot_names": [
+     "A",
+     "B",
+     "C",
+     "Backing"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ]
+     ],
+     "slots": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ]
+    },
+    "material_source": "material_archive",
+    "selected_materials": [
+     "a",
+     "b",
+     "c"
+    ],
+    "material_backing_material_dir_name": "b"
+   },
+   "material": {
+    "array": "1e58fedc83ce4c8c",
+    "dtype": "uint8"
+   },
+   "masks_file": "pickle",
+   "matched": {
+    "array": "ef73cac19e8df30d",
+    "dtype": "uint8"
+   },
+   "solid": {
+    "array": "4adaf98b1947a359",
+    "dtype": "bool"
+   },
+   "masks": [
+    [
+     "left",
+     {
+      "array": "06d11faca5242e6d",
+      "dtype": "bool"
+     }
+    ],
+    [
+     "top",
+     {
+      "array": "d7993b005ae16f71",
+      "dtype": "bool"
+     }
+    ]
+   ],
+   "result": {
+    "matched_rgb": {
+     "array": "50d4b5b42d7e1235",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "1a567681332654b7",
+     "dtype": "uint8"
+    },
+    "slot_names": [
+     "A",
+     "B",
+     "C",
+     "Gold",
+     "Teal"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      3,
+      [
+       212,
+       175,
+       55,
+       255
+      ]
+     ],
+     [
+      4,
+      [
+       0,
+       128,
+       128,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       3,
+       [
+        212,
+        175,
+        55,
+        255
+       ]
+      ],
+      [
+       4,
+       [
+        0,
+        128,
+        128,
+        255
+       ]
+      ]
+     ],
+     "slots": [
+      "White",
+      "Red",
+      "Yellow",
+      "Gold",
+      "Teal"
+     ]
+    }
+   }
+  },
+  {
+   "name": "archive_no_virtual",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "recipe_overrides": [
+     {
+      "region_id": "left",
+      "recipe": [
+       2,
+       1
+      ]
+     }
+    ],
+    "slot_names": [
+     "A",
+     "B",
+     "C",
+     "Backing"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ]
+     ],
+     "slots": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ]
+    },
+    "material_source": "material_archive",
+    "selected_materials": [
+     "a",
+     "b",
+     "c"
+    ],
+    "material_backing_material_dir_name": "d"
+   },
+   "material": {
+    "array": "1e58fedc83ce4c8c",
+    "dtype": "uint8"
+   },
+   "masks_file": "pickle",
+   "matched": {
+    "array": "ef73cac19e8df30d",
+    "dtype": "uint8"
+   },
+   "solid": {
+    "array": "4adaf98b1947a359",
+    "dtype": "bool"
+   },
+   "masks": [
+    [
+     "left",
+     {
+      "array": "06d11faca5242e6d",
+      "dtype": "bool"
+     }
+    ],
+    [
+     "top",
+     {
+      "array": "d7993b005ae16f71",
+      "dtype": "bool"
+     }
+    ]
+   ],
+   "result": {
+    "matched_rgb": {
+     "array": "ef73cac19e8df30d",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "3e2a425960763ed9",
+     "dtype": "uint8"
+    },
+    "slot_names": [
+     "A",
+     "B",
+     "C",
+     "Backing"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ]
+     ],
+     "slots": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ]
+    }
+   }
+  },
+  {
+   "name": "archive_dynamic_padding",
+   "lut": null,
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "recipe_overrides": [
+     {
+      "region_id": "left",
+      "recipe": [
+       3,
+       1,
+       0,
+       2,
+       1
+      ],
+      "virtual_materials": [
+       {
+        "name": "Gold",
+        "hex": "#d4af37"
+       }
+      ],
+      "actual_recipe_top_to_bottom": [
+       3,
+       1,
+       0,
+       2,
+       1
+      ],
+      "print_recipe_top_to_bottom": [
+       3,
+       1,
+       0,
+       2,
+       1,
+       3,
+       3
+      ],
+      "actual_layer_count": 5,
+      "padding_layer_count": 2
+     }
+    ],
+    "slot_names": [
+     "A",
+     "B",
+     "C",
+     "Backing"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ]
+     ],
+     "slots": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ]
+    },
+    "material_source": "material_archive",
+    "selected_materials": [
+     "a",
+     "b",
+     "c"
+    ],
+    "material_backing_material_dir_name": "d",
+    "material_dynamic_layer_count_enabled": true,
+    "material_min_layer_count": 5,
+    "material_max_layer_count": 7,
+    "material_backing_material_index": 3
+   },
+   "material": {
+    "array": "1f5180ed50c6c9f1",
+    "dtype": "uint8"
+   },
+   "masks_file": "pickle",
+   "matched": {
+    "array": "ef73cac19e8df30d",
+    "dtype": "uint8"
+   },
+   "solid": {
+    "array": "4adaf98b1947a359",
+    "dtype": "bool"
+   },
+   "masks": [
+    [
+     "left",
+     {
+      "array": "06d11faca5242e6d",
+      "dtype": "bool"
+     }
+    ],
+    [
+     "top",
+     {
+      "array": "d7993b005ae16f71",
+      "dtype": "bool"
+     }
+    ]
+   ],
+   "result": {
+    "matched_rgb": {
+     "array": "50d4b5b42d7e1235",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "c81bbea4cd9c9151",
+     "dtype": "uint8"
+    },
+    "slot_names": [
+     "A",
+     "B",
+     "C",
+     "Backing",
+     "Gold"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ],
+     [
+      4,
+      [
+       212,
+       175,
+       55,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ],
+      [
+       4,
+       [
+        212,
+        175,
+        55,
+        255
+       ]
+      ]
+     ],
+     "slots": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue",
+      "Gold"
+     ]
+    }
+   }
+  },
+  {
+   "name": "cloisonne",
+   "lut": "rybw4.npy",
+   "inputs": {
+    "color_layers": null,
+    "layer_height_mm": null,
+    "recipe_overrides": [
+     {
+      "region_id": "left",
+      "recipe": [
+       2,
+       1
+      ]
+     },
+     {
+      "region_id": "out",
+      "recipe": [
+       1
+      ]
+     },
+     {
+      "region_id": "top",
+      "recipe": [
+       3
+      ]
+     }
+    ],
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ]
+     ],
+     "slots": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ]
+    },
+    "enable_cloisonne": true
+   },
+   "material": {
+    "array": "1e58fedc83ce4c8c",
+    "dtype": "uint8"
+   },
+   "masks_file": "pickle",
+   "matched": {
+    "array": "ef73cac19e8df30d",
+    "dtype": "uint8"
+   },
+   "solid": {
+    "array": "4adaf98b1947a359",
+    "dtype": "bool"
+   },
+   "masks": [
+    [
+     "left",
+     {
+      "array": "06d11faca5242e6d",
+      "dtype": "bool"
+     }
+    ],
+    [
+     "top",
+     {
+      "array": "d7993b005ae16f71",
+      "dtype": "bool"
+     }
+    ],
+    [
+     "out",
+     {
+      "array": "e0bd3c8279c38b4e",
+      "dtype": "bool"
+     }
+    ]
+   ],
+   "result": {
+    "matched_rgb": {
+     "array": "ef73cac19e8df30d",
+     "dtype": "uint8"
+    },
+    "material_matrix": {
+     "array": "96fbd1334dddc575",
+     "dtype": "uint8"
+    },
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ],
+    "preview_colors": [
+     [
+      0,
+      [
+       255,
+       255,
+       255,
+       255
+      ]
+     ],
+     [
+      1,
+      [
+       220,
+       20,
+       60,
+       255
+      ]
+     ]
+    ],
+    "color_conf": {
+     "preview": [
+      [
+       0,
+       [
+        255,
+        255,
+        255,
+        255
+       ]
+      ]
+     ],
+     "slots": [
+      "White",
+      "Red",
+      "Yellow",
+      "Blue"
+     ]
+    },
+    "cloisonne_recipe_mask": {
+     "array": "a12bc87a722137ee",
+     "dtype": "bool"
     }
    }
   },

@@ -5,7 +5,7 @@ _compute_connected_region_mask_4n.
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_s03_regions.py
 
-Runs upstream ec3df716 with synthetic input. Writes tests/fixtures/rasterpipe/s03_regions/: cases.json and
+Runs upstream e31d78c8 with synthetic input. Writes tests/fixtures/rasterpipe/s03_regions/: cases.json and
 arrays.npz. {"array": key, "dtype": type} refers to an array; bool arrays are stored as 0 and 1.
 """
 from __future__ import annotations
@@ -133,7 +133,7 @@ def main() -> None:
     replace()
     save_npz(OUT / "arrays.npz", **arrays)
     save_json(OUT / "cases.json", {"cases": cases})
-    write_manifest(OUT, source="Upstream ec3df716 results for synthetic input (formulas and fixed seeds)",
+    write_manifest(OUT, source="Upstream e31d78c8 results for synthetic input (formulas and fixed seeds)",
                    license="AGPL-3.0-only")
     print(len(cases), "cases,", len(arrays), "arrays,", (OUT / "arrays.npz").stat().st_size, "bytes")
     for text in sorted({f"{c['fn']}: {c['error']['type']}: {c['error']['message']}" for c in cases if "error" in c}):
