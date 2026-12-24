@@ -13,6 +13,7 @@ import {
   makeValidIfNeeded, unionAll, withSTRtree,
 } from "../../wasm/geos.ts";
 import { analyzeClosedShells, anyNeedsUnion } from "./cleanup.ts";
+import { LocalTriangles } from "./local_triangles.ts";
 import {
   type UnitNormals, cachedFor, meshAreaFaces, meshUnitNormals, meshWatertight, rowsTimesVector, takeFaces,
 } from "./mesh_data.ts";
@@ -305,46 +306,6 @@ function projectAxisOntoPlane(axis: Float64Array, normal: Float64Array): Float64
   return length <= 1e-9 ? null : projected.map((value) => value / length);
 }
 
-/** Corner coordinates `[u0, v0, h0, u1, ...]` of faces in a plane frame: nine values for each face. */
-function cornersInFrame(frame: PlaneFrame, vertices: VertexArray, faces: FaceArray): Float64Array {
-  const relative = new Float64Array(faces.length * 3);
-  faces.forEach((vertex, index) => {
-    for (let axis = 0; axis < 3; axis += 1) relative[3 * index + axis] = vertices[3 * vertex + axis]! - frame.origin[axis]!;
-  });
-  const out = new Float64Array(relative.length);
-  [frame.u_axis, frame.v_axis, frame.normal].forEach((axis, column) => {
-    rowsTimesVector(relative, axis).forEach((value, index) => {
-      out[3 * index + column] = value;
-    });
-  });
-  return out;
-}
-
-/** One selected triangle in the plane, with its height above it as barycentric data. */
-class PlaneTriangle {
-  readonly polygon: Polygon;
-  private readonly inverse: number;
-
-  /** `at` is the position of nine values from {@link cornersInFrame}. */
-  constructor(private readonly corners: Float64Array, private readonly at: number) {
-    this.inverse = 1.0 / PlaneTriangle.determinant(corners, at);
-    this.polygon = new Polygon([0, 3, 6].map((offset): Coordinate => [corners[at + offset]!, corners[at + offset + 1]!]));
-  }
-
-  static determinant(c: Float64Array, at: number): number {
-    return (c[at + 3]! - c[at]!) * (c[at + 7]! - c[at + 1]!) - (c[at + 4]! - c[at + 1]!) * (c[at + 6]! - c[at]!);
-  }
-
-  heightAt(u: number, v: number): number {
-    const { corners: c, at } = this;
-    const du = u - c[at]!;
-    const dv = v - c[at + 1]!;
-    const alpha = (du * (c[at + 7]! - c[at + 1]!) - dv * (c[at + 6]! - c[at]!)) * this.inverse;
-    const beta = ((c[at + 3]! - c[at]!) * dv - (c[at + 4]! - c[at + 1]!) * du) * this.inverse;
-    return (1.0 - alpha - beta) * c[at + 2]! + alpha * c[at + 5]! + beta * c[at + 8]!;
-  }
-}
-
 const normalDot = (a: UnitNormals, faceA: number, b: UnitNormals, faceB: number): number =>
   (a.normals[3 * faceA]! * b.normals[3 * faceB]! + a.normals[3 * faceA + 1]! * b.normals[3 * faceB + 1]!) +
   a.normals[3 * faceA + 2]! * b.normals[3 * faceB + 2]!;
@@ -358,29 +319,27 @@ function exposedPolygons(
 ): Polygon[] {
   const sourceNormals = meshUnitNormals(mesh);
   const rebuiltNormals = meshUnitNormals(prepared);
-  const sourceCorners = cornersInFrame(frame, mesh.vertices, takeFaces(mesh.faces, faceIndices));
-  const sources: { face: number; triangle: PlaneTriangle }[] = [];
+  const source = LocalTriangles.fromFaces(frame, mesh.vertices, takeFaces(mesh.faces, faceIndices));
+  const sources: { face: number; row: number; polygon: Polygon }[] = [];
   faceIndices.forEach((face, row) => {
-    const determinant = PlaneTriangle.determinant(sourceCorners, 9 * row);
-    if (sourceNormals.valid[face] !== 1 || !Number.isFinite(determinant) || !(Math.abs(determinant) > 1e-12)) return;
-    const triangle = new PlaneTriangle(sourceCorners, 9 * row);
-    if (!triangle.polygon.isEmpty && triangle.polygon.area > 1e-10) sources.push({ face, triangle });
+    if (sourceNormals.valid[face] !== 1 || !source.hasProjection(row)) return;
+    const polygon = source.polygon(row);
+    if (!polygon.isEmpty && polygon.area > 1e-10) sources.push({ face, row, polygon });
   });
   if (sources.length === 0) return [];
 
-  const rebuiltCorners = cornersInFrame(frame, prepared.vertices, takeFaces(prepared.faces, rebuiltFaces));
-  return withSTRtree(sources.map(({ triangle }) => triangle.polygon), (tree) => rebuiltFaces.flatMap((face, row) => {
-    const determinant = PlaneTriangle.determinant(rebuiltCorners, 9 * row);
-    if (!Number.isFinite(determinant) || Math.abs(determinant) <= 1e-12) return [];
-    const rebuilt = new PlaneTriangle(rebuiltCorners, 9 * row);
-    if (rebuilt.polygon.isEmpty || rebuilt.polygon.area <= 1e-9) return [];
-    return Array.from(tree.query(rebuilt.polygon, "intersects")).flatMap((index) => {
-      const source = sources[index]!;
-      if (normalDot(sourceNormals, source.face, rebuiltNormals, face) < LOCAL_NORMAL_MATCH_MIN_DOT) return [];
-      return extractPhysicalPolygons(rebuilt.polygon.intersection(source.triangle.polygon)).filter((part) => {
+  const rebuilt = LocalTriangles.fromFaces(frame, prepared.vertices, takeFaces(prepared.faces, rebuiltFaces));
+  return withSTRtree(sources.map(({ polygon }) => polygon), (tree) => rebuiltFaces.flatMap((face, row) => {
+    if (!rebuilt.hasProjection(row)) return [];
+    const polygon = rebuilt.polygon(row);
+    if (polygon.isEmpty || polygon.area <= 1e-9) return [];
+    return Array.from(tree.query(polygon, "intersects")).flatMap((index) => {
+      const other = sources[index]!;
+      if (normalDot(sourceNormals, other.face, rebuiltNormals, face) < LOCAL_NORMAL_MATCH_MIN_DOT) return [];
+      return extractPhysicalPolygons(polygon.intersection(other.polygon)).filter((part) => {
         const inner = part.representativePoint();
         return [...part.exterior.coords, [inner.x, inner.y] as const].every(([u, v]) =>
-          Math.abs(rebuilt.heightAt(u, v) - source.triangle.heightAt(u, v)) <= LOCAL_SURFACE_MATCH_TOL_MM);
+          Math.abs(rebuilt.heightAt(row, u, v) - source.heightAt(other.row, u, v)) <= LOCAL_SURFACE_MATCH_TOL_MM);
       });
     });
   }));
