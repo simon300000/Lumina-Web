@@ -9,7 +9,7 @@
  * parts. bzip2 and LZMA are not supported.
  * `zip_file.ts` is enough to read members or to write entries without such fields.
  */
-import { Deflate, Inflate } from "fflate";
+import { Inflate } from "fflate";
 import {
   BadZipFile, EOFError, KeyError, NotImplementedError, OSError, RuntimeError, UnicodeDecodeError, ValueError,
   ZlibError, isMemoryError,
@@ -17,6 +17,7 @@ import {
 import { type FileWriter, newTempPath, openFileWriter, readFile, removeFile } from "../engine/storage.ts";
 import { decodeUtf8 } from "../wasm/call.ts";
 import { crc32 } from "./crc32.ts";
+import { createDeflate } from "./deflate.ts";
 import { pyRepr } from "./py_builtins.ts";
 
 type Bytes = Uint8Array<ArrayBuffer>;
@@ -504,7 +505,7 @@ export class ZipTarget {
     };
     const spool = new Spool();
     try {
-      const deflate = new Deflate({ level: this.level }, (chunk) => spool.add(chunk as Bytes));
+      const deflate = createDeflate(this.level, (chunk) => spool.add(chunk as Bytes));
       for await (const part of parts) {
         info.crc = crc32(part, info.crc);
         info.fileSize += part.length;

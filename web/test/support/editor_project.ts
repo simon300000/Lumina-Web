@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Sessions and values of tests/fixtures/editor_project_old/cases.json; see tools/oracle/gen_editor_project.py.
 import { readFileSync } from "node:fs";
+import { numericType, readSnapshot } from "../../src/api/editor_snapshot_archive";
 import { LUTMetadata } from "../../src/config/lut_metadata";
 import { type NdArray, isNdArray } from "../../src/core/ndarray";
 import { writeFile } from "../../src/engine/storage";
 import { PyFloat } from "../../src/lib/python_json";
+import { ZipReader } from "../../src/lib/zip";
 
 export type Json = any;
 const FIXTURES = new URL("../../../tests/fixtures/", import.meta.url);
@@ -46,7 +48,8 @@ export function toSpec(value: Json): Json {
   if (value === null || typeof value !== "object") return value;
   if (value instanceof PyFloat) return value.value;
   if (isNdArray(value)) {
-    return { $nd: [value.dtype, value.shape, Array.from(value.data as ArrayLike<number>, value.dtype === "bool" ? Boolean : Number)] };
+    const convert: (item: number) => unknown = value.dtype === "bool" ? Boolean : Number;
+    return { $nd: [value.dtype, value.shape, Array.from(value.data as ArrayLike<number>, convert)] };
   }
   if (value instanceof LUTMetadata) return { $lut: toSpec(value.toDict()) };
   if (value instanceof Set) return { $set: [...value].sort() };
@@ -71,4 +74,29 @@ export async function sessionOf(spec: Json): Promise<Record<string, any>> {
   const type = session.image_path as string;
   session.image_path = await writeFile(fixture(`editor_project_old/source.${type}`), `.${type}`);
   return session;
+}
+
+/** The document of a version 2 checkpoint in the form of version 1, in which arrays are base64 text. */
+export async function editorDocument(payload: Uint8Array): Promise<Json> {
+  const TYPE = "__lumina_session_type__";
+  const document = JSON.parse(new TextDecoder().decode(new ZipReader(payload).read("manifest.json")));
+  const arrays = new Map<string, NdArray>();
+  const collect = (saved: Json, restored: Json): void => {
+    if (Array.isArray(saved)) saved.forEach((item, i) => collect(item, restored[i]));
+    else if (saved?.[TYPE] === "array") arrays.set(saved.member, restored);
+    else if (saved?.[TYPE] === "dict") {
+      for (const [name, item] of saved.items) collect(item, restored instanceof Map ? restored.get(name) : restored[name]);
+    } else if (saved?.[TYPE] === "tuple") collect(saved.items, restored);
+  };
+  collect(document.checkpoint, (await readSnapshot(payload)).checkpoint);
+  const inline = (value: Json): Json => {
+    if (Array.isArray(value)) return value.map(inline);
+    if (value === null || typeof value !== "object") return value;
+    if (value[TYPE] !== "array") return { ...value, ...(value.items && { items: inline(value.items) }) };
+    const { dtype, shape } = document.arrays[value.member];
+    const { data } = arrays.get(value.member)!;
+    return { [TYPE]: "ndarray", dtype: numericType(dtype).name, shape,
+      data: Buffer.from(data.buffer, data.byteOffset, data.byteLength).toString("base64") };
+  };
+  return { format: document.format, version: 1, binding: document.binding, checkpoint: inline(document.checkpoint) };
 }
