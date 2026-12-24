@@ -2,9 +2,9 @@
  {
   "name": "bevel",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
@@ -27,7 +27,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a250",
+   "full_matrix": "$a263",
    "voxel_z_edges": [
     0,
     15,
@@ -36,7 +36,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -88,8 +88,8 @@
   "parts": [
    {
     "name": "Blue",
-    "vertices": "$a251",
-    "faces": "$a252",
+    "vertices": "$a264",
+    "faces": "$a265",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "flat_enamel"
@@ -108,8 +108,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a253",
-    "faces": "$a254",
+    "vertices": "$a266",
+    "faces": "$a267",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -128,8 +128,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a255",
-    "faces": "$a256",
+    "vertices": "$a268",
+    "faces": "$a269",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "flat_enamel"
@@ -148,8 +148,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a257",
-    "faces": "$a258",
+    "vertices": "$a270",
+    "faces": "$a271",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -213,9 +213,9 @@
  {
   "name": "flat wire",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
@@ -239,7 +239,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a250",
+   "full_matrix": "$a263",
    "voxel_z_edges": [
     0,
     15,
@@ -248,7 +248,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -300,8 +300,8 @@
   "parts": [
    {
     "name": "Blue",
-    "vertices": "$a251",
-    "faces": "$a252",
+    "vertices": "$a264",
+    "faces": "$a265",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "flat_enamel"
@@ -320,8 +320,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a253",
-    "faces": "$a254",
+    "vertices": "$a266",
+    "faces": "$a267",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -340,8 +340,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a255",
-    "faces": "$a256",
+    "vertices": "$a268",
+    "faces": "$a269",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "flat_enamel"
@@ -360,8 +360,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a259",
-    "faces": "$a260",
+    "vertices": "$a272",
+    "faces": "$a273",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -425,9 +425,9 @@
  {
   "name": "empty with holes",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a261",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a274",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
@@ -451,13 +451,13 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 23,
-   "full_matrix": "$a262",
+   "full_matrix": "$a275",
    "voxel_z_edges": [
     0,
     15,
     23
    ],
-   "mask_solid": "$a261",
+   "mask_solid": "$a274",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -509,8 +509,8 @@
   "parts": [
    {
     "name": "Wire",
-    "vertices": "$a263",
-    "faces": "$a264",
+    "vertices": "$a276",
+    "faces": "$a277",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -574,9 +574,9 @@
  {
   "name": "single backing slot",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a261",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a274",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
@@ -599,7 +599,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a265",
+   "full_matrix": "$a278",
    "voxel_z_edges": [
     0,
     15,
@@ -608,7 +608,7 @@
     18,
     26
    ],
-   "mask_solid": "$a261",
+   "mask_solid": "$a274",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -660,8 +660,8 @@
   "parts": [
    {
     "name": "Blue",
-    "vertices": "$a266",
-    "faces": "$a267",
+    "vertices": "$a279",
+    "faces": "$a280",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "flat_enamel"
@@ -680,8 +680,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a253",
-    "faces": "$a254",
+    "vertices": "$a266",
+    "faces": "$a267",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -700,8 +700,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a268",
-    "faces": "$a269",
+    "vertices": "$a281",
+    "faces": "$a282",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "flat_enamel"
@@ -720,8 +720,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a270",
-    "faces": "$a264",
+    "vertices": "$a283",
+    "faces": "$a277",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -785,9 +785,9 @@
  {
   "name": "outline and coating",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a261",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a274",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
@@ -814,7 +814,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a271",
+   "full_matrix": "$a284",
    "voxel_z_edges": [
     0,
     15,
@@ -823,7 +823,7 @@
     18,
     26
    ],
-   "mask_solid": "$a261",
+   "mask_solid": "$a274",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -875,8 +875,8 @@
   "parts": [
    {
     "name": "Blue",
-    "vertices": "$a251",
-    "faces": "$a252",
+    "vertices": "$a264",
+    "faces": "$a265",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "flat_enamel"
@@ -895,8 +895,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a253",
-    "faces": "$a254",
+    "vertices": "$a266",
+    "faces": "$a267",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -915,8 +915,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a268",
-    "faces": "$a269",
+    "vertices": "$a281",
+    "faces": "$a282",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "flat_enamel"
@@ -935,8 +935,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a270",
-    "faces": "$a264",
+    "vertices": "$a283",
+    "faces": "$a277",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -958,8 +958,8 @@
   "results": {
    "ring": "980e871d56e0d1cc71df3e7cef9f5f015d3c15c07d348edb7885c3a8b6110323",
    "cloisonne_coating_mesh": {
-    "vertices": "$a272",
-    "faces": "$a273",
+    "vertices": "$a285",
+    "faces": "$a286",
     "metadata": {},
     "colors": [],
     "volume": 7.244800000388348,
@@ -1009,9 +1009,9 @@
  {
   "name": "inner outline only",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a261",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a274",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
@@ -1037,7 +1037,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a274",
+   "full_matrix": "$a287",
    "voxel_z_edges": [
     0,
     15,
@@ -1046,7 +1046,7 @@
     18,
     26
    ],
-   "mask_solid": "$a261",
+   "mask_solid": "$a274",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -1098,8 +1098,8 @@
   "parts": [
    {
     "name": "Blue",
-    "vertices": "$a251",
-    "faces": "$a252",
+    "vertices": "$a264",
+    "faces": "$a265",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "flat_enamel"
@@ -1118,8 +1118,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a275",
-    "faces": "$a276",
+    "vertices": "$a288",
+    "faces": "$a289",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -1138,8 +1138,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a268",
-    "faces": "$a269",
+    "vertices": "$a281",
+    "faces": "$a282",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "flat_enamel"
@@ -1158,8 +1158,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a270",
-    "faces": "$a264",
+    "vertices": "$a283",
+    "faces": "$a277",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -1223,16 +1223,16 @@
  {
   "name": "swapped layers",
   "build": {
-   "rgb": "$a277",
-   "solid": "$a248",
-   "stacks": "$a278",
+   "rgb": "$a290",
+   "solid": "$a261",
+   "stacks": "$a291",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
    "colors": 24,
    "clip": null,
    "recipe_mask": null,
-   "source_rgb": "$a279",
+   "source_rgb": "$a292",
    "wire_source": "palette",
    "enamel_mode": "auto",
    "sampled_backing": false,
@@ -1248,7 +1248,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 25,
-   "full_matrix": "$a280",
+   "full_matrix": "$a293",
    "voxel_z_edges": [
     0,
     15,
@@ -1256,7 +1256,7 @@
     17,
     25
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 2,
    "slot_names": [
@@ -1308,8 +1308,8 @@
   "parts": [
    {
     "name": "Red",
-    "vertices": "$a281",
-    "faces": "$a282",
+    "vertices": "$a294",
+    "faces": "$a295",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -1328,8 +1328,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a283",
-    "faces": "$a284",
+    "vertices": "$a296",
+    "faces": "$a297",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "flat_enamel"
@@ -1348,8 +1348,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a285",
-    "faces": "$a286",
+    "vertices": "$a298",
+    "faces": "$a299",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -1413,9 +1413,9 @@
  {
   "name": "optical",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a287",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a300",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
@@ -1438,7 +1438,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a288",
+   "full_matrix": "$a301",
    "voxel_z_edges": [
     0,
     15,
@@ -1447,7 +1447,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -1499,8 +1499,8 @@
   "parts": [
    {
     "name": "Backing",
-    "vertices": "$a289",
-    "faces": "$a290",
+    "vertices": "$a302",
+    "faces": "$a303",
     "metadata": {
      "name": "Backing",
      "bambu_material_name": "Red",
@@ -1520,8 +1520,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a291",
-    "faces": "$a292",
+    "vertices": "$a304",
+    "faces": "$a305",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "optical_enamel"
@@ -1540,8 +1540,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a293",
-    "faces": "$a294",
+    "vertices": "$a306",
+    "faces": "$a307",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "optical_enamel"
@@ -1560,8 +1560,8 @@
    },
    {
     "name": "Blue",
-    "vertices": "$a295",
-    "faces": "$a296",
+    "vertices": "$a308",
+    "faces": "$a309",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "optical_enamel"
@@ -1580,8 +1580,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a257",
-    "faces": "$a258",
+    "vertices": "$a270",
+    "faces": "$a271",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -1645,15 +1645,15 @@
  {
   "name": "free colour",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
    "colors": 24,
    "clip": null,
-   "recipe_mask": "$a297",
+   "recipe_mask": "$a310",
    "source_rgb": null,
    "wire_source": "palette",
    "enamel_mode": "auto",
@@ -1672,7 +1672,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a250",
+   "full_matrix": "$a263",
    "voxel_z_edges": [
     0,
     15,
@@ -1681,7 +1681,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -1735,8 +1735,8 @@
   "parts": [
    {
     "name": "Blue",
-    "vertices": "$a251",
-    "faces": "$a252",
+    "vertices": "$a264",
+    "faces": "$a265",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "flat_enamel"
@@ -1755,8 +1755,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a253",
-    "faces": "$a254",
+    "vertices": "$a266",
+    "faces": "$a267",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -1775,8 +1775,8 @@
    },
    {
     "name": "Free_008200",
-    "vertices": "$a255",
-    "faces": "$a256",
+    "vertices": "$a268",
+    "faces": "$a269",
     "metadata": {
      "name": "Free_008200",
      "lumina_print_role": "flat_enamel"
@@ -1795,8 +1795,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a257",
-    "faces": "$a258",
+    "vertices": "$a270",
+    "faces": "$a271",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -1818,8 +1818,8 @@
   "results": {
    "ring": null,
    "cloisonne_coating_mesh": {
-    "vertices": "$a298",
-    "faces": "$a299",
+    "vertices": "$a311",
+    "faces": "$a312",
     "metadata": {},
     "colors": [],
     "volume": 2.7648000005117885,
@@ -1878,9 +1878,9 @@
  {
   "name": "names in use",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.4,
    "nozzle": 0.4,
@@ -1903,7 +1903,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a300",
+   "full_matrix": "$a313",
    "voxel_z_edges": [
     0,
     15,
@@ -1912,7 +1912,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -1964,8 +1964,8 @@
   "parts": [
    {
     "name": "Blue",
-    "vertices": "$a301",
-    "faces": "$a302",
+    "vertices": "$a314",
+    "faces": "$a315",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "flat_enamel"
@@ -1984,8 +1984,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a303",
-    "faces": "$a304",
+    "vertices": "$a316",
+    "faces": "$a317",
     "metadata": {
      "name": "Wire",
      "lumina_print_role": "flat_enamel"
@@ -2004,8 +2004,8 @@
    },
    {
     "name": "Cloisonne Wire",
-    "vertices": "$a305",
-    "faces": "$a306",
+    "vertices": "$a318",
+    "faces": "$a319",
     "metadata": {
      "name": "Cloisonne Wire",
      "lumina_print_role": "flat_enamel"
@@ -2024,8 +2024,8 @@
    },
    {
     "name": "Cloisonne Wire (2)",
-    "vertices": "$a307",
-    "faces": "$a308",
+    "vertices": "$a320",
+    "faces": "$a321",
     "metadata": {
      "name": "Cloisonne Wire (2)",
      "bambu_material_name": "Cloisonne Wire (2)",
@@ -2089,9 +2089,9 @@
  {
   "name": "air in the stack",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a309",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a322",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
@@ -2115,7 +2115,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a310",
+   "full_matrix": "$a323",
    "voxel_z_edges": [
     0,
     15,
@@ -2124,7 +2124,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -2176,8 +2176,8 @@
   "parts": [
    {
     "name": "Green",
-    "vertices": "$a311",
-    "faces": "$a312",
+    "vertices": "$a324",
+    "faces": "$a325",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "flat_enamel"
@@ -2196,8 +2196,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a313",
-    "faces": "$a314",
+    "vertices": "$a326",
+    "faces": "$a327",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -2216,8 +2216,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a257",
-    "faces": "$a258",
+    "vertices": "$a270",
+    "faces": "$a271",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -2239,8 +2239,8 @@
   "results": {
    "ring": null,
    "cloisonne_coating_mesh": {
-    "vertices": "$a315",
-    "faces": "$a316",
+    "vertices": "$a328",
+    "faces": "$a329",
     "metadata": {},
     "colors": [],
     "volume": 5.529600001023574,
@@ -2290,9 +2290,9 @@
  {
   "name": "own backing",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
@@ -2315,7 +2315,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a317",
+   "full_matrix": "$a330",
    "voxel_z_edges": [
     0,
     15,
@@ -2324,8 +2324,8 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
-   "backing_mask": "$a318",
+   "mask_solid": "$a261",
+   "backing_mask": "$a331",
    "layers": 3,
    "slot_names": [
     "Red",
@@ -2376,8 +2376,8 @@
   "parts": [
    {
     "name": "Blue",
-    "vertices": "$a251",
-    "faces": "$a252",
+    "vertices": "$a264",
+    "faces": "$a265",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "flat_enamel"
@@ -2396,8 +2396,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a253",
-    "faces": "$a254",
+    "vertices": "$a266",
+    "faces": "$a267",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -2416,8 +2416,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a255",
-    "faces": "$a256",
+    "vertices": "$a268",
+    "faces": "$a269",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "flat_enamel"
@@ -2436,8 +2436,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a257",
-    "faces": "$a258",
+    "vertices": "$a270",
+    "faces": "$a271",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -2501,14 +2501,14 @@
  {
   "name": "piece",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
    "colors": 24,
-   "clip": "$a319",
+   "clip": "$a332",
    "recipe_mask": null,
    "source_rgb": null,
    "wire_source": "palette",
@@ -2528,7 +2528,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a320",
+   "full_matrix": "$a333",
    "voxel_z_edges": [
     0,
     15,
@@ -2537,7 +2537,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -2575,7 +2575,7 @@
      ]
     ]
    ],
-   "boundary_geometry": "$a321",
+   "boundary_geometry": "$a334",
    "backing_metadata": {
     "backing_color_id": -2,
     "wire_layers": 8,
@@ -2589,8 +2589,8 @@
   "parts": [
    {
     "name": "Blue",
-    "vertices": "$a322",
-    "faces": "$a323",
+    "vertices": "$a335",
+    "faces": "$a336",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "flat_enamel"
@@ -2609,8 +2609,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a324",
-    "faces": "$a325",
+    "vertices": "$a337",
+    "faces": "$a338",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -2629,8 +2629,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a326",
-    "faces": "$a327",
+    "vertices": "$a339",
+    "faces": "$a340",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "flat_enamel"
@@ -2649,8 +2649,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a328",
-    "faces": "$a329",
+    "vertices": "$a341",
+    "faces": "$a342",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -2714,21 +2714,21 @@
  {
   "name": "custom",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
    "colors": 24,
    "clip": null,
    "recipe_mask": null,
-   "source_rgb": "$a330",
+   "source_rgb": "$a343",
    "wire_source": "custom",
    "enamel_mode": "auto",
    "sampled_backing": false,
    "printed_fill": true,
-   "lines": "$a331",
+   "lines": "$a344",
    "body": null,
    "svg_path": "artwork.svg"
   },
@@ -2744,7 +2744,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a332",
+   "full_matrix": "$a345",
    "voxel_z_edges": [
     0,
     15,
@@ -2753,7 +2753,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -2805,8 +2805,8 @@
   "parts": [
    {
     "name": "Backing",
-    "vertices": "$a289",
-    "faces": "$a290",
+    "vertices": "$a302",
+    "faces": "$a303",
     "metadata": {
      "name": "Backing",
      "bambu_material_name": "Red",
@@ -2826,8 +2826,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a333",
-    "faces": "$a334",
+    "vertices": "$a346",
+    "faces": "$a347",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "optical_enamel",
@@ -2847,8 +2847,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a335",
-    "faces": "$a336",
+    "vertices": "$a348",
+    "faces": "$a349",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "optical_enamel",
@@ -2868,8 +2868,8 @@
    },
    {
     "name": "Blue",
-    "vertices": "$a337",
-    "faces": "$a338",
+    "vertices": "$a350",
+    "faces": "$a351",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "optical_enamel",
@@ -2889,8 +2889,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a339",
-    "faces": "$a340",
+    "vertices": "$a352",
+    "faces": "$a353",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -2954,21 +2954,21 @@
  {
   "name": "custom flat",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
    "colors": 24,
    "clip": null,
    "recipe_mask": null,
-   "source_rgb": "$a330",
+   "source_rgb": "$a343",
    "wire_source": "custom",
    "enamel_mode": "flat",
    "sampled_backing": false,
    "printed_fill": true,
-   "lines": "$a331",
+   "lines": "$a344",
    "body": null,
    "svg_path": "artwork.svg"
   },
@@ -2983,7 +2983,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a332",
+   "full_matrix": "$a345",
    "voxel_z_edges": [
     0,
     15,
@@ -2992,7 +2992,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -3044,8 +3044,8 @@
   "parts": [
    {
     "name": "Backing",
-    "vertices": "$a289",
-    "faces": "$a290",
+    "vertices": "$a302",
+    "faces": "$a303",
     "metadata": {
      "name": "Backing",
      "bambu_material_name": "Red",
@@ -3065,8 +3065,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a341",
-    "faces": "$a342",
+    "vertices": "$a354",
+    "faces": "$a355",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "optical_enamel"
@@ -3085,8 +3085,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a343",
-    "faces": "$a344",
+    "vertices": "$a356",
+    "faces": "$a357",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "optical_enamel"
@@ -3105,8 +3105,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a339",
-    "faces": "$a340",
+    "vertices": "$a352",
+    "faces": "$a353",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -3170,21 +3170,21 @@
  {
   "name": "custom empty",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
    "colors": 24,
    "clip": null,
    "recipe_mask": null,
-   "source_rgb": "$a330",
+   "source_rgb": "$a343",
    "wire_source": "custom",
    "enamel_mode": "auto",
    "sampled_backing": false,
    "printed_fill": false,
-   "lines": "$a331",
+   "lines": "$a344",
    "body": null,
    "svg_path": "artwork.svg"
   },
@@ -3200,13 +3200,13 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 23,
-   "full_matrix": "$a345",
+   "full_matrix": "$a358",
    "voxel_z_edges": [
     0,
     15,
     23
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -3258,8 +3258,8 @@
   "parts": [
    {
     "name": "Wire",
-    "vertices": "$a346",
-    "faces": "$a340",
+    "vertices": "$a359",
+    "faces": "$a353",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -3323,9 +3323,9 @@
  {
   "name": "lineart empty, flat wire",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
@@ -3337,7 +3337,7 @@
    "enamel_mode": "auto",
    "sampled_backing": false,
    "printed_fill": false,
-   "lines": "$a347",
+   "lines": "$a360",
    "body": null,
    "svg_path": "artwork.svg"
   },
@@ -3354,13 +3354,13 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 23,
-   "full_matrix": "$a348",
+   "full_matrix": "$a361",
    "voxel_z_edges": [
     0,
     15,
     23
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -3412,8 +3412,8 @@
   "parts": [
    {
     "name": "Wire",
-    "vertices": "$a349",
-    "faces": "$a350",
+    "vertices": "$a362",
+    "faces": "$a363",
     "metadata": {
      "vector_layer_geometry": {
       "grid_mm": 0.0001220703125,
@@ -3483,9 +3483,9 @@
  {
   "name": "structural BambuStudio bevel",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.74,
    "nozzle": 0.4,
@@ -3497,7 +3497,7 @@
    "enamel_mode": "auto",
    "sampled_backing": false,
    "printed_fill": true,
-   "lines": "$a351",
+   "lines": "$a364",
    "body": null,
    "svg_path": "artwork.svg"
   },
@@ -3514,7 +3514,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 23,
-   "full_matrix": "$a352",
+   "full_matrix": "$a365",
    "voxel_z_edges": [
     0,
     15,
@@ -3523,7 +3523,7 @@
     18,
     23
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -3575,8 +3575,8 @@
   "parts": [
    {
     "name": "Red",
-    "vertices": "$a353",
-    "faces": "$a354",
+    "vertices": "$a366",
+    "faces": "$a367",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "optical_enamel",
@@ -3597,8 +3597,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a355",
-    "faces": "$a356",
+    "vertices": "$a368",
+    "faces": "$a369",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "optical_enamel",
@@ -3619,8 +3619,8 @@
    },
    {
     "name": "Blue",
-    "vertices": "$a357",
-    "faces": "$a358",
+    "vertices": "$a370",
+    "faces": "$a371",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "optical_enamel",
@@ -3641,8 +3641,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a359",
-    "faces": "$a360",
+    "vertices": "$a372",
+    "faces": "$a373",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -3706,9 +3706,9 @@
  {
   "name": "structural OrcaSlicer bevel",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.74,
    "nozzle": 0.4,
@@ -3720,7 +3720,7 @@
    "enamel_mode": "auto",
    "sampled_backing": false,
    "printed_fill": true,
-   "lines": "$a351",
+   "lines": "$a364",
    "body": null,
    "svg_path": "artwork.svg"
   },
@@ -3737,7 +3737,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 23,
-   "full_matrix": "$a352",
+   "full_matrix": "$a365",
    "voxel_z_edges": [
     0,
     15,
@@ -3746,7 +3746,7 @@
     18,
     23
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -3798,8 +3798,8 @@
   "parts": [
    {
     "name": "Red",
-    "vertices": "$a353",
-    "faces": "$a354",
+    "vertices": "$a366",
+    "faces": "$a367",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "optical_enamel",
@@ -3819,8 +3819,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a355",
-    "faces": "$a356",
+    "vertices": "$a368",
+    "faces": "$a369",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "optical_enamel",
@@ -3840,8 +3840,8 @@
    },
    {
     "name": "Blue",
-    "vertices": "$a357",
-    "faces": "$a358",
+    "vertices": "$a370",
+    "faces": "$a371",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "optical_enamel",
@@ -3861,8 +3861,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a359",
-    "faces": "$a360",
+    "vertices": "$a372",
+    "faces": "$a373",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -3926,9 +3926,9 @@
  {
   "name": "structural BambuStudio flat",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.74,
    "nozzle": 0.4,
@@ -3940,7 +3940,7 @@
    "enamel_mode": "auto",
    "sampled_backing": false,
    "printed_fill": true,
-   "lines": "$a351",
+   "lines": "$a364",
    "body": null,
    "svg_path": "artwork.svg"
   },
@@ -3957,7 +3957,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 23,
-   "full_matrix": "$a352",
+   "full_matrix": "$a365",
    "voxel_z_edges": [
     0,
     15,
@@ -3966,7 +3966,7 @@
     18,
     23
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -4018,8 +4018,8 @@
   "parts": [
    {
     "name": "Red",
-    "vertices": "$a353",
-    "faces": "$a354",
+    "vertices": "$a366",
+    "faces": "$a367",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "optical_enamel",
@@ -4039,8 +4039,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a355",
-    "faces": "$a356",
+    "vertices": "$a368",
+    "faces": "$a369",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "optical_enamel",
@@ -4060,8 +4060,8 @@
    },
    {
     "name": "Blue",
-    "vertices": "$a357",
-    "faces": "$a358",
+    "vertices": "$a370",
+    "faces": "$a371",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "optical_enamel",
@@ -4081,8 +4081,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a361",
-    "faces": "$a362",
+    "vertices": "$a374",
+    "faces": "$a375",
     "metadata": {
      "vector_layer_geometry": {
       "grid_mm": 0.0001220703125,
@@ -4152,22 +4152,22 @@
  {
   "name": "svg",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
    "colors": 24,
    "clip": null,
    "recipe_mask": null,
-   "source_rgb": "$a247",
+   "source_rgb": "$a260",
    "wire_source": "svg",
    "enamel_mode": "auto",
    "sampled_backing": false,
    "printed_fill": true,
-   "lines": "$a363",
-   "body": "$a364",
+   "lines": "$a376",
+   "body": "$a377",
    "svg_path": "artwork.svg"
   },
   "design": {
@@ -4185,7 +4185,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a365",
+   "full_matrix": "$a378",
    "voxel_z_edges": [
     0,
     15,
@@ -4194,7 +4194,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -4246,8 +4246,8 @@
   "parts": [
    {
     "name": "Red",
-    "vertices": "$a366",
-    "faces": "$a367",
+    "vertices": "$a379",
+    "faces": "$a380",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "optical_enamel"
@@ -4266,8 +4266,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a368",
-    "faces": "$a369",
+    "vertices": "$a381",
+    "faces": "$a382",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "optical_enamel"
@@ -4286,8 +4286,8 @@
    },
    {
     "name": "Blue",
-    "vertices": "$a370",
-    "faces": "$a371",
+    "vertices": "$a383",
+    "faces": "$a384",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "optical_enamel"
@@ -4306,8 +4306,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a372",
-    "faces": "$a373",
+    "vertices": "$a385",
+    "faces": "$a386",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -4329,8 +4329,8 @@
   "results": {
    "ring": null,
    "cloisonne_outline_mesh": {
-    "vertices": "$a374",
-    "faces": "$a375",
+    "vertices": "$a387",
+    "faces": "$a388",
     "metadata": {},
     "colors": [],
     "volume": 18.009521385897315,
@@ -4338,8 +4338,8 @@
     "is_manifold": true
    },
    "cloisonne_vector_backing_mesh": {
-    "vertices": "$a376",
-    "faces": "$a377",
+    "vertices": "$a389",
+    "faces": "$a390",
     "metadata": {},
     "colors": [],
     "volume": 106.82770816754885,
@@ -4347,8 +4347,8 @@
     "is_manifold": true
    },
    "cloisonne_coating_mesh": {
-    "vertices": "$a378",
-    "faces": "$a379",
+    "vertices": "$a391",
+    "faces": "$a392",
     "metadata": {},
     "colors": [],
     "volume": 7.121319813754108,
@@ -4398,22 +4398,22 @@
  {
   "name": "svg, single backing slot",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
    "colors": 24,
    "clip": null,
    "recipe_mask": null,
-   "source_rgb": "$a247",
+   "source_rgb": "$a260",
    "wire_source": "svg",
    "enamel_mode": "flat",
    "sampled_backing": false,
    "printed_fill": true,
-   "lines": "$a363",
-   "body": "$a364",
+   "lines": "$a376",
+   "body": "$a377",
    "svg_path": "artwork.svg"
   },
   "design": {
@@ -4429,7 +4429,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a380",
+   "full_matrix": "$a393",
    "voxel_z_edges": [
     0,
     15,
@@ -4438,7 +4438,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -4490,8 +4490,8 @@
   "parts": [
    {
     "name": "Green",
-    "vertices": "$a381",
-    "faces": "$a382",
+    "vertices": "$a394",
+    "faces": "$a395",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "flat_enamel"
@@ -4510,8 +4510,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a383",
-    "faces": "$a384",
+    "vertices": "$a396",
+    "faces": "$a397",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "flat_enamel"
@@ -4530,8 +4530,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a372",
-    "faces": "$a373",
+    "vertices": "$a385",
+    "faces": "$a386",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -4553,8 +4553,8 @@
   "results": {
    "ring": null,
    "cloisonne_outline_mesh": {
-    "vertices": "$a385",
-    "faces": "$a375",
+    "vertices": "$a398",
+    "faces": "$a388",
     "metadata": {},
     "colors": [],
     "volume": 42.567959639393656,
@@ -4604,22 +4604,22 @@
  {
   "name": "svg, optical floor",
   "build": {
-   "rgb": "$a247",
-   "solid": "$a248",
-   "stacks": "$a249",
+   "rgb": "$a260",
+   "solid": "$a261",
+   "stacks": "$a262",
    "pitch": 0.2,
    "requested_width": 0.64,
    "nozzle": 0.4,
    "colors": 24,
    "clip": null,
    "recipe_mask": null,
-   "source_rgb": "$a247",
+   "source_rgb": "$a260",
    "wire_source": "svg",
    "enamel_mode": "auto",
    "sampled_backing": false,
    "printed_fill": true,
-   "lines": "$a363",
-   "body": "$a364",
+   "lines": "$a376",
+   "body": "$a377",
    "svg_path": "artwork.svg"
   },
   "design": {
@@ -4636,7 +4636,7 @@
    "pixel_scale": 0.2,
    "target_h": 36,
    "total_layers": 26,
-   "full_matrix": "$a380",
+   "full_matrix": "$a393",
    "voxel_z_edges": [
     0,
     15,
@@ -4645,7 +4645,7 @@
     18,
     26
    ],
-   "mask_solid": "$a248",
+   "mask_solid": "$a261",
    "backing_mask": null,
    "layers": 3,
    "slot_names": [
@@ -4697,8 +4697,8 @@
   "parts": [
    {
     "name": "Backing",
-    "vertices": "$a386",
-    "faces": "$a387",
+    "vertices": "$a399",
+    "faces": "$a400",
     "metadata": {
      "name": "Backing",
      "bambu_material_name": "Green",
@@ -4718,8 +4718,8 @@
    },
    {
     "name": "Red",
-    "vertices": "$a366",
-    "faces": "$a367",
+    "vertices": "$a379",
+    "faces": "$a380",
     "metadata": {
      "name": "Red",
      "lumina_print_role": "optical_enamel"
@@ -4738,8 +4738,8 @@
    },
    {
     "name": "Green",
-    "vertices": "$a368",
-    "faces": "$a369",
+    "vertices": "$a381",
+    "faces": "$a382",
     "metadata": {
      "name": "Green",
      "lumina_print_role": "optical_enamel"
@@ -4758,8 +4758,8 @@
    },
    {
     "name": "Blue",
-    "vertices": "$a370",
-    "faces": "$a371",
+    "vertices": "$a383",
+    "faces": "$a384",
     "metadata": {
      "name": "Blue",
      "lumina_print_role": "optical_enamel"
@@ -4778,8 +4778,8 @@
    },
    {
     "name": "Wire",
-    "vertices": "$a372",
-    "faces": "$a373",
+    "vertices": "$a385",
+    "faces": "$a386",
     "metadata": {
      "name": "Wire",
      "bambu_material_name": "Wire",
@@ -4801,8 +4801,8 @@
   "results": {
    "ring": null,
    "cloisonne_outline_mesh": {
-    "vertices": "$a385",
-    "faces": "$a375",
+    "vertices": "$a398",
+    "faces": "$a388",
     "metadata": {},
     "colors": [],
     "volume": 42.567959639393656,

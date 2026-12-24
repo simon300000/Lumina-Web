@@ -15,6 +15,7 @@ import json
 import tempfile
 from pathlib import Path
 
+import cv2
 import numpy as np
 import shapely
 from oracle_common import FIXTURES, UPSTREAM, array_digest, deterministic, save_json, save_npz, write_manifest
@@ -205,6 +206,18 @@ for cx, cy in [(22, 27), (67, 27), (60, 67)]:
 for width in (.4, .64, .8):
     design_case(f"structural {width}", disks // 64 * 64, layers(disks[..., 2] // 90), pitch=.4, width=width, source_rgb=disks,
                 wire_source="structural")
+
+# One of 160 random images of this kind in which the last bit of a buffer (sin and cos of the platform) decides between
+# two almost equal vertices. The test lists what differs.
+r = np.random.default_rng(5076)
+height, width = map(int, r.integers(40, 170, 2))
+ovals = np.full((height, width, 3), (235, 225, 200), np.uint8)
+for _ in range(9):
+    cv2.ellipse(ovals, (int(r.integers(0, width)), int(r.integers(0, height))), tuple(map(int, r.integers(4, 40, 2))),
+                int(r.integers(0, 180)), 0, 360, tuple(map(int, r.integers(0, 256, 3))), -1)
+code = (ovals[..., 0] // 64 * 16 + ovals[..., 1] // 64 * 4 + ovals[..., 2] // 64).astype(np.int16)
+design_case("ovals", ovals // 64 * 64 + 32, np.stack([code % 4, code // 4 % 4, code // 16], axis=2), source_rgb=ovals,
+            width=.4, nozzle=.2)
 
 small = np.zeros((12, 18, 3), np.uint8)
 one = np.zeros((12, 18, 2), np.int16)

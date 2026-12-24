@@ -235,11 +235,13 @@ function buildParts(
   const protrusion = meta.wire_layers * layer;
   const slots = ctx.slot_names;
   const colors = ctx.preview_colors;
-  const parts = new Map<string, Manifold[]>();
-  const addPart = (name: string, solid: Manifold): void => {
+  // The solids of each part. The enamel is only built when its part is: with the optical recipes of a large image, all
+  // materials together would not fit in the WebAssembly memory.
+  const parts = new Map<string, (() => Manifold)[]>();
+  const addPart = (name: string, build: () => Manifold): void => {
     const members = parts.get(name);
-    if (members) members.push(solid);
-    else parts.set(name, [solid]);
+    if (members) members.push(build);
+    else parts.set(name, [build]);
   };
   const raised = (solid: Manifold, z: number): Manifold => scope.keep(scope.keep(solid).translate([0, 0, z]));
   const coatHeight = ctx.enable_coating ? resolveCoatingHeightMm(ctx.coating_height_mm) : 0;
@@ -252,24 +254,25 @@ function buildParts(
       coat.push(raised(extruded(cell.footprint, coatHeight), roofs[index]!));
     });
   }
-  withManifoldScope((flat) => {
-    const sections = new Map(pixelRecipes ? fills.map(({ footprint }) => [footprint, flat.keep(section(footprint))]) : []);
-    for (const [name, intervals] of runs) {
-      checkTaskCancelled();
-      withManifoldScope((local) => {
-        const slabs = [...intervals.values()].sort((a, b) => a.start - b.start || a.stop - b.stop)
-          .map(({ start, stop, footprints }) => {
-            const area = local.keep(pixelRecipes
-              ? CrossSection.batchBoolean(footprints.map((footprint) => sections.get(footprint)!), "Add")
-              : section(unionAll(footprints, 0.0001)));
-            const slab = local.keep(area.extrude((stop - start) / ENAMEL_UNITS));
-            return local.keep(slab.translate([0, 0, start / ENAMEL_UNITS]));
-          });
-        const pigment = local.keep(Manifold.batchBoolean(slabs, "Add"));
-        addPart(name, scope.keep(local.keep(pigment.scale([1, 1, layer])).translate([0, 0, baseZ])));
-      });
-    }
-  });
+  const sections = new Map(pixelRecipes ? fills.map(({ footprint }) => [footprint, scope.keep(section(footprint))]) : []);
+  const floorName = slots[meta.backing_color_id];
+  for (const [name, intervals] of runs) {
+    const build = (): Manifold => withManifoldScope((local) => {
+      const slabs = [...intervals.values()].sort((a, b) => a.start - b.start || a.stop - b.stop)
+        .map(({ start, stop, footprints }) => {
+          const area = local.keep(pixelRecipes
+            ? CrossSection.batchBoolean(footprints.map((footprint) => sections.get(footprint)!), "Add")
+            : section(unionAll(footprints, 0.0001)));
+          const slab = local.keep(area.extrude((stop - start) / ENAMEL_UNITS));
+          return local.keep(slab.translate([0, 0, start / ENAMEL_UNITS]));
+        });
+      const pigment = local.keep(Manifold.batchBoolean(slabs, "Add"));
+      return scope.keep(local.keep(pigment.scale([1, 1, layer])).translate([0, 0, baseZ]));
+    });
+    // Manifold orders the faces of a union by the age of its solids, and the enamel is older than the floor.
+    const early = name === floorName ? build() : null;
+    addPart(name, early === null ? build : () => early);
+  }
 
   const widths = outlineWidths(ctx);
   const frame = useVectorBacking || !widths.some(Boolean) ? null : ctx.raster_frame!;
@@ -287,6 +290,7 @@ function buildParts(
   const isOptical = pixelRecipes || (wireSource === "custom" && isPrinted);
   const hasOpticalFloor = isOptical && !ctx.separate_backing;
   let floor: Manifold | null = null;
+  const addFloor = (solid: Manifold): void => addPart(slots[backingId]!, () => solid);
   if (useVectorBacking) {
     const backing = design.vectorBacking!;
     let base = scope.keep(section(backing));
@@ -307,10 +311,10 @@ function buildParts(
     }
     floor = scope.keep(base.extrude(baseZ));
     if (ctx.separate_backing) ctx.cloisonne_vector_backing_mesh = meshFromSolid(floor);
-    else if (!hasOpticalFloor) addPart(slots[backingId]!, floor);
+    else if (!hasOpticalFloor) addFloor(floor);
   } else if (!ctx.separate_backing) {
     floor = scope.keep(backingSolid(ctx, mesher, transform, backingId, baseLayers));
-    if (!hasOpticalFloor && !floor.isEmpty()) addPart(slots[backingId]!, floor);
+    if (!hasOpticalFloor && !floor.isEmpty()) addFloor(floor);
   }
 
   // Arachne can drop a single nominal bead on the crown at tight turns. Reserve a land of 1.3 nozzles on a bevel;
@@ -333,12 +337,12 @@ function buildParts(
     bevel /= 2;
     wire = scope.keep(wireSolid(design.wire, wireHeight, bevel));
   }
-  wire = scope.keep(wire.translate([0, 0, baseZ]));
+  const raisedWire = scope.keep(wire.translate([0, 0, baseZ]));
   const wireName = cloisonneWireMaterialName(slots);
-  addPart(wireName, wire);
+  addPart(wireName, () => raisedWire);
   colors.set(wireName, [218, 165, 32, 255]);
   if (coatHeight) {
-    coat.push(scope.keep(scope.keep(wire.translate([0, 0, coatHeight])).subtract(wire)));
+    coat.push(scope.keep(scope.keep(raisedWire.translate([0, 0, coatHeight])).subtract(raisedWire)));
     ctx.cloisonne_coating_mesh = meshFromSolid(scope.keep(Manifold.batchBoolean(coat, "Add")));
   }
 
@@ -353,7 +357,7 @@ function buildParts(
     mesh.visual.faceColors = colors.get(backingId) as ColorInput;
     meshes.set(name, mesh);
   }
-  for (const [name, pieces] of parts) {
+  for (const [name, builders] of parts) {
     checkTaskCancelled();
     const isWire = name === wireName;
     let mesh: Trimesh;
@@ -364,10 +368,12 @@ function buildParts(
     } else {
       // Remove sub-micron intersection slivers before native 3MF float coordinates can fold their facets or round two
       // vertices to one point.
+      const pieces = builders.map((build) => build());
       mesh = withManifoldScope((local) => {
         const solid = local.keep(Manifold.batchBoolean(pieces, "Add"));
         return meshFromSolid(local.keep(solid.simplify(isWire ? 0.0002 : 0.00005)));
       });
+      for (const piece of pieces) piece.delete();
     }
     const { metadata } = mesh;
     metadata.name = name;
