@@ -31,7 +31,41 @@ type ModuleFactory = (options: Record<string, unknown>) => Promise<EmscriptenMod
 const modules = new Map<string, Promise<EmscriptenModule>>();
 const loaded = new Set<EmscriptenModule>();
 
-async function instantiate(name: string, options: Record<string, unknown>): Promise<EmscriptenModule> {
+/** Changes one function that the module imports from its JavaScript. */
+export type ChangeImport = (call: (...args: number[]) => unknown) => (...args: number[]) => unknown;
+
+/** Emscripten's `instantiateWasm` option, with other imports. It cannot report an error to Emscripten: `fail` does. */
+function withImports(name: string, change: ChangeImport, fail: (error: unknown) => void) {
+  const instantiateModule = async (imports: WebAssembly.Imports): Promise<WebAssembly.Instance> => {
+    for (const group of Object.values(imports)) {
+      for (const [key, value] of Object.entries(group)) {
+        if (typeof value === "function") group[key] = change(value as (...args: number[]) => unknown);
+      }
+    }
+    const file = `wasm/${name}/${name}.wasm`;
+    if (typeof location === "undefined") {
+      const { readFile } = (globalThis as any).process.getBuiltinModule("node:fs/promises");
+      return (await WebAssembly.instantiate(
+        await readFile(new URL(`../../../build/${file}`, import.meta.url)) as Uint8Array<ArrayBuffer>, imports,
+      )).instance;
+    }
+    try {
+      return (await WebAssembly.instantiateStreaming(fetchSiteFile(file), imports)).instance;
+    } catch (error) {
+      // A server without the MIME type application/wasm.
+      if (!(error instanceof TypeError)) throw error;
+      return (await WebAssembly.instantiate(await (await fetchSiteFile(file)).arrayBuffer(), imports)).instance;
+    }
+  };
+  return (imports: WebAssembly.Imports, receive: (instance: WebAssembly.Instance) => void): object => {
+    instantiateModule(imports).then(receive).catch(fail);
+    return {};
+  };
+}
+
+async function instantiate(
+  name: string, { changeImport, ...options }: Record<string, unknown> & { changeImport?: ChangeImport },
+): Promise<EmscriptenModule> {
   let url: string;
   if (typeof location === "undefined") {
     // Tests in Node use the build output directly. A variable, so that Vite does not bundle a copy of every module.
@@ -52,7 +86,12 @@ async function instantiate(name: string, options: Record<string, unknown>): Prom
   }
   let module: EmscriptenModule;
   try {
-    module = await factory({ locateFile: (file: string) => localPath(new URL(file, url)), ...options });
+    const locateFile = (file: string) => localPath(new URL(file, url));
+    module = changeImport === undefined ? await factory({ locateFile, ...options })
+      : await new Promise((resolve, reject) => {
+        const instantiateWasm = withImports(name, changeImport, reject);
+        factory({ locateFile, instantiateWasm, ...options }).then(resolve, reject);
+      });
   } catch (error) {
     // Emscripten reports a WASM file that cannot be fetched as a failed start. Report it as a resource.
     if (typeof location !== "undefined") {
@@ -74,11 +113,12 @@ function localPath(url: URL): string {
 
 /**
  * Load a module once for this Worker and reuse it. `options` are Emscripten module options and only apply
- * to the first load. Use `fresh: true` for a separate instance that is not reused.
+ * to the first load. Use `fresh: true` for a separate instance that is not reused, and `changeImport` to
+ * change the functions that the module imports.
  */
 export function loadWasm<T extends EmscriptenModule>(
   name: string,
-  options: Record<string, unknown> & { fresh?: boolean } = {},
+  options: Record<string, unknown> & { fresh?: boolean; changeImport?: ChangeImport } = {},
 ): Promise<T> {
   const { fresh = false, ...moduleOptions } = options;
   if (fresh) return instantiate(name, moduleOptions) as Promise<T>;

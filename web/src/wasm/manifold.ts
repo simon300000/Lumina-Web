@@ -34,6 +34,10 @@
  * are interleaved x, y. Every Manifold and CrossSection holds WebAssembly memory until delete()
  * is called, also those returned by slice(), decompose() and every operation. A failed allocation
  * raises MemoryError.
+ *
+ * Manifold does not check every allocation: without memory, it writes to address 0, which can end in a trap, in an
+ * endless loop or in a wrong result. So a module that is refused more memory stops at once. The call raises
+ * MemoryError, the objects of the module can only be deleted, and the next initManifold() loads a new module.
  */
 
 import { MemoryError, PyTypeError, RuntimeError } from "../engine/errors.ts";
@@ -81,10 +85,67 @@ interface ManifoldModule extends EmscriptenModule {
 }
 
 let instance: ManifoldModule | undefined;
+let loading: Promise<ManifoldModule> | undefined;
 
-/** Loads the module. Later calls reuse it. */
+/**
+ * The memory that a module may use. Emscripten refuses a block that would end above 4 GiB without asking its
+ * JavaScript, so this limit leaves room: only one block of more than 512 MiB can still go unnoticed.
+ */
+const MAX_MEMORY_BYTES = 3.5 * 1024 ** 3;
+
+const CLEANUP = new Set(["_free", "_lm_delete", "_lm_section_delete"]);
+
+/** Loads the module. Later calls reuse it, unless it has stopped. */
 export async function initManifold(): Promise<void> {
-  instance ??= await loadWasm<ManifoldModule>("manifold");
+  loading ??= loadModule();
+  const current = loading;
+  try {
+    instance = await current;
+  } catch (error) {
+    if (loading === current) loading = undefined;
+    throw error;
+  }
+}
+
+/** A module whose functions no longer run after one of them ran out of memory or has thrown an exception. */
+async function loadModule(): Promise<ManifoldModule> {
+  let failure: Error | null = null;
+  const module = await loadWasm<ManifoldModule>("manifold", {
+    fresh: true,
+    // The module imports two functions: one gives it more memory, or returns false, and the other one, without
+    // parameters, ends it.
+    changeImport: (call) => (...args) => {
+      const isRefused = args.length > 0 && args[0]! >>> 0 > MAX_MEMORY_BYTES;
+      const result = isRefused ? false : call(...args);
+      if (result !== false) return result;
+      throw failure = new MemoryError("Could not allocate memory");
+    },
+  });
+  // Views such as HEAPU8 are read from `module`, which replaces them when the memory grows.
+  const guarded = Object.create(module) as ManifoldModule;
+  const guard = (name: string, call: Fn): Fn => (...args) => {
+    if (failure !== null) {
+      if (CLEANUP.has(name)) return 0;
+      throw failure;
+    }
+    let result = 0;
+    try {
+      result = call(...args);
+    } catch (error) {
+      failure ??= new (module.HEAPU8.byteLength > MAX_MEMORY_BYTES / 2 ? MemoryError : RuntimeError)(
+        `Manifold stopped: ${(error as Error).message}`, { cause: error },
+      );
+    }
+    // The C++ code can catch the exception of a refused allocation.
+    if (failure === null) return result;
+    // The memory of the module stays in the count of wasmMemoryBytes(), so its Worker ends after the task.
+    if (instance === guarded) instance = loading = undefined;
+    throw failure;
+  };
+  for (const [name, value] of Object.entries(module)) {
+    if (name.startsWith("_") && typeof value === "function") Object.assign(guarded, { [name]: guard(name, value as Fn) });
+  }
+  return guarded;
 }
 
 function manifold(): ManifoldModule {
@@ -107,7 +168,7 @@ function malloc(m: ManifoldModule, bytes: number): number {
 
 function wrap(m: ManifoldModule, pointer: number): Manifold {
   check(m);
-  return new Manifold(pointer >>> 0);
+  return new Manifold(m, pointer >>> 0);
 }
 
 /** Calls `use` with the address of a uint32 array of handles. */
@@ -143,7 +204,7 @@ function fromMesh(
 
 export class Manifold {
   /** @internal Use the static constructors. */
-  constructor(private pointer: number) {}
+  constructor(private readonly module: ManifoldModule, private pointer: number) {}
 
   /** m3d.Manifold(m3d.Mesh64(vertices, faces)); faces are uint64 in Python. */
   static fromMesh64(vertices: Float64Array, faces: Uint32Array): Manifold {
@@ -164,68 +225,69 @@ export class Manifold {
   /** Manifold.batch_boolean(solids, OpType.Add); upstream uses no other operation. */
   static batchBoolean(solids: readonly Manifold[], _op: "Add"): Manifold {
     const m = manifold();
-    const handles = solids.map((solid) => solid.handle());
+    const handles = solids.map((solid) => solid.handle(m));
     return wrap(m, withHandles(m, handles, (at) => m._lm_batch_add(at, handles.length)));
   }
 
-  private handle(): number {
+  private handle(m: ManifoldModule): number {
     if (this.pointer === 0) throw new Error("Manifold was deleted");
+    if (this.module !== m) throw new Error("Manifold belongs to a module that has stopped");
     return this.pointer;
   }
 
   /** Frees the WebAssembly memory. The object cannot be used afterwards. */
   delete(): void {
-    if (this.pointer !== 0) manifold()._lm_delete(this.pointer);
+    if (this.pointer !== 0) this.module._lm_delete(this.pointer);
     this.pointer = 0;
   }
 
   /** self + other (union) */
   add(other: Manifold): Manifold {
-    const m = manifold();
-    return wrap(m, m._lm_add(this.handle(), other.handle()));
+    const m = this.module;
+    return wrap(m, m._lm_add(this.handle(m), other.handle(m)));
   }
 
   /** self - other (difference) */
   subtract(other: Manifold): Manifold {
-    const m = manifold();
-    return wrap(m, m._lm_subtract(this.handle(), other.handle()));
+    const m = this.module;
+    return wrap(m, m._lm_subtract(this.handle(m), other.handle(m)));
   }
 
   /** self ^ other (intersection) */
   intersect(other: Manifold): Manifold {
-    const m = manifold();
-    return wrap(m, m._lm_intersect(this.handle(), other.handle()));
+    const m = this.module;
+    return wrap(m, m._lm_intersect(this.handle(m), other.handle(m)));
   }
 
   translate([x, y, z]: readonly [number, number, number]): Manifold {
-    const m = manifold();
-    return wrap(m, m._lm_translate(this.handle(), x, y, z));
+    const m = this.module;
+    return wrap(m, m._lm_translate(this.handle(m), x, y, z));
   }
 
   scale([x, y, z]: readonly [number, number, number]): Manifold {
-    const m = manifold();
-    return wrap(m, m._lm_scale(this.handle(), x, y, z));
+    const m = this.module;
+    return wrap(m, m._lm_scale(this.handle(m), x, y, z));
   }
 
   simplify(tolerance = 0): Manifold {
-    const m = manifold();
-    return wrap(m, m._lm_simplify(this.handle(), tolerance));
+    const m = this.module;
+    return wrap(m, m._lm_simplify(this.handle(m), tolerance));
   }
 
   /** slice(height): the section at this height. */
   slice(height: number): CrossSection {
-    const m = manifold();
-    return CrossSection.wrap(m, m._lm_slice(this.handle(), height));
+    const m = this.module;
+    return CrossSection.wrap(m, m._lm_slice(this.handle(m), height));
   }
 
   /** transform(m): `matrix` is a 3x4 matrix in row order, as numpy transform[:3, :]. */
   transform(matrix: ArrayLike<number>): Manifold {
     if (matrix.length !== 12) throw new PyTypeError("transform expects a 3x4 matrix");
-    const m = manifold();
+    const m = this.module;
     const block = malloc(m, 12 * 8);
     try {
       m.HEAPF64.set(Array.from(matrix), block / 8);
-      return wrap(m, m._lm_transform(this.handle(), block));
+      return wrap(m, m._lm_transform(this.handle(m), block));
     } finally {
       m._free(block);
     }
@@ -233,37 +295,37 @@ export class Manifold {
 
   /** status(), as the name of the manifold3d.Error value. */
   status(): ManifoldErrorName {
-    const m = manifold();
-    const value = m._lm_status(this.handle());
+    const m = this.module;
+    const value = m._lm_status(this.handle(m));
     check(m);
     return ERROR_NAMES[value]!;
   }
 
   isEmpty(): boolean {
-    const m = manifold();
-    const value = m._lm_is_empty(this.handle());
+    const m = this.module;
+    const value = m._lm_is_empty(this.handle(m));
     check(m);
     return value === 1;
   }
 
   volume(): number {
-    const m = manifold();
-    const value = m._lm_volume(this.handle());
+    const m = this.module;
+    const value = m._lm_volume(this.handle(m));
     check(m);
     return value;
   }
 
   genus(): number {
-    const m = manifold();
-    const value = m._lm_genus(this.handle());
+    const m = this.module;
+    const value = m._lm_genus(this.handle(m));
     check(m);
     return value;
   }
 
   /** len(decompose()) */
   numComponents(): number {
-    const m = manifold();
-    const value = m._lm_num_components(this.handle());
+    const m = this.module;
+    const value = m._lm_num_components(this.handle(m));
     check(m);
     return value;
   }
@@ -282,10 +344,10 @@ export class Manifold {
     name: "_lm_to_mesh64" | "_lm_to_mesh32",
     read: (m: ManifoldModule, at: number, length: number) => T,
   ): Mesh<T> {
-    const m = manifold();
+    const m = this.module;
     const info = malloc(m, 5 * 4);
     try {
-      m[name](this.handle(), info);
+      m[name](this.handle(m), info);
       check(m);
       const [props, tris, numProp, numVert, numTri] = m.HEAPU32.slice(info / 4, info / 4 + 5);
       try {
@@ -305,13 +367,12 @@ export class Manifold {
 }
 
 /** Writes the contours to WebAssembly memory and creates the section. */
-function newSection(contours: readonly ArrayLike<number>[], fillRule: FillRule): number {
+function newSection(m: ManifoldModule, contours: readonly ArrayLike<number>[], fillRule: FillRule): number {
   let values = 0;
   for (const contour of contours) {
     if (contour.length % 2 !== 0) throw new PyTypeError("contours must have shape (K, 2)");
     values += contour.length;
   }
-  const m = manifold();
   const block = malloc(m, values * 8 + contours.length * 4 + 4);
   try {
     const ends = block + values * 8;
@@ -331,95 +392,97 @@ function newSection(contours: readonly ArrayLike<number>[], fillRule: FillRule):
 
 /** m3d.CrossSection: a 2D region. Coordinates are float64. */
 export class CrossSection {
+  private readonly module: ManifoldModule;
   private pointer: number;
 
   /** m3d.CrossSection(contours, fillrule). Each contour is interleaved x, y. */
   constructor(contours: readonly ArrayLike<number>[], fillRule: FillRule = "Positive") {
-    this.pointer = newSection(contours, fillRule);
+    this.module = manifold();
+    this.pointer = newSection(this.module, contours, fillRule);
   }
 
   /** @internal The section that the last binding call returned. */
   static wrap(m: ManifoldModule, pointer: number): CrossSection {
     check(m);
     const section = Object.create(CrossSection.prototype) as CrossSection;
-    section.pointer = pointer >>> 0;
-    return section;
+    return Object.assign(section, { module: m, pointer: pointer >>> 0 });
   }
 
   /** CrossSection.batch_boolean(sections, OpType.Add); upstream uses no other operation. */
   static batchBoolean(sections: readonly CrossSection[], _op: "Add"): CrossSection {
     const m = manifold();
-    const handles = sections.map((section) => section.handle());
+    const handles = sections.map((section) => section.handle(m));
     return CrossSection.wrap(m, withHandles(m, handles, (at) => m._lm_section_batch_add(at, handles.length)));
   }
 
   /** CrossSection.compose(sections) */
   static compose(sections: readonly CrossSection[]): CrossSection {
     const m = manifold();
-    const handles = sections.map((section) => section.handle());
+    const handles = sections.map((section) => section.handle(m));
     return CrossSection.wrap(m, withHandles(m, handles, (at) => m._lm_section_compose(at, handles.length)));
   }
 
-  private handle(): number {
+  private handle(m: ManifoldModule): number {
     if (this.pointer === 0) throw new Error("CrossSection was deleted");
+    if (this.module !== m) throw new Error("CrossSection belongs to a module that has stopped");
     return this.pointer;
   }
 
   /** Frees the WebAssembly memory. The object cannot be used afterwards. */
   delete(): void {
-    if (this.pointer !== 0) manifold()._lm_section_delete(this.pointer);
+    if (this.pointer !== 0) this.module._lm_section_delete(this.pointer);
     this.pointer = 0;
   }
 
   /** self - other (difference) */
   subtract(other: CrossSection): CrossSection {
-    const m = manifold();
-    return CrossSection.wrap(m, m._lm_section_subtract(this.handle(), other.handle()));
+    const m = this.module;
+    return CrossSection.wrap(m, m._lm_section_subtract(this.handle(m), other.handle(m)));
   }
 
   /** self ^ other (intersection) */
   intersect(other: CrossSection): CrossSection {
-    const m = manifold();
-    return CrossSection.wrap(m, m._lm_section_intersect(this.handle(), other.handle()));
+    const m = this.module;
+    return CrossSection.wrap(m, m._lm_section_intersect(this.handle(m), other.handle(m)));
   }
 
   /** offset(delta, JoinType.Miter), with miter_limit=2; upstream uses no other join type. */
   offset(delta: number, _joinType: "Miter"): CrossSection {
-    const m = manifold();
-    return CrossSection.wrap(m, m._lm_section_offset_miter(this.handle(), delta));
+    const m = this.module;
+    return CrossSection.wrap(m, m._lm_section_offset_miter(this.handle(m), delta));
   }
 
   simplify(epsilon = 1e-6): CrossSection {
-    const m = manifold();
-    return CrossSection.wrap(m, m._lm_section_simplify(this.handle(), epsilon));
+    const m = this.module;
+    return CrossSection.wrap(m, m._lm_section_simplify(this.handle(m), epsilon));
   }
 
   /** extrude(height), with n_divisions=0, twist_degrees=0 and scale_top=(1, 1). */
   extrude(height: number): Manifold {
-    const m = manifold();
-    return wrap(m, m._lm_section_extrude(this.handle(), height));
+    const m = this.module;
+    return wrap(m, m._lm_section_extrude(this.handle(m), height));
   }
 
   area(): number {
-    const m = manifold();
-    const value = m._lm_section_area(this.handle());
+    const m = this.module;
+    const value = m._lm_section_area(this.handle(m));
     check(m);
     return value;
   }
 
   isEmpty(): boolean {
-    const m = manifold();
-    const value = m._lm_section_is_empty(this.handle());
+    const m = this.module;
+    const value = m._lm_section_is_empty(this.handle(m));
     check(m);
     return value === 1;
   }
 
   /** decompose(): each piece is one outline followed by its holes. Delete every piece. */
   decompose(): CrossSection[] {
-    const m = manifold();
+    const m = this.module;
     const info = malloc(m, 2 * 4);
     try {
-      m._lm_section_decompose(this.handle(), info);
+      m._lm_section_decompose(this.handle(m), info);
       check(m);
       const [array, count] = m.HEAPU32.slice(info / 4, info / 4 + 2);
       const pieces = Array.from(m.HEAPU32.slice(array! / 4, array! / 4 + count!), (at) => CrossSection.wrap(m, at));
@@ -432,10 +495,10 @@ export class CrossSection {
 
   /** to_polygons(): the rings, interleaved x, y. Holes are clockwise. */
   toPolygons(): Float64Array[] {
-    const m = manifold();
+    const m = this.module;
     const info = malloc(m, 4 * 4);
     try {
-      m._lm_section_to_polygons(this.handle(), info);
+      m._lm_section_to_polygons(this.handle(m), info);
       check(m);
       const [points, ends, , count] = m.HEAPU32.slice(info / 4, info / 4 + 4);
       const rings: Float64Array[] = [];
