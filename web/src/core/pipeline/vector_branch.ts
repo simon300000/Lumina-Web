@@ -18,7 +18,7 @@ import { fileExists, readFileBytes } from "../../engine/storage.ts";
 import { rint } from "../../lib/np_round.ts";
 import { encodePng } from "../../lib/pillow_png.ts";
 import { Image } from "../../lib/pillow_image.ts";
-import { formatGeneral, pyFloatValue, pyInt } from "../../lib/py_builtins.ts";
+import { pyFloatValue, pyInt } from "../../lib/py_builtins.ts";
 import type { TaskContext } from "../../engine/tasks.ts";
 import { DEFAULT_GRID_RESOLUTION } from "../material_cache.ts";
 import type { MaterialParams } from "../material_color_solver.ts";
@@ -33,6 +33,7 @@ import { parseHexColor } from "../color_similarity.ts";
 import { CachedPreviewAnalysisError } from "../errors.ts";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../material_dynamic_errors.ts";
 import { recordDynamicMaterialError } from "./material_dynamic_layers.ts";
+import { planarMaterials } from "./input_validation_common.ts";
 import { generateModelFilename } from "../naming.ts";
 import { previewAnalysisReuseIsRequired } from "../preview_analysis_cache.ts";
 import { buildMesh, concatenateMeshesFast } from "../vector_engine/mesh.ts";
@@ -45,7 +46,7 @@ import { initEarcut } from "../../wasm/earcut.ts";
 import { type OpenCV, loadOpenCV } from "../../wasm/opencv.ts";
 import { LuminaImageProcessor } from "../image_processing.ts";
 import { type NativeSvgModule, loadNativeModule } from "../native_svg_adapter.ts";
-import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
+import { resolveCoatingHeightMm, resolveExportPlan, resolveLayerHeightMm } from "../print_layers.ts";
 import { VectorAnalysis } from "../vector_engine/analysis.ts";
 import { initLegacySvg } from "../vector_engine/legacy_entry.ts";
 import { parseClipCacheProvenance, serializeParseClipCache } from "../vector_engine/parse_clip_cache.ts";
@@ -1001,12 +1002,8 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       ctx.error = "[ERROR] Vector export aborted: all generated geometries are empty";
       return ctx;
     }
-    const lineWidth = resolveVectorLineWidthMm(ctx.nozzle_size ?? "0.4");
-    const layerHeightSetting = formatGeneral(resolveVectorLayerHeightMm(ctx));
-    const printSettings = {
-      layer_height: layerHeightSetting, initial_layer_height: layerHeightSetting,
-      line_width: lineWidth, initial_layer_line_width: lineWidth,
-    };
+    const plan = resolveExportPlan(ctx);
+    const printSettings = plan.layerSettings({ vectorLineWidth: resolveVectorLineWidthMm(ctx.nozzle_size ?? "0.4") });
 
     // The cover is the source SVG rasterised, not the material preview.
     if (!truthy(ctx.svg_raster_preview_bytes)) {
@@ -1025,7 +1022,7 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
         });
       }
     }
-    if (truthy(ctx.add_loop)) validateKeychainExport(scene, { separateBacking: ctx.backing_output === "separate_project" });
+    if (truthy(ctx.add_loop)) validateKeychainExport(scene, { separateBacking: plan.splitBacking });
 
     const exportStarted = performance.now();
     const coverSource = truthy(ctx.svg_raster_preview_bytes) ? ctx.svg_raster_preview_bytes
@@ -1045,16 +1042,18 @@ export async function runVectorBranch(ctx: PipelineContext, env: PipelineEnviron
       materialTypes: ctx.material_types === null || ctx.material_types === undefined || ctx.material_types instanceof Map
         ? ctx.material_types ?? null
         : new Map(Object.entries(ctx.material_types as Record<string, string | null>)),
-      backingOutput: ctx.backing_output ?? "same_project",
+      backingOutput: plan.splitBacking ? "separate_project" : "same_project",
       externalSpoolMaterial: ctx.external_spool_material ?? null,
       nativeFilamentProfiles: ctx.native_filament_profiles ?? null,
-      enableBaseLayerHeightModifier: Boolean(ctx.enable_base_layer_height_modifier ?? true) && !truthy(ctx.enable_relief),
+      selectedMaterials: planarMaterials(ctx, plan),
+      enableBaseLayerHeightModifier: plan.backing.layerModifier,
       enableWipeTowerAutoPlacement: Boolean(ctx.enable_wipe_tower_auto_placement ?? true),
-      enableRelief: truthy(ctx.enable_relief),
-      baseHeightMm: Number(ctx.bambu_base_height_mm ?? 0.0),
-      colorHeightMm: Number(ctx.bambu_color_height_mm ?? 0.0),
-      faceOrientation: String(ctx.bambu_face_orientation ?? "down"),
-      backingInfillDensityPercent: Math.trunc(Number(ctx.backing_infill_density_percent ?? 100)),
+      enableRelief: plan.relief,
+      baseHeightMm: plan.baseHeightMm,
+      colorHeightMm: plan.colorHeightMm,
+      faceOrientation: plan.structure.face,
+      backingPlanesMm: plan.backingPlanesMm,
+      backingInfillDensityPercent: plan.backing.requestedDensity,
       coverSource,
       coatingHeightMm,
       deviceProfileId: ctx.device_profile_id || null,
