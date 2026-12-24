@@ -4,13 +4,14 @@
 //
 // The analytic SVG GLB preview of core/pipeline/vector_glb_preview.py (the quick path that
 // api/routers/converter/async_glb.py uses for every vector preview): load_vector_quick_preview_source,
-// build_vector_quick_preview_parts and export_vector_quick_preview_glb, with the buffer postprocessor of the V2
-// exporters (_optimize_v2_glb_buffers). Also _vector_backing_rgba of async_glb.
+// build_vector_quick_preview_parts and export_vector_quick_preview_glb @ e31d78c8. The buffer postprocessor is in
+// vector_glb_buffers.ts. Also _vector_backing_rgba of async_glb.
 //
-// Not ported: the V1 and V2 exporters and the scene-reuse exporter (no product caller in the Web).
+// Not ported: prepared_raw_footprint (only faster: the backing outline from the parse cache); the V1 and V2 exporters and the scene-reuse exporter (no product caller in the Web).
 // A polygon that earcut cannot extrude into a watertight prism (for example a hole that touches the shell at a point)
 // takes the fallback of _mesh_from_analytic_extrusion: _mesh_from_extrusion_v2 with
-// s11_glb_preview._build_color_extruded_mesh_v2 (rasterio rasterize/shapes and the Manifold 3.5.5 WASM; call
+// s11_glb_preview._build_color_extruded_mesh_v2 (lumina_kernels rasterize_touched/trace_mask, here
+// lib/rasterio_features.ts, and the Manifold 3.5.5 WASM; call
 // initManifold() first). Upstream composes several components with CrossSection.compose / Manifold.compose; here
 // they are one EvenOdd CrossSection (the same region), so a mask of several components may be triangulated
 // differently.
@@ -19,16 +20,16 @@ import { getLogger } from "../../api/structured_logging.ts";
 import { PrinterConfig } from "../../config/printer_config.ts";
 import { AttributeError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors.ts";
 import { rint } from "../../lib/np_round.ts";
-import { PyFloat, pyJsonDumps, toNumber } from "../../lib/python_json.ts";
+import { toNumber } from "../../lib/python_json.ts";
 import { type Affine, type PolygonRings, rasterize as rioRasterize, shapes as rioShapes } from "../../lib/rasterio_features.ts";
 import { distanceTransformIndices } from "../../lib/label.ts";
 import { PBRMaterial, Scene, TextureVisuals, Trimesh } from "../../lib/trimesh.ts";
-import { type GltfAccessor, type GltfBufferItems, type GltfTree, exportSceneGlb } from "../../lib/trimesh_gltf.ts";
+import { exportSceneGlb } from "../../lib/trimesh_gltf.ts";
 import { checkWatertight, concatenate, extrudePolygon } from "../../lib/trimesh_ops.ts";
 import type { ImageArray } from "../../lib/types.ts";
 import {
-  type Geometry, type MaybeGeometry, MultiPolygon, Polygon, ShapelyError, box, getNumCoordinates, makeValid,
-  scale as shapelyScale, translate as shapelyTranslate, unionAll, withSTRtree,
+  GEOSException, type Geometry, type MaybeGeometry, MultiPolygon, Polygon, ShapelyError, box, getNumCoordinates, makeValid,
+  scale as shapelyScale, translate as shapelyTranslate, withSTRtree,
 } from "../../wasm/geos.ts";
 import { type Manifold, extrudeContours } from "../../wasm/manifold.ts";
 import type { OpenCV } from "../../wasm/opencv.ts";
@@ -37,15 +38,12 @@ import type { SvgCoordinateDomain } from "../svg_coordinate_domain.ts";
 import { checkTaskCancelled } from "../task_cancellation.ts";
 import { loadParseClipCacheArtifactByProvenance } from "../vector_engine/parse_clip_cache.ts";
 import { type RoiMask, rasterizeGeometryRoiMask } from "../vector_engine/raster_roi.ts";
-import { prepareFootprint } from "../vector_structure.ts";
+import { prepareFootprint, safeUnionGeometries } from "../vector_structure.ts";
 import { NotPortedError } from "./not_ported.ts";
-import { PREVIEW_CANVAS_BOUNDS_NODE_NAME, buildPreviewCanvasBoundsMesh, sortTriangleIndexBuffersForGzip } from "./s11_glb_preview.ts";
+import { PREVIEW_CANVAS_BOUNDS_NODE_NAME, buildPreviewCanvasBoundsMesh } from "./s11_glb_preview.ts";
+import { optimizeV2GlbBuffers } from "./vector_glb_buffers.ts";
 
-const GLTF_UINT16 = 5123;
-const GLTF_UINT32 = 5125;
-const GLTF_FLOAT = 5126;
 const GLTF_UINT16_MAX_INDEX = 65535;
-const GLTF_QUANTIZATION_EXTENSION = "KHR_mesh_quantization";
 const UINT16_CHUNK_VERTEX_LIMIT = GLTF_UINT16_MAX_INDEX + 1;
 const QUICK_PREVIEW_MAX_BYTES = 64 * 1024 * 1024;
 const QUICK_PREVIEW_MAX_SHAPES = 20_000;
@@ -385,14 +383,15 @@ function polygonizePreviewClassification(
     .map((item) => new Polygon(item.rings[0]!, item.rings.slice(1)));
   if (pixelGeometries.length === 0) return null;
   try {
-    const pixelGeometry = validGeometry(unionAll(pixelGeometries));
+    const pixelGeometry = validGeometry(
+      safeUnionGeometries(pixelGeometries, { context: "glb_preview_pixels", polygonalOnly: true }));
     if (pixelGeometry === null) return null;
     const sourceGeometry = shapelyTranslate(
       shapelyScale(pixelGeometry, 1.0 / coordScale, 1.0 / coordScale, [0, 0]), xOffset / coordScale, yOffset / coordScale,
     );
     return polygonComponents(validGeometry(sourceGeometry.intersection(component)));
   } catch (error) {
-    if (error instanceof ValueError || error instanceof PyTypeError || error instanceof AttributeError) return null;
+    if ([ValueError, PyTypeError, AttributeError, GEOSException].some((type) => error instanceof type)) return null;
     throw error;
   }
 }
@@ -582,10 +581,12 @@ export function buildVectorQuickPreviewParts(
       if (!hasInteriorSolidHole && !preserveEntireComponent) {
         let missingArea: number;
         try {
-          const coverage = validGeometry(unionAll(classifiedSourceComponents));
+          const coverage = validGeometry(safeUnionGeometries(classifiedSourceComponents, {
+            context: "glb_preview_coverage", polygonalOnly: true,
+          }));
           missingArea = coverage !== null ? component.difference(coverage).area : component.area;
         } catch (error) {
-          if (error instanceof ValueError || error instanceof PyTypeError || error instanceof AttributeError) {
+          if ([ValueError, PyTypeError, AttributeError, GEOSException].some((type) => error instanceof type)) {
             return fallback(onFallback, "incomplete_coverage");
           }
           throw error;
@@ -720,6 +721,7 @@ function meshFromExtrusionV2(rawFootprints: readonly Geometry[], zMin: number, z
   const height = Math.max(1, Math.ceil((maxy - miny) * pixelsPerMm));
   const transform: Affine = [1.0 / pixelsPerMm, 0, minx, 0, -1.0 / pixelsPerMm, maxy];
   const polygons: PolygonRings[] = footprints.flatMap((footprint) => polygonComponents(footprint)).map((p) => p.rings);
+  if (polygons.length === 0) throw new RuntimeError("V2 vector GLB extrusion has no polygonal footprints");
   const mask = rioRasterize(polygons, width, height, transform);
   if (!mask.some((v) => v !== 0)) throw new RuntimeError("V2 vector GLB footprint rasterized to an empty mask");
   const zHeight = zMax - zMin;
@@ -987,362 +989,6 @@ function packMeshesForUint16Indices(meshes: readonly Trimesh[], maxVertices = UI
 /** `_scene_reuse_chunks_for_uint16_indices`. */
 const sceneReuseChunksForUint16Indices = (mesh: Trimesh, maxVertices = UINT16_CHUNK_VERTEX_LIMIT): Trimesh[] =>
   mesh.vertices.length / 3 <= maxVertices ? [mesh] : splitMeshForUint16Indices(mesh, maxVertices);
-
-// ---------------------------------------------------------------- buffer postprocessor
-
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof PyFloat);
-
-/** `int(value)` of an accessor field; null where Python raises. */
-function fieldInt(value: unknown): number | null {
-  if (value instanceof PyFloat || typeof value === "number") {
-    const number = toNumber(value);
-    return Number.isFinite(number) ? Math.trunc(number) : null;
-  }
-  return intOrNull(value);
-}
-
-/** `_ordered_key_at`. */
-function orderedKeyAt<K>(keys: readonly K[], index: unknown): K | null {
-  let at = fieldInt(index);
-  if (at === null) return null;
-  if (at < 0) at += keys.length;
-  return at >= 0 && at < keys.length ? keys[at]! : null;
-}
-
-const view = (raw: Uint8Array): DataView => new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
-
-function padded(bytes: Uint8Array): Uint8Array {
-  if (bytes.length % 4 === 0) return bytes;
-  const out = new Uint8Array(bytes.length + 4 - (bytes.length % 4));
-  out.set(bytes);
-  return out;
-}
-
-function meshesOf(tree: GltfTree): unknown[] {
-  return Array.isArray(tree.meshes) ? tree.meshes : [];
-}
-
-function primitivesOf(mesh: unknown): unknown[] {
-  return isObject(mesh) && Array.isArray(mesh.primitives) ? mesh.primitives : [];
-}
-
-function accessorAt(accessors: Map<string, GltfAccessor>, index: unknown): GltfAccessor | null {
-  const key = orderedKeyAt([...accessors.keys()], index);
-  if (key === null) return null;
-  const accessor = accessors.get(key);
-  return isObject(accessor) ? accessor : null;
-}
-
-/** `_downcast_v2_index_buffers_to_uint16`. */
-function downcastIndexBuffersToUint16(bufferItems: GltfBufferItems, tree: GltfTree): void {
-  const accessors = tree.accessors;
-  if (!(accessors instanceof Map)) return;
-  const converted = new Map<number, [number[], number[]]>();
-  for (const mesh of meshesOf(tree)) {
-    for (const primitive of primitivesOf(mesh)) {
-      if (!isObject(primitive)) continue;
-      const accessorIndex = primitive.indices;
-      if (accessorIndex === undefined || accessorIndex === null) continue;
-      const accessor = accessorAt(accessors, accessorIndex);
-      if (accessor === null || accessor.componentType !== GLTF_UINT32) continue;
-      const minIndex = fieldInt(Array.isArray(accessor.min) ? accessor.min[0] : 0);
-      const maxIndex = fieldInt(Array.isArray(accessor.max) ? accessor.max[0] : 0);
-      const bufferView = fieldInt(accessor.bufferView);
-      if (minIndex === null || maxIndex === null || bufferView === null) continue;
-      const done = converted.get(bufferView);
-      if (done !== undefined) {
-        accessor.componentType = GLTF_UINT16;
-        [accessor.min, accessor.max] = done;
-        continue;
-      }
-      if (minIndex < 0 || maxIndex > GLTF_UINT16_MAX_INDEX) continue;
-      const bufferKey = orderedKeyAt([...bufferItems.keys()], bufferView);
-      if (bufferKey === null) continue;
-      const raw = bufferItems.get(bufferKey);
-      if (raw === undefined) continue;
-      const count = fieldInt(accessor.count ?? 0) ?? 0;
-      if (count * 4 > raw.length || count < 0) continue;
-      if (count === 0) continue;
-      const source = view(raw);
-      const data = Array.from({ length: count }, (_, i) => source.getUint32(i * 4, true));
-      const [min, max] = [Math.min(...data), Math.max(...data)];
-      if (max > GLTF_UINT16_MAX_INDEX) continue;
-      const out = new Uint8Array(count * 2);
-      const target = view(out);
-      data.forEach((value, i) => target.setUint16(i * 2, value, true));
-      bufferItems.set(bufferKey, padded(out));
-      accessor.componentType = GLTF_UINT16;
-      accessor.min = [min];
-      accessor.max = [max];
-      converted.set(bufferView, [[min], [max]]);
-    }
-  }
-}
-
-/** `_quantize_v2_position_buffers_to_uint16`: positions as normalized uint16, with the bounds on the nodes. */
-function quantizePositionBuffersToUint16(bufferItems: GltfBufferItems, tree: GltfTree): void {
-  const accessors = tree.accessors;
-  if (!(accessors instanceof Map)) return;
-  const nodes = Array.isArray(tree.nodes) ? tree.nodes : [];
-  let convertedAny = false;
-  meshesOf(tree).forEach((mesh, meshIndex) => {
-    if (!isObject(mesh)) return;
-    // The zero-depth canvas anchor stays float for readers that ignore normalized accessors.
-    if (mesh.name === PREVIEW_CANVAS_BOUNDS_NODE_NAME) return;
-    const primitives = primitivesOf(mesh);
-    if (primitives.length !== 1 || !isObject(primitives[0])) return;
-    const attributes = isObject(primitives[0].attributes) ? primitives[0].attributes : {};
-    const accessor = accessorAt(accessors, attributes.POSITION);
-    if (
-      accessor === null || accessor.componentType !== GLTF_FLOAT || accessor.type !== "VEC3"
-      || !((fieldInt(accessor.count || 0) ?? 0) > 0) || !("bufferView" in accessor)
-    ) return;
-    const meshNodes = nodes.filter((node): node is Record<string, unknown> => isObject(node) && node.mesh === meshIndex);
-    if (meshNodes.length === 0 || meshNodes.some((node) => ["matrix", "translation", "rotation", "scale"].some((key) => key in node))) return;
-    const quantized = quantizedPositionBuffer(bufferItems, accessor);
-    if (quantized === null) return;
-    const { bufferKey, bytes, min, max, translation, scale } = quantized;
-    bufferItems.set(bufferKey, bytes);
-    accessor.componentType = GLTF_UINT16;
-    accessor.normalized = true;
-    accessor.byteOffset = 0;
-    accessor.min = min;
-    accessor.max = max;
-    for (const node of meshNodes) {
-      node.translation = translation.map((value) => new PyFloat(value));
-      node.scale = scale.map((value) => new PyFloat(value));
-    }
-    convertedAny = true;
-  });
-  if (convertedAny) {
-    const used = new Set<string>(Array.isArray(tree.extensionsUsed) ? tree.extensionsUsed as string[] : []);
-    used.add(GLTF_QUANTIZATION_EXTENSION);
-    tree.extensionsUsed = [...used].sort();
-  }
-}
-
-/** `_quantized_position_buffer`. */
-function quantizedPositionBuffer(bufferItems: GltfBufferItems, accessor: GltfAccessor): {
-  bufferKey: string; bytes: Uint8Array; min: number[]; max: number[]; translation: number[]; scale: number[];
-} | null {
-  const count = fieldInt(accessor.count);
-  const bufferView = fieldInt(accessor.bufferView);
-  const byteOffset = fieldInt(accessor.byteOffset || 0);
-  if (count === null || bufferView === null || byteOffset === null) return null;
-  if (count <= 0 || byteOffset !== 0) return null;
-  const bufferKey = orderedKeyAt([...bufferItems.keys()], bufferView);
-  if (bufferKey === null) return null;
-  const raw = bufferItems.get(bufferKey);
-  if (raw === undefined || raw.length < count * 12) return null;
-  const source = view(raw);
-  const positions = new Float64Array(count * 3);
-  for (let i = 0; i < count * 3; i += 1) positions[i] = source.getFloat32(i * 4, true);
-  if (!positions.every(Number.isFinite)) return null;
-  const mins = [Infinity, Infinity, Infinity];
-  const maxs = [-Infinity, -Infinity, -Infinity];
-  for (let i = 0; i < positions.length; i += 1) {
-    mins[i % 3] = Math.min(mins[i % 3]!, positions[i]!);
-    maxs[i % 3] = Math.max(maxs[i % 3]!, positions[i]!);
-  }
-  const scale = maxs.map((value, axis) => value - mins[axis]!);
-  const safe = scale.map((value) => (value > 0 ? value : 1.0));
-  const quantized = new Uint16Array(count * 3);
-  for (let i = 0; i < positions.length; i += 1) {
-    const axis = i % 3;
-    if (!(scale[axis]! > 0)) continue;
-    const normalized = Math.min(1.0, Math.max(0.0, (positions[i]! - mins[axis]!) / safe[axis]!));
-    quantized[i] = rint(normalized * GLTF_UINT16_MAX_INDEX);
-  }
-  const qMin = [65535, 65535, 65535];
-  const qMax = [0, 0, 0];
-  quantized.forEach((value, i) => {
-    qMin[i % 3] = Math.min(qMin[i % 3]!, value);
-    qMax[i % 3] = Math.max(qMax[i % 3]!, value);
-  });
-  const bytes = new Uint8Array(count * 6);
-  const target = view(bytes);
-  quantized.forEach((value, i) => target.setUint16(i * 2, value, true));
-  return { bufferKey, bytes: padded(bytes), min: qMin, max: qMax, translation: mins, scale };
-}
-
-const COMPONENT_SIZES: Record<number, number> = { 5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4 };
-const TYPE_COMPONENTS: Record<string, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
-
-/** `_sort_quantized_position_buffers_for_gzip`: quantized vertices sorted by X, Y, Z, with the indices remapped. */
-function sortQuantizedPositionBuffersForGzip(bufferItems: GltfBufferItems, tree: GltfTree): void {
-  const accessors = tree.accessors;
-  if (!(accessors instanceof Map)) return;
-  const positionOrders = new Map<string, [Int32Array, Int32Array]>();
-  const remappedIndexViews = new Set<string>();
-  const sortedAttributeViews = new Set<string>();
-  for (const mesh of meshesOf(tree)) {
-    for (const primitive of primitivesOf(mesh)) {
-      if (!isObject(primitive)) continue;
-      if ((fieldInt(primitive.mode || 4) ?? 4) !== 4) continue;
-      const attributes = isObject(primitive.attributes) ? primitive.attributes : {};
-      const position = accessorAt(accessors, attributes.POSITION);
-      if (position === null || position.componentType !== GLTF_UINT16 || position.normalized !== true || position.type !== "VEC3") continue;
-      if (primitive.indices === undefined || primitive.indices === null) continue;
-      const indexAccessor = accessorAt(accessors, primitive.indices);
-      if (indexAccessor === null || indexAccessor.type !== "SCALAR") continue;
-      const sorted = sortQuantizedPositionAccessor(bufferItems, position, positionOrders);
-      if (sorted === null) continue;
-      const [order, remap] = sorted;
-      for (const [name, accessorIndex] of Object.entries(attributes)) {
-        if (name === "POSITION") continue;
-        const accessor = accessorAt(accessors, accessorIndex);
-        if (accessor !== null) sortVertexAttributeAccessor(bufferItems, accessor, order, sortedAttributeViews);
-      }
-      remapIndexAccessor(bufferItems, indexAccessor, remap, remappedIndexViews);
-    }
-  }
-}
-
-/** `(count, bufferView, byteOffset)` of an accessor, or null where Python raises. */
-function accessorLocation(accessor: GltfAccessor): [number, number, number] | null {
-  if (!("bufferView" in accessor)) return null;
-  const count = fieldInt(accessor.count || 0);
-  const bufferView = fieldInt(accessor.bufferView);
-  const byteOffset = fieldInt(accessor.byteOffset || 0);
-  return count === null || bufferView === null || byteOffset === null ? null : [count, bufferView, byteOffset];
-}
-
-function sortQuantizedPositionAccessor(
-  bufferItems: GltfBufferItems, accessor: GltfAccessor, positionOrders: Map<string, [Int32Array, Int32Array]>,
-): [Int32Array, Int32Array] | null {
-  const location = accessorLocation(accessor);
-  if (location === null) return null;
-  const [count, bufferView, byteOffset] = location;
-  if (count <= 0 || byteOffset < 0) return null;
-  const bufferKey = orderedKeyAt([...bufferItems.keys()], bufferView);
-  if (bufferKey === null) return null;
-  const viewKey = JSON.stringify([bufferKey, byteOffset, count]);
-  const known = positionOrders.get(viewKey);
-  if (known !== undefined) return known;
-  const raw = bufferItems.get(bufferKey);
-  if (raw === undefined) return null;
-  const byteLength = count * 6;
-  if (byteOffset + byteLength > raw.length) return null;
-  const source = new DataView(raw.buffer, raw.byteOffset + byteOffset, byteLength);
-  const positions = Array.from({ length: count * 3 }, (_, i) => source.getUint16(i * 2, true));
-  // np.lexsort((z, y, x)) is stable.
-  const order = Int32Array.from({ length: count }, (_, i) => i).sort((a, b) =>
-    positions[a * 3]! - positions[b * 3]! || positions[a * 3 + 1]! - positions[b * 3 + 1]!
-    || positions[a * 3 + 2]! - positions[b * 3 + 2]! || a - b);
-  const inverse = new Int32Array(count);
-  order.forEach((row, index) => { inverse[row] = index; });
-  if (order.some((row, index) => row !== index)) {
-    const updated = raw.slice();
-    const target = new DataView(updated.buffer, byteOffset, byteLength);
-    order.forEach((row, index) => {
-      for (let axis = 0; axis < 3; axis += 1) target.setUint16((index * 3 + axis) * 2, positions[row * 3 + axis]!, true);
-    });
-    bufferItems.set(bufferKey, updated);
-  }
-  const result: [Int32Array, Int32Array] = [order, inverse];
-  positionOrders.set(viewKey, result);
-  return result;
-}
-
-/** `_sort_vertex_attribute_accessor_for_position_order`. */
-function sortVertexAttributeAccessor(
-  bufferItems: GltfBufferItems, accessor: GltfAccessor, order: Int32Array, sortedViews: Set<string>,
-): void {
-  if (accessor.sparse !== undefined && accessor.sparse !== null) return;
-  const itemSize = COMPONENT_SIZES[accessor.componentType as number] ?? 0;
-  const components = TYPE_COMPONENTS[accessor.type as string] ?? 0;
-  if (itemSize === 0 || components <= 0) return;
-  const location = accessorLocation(accessor);
-  if (location === null) return;
-  const [count, bufferView, byteOffset] = location;
-  if (count !== order.length || count <= 0 || byteOffset < 0) return;
-  const bufferKey = orderedKeyAt([...bufferItems.keys()], bufferView);
-  if (bufferKey === null) return;
-  const raw = bufferItems.get(bufferKey);
-  if (raw === undefined) return;
-  const rowBytes = itemSize * components;
-  const byteLength = count * rowBytes;
-  if (byteOffset + byteLength > raw.length) return;
-  const viewKey = JSON.stringify([bufferKey, byteOffset, count, accessor.componentType, components]);
-  if (sortedViews.has(viewKey)) return;
-  const updated = raw.slice();
-  order.forEach((row, index) => {
-    updated.set(raw.subarray(byteOffset + row * rowBytes, byteOffset + (row + 1) * rowBytes), byteOffset + index * rowBytes);
-  });
-  bufferItems.set(bufferKey, updated);
-  sortedViews.add(viewKey);
-}
-
-/** `_remap_index_accessor_for_sorted_positions`. */
-function remapIndexAccessor(bufferItems: GltfBufferItems, accessor: GltfAccessor, remap: Int32Array, remapped: Set<string>): void {
-  const itemSize = accessor.componentType === GLTF_UINT16 ? 2 : accessor.componentType === GLTF_UINT32 ? 4 : 0;
-  if (itemSize === 0) return;
-  const location = accessorLocation(accessor);
-  if (location === null) return;
-  const [count, bufferView, byteOffset] = location;
-  if (count <= 0 || byteOffset < 0) return;
-  const bufferKey = orderedKeyAt([...bufferItems.keys()], bufferView);
-  if (bufferKey === null) return;
-  const viewKey = JSON.stringify([bufferKey, byteOffset, count, itemSize]);
-  if (remapped.has(viewKey)) return;
-  const raw = bufferItems.get(bufferKey);
-  if (raw === undefined) return;
-  const byteLength = count * itemSize;
-  if (byteOffset + byteLength > raw.length) return;
-  const source = new DataView(raw.buffer, raw.byteOffset + byteOffset, byteLength);
-  const read = (i: number): number => (itemSize === 2 ? source.getUint16(i * 2, true) : source.getUint32(i * 4, true));
-  const indices = Array.from({ length: count }, (_, i) => read(i));
-  if (Math.max(...indices) >= remap.length) return;
-  const values = indices.map((index) => remap[index]!);
-  const updated = raw.slice();
-  const target = new DataView(updated.buffer, byteOffset, byteLength);
-  values.forEach((value, i) => (itemSize === 2 ? target.setUint16(i * 2, value, true) : target.setUint32(i * 4, value, true)));
-  bufferItems.set(bufferKey, updated);
-  accessor.min = [Math.min(...values)];
-  accessor.max = [Math.max(...values)];
-  remapped.add(viewKey);
-}
-
-/** `_deduplicate_v2_materials`: materials that differ only by name become one. */
-function deduplicateMaterials(tree: GltfTree): void {
-  const materials = tree.materials;
-  if (!Array.isArray(materials) || materials.length < 2) return;
-  const seen = new Map<string, number>();
-  const oldToNew = new Map<number, number>();
-  const deduplicated: unknown[] = [];
-  materials.forEach((material, index) => {
-    const key = isObject(material)
-      ? pyJsonDumps(Object.fromEntries(Object.entries(material).filter(([name]) => name !== "name")),
-        { sortKeys: true, separators: [",", ":"] })
-      : null;
-    if (key === null || !seen.has(key)) {
-      oldToNew.set(index, deduplicated.length);
-      if (key !== null) seen.set(key, deduplicated.length);
-      deduplicated.push(material);
-      return;
-    }
-    oldToNew.set(index, seen.get(key)!);
-  });
-  if (deduplicated.length === materials.length) return;
-  for (const mesh of meshesOf(tree)) {
-    for (const primitive of primitivesOf(mesh)) {
-      if (!isObject(primitive) || !("material" in primitive)) continue;
-      const old = fieldInt(primitive.material);
-      if (old !== null && oldToNew.has(old)) primitive.material = oldToNew.get(old);
-    }
-  }
-  tree.materials = deduplicated;
-}
-
-/** `_optimize_v2_glb_buffers`: the buffer postprocessor of the analytic export. */
-export function optimizeV2GlbBuffers(bufferItems: GltfBufferItems, tree: GltfTree): void {
-  downcastIndexBuffersToUint16(bufferItems, tree);
-  quantizePositionBuffersToUint16(bufferItems, tree);
-  sortQuantizedPositionBuffersForGzip(bufferItems, tree);
-  sortTriangleIndexBuffersForGzip(bufferItems, tree);
-  deduplicateMaterials(tree);
-}
 
 // ---------------------------------------------------------------- export
 

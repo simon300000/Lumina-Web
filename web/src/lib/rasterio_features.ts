@@ -359,7 +359,7 @@ function polygonRings(polygon: RasterPolygon, transform: Affine | undefined): Fl
         const at = (arc.followsRightHand ? k : count - k - 1) * 2;
         const row = arc.points[at];
         const col = arc.points[at + 1];
-        // the same expression as the transformer of rasterize, so fused as well (no product call passes a transform to shapes)
+        // arm64 GDAL fuses these multiply-adds (no product call passes a transform to shapes)
         xy.push(fma(row, b, fma(col, a, c)), fma(row, e, fma(col, d, f)));
       }
     };
@@ -730,10 +730,10 @@ export function rasterize(polygons: readonly PolygonRings[], width: number, heig
         // GDALGenImgProjTransform: the identity of the missing source, then the inverse geotransform of the raster
         const sx = 0 + ringX[i] * 1 + ringY[i] * 0;
         const sy = 0 + ringX[i] * 0 + ringY[i] * 1;
-        // arm64 GDAL fuses each `a + x * b` into one fused multiply-add (the reference data show it; plain arithmetic
-        // burns different pixels at pixel edges). There is no x86_64 reference.
-        xs.push(fma(sy, inverse[2], fma(sx, inverse[1], inverse[0])));
-        ys.push(fma(sy, inverse[5], fma(sx, inverse[4], inverse[3])));
+        // Upstream e31d78c8 uses rasterize_touched of lumina-kernels, which has plain arithmetic here. (arm64 GDAL, which
+        // it used before, fuses each `a + x * b`; that burns other pixels at some pixel edges.)
+        xs.push(inverse[0] + sx * inverse[1] + sy * inverse[2]);
+        ys.push(inverse[3] + sx * inverse[4] + sy * inverse[5]);
       }
       partSizes.push(count);
     }

@@ -1,0 +1,11 @@
+{
+ "generator": "gen_vector_glb_buffers.py",
+ "source": "synthetic (made by the generator)",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 1526847,
+   "sha256": "b7340b79afc767756389bea3fbfc0124ec783d74f0d4e0936c21477e432de401"
+  }
+ }
+}

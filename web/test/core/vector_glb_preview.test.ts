@@ -121,7 +121,7 @@ function compareCase(got: any, wanted: any, legacy: boolean): string[] {
       numbers(`parts[${i}].extrusions[${j}].z`, h.slice(0, 2), e.slice(0, 2), tight);
     });
   });
-  const [a, b] = [got.glb, wanted.glb];
+  const [a, b] = [got.glb ?? null, wanted.glb ?? null];
   if (a === null || b === null) return exact("glb", a, b), out;
   for (const key of ["asset", "extensionsUsed", "extensionsRequired", "scene", "scenes", "materials"]) exact(`glb.${key}`, a[key], b[key]);
   exact("glb.nodes.length", a.nodes.length, b.nodes.length);
@@ -160,7 +160,7 @@ function compareCase(got: any, wanted: any, legacy: boolean): string[] {
 }
 
 /** The Web side of tools/oracle/gen_vector_glb_preview.py:run_case. */
-async function runCase(name: string): Promise<any> {
+async function runCase(name: string, split = false): Promise<any> {
   const [, cache, status] = await generatePreviewCached({ ...BASE, image_path: `svg/${name}.svg` });
   const fallbacks: VectorPreviewFallbackReason[] = [];
   const result: any = { name, preview_status: status, fallbacks };
@@ -170,8 +170,14 @@ async function runCase(name: string): Promise<any> {
     expectedProvenance: c.vector_parse_clip_cache_provenance, native, onFallback: (reason) => fallbacks.push(reason),
   });
   if (source === null) return { ...result, source: null };
+  let { matched_rgb } = c;
+  if (split) {
+    const { width } = matched_rgb;
+    matched_rgb = { ...matched_rgb, data: matched_rgb.data.map((value: number, index: number) =>
+      Math.floor(index / 3) % width < Math.floor(width / 2) ? [10, 20, 30][index % 3]! : value) };
+  }
   const inputs = {
-    matched_rgb: c.matched_rgb, height_identity_rgb: c.height_identity_rgb, mask_solid: c.mask_solid,
+    matched_rgb, height_identity_rgb: c.height_identity_rgb, mask_solid: c.mask_solid,
     backing_rgba: vectorBackingRgba(c), backing_thickness_mm: c.spacer_thick ?? 1.6,
     max_color_groups: Math.max(128, Math.trunc(Number(c.glb_max_meshes) || 0)),
   };
@@ -215,6 +221,19 @@ describe("analytic vector GLB preview", () => {
       const got = await runCase(wanted.name);
       expect(got.error ?? null).toBe(wanted.error ?? null);
       expect(compareCase(got, wanted, LEGACY.has(wanted.name))).toEqual([]);
+    }, 120_000);
+  }
+
+  // tests/fixtures/vector_glb_preview_split (tools/oracle/gen_vector_glb_preview_split.py): the left half of the matched
+  // colours is one colour, so components with two colours are divided along the pixels (union, difference, coverage).
+  const split = JSON.parse(readFileSync(new URL("vector_glb_preview_split/cases.json", fixtures), "utf8"));
+  it("has the expected split references", () => {
+    expect(split.cases.map((c: any) => [c.name, c.fallbacks.length, c.parts?.length ?? null])).toEqual([
+      ["basic_shapes", 1, null], ["occlusion", 1, null], ["holes", 0, 4], ["touching", 0, 6]]);
+  });
+  for (const wanted of split.cases) {
+    it(`split: ${wanted.name}`, async () => {
+      expect(compareCase(await runCase(wanted.name, true), wanted, false)).toEqual([]);
     }, 120_000);
   }
 });

@@ -5,7 +5,7 @@ vector port).
 
     tools/oracle/run.sh python tools/oracle/gen_vector_matched_rgb_overrides.py
 
-Writes tests/fixtures/vector_matched_rgb_overrides/{cases.json,arrays.npz,manifest.json}. Generated once.
+Writes tests/fixtures/vector_matched_rgb_overrides/{cases.json,arrays.npz,manifest.json}. Generated once per upstream version (e31d78c8).
 
 The preview cache comes from the original generate_preview_cached (60 mm, "4-Color (RYBW)", vector, quantize_colors
 48, LUT rybw4.npy). A region edit is synthesised on copies of its matched_rgb / material_matrix as /region-replace
@@ -209,6 +209,40 @@ def build_cases(lut_rgb: np.ndarray, ref_stacks: np.ndarray) -> list[tuple[str, 
 
     cache = preview("basic_shapes")
     specs.append(("empty_shapes", "basic_shapes", cache, {"clear_shapes": True}))
+
+    # The 4x supersampled masks of the preview cache, as generation asks for: whole regions, a mixed component and a
+    # compound shape with a thin ring.
+    for name, svg, points in [("supersample_basic", "basic_shapes", [(12, 9), (50, 28)]),
+                              ("supersample_holes", "holes", [(4, 4)]),
+                              ("supersample_occlusion", "occlusion", [(3, 3)]),
+                              ("supersample_compound", "compound", [(12, 15)])]:
+        cache = preview(svg)
+        for k, (x, y) in enumerate(points):
+            recolor(cache, region_at(cache, svg, x, y), pick(cache, k), lut_rgb, ref_stacks)
+        specs.append((name, svg, cache, {"supersample": 4, "merge": svg == "compound"}))
+
+    # One component whose pixels have colours, height identities and stacks with different majorities: the most
+    # frequent combination wins (A 40 %; B and C share their stack, C and D share their identity).
+    for name, options in [("combination_votes", {}), ("combination_votes_supersample", {"supersample": 4})]:
+        cache = preview("basic_shapes")
+        selection = np.flatnonzero(region_at(cache, "basic_shapes", 12, 9))
+        a, b, c = pick(cache, 0), pick(cache, 1), pick(cache, 2)
+        cuts = [0, int(len(selection) * 0.4), int(len(selection) * 0.7), len(selection)]
+        for (start, stop), color, identity, stack in zip(
+                zip(cuts, cuts[1:]), (a, b, c), ((1, 2, 3), (9, 9, 9), (9, 9, 9)), (a, b, b)):
+            pixels = np.unravel_index(selection[start:stop], cache["mask_solid"].shape)
+            recolor(cache, pixels, stack, lut_rgb, ref_stacks, rgb=lut_rgb[color])
+            cache["height_identity_rgb"][pixels] = identity
+        specs.append((name, "basic_shapes", cache, options))
+
+    # One colour, two equally frequent identities (an odd pixel gets a third one).
+    cache = preview("basic_shapes")
+    selection = np.flatnonzero(region_at(cache, "basic_shapes", 50, 28))
+    for k, value in enumerate([(200, 1, 1), (3, 200, 1)]):
+        cache["height_identity_rgb"][np.unravel_index(selection[k::2], cache["mask_solid"].shape)] = value
+    if len(selection) % 2:
+        cache["height_identity_rgb"][np.unravel_index(selection[-1:], cache["mask_solid"].shape)] = (0, 0, 7)
+    specs.append(("identity_ties", "basic_shapes", cache, {}))
     return specs
 
 
@@ -232,12 +266,14 @@ def function_cases() -> list[dict]:
             arrays_out[f"{name}/{key}"] = cache[key]
             inputs[key] = f"{name}/{key}"
         case = {"name": name, "svg": svg, "width_mm": options.get("width_mm", WIDTH_MM), "merged": merged,
-                "clear_shapes": bool(options.get("clear_shapes")), "inputs": inputs}
+                "clear_shapes": bool(options.get("clear_shapes")), "supersample": options.get("supersample", 1),
+                "inputs": inputs}
         try:
             case["result"] = enc(apply_matched_rgb_overrides_to_analysis(
                 analysis, matched_rgb=cache["matched_rgb"], height_identity_rgb=cache["height_identity_rgb"],
                 material_matrix=cache["material_matrix"], mask_solid=cache["mask_solid"],
                 img_processor=processor.img_processor, pixels_per_mm=10.0,
+                mask_supersample=options.get("supersample", 1),
             ))
             case["analysis"] = {field: enc(getattr(analysis, field)) for field in FIELDS}
         except Exception as exc:  # an error is also a result

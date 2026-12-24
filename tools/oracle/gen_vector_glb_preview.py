@@ -82,7 +82,14 @@ def summarise(tree: dict) -> dict:
     }
 
 
-def run_case(name: str) -> dict:
+def left_half_recoloured(matched_rgb):
+    """One colour in the left half, so that components with two colours are divided along the pixels."""
+    changed = matched_rgb.copy()
+    changed[:, :changed.shape[1] // 2] = (10, 20, 30)
+    return changed
+
+
+def run_case(name: str, split: bool = False) -> dict:
     deterministic()
     image, cache, status = generate_preview_cached(
         str(svg_path(name)), str(LUT), 60.0, "4-Color (RYBW)", modeling_mode=ModelingMode.VECTOR,
@@ -102,7 +109,7 @@ def run_case(name: str) -> dict:
         case["source"] = None
         return case
     render_inputs = dict(
-        matched_rgb=cache.get("matched_rgb"),
+        matched_rgb=left_half_recoloured(cache["matched_rgb"]) if split else cache.get("matched_rgb"),
         height_identity_rgb=cache.get("height_identity_rgb"),
         mask_solid=cache.get("mask_solid"),
         backing_rgba=_vector_backing_rgba(cache),

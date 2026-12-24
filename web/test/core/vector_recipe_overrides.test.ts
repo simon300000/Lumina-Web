@@ -64,7 +64,7 @@ describe("vector recipe overrides", () => {
   it("has the expected references", () => {
     expect(reference.cases.map((c: { name: string }) => c.name)).toEqual([
       "halves_boxes", "repeat_virtual_target8", "compound_split", "compound_whole", "wrong_size_base3",
-      "all_masks_wrong_size",
+      "all_masks_wrong_size", "backing_only_slot", "bad_hex",
     ]);
     expect(reference.generate.map((c: { name: string }) => c.name)).toEqual(["3mf_halves_boxes"]);
   });
@@ -82,11 +82,17 @@ describe("vector recipe overrides", () => {
         shapes[i]!.geometry = new MultiPolygon([shapes[i]!.geometry as Polygon, shapes[j]!.geometry as Polygon]);
         shapes.splice(j, 1);
       }
+      if (wanted.recipe_channels !== null) {
+        // The generator adds a backing-only slot.
+        analysis.slot_names = [...analysis.slot_names, "Backing"];
+        analysis.num_channels += 1;
+      }
       const regionMasks = new Map<string, NpyArray>((wanted.masks as string[]).map((rid) => [rid, masks.get(`${wanted.name}/${rid}`)!]));
       let error: unknown = null;
       try {
         applyRecipeOverridesToAnalysis(cv, analysis, {
           recipeOverrides: wanted.recipe_overrides, regionMasks, targetLayers: wanted.target_layers,
+          recipeChannels: wanted.recipe_channels,
           baseChannelIdx: wanted.base_channel_idx, lutRgb: processor.img_processor.lut_rgb, pixelsPerMm: 10.0,
         });
       } catch (caught) {

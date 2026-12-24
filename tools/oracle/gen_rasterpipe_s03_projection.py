@@ -241,7 +241,7 @@ add_scope("wrong_size", [{"source": "#000000", "replacement": "#ff0000",
 
 save_json(OUT / "cases.json", {"runs": runs, "scopes": scopes, "numpy": np.__version__})
 save_npz(OUT / "arrays.npz", **arrays)
-write_manifest(OUT, source="Upstream ec3df716 results for synthetic input (fixed seed) and the rybw4 fixture LUT",
+write_manifest(OUT, source="Upstream e31d78c8 results for synthetic input (fixed seed) and the rybw4 fixture LUT",
                license="AGPL-3.0-only")
 for c in runs:
     print("run", c["name"], c.get("error"))

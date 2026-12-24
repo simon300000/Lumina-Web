@@ -4,15 +4,15 @@
  "license": "AGPL-3.0-only",
  "shapely": "2.2.0",
  "trimesh": "5.2.2",
- "lumina_svg_core": "0.3.5",
+ "lumina_svg_core": "0.3.6",
  "files": {
   "basic_shapes.npz": {
    "bytes": 8523,
    "sha256": "430bb0e37a2173ec56b069d34390ed78c351b05cee5073e46eaf1a0d6a1526f6"
   },
   "cases.json": {
-   "bytes": 290134,
-   "sha256": "9bdab6adcb439c91dfa85a7ff31257cdbbd4f5c236118aa46c8efe47a4e80bf8"
+   "bytes": 290950,
+   "sha256": "c6633dae7d09ca0a16c2161a75cd0ed3f97ff88e9c44f1c98e526285c7fdbcd9"
   },
   "gradient.npz": {
    "bytes": 1774,

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// web/src/lib/rasterio_features.ts (shapes and rasterize) compared with rasterio 1.5.2 on GDAL 3.12.2 (macOS arm64).
+// web/src/lib/rasterio_features.ts: shapes compared with rasterio 1.5.2 on GDAL 3.12.2 (macOS arm64), and rasterize with
+// rasterize_touched of lumina-kernels, which upstream uses since e31d78c8 (tests/fixtures/numerics/rasterize_touched,
+// tools/oracle/gen_numerics_rasterize_touched.py, on the inputs of the rasterio cases).
 // Reference data: tests/fixtures/numerics/rasterio/cases.json, made once by tools/oracle/gen_numerics_rasterio.py. It must
 // not be changed to make a test pass. The calls of the product (s11_glb_preview.py:691, vector_glb_preview.py:1495 and 2162)
 // are in the header of the generator.
@@ -43,6 +45,7 @@ interface RasterizeCase {
   out: { ones: number; sha256: string; rows?: string[] };
 }
 const data = fixtureJson("rasterio/cases.json") as { cases: (ShapesCase | RasterizeCase)[] };
+const { cases: touched } = fixtureJson("rasterize_touched/cases.json") as { cases: { label: string; out: RasterizeCase["out"] }[] };
 const shapeCases = data.cases.filter((c): c is ShapesCase => c.kind === "shapes");
 const rasterizeCases = data.cases.filter((c): c is RasterizeCase => c.kind === "rasterize");
 
@@ -59,6 +62,7 @@ function describeShapes(result: ReturnType<typeof shapes>) {
 test("the reference data are there", () => {
   expect(shapeCases.length).toBe(31);
   expect(rasterizeCases.length).toBe(171);
+  expect(touched.map((c) => c.label)).toEqual(rasterizeCases.map((c) => c.label));
   expect(shapeCases.filter((c) => c.product).length).toBe(23);
 });
 
@@ -71,17 +75,18 @@ test("shapes matches rasterio", () => {
   }
 });
 
-test("rasterize matches rasterio, pixel for pixel", () => {
-  for (const c of rasterizeCases) {
+test("rasterize matches lumina-kernels, pixel for pixel", () => {
+  rasterizeCases.forEach((c, index) => {
+    const { out } = touched[index]!;
     const polygons = c.polygons.map((rings) => rings.map((ring) => Float64Array.from(ring)));
     const mask = rasterize(polygons, c.w, c.h, c.transform);
     expect(mask.length, c.label).toBe(c.w * c.h);
     const ones = mask.reduce((a, b) => a + b, 0);
-    expect(ones, c.label).toBe(c.out.ones);
-    if (c.out.rows) {
+    expect(ones, c.label).toBe(out.ones);
+    if (out.rows) {
       const rows = Array.from({ length: c.h }, (_, y) => Array.from(mask.subarray(y * c.w, (y + 1) * c.w)).join(""));
-      expect(rows, c.label).toEqual(c.out.rows);
+      expect(rows, c.label).toEqual(out.rows);
     }
-    expect(createHash("sha256").update(mask).digest("hex").slice(0, 24), c.label).toBe(c.out.sha256);
-  }
+    expect(createHash("sha256").update(mask).digest("hex").slice(0, 24), c.label).toBe(out.sha256);
+  });
 });
