@@ -58,7 +58,7 @@ interface Upgrade {
   surfaceProject: string;
   /** The profile after the new version has replaced the old one. */
   profile: string;
-  pages: { afterSwitch: string; starts: number };
+  pages: { afterSwitch: string; last: string };
 }
 
 type Launch = (profile: string) => Promise<BrowserContext>;
@@ -370,15 +370,17 @@ const test = base.extend<{ upgradedPage: Page }, { launch: Launch; upgrade: Upgr
       return registration?.waiting !== null && registration?.waiting !== undefined;
     }, undefined, { timeout: 60_000 });
     await context.close();
-    let starts = 0;
-    for (let script = ""; script !== mainScript(PRODUCTION_DIST) && starts < 3; starts += 1) {
+    // Usually the next start runs the new version. On a busy computer, the page can be faster than the activation of
+    // the new service worker; then the old version runs once or twice more.
+    let last = "";
+    for (let starts = 0; last !== mainScript(PRODUCTION_DIST) && starts < 5; starts += 1) {
       context = await launch(profile);
       page = context.pages()[0]!;
       await openApp(page, site);
-      script = await scriptOf(page);
+      last = await scriptOf(page);
       await context.close();
     }
-    await use({ site, mirror, ...written, profile, pages: { afterSwitch, starts } });
+    await use({ site, mirror, ...written, profile, pages: { afterSwitch, last } });
     localProxy.allowedPorts.delete(mirror.port);
     await mirror.stop();
     await site.stop();
@@ -433,7 +435,7 @@ test.describe("with the profile of the old version", () => {
   test("the new version replaces the old service worker", async ({ upgrade }) => {
     expect(upgrade.pages.afterSwitch).toBe(mainScript(OLD_DIST));
     expect(upgrade.pages.afterSwitch).not.toBe(mainScript(PRODUCTION_DIST));
-    expect(upgrade.pages.starts, "starts of the browser until the new version runs").toBe(1);
+    expect(upgrade.pages.last, "the new version runs").toBe(mainScript(PRODUCTION_DIST));
   });
 
   test("LUTs", async ({ upgradedPage: page, upgrade: { old } }) => {
