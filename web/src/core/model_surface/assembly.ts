@@ -14,7 +14,7 @@ import type { Matrix4 } from "../../lib/trimesh_ops.ts";
 import {
   type Geometry, GeometryCollection, MultiPolygon, Point, Polygon, affineTransform, box, unionAll,
 } from "../../wasm/geos.ts";
-import { CrossSection, Manifold } from "../../wasm/manifold.ts";
+import { Manifold, extrudeContours } from "../../wasm/manifold.ts";
 import { type LayeredCoordinateDomain, readLayeredCoordinateDomain } from "../layered_coordinate_domain.ts";
 import { transformMesh } from "../pipeline/s07_mesh_generation.ts";
 import { ModelSurfaceError, type SurfaceFootprint, isModelSurfaceFatalError } from "./types.ts";
@@ -248,7 +248,7 @@ function buildPolygonPrism(polygon: Geometry, heightMm: number): Manifold {
   }
   if (contours.length === 0) throw new ModelSurfaceError("Selected surface footprint is empty.");
   try {
-    const solid = new CrossSection(contours, "EvenOdd").extrude(heightMm);
+    const solid = extrudeContours(contours, "EvenOdd", heightMm);
     if (solid.isEmpty() || solid.status() !== "NoError") {
       solid.delete();
       throw new ModelSurfaceError("model_surface_boolean_failed");
