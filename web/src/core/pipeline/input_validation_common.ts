@@ -13,6 +13,7 @@ import { loadMaterials } from "../material_lut_provider";
 import {
   buildMaterialPreviewColors, buildMaterialSlotNames, inferMaterialArchiveBaseChannelIdx,
 } from "../material_lut_synthesis";
+import type { ExportPlan } from "../print_layers";
 import { previewColorMap } from "./pipeline_context";
 
 export const VECTOR_NATIVE_REQUIRES_SVG_DETAIL =
@@ -138,6 +139,29 @@ export async function applyMaterialArchiveBranch(
     },
   );
   return "validated";
+}
+
+/**
+ * `planar_materials()`: the selected archives of a single planar project, including unused slots, for the
+ * material list of the 3MF; null for every other project.
+ */
+export function planarMaterials(
+  ctx: Record<string, any>, plan: Pick<ExportPlan, "splitBacking" | "relief" | "surface">,
+  piecePath: string | null = null,
+): readonly MaterialParams[] | null {
+  const mode = pyStr(ctx.modeling_mode ?? null).toLowerCase().replaceAll("_", "-");
+  if (
+    (ctx.embed_lumina_materials_metadata !== undefined && !pyBool(ctx.embed_lumina_materials_metadata))
+    || ctx.material_source !== "material_archive"
+    || pyBool(ctx.is_color_card)
+    || mode === "color-card"
+    || piecePath || pyBool(ctx.export_only_3mf_path) || pyBool(ctx.batch_preview)
+    || plan.splitBacking || pyBool(ctx.separate_backing) || pyBool(ctx.material_backing_material_dir_name)
+    || plan.relief || plan.surface || pyBool(ctx.enable_relief)
+  ) {
+    return null;
+  }
+  return ctx._material_params ?? null;
 }
 
 export { isFiveColorExtendedMode, shouldUseOpacitySafeSvgRasterFallback } from "./svg_opacity";
