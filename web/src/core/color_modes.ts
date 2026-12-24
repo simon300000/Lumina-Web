@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/color_modes.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/color_modes.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -9,10 +9,18 @@
  * environment variable of `lut_2468_should_be_merged`, which a browser cannot set (so it is always false).
  */
 import { ValueError } from "../engine/errors";
-import { pyLower, pyStrip } from "../lib/py_builtins";
+import { pyBool, pyLower, pyStr, pyStrip } from "../lib/py_builtins";
 
 function normalizeLookupName(name: string): string {
   return [...pyLower(String(name))].filter((char) => /[\p{L}\p{N}]/u.test(char)).join("");
+}
+
+/** The face-up five-color stack belongs to LUTs, including legacy mode aliases. */
+export function isFiveColorExtendedMode(colorMode: unknown, materialSource: unknown = "lut"): boolean {
+  if (materialSource === "material_archive") return false;
+  const name = pyBool(colorMode) ? pyStr(colorMode) : "";
+  if (name.includes("5-Color Extended")) return true;
+  return ColorMode.fromName(name)?.display_names[0] === "5-Color Extended";
 }
 
 interface ColorModeInit {

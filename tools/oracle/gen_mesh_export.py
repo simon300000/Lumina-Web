@@ -192,8 +192,9 @@ def plate_cases() -> list[dict]:
         product(part_scenes, [["White"], ["Base", "Z", "unused", "back 1"]])
     ):
         scene = trimesh.Scene()
-        for name, metadata in parts:
+        for index, (name, metadata) in enumerate(parts):
             mesh = trimesh.creation.box()
+            mesh.apply_translation((0.25 * index, 0.0, 0.7 + 0.3 * index))
             mesh.metadata = copy.deepcopy(metadata)
             set_mesh_export_part_ranges(mesh, [MeshExportPartRange(0, 8, 0, 12)])
             assert scene.add_geometry(mesh, geom_name=name) == name
@@ -204,6 +205,7 @@ def plate_cases() -> list[dict]:
             calls.append({
                 "output_name": Path(output_path).name, **options,
                 "metadata": [mesh.metadata for mesh in scene.geometry.values()],
+                "bounds": scene.bounds.ravel().tolist(),
                 "part_ranges": [len(get_mesh_export_part_ranges(mesh)) for mesh in scene.geometry.values()],
             })
             return output_path
@@ -359,5 +361,5 @@ save_json(OUT / "mesh_export_parts.json", part_cases())
 save_json(OUT / "export_plates.json", {"cases": plate_cases(), "suffixes": suffix_cases()})
 save_json(OUT / "copy_mesh_array.json", array_cases())
 write_writer_cases()
-write_manifest(OUT, source="Synthetic inputs; expected values from Lumina-Layers ec3df716",
+write_manifest(OUT, source="Synthetic inputs; expected values from Lumina-Layers e31d78c8",
                license="AGPL-3.0-only")

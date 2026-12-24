@@ -1,0 +1,11 @@
+{
+ "generator": "gen_print_layers.py",
+ "source": "Synthetic parameters; expected values from Lumina-Layers e31d78c8",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 2253205,
+   "sha256": "3dc9ba77a2dc8528e34c725b7a124e57e006431e40b47df2a89e0c1286f03a3d"
+  }
+ }
+}

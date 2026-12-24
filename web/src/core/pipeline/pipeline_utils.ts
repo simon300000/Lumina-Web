@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/pipeline_utils.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/pipeline_utils.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
+// load_piece_boundary is in piece_boundary.ts.
 // Not ported yet: detect_lut_color_mode and _resolve_color_mode_from_size (they need ColorMode), and
 // detect_image_type (it needs config.ModelingMode, and the only caller is a re-export in core/converter.py).
 //

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/converter.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/converter.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // The entry points of the raster pipeline: convert_image_to_3d, generate_preview_cached and
 // build_image_model_context. Parameters keep the Python names and defaults. The helpers that converter.py
 // re-exports from the pipeline steps are imported from those steps directly.
-// Not ported yet: the backing material of a material archive (it needs material_lut_synthesis), and the
-// preview update helpers after generate_preview_cached.
+// Not ported: the preview update helpers after generate_preview_cached (routes have their own), workshop_form_plan
+// (workshop) and managed_download (the desktop print library).
 
 import { getLogger } from "../api/structured_logging";
 import { ColorSystem } from "../config/color_system";
@@ -14,7 +14,7 @@ import { readFileBytes } from "../engine/storage";
 import { loadNpy } from "../lib/npy";
 import { pyBool, pyIntNumber } from "../lib/py_builtins";
 import { PyTypeError, ValueError } from "../engine/errors";
-import { inferMaterialArchiveBaseChannelIdx } from "./material_lut_synthesis";
+import { inferMaterialArchiveBaseChannelIdx, materialOutputNames } from "./material_lut_synthesis";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "./material_dynamic_errors";
 import {
   type PipelineContext, type PipelineEnvironment, runPreviewPipeline, runRasterPipeline,
@@ -185,6 +185,27 @@ export const CONVERT_DEFAULTS = {
   svg_hole_max_area_mm2: 0.5,
   svg_hole_max_width_mm: 0.1,
   batch_preview: false,
+  face_orientation: null as "down" | "up" | null,
+  /** null: like enable_outline, with the same width. */
+  enable_inner_outline: null as boolean | null,
+  inner_outline_width: 2.0,
+  cloisonne_fill_mode: "printed" as string,
+  cloisonne_wire_profile: "bevel" as string,
+  cloisonne_wire_source: "palette" as string,
+  cloisonne_wire_map_path: null as string | null,
+  cloisonne_tiled_export: false,
+  cloisonne_wire_map_box: null as readonly [number, number, number, number] | null,
+  cloisonne_wire_map_invert: false,
+  cloisonne_enamel_mode: "auto" as string,
+  /** The outline also replaces the backing under it, even with a separate backing. */
+  outline_through_backing: false,
+  /** The part of the whole image that a tile or puzzle piece shows, for the outline. */
+  frame_crop: null as Record<string, unknown> | null,
+  target_height_mm: null as number | null,
+  selected_material_revisions: null as readonly Record<string, unknown>[] | null,
+  embed_lumina_materials_metadata: true,
+  /** The material of a backing that is not one of the recipe materials; it gets the slot after them. */
+  material_backing_material_dir_name: null as string | null,
 };
 const REQUIRED = ["image_path", "lut_path", "target_width_mm", "spacer_thick", "structure_mode", "color_mode",
   "add_loop", "loop_width", "loop_length", "loop_hole", "loop_pos"] as const;
@@ -220,7 +241,11 @@ export async function convertImageTo3d(params: ConvertParams, env: PipelineEnvir
   if (unknown.length) throw new TypeError(`convertImageTo3d() got unknown parameters: ${unknown.join(", ")}`);
   const args = { ...CONVERT_DEFAULTS, ...params };
   const [backingColorId, separateBackingColorId] = resolveConverterBackingColorIds(
-    args.material_source, args.selected_materials, args.material_backing_material_index, args.backing_color_id,
+    args.material_source,
+    args.material_source === "material_archive"
+      ? materialOutputNames(args.selected_materials, args.material_backing_material_dir_name)
+      : args.selected_materials,
+    args.material_backing_material_index, args.backing_color_id,
     args.separate_backing_color_id,
   );
 
@@ -272,7 +297,10 @@ export async function generateFinalModel(params: FinalModelParams, env: Pipeline
     ? false : pyBool(args.separate_backing);
   let resolvedBackingColorId: number;
   if (args.material_source === "material_archive") {
-    resolvedBackingColorId = resolveMaterialArchiveBackingColorId(args.selected_materials, args.material_backing_material_index);
+    resolvedBackingColorId = resolveMaterialArchiveBackingColorId(
+      materialOutputNames(args.selected_materials, args.material_backing_material_dir_name),
+      args.material_backing_material_index,
+    );
   } else {
     const map = ColorSystem.get(args.color_mode).map;
     resolvedBackingColorId = Object.hasOwn(map, backingColorName) ? map[backingColorName] : 0;
@@ -341,6 +369,9 @@ export const PREVIEW_DEFAULTS = {
   svg_hole_compensation_enabled: false,
   svg_hole_max_area_mm2: 0.5,
   svg_hole_max_width_mm: 0.1,
+  material_backing_material_dir_name: null as string | null,
+  enable_inner_outline: null as boolean | null,
+  inner_outline_width: 2.0,
 };
 export type PreviewParams = Partial<typeof PREVIEW_DEFAULTS>;
 
@@ -357,5 +388,9 @@ export async function generatePreviewCached(
   const ctx = await runPreviewPipeline({ ...PREVIEW_DEFAULTS, ...params }, undefined, undefined, env);
   raiseDynamicMaterialPipelineError(ctx);
   if (ctx.error) return [null, null, ctx.error];
-  return [ctx.display_image ?? null, ctx.cache ?? null, ctx.status_msg ?? "[OK]"];
+  const cache = ctx.cache ?? null;
+  if (cache !== null && ctx.selected_material_revisions_captured != null) {
+    cache.selected_material_revisions = ctx.selected_material_revisions_captured;
+  }
+  return [ctx.display_image ?? null, cache, ctx.status_msg ?? "[OK]"];
 }

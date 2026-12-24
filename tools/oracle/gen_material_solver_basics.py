@@ -53,6 +53,8 @@ def params_json(p: MaterialParams) -> dict[str, Any]:
         "name": p.name, "directory_name": p.directory_name, "E": floats(p.E), "k": floats(p.k),
         "C0_white": floats(p.C0_white), "estimated_rgb": ints(p.estimated_rgb),
         "estimated_rgb_dtype": p.estimated_rgb.dtype.name, "material_type": p.material_type,
+        "backing_only": p.backing_only, "material_id": p.material_id, "revision_id": p.revision_id,
+        "content_hash": p.content_hash,
     }
 
 
@@ -205,6 +207,8 @@ STAGE_A_CASES: list[tuple[str, Any]] = [
     ("E_bools", stage_a(E=[True, False, True], C0=[0.5, 0.5, 0.5])),
     ("E_dict_element", stage_a(E=[{}, 0.5, 0.5], C0=[0.5, 0.5, 0.5])),
     ("E_above_one", stage_a(E=[1.0000001, 0.5, 0.5], C0=[0.5, 0.5, 0.5])),
+    ("E_int_too_large", stage_a(E=[10 ** 400, 0.5, 0.5], C0=[0.5, 0.5, 0.5])),
+    ("C0_negative", stage_a(C0=[0.5, -0.5, 0.5])),
     ("E_negative", stage_a(E=[-0.0, -1e-9, 0.5], C0=[0.5, 0.5, 0.5])),
     ("E_nan", stage_a(E=[float("nan"), 0.5, 0.5], C0=[0.5, 0.5, 0.5])),
     ("E_inf", stage_a(E=[float("inf"), 0.5, 0.5], C0=[0.5, 0.5, 0.5])),
@@ -260,6 +264,10 @@ def make_materials() -> list[str]:
         "archive list": ([1], good_stage_a),
         "archive broken": ("{", good_stage_a),
         "no archive": (None, good_stage_a),
+        "own ids": ({"material_name": "Own ids", "material_id": "mat_own", "revision_id": "rev_own"}, good_stage_a),
+        "wrong ids": ({"material_name": "Wrong ids", "material_id": 5, "revision_id": ["x"]}, good_stage_a),
+        "synced": ({"material_name": "Synced", "material_id": "mat_old", "revision_id": "rev_old"}, good_stage_a),
+        "changed after sync": ({"material_name": "Changed", "material_id": "mat_old"}, good_stage_a),
         "_sync/PLA Synced": ({"material_name": "Synced"}, good_stage_a),
         "Brand/_solver_cache/x": ({"material_name": "cache"}, good_stage_a),
     }
@@ -289,6 +297,33 @@ def make_materials() -> list[str]:
     return names + ["no archive dir", "missing dir", "Brand", "Brand/../PLA Red", "", "  ", ".", "/abs", "a\x00b"]
 
 
+def write_sync_index() -> None:
+    """The registry identity of two installed materials; the second one was edited after the installation."""
+    content_hash = synthesis.load_material_params("synced", sync_by_directory={}).content_hash
+    entry = {"revision_id": "rev_sync", "channel": "official", "display": {"material_name": "x"}}
+    write_json(MATERIALS / "_sync" / "index.json", {"schema_version": 1, "installed": {
+        "mat_sync": {**entry, "local_directory": "synced", "content_hash": content_hash},
+        "mat_sync_2": {**entry, "local_directory": "changed after sync", "content_hash": "sha256:" + "0" * 64},
+    }})
+
+
+def slot_cases() -> dict[str, Any]:
+    """material_output_names, with_independent_backing and the locked revisions."""
+    palette = synthesis.load_multiple_materials(["PLA White", "PLA Red", "custom params"])
+    locked = synthesis.capture_locked_material_revisions(palette)
+    changed = [dict(locked[0]), {**locked[1], "content_hash": "sha256:other"}, dict(locked[2])]
+    return {
+        "output_names": [[names, backing, synthesis.material_output_names(names, backing)] for names, backing in [
+            (["a", "b"], "c"), (["a", "b"], "a"), (["a"], None), (["a"], ""), ([], "c"), (None, "c")]],
+        "backing_only": [[backing, [m.backing_only for m in synthesis.with_independent_backing(palette, backing)]]
+                         for backing in ["custom params", "PLA White", None]],
+        "locked": locked,
+        "verify": [{"locked": value, "expected": synthesis.verify_locked_material_revisions(value, palette)} for value in [
+            locked, changed, locked[:2], [], [None, *locked[1:]], [{**locked[0], "extra": 1}, *locked[1:]],
+            [{"source_slot_key": "PLA White"}, *locked[1:]], [locked[1], locked[0], locked[2]]]],
+    }
+
+
 def call(fn: Any) -> dict[str, Any]:
     try:
         value = fn()
@@ -311,6 +346,8 @@ def synthesis_cases() -> dict[str, Any]:
 
     names = make_materials()
     synthesis.MATERIALS_DIR = str(MATERIALS)
+    write_sync_index()
+    result["slots"] = slot_cases()
     loads = []
     for name in names:
         loads.append({"name": name, "materials_dir": None,

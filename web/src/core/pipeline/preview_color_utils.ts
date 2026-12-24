@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/preview_color_utils.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/preview_color_utils.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Preview colours of materials from LUT metadata.
@@ -160,6 +160,7 @@ export function buildMaterialPreviewWarningExtra(
     error_message: "Loop material identity or preview color could not be resolved",
     reason: result.source,
     material_id: result.material_id,
+    material_name: result.material_name,
     material_source: pyStr(materialSource || "lut"),
     slot_count: Array.isArray(slotNames) ? slotNames.length : 0,
     preview_color_count: isMapping(previewColors) ? keysOf(previewColors).length : 0,

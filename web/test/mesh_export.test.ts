@@ -217,15 +217,24 @@ describe("mesh_export_parts", () => {
 
 describe("export_plates", () => {
   const data = load("export_plates.json");
+  /** The box of the generator: 1 mm wide, moved along X and Z by its index in the scene. */
+  const boxMesh = (metadata: Record<string, unknown>, part: number): Trimesh => {
+    const [dx, dz] = [0.25 * part, 0.7 + 0.3 * part];
+    const vertices = Float64Array.from({ length: 24 }, (_, index) => {
+      const corner = Math.floor(index / 3);
+      return ((corner >> (index % 3)) & 1) - 0.5 + [dx, 0, dz][index % 3]!;
+    });
+    return new Trimesh(vertices, new Int32Array([0, 1, 2]), metadata);
+  };
   const emptyMesh = (metadata: Record<string, unknown>): Trimesh =>
     new Trimesh(new Float64Array(9), new Int32Array([0, 1, 2]), metadata);
 
   test("splits the scene into two projects", async () => {
     for (const { parts, palette, expected } of data.cases) {
       const scene = new Scene();
-      for (const [name, metadata] of parts) {
-        const mesh = emptyMesh(metadata);
-        setMeshExportPartRanges(mesh, [[0, 3, 0, 1]]);
+      for (const [index, [name, metadata]] of parts.entries()) {
+        const mesh = boxMesh(metadata, index);
+        setMeshExportPartRanges(mesh, [[0, 8, 0, 1]]);
         scene.addGeometry(mesh, name);
       }
       const before = JSON.stringify([...scene.geometry]);
@@ -247,6 +256,7 @@ describe("export_plates", () => {
               base_height_mm: options.baseHeightMm,
               color_height_mm: options.colorHeightMm,
               metadata: meshes.map((mesh) => structuredClone(mesh.metadata)),
+              bounds: [...options.scene.bounds!],
               part_ranges: meshes.map((mesh) => getMeshExportPartRanges(mesh).length),
             });
             for (const mesh of meshes) {

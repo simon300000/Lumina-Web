@@ -9,6 +9,7 @@
  */
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { CloisonneHoleCompensationError } from "../../src/core/errors";
 import {
   type HoleCompensationKernel, type Region, compensateSvgRegions, compensateSvgRegionsInDomain,
   validateSvgCompensationScope,
@@ -118,6 +119,12 @@ describe("SVG hole compensation", () => {
     expect(() => compensateSvgRegions(regions, options)).toThrow(new ImportError(
       "Install or rebuild lumina-svg-core with its SVG compensation extension " +
       "(_lumina_svg_compensation) before enabling source-SVG hole compensation."));
+  });
+
+  it("refuses cloisonné only when compensation is on", () => {
+    const options = { imagePath: "a.svg", modelingMode: "vector", enableCloisonne: true };
+    expect(() => validateSvgCompensationScope({ ...options, enabled: true })).toThrow(CloisonneHoleCompensationError);
+    expect(() => validateSvgCompensationScope({ ...options, enabled: false })).not.toThrow();
   });
 
   it("checks the allowed input like Python", () => {

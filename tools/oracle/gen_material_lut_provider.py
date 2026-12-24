@@ -30,6 +30,8 @@ def params_json(p: Any) -> dict[str, Any]:
         "name": p.name, "directory_name": p.directory_name, "E": [float(x) for x in p.E],
         "k": [float(x) for x in p.k], "C0_white": [float(x) for x in p.C0_white],
         "estimated_rgb": [int(x) for x in p.estimated_rgb], "material_type": p.material_type,
+        "backing_only": p.backing_only, "material_id": p.material_id, "revision_id": p.revision_id,
+        "content_hash": p.content_hash,
     }
 
 
@@ -56,6 +58,7 @@ def main() -> None:
         (["missing dir"], None),
         (["no archive"], None),
         (["PLA Red", "bad E"], None),
+        (["PLA Red", "synced"], None),
         (["archive broken"], None),
         (["_sync/PLA Synced"], None),
         (["_sync/PLA Synced"], "materials"),

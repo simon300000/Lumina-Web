@@ -3,7 +3,7 @@
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_preview_colors.py
 
-Runs upstream ec3df716 with synthetic palettes and preview mappings. Writes
+Runs upstream e31d78c8 with synthetic palettes and preview mappings. Writes
 tests/fixtures/rasterpipe/preview_colors/cases.json. A Python dict is written as a list of [key, value]
 pairs, so that int and str keys stay apart: {"dict": [[key, value], ...]}.
 """

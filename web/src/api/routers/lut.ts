@@ -552,7 +552,7 @@ export async function uploadLut(file: File): Promise<{ status: string; message: 
           rgb = { ...rgb, shape: [size / 3, 3] } as NpyArray;
         }
         const count = rgb.shape[0]!;
-        const metadata = LUTManager.inferDefaultMetadata(stem, tmpPath, count);
+        const metadata = await LUTManager.inferDefaultMetadataAsync(stem, tmpPath, count);
         const stacks: NpyArray = { dtype: "int32", shape: [count, 0], data: new Int32Array(0) };
         const dest = await customLutDestination(customDir, stem, ".json");
         await LUTManager.saveKeyedJson(dest, rgb, stacks, metadata);

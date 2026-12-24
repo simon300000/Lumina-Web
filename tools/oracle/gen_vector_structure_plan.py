@@ -47,6 +47,7 @@ def encode(value):
             "body": ref(value.body), "envelope": ref(value.envelope), "outline": ref(value.outline),
             "outline_width_mm": number(value.outline_width_mm), "mm_per_unit": number(value.mm_per_unit),
             "precision_grid": number(value.precision_grid),
+            "inner_outline_width_mm": number(value.inner_outline_width_mm),
         }}
     if isinstance(value, dict):
         return {key: encode(item) for key, item in value.items()}
@@ -115,10 +116,10 @@ NAN, INF = float("nan"), float("inf")
 MISSING = object()
 
 
-def resolve(name, outline=MISSING, **fields):
+def resolve(name, outline=MISSING, inner=None, **fields):
     analysis = SimpleNamespace(**fields)
     try:
-        plan = vs.resolve_structure_plan(analysis) if outline is MISSING else vs.resolve_structure_plan(analysis, outline)
+        plan = vs.resolve_structure_plan(analysis) if outline is MISSING else vs.resolve_structure_plan(analysis, outline, inner)
     except ValueError as exc:
         result = error(exc)
     else:
@@ -128,10 +129,13 @@ def resolve(name, outline=MISSING, **fields):
             "body": ref(plan.body), "envelope": ref(plan.envelope), "outline": ref(plan.outline),
             "outline_width_mm": number(plan.outline_width_mm), "mm_per_unit": number(plan.mm_per_unit),
             "precision_grid": number(plan.precision_grid),
+            "inner_outline_width_mm": number(plan.inner_outline_width_mm),
         }
     item = {"name": name, "analysis": encode(fields), "result": result}
     if outline is not MISSING:
         item["outline"] = number(outline)
+    if inner is not None:
+        item["inner"] = number(inner)
     resolve_cases.append(item)
 
 
@@ -169,6 +173,27 @@ resolve("existing/width0", 0.0, structure_plan=existing, scale_factor=-1.0)
 resolve("existing/domain_width0", 0.0, structure_plan=existing_domain)
 resolve("existing/other_width", 0.5, structure_plan=existing, silhouette=tip, scale_factor=1.0)
 resolve("existing/nan", NAN, structure_plan=existing)
+# Separate widths: an island in a hole, four squares that enclose a hole by touching at points, and both grids.
+island = box(0, 0, 20, 20).difference(box(3, 3, 17, 17)).union(box(9, 9, 11, 11))
+touching = shapely.union_all([box(4, 0, 8, 4), box(0, 4, 4, 8), box(8, 4, 12, 8), box(4, 8, 8, 12)])
+for label, geometry in [("tip", tip), ("multi", multi), ("island", island), ("touching", touching)]:
+    for outer, inner in [(0.8, 0.0), (0.0, 1.2), (0.8, 1.2), (1.2, 0.8), (0.8, 0.8)]:
+        resolve(f"inner/{label}/{outer}/{inner}", outer, inner, silhouette=geometry, scale_factor=1.0)
+        scaled = shapely.affinity.scale(geometry, xfact=2.5, yfact=2.5, origin=(0, 0))
+        resolve(f"inner/domain/{label}/{outer}/{inner}", outer, inner,
+                silhouette=shapely.set_precision(scaled, domain.grid_size),
+                scale_factor=domain.mm_per_unit, svg_coordinate_domain=domain)
+resolve("inner/negative", 0.5, -0.1, silhouette=tip, scale_factor=1.0)
+resolve("inner/nan", 0.5, NAN, silhouette=tip, scale_factor=1.0)
+both = resolved["inner/island/0.8/1.2"]
+resolve("inner/existing/same", 0.8, 1.2, structure_plan=both)
+resolve("inner/existing/other", 0.8, 0.0, structure_plan=both)
+resolve("inner/existing/zero", 0.0, 0.0, structure_plan=both)
+resolve("inner/existing/legacy_equal", 0.8, 0.8, structure_plan=existing)
+# Invalid shapes: the plain union raises a GEOSException. The box covers the points where the repaired parts touch:
+# there _normalize_contours depends on the last bits of the buffers (Python and WebAssembly differ by 2e-5 mm2).
+bowties = [box(-1, 0.5, 3.5, 1.5), *(Polygon([(x, 0), (x + 2, 2), (x + 2, 0), (x, 2)]) for x in (0.0, 0.5))]
+resolve("recovery/bowties", 0.0, clipped_shapes=[{"geometry": item} for item in bowties], scale_factor=1.0)
 resolve("existing/not_a_plan", 0.0, structure_plan={"outline_width_mm": 0.0}, silhouette=tip, scale_factor=1.0)
 
 # ---------------------------------------------------------------- in_units

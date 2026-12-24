@@ -1,0 +1,11 @@
+{
+ "generator": "gen_outline_geometry.py",
+ "source": "Synthetic masks; expected values from Lumina-Layers e31d78c8",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 204435,
+   "sha256": "0eb5c46e58d21894ba7eaa68638f2b0090aed0503e95b4569f504cbdeb9da514"
+  }
+ }
+}

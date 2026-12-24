@@ -1,6 +1,6 @@
 {
  "generator": "gen_mesh_export.py",
- "source": "Synthetic inputs; expected values from Lumina-Layers ec3df716",
+ "source": "Synthetic inputs; expected values from Lumina-Layers e31d78c8",
  "license": "AGPL-3.0-only",
  "files": {
   "backing_infill.json": {
@@ -16,8 +16,8 @@
    "sha256": "d74834a5fa368ca3085cb1c9752a1aacd4e10c7ed3fb8f5603b28008e3bf7e7a"
   },
   "export_plates.json": {
-   "bytes": 9761,
-   "sha256": "fac57f0b165a6fe654e9d12d1c0e3d504a19d252fe0cb07536cf712033e20ac0"
+   "bytes": 10661,
+   "sha256": "42ba0199536455baeda933acd3c839ea5715bc80c9eb05d0a4599ae21864ee08"
   },
   "mesh_export_parts.json": {
    "bytes": 10241,

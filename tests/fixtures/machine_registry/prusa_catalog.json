@@ -1,15 +1,15 @@
 {
- "application_version": "3.0.0-alpha13",
+ "application_version": "3.0.0-alpha15",
  "filament_slot_policy": "preserve_native_capacity",
  "schema_version": 1,
  "slicer_id": "PrusaSlicer",
  "source": {
   "acquisition": "query-printer-models / query-print-tool-filament-profiles / save / export-config-schema",
-  "binary_sha256": "52a67051ff6458279ae64791df9a01f058758440de8ca99645a56d6adb7cf452",
-  "release_tag": "version_3.0.0-alpha13",
+  "binary_sha256": "61bf478120e4d3638305b73aed9a55ad1168a6efc722101fe2801a17ae8d30f7",
+  "release_tag": "version_3.0.0-alpha15",
   "repository": "https://github.com/prusa3d/PrusaSlicer",
   "scope": "Native CLI default-nozzle FFF selections, 0.20 mm, Prusament PLA; other tuning via explicit native config",
-  "source_commit": "ff3d6677cfccfc7fbad72acc63f01c9abec6f5d9"
+  "source_commit": "a765244dc9b12d8c2c9927596cf2a393bf67ff04"
  },
  "sources": [
   {

@@ -1,23 +1,157 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_structure.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_structure.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
  * Shared structural coverage and material partition for vector models: contour normalization (also used
- * by the legacy SVG parser), backing holes, footprints and the structure plan. `__setstate__` (pickle) is
- * not ported.
+ * by the legacy SVG parser), unions with GEOS recovery, backing holes, footprints and the structure plan.
+ * `__setstate__` (pickle) and the per-analysis cache of resolve_structure_plan (only faster) are not ported.
  */
 
-import { PyTypeError, ValueError } from "../engine/errors.ts";
+import { getLogger } from "../api/structured_logging.ts";
+import { PyTypeError, RuntimeError, ValueError } from "../engine/errors.ts";
 import { pyBool, pyFloatValue, pyIterate } from "../lib/py_builtins.ts";
 import {
-  BaseGeometry, type Geometry, GeometryCollection, type MaybeGeometry, MultiPolygon, Polygon, ShapelyError, box,
-  difference, getPrecision, intersection, makeValidIfNeeded, relatePattern, scale as scaleGeometry, setPrecision,
+  BaseGeometry, GEOSException, type Geometry, GeometryCollection, type MaybeGeometry, MultiPolygon, Polygon,
+  ShapelyError, box, difference, disjointSubsetUnionAll, getPrecision, intersection, makeValidIfNeeded, relatePattern, scale as scaleGeometry, setPrecision,
   unionAll,
 } from "../wasm/geos.ts";
 import * as geosBufferFast from "./geos_buffer_fast.ts";
+import { expandOutline } from "./outline_geometry.ts";
 import { SvgCoordinateDomain } from "./svg_coordinate_domain.ts";
 import { resolveVectorWriterGridMm } from "./vector_layer_geometry.ts";
+
+const log = getLogger("core.vector_structure");
+const GEOS_UNION_FALLBACK_GRID_STEPS: readonly number[] = [1e-7, 1e-6, 1e-5, 1e-4, 1e-3];
+
+/** Keep only positive-area polygonal components, dropping 0D/1D remnants. */
+function extractPolygonalOnly(geometry: Geometry): Geometry {
+  if (geometry.isEmpty) return new GeometryCollection();
+  if (geometry instanceof Polygon) return geometry.area > 0 ? geometry : new GeometryCollection();
+  const polygons: Polygon[] = [];
+  const collect = (candidate: Geometry): void => {
+    if (candidate.isEmpty) return;
+    if (candidate instanceof Polygon) {
+      if (candidate.area > 0) polygons.push(candidate);
+    } else if (candidate instanceof MultiPolygon || candidate instanceof GeometryCollection) {
+      for (const child of candidate.geoms) collect(child);
+    }
+  };
+  collect(geometry);
+  if (polygons.length === 0) return new GeometryCollection();
+  return polygons.length === 1 ? polygons[0]! : new MultiPolygon(polygons);
+}
+
+/** Escalating snap-grid steps, including coarsening above integer grids. */
+function fallbackGridSteps(uniformPrecision: number): readonly number[] {
+  if (uniformPrecision <= 0) return GEOS_UNION_FALLBACK_GRID_STEPS;
+  const steps = [uniformPrecision, ...GEOS_UNION_FALLBACK_GRID_STEPS.filter((step) => step > uniformPrecision)];
+  if (uniformPrecision >= GEOS_UNION_FALLBACK_GRID_STEPS.at(-1)!) {
+    steps.push(uniformPrecision * 2, uniformPrecision * 4, uniformPrecision * 10);
+  }
+  return [...new Set(steps)];
+}
+
+export interface SafeUnionOptions {
+  /** Caller label for the log. */
+  context: string;
+  /** Try `disjointSubsetUnionAll` first. */
+  allowDisjointFastPath?: boolean;
+  /** Keep a positive precision grid that all geometries share. */
+  respectUniformPrecision?: boolean;
+  /** Drop points, lines and zero-area polygons from the result. */
+  polygonalOnly?: boolean;
+  /** Replacements for tests. */
+  disjointUnionFn?: ((geometries: readonly Geometry[]) => Geometry) | null;
+  unaryUnionFn?: (geometries: readonly Geometry[]) => Geometry;
+  unionAllFn?: (geometries: readonly Geometry[], gridSize: number) => Geometry;
+}
+
+/**
+ * Union geometries. Normal input takes the same path as a plain union. Only after a GEOSException are the inputs
+ * repaired, snapped to increasing grids, and cleaned with buffer(0); the last error is thrown if nothing works.
+ * Other errors are not caught.
+ */
+export function safeUnionGeometries(geometries: Iterable<MaybeGeometry>, options: SafeUnionOptions): Geometry {
+  const { context, allowDisjointFastPath = false, respectUniformPrecision = false, polygonalOnly = false } = options;
+  const disjointUnion = options.disjointUnionFn === undefined ? disjointSubsetUnionAll : options.disjointUnionFn;
+  const unaryUnion = options.unaryUnionFn ?? ((items: readonly Geometry[]) => unionAll(items));
+  const gridUnion = options.unionAllFn ?? ((items: readonly Geometry[], grid: number) => unionAll(items, grid));
+  const finalize = (result: Geometry): Geometry => (polygonalOnly ? extractPolygonalOnly(result) : result);
+  const present = (items: Iterable<MaybeGeometry>): Geometry[] =>
+    [...items].filter((item): item is Geometry => item !== null && !item.isEmpty);
+
+  const items = present(geometries);
+  if (items.length === 0) return new GeometryCollection();
+  let uniformPrecision = 0;
+  if (respectUniformPrecision) {
+    const precision = getPrecision(items[0]!);
+    if (Number.isFinite(precision) && precision > 0 && items.every((item) => getPrecision(item) === precision)) {
+      uniformPrecision = precision;
+    }
+  }
+  const union = (parts: readonly Geometry[]): Geometry =>
+    finalize(uniformPrecision > 0 ? gridUnion(parts, uniformPrecision) : unaryUnion(parts));
+
+  let lastError: GEOSException;
+  try {
+    if (uniformPrecision === 0 && allowDisjointFastPath && disjointUnion !== null) {
+      try {
+        return finalize(disjointUnion(items));
+      } catch (error) {
+        const expected = [ShapelyError, ValueError, PyTypeError, RuntimeError].some((type) => error instanceof type);
+        if (!expected) throw error;
+      }
+    }
+    return union(items);
+  } catch (error) {
+    if (!(error instanceof GEOSException)) throw error;
+    lastError = error;
+  }
+  log.warning("Geometry union hit GEOS topology error; falling back to repair and fixed-grid union", {
+    event: "vector_geometry_union_geos_fallback", context, geometry_count: items.length,
+    uniform_precision: uniformPrecision, error_type: lastError.name, error_message: lastError.message,
+  });
+
+  /** The result of `run`, or null after a GEOSException, which is kept. */
+  const attempt = (run: () => Geometry): Geometry | null => {
+    try {
+      return run();
+    } catch (error) {
+      if (!(error instanceof GEOSException)) throw error;
+      lastError = error;
+      return null;
+    }
+  };
+  const unionWithFallbacks = (parts: readonly Geometry[]): Geometry | null => {
+    const direct = attempt(() => union(parts));
+    if (direct !== null) return direct;
+    for (const step of fallbackGridSteps(uniformPrecision)) {
+      const result = attempt(() => {
+        const snapped = present(parts.map((part) => setPrecision(part, step)));
+        return snapped.length > 0 ? finalize(gridUnion(snapped, step)) : new GeometryCollection();
+      });
+      if (result !== null) return result;
+    }
+    return null;
+  };
+
+  const repaired = present(items.map(makeValidIfNeeded));
+  if (repaired.length === 0) return new GeometryCollection();
+  const result = unionWithFallbacks(repaired);
+  if (result !== null) return result;
+  const buffered = present(repaired.map((geometry) => {
+    try {
+      return geometry.buffer(0);
+    } catch (error) {
+      if (error instanceof GEOSException) return geometry;
+      throw error;
+    }
+  }));
+  const cleaned = buffered.length > 0 ? unionWithFallbacks(buffered) : null;
+  if (cleaned !== null) return cleaned;
+  throw lastError;
+}
 
 const isPolygonal = (geometry: Geometry): geometry is Polygon | MultiPolygon =>
   geometry instanceof Polygon || geometry instanceof MultiPolygon;
@@ -141,9 +275,12 @@ export class VectorStructurePlan {
   readonly outlineWidthMm: number;
   readonly mmPerUnit: number;
   readonly precisionGrid: number;
+  /** null: the same as outlineWidthMm. */
+  readonly innerOutlineWidthMm: number | null;
 
   constructor(
     body: Geometry, envelope: Geometry, outline: Geometry, outlineWidthMm: number, mmPerUnit = 1, precisionGrid = 0,
+    innerOutlineWidthMm: number | null = null,
   ) {
     this.body = body;
     this.envelope = envelope;
@@ -151,6 +288,7 @@ export class VectorStructurePlan {
     this.outlineWidthMm = outlineWidthMm;
     this.mmPerUnit = mmPerUnit;
     this.precisionGrid = precisionGrid;
+    this.innerOutlineWidthMm = innerOutlineWidthMm;
     Object.freeze(this);
   }
 
@@ -167,17 +305,36 @@ const isDict = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value) &&
   (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
 
+/** Expand a footprint and bound acute miter tips by the requested expansion on both axes. */
+export function outlineEnvelope(
+  body: Geometry, width: number, grid = 0, { innerWidth = width }: { innerWidth?: number } = {},
+): Geometry {
+  if (body.isEmpty) return body;
+  const envelope = expandOutline(body, width, innerWidth, { joinStyle: "mitre", mitreLimit: 2 });
+  if (width <= 0) return envelope;
+  const [x0, y0, x1, y1] = body.bounds;
+  return intersection(envelope, box(x0 - width, y0 - width, x1 + width, y1 + width), grid);
+}
+
 /**
  * Resolve structure independently of color partition and mesh mutations. `analysis` is a plain object
  * with the attribute names of upstream (`structure_plan`, `silhouette`, `clipped_shapes`, `matched_shapes`,
  * `scale_factor`, `svg_coordinate_domain`); a missing key is a missing attribute.
+ * `outlineWidthMm` expands the exterior and `innerOutlineWidthMm` the holes; null means the same width.
  */
-export function resolveStructurePlan(analysis: object, outlineWidthMm = 0): VectorStructurePlan {
+export function resolveStructurePlan(
+  analysis: object, outlineWidthMm = 0, innerOutlineWidthMm: number | null = null,
+): VectorStructurePlan {
+  const inner = innerOutlineWidthMm ?? outlineWidthMm;
+  if (!Number.isFinite(inner) || inner < 0) {
+    throw new ValueError("Inner outline width must be non-negative and finite.");
+  }
   const attributes = analysis as Record<string, unknown>;
   const existing = attributes.structure_plan;
   if (existing instanceof VectorStructurePlan) {
-    if (existing.outlineWidthMm === outlineWidthMm) return existing;
-    if (outlineWidthMm === 0) {
+    const existingInner = existing.innerOutlineWidthMm ?? existing.outlineWidthMm;
+    if (existing.outlineWidthMm === outlineWidthMm && existingInner === inner) return existing;
+    if (outlineWidthMm === 0 && inner === 0) {
       return new VectorStructurePlan(
         existing.body, existing.body, new GeometryCollection(), 0, existing.mmPerUnit, existing.precisionGrid,
       );
@@ -202,7 +359,7 @@ export function resolveStructurePlan(analysis: object, outlineWidthMm = 0): Vect
     const geometries = (pyBool(records) ? pyIterate(records) : [])
       .filter((item): item is Record<string, unknown> => isDict(item) && item.geometry instanceof BaseGeometry)
       .map((item) => item.geometry as Geometry);
-    source = unionAll(geometries);
+    source = safeUnionGeometries(geometries, { context: "structure_plan", polygonalOnly: true });
   }
   const scale = pyFloatValue("scale_factor" in attributes ? attributes.scale_factor : 1);
   if (!Number.isFinite(scale) || scale <= 0) {
@@ -218,16 +375,11 @@ export function resolveStructurePlan(analysis: object, outlineWidthMm = 0): Vect
   let body = prepareFootprint(
     source, scale, svgDomain !== null ? svgDomain.sourceUnitsPerUnit : 1, { returnWorking: svgDomain !== null },
   );
-  let envelope = outlineWidthMm > 0 ? body.buffer(width, { joinStyle: "mitre", mitreLimit: 2 }) : body;
-  if (outlineWidthMm > 0 && !body.isEmpty) {
-    // Bound acute miter tips by the same requested expansion on each axis.
-    const [x0, y0, x1, y1] = body.bounds;
-    envelope = intersection(
-      envelope, box(x0 - width, y0 - width, x1 + width, y1 + width), svgDomain !== null ? svgDomain.gridSize : 0,
-    );
-  }
+  let envelope = outlineEnvelope(body, width, svgDomain !== null ? svgDomain.gridSize : 0, {
+    innerWidth: inner / planScale,
+  });
   let outline: Geometry = new GeometryCollection();
-  if (outlineWidthMm > 0 && !envelope.isEmpty) {
+  if ((outlineWidthMm > 0 || inner > 0) && !envelope.isEmpty) {
     const writerGridMm = resolveVectorWriterGridMm(Math.max(...envelope.bounds.map(Math.abs)) * planScale);
     if (svgDomain === null) {
       // Legacy millimetre analyses must put all three footprints on
@@ -238,6 +390,6 @@ export function resolveStructurePlan(analysis: object, outlineWidthMm = 0): Vect
     outline = difference(envelope, body, svgDomain !== null ? svgDomain.gridSize : writerGridMm);
   }
   return new VectorStructurePlan(
-    body, envelope, outline, outlineWidthMm, planScale, svgDomain !== null ? svgDomain.gridSize : 0,
+    body, envelope, outline, outlineWidthMm, planScale, svgDomain !== null ? svgDomain.gridSize : 0, inner,
   );
 }

@@ -21,6 +21,7 @@ import {
   createWipeTowerPlacementRequest,
   estimateRequestTowerDepth,
   estimateWipeTowerDepth,
+  placeModelAroundFixedTower,
   pyHypot,
   solveWipeTowerPlacement,
   towerFootprintDimensions,
@@ -60,13 +61,14 @@ function layoutDifferences(layout: any): string[] {
     modelBounds: new Rect(left, bottom, right, top),
   });
   const depth = estimateRequestTowerDepth(request, request.towerWidth);
-  const result = solveWipeTowerPlacement(request);
+  const results = { expected: solveWipeTowerPlacement(request), fixed_tower: placeModelAroundFixedTower(request) };
   const tolerance = request.towerRotation === 0 ? 0 : MATH_FUNCTION_TOLERANCE;
   return [
     ...differences(depth, layout.estimated_depth, "depth", tolerance),
     ...differences(towerFootprintDimensions(request, request.towerWidth, depth), layout.footprint, "footprint", tolerance),
-    ...Object.entries(camelKeys(layout.expected)).flatMap(([key, expected]) =>
-      differences(result[key as keyof WipeTowerPlacementResult], expected, key, tolerance)),
+    ...Object.entries(results).flatMap(([name, result]) =>
+      Object.entries(camelKeys(layout[name])).flatMap(([key, expected]) =>
+        differences(result[key as keyof WipeTowerPlacementResult], expected, `${name}.${key}`, tolerance))),
   ].map((difference) => `${layout.name} ${difference}`);
 }
 
