@@ -22,7 +22,9 @@ export interface EmscriptenModule {
   _free(pointer: number): void;
 }
 
-import { ResourceLoadError, fetchSiteFile, moduleFiles, siteFileUrl } from "../engine/site_files";
+import {
+  ResourceLoadError, WasmMemoryReservationError, fetchSiteFile, moduleFiles, siteFileUrl,
+} from "../engine/site_files";
 
 type ModuleFactory = (options: Record<string, unknown>) => Promise<EmscriptenModule>;
 
@@ -55,6 +57,10 @@ async function instantiate(name: string, options: Record<string, unknown>): Prom
     // Emscripten reports a WASM file that cannot be fetched as a failed start. Report it as a resource.
     if (typeof location !== "undefined") {
       for (const path of moduleFiles(name)) if (!path.endsWith(".js")) await (await fetchSiteFile(path)).arrayBuffer();
+    }
+    // `new WebAssembly.Memory` before the module runs: the browser has no address space for another memory.
+    if (error instanceof RangeError && /out of memory/i.test(error.message)) {
+      throw new WasmMemoryReservationError(error.message, { cause: error });
     }
     throw error;
   }

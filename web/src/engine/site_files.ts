@@ -8,7 +8,7 @@
  * page can never load the JavaScript of one version with the WASM of another. Use these functions instead of
  * writing a URL, and load other files of a module relative to its JavaScript.
  */
-import { registerError } from "./errors";
+import { MemoryError, registerError } from "./errors";
 
 /**
  * A file of the site (code, WASM or data) could not be loaded: offline before its first use, missing, or with
@@ -22,6 +22,15 @@ export class ResourceLoadError extends Error {
   }
 }
 registerError("ResourceLoadError", ResourceLoadError);
+
+/**
+ * A WASM module could not reserve its memory when it started. Not an error of Python; it stays a `MemoryError`
+ * for upstream code. WebKit 27.2 keeps about 14 WASM memories with a 4 GiB maximum alive in one page, in all of
+ * its Workers together, and a shared memory cannot use another kind. Memories of idle Workers count as well, so
+ * the pool frees them and runs the task again (`worker_pool.ts`).
+ */
+export class WasmMemoryReservationError extends MemoryError {}
+registerError("WasmMemoryReservationError", WasmMemoryReservationError);
 
 /** The URL of a published file. `path` is `wasm/<module>/<file>` or `data/<upstream path>`. */
 export function siteFileUrl(path: string): string {

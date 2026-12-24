@@ -7,7 +7,7 @@
 import { TaskCancelled, checkTaskCancelled, taskCancellationScope } from "../core/task_cancellation";
 import { BrokenProcessPool, ComputeWorker } from "../engine/compute_client";
 import { RuntimeError, isMemoryError } from "../engine/errors";
-import { ResourceLoadError } from "../engine/site_files";
+import { ResourceLoadError, WasmMemoryReservationError } from "../engine/site_files";
 import { TaskMemory } from "../engine/task_memory";
 import { type TaskContext, type TaskName, type TaskPayload, type TaskResult, loadTask } from "../engine/tasks";
 import { getLogger } from "./structured_logging";
@@ -44,6 +44,15 @@ interface Job {
   resolve: (value: unknown) => void;
   reject: (error: unknown) => void;
   cancelled: boolean;
+  /** It already ran again after a `WasmMemoryReservationError`. */
+  retried?: boolean;
+}
+
+function isReservationError(error: unknown): boolean {
+  for (let item = error; item instanceof Error; item = item.cause) {
+    if (item instanceof WasmMemoryReservationError) return true;
+  }
+  return false;
 }
 
 export interface WorkerPoolOptions {
@@ -190,6 +199,7 @@ export class WorkerPoolManager {
     };
     let memoryFailure = false;
     let resourceFailure = false;
+    let retry = false;
     try {
       worker = this.takeWorker();
       job.options.signal?.addEventListener("abort", stopWhenStuck, { once: true });
@@ -205,7 +215,17 @@ export class WorkerPoolManager {
       memoryFailure = isMemoryError(error);
       resourceFailure = error instanceof ResourceLoadError;
       const broken = error instanceof BrokenProcessPool;
-      if ((memoryFailure || broken) && !job.cancelled) {
+      // The module could not reserve its memory because other Workers hold theirs. Free the idle ones and run
+      // the task once more. Transferred buffers are gone, so such a task cannot run again.
+      retry = this.started && isReservationError(error) &&
+        !job.cancelled && !job.retried && !job.options.transfer?.length;
+      if (retry) {
+        log.warning("A WASM module could not reserve its memory; the task runs again", {
+          event: "worker_memory_reservation_retry",
+          worker_name: job.task,
+          idle_workers: this.idle.length,
+        });
+      } else if ((memoryFailure || broken) && !job.cancelled) {
         // Keep the result quality and run fewer tasks at the same time instead.
         if (this.running > 1) this.workerLimit = Math.max(1, Math.min(this.workerLimit, this.running - 1));
         log.warning("Worker executor failed and was removed from the slot", {
@@ -216,16 +236,23 @@ export class WorkerPoolManager {
           error_message: (error as Error).message,
         });
       }
-      job.reject(error);
+      if (!retry) job.reject(error);
     } finally {
       clearTimeout(graceTimer);
       job.options.signal?.removeEventListener("abort", stopWhenStuck);
-      job.payload = null;
+      if (!retry) job.payload = null;
       this.runningJobs.delete(job);
       this.usedThreads -= threads;
       this.shareMemory();
       // A browser can remember a module that failed to load, so the next task needs a new Worker.
       if (worker) this.releaseWorker(worker, memoryFailure || resourceFailure);
+      if (retry) {
+        for (const idle of this.idle.splice(0)) idle.terminate();
+        job.retried = true;
+        // What the first run registered went away with its Worker.
+        job.memory = new TaskMemory();
+        this.queue.unshift(job);
+      }
       this.schedule();
     }
   }
