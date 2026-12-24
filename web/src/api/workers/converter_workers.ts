@@ -13,7 +13,8 @@ import { renderColorCardImage } from "../../core/color_card";
 import { generateFinalModel, generatePreviewCached } from "../../core/converter";
 import { BrowserTemplateStore } from "../../core/custom_3mf_template_store";
 import { setTemplateStore } from "../../core/custom_3mf_templates";
-import { CachedPreviewAnalysisError } from "../../core/errors";
+import { CachedPreviewAnalysisError, isAllocationError } from "../../core/errors";
+import { resourceError } from "../errors";
 import { ensureMachineRegistrySource } from "../machine_registry_source";
 import {
   formatGeneral, pyBool, pyFloatValue, pyGetItem, pyIntNumber, pyIterate, pyLower, pyStr,
@@ -78,7 +79,8 @@ export const PREVIEW_WORKER_ARGS = [
   "auto_dynamic_range", "high_precision_3d_preview", "svg_pixels_per_mm", "replacement_regions",
   "material_backing_material_index", "material_dynamic_layer_count_enabled", "material_min_layer_count",
   "material_max_layer_count", "material_delta_e00_tolerance", "svg_hole_compensation_enabled",
-  "svg_hole_max_area_mm2", "svg_hole_max_width_mm", "materials_dir",
+  "svg_hole_max_area_mm2", "svg_hole_max_width_mm", "materials_dir", "material_backing_material_dir_name",
+  "enable_inner_outline", "inner_outline_width",
 ] as const;
 
 export interface PreviewWorkerParams {
@@ -119,6 +121,10 @@ export interface PreviewWorkerParams {
   svg_hole_max_area_mm2: number;
   svg_hole_max_width_mm: number;
   materials_dir: string | null;
+  /** The backing material when it has its own slot after the colour materials. */
+  material_backing_material_dir_name?: string | null;
+  enable_inner_outline?: boolean | null;
+  inner_outline_width?: number;
 }
 
 export interface PreviewWorkerResult {
@@ -131,6 +137,8 @@ export interface PreviewWorkerResult {
   response_palette: Record<string, unknown>[] | null;
   gradient_groups: Record<string, unknown>[] | null;
   gradient_region_id_map_path: string | null;
+  /** The revisions of the materials that the preview used. */
+  selected_material_revisions: Record<string, unknown>[] | null;
 }
 
 function isImageArray(value: unknown): value is ImageArray<any> {
@@ -250,6 +258,9 @@ export async function workerGeneratePreview(
       material_max_layer_count: params.material_max_layer_count,
       material_delta_e00_tolerance: params.material_delta_e00_tolerance,
       replacement_regions: params.replacement_regions,
+      material_backing_material_dir_name: params.material_backing_material_dir_name ?? null,
+      enable_inner_outline: params.enable_inner_outline ?? null,
+      inner_outline_width: params.inner_outline_width ?? 2.0,
     }, { context })) as [unknown, Record<string, any> | null, string];
   } catch (error) {
     if (
@@ -290,6 +301,7 @@ export async function workerGeneratePreview(
     response_palette: null,
     gradient_groups: null,
     gradient_region_id_map_path: null,
+    selected_material_revisions: null,
   };
   const written: string[] = [];
   try {
@@ -316,6 +328,7 @@ export async function workerGeneratePreview(
 
     if (cacheData !== null) {
       const cache = normalizeCacheArrays(cacheData);
+      result.selected_material_revisions = cache.selected_material_revisions ?? null;
       const blob = cache.vector_parse_clip_cache_blob;
       delete cache.vector_parse_clip_cache_blob;
       if (blob instanceof Uint8Array || blob instanceof ArrayBuffer) {
@@ -891,6 +904,7 @@ export async function workerBuildPreviewGlb(payload: GlbBuildPayload, context?: 
       error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError ||
       error instanceof KeyError || error instanceof EOFError
     ) {
+      if (resourceError(error, "preview_3d") !== null) throw error;
       throw new GlbPreviewCacheUnavailableError(GLB_CACHE_UNAVAILABLE_MESSAGE, { cause: error });
     }
     throw error;
@@ -917,6 +931,7 @@ export async function workerBuildPreviewGlb(payload: GlbBuildPayload, context?: 
       }
       fallbackReason = "empty_geometry";
     } catch (error) {
+      if (isAllocationError(error)) throw error;
       if (error instanceof AnalyticPreviewUnavailable) fallbackReason = error.message;
       else if (isGlbBuildError(error)) {
         log.debug("Analytic Vector GLB unavailable; using segmented fallback", {
@@ -1041,6 +1056,8 @@ export interface PrepareMaterialCatalogPayload {
   min_layers: number;
   max_layers: number;
   materials_dir: string | null;
+  /** The backing material when it is not one of `names`. */
+  independent?: string | null;
 }
 
 /**
@@ -1051,8 +1068,11 @@ export async function workerPrepareMaterialCatalog(
   payload: PrepareMaterialCatalogPayload, context?: TaskContext,
 ): Promise<boolean> {
   const { DynamicMaterialSolveConfig, prepareDynamicMaterialCatalog } = await import("../../core/material_dynamic_solver");
-  const { loadMultipleMaterials } = await import("../../core/material_lut_synthesis");
-  const materials = await loadMultipleMaterials(payload.names, { materialsDir: payload.materials_dir });
+  const { loadMultipleMaterials, materialOutputNames, withIndependentBacking } =
+    await import("../../core/material_lut_synthesis");
+  const materials = withIndependentBacking(await loadMultipleMaterials(
+    materialOutputNames(payload.names, payload.independent ?? null), { materialsDir: payload.materials_dir },
+  ), payload.independent);
   const catalog = await prepareDynamicMaterialCatalog(
     await loadOpenCV(), materials, payload.backing_index, payload.layer_height_mm, "white",
     new DynamicMaterialSolveConfig(payload.min_layers, payload.max_layers, 0.0), { context },

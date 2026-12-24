@@ -160,6 +160,17 @@ KEYCHAIN_CACHES = {
         "arrays": {"keychain_vector_body": array_spec(wkb)},
         "metadata": {"modeling_mode": "vector", "keychain_vector_mm_per_unit": 0.25, "pixel_scale": 0.1},
     },
+    # A vector body with a raster preview: the centre of the preview mask is the origin.
+    "vector_segmented": {
+        "arrays": {"keychain_vector_body": array_spec(wkb), "mask_solid": array_spec(np.roll(km, 4, axis=1))},
+        "metadata": {"modeling_mode": "vector", "keychain_vector_mm_per_unit": 0.25, "pixel_scale": 0.1,
+                     "glb_renderer": "segmented"},
+    },
+    "vector_not_smooth": {
+        "arrays": {"keychain_vector_body": array_spec(wkb), "mask_solid": array_spec(np.roll(km, 4, axis=1))},
+        "metadata": {"modeling_mode": "vector", "keychain_vector_mm_per_unit": 0.25, "pixel_scale": 0.1,
+                     "enable_smooth_vector_preview": False},
+    },
     "raster_missing_field": {
         "arrays": {"backing_mask": array_spec(backing)},
         "metadata": {"modeling_mode": "high-fidelity", "pixel_scale": 0.5},
@@ -174,6 +185,7 @@ PROFILES = [
     {"width": 4.0, "length": 8.0, "hole": 2.5, "angle": 0.0},
     {"width": 6.5, "length": 12.0, "hole": 3.0, "angle": 37.5},
     {"width": 2.0, "length": 4.0, "hole": 1.0, "angle": -180.0},
+    {"width": 4.0, "length": 8.0, "hole": 2.5, "angle": 0.0, "outline_width": 3.0},
 ]
 
 # ---------------------------------------------------------------- runs
@@ -199,6 +211,17 @@ for name, upload in HEIGHTMAP_FILES.items():
                 "heightmap_color_height_map": data["heightmap_color_height_map"],
             }
         heightmap_runs.append(run)
+
+# The base thickness of color_height_map follows the layer height of the session, then the one of the cache.
+layer_height_runs = []
+for cache_height, session_height in ((None, None), (0.12, None), (0.12, 0.2)):
+    metadata = {**HEIGHTMAP_CACHE["metadata"], **({"layer_height_mm": cache_height} if cache_height else {})}
+    sid = session_with({**HEIGHTMAP_CACHE, "metadata": metadata})
+    if session_height:
+        store.put(sid, "layer_height_mm", session_height)
+    r = client.post("/api/convert/upload-heightmap", data={"session_id": sid, "max_relief_height": "2.0"},
+                    files={"heightmap": HEIGHTMAP_FILES["gray_10x13"]})
+    layer_height_runs.append({"cache": cache_height, "session": session_height, **response(r)})
 
 errors = {}
 r = client.post("/api/convert/upload-heightmap", data={"session_id": "missing"},
@@ -227,6 +250,7 @@ save_json(OUT / "cases.json", {
     "heightmap_files": {name: {"filename": f, "content_type": c, "bytes": list(b)} for name, (f, b, c) in HEIGHTMAP_FILES.items()},
     "keychain_caches": KEYCHAIN_CACHES,
     "heightmap_runs": heightmap_runs,
+    "layer_height_runs": layer_height_runs,
     "keychain_runs": keychain_runs,
     "errors": errors,
 })

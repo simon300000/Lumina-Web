@@ -330,7 +330,7 @@ function surfaceCandidateToPublicDict(candidate: SurfaceCandidate): Record<strin
 
 /** Resolve and render optional model-surface preview config. Returns null when nothing was supplied. */
 export async function resolveSurfacePreviewConfig({
-  registry, modelFileId, selectionJson, footprintJson, placementJson, sourcePath, transformJson = null,
+  registry, modelFileId, selectionJson, footprintJson, placementJson, sourcePath, transformJson = null, signal,
 }: {
   registry: FileRegistry;
   modelFileId: string | null;
@@ -339,6 +339,8 @@ export async function resolveSurfacePreviewConfig({
   placementJson: string | null;
   sourcePath: string;
   transformJson?: string | null;
+  /** Cancels the pattern rendering with the request. */
+  signal?: AbortSignal;
 }): Promise<Record<string, unknown> | null> {
   const requiredSupplied = [modelFileId, selectionJson, footprintJson, placementJson];
   const supplied = [...requiredSupplied, transformJson];
@@ -364,7 +366,9 @@ export async function resolveSurfacePreviewConfig({
     footprint = canonicalSurfaceFootprint(modelFileId!, modelPath, selectionPayload);
     placement = surfacePlacementFromPayload(placementPayload);
     // In a compute Worker: the pool runs it again when svg-core cannot reserve its memory (WebKit).
-    rendered = await workerPool.submit("converter.surface_artwork", { sourcePath, footprint, placement });
+    rendered = await workerPool.submit(
+      "converter.surface_artwork", { sourcePath, footprint, placement }, { signal },
+    );
   } catch (error) {
     if (error instanceof ValueError || error instanceof KeyError || error instanceof PyTypeError ||
       error instanceof ModelSurfaceError) {

@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/preview.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/preview.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // All endpoints of preview.py. Differences:
 // - Publication is async (file writes); a request cancelled while it publishes waits for it and then rolls
 //   the session back, as the original does. Cancelling during the compute task deletes the inputs.
 // - Layer images are encoded in a compute task instead of a thread pool.
-// - The preview cache memory profile log, bind_session_id and the pickle cache path are not used.
-import { CoreError, MaterialArchiveUnavailableError } from "../../../core/errors";
-// Imports of /keychain-anchor and /upload-heightmap (legacysvg), kept apart to ease merges.
-import { KeychainPlacementError } from "../../../core/errors";
+// - The preview cache memory profile log, bind_session_id and the pickle cache path are not used. Colour-card
+//   previews have no artifact cache, so they are not available here.
+// - A preview with a workshop form is refused (see generation_params.ts).
+import { CoreError, CoreValidationError } from "../../../core/errors";
 import * as heightmapLoader from "../../../core/heightmap_loader";
 import { FileNotFoundError } from "../../../engine/errors";
 import { mean } from "../../../lib/np_reduce";
@@ -17,14 +17,16 @@ import { pyFloatValue, pyInt, pyRound } from "../../../lib/py_builtins";
 import { loadOpenCV } from "../../../wasm/opencv";
 import { HeightmapUploadResponse } from "../../schemas/responses";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
+import { materialOutputNames } from "../../../core/material_lut_synthesis";
 import { sanitize, stripTempPrefix } from "../../../core/naming";
 import type { NdArray } from "../../../core/ndarray";
+import { resolveLayerHeightMm } from "../../../core/print_layers";
 import { TaskCancelled } from "../../../core/task_cancellation";
 import { BedManager } from "../../../config/bed_manager";
 import { PrinterConfig } from "../../../config/printer_config";
 import { generateEmptyBedGlb } from "../../../core/pipeline/s11_glb_preview";
 import { inspectSvgLargeFormatSupport } from "../../../core/vector_large_format";
-import { EDITOR_PROJECT_MAX_BYTES, editorProjectPreviewParams } from "../../editor_project";
+import { editorProjectPreviewParams } from "../../editor_project";
 import { ImagePreprocessor } from "../../../core/image_preprocessor";
 import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
@@ -41,7 +43,9 @@ import { type Element, initElementTree, parse as parseElementTree } from "../../
 import { pyFloatFromString, pyRoundInt, pyStrip } from "../../../lib/py_builtins";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
 import { dynamicMaterialResultFromCache } from "../../dynamic_material_response";
-import { previewSessionExpired, toHttpException } from "../../errors";
+import {
+  editorProjectError, internalProcessingError, previewSessionExpired, resourceError, toHttpException,
+} from "../../errors";
 import { ensurePngTempfile } from "../../file_bridge";
 import type { FileRegistry } from "../../file_registry";
 import {
@@ -58,18 +62,19 @@ import {
 } from "../../schemas/converter";
 import { LutSourceSelection } from "../../schemas/lut";
 import { AutoDetectColorsResponse, CropResponse, PreviewResponse } from "../../schemas/responses";
-import type { SessionStore } from "../../session_store";
+import { type SessionStore, sessionAssetLock } from "../../session_store";
 import { getLogger } from "../../structured_logging";
 import { scheduleVisibleRegionCachePrewarm, visibleRegionInput } from "../../visible_region_cache";
 import type { PreviewWorkerParams, PreviewWorkerResult } from "../../workers/converter_workers";
-import { getGlbStatus, scheduleGlbBuild } from "./async_glb";
+import { getGlbStatus, glbStatusException, scheduleGlbBuild } from "./async_glb";
 import {
   EPHEMERAL_PREVIEW_TTL_SECONDS, LUT_SOURCE_SELECTION_INVALID_DETAIL, PREVIEW_CACHE_UNAVAILABLE_DETAIL,
   handleCoreError, imageToPngBytes,
   isNonFatalGlbError, isRouterHandledError, publicPipelineValidationDetail, recomputeGradientGroupsIntoSession,
-  requireSession, resolveMaterialBackingIndex, validateDynamicMaterialSettings, validateMaterialSource,
+  requireSession, resolveMaterialBacking, validateDynamicMaterialSettings, validateMaterialSource,
   validateSvgHoleCompensation, validateUniqueDynamicMaterialSelection,
 } from "./common";
+import { rejectWorkshopForm } from "./generation_params";
 import { resolveSurfacePreviewConfig } from "./model_surface";
 import { ConverterSourceValidationError, validateConverterSource } from "./source_validation";
 
@@ -77,7 +82,6 @@ export const router = new APIRouter();
 const log = getLogger("api.routers.converter.preview");
 
 const PREVIEW_GENERATION_FAILED_DETAIL = "Preview generation failed. Re-run preview and try again.";
-const CROP_FAILED_DETAIL = "Image crop failed. Please retry or choose a different image.";
 export const AUTO_DETECT_COLORS_FAILED_DETAIL = "颜色分析失败，请重新上传图片，或手动设置颜色数后继续。";
 export const LARGE_FORMAT_SVG_PREVIEW_CACHE_MAX_BYTES_ENV = "LUMINA_LARGE_FORMAT_SVG_PREVIEW_CACHE_MAX_BYTES";
 const LAYER_IMAGES_PREVIEW_CACHE_UNAVAILABLE_DETAIL =
@@ -304,13 +308,21 @@ async function estimatePreviewTargetDimensions(
   return [width, height];
 }
 
+/** `svg_vector_requires_raster_compositing`, in a compute task for a vector SVG. */
+async function svgRequiresRaster(imagePath: string, modelingMode: string): Promise<boolean> {
+  if (modelingMode !== "vector" || !imagePath.toLowerCase().endsWith(".svg")) return false;
+  return workerPool.submit("converter.svg_requires_raster", { imagePath, modelingMode });
+}
+
 async function enforcePreviewCacheSizeLimit(options: {
   imagePath: string; targetWidthMm: number; modelingMode: string; svgPixelsPerMm: number;
   colorLayers: number | null; materialLayerCount: number | null; materialDynamicLayerCountEnabled: boolean;
   materialMaxLayerCount: number; materialSource: string; selectedMaterialCount: number | null; maxBytes: number | null;
 }): Promise<void> {
   if (options.maxBytes === null) return;
-  const dimensions = await estimatePreviewTargetDimensions(options.imagePath, options);
+  const modelingMode = await svgRequiresRaster(options.imagePath, options.modelingMode)
+    ? "high-fidelity" : options.modelingMode;
+  const dimensions = await estimatePreviewTargetDimensions(options.imagePath, { ...options, modelingMode });
   if (dimensions === null) return;
   const [width, height] = dimensions;
   const layers = estimatePreviewLayers(options);
@@ -451,6 +463,7 @@ router.post("/prepare-material-catalog", {
     material_layer_height_mm: t.float().gt(0).finite(),
     material_backing_material_index: t.int().nullable().default(null),
     project_materials: t.file().nullable().default(null),
+    material_backing_material_dir_name: t.str().nullable().default(null),
   },
 }, async ({ form }) => {
   const names = parseSelectedMaterials(form.selected_materials);
@@ -458,8 +471,10 @@ router.post("/prepare-material-catalog", {
     throw new HTTPException(422, "Select materials and an ordered dynamic layer range.");
   }
   validateUniqueDynamicMaterialSelection(names);
-  const backing = resolveMaterialBackingIndex(names, form.material_backing_material_index);
-  const resources = await stageProjectResources(null, form.project_materials, names);
+  const [backing, independent] = resolveMaterialBacking(
+    names, form.material_backing_material_index, form.material_backing_material_dir_name,
+  );
+  const resources = await stageProjectResources(null, form.project_materials, materialOutputNames(names, independent));
   try {
     // No abort signal: upstream shields the job and waits for it when the request is cancelled, because the
     // worker may still be reading the staged material archive.
@@ -467,11 +482,12 @@ router.post("/prepare-material-catalog", {
       cached: await workerPool.submit("converter.prepare_material_catalog", {
         names, backing_index: backing, layer_height_mm: form.material_layer_height_mm,
         min_layers: form.material_min_layer_count, max_layers: form.material_max_layer_count,
-        materials_dir: resources ? resources.materials_dir : null,
+        materials_dir: resources ? resources.materials_dir : null, independent,
       }),
     };
   } catch (error) {
     if (error instanceof FileNotFoundError) throw new HTTPException(404, "Selected material archive was not found.");
+    if (error instanceof CoreValidationError) throw toHttpException(error, "material catalog inputs");
     if (error instanceof ValueError) throw new HTTPException(422, error.message);
     if (error instanceof CoreError || error instanceof OSError || error instanceof RuntimeError) {
       handleCoreError(error, "Material catalog preparation");
@@ -481,6 +497,17 @@ router.post("/prepare-material-catalog", {
     await discardProjectResources(resources);
   }
 });
+
+/** Parse the workshop form of a preview. Any form is refused, because this version cannot build it. */
+function rejectPreviewWorkshopForm(value: string | null): void {
+  if (value === null || !pyStrip(value)) return;
+  const plan = parseJson(value);
+  if (plan === undefined) throw new HTTPException(422, "Invalid workshop_form_plan JSON payload.");
+  if (plan === null || typeof plan !== "object" || Array.isArray(plan)) {
+    throw new HTTPException(422, "workshop_form_plan must be a JSON object.");
+  }
+  rejectWorkshopForm(plan as Record<string, unknown>);
+}
 
 /** Parse preview replay replacement regions from form JSON. */
 function parsePreviewReplacementRegions(value: string | null): Record<string, unknown>[] | null {
@@ -515,7 +542,7 @@ router.get("/bed-preview", { query: { bed_label: t.str().default(BedManager.DEFA
     if (isRouterHandledError(error)) handleCoreError(error, "Bed preview generation");
     throw error;
   }
-  if (glbPath === null) throw new HTTPException(500, "Failed to generate bed preview");
+  if (glbPath === null) throw internalProcessingError("bed_preview");
   let glbId: string;
   try {
     glbId = await fileRegistry.registerPath(crypto.randomUUID(), glbPath, undefined, {
@@ -626,7 +653,7 @@ router.post("/crop", {
         log.error("Crop result registration failed", {
           event: "converter_crop_registration_failed", error_type: error.name, error_message: error.message,
         });
-        throw withCause(new HTTPException(500, CROP_FAILED_DETAIL), error);
+        throw withCause(toHttpException(error, "crop"), error);
       }
       throw error;
     }
@@ -672,6 +699,8 @@ router.post("/preview", {
     svg_hole_max_width_mm: t.float().ge(0.0).finite().default(0.1),
     enable_outline: t.bool().default(false),
     outline_width: t.float().ge(0.5).le(10.0).default(2.0),
+    enable_inner_outline: t.bool().nullable().default(null),
+    inner_outline_width: t.float().ge(0.5).le(10.0).finite().default(2.0),
     svg_pixels_per_mm: t.float().ge(SVG_PIXELS_PER_MM_MIN).le(SVG_PIXELS_PER_MM_MAX).default(SVG_PIXELS_PER_MM_DEFAULT),
     hue_weight: t.float().default(0.0),
     chroma_gate: t.float().default(15.0),
@@ -689,6 +718,7 @@ router.post("/preview", {
     material_delta_e00_tolerance: t.float().default(0.5),
     material_layer_height_mm: t.float().nullable().default(null),
     material_grid_resolution: t.int().nullable().default(null),
+    material_backing_material_dir_name: optionalStr(),
     material_backing_material_index: t.int().nullable().default(null),
     large_format_enabled: t.bool().default(false),
     replacement_regions: optionalStr(),
@@ -697,6 +727,7 @@ router.post("/preview", {
     surface_footprint_json: optionalStr(),
     surface_placement_json: optionalStr(),
     surface_model_transform_json: optionalStr(),
+    workshop_form_plan: optionalStr(),
   },
   response: PreviewResponse,
 }, async ({ form, request }) => {
@@ -732,12 +763,16 @@ router.post("/preview", {
     throw error;
   }
   const parsedReplacementRegions = parsePreviewReplacementRegions(form.replacement_regions);
+  rejectPreviewWorkshopForm(form.workshop_form_plan);
 
   let selectedMats: string[] | null = null;
   let materialBackingIndex = 0;
+  let independentBacking: string | null = null;
   if (materialSource === "material_archive") {
     selectedMats = form.selected_materials !== null ? parseSelectedMaterials(form.selected_materials) : [];
-    materialBackingIndex = resolveMaterialBackingIndex(selectedMats, form.material_backing_material_index);
+    [materialBackingIndex, independentBacking] = resolveMaterialBacking(
+      selectedMats, form.material_backing_material_index, form.material_backing_material_dir_name,
+    );
     if (materialDynamicLayerCountEnabled) validateUniqueDynamicMaterialSelection(selectedMats);
   }
 
@@ -807,7 +842,9 @@ router.post("/preview", {
     ) {
       throw new HTTPException(422, "Project resources do not match the selected color source");
     }
-    projectResources = await stageProjectResources(form.project_lut, form.project_materials, selectedMats ?? []);
+    projectResources = await stageProjectResources(
+      form.project_lut, form.project_materials, materialOutputNames(selectedMats, independentBacking),
+    );
     if (projectResources?.lut_path) lutPath = projectResources.lut_path;
     const uploadStarted = performance.now();
     tempPath = await ensurePngTempfile(image);
@@ -835,6 +872,7 @@ router.post("/preview", {
       placementJson: form.surface_placement_json,
       sourcePath: tempPath,
       transformJson: form.surface_model_transform_json,
+      signal: request.signal,
     });
     if (surfaceConfig !== null) {
       surfaceOriginalImagePath = tempPath;
@@ -844,10 +882,11 @@ router.post("/preview", {
     if (form.project_editor !== null) {
       let editorParams: Record<string, number>;
       try {
-        const editorPayload = new Uint8Array(await form.project_editor.slice(0, EDITOR_PROJECT_MAX_BYTES + 1).arrayBuffer());
-        editorParams = await editorProjectPreviewParams(editorPayload, { imagePath: tempPath, modelingMode });
+        editorParams = await editorProjectPreviewParams(form.project_editor, {
+          imagePath: tempPath, modelingMode, requiresRasterCompositing: svgRequiresRaster,
+        });
       } catch (error) {
-        if (error instanceof ValueError) throw new HTTPException(422, error.message);
+        if (error instanceof ValueError) throw withCause(editorProjectError(error), error);
         throw error;
       }
       targetWidthMm = editorParams.target_width_mm!;
@@ -920,17 +959,20 @@ router.post("/preview", {
       svg_hole_max_area_mm2: form.svg_hole_max_area_mm2,
       svg_hole_max_width_mm: form.svg_hole_max_width_mm,
       materials_dir: projectResources ? projectResources.materials_dir : null,
+      material_backing_material_dir_name: independentBacking,
+      enable_inner_outline: form.enable_inner_outline,
+      inner_outline_width: form.inner_outline_width,
     };
     workerStarted = performance.now();
     result = await workerPool.submit("converter.preview", params, { signal: request.signal });
     workerMs = performance.now() - workerStarted;
     workerCompleted = true;
   } catch (error) {
-    if (error instanceof MaterialArchiveUnavailableError) throw toHttpException(error, "preview material selection");
+    if (error instanceof CoreValidationError) throw toHttpException(error, "preview inputs");
     if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
       handleCoreError(error, "preview generation");
     }
-    if (error instanceof BrokenProcessPool) throw withCause(new HTTPException(503, PREVIEW_GENERATION_FAILED_DETAIL), error);
+    if (error instanceof BrokenProcessPool) throw withCause(toHttpException(error, "preview"), error);
     if (isRouterHandledError(error)) {
       const publicDetail = publicPipelineValidationDetail(error, {
         sourceIsUserUpload: surfaceConfig === null,
@@ -953,7 +995,7 @@ router.post("/preview", {
         error_message: PREVIEW_GENERATION_FAILED_DETAIL,
         error,
       });
-      throw withCause(new HTTPException(500, PREVIEW_GENERATION_FAILED_DETAIL), error);
+      throw withCause(toHttpException(error, "preview"), error);
     }
     throw error;
   } finally {
@@ -964,6 +1006,8 @@ router.post("/preview", {
   }
 
   const sourceFilename = image.name;
+  // The prewarm reads the cache, so it starts only when the response can no longer be rolled back.
+  let prewarmCache: Record<string, any> | null = null;
 
   /** Adopt worker artifacts and assemble the response. */
   const publishPreviewResult = async (): Promise<Record<string, unknown>> => {
@@ -1008,7 +1052,7 @@ router.post("/preview", {
           });
         }
       }
-      if (workerPreviewPngPath === null) throw new HTTPException(500, PREVIEW_GENERATION_FAILED_DETAIL);
+      if (workerPreviewPngPath === null) throw internalProcessingError("preview");
 
       const loadStarted = performance.now();
       let cacheData: Record<string, any>;
@@ -1020,14 +1064,11 @@ router.post("/preview", {
         }
         cacheData = await hydratePreviewCache(workerCacheArtifactRef, { fields, mmapMode: "r" });
       } else {
-        if (workerCacheDataPath === null) throw new HTTPException(500, "Preview worker returned no cache data");
+        if (workerCacheDataPath === null) throw internalProcessingError("preview");
         throw new NotImplementedError("A preview cache without artifacts (pickle) is not used in Lumina-Web");
       }
       const loadMs = performance.now() - loadStarted;
 
-      await initImageCodec();
-      const previewImg = await openImageAsync(await readFileBytes(workerPreviewPngPath));
-      previewImg.load();
       const statusMsg = result.status_msg;
       delete cacheData.vector_parse_clip_cache_blob;
 
@@ -1077,11 +1118,6 @@ router.post("/preview", {
         }
       }
       store.put(sessionId, "preview_cache", cacheSessionValue);
-      scheduleVisibleRegionCachePrewarm(sessionId, store, cacheData as never, {
-        generation: 0,
-        build: (input, generation) =>
-          workerPool.submit("converter.visible_regions", { previewCache: visibleRegionInput(input), generation }),
-      });
       if (workerGradientGroups !== null && workerGradientRegionIdMap !== null) {
         store.put(sessionId, "gradient_groups", workerGradientGroups);
         store.put(sessionId, "gradient_region_id_map", workerGradientRegionIdMap);
@@ -1135,7 +1171,9 @@ router.post("/preview", {
       store.put(sessionId, "material_max_layer_count", materialMaxLayerCount);
       store.put(sessionId, "material_delta_e00_tolerance", materialDeltaE00Tolerance);
       if (materialSource === "material_archive") {
+        store.put(sessionId, "material_backing_material_dir_name", independentBacking);
         store.put(sessionId, "selected_materials", selectedMats ?? []);
+        store.put(sessionId, "selected_material_revisions", result.selected_material_revisions ?? []);
         store.put(sessionId, "material_layer_count", form.material_layer_count);
         store.put(sessionId, "material_layer_height_mm", form.material_layer_height_mm);
         store.put(sessionId, "material_grid_resolution", form.material_grid_resolution);
@@ -1153,8 +1191,7 @@ router.post("/preview", {
       if (workerCacheDataPath !== null) store.registerTempFile(sessionId, workerCacheDataPath);
       if (workerGradientRegionIdMapPath !== null) store.registerTempFile(sessionId, workerGradientRegionIdMapPath);
 
-      const previewBytes = await imageToPngBytes(previewImg);
-      const previewId = await registry.registerBytes(sessionId, previewBytes, "preview.png");
+      const previewId = await registry.registerPath(sessionId, workerPreviewPngPath, "preview.png");
       let previewRawUrl: string | null = null;
       if (workerRawPreviewPngPath && (await fileExists(workerRawPreviewPngPath))) {
         const rawId = await registry.registerPath(sessionId, workerRawPreviewPngPath, "preview_raw.png");
@@ -1219,6 +1256,7 @@ router.post("/preview", {
         message: statusMsg || "Preview generated",
         preview_url: `/api/files/${previewId}`,
         preview_glb_url: previewGlbUrl,
+        svg_hole_compensation_enabled: Boolean(cacheData.svg_hole_compensation_enabled ?? false),
         lut_match_mode: (lutMatchInfo || {}).match_mode ?? null,
         lut_match_info: lutMatchInfo,
         palette,
@@ -1228,6 +1266,7 @@ router.post("/preview", {
         performance_timing: performanceTiming,
         ...dynamicResult,
       };
+      prewarmCache = cacheData;
       publicationSucceeded = true;
       return response;
     } finally {
@@ -1248,6 +1287,11 @@ router.post("/preview", {
     await rollbackPreviewSessionAfterFailure({ sessionId: response.session_id as string, store, registry });
     throw new TaskCancelled();
   }
+  scheduleVisibleRegionCachePrewarm(response.session_id as string, store, prewarmCache as never, {
+    generation: 0,
+    build: (input, generation) =>
+      workerPool.submit("converter.visible_regions", { previewCache: visibleRegionInput(input), generation }),
+  });
   return response;
 });
 
@@ -1284,7 +1328,7 @@ function requirePreviewCacheForLayerImages(sessionData: Record<string, any>): [R
   const cache = sessionData.preview_cache ?? null;
   if (cache === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   if (typeof cache !== "object" || Array.isArray(cache) || cache instanceof Map) {
-    throw new HTTPException(400, "Invalid preview cache");
+    throw previewSessionExpired("Invalid preview cache");
   }
   if (isPreviewCacheArtifactRef(cache)) return [getPreviewCacheMetadata(cache), cache];
   return [cache, null];
@@ -1321,6 +1365,9 @@ const truthy = (value: unknown): boolean =>
   value instanceof Map ? value.size > 0 : Array.isArray(value) ? value.length > 0
     : value !== null && typeof value === "object" ? Object.keys(value).length > 0 : Boolean(value);
 
+const opticalLayerName = (index: number) => `Optical layer ${index + 1}`;
+
+/** One image for each optical layer, from the viewing face inward. */
 router.get("/layer-images/{session_id}", {}, async ({ path }) => {
   const sessionId = path.session_id;
   const store = sessionStore;
@@ -1328,7 +1375,7 @@ router.get("/layer-images/{session_id}", {}, async ({ path }) => {
   const sessionData = requireSession(store, sessionId);
   const [cache, cacheRef] = requirePreviewCacheForLayerImages(sessionData);
   const colorConf = cache.color_conf ?? null;
-  if (colorConf === null) throw new HTTPException(400, "Preview cache missing required data");
+  if (colorConf === null) throw previewSessionExpired("Preview cache missing required data");
   let previewColors = cache.preview_colors ?? null;
   let slots = cache.slot_names ?? null;
   if (previewColors === null || slots === null) {
@@ -1345,16 +1392,30 @@ router.get("/layer-images/{session_id}", {}, async ({ path }) => {
     Array.isArray(cachedEntry.layers)) {
     const layersOut: Record<string, unknown>[] = [];
     let valid = true;
+    let refreshed = false;
     for (const [idx, item] of (cachedEntry.layers as Record<string, unknown>[]).entries()) {
+      const name = opticalLayerName(idx);
+      const cachedId = typeof item.url === "string" ? item.url.split("/").at(-1)! : null;
+      const entry = cachedId ? await registry.getEntry(cachedId) : null;
+      if (entry !== null && entry.session_id === sessionId && (await registry.resolve(cachedId!)) !== null) {
+        layersOut.push({ layer_index: idx, name, url: item.url });
+        continue;
+      }
       const pngPath = item.path;
       if (typeof pngPath !== "string" || !(await fileExists(pngPath))) {
         valid = false;
         break;
       }
       const fileId = await registry.registerPath(sessionId, pngPath, `layer_${idx}.png`, { purpose: "layer_image" });
-      layersOut.push({ layer_index: idx, name: item.name ?? `Layer ${idx}`, url: `/api/files/${fileId}` });
+      const url = `/api/files/${fileId}`;
+      if (item.url !== url) {
+        item.url = url;
+        refreshed = true;
+      }
+      layersOut.push({ layer_index: idx, name, url });
     }
     if (valid && layersOut.length) {
+      if (refreshed) store.put(sessionId, "layer_images_cache", cachedEntry);
       log.debug("layer-images cache hit", { event: "converter_layer_images_cache_hit", n_layers: layersOut.length });
       return { session_id: sessionId, layers: layersOut };
     }
@@ -1378,31 +1439,41 @@ router.get("/layer-images/{session_id}", {}, async ({ path }) => {
     });
   } catch (error) {
     if (cacheRef !== null && isCacheLoadError(error)) {
+      const resource = resourceError(error, "layer_images");
+      if (resource !== null) throw withCause(resource, error);
       throw previewSessionExpired(LAYER_IMAGES_PREVIEW_CACHE_UNAVAILABLE_DETAIL);
     }
     throw error;
   }
-  if (built.missing) throw new HTTPException(400, "Preview cache missing required data");
+  if (built.missing) throw previewSessionExpired("Preview cache missing required data");
   const layers: Record<string, unknown>[] = [];
   const cachedLayers: Record<string, unknown>[] = [];
+  // The registry owns the PNG files, so the end of the session does not delete a file that is still registered.
   for (const [layerIdx, pngPath] of built.paths.entries()) {
-    store.registerTempFile(sessionId, pngPath);
-    const slotName = layerIdx < slotNames.length ? slotNames[layerIdx] : `Layer ${layerIdx}`;
-    const fileId = await registry.registerPath(sessionId, pngPath, `layer_${layerIdx}.png`, { purpose: "layer_image" });
-    layers.push({ layer_index: layerIdx, name: slotName, url: `/api/files/${fileId}` });
-    cachedLayers.push({ name: slotName, path: pngPath });
+    let fileId: string;
+    try {
+      fileId = await registry.registerPath(sessionId, pngPath, `layer_${layerIdx}.png`, { purpose: "layer_image" });
+    } catch (error) {
+      await cleanupPreSessionTempPaths(...built.paths.slice(layerIdx));
+      throw error;
+    }
+    const url = `/api/files/${fileId}`;
+    layers.push({ layer_index: layerIdx, name: opticalLayerName(layerIdx), url });
+    cachedLayers.push({ url, path: pngPath });
   }
   store.put(sessionId, "layer_images_cache", { key: cacheKey, layers: cachedLayers });
   log.debug("layer-images cache miss", { event: "converter_layer_images_cache_miss", n_layers: built.paths.length });
   return { session_id: sessionId, layers };
 });
 
-router.get("/glb-status/{session_id}", {}, ({ path }) => {
+router.get("/glb-status/{session_id}", {}, async ({ path }) => {
   const sessionId = path.session_id;
-  const sessionData = requireSession(sessionStore, sessionId);
-  const cache = sessionData.preview_cache ?? null;
-  const isCache = cache !== null && typeof cache === "object" && !Array.isArray(cache) && !(cache instanceof Map);
-  const snapshot = getGlbStatus(isCache ? cache : {});
+  const [cache, snapshot] = await sessionAssetLock(sessionId).run(async () => {
+    const stored = requireSession(sessionStore, sessionId).preview_cache ?? null;
+    const isCache = stored !== null && typeof stored === "object" && !Array.isArray(stored) && !(stored instanceof Map);
+    return [stored, await getGlbStatus(isCache ? stored : {}, sessionId, fileRegistry)] as const;
+  });
+  if (snapshot.status === "error") throw glbStatusException(cache, snapshot.job_token);
   const cacheState = isPreviewCacheArtifactRef(cache) ? (cache.metadata ?? {}) : cache;
   return {
     session_id: sessionId,
@@ -1433,6 +1504,10 @@ router.post("/keychain-anchor", { body: KeychainAnchorRequest, response: Keychai
     if (!("keychain_vector_mm_per_unit" in metadata)) throw new KeyError("keychain_vector_mm_per_unit");
     vectorMmPerUnit = pyFloatValue(metadata.keychain_vector_mm_per_unit);
   }
+  const glbRenderer = metadata.glb_renderer ?? null;
+  const useRasterPreviewCenter = isVector && (
+    glbRenderer === "segmented" || (glbRenderer === null && metadata.enable_smooth_vector_preview === false)
+  );
   try {
     const [x, y] = await workerPool.submit("converter.keychain_anchor", {
       path,
@@ -1441,18 +1516,21 @@ router.post("/keychain-anchor", { body: KeychainAnchorRequest, response: Keychai
       vectorMmPerUnit,
       profile: { width: body.width, length: body.length, hole: body.hole, angle: body.angle },
       preset: body.preset,
+      previewMaskPath: useRasterPreviewCenter ? getPreviewCacheFieldPath(cache, "mask_solid") : null,
+      useRasterPreviewCenter,
+      outlineWidth: body.outline_width,
     });
     return { x, y };
   } catch (error) {
     if (error instanceof FileNotFoundError) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
-    if (error instanceof KeychainPlacementError) throw toHttpException(error, "Keychain attachment");
+    if (error instanceof CoreValidationError) throw toHttpException(error, "Keychain attachment");
     throw error;
   }
 });
 
 router.post("/vector-preview-renderer", {
   body: VectorPreviewRendererRequest, response: VectorPreviewRendererResponse,
-}, ({ body }) => {
+}, async ({ body }) => {
   const store = sessionStore;
   const sessionData = requireSession(store, body.session_id);
   const cache = sessionData.preview_cache ?? null;
@@ -1474,12 +1552,13 @@ router.post("/vector-preview-renderer", {
     requested_renderer: requested,
     job_token: jobToken,
   });
-  const latest = store.get(body.session_id);
-  const latestCache = latest ? latest.preview_cache ?? null : null;
-  if (latestCache !== null && typeof latestCache === "object" && !Array.isArray(latestCache)) {
-    const snapshot = getGlbStatus(latestCache);
-    if (snapshot.job_token === jobToken) return { session_id: body.session_id, ...snapshot };
-  }
+  const snapshot = await sessionAssetLock(body.session_id).run(() => {
+    const latestCache = store.get(body.session_id)?.preview_cache ?? null;
+    return latestCache !== null && typeof latestCache === "object" && !Array.isArray(latestCache)
+      ? getGlbStatus(latestCache, body.session_id, fileRegistry) : null;
+  });
+  if (snapshot !== null && snapshot.job_token === jobToken) return { session_id: body.session_id, ...snapshot };
+  // A later edit may have superseded this job before the acknowledgement.
   return { session_id: body.session_id, job_token: jobToken, requested_renderer: requested };
 });
 
@@ -1512,7 +1591,7 @@ router.post("/upload-heightmap", {
 
   // 6. Resize to the target size, 7. average height per palette colour.
   const grayscaleResized = heightmapLoader.resizeToTarget(await loadOpenCV(), grayscale, targetW, targetH);
-  const baseThickness = PrinterConfig.LAYER_HEIGHT;
+  const baseThickness = resolveLayerHeightMm({ ...cache, ...sessionData });
   const maskSolid = (cache.mask_solid ?? null) as NdArray | null;
   const heightMatrix = heightmapLoader.mapGrayscaleToHeight(grayscaleResized.data, maxReliefHeight, baseThickness);
   const colorHeightMap: Record<string, number> = {};
