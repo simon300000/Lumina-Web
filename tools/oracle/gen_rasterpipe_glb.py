@@ -3,15 +3,15 @@
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_glb.py
 
-Runs upstream ec3df716 with synthetic input. Writes tests/fixtures/rasterpipe/glb/:
+Runs upstream e31d78c8 with synthetic input. Writes tests/fixtures/rasterpipe/glb/:
   helpers.json  pixel scale, downsampling, contours and the merge of rare colours
   kernels.json  the same masks with three settings:
     v1        LUMINA_GLB_KERNEL=v1
-    fallback  no setting, and rasterio cannot be imported, as in a standard installation
-    default   no setting in this environment, which has rasterio; only to show what it uses
+    fallback  no setting, and lumina_kernels cannot be imported
+    default   no setting: the v2 kernel (lumina_kernels.trace_mask and manifold3d)
                 For each: the requested kernel, the kernel that was used, all warnings and the meshes.
   arrays.npz    inputs and meshes of both files
-The import failure only exists in this process: no import finder finds rasterio, so Python itself raises
+The import failure only exists in this process: no import finder finds lumina_kernels, so Python itself raises
 the error that it raises when the package is not installed.
 """
 from __future__ import annotations
@@ -26,6 +26,9 @@ from oracle_common import FIXTURES, array_digest, deterministic, save_json, save
 
 deterministic()
 
+# Loaded before sys.modules is replaced below: manifold3d can be loaded only once.
+import lumina_kernels  # noqa: E402, F401
+import manifold3d  # noqa: E402, F401
 from core.pipeline import s11_glb_preview as glb
 
 OUT = FIXTURES / "rasterpipe" / "glb"
@@ -91,14 +94,14 @@ def helpers() -> dict[str, Any]:
     return {"pixel_scale": scales, "downsample_factor": factors, "contours": contours, "merge": merges}
 
 
-class WithoutRasterio:
-    """An import finder that hides rasterio from another finder."""
+class WithoutKernels:
+    """An import finder that hides lumina_kernels from another finder."""
 
     def __init__(self, finder: Any) -> None:
         self.finder = finder
 
     def find_spec(self, name: str, path: Any = None, target: Any = None) -> Any:
-        return None if name.split(".")[0] == "rasterio" else self.finder.find_spec(name, path, target)
+        return None if name.split(".")[0] == "lumina_kernels" else self.finder.find_spec(name, path, target)
 
 
 def kernels() -> list[dict[str, Any]]:
@@ -111,6 +114,11 @@ def kernels() -> list[dict[str, Any]]:
         "two parts": (x < 3) | (x > 9),
         "empty": x < 0,
     }
+    # Many regions with holes, some of which touch at corners: the order of regions, rings and points matters to Manifold.
+    noise = np.random.default_rng(1225)
+    masks["noise 0.45"] = noise.random((70, 90)) < 0.45
+    masks["noise 0.7"] = noise.random((70, 90)) < 0.7
+    masks["checkerboard"] = np.indices((20, 21)).sum(axis=0) % 2 == 0
     rgba = np.array([10, 20, 30, 255], dtype=np.uint8)
     results = []
     for setting in ("v1", "fallback", "default"):
@@ -131,8 +139,8 @@ def kernels() -> list[dict[str, Any]]:
 
         modules, finders = dict(sys.modules), list(sys.meta_path)
         if setting == "fallback":
-            modules = {k: v for k, v in modules.items() if k.split(".")[0] != "rasterio"}
-            finders = [WithoutRasterio(finder) for finder in finders]
+            modules = {k: v for k, v in modules.items() if k.split(".")[0] != "lumina_kernels"}
+            finders = [WithoutKernels(finder) for finder in finders]
         environment = {k: v for k, v in os.environ.items() if k != "LUMINA_GLB_KERNEL"}
         if setting == "v1":
             environment["LUMINA_GLB_KERNEL"] = "v1"
@@ -142,12 +150,12 @@ def kernels() -> list[dict[str, Any]]:
              mock.patch.object(glb, "_build_color_extruded_mesh_shapely_v1",
                                record("shapely_v1", glb._build_color_extruded_mesh_shapely_v1)), \
              mock.patch.object(glb, "_build_color_extruded_mesh_v2",
-                               record("rasterio_manifold3d", glb._build_color_extruded_mesh_v2)), \
+                               record("native_v2", glb._build_color_extruded_mesh_v2)), \
              mock.patch.object(glb._log, "warning", warning):
             requested = glb._resolve_kernel_choice()
             for name, mask in masks.items():
                 used.clear()
-                mesh = glb._build_color_extruded_mesh(mask, 12, 5, rgba)
+                mesh = glb._build_color_extruded_mesh(mask, len(mask), 5, rgba)
                 meshes.append({
                     "name": name, "mask": ref(mask), "used": list(used),
                     "mesh": None if mesh is None else {
@@ -163,9 +171,9 @@ def kernels() -> list[dict[str, Any]]:
 def main() -> None:
     save_json(OUT / "helpers.json", helpers())
     results = kernels()
-    save_json(OUT / "kernels.json", {"height": 12, "total_layers": 5, "rgba": [10, 20, 30, 255], "runs": results})
+    save_json(OUT / "kernels.json", {"total_layers": 5, "rgba": [10, 20, 30, 255], "runs": results})
     save_npz(OUT / "arrays.npz", **arrays)
-    write_manifest(OUT, source="Upstream ec3df716 results for synthetic input (formulas and a fixed seed)",
+    write_manifest(OUT, source="Upstream e31d78c8 results for synthetic input (formulas and a fixed seed)",
                    license="AGPL-3.0-only")
     for run in results:
         print(run["setting"], "requested:", run["requested"], "v2 import:", run["v2_import_ok"],

@@ -1,15 +1,15 @@
 {
  "generator": "gen_rasterpipe_glb_archive.py",
- "source": "Upstream ec3df716 results for P03 archive results and synthetic input",
+ "source": "Upstream e31d78c8 results for P03 archive results and synthetic input",
  "license": "AGPL-3.0-only",
  "files": {
   "arrays.npz": {
-   "bytes": 578898,
-   "sha256": "9c87528c8a457845492cda2b8685e6550559a4c15505d8c733bb148516086f77"
+   "bytes": 360434,
+   "sha256": "378033cce617477cd18fbb8c964a6e5bc94d61e8c3b9e79ad0f4bf7537294143"
   },
   "cases.json": {
-   "bytes": 139473,
-   "sha256": "b5e0150608641cf580f364f4954e3e63f44af99f1ea52e4c5ee906dcec54c9a5"
+   "bytes": 116023,
+   "sha256": "94807daa9bc8b8afeef5516030c9769695aa500440a4d95dbda9ab3fc404b142"
   }
  }
 }

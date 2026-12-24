@@ -1,5 +1,4 @@
 {
- "height": 12,
  "total_layers": 5,
  "rgba": [
   10,
@@ -154,12 +153,90 @@
       "shapely_v1"
      ],
      "mesh": null
+    },
+    {
+     "name": "noise 0.45",
+     "mask": {
+      "array": "c5856b4b89c4044e",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "6208f927d434b02c",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "77700bf6aaa0a490",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "0a5fc0d3428dc305",
+       "dtype": "|u1"
+      },
+      "volume": 14145.0,
+      "watertight": false
+     }
+    },
+    {
+     "name": "noise 0.7",
+     "mask": {
+      "array": "1989ca936929fb73",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "217165395cc9b85d",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "3dbb747d63405796",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "fbb185a7ef490876",
+       "dtype": "|u1"
+      },
+      "volume": 22025.0,
+      "watertight": false
+     }
+    },
+    {
+     "name": "checkerboard",
+     "mask": {
+      "array": "4bdbca11afca5e85",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "d72e80f3ca27ed1b",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "a5d460caed574444",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "1e091180ff12b596",
+       "dtype": "|u1"
+      },
+      "volume": 1050.0,
+      "watertight": true
+     }
     }
    ]
   },
   {
    "setting": "fallback",
-   "requested": "rasterio_manifold3d",
+   "requested": "native_v2",
    "v2_import_ok": false,
    "warnings": [
     {
@@ -167,14 +244,14 @@
      "extra": {
       "event": "glb_kernel_v2_unavailable",
       "error_type": "ModuleNotFoundError",
-      "error_message": "No module named 'rasterio'"
+      "error_message": "No module named 'lumina_kernels'"
      }
     },
     {
      "message": "LUMINA_GLB_KERNEL=v2 requested but unavailable, using shapely_v1",
      "extra": {
       "event": "glb_kernel_v2_requested_unavailable",
-      "import_error": "ModuleNotFoundError: No module named 'rasterio'",
+      "import_error": "ModuleNotFoundError: No module named 'lumina_kernels'",
       "error_type": "ImportError",
       "fallback_kernel": "shapely_v1"
      }
@@ -321,12 +398,90 @@
       "shapely_v1"
      ],
      "mesh": null
+    },
+    {
+     "name": "noise 0.45",
+     "mask": {
+      "array": "c5856b4b89c4044e",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "6208f927d434b02c",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "77700bf6aaa0a490",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "0a5fc0d3428dc305",
+       "dtype": "|u1"
+      },
+      "volume": 14145.0,
+      "watertight": false
+     }
+    },
+    {
+     "name": "noise 0.7",
+     "mask": {
+      "array": "1989ca936929fb73",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "217165395cc9b85d",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "3dbb747d63405796",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "fbb185a7ef490876",
+       "dtype": "|u1"
+      },
+      "volume": 22025.0,
+      "watertight": false
+     }
+    },
+    {
+     "name": "checkerboard",
+     "mask": {
+      "array": "4bdbca11afca5e85",
+      "dtype": "|b1"
+     },
+     "used": [
+      "shapely_v1"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "d72e80f3ca27ed1b",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "a5d460caed574444",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "1e091180ff12b596",
+       "dtype": "|u1"
+      },
+      "volume": 1050.0,
+      "watertight": true
+     }
     }
    ]
   },
   {
    "setting": "default",
-   "requested": "rasterio_manifold3d",
+   "requested": "native_v2",
    "v2_import_ok": true,
    "warnings": [],
    "meshes": [
@@ -337,7 +492,7 @@
       "dtype": "|b1"
      },
      "used": [
-      "rasterio_manifold3d"
+      "native_v2"
      ],
      "mesh": {
       "vertices": {
@@ -363,7 +518,7 @@
       "dtype": "|b1"
      },
      "used": [
-      "rasterio_manifold3d"
+      "native_v2"
      ],
      "mesh": {
       "vertices": {
@@ -389,7 +544,7 @@
       "dtype": "|b1"
      },
      "used": [
-      "rasterio_manifold3d"
+      "native_v2"
      ],
      "mesh": {
       "vertices": {
@@ -415,7 +570,7 @@
       "dtype": "|b1"
      },
      "used": [
-      "rasterio_manifold3d"
+      "native_v2"
      ],
      "mesh": {
       "vertices": {
@@ -441,7 +596,7 @@
       "dtype": "|b1"
      },
      "used": [
-      "rasterio_manifold3d"
+      "native_v2"
      ],
      "mesh": {
       "vertices": {
@@ -467,9 +622,87 @@
       "dtype": "|b1"
      },
      "used": [
-      "rasterio_manifold3d"
+      "native_v2"
      ],
      "mesh": null
+    },
+    {
+     "name": "noise 0.45",
+     "mask": {
+      "array": "c5856b4b89c4044e",
+      "dtype": "|b1"
+     },
+     "used": [
+      "native_v2"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "5e26355ec7ef22e0",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "9c3967a116caa215",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "cb3ae82192ce13c7",
+       "dtype": "|u1"
+      },
+      "volume": 14145.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "noise 0.7",
+     "mask": {
+      "array": "1989ca936929fb73",
+      "dtype": "|b1"
+     },
+     "used": [
+      "native_v2"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "c5944179689587bf",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "861adef559b86701",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "17f6b13c897ce82e",
+       "dtype": "|u1"
+      },
+      "volume": 22025.0,
+      "watertight": true
+     }
+    },
+    {
+     "name": "checkerboard",
+     "mask": {
+      "array": "4bdbca11afca5e85",
+      "dtype": "|b1"
+     },
+     "used": [
+      "native_v2"
+     ],
+     "mesh": {
+      "vertices": {
+       "array": "c3f67db6f071b2ad",
+       "dtype": "<f8"
+      },
+      "faces": {
+       "array": "0b424d0999a5486d",
+       "dtype": "<i8"
+      },
+      "face_colors": {
+       "array": "1e091180ff12b596",
+       "dtype": "|u1"
+      },
+      "volume": 1050.0,
+      "watertight": true
+     }
     }
    ]
   }

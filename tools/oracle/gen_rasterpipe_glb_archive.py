@@ -3,8 +3,8 @@
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_glb_archive.py
 
-Runs upstream ec3df716 generate_segmented_glb as a standard installation without rasterio does (the Shapely v1
-kernel; the set-up is the one of gen_rasterpipe_glb_scene.py). The preview caches are made of P03 results of
+Runs upstream e31d78c8 generate_segmented_glb with the default (v2) mesh kernel, set up as in
+gen_rasterpipe_glb_scene.py. The preview caches are made of P03 results of
 tests/fixtures/rasterpipe/archive (written by gen_rasterpipe_archive.py; read only here) and of synthetic arrays,
 with several forms of preview colours. The export records the scene and the bytes of trimesh's export with the
 same arguments. Writes tests/fixtures/rasterpipe/glb_archive/{cases.json,arrays.npz}; the comparison rules are in
@@ -15,7 +15,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import sys
 from typing import Any
 from unittest import mock
 
@@ -94,11 +93,6 @@ def describe_cache(cache: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> None:
-    glb._V2_IMPORT_OK = glb._V2_IMPORT_ERROR = None
-    glb._V2_REQUESTED_UNAVAILABLE_LOGGED = False
-    glb._get_v2_mesh_kernel_modules.cache_clear()
-    modules = {k: v for k, v in sys.modules.items() if k.split(".")[0] != "rasterio"}
-    finders = [base.WithoutRasterio(finder) for finder in sys.meta_path]
     environment = {k: v for k, v in os.environ.items() if k != "LUMINA_GLB_KERNEL"}
 
     warnings: list[dict[str, Any]] = []
@@ -118,7 +112,6 @@ def main() -> None:
 
     cases = []
     with mock.patch.dict(os.environ, environment, clear=True), \
-         mock.patch.dict(sys.modules, modules, clear=True), mock.patch.object(sys, "meta_path", finders), \
          mock.patch.object(trimesh.Scene, "export", export), mock.patch.object(glb._log, "warning", warning):
         for name, cache in caches():
             warnings.clear()
@@ -151,7 +144,7 @@ def main() -> None:
             raise RuntimeError(f"local path in the reference: {bad}")
     save_npz(OUT / "arrays.npz", **base.arrays)
     save_json(OUT / "cases.json", {"cases": cases})
-    write_manifest(OUT, source="Upstream ec3df716 results for P03 archive results and synthetic input",
+    write_manifest(OUT, source="Upstream e31d78c8 results for P03 archive results and synthetic input",
                    license="AGPL-3.0-only")
     for case in cases:
         print(case["name"], "exported:", case["exported"], "geometry:",

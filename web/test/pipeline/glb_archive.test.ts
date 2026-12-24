@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// The material-archive branch of generate_segmented_glb (s11_glb_preview.ts) against upstream ec3df716, as a
-// standard installation without rasterio runs it (the Shapely v1 kernel).
+// The material-archive branch of generate_segmented_glb (s11_glb_preview.ts) against upstream e31d78c8 with
+// its default (v2) mesh kernel.
 //
 // Rules, fixed before the Web results were seen, as in glb_scene.test.ts (level E, no tolerance): the warnings
 // with their fields in order, whether a GLB is exported, color_contours (order of colours, contours, points and
 // coordinates), the geometry names and their order, node names, vertices (float64 bytes), faces, metadata
 // (height_segments, material_segments), the visual (PBR material name and base colour, or face colours), and every
-// byte of the GLB. The kernel warnings come once per process, in the first case.
+// byte of the GLB.
 // Inputs: P03 results of tests/fixtures/rasterpipe/archive and synthetic arrays (a reduced case), with preview
 // colours as int keys (str keys after JSON, the same lookups), str keys, slot names and color_conf.
 // Reference data: tools/oracle/gen_rasterpipe_glb_archive.py (macOS arm64). It must not be changed to make a test
@@ -23,6 +23,7 @@ import { loadNpz } from "../../src/lib/npy.ts";
 import { type PBRMaterial, TextureVisuals } from "../../src/lib/trimesh.ts";
 import { initEarcut } from "../../src/wasm/earcut.ts";
 import { initGeos } from "../../src/wasm/geos.ts";
+import { initManifold } from "../../src/wasm/manifold.ts";
 import { loadOpenCV } from "../../src/wasm/opencv.ts";
 
 const root = new URL("../../../tests/fixtures/rasterpipe/glb_archive/", import.meta.url);
@@ -36,7 +37,7 @@ const isRef = (value: any) => value !== null && typeof value === "object" && typ
 
 let warnings: Record<string, unknown>[] = [];
 beforeAll(async () => {
-  await Promise.all([initGeos(), initEarcut()]);
+  await Promise.all([initGeos(), initEarcut(), initManifold()]);
   setLogSink((text: string, level: LogLevel) => {
     const { timestamp, level: _, module, event, ...fields } = JSON.parse(text);
     if (level === "WARNING" && module === "lumina.core.pipeline.s11_glb_preview") {
