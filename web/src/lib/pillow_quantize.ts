@@ -35,44 +35,73 @@ interface Histogram {
   /** One byte per channel, without the removed bits, in the order of the hash table. */
   channels: [Uint8Array, Uint8Array, Uint8Array];
   counts: Float64Array;
-  /** Position in `channels` + 1, by `r << 16 | g << 8 | b` without the removed bits. */
-  index: Int32Array;
+  /** Position in `channels`, by `r << 16 | g << 8 | b` without the removed bits. */
+  index: ColorTable;
+}
+
+/** Numbers of at most `MAX_HASH_ENTRIES` + 1 colours. */
+class ColorTable {
+  static readonly #BITS = 18;
+  readonly #keys = new Int32Array(1 << ColorTable.#BITS).fill(-1);
+  readonly #values = new Int32Array(1 << ColorTable.#BITS);
+
+  #slot(color: number): number {
+    let slot = Math.imul(color, 0x9e3779b1) >>> (32 - ColorTable.#BITS);
+    while (this.#keys[slot] !== color && this.#keys[slot] !== -1) slot = (slot + 1) & (this.#keys.length - 1);
+    return slot;
+  }
+
+  /** -1 if it is not there. */
+  get(color: number): number {
+    const slot = this.#slot(color);
+    return this.#keys[slot] === color ? this.#values[slot]! : -1;
+  }
+
+  set(color: number, value: number): void {
+    const slot = this.#slot(color);
+    this.#keys[slot] = color;
+    this.#values[slot] = value;
+  }
+
+  clear(): void {
+    this.#keys.fill(-1);
+  }
 }
 
 const shifted = (color: number, scale: number): number =>
   (((color >> 16) >> scale) << 16) | ((((color >> 8) & 255) >> scale) << 8) | ((color & 255) >> scale);
 
 function buildHistogram(data: Uint8Array): Histogram {
-  const index = new Int32Array(1 << 24);
+  const index = new ColorTable();
   let colors: number[] = [];
   let counts: number[] = [];
   let scale = 0;
   let length = MIN_LENGTH;
   for (let at = 0; at < data.length; at += 3) {
     const key = shifted((data[at]! << 16) | (data[at + 1]! << 8) | data[at + 2]!, scale);
-    const found = index[key]!;
-    if (found > 0) {
-      counts[found - 1]! += 1;
+    const found = index.get(key);
+    if (found >= 0) {
+      counts[found]! += 1;
       continue;
     }
+    index.set(key, colors.length);
     colors.push(key);
     counts.push(1);
-    index[key] = colors.length;
     length = resizedLength(length, colors.length);
     while (colors.length > MAX_HASH_ENTRIES) {
       scale += 1;
-      for (const color of colors) index[color] = 0;
+      index.clear();
       const [oldColors, oldCounts] = [colors, counts];
       colors = [];
       counts = [];
       oldColors.forEach((old, entry) => {
         const color = shifted(old, 1);
-        const merged = index[color]!;
-        if (merged > 0) counts[merged - 1]! += oldCounts[entry]!;
+        const merged = index.get(color);
+        if (merged >= 0) counts[merged]! += oldCounts[entry]!;
         else {
+          index.set(color, colors.length);
           colors.push(color);
           counts.push(oldCounts[entry]!);
-          index[color] = colors.length;
         }
       });
     }
@@ -81,7 +110,7 @@ function buildHistogram(data: Uint8Array): Histogram {
   const hashes = colors.map((color) => pixelHash(color >> 16, (color >> 8) & 255, color & 255));
   const order = colors.map((_, entry) => entry)
     .sort((a, b) => (hashes[a]! % length) - (hashes[b]! % length) || hashes[a]! - hashes[b]!);
-  order.forEach((entry, position) => { index[colors[entry]!] = position + 1; });
+  order.forEach((entry, position) => { index.set(colors[entry]!, position); });
   return {
     scale,
     channels: [16, 8, 0].map((shift) => Uint8Array.from(order, (entry) => (colors[entry]! >> shift) & 255)) as
@@ -227,7 +256,7 @@ export function quantize({ data, channels: bands }: ImageArray, colors: number):
   const counts = new Float64Array(size);
   for (let pixel = 0, at = 0; pixel < pixels; pixel++, at += 3) {
     const color = (data[at]! << 16) | (data[at + 1]! << 8) | data[at + 2]!;
-    const box = boxOf[index[shifted(color, scale)]! - 1]!;
+    const box = boxOf[index.get(shifted(color, scale))]!;
     codes[pixel] = box;
     counts[box]! += 1;
     for (let c = 0; c < 3; c++) sums[box * 3 + c]! += data[at + c]!;
@@ -243,11 +272,14 @@ export function quantize({ data, channels: bands }: ImageArray, colors: number):
   }
   const nearest = Array.from({ length: size }, (_, i) => Uint8Array.from({ length: size }, (_unused, j) => j)
     .sort((a, b) => distances[i * size + a]! - distances[i * size + b]! || a - b));
-  index.fill(0);
+  // The last colour with each of these hashes, and its entry.
+  const seen = new Int32Array(1 << 16).fill(-1);
+  const answers = new Uint8Array(seen.length);
   for (let pixel = 0, at = 0; pixel < pixels; pixel++, at += 3) {
     const [r, g, b] = [data[at]!, data[at + 1]!, data[at + 2]!];
     const color = (r << 16) | (g << 8) | b;
-    if (index[color] === 0) {
+    const slot = Math.imul(color, 0x9e3779b1) >>> 16;
+    if (seen[slot] !== color) {
       const distance = (entry: number): number =>
         (palette[entry * 3]! - r) ** 2 + (palette[entry * 3 + 1]! - g) ** 2 + (palette[entry * 3 + 2]! - b) ** 2;
       const box = codes[pixel]!;
@@ -259,9 +291,10 @@ export function quantize({ data, channels: bands }: ImageArray, colors: number):
         const value = distance(entry);
         if (value < bestDistance) [best, bestDistance] = [entry, value];
       }
-      index[color] = best + 1;
+      seen[slot] = color;
+      answers[slot] = best;
     }
-    codes[pixel] = index[color]! - 1;
+    codes[pixel] = answers[slot]!;
   }
   return { codes, palette };
 }
