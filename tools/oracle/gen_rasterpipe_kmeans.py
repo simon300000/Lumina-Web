@@ -57,7 +57,7 @@ def main() -> None:
         })
         print(results[-1])
     save_json(OUT / "types.json", {"luts": results})
-    write_manifest(OUT, source="Upstream ec3df716 types for the synthetic LUTs in ../../common",
+    write_manifest(OUT, source="Upstream e31d78c8 types for the synthetic LUTs in ../../common",
                    license="AGPL-3.0-only")
 
 

@@ -3,7 +3,7 @@
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_quantize.py
 
-Runs upstream ec3df716. Images are formulas, which quantize.test.ts repeats; see picture(). Only the
+Runs upstream e31d78c8. Images are formulas, which quantize.test.ts repeats; see picture(). Only the
 SHA-256 of each result is stored. Writes tests/fixtures/rasterpipe/quantize/cases.json.
 """
 from __future__ import annotations
@@ -129,7 +129,7 @@ def main() -> None:
         lut_mask_error = str(error)
     save_json(OUT / "cases.json", {"cases": cases, "mask_errors": errors, "lut_mask_error": lut_mask_error,
                                    "constrained": constrained})
-    write_manifest(OUT, source="Upstream ec3df716 results for synthetic images (formulas)", license="AGPL-3.0-only")
+    write_manifest(OUT, source="Upstream e31d78c8 results for synthetic images (formulas)", license="AGPL-3.0-only")
     print(len(cases), "cases")
 
 

@@ -3,7 +3,7 @@
 
     tools/oracle/run.sh python tools/oracle/gen_rasterpipe_names.py
 
-Runs upstream ec3df716 with synthetic names, a fixed local time and a fixed UUID. Writes
+Runs upstream e31d78c8 with synthetic names, a fixed local time and a fixed UUID. Writes
 tests/fixtures/rasterpipe/names/cases.json: one entry per call.
 """
 from __future__ import annotations
@@ -78,7 +78,7 @@ def main() -> None:
             call(preview_sizing, "preview_dimensions", width, height, max_edge=limit)
 
     save_json(OUT / "cases.json", {"time": list(TIME), "uuid": UUID, "cases": cases})
-    write_manifest(OUT, source="Upstream ec3df716 results for synthetic input", license="AGPL-3.0-only")
+    write_manifest(OUT, source="Upstream e31d78c8 results for synthetic input", license="AGPL-3.0-only")
     print(len(cases), "cases,", (OUT / "cases.json").stat().st_size, "bytes")
 
 

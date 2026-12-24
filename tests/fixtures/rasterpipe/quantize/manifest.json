@@ -1,6 +1,6 @@
 {
  "generator": "gen_rasterpipe_quantize.py",
- "source": "Upstream ec3df716 results for synthetic images (formulas)",
+ "source": "Upstream e31d78c8 results for synthetic images (formulas)",
  "license": "AGPL-3.0-only",
  "files": {
   "cases.json": {
