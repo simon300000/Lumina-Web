@@ -45,6 +45,15 @@ export const PATCHES: Record<string, [from: string, to: string][]> = {
     ["；右上角这个菜单里的“反馈问题”可以把问题发给开发者。", "。"],
     [" and link to the online docs, and Report a bug in this menu at the top right sends problems to the developers.",
       " and link to the online docs."],
+    // Also the title of the About window.
+    [`desktop_menu_about: { zh: "关于 Lumina Studio", en: "About Lumina Studio" }`,
+      `desktop_menu_about: { zh: "关于 Lumina Web", en: "About Lumina Web" }`],
+  ],
+  "i18n/domains/settingsTools.ts": [
+    [`zh: "欢迎使用 Lumina Studio"`, `zh: "欢迎使用 Lumina Web"`],
+    [`en: "Welcome to Lumina Studio"`, `en: "Welcome to Lumina Web"`],
+    ["Lumina Studio 可以把一张普通图片", "Lumina Web 可以把一张普通图片"],
+    ["Lumina Studio turns an ordinary picture", "Lumina Web turns an ordinary picture"],
   ],
 };
 
