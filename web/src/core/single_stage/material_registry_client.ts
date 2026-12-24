@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/single_stage/material_registry_client.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/single_stage/material_registry_client.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // A browser cannot set environment variables, so the selected source is always a static catalog. The
@@ -599,7 +599,7 @@ export async function refreshMaterialSyncFromRegistry(
     return materialSync.changeMaterialLibrary(targetRoot, async (tree) => {
       if (!(await isUnchanged(tree))) return null;
       const result = await prepared.install(tree, targetRoot, {
-        selectedDisplay: get(entry, "display"),
+        selectedDisplay: materialSync.resolveSyncDisplay(get(entry, "display"), get(entry, "calibration_provenance")),
         selectedChannel: get(entry, "channel") as string | null,
       });
       return result.imported_materials;
