@@ -9,24 +9,53 @@
 //             morphologyEx, getStructuringElement, threshold, Canny, copyMakeBorder, rotate, split,
 //             merge, addWeighted, bitwise_or, all drawing functions, warpPerspective and imdecode;
 //             also contourArea, approxPolyDP and the bytes of imencode.
-//   N levels  same shape and type, and for every value |web - cv2| <= absolute + relative * |cv2|:
+//   N levels  same shape and type, and |web - cv2| <= LIMITS[level](cv2) for every value.
+//
+// The first N limits (commit 6350cea3, kept below as FIRST_LIMITS) were written before the first
+// comparison. LIMITS was written later, AFTER all results had been seen (no stored array differed;
+// OPENCV_REPORT did not yet list differences of single numbers within their limits), to follow tests/fixtures/tolerances.json; it was committed before its first run. Each limit may
+// only be stricter than before: rgb32f, matrix, length, box and kmeans changed. If one value is NaN
+// or infinite, the other must be the same (two NaNs are equal). The reference data did not change.
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import type { ImageArray, NumberArray } from '../../src/lib/types.ts';
 import { Cv2Error, loadOpenCV } from '../../src/wasm/opencv.ts';
 import { fixtureJson, fixtureNpz } from '../lib/fixtures.ts';
 
-const TOLERANCE: Record<string, { absolute: number; relative: number }> = {
-  gray32f: { absolute: 1e-6, relative: 0 }, // values in 0..1
-  lab32f: { absolute: 1e-4, relative: 0 }, // L in 0..100, a and b in about -128..127
-  rgb32f: { absolute: 5e-6, relative: 0 }, // values in 0..1
-  blur32f: { absolute: 1e-6, relative: 0 }, // values in 0..1
-  matrix: { absolute: 0, relative: 1e-10 }, // getPerspectiveTransform, float64
-  length: { absolute: 0, relative: 1e-12 }, // arcLength, float64
-  box: { absolute: 1e-3, relative: 0 }, // minAreaRect and boxPoints: pixels and degrees
+/** The largest allowed difference for a finite reference value. */
+const LIMITS: Record<string, (reference: number) => number> = {
+  E: () => 0,
+  gray32f: () => 1e-6, // values in 0..1
+  lab32f: () => 1e-4, // L in 0..100, a and b in about -128..127
+  rgb32f: () => 1e-6, // values in 0..1
+  blur32f: () => 1e-6, // values in 0..1
+  matrix: () => 0, // getPerspectiveTransform, float64 + - * / only
+  length: () => 0, // arcLength, only + - * sqrt
+  box: (e) => Math.min(1e-3, Math.max(1e-6, 1e-6 * Math.abs(e))), // minAreaRect and boxPoints, float32
   // kmeans: labels and the uint8 palette (what upstream uses) must be identical; see also below.
-  kmeans: { absolute: 1e-3, relative: 1e-6 }, // centers (0..255) and compactness
+  kmeansCenters: (e) => Math.min(1, Math.max(1e-3, 1e-6 * Math.abs(e))),
+  kmeansCompactness: (e) => Math.min(Math.max(1e-3, 1e-6 * Math.abs(e)), 1e-3 * Math.abs(e)),
 };
+
+/** Limits of commit 6350cea3: absolute + relative * |cv2|. Only used to check that none was raised. */
+const FIRST_LIMITS: Record<string, [absolute: number, relative: number]> = {
+  E: [0, 0],
+  gray32f: [1e-6, 0],
+  lab32f: [1e-4, 0],
+  rgb32f: [5e-6, 0],
+  blur32f: [1e-6, 0],
+  matrix: [0, 1e-10],
+  length: [0, 1e-12],
+  box: [1e-3, 0],
+  kmeansCenters: [1e-3, 1e-6],
+  kmeansCompactness: [1e-3, 1e-6],
+};
+
+function near(actual: number, reference: number, limit: (reference: number) => number): boolean {
+  if (actual === reference || Object.is(actual, reference)) return true;
+  if (!Number.isFinite(actual) || !Number.isFinite(reference)) return false;
+  return Math.abs(actual - reference) <= limit(reference);
+}
 
 interface Case {
   fn: string;
@@ -125,11 +154,14 @@ const TYPES: Record<string, string> = {
 
 /** Differences between one result and its reference; null when they meet the level. */
 function compare(actual: any, expected: any, level: string): string | null {
-  const tolerance = TOLERANCE[level] ?? { absolute: 0, relative: 0 };
-  const near = (a: number, e: number) =>
-    Object.is(a, e) || a === e || Math.abs(a - e) <= tolerance.absolute + tolerance.relative * Math.abs(e);
-  if (expected === null || typeof expected !== 'object') {
-    const same = typeof expected === 'number' && typeof actual === 'number' ? near(actual, expected) : actual === expected;
+  const single = expected === null || typeof expected !== 'object';
+  const name = level === 'kmeans' ? (single ? 'kmeansCompactness' : 'kmeansCenters') : level;
+  const limit = LIMITS[name];
+  if (!limit) throw new Error(`Unknown level ${level}`);
+  if (single) {
+    const same =
+      typeof expected === 'number' && typeof actual === 'number' ? near(actual, expected, limit) : actual === expected;
+    if (same && actual !== expected && process.env.OPENCV_REPORT) report.push(`${level} ${actual} != ${expected}`);
     return same ? null : `${JSON.stringify(actual)} != ${JSON.stringify(expected)}`;
   }
   const data: NumberArray = ArrayBuffer.isView(actual) ? (actual as NumberArray) : actual?.data;
@@ -155,11 +187,9 @@ function compare(actual: any, expected: any, level: string): string | null {
     count++;
     sum += Math.abs(a - e);
     max = Math.max(max, Math.abs(a - e));
-    if (!near(a, e)) outside = true;
-  }
-  if (level === 'kmeans' && type === 'Float32Array') {
+    if (!near(a, e, limit)) outside = true;
     // numpy's centers.astype(np.uint8)
-    for (let i = 0; i < data.length; i++) if (Math.trunc(data[i]!) !== Math.trunc(reference.data[i])) outside = true;
+    if (level === 'kmeans' && type === 'Float32Array' && Math.trunc(a) !== Math.trunc(e)) outside = true;
   }
   if (level === 'kmeans' && type === 'Int32Array' && count) outside = true;
   const text = `${count}/${data.length} differ, max ${max}, mean ${sum / data.length}`;
@@ -192,6 +222,41 @@ for (const fn of new Set(cases.map((c) => c.fn))) {
     }, 300_000);
   });
 }
+
+describe('limits', () => {
+  const FINITE = [0, 5e-324, 1e-9, 1e-3, 0.5, 1, 255, 999, 1000, 1001, 1e6, 1e9, 1e300].flatMap((v) => [v, -v]);
+
+  it('are never larger than the first ones', () => {
+    expect(Object.keys(LIMITS).sort()).toEqual(Object.keys(FIRST_LIMITS).sort());
+    for (const [level, limit] of Object.entries(LIMITS)) {
+      const [absolute, relative] = FIRST_LIMITS[level]!;
+      for (const e of FINITE) expect(limit(e), `${level} ${e}`).toBeLessThanOrEqual(absolute + relative * Math.abs(e));
+    }
+  });
+
+  it('keep the box and k-means caps', () => {
+    expect([0, 1, 100, 2000, 1e6].map((e) => LIMITS.box!(e))).toEqual([1e-6, 1e-6, 1e-6 * 100, 1e-3, 1e-3]);
+    expect(LIMITS.kmeansCompactness!(0)).toBe(0);
+    for (const e of FINITE) {
+      expect(LIMITS.kmeansCompactness!(e)).toBeLessThanOrEqual(1e-3 * Math.abs(e));
+      expect(LIMITS.kmeansCenters!(e)).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('only accept NaN and infinite values that are the same on both sides', () => {
+    const special = [NaN, Infinity, -Infinity];
+    for (const [level, limit] of Object.entries(LIMITS)) {
+      for (const a of special) {
+        for (const b of special) expect(near(a, b, limit), `${level} ${a} ${b}`).toBe(Object.is(a, b));
+        for (const finite of FINITE) {
+          expect(near(a, finite, limit), `${level} ${a} ${finite}`).toBe(false);
+          expect(near(finite, a, limit), `${level} ${finite} ${a}`).toBe(false);
+        }
+      }
+      expect(near(-0, 0, limit)).toBe(true);
+    }
+  });
+});
 
 describe('wrapper', () => {
   const picture = () => stored('picture') as ImageArray;

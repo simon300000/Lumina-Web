@@ -40,6 +40,13 @@ class FakeWorker {
     this.onerror!({ preventDefault: () => undefined });
   }
 
+  /** A WASM module could not reserve its memory, as svg-core reports it. */
+  reservation(): void {
+    const cause = { registered: "WasmMemoryReservationError", name: "WasmMemoryReservationError", message: "Out of memory", fields: {} };
+    const error = { registered: "MemoryError", name: "MemoryError", message: "Out of memory", fields: {}, cause };
+    this.onmessage!({ data: { type: "error", error, wasmBytes: 0 } });
+  }
+
   /** A thread of a WASM module failed. */
   thread(): void {
     this.onmessage!({ data: { type: "crashed" } });
@@ -221,5 +228,62 @@ describe("Worker pool", () => {
     started[1].finish();
     started[2].finish();
     await Promise.all([second, third]);
+  });
+
+  it("runs a task once more on a new Worker if a WASM module could not reserve its memory", async () => {
+    const { started, submit } = createPool();
+    const first = submit();
+    const second = submit();
+    started[1].finish();
+    await expect(second).resolves.toBe("done");
+    // started[1] is idle and holds memory. It is stopped, and the task runs again in a new Worker.
+    started[0].reservation();
+    await settled();
+    expect([started[0].isTerminated, started[1].isTerminated, started.length]).toEqual([true, true, 3]);
+    started[2].finish();
+    await expect(first).resolves.toBe("done");
+
+    // Only once.
+    const third = submit();
+    started[3].reservation();
+    await settled();
+    started[4].reservation();
+    await expect(third).rejects.toMatchObject({ name: "MemoryError" });
+  });
+
+  it("drops what the first run registered when a task runs again", async () => {
+    const { started, submit } = createPool(1000);
+    const first = submit();
+    const other = submit();
+    const { memory } = started[0];
+    memory.reserve(600);
+    started[0].reservation();
+    await settled();
+    expect([started[2].memory.registeredBytes, started[2].memory.availableBytes]).toEqual([0, 1000]);
+    // A late change by the stopped Worker does not reach the new run.
+    memory.reserve(-600);
+    expect(started[2].memory.registeredBytes).toBe(0);
+    started[1].finish();
+    started[2].finish();
+    await expect(Promise.all([first, other])).resolves.toEqual(["done", "done"]);
+  });
+
+  it("does not run a task again after a shutdown or a cancellation", async () => {
+    const { started, submit, pool } = createPool();
+    const controller = new AbortController();
+    const cancelled = submit(undefined, controller.signal);
+    started[0].reservation();
+    controller.abort();
+    await expect(cancelled).rejects.toBeInstanceOf(TaskCancelled);
+    await settled();
+    expect([started.length, pool.outstandingTasks]).toEqual([1, 0]);
+
+    const stopped = submit();
+    const failed = expect(stopped).rejects.toMatchObject({ name: "MemoryError" });
+    pool.shutdown();
+    started[1].reservation();
+    await settled();
+    expect([started.length, pool.outstandingTasks, started[1].isTerminated]).toEqual([2, 0, true]);
+    await failed;
   });
 });

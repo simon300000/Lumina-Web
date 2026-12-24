@@ -9,11 +9,16 @@ import {
   deserializeError, IndexError, LookupError, OverflowError, PyTypeError, serializeError, UnicodeDecodeError,
   UnicodeEncodeError, UnicodeError, ValueError, type SerializedError,
 } from "../../../web/src/engine/errors.ts";
+import {
+  BufferFull, ExtraData, FormatError, OutOfData, StackError, UnpackException,
+} from "../../../web/src/lib/msgpack.ts";
 
 // To check more classes, import and add them here. Their module must be loaded in the page to register them.
 const classes: Record<string, abstract new (...args: never[]) => Error> = {
   ValueError, UnicodeError, UnicodeDecodeError, UnicodeEncodeError, OverflowError, TypeError: PyTypeError,
   LookupError, IndexError,
+  "msgpack.UnpackException": UnpackException, "msgpack.BufferFull": BufferFull, "msgpack.OutOfData": OutOfData,
+  "msgpack.FormatError": FormatError, "msgpack.StackError": StackError, "msgpack.ExtraData": ExtraData,
 };
 
 const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
