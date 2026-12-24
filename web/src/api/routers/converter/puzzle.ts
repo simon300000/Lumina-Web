@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/puzzle.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/puzzle.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Converter puzzle routes: POST /puzzle-layout-preview and POST /generate-puzzle with their helpers.
@@ -15,21 +15,30 @@
 // - The session keeps the cached layout and mask geometry with their GEOS geometries as WKB, because session
 //   snapshots are deep copies that cannot copy geometry objects.
 // - A cancelled request waits for its running batch, then stops with TaskCancelled, as Python re-raises
-//   CancelledError after waiting.
+//   CancelledError after waiting. (Upstream also withdraws the pieces that have not started.)
+// - Upstream keeps a link of the session's wire map in the work directory; here it is locked against deletion.
 import { getSourceKind } from "../../../config/lut_metadata";
+import { getPrinterProfile } from "../../../config/printers";
+import { CloisonneSolidError } from "../../../core/errors";
 import { packLutSource, unpackLutSource } from "../../../core/projects/dependencies";
 import { TempDirectory } from "../../../core/projects/temp_directory";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
 import { rasterizeBoundaryGeometry } from "../../../core/mesh_generators";
 import { nativeFileExists, readNativeFile } from "../../../core/native_reference";
 import { type NdArray, isNdArray } from "../../../core/ndarray";
+import { outlinePixels, outlineWidths } from "../../../core/outline_geometry";
+import { packRgb24 } from "../../../core/pipeline/processing_ops/color_histogram";
+import { loadLut } from "../../../core/pipeline/processing_ops/lut_loader";
 import { REQUIRED_PREVIEW_ANALYSIS_REUSE } from "../../../core/preview_analysis_cache";
+import { resolveLayerHeightMm } from "../../../core/print_layers";
 import {
   type BoundaryPayload, type PuzzleLayout, type PuzzleLayoutConfig, type PuzzleMask, type PuzzlePiece,
-  buildPuzzleLayout, exportPieceBoundaryGeometry, puzzleLayoutConfig, rasterizePieceMask, renderAssemblyOverview,
-  renderPuzzleOverlay, resolvePuzzleMaskGeometry,
+  buildPuzzleLayout, exportPieceBoundaryGeometry, puzzleFrameMask, puzzleLayoutConfig, puzzlePiecePixelScale,
+  puzzleSourceOutline, rasterizePieceMask, renderAssemblyOverview, renderPuzzleOverlay, resolvePuzzleMaskGeometry,
+  resolvePuzzlePieceRasterGrid,
 } from "../../../core/puzzle";
 import { type PuzzlePiece3MFSource, assemblePuzzle3mf } from "../../../core/puzzle_3mf";
+import type { FrameCrop, FrameSchedule } from "../../../core/raster_frame";
 import { saveRecipeOverrideMasks } from "../../../core/recipe_override_masks";
 import { TaskCancelled } from "../../../core/task_cancellation";
 import { BrokenProcessPool } from "../../../engine/compute_client";
@@ -49,21 +58,23 @@ import { Image } from "../../../lib/pillow_image";
 import { initImageCodec } from "../../../lib/pillow_open";
 import { encodePng } from "../../../lib/pillow_png";
 import { resizeNearest } from "../../../lib/pillow_resize";
-import { pyBool, pyFloatValue, pyRound, pyRoundInt, pyStr } from "../../../lib/py_builtins";
+import { pyBool, pyFloatValue, pyRound, pyStr } from "../../../lib/py_builtins";
 import { pyFloat, pyJsonDumps } from "../../../lib/python_json";
 import type { ImageArray, NumberArray } from "../../../lib/types";
-import { readWipeTowerPlacementWarnings } from "../../../utils/bambu_3mf_writer";
+import { readExportWarnings } from "../../../utils/bambu_3mf_writer";
 import { selectMetadataTarget } from "../../../utils/fatcat_metadata";
 import { type MaterialSlot, MergedWriteError } from "../../../utils/merged_bambu_3mf_writer";
+import { MAX_NATIVE_PLATES, puzzlePlateLimitError } from "../../../utils/puzzle_plates";
 import { type Geometry, Polygon, fromWkb, initGeos, toWkb } from "../../../wasm/geos";
+import { loadOpenCV } from "../../../wasm/opencv";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
-import { previewSessionExpired, toHttpException } from "../../errors";
+import { internalProcessingError, previewSessionExpired, toHttpException } from "../../errors";
 import { validateExportDeviceSelection } from "../../export_device_validation";
 import type { FileRegistry } from "../../file_registry";
 import {
   type PreviewCacheRef, deepCopy, getPreviewCacheMetadata, hydratePreviewCache, isPreviewCacheArtifactRef,
 } from "../../preview_cache_artifacts";
-import { revisionBytes } from "../../project_export";
+import { embedProjectRevision, revisionBytes } from "../../project_export";
 import { type RecipeOverride, resolveRecipeOverrides } from "../../recipe_override_resolution";
 import {
   type ConvertGenerateRequest, ModelingMode, PuzzleGenerateRequest, PuzzleLayoutPreviewRequest,
@@ -77,16 +88,18 @@ import { batchExtractSlotsFrom3mf } from "../../workers/converter_workers_extra"
 import {
   BATCH_DOWNLOAD_TTL_SECONDS, LUT_DATA_UNAVAILABLE_DETAIL, PREVIEW_CACHE_INVALID_DETAIL,
   PREVIEW_CACHE_UNAVAILABLE_DETAIL, RECIPE_OVERRIDE_APPLIED_MASKS_KEY, SOURCE_IMAGE_UNAVAILABLE_DETAIL,
-  handleCoreError, isRouterHandledError, requireSession, resolveMaterialBackingIndex,
+  applySvgPreviewRasterMode, handleCoreError, isRouterHandledError, requireSession, resolveMaterialBackingIndex,
   resolveSessionDynamicMaterialSettings, validateMaterialArchiveReliefMinimumHeight,
   validateUniqueDynamicMaterialSelection,
 } from "./common";
 import { requireMaterialSelection } from "./export_materials";
 import {
-  EXPORT_INPUT_ERRORS, assertEditorSnapshotCurrent, captureGenerationSnapshot, previewAnalysisParamsMatch,
-  resolveEffectiveCachedLayerSettings, serializeRecipeOverrideForWorker,
+  EXPORT_INPUT_ERRORS, assertEditorSnapshotCurrent, canReusePreviewAnalysis, captureGenerationSnapshot,
+  previewAnalysisParamsMatch, resolveEffectiveCachedLayerSettings, serializeRecipeOverrideForWorker,
 } from "./generate";
-import { buildCommonGenerationParams } from "./generation_params";
+import { buildCommonGenerationParams, validateTiledWireSource } from "./generation_params";
+import { tiledFrameSchedule } from "./relief";
+import { pinSessionWireMap } from "./wire_map_assets";
 
 export const router = new APIRouter();
 const log = getLogger("api.routers.converter.puzzle");
@@ -94,17 +107,14 @@ const log = getLogger("api.routers.converter.puzzle");
 type Cache = Record<string, any>;
 type BBox = readonly [number, number, number, number];
 
-const PUZZLE_WORKER_PIXELS_PER_MM = 10.0;
 const PUZZLE_TOTAL_CUT_CLEARANCE_MM = 0.1;
 const PUZZLE_BOUNDARY_INSET_MM = PUZZLE_TOTAL_CUT_CLEARANCE_MM / 2.0;
+const isExportInputError = (error: unknown) => EXPORT_INPUT_ERRORS.some((cls) => error instanceof cls);
 /** config.MIN_PRINTABLE_ALPHA */
 const MIN_PRINTABLE_ALPHA = 10;
 const PUZZLE_ASSEMBLY_FAILED_DETAIL =
   "Puzzle 3MF assembly failed. The generated pieces could not be " +
   "combined into a downloadable file. Try generating the puzzle again.";
-const PUZZLE_PIECE_GENERATION_FAILED_DETAIL =
-  "Puzzle generation failed for one or more pieces. Re-run preview and " +
-  "try generating the puzzle again.";
 const MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL =
   "Material puzzle preview analysis is incomplete or inconsistent. " +
   "Re-run preview before generating puzzle pieces.";
@@ -117,6 +127,10 @@ interface PuzzlePieceWorkerAssets {
   matchedRgb: NdArray;
   boundaryPayload: BoundaryPayload;
   hasPrintableCells: boolean;
+  /** The size of a worker cell in mm. */
+  pixelScale: number;
+  /** The cells inside the boundary (0 or 1); null when the piece has nothing to print. */
+  boundaryCells: Uint8Array | null;
   maskSolid: NdArray | null;
   quantizedImage: NdArray | null;
   materialMatrix: NdArray | null;
@@ -447,6 +461,36 @@ async function resolveLayout(
   return [layout, layoutCacheKey];
 }
 
+/**
+ * `_check_opaque_puzzle_plate_limit`: refuse a puzzle of an opaque image early when its pieces cannot fit on one
+ * plate and are more than the plates of a project.
+ */
+function checkOpaquePuzzlePlateLimit(
+  layout: PuzzleLayout, sourceRgba: NdArray, printer: string, pixelScale: number,
+): void {
+  if (layout.actualPieceCount <= MAX_NATIVE_PLATES) return;
+  for (let i = 3; i < sourceRgba.data.length; i += 4) if (sourceRgba.data[i] !== 255) return;
+  const bed = getPrinterProfile(printer);
+  const sx = layout.totalWidthMm / layout.widthPx;
+  const sy = layout.totalHeightMm / layout.heightPx;
+  // Keep only opaque interiors past the cutter clearance and a pixel diagonal on both grids. Their sum is a lower
+  // bound on occupied area.
+  const inset = (PUZZLE_BOUNDARY_INSET_MM + Math.SQRT2 * pixelScale) / Math.min(sx, sy) + Math.SQRT2;
+  let area = 0.0;
+  for (const piece of layout.pieces) {
+    const [x0, y0, x1, y1] = piece.bboxMm;
+    // The exact final footprint can report an oversized individual piece.
+    if (x1 - x0 > bed.bedWidth || y1 - y0 > bed.bedDepth) return;
+    const interior = new Polygon(piece.polygonPx, piece.holesPx).buffer(-inset);
+    // This piece might be skipped during printable-cell extraction.
+    if (interior.isEmpty) return;
+    area += interior.area * sx * sy;
+  }
+  if (area > bed.bedWidth * bed.bedDepth) {
+    throw toHttpException(puzzlePlateLimitError(layout.actualPieceCount), "puzzle layout");
+  }
+}
+
 /** `_crop_piece_arrays`: preserve the source alpha and clear artwork outside the piece. */
 function cropPieceArrays(sourceRgba: NdArray, matchedRgb: NdArray, bboxPx: BBox, localMask: ImageArray): [NdArray, NdArray] {
   const rgba = cropArray(sourceRgba, bboxPx);
@@ -457,38 +501,23 @@ function cropPieceArrays(sourceRgba: NdArray, matchedRgb: NdArray, bboxPx: BBox,
   return [rgba, colors];
 }
 
-/** `_resolve_piece_worker_raster_size`: the exact raster size the worker rebuilds for one piece. */
-function resolvePieceWorkerRasterSize(piece: PuzzlePiece): [number, number] {
-  const widthMm = Math.max(0.0, piece.bboxMm[2] - piece.bboxMm[0]);
-  const heightMm = Math.max(0.0, piece.bboxMm[3] - piece.bboxMm[1]);
-  // Mirror the worker's rounded 10 px/mm rebuild rule.
-  const targetW = Math.max(1, pyRoundIntValue(widthMm * PUZZLE_WORKER_PIXELS_PER_MM));
-  const targetH = Math.max(1, pyRoundIntValue(heightMm * PUZZLE_WORKER_PIXELS_PER_MM));
-  return [targetW, targetH];
-}
-
-/** `int(round(value))` (round half to even). */
-function pyRoundIntValue(value: number): number {
-  return pyRoundInt(value);
-}
-
 /** `_prepare_piece_worker_assets`: raster and boundary assets aligned to the worker grid. */
 function preparePieceWorkerAssets(
   sourceRgba: NdArray,
   matchedRgb: NdArray,
   piece: PuzzlePiece,
   {
-    modelingMode = ModelingMode.HIGH_FIDELITY as string, backingMask = null, maskSolid = null, quantizedImage = null,
-    materialMatrix = null,
+    modelingMode, materialSource, backingMask = null, maskSolid = null, quantizedImage = null, materialMatrix = null,
   }: {
-    modelingMode?: string; backingMask?: NdArray | null; maskSolid?: NdArray | null; quantizedImage?: NdArray | null;
-    materialMatrix?: NdArray | null;
-  } = {},
+    modelingMode: string; materialSource: string; backingMask?: NdArray | null; maskSolid?: NdArray | null;
+    quantizedImage?: NdArray | null; materialMatrix?: NdArray | null;
+  },
 ): PuzzlePieceWorkerAssets {
   const [bboxPx, localMask] = rasterizePieceMask(piece);
   let [pieceRgba, pieceMatched] = cropPieceArrays(sourceRgba, matchedRgb, bboxPx, localMask);
   const inside = (i: number) => localMask.data[i] !== 0;
-  const targetSize = resolvePieceWorkerRasterSize(piece);
+  const [targetW, targetH, pixelScale] = resolvePuzzlePieceRasterGrid(piece, modelingMode, materialSource);
+  const targetSize: [number, number] = [targetW, targetH];
   const analysisAssets = [maskSolid, quantizedImage, materialMatrix];
   const given = analysisAssets.filter((asset) => asset !== null).length;
   if (given !== 0 && given !== analysisAssets.length) {
@@ -524,13 +553,16 @@ function preparePieceWorkerAssets(
     const base = pieceMask !== null ? pieceMask.data[i] !== 0 : pieceRgba.data[i * 4 + 3]! >= MIN_PRINTABLE_ALPHA;
     footprint[i] = base || (pieceBacking !== null && pieceBacking.data[i] !== 0) ? 1 : 0;
   }
-  const [boundaryPayload, hasPrintableCells] = resolvePieceWorkerBoundary(piece, targetSize, footprint, modelingMode);
+  const [boundaryPayload, hasPrintableCells, boundaryCells] = resolvePieceWorkerBoundary(
+    piece, targetSize, footprint, modelingMode, pixelScale);
   return {
     bboxPx,
     rgba: pieceRgba,
     matchedRgb: resizePieceArrayNearest(pieceMatched, targetSize),
     boundaryPayload,
     hasPrintableCells,
+    pixelScale,
+    boundaryCells,
     backingMask: pieceBacking,
     maskSolid: pieceMask,
     quantizedImage: pieceQuantized !== null ? resizePieceArrayNearest(pieceQuantized, targetSize) : null,
@@ -538,26 +570,99 @@ function preparePieceWorkerAssets(
   };
 }
 
+/** The recipes of a LUT by packed RGB colour, for `lutPieceAnalysis`. */
+interface LutAnalysis {
+  matrix: NdArray;
+  /** Packed RGB → row of `recipes`. */
+  rows: Map<number, number>;
+  recipes: { shape: readonly number[]; data: ArrayLike<number | bigint> };
+}
+
+/** `_lut_piece_analysis`: reuse a crop only if every printable pixel maps to its cached recipe. */
+function lutPieceAnalysis(assets: PuzzlePieceWorkerAssets, { matrix, rows, recipes }: LutAnalysis): [NdArray, NdArray] | null {
+  const [height, width] = assets.rgba.shape as [number, number];
+  const solid = new Uint8Array(height * width);
+  for (let i = 0; i < solid.length; i += 1) solid[i] = assets.rgba.data[i * 4 + 3]! >= MIN_PRINTABLE_ALPHA ? 1 : 0;
+  const stacks = resizePieceArrayNearest(cropArray(matrix, assets.bboxPx), [width, height]);
+  fillWhere(stacks, (i) => !solid[i], -1);
+  const layers = stacks.shape[2]!;
+  if (recipes.shape[1] !== layers) return null;
+  const pixels = packRgb24(assets.matchedRgb.data as Uint8Array);
+  for (let i = 0; i < solid.length; i += 1) {
+    if (!solid[i]) continue;
+    const row = rows.get(pixels[i]!);
+    if (row === undefined) return null;
+    for (let z = 0; z < layers; z += 1) {
+      if (Number(recipes.data[row * layers + z]) !== Number(stacks.data[i * layers + z])) return null;
+    }
+  }
+  return [boolArray([height, width], solid), stacks];
+}
+
+/** The rows of a LUT that S02 and S03 match without a tie, by packed RGB colour. */
+function unambiguousLutRows({ lut_lab: lab, lut_rgb: rgb }: Pick<Awaited<ReturnType<typeof loadLut>>, "lut_lab" | "lut_rgb">): Map<number, number> {
+  // S02 breaks Lab ties by RGB and row order, S03 uses the raw KDTree result.
+  const labKey = (row: number) => `${lab[row * 3]},${lab[row * 3 + 1]},${lab[row * 3 + 2]}`;
+  const count = lab.length / 3;
+  const uses = new Map<string, number>();
+  for (let row = 0; row < count; row += 1) uses.set(labKey(row), (uses.get(labKey(row)) ?? 0) + 1);
+  const rows = new Map<number, number>();
+  for (let row = 0; row < count; row += 1) {
+    if (uses.get(labKey(row)) !== 1) continue;
+    const [r, g, b] = [0, 1, 2].map((c) => Math.trunc(Number(rgb.data[row * 3 + c])));
+    rows.set((r! << 16) | (g! << 8) | b!, row);
+  }
+  return rows;
+}
+
+/** `_piece_frame_schedule`: measure only columns retained by the worker's final cut, including its inset fallback. */
+async function pieceFrameSchedule(
+  assets: PuzzlePieceWorkerAssets, cache: Cache, request: ConvertGenerateRequest, grayscale: NdArray | null,
+  params: Record<string, unknown>,
+): Promise<FrameSchedule | null> {
+  const [height, width] = assets.rgba.shape as [number, number];
+  const cells = assets.boundaryCells!;
+  const inside = (mask: ArrayLike<number | bigint>) =>
+    boolArray([height, width], Uint8Array.from(cells, (cell, i) => (cell && mask[i] ? 1 : 0)));
+  let matrix = assets.materialMatrix;
+  let solid = assets.maskSolid?.data as ArrayLike<number> | undefined;
+  if (matrix === null) {
+    if ((cache.material_matrix ?? null) === null) {
+      throw previewSessionExpired("Puzzle recipes are missing. Re-run preview before generating.");
+    }
+    matrix = resizePieceArrayNearest(cropArray(cache.material_matrix, assets.bboxPx), [width, height]);
+    solid = Uint8Array.from(cells, (_, i) => (assets.rgba.data[i * 4 + 3]! >= MIN_PRINTABLE_ALPHA ? 1 : 0));
+  }
+  return tiledFrameSchedule({
+    material_matrix: matrix, matched_rgb: assets.matchedRgb, mask_solid: inside(solid!),
+    material_source: params.material_source ?? null,
+    backing_mask: assets.backingMask === null ? null : inside(assets.backingMask.data),
+  }, request, grayscale, resolveLayerHeightMm(params), {
+    globalMaxHeight: params.relief_global_max_height as number | null,
+  });
+}
+
 /** `_resolve_piece_worker_boundary`: keep the cut clearance unless it removes every occupied mesh cell. */
 function resolvePieceWorkerBoundary(
-  piece: PuzzlePiece, rasterSize: [number, number], footprint: Uint8Array, modelingMode: string,
-): [BoundaryPayload, boolean] {
-  const boundary = exportPieceBoundaryGeometry(piece, {
-    rasterSize, insetPx: PUZZLE_BOUNDARY_INSET_MM * PUZZLE_WORKER_PIXELS_PER_MM,
-  });
-  const hasFootprint = footprint.some((value) => value !== 0);
-  if (!hasFootprint || modelingMode !== ModelingMode.HIGH_FIDELITY) return [boundary, hasFootprint];
+  piece: PuzzlePiece, rasterSize: [number, number], footprint: Uint8Array, modelingMode: string, pixelScale: number,
+): [BoundaryPayload, boolean, Uint8Array | null] {
+  // On voxel grids coarser than the 0.1 mm high-fidelity lattice (0.42 mm pixel mode), reserve half a cell diagonal
+  // along shared cuts so adjacent square cells never intrude across the seam.
+  const insetPx = Math.max(
+    PUZZLE_BOUNDARY_INSET_MM / pixelScale, modelingMode === ModelingMode.PIXEL ? Math.SQRT1_2 : 0.0);
+  const boundary = exportPieceBoundaryGeometry(piece, { rasterSize, insetPx });
+  if (!footprint.some((value) => value !== 0)) return [boundary, false, null];
 
-  const overlapsFootprint = (payload: BoundaryPayload): boolean => {
-    const geometry = new Polygon(payload.polygon_px as [number, number][], payload.holes_px as [number, number][][]);
-    const cells = rasterizeBoundaryGeometry(geometry, { widthPx: rasterSize[0], heightPx: rasterSize[1] });
-    for (let i = 0; i < cells.length; i += 1) if (cells[i] && footprint[i]) return true;
-    return false;
-  };
+  const rasterize = (payload: BoundaryPayload): Uint8Array => rasterizeBoundaryGeometry(
+    new Polygon(payload.polygon_px as [number, number][], payload.holes_px as [number, number][][]),
+    { widthPx: rasterSize[0], heightPx: rasterSize[1] });
+  const overlapsFootprint = (cells: Uint8Array) => cells.some((cell, i) => cell !== 0 && footprint[i] !== 0);
 
-  if (overlapsFootprint(boundary)) return [boundary, true];
+  const cells = rasterize(boundary);
+  if (overlapsFootprint(cells)) return [boundary, true, cells];
   const original = exportPieceBoundaryGeometry(piece, { rasterSize });
-  return [original, overlapsFootprint(original)];
+  const originalCells = rasterize(original);
+  return [original, overlapsFootprint(originalCells), originalCells];
 }
 
 /** `_prepare_piece_recipe_override_masks`: crop persisted override masks onto one dynamic puzzle worker grid. */
@@ -667,7 +772,12 @@ async function snapshotPuzzleLut(
   }
   // Some classic LUT variants infer their metadata from the filename.
   // The LUT can be a library, bundled or storage file (core/native_reference).
-  return target.write(baseName(lutPath), await readNativeFile(lutPath));
+  try {
+    return await target.write(baseName(lutPath), await readNativeFile(lutPath));
+  } catch (error) {
+    if (!(error instanceof FileNotFoundError)) throw error;
+    throw previewSessionExpired("An export input expired. Re-run preview and generate again.");
+  }
 }
 
 /** `shutil.copytree(materials_dir, work_dir / "materials")` for a materials directory in user files. */
@@ -809,6 +919,7 @@ router.post(
         store.put(body.session_id, "puzzle_overlay_file_id", overlayId);
       }
     } catch (error) {
+      if (isExportInputError(error)) throw toHttpException(error, "Puzzle layout preview");
       if (isRouterHandledError(error)) handleCoreError(error, "Puzzle layout preview");
       throw error;
     }
@@ -845,14 +956,16 @@ router.post(
   async ({ body, request: httpRequest }) => {
     // tempfile.TemporaryDirectory: every file written for this request is deleted at the end.
     const work = new PuzzleWorkspace();
+    const releases: (() => void)[] = [];
     try {
       return await generatePuzzleInWorkspace(body, {
-        store: sessionStore, registry: fileRegistry, work, signal: httpRequest.signal,
+        store: sessionStore, registry: fileRegistry, work, releases, signal: httpRequest.signal,
       });
     } catch (error) {
       if (error instanceof NotImplementedError) throw new HTTPException(501, error.message);
       throw error;
     } finally {
+      for (const release of releases) release();
       await work.remove();
     }
   },
@@ -860,12 +973,15 @@ router.post(
 
 async function generatePuzzleInWorkspace(
   body: t.Infer<typeof PuzzleGenerateBody>,
-  { store, registry, work, signal }: {
+  { store, registry, work, releases, signal }: {
     store: SessionStore; registry: FileRegistry; work: PuzzleWorkspace; signal: AbortSignal;
+    /** Gets the functions that end the protection of the input files. */
+    releases: (() => void)[];
   },
 ): Promise<PuzzleGenerateResponse> {
   const request = body.params;
-  const generateParams = request.params;
+  let generateParams: ConvertGenerateRequest = request.params;
+  validateTiledWireSource(generateParams);
   const projectRevision = await revisionBytes(generateParams.project_revision_file_id, registry);
   const [sessionData, committedContentRevision, committedSelectionRevision] = await captureGenerationSnapshot(
     store, body.session_id, {
@@ -877,6 +993,9 @@ async function generatePuzzleInWorkspace(
         "refresh the editor state and try again.",
     },
   );
+  const wireMap = await pinSessionWireMap(generateParams, store, body.session_id);
+  releases.push(wireMap.release);
+  const usesCustomWire = wireMap.params.cloisonne_wire_map_path !== undefined;
   const previewCacheRef = sessionData.preview_cache ?? null;
   const materialSelection = await requireMaterialSelection(generateParams, sessionData);
   await validateExportDeviceSelection({
@@ -910,12 +1029,18 @@ async function generatePuzzleInWorkspace(
     validateUniqueDynamicMaterialSelection(sessionData.selected_materials || []);
   }
 
+  const widths = outlineWidths(generateParams);
+  const hasOutline = widths.some((width) => width > 0);
   const cacheFields = new Set(["matched_rgb", "mask_solid", "backing_mask", "preview_rgba"]);
+  const planReliefFrame = hasOutline && generateParams.enable_relief &&
+    (generateParams.height_mode === "heightmap" || Object.keys(generateParams.color_height_map ?? {}).length > 0);
+  if (planReliefFrame) cacheFields.add("material_matrix");
   if (sessionMaterialSource === "material_archive") {
     cacheFields.add("quantized_image");
     cacheFields.add("material_matrix");
   }
   const cache = await requirePuzzleCache(sessionData, cacheFields);
+  generateParams = applySvgPreviewRasterMode(generateParams, sessionData, cache);
   const heightMode = generateParams.height_mode || "color";
   validateMaterialArchiveReliefMinimumHeight({
     enableRelief: generateParams.enable_relief,
@@ -923,6 +1048,7 @@ async function generatePuzzleInWorkspace(
     heightMode,
     colorHeightMap: generateParams.color_height_map,
     heightmapMaxHeight: generateParams.heightmap_max_height,
+    layerHeightMm: generateParams.layer_height_mm,
     sessionData,
     cache,
     cacheRef: previewCacheRef !== null && typeof previewCacheRef === "object" && !Array.isArray(previewCacheRef)
@@ -975,6 +1101,7 @@ async function generatePuzzleInWorkspace(
     if ((cache.matched_rgb ?? null) === null) throw new ValueError("Preview cache missing matched_rgb for puzzle generation.");
     matchedRgb = cache.matched_rgb;
   } catch (error) {
+    if (isExportInputError(error)) throw toHttpException(error, "Puzzle generation setup");
     if (isRouterHandledError(error)) handleCoreError(error, "Puzzle generation setup");
     throw error;
   }
@@ -983,11 +1110,23 @@ async function generatePuzzleInWorkspace(
     throw previewSessionExpired(MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL);
   }
 
+  const coreModelingMode: string = generateParams.modeling_mode === ModelingMode.VECTOR
+    ? ModelingMode.HIGH_FIDELITY : generateParams.modeling_mode;
+  if (
+    usesCustomWire && materialPuzzleAnalysis === null && ["BambuStudio", "OrcaSlicer"].includes(metadataTarget.slicerId)
+  ) {
+    checkOpaquePuzzlePlateLimit(layout, sourceRgba, generateParams.printer_id,
+      puzzlePiecePixelScale(coreModelingMode, pyStr(sessionMaterialSource || "lut")));
+  }
+
   const freeColorSet = resolveFreeColorSet(sessionData, generateParams);
   const reliefGlobalMaxHeight = resolveReliefGlobalMaxHeight(sessionData, generateParams);
   const commonWorkerParams = buildCommonGenerationParams(generateParams);
+  const sourceFrames = new Map<string, Geometry>();
+  let colorLayers: number | null = null;
+  let layerHeightMm: number | null = null;
   if (materialPuzzleAnalysis === null) {
-    const [colorLayers, layerHeightMm] = resolveEffectiveCachedLayerSettings({
+    [colorLayers, layerHeightMm] = resolveEffectiveCachedLayerSettings({
       cache, request: generateParams,
       previewColorLayers: cache.color_layers ?? null,
       previewLayerHeightMm: cache.layer_height_mm ?? null,
@@ -995,9 +1134,10 @@ async function generatePuzzleInWorkspace(
     Object.assign(commonWorkerParams, { color_layers: colorLayers, layer_height_mm: layerHeightMm });
   }
 
-  const coreModelingMode: string = generateParams.modeling_mode === ModelingMode.VECTOR
-    ? ModelingMode.HIGH_FIDELITY : generateParams.modeling_mode;
   const heightmapGrayscale = sessionData.heightmap_grayscale ?? null;
+  let frameTop = 0;
+  /** Optical layers by "start,stop". */
+  const frameFaces = new Map<string, readonly [number, number]>();
 
   const warnings = [...layout.warnings];
 
@@ -1028,6 +1168,38 @@ async function generatePuzzleInWorkspace(
     }
     throw error;
   }
+
+  let lutAnalysis: LutAnalysis | null = null;
+  const [canReuse] = await canReusePreviewAnalysis({
+    cache,
+    cacheRef: isPreviewCacheArtifactRef(previewCacheRef) ? previewCacheRef : null,
+    request: generateParams,
+    coreModelingMode,
+    sessionMaterialSource,
+    replacementRegions: pyBool(generateParams.replacement_regions)
+      ? generateParams.replacement_regions : sessionData.replacement_regions,
+    recipeOverrides: pyBool(generateParams.recipe_overrides) ? generateParams.recipe_overrides : sessionData.recipe_overrides,
+    freeColorSet,
+    previewColorLayers: cache.color_layers ?? null,
+    previewLayerHeightMm: cache.layer_height_mm ?? null,
+  });
+  if (canReuse && !(generateParams.model_enable || generateParams.model_only)) {
+    const matrix: unknown = (await requirePuzzleCache(sessionData, new Set(["material_matrix"]))).material_matrix;
+    const imageShape = sourceRgba.shape.slice(0, 2);
+    const maskMatchesAlpha = (mask: NdArray) => sameShape(mask.shape, imageShape) &&
+      truthy(mask).every((solid, i) => solid === (sourceRgba.data[i * 4 + 3]! >= MIN_PRINTABLE_ALPHA ? 1 : 0));
+    if (
+      isNdArray(matrix) && matrix.shape.length === 3 && isSignedIntDtype(matrix.dtype) &&
+      sameShape(matrix.shape.slice(0, 2), imageShape) && sameShape(matchedRgb.shape.slice(0, 2), imageShape) &&
+      maskMatchesAlpha(cache.mask_solid)
+    ) {
+      const lut = await loadLut(await loadOpenCV(), lutPath!, generateParams.color_mode, {
+        color_layers: colorLayers, layer_height_mm: layerHeightMm,
+      });
+      lutAnalysis = { matrix, rows: unambiguousLutRows(lut), recipes: lut.ref_stacks };
+    }
+  }
+
   const pieceJobs: PuzzlePieceJob[] = [];
   let skippedTransparentCount = 0;
   let skippedCellsCount = 0;
@@ -1046,6 +1218,7 @@ async function generatePuzzleInWorkspace(
   for (const piece of layout.pieces) {
     const assets = preparePieceWorkerAssets(sourceRgba, matchedRgb, piece, {
       modelingMode: coreModelingMode,
+      materialSource: pyStr(sessionMaterialSource || "lut"),
       backingMask,
       ...(materialPuzzleAnalysis !== null
         ? {
@@ -1098,7 +1271,31 @@ async function generatePuzzleInWorkspace(
       material_max_layer_count: dynamicMaterialSettings[2],
       material_delta_e00_tolerance: dynamicMaterialSettings[3],
     };
-    if (assets.backingMask !== null) workerParams.backing_mask_path = await saveNpyArray(work, `${piecePrefix}backing.npy`, assets.backingMask);
+    if (hasOutline) {
+      const [height, width] = assets.rgba.shape as [number, number];
+      const [outer, inner] = widths.map((value) => outlinePixels(value, assets.pixelScale)) as [number, number];
+      const key = `${outer},${inner},${assets.pixelScale}`;
+      let sourceOutline = sourceFrames.get(key);
+      if (sourceOutline === undefined) {
+        sourceOutline = puzzleSourceOutline(layout, outer * assets.pixelScale, inner * assets.pixelScale);
+        sourceFrames.set(key, sourceOutline);
+      }
+      const ring = puzzleFrameMask(layout, piece, [width, height], Math.max(outer, inner), sourceOutline);
+      workerParams.frame_crop = {
+        label: piece.label,
+        path: await saveNpyArray(work, `${piecePrefix}frame.npy`, boolArray([ring.height, ring.width], ring.data)),
+      } satisfies FrameCrop;
+    }
+    if (assets.backingMask !== null) {
+      workerParams.backing_mask_path = await saveNpyArray(work, `${piecePrefix}backing.npy`, assets.backingMask);
+    }
+    const analysis = lutAnalysis === null ? null : lutPieceAnalysis(assets, lutAnalysis);
+    if (analysis !== null) {
+      workerParams.mask_solid_path = await saveNpyArray(work, `${piecePrefix}solid.npy`, analysis[0]);
+      workerParams.material_matrix_path = await saveNpyArray(work, `${piecePrefix}materials.npy`, analysis[1]);
+      workerParams.reuse_preview_analysis = REQUIRED_PREVIEW_ANALYSIS_REUSE;
+      workerParams.cached_raster_pixel_scale = assets.pixelScale;
+    }
     if (materialPuzzleAnalysis !== null) {
       if (assets.maskSolid === null || assets.quantizedImage === null || assets.materialMatrix === null) {
         throw new RuntimeError("Material puzzle worker assets were not prepared.");
@@ -1107,6 +1304,7 @@ async function generatePuzzleInWorkspace(
       workerParams.quantized_image_path = await saveNpyArray(work, `${piecePrefix}quantized.npy`, assets.quantizedImage);
       workerParams.material_matrix_path = await saveNpyArray(work, `${piecePrefix}materials.npy`, assets.materialMatrix);
       workerParams.reuse_preview_analysis = REQUIRED_PREVIEW_ANALYSIS_REUSE;
+      workerParams.cached_raster_pixel_scale = assets.pixelScale;
       const exceedsSelection = () => {
         const solid = truthy(assets.maskSolid!);
         const matrix = assets.materialMatrix!;
@@ -1195,19 +1393,42 @@ async function generatePuzzleInWorkspace(
       event: "converter_puzzle_hybrid_boundary_enabled", session_id: sid, piece_label: piece.label,
     });
 
+    if (usesCustomWire) {
+      const [x0, y0, x1, y1] = assets.bboxPx;
+      const [height, width] = sourceRgba.shape as [number, number];
+      Object.assign(workerParams, wireMap.params, {
+        cloisonne_tiled_export: true, cloisonne_wire_map_box: [x0 / width, y0 / height, x1 / width, y1 / height],
+      });
+    }
+
+    let pieceHeightmap: NdArray | null = null;
     if (generateParams.enable_relief && heightMode === "heightmap") {
       if (heightmapGrayscale === null) {
         throw new HTTPException(409, "Heightmap missing. Upload heightmap before puzzle generation.");
       }
       const heightmap = heightmapAsNdArray(heightmapGrayscale);
-      const pieceHeightmap = resizePieceArrayNearest(cropArray(heightmap, assets.bboxPx), [
+      pieceHeightmap = resizePieceArrayNearest(cropArray(heightmap, assets.bboxPx), [
         assets.rgba.shape[1]!, assets.rgba.shape[0]!,
       ]);
       workerParams.heightmap_path = await savePngArray(work, `${piecePrefix}heightmap.png`, pieceHeightmap);
     }
 
+    if (planReliefFrame) {
+      const schedule = await pieceFrameSchedule(assets, cache, generateParams, pieceHeightmap, workerParams);
+      if (schedule !== null) {
+        frameTop = Math.max(frameTop, schedule[0]);
+        for (const interval of schedule[1]) frameFaces.set(interval.join(), interval);
+      }
+    }
+
     // Copy the parameters so a later session edit cannot change a bound piece request.
     pieceJobs.push({ piece, imagePath: pieceImagePath, lutPath: lutPath!, params: deepCopy(workerParams) });
+  }
+
+  if (frameTop) {
+    // Every exported piece shares the same bands, even if the peak lies on a neighbour.
+    const intervals = [...frameFaces.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    for (const job of pieceJobs) (job.params.frame_crop as FrameCrop).schedule = [frameTop, intervals];
   }
 
   if (skippedTransparentCount) warnings.push(`Skipped ${skippedTransparentCount} fully transparent puzzle pieces.`);
@@ -1241,7 +1462,13 @@ async function generatePuzzleInWorkspace(
         errors.push(`${piece.label}: ${error.message || error.name}`);
       } else if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
         handleCoreError(error, "puzzle piece generation");
-      } else if (EXPORT_INPUT_ERRORS.some((cls) => error instanceof cls)) {
+      } else if (error instanceof CloisonneSolidError) {
+        const failure = toHttpException(error, "puzzle piece geometry");
+        Object.assign(failure.detail as object, {
+          piece: piece.label, message: `拼块 / Piece ${piece.label} · ${error.message}`,
+        });
+        throw withCause(failure, error);
+      } else if (isExportInputError(error)) {
         throw toHttpException(error, "puzzle piece layout");
       } else if (error instanceof BrokenProcessPool) {
         log.error("Puzzle worker process failed", {
@@ -1253,7 +1480,7 @@ async function generatePuzzleInWorkspace(
           error_message: error.message,
           error,
         });
-        throw withCause(new HTTPException(503, PUZZLE_PIECE_GENERATION_FAILED_DETAIL), error);
+        throw withCause(toHttpException(error, "puzzle"), error);
       } else if (isRouterHandledError(error)) {
         errors.push(`${piece.label}: ${error.message}`);
       } else {
@@ -1270,7 +1497,7 @@ async function generatePuzzleInWorkspace(
       error_type: "puzzle_piece_generation_failed",
       error_message: errors.slice(0, 5).join("; "),
     });
-    throw new HTTPException(500, PUZZLE_PIECE_GENERATION_FAILED_DETAIL);
+    throw internalProcessingError("puzzle");
   }
 
   if (successfulEntries.length === 0) throw new HTTPException(422, "Puzzle generation produced no printable pieces.");
@@ -1327,6 +1554,7 @@ async function generatePuzzleInWorkspace(
       overviewPngBytes,
       metadataTarget,
       materialTypes: new Map(materials.map((material) => [material.name, material.material_type])),
+      separatePrintPositions: usesCustomWire,
       externalSpoolMaterial: generateParams.external_spool_material,
       nativeFilamentProfiles: new Map(materials.filter((material) => pyBool(material.selected_profile_name))
         .map((material) => [material.name, material.selected_profile_name])),
@@ -1335,21 +1563,16 @@ async function generatePuzzleInWorkspace(
     await assertEditorSnapshotCurrent(store, body.session_id, committedContentRevision, {
       expectedSelectionRevision: committedSelectionRevision, allowMissingSession: true,
     });
-    for (const warningCode of await readWipeTowerPlacementWarnings(downloadPath)) {
+    for (const warningCode of await readExportWarnings(downloadPath)) {
       if (!warnings.includes(warningCode)) warnings.push(warningCode);
     }
-    if (projectRevision !== null) {
-      const { embedProjectInGeneratedFile } = await import("../../../core/projects/export");
-      const embedded = await embedProjectInGeneratedFile(downloadPath, projectRevision);
-      if (embedded !== downloadPath) await removeTempPath(downloadPath);
-      downloadPath = embedded;
-    }
+    downloadPath = await embedProjectRevision(downloadPath, projectRevision);
     downloadId = await registry.registerPath(crypto.randomUUID(), downloadPath, `${baseNameStem}_puzzle.3mf`, {
       ttlSeconds: BATCH_DOWNLOAD_TTL_SECONDS,
     });
     combinedRegistered = true;
   } catch (error) {
-    if (EXPORT_INPUT_ERRORS.some((cls) => error instanceof cls)) throw toHttpException(error, "puzzle 3MF layout");
+    if (isExportInputError(error)) throw toHttpException(error, "puzzle 3MF layout");
     if (isRouterHandledError(error) || error instanceof MergedWriteError) {
       log.error("Puzzle 3MF assembly failed", {
         event: "converter_puzzle_assembly_failed",
@@ -1359,7 +1582,7 @@ async function generatePuzzleInWorkspace(
         error_message: PUZZLE_ASSEMBLY_FAILED_DETAIL,
         error,
       });
-      throw withCause(new HTTPException(500, PUZZLE_ASSEMBLY_FAILED_DETAIL), error);
+      throw withCause(internalProcessingError("puzzle"), error);
     }
     throw error;
   } finally {
