@@ -6,6 +6,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { fixtureLoads } from "./support/threemf.ts";
+import { currentErrors } from "./support/old_errors";
 
 const templateCalls: unknown[][] = [];
 let templateStub: { return?: boolean; raise?: [string, unknown] } | null = null;
@@ -48,9 +49,9 @@ const classes: Record<string, new (...args: any[]) => Error> = {
 };
 for (const [name, cls] of Object.entries(classes)) raised[name] = (arg) => (arg === null ? new cls() : new cls(arg));
 
-const reference = JSON.parse(
+const reference = currentErrors(JSON.parse(
   readFileSync(new URL("../../tests/fixtures/services/export_validation/cases.json", import.meta.url), "utf8"),
-);
+), { stage: "export", validation: ["template is invalid"] });
 const bundledJson = readFileSync(new URL("../../upstream/machine_registry/registry.json", import.meta.url), "utf8");
 
 const { ensureMachineRegistrySource } = await import("../src/api/machine_registry_source.ts");

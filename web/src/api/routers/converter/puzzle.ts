@@ -36,7 +36,7 @@ import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
   EOFError, FileNotFoundError, KeyError, NotImplementedError, OSError, PyTypeError, RuntimeError, TimeoutError, ValueError,
 } from "../../../engine/errors";
-import { HTTPException } from "../../../engine/http";
+import { HTTPException, withCause } from "../../../engine/http";
 import { changeUserFiles, listUserFiles } from "../../../engine/user_files";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
@@ -57,7 +57,7 @@ import { selectMetadataTarget } from "../../../utils/fatcat_metadata";
 import { type MaterialSlot, MergedWriteError } from "../../../utils/merged_bambu_3mf_writer";
 import { type Geometry, Polygon, fromWkb, initGeos, toWkb } from "../../../wasm/geos";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
-import { toHttpException } from "../../errors";
+import { previewSessionExpired, toHttpException } from "../../errors";
 import { validateExportDeviceSelection } from "../../export_device_validation";
 import type { FileRegistry } from "../../file_registry";
 import {
@@ -265,9 +265,9 @@ function loadLayout(value: unknown): PuzzleLayout | null {
 /** `_require_puzzle_cache`: load only the preview-cache fields needed by puzzle routes. */
 async function requirePuzzleCache(sessionData: SessionData, fields: Set<string>): Promise<Cache> {
   const cache = sessionData.preview_cache ?? null;
-  if (cache === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (cache === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   if (typeof cache !== "object" || Array.isArray(cache) || cache instanceof Map) {
-    throw new HTTPException(409, PREVIEW_CACHE_INVALID_DETAIL);
+    throw previewSessionExpired(PREVIEW_CACHE_INVALID_DETAIL);
   }
   if (!isPreviewCacheArtifactRef(cache)) return cache;
 
@@ -279,7 +279,7 @@ async function requirePuzzleCache(sessionData: SessionData, fields: Set<string>)
       error instanceof OSError || error instanceof ValueError || error instanceof PyTypeError ||
       error instanceof KeyError || error instanceof EOFError
     ) {
-      throw new HTTPException(409, "Puzzle preview cache is unavailable. Re-run preview before using puzzle mode.");
+      throw previewSessionExpired("Puzzle preview cache is unavailable. Re-run preview before using puzzle mode.");
     }
     throw error;
   }
@@ -292,7 +292,7 @@ function requireMaterialPuzzleAnalysis(cache: Cache, layerCount: number | null):
   const maskSolid = cache.mask_solid;
   const quantizedImage = cache.quantized_image;
   const materialMatrix = cache.material_matrix;
-  const fail = () => new HTTPException(409, MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL);
+  const fail = () => previewSessionExpired(MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL);
   if (![matchedRgb, maskSolid, quantizedImage, materialMatrix].every(isNdArray)) throw fail();
   if (matchedRgb.dtype !== "uint8" || matchedRgb.shape.length !== 3 || matchedRgb.shape[2] !== 3) throw fail();
   const imageShape = matchedRgb.shape.slice(0, 2);
@@ -938,7 +938,7 @@ async function generatePuzzleInWorkspace(
       compareTargetWidth: compensationActive,
     });
     if (!matches) {
-      throw new HTTPException(409, compensationActive
+      throw previewSessionExpired(compensationActive
         ? "SVG hole compensation settings changed. Re-run preview before generating the puzzle."
         : "Puzzle image-analysis settings changed. Re-run preview before generating the puzzle.");
     }
@@ -953,11 +953,11 @@ async function generatePuzzleInWorkspace(
 
   const imagePath: string | null = sessionData.image_path ?? null;
   let lutPath: string | null = sessionData.lut_path ?? null;
-  if (!imagePath || !(await pathExists(imagePath))) throw new HTTPException(409, SOURCE_IMAGE_UNAVAILABLE_DETAIL);
+  if (!imagePath || !(await pathExists(imagePath))) throw previewSessionExpired(SOURCE_IMAGE_UNAVAILABLE_DETAIL);
   if (sessionMaterialSource === "material_archive") {
     lutPath = "__material_archive__";
   } else if (!lutPath || !(await nativeFileExists(lutPath))) {
-    throw new HTTPException(409, LUT_DATA_UNAVAILABLE_DETAIL);
+    throw previewSessionExpired(LUT_DATA_UNAVAILABLE_DETAIL);
   }
 
   let layout: PuzzleLayout;
@@ -974,7 +974,7 @@ async function generatePuzzleInWorkspace(
   }
 
   if (materialPuzzleAnalysis !== null && !sameShape(sourceRgba.shape.slice(0, 2), materialPuzzleAnalysis[0].shape.slice(0, 2))) {
-    throw new HTTPException(409, MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL);
+    throw previewSessionExpired(MATERIAL_PUZZLE_ANALYSIS_UNAVAILABLE_DETAIL);
   }
 
   const freeColorSet = resolveFreeColorSet(sessionData, generateParams);
@@ -1018,7 +1018,7 @@ async function generatePuzzleInWorkspace(
         error_type: error.name,
         error_message: error.message,
       });
-      throw new HTTPException(409, "Puzzle color resources are unavailable. Re-run preview before generating.");
+      throw previewSessionExpired("Puzzle color resources are unavailable. Re-run preview before generating.");
     }
     throw error;
   }
@@ -1152,8 +1152,7 @@ async function generatePuzzleInWorkspace(
           });
         } catch (error) {
           if (error instanceof PyTypeError || error instanceof ValueError) {
-            throw new HTTPException(409,
-              "Material puzzle recipe-override analysis is incomplete. " +
+            throw previewSessionExpired("Material puzzle recipe-override analysis is incomplete. " +
               "Re-run preview before generating puzzle pieces.");
           }
           throw error;
@@ -1165,13 +1164,11 @@ async function generatePuzzleInWorkspace(
           );
           workerParams.recipe_override_masks_path = masksPath;
         } else if (exceedsSelection()) {
-          throw new HTTPException(409,
-            "Material puzzle virtual-material metadata is incomplete. " +
+          throw previewSessionExpired("Material puzzle virtual-material metadata is incomplete. " +
             "Re-run preview before generating puzzle pieces.");
         }
       } else if (exceedsSelection()) {
-        throw new HTTPException(409,
-          "Material puzzle virtual-material metadata is unavailable. " +
+        throw previewSessionExpired("Material puzzle virtual-material metadata is unavailable. " +
           "Re-run preview before generating puzzle pieces.");
       }
     }
@@ -1250,7 +1247,7 @@ async function generatePuzzleInWorkspace(
           error_message: error.message,
           error,
         });
-        throw new HTTPException(503, PUZZLE_PIECE_GENERATION_FAILED_DETAIL);
+        throw withCause(new HTTPException(503, PUZZLE_PIECE_GENERATION_FAILED_DETAIL), error);
       } else if (isRouterHandledError(error)) {
         errors.push(`${piece.label}: ${error.message}`);
       } else {
@@ -1356,7 +1353,7 @@ async function generatePuzzleInWorkspace(
         error_message: PUZZLE_ASSEMBLY_FAILED_DETAIL,
         error,
       });
-      throw new HTTPException(500, PUZZLE_ASSEMBLY_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, PUZZLE_ASSEMBLY_FAILED_DETAIL), error);
     }
     throw error;
   } finally {

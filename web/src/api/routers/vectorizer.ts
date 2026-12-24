@@ -3,7 +3,7 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import { KeyError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
-import { HTTPException } from "../../engine/http";
+import { HTTPException, withCause } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { removeFile } from "../../engine/storage";
@@ -117,7 +117,7 @@ router.post("", {
     } catch (error) {
       if (!isBoundaryError(error)) throw error;
       logFailure("worker", error);
-      throw new HTTPException(500, VECTORIZER_FAILURE_DETAIL);
+      throw withCause(new HTTPException(500, VECTORIZER_FAILURE_DETAIL), error);
     }
     svgPath = result.svg_path;
     const { num_shapes, num_colors, width, height, palette } = result;
@@ -130,7 +130,7 @@ router.post("", {
     } catch (error) {
       if (!isBoundaryError(error)) throw error;
       logFailure("register_output", error);
-      throw new HTTPException(500, VECTORIZER_OUTPUT_FAILURE_DETAIL);
+      throw withCause(new HTTPException(500, VECTORIZER_OUTPUT_FAILURE_DETAIL), error);
     }
     svgRegistered = true;
 

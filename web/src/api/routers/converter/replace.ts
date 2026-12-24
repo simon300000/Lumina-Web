@@ -33,6 +33,7 @@ import {
   EOFError, IndexError, KeyError, OSError, PyTypeError, RuntimeError, ValueError,
 } from "../../../engine/errors";
 import { HTTPException, HttpResponse } from "../../../engine/http";
+import { previewSessionExpired } from "../../errors";
 import * as t from "../../../engine/schema";
 import { fileExists, readFileBytes } from "../../../engine/storage";
 import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
@@ -171,9 +172,9 @@ const sameShape2 = (a: readonly number[], h: number, w: number) => a.length === 
 /** `_require_preview_cache_fields` */
 async function requirePreviewCacheFields(sessionData: SessionData, fields: Iterable<string>): Promise<Record<string, any>> {
   const cache: unknown = sessionData.preview_cache ?? null;
-  if (cache === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (cache === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   if (typeof cache !== "object" || Array.isArray(cache) || cache instanceof Map) {
-    throw new HTTPException(409, PREVIEW_CACHE_INVALID_DETAIL);
+    throw previewSessionExpired(PREVIEW_CACHE_INVALID_DETAIL);
   }
   if (!isPreviewCacheArtifactRef(cache)) return cache as Record<string, any>;
   const loaded = getPreviewCacheMetadata(cache);
@@ -181,7 +182,7 @@ async function requirePreviewCacheFields(sessionData: SessionData, fields: Itera
     Object.assign(loaded, await hydratePreviewCache(cache, { fields, mmapMode: "r" }));
   } catch (error) {
     if (isTransactionEnterError(error)) {
-      throw new HTTPException(409, "Preview cache is unavailable. Re-run preview before using replacement tools.");
+      throw previewSessionExpired("Preview cache is unavailable. Re-run preview before using replacement tools.");
     }
     throw error;
   }
@@ -357,9 +358,9 @@ function replacementHistoryResponse(
 /** `_get_visible_region_source_rgb` */
 function getVisibleRegionSourceRgb(cache: Record<string, any>): NdArray<"uint8"> {
   const matched = view(cache.matched_rgb ?? null);
-  if (matched === null) throw new HTTPException(409, "Preview cache missing matched_rgb.");
+  if (matched === null) throw previewSessionExpired("Preview cache missing matched_rgb.");
   if (matched.shape.length !== 3 || matched.shape[2]! < 3) {
-    throw new HTTPException(409, "Preview cache matched_rgb has invalid shape.");
+    throw previewSessionExpired("Preview cache matched_rgb has invalid shape.");
   }
   return rgb3(matched);
 }
@@ -445,8 +446,8 @@ function gradientRegionMask(
   sessionData: SessionData, groupIndex: number, regionIndex: number | null, shape: [number, number],
 ): NdArray<"bool"> {
   const map = view(sessionData.gradient_region_id_map ?? null);
-  if (map === null) throw new HTTPException(409, GRADIENT_REGION_METADATA_UNAVAILABLE_DETAIL);
-  if (!sameShape2(map.shape, shape[0], shape[1])) throw new HTTPException(409, GRADIENT_REGION_METADATA_STALE_DETAIL);
+  if (map === null) throw previewSessionExpired(GRADIENT_REGION_METADATA_UNAVAILABLE_DETAIL);
+  if (!sameShape2(map.shape, shape[0], shape[1])) throw previewSessionExpired(GRADIENT_REGION_METADATA_STALE_DETAIL);
   if (groupIndex < 1 || (regionIndex !== null && !(regionIndex >= 1 && regionIndex < REGION_ID_ENCODING_MULTIPLIER))) {
     throw new HTTPException(400, "Gradient group and region indices are invalid.");
   }
@@ -482,17 +483,17 @@ router.post("/source-color-pick", { body: SourceColorPickRequest, response: Sour
     const quantized = view(cache.quantized_image ?? null);
     const maskView = view(cache.mask_solid ?? null);
     if (source === null || quantized === null || maskView === null) {
-      throw new HTTPException(409, "Preview cache missing matched_rgb, quantized_image, or mask_solid.");
+      throw previewSessionExpired("Preview cache missing matched_rgb, quantized_image, or mask_solid.");
     }
     if (source.shape.length !== 3 || source.shape[2]! < 3) {
-      throw new HTTPException(409, "Preview source matched RGB cache has invalid shape.");
+      throw previewSessionExpired("Preview source matched RGB cache has invalid shape.");
     }
     if (quantized.shape.length !== 3 || quantized.shape[2]! < 3) {
-      throw new HTTPException(409, "Preview quantized image cache has invalid shape.");
+      throw previewSessionExpired("Preview quantized image cache has invalid shape.");
     }
     const [height, width] = source.shape as [number, number];
     if (quantized.shape[0] !== height || quantized.shape[1] !== width || !sameShape2(maskView.shape, height, width)) {
-      throw new HTTPException(409, "Preview cache dimensions are inconsistent.");
+      throw previewSessionExpired("Preview cache dimensions are inconsistent.");
     }
     const { x, y } = body;
     if (!(x >= 0 && x < width && y >= 0 && y < height)) {
@@ -532,7 +533,7 @@ router.post("/color-highlight", { body: ColorHighlightRequest, response: ColorHi
     const matched = view(cache.matched_rgb ?? null);
     const maskView = view(cache.mask_solid ?? null);
     if (matched === null || maskView === null) {
-      throw new HTTPException(409, "Preview cache missing matched_rgb or mask_solid.");
+      throw previewSessionExpired("Preview cache missing matched_rgb or mask_solid.");
     }
     const targets: [number, number, number][] = [];
     for (const hexString of body.color_hexes) {
@@ -558,8 +559,8 @@ router.post("/color-highlight", { body: ColorHighlightRequest, response: ColorHi
     }
     if (groupIdx !== null && regionIdx !== null) {
       const map = view(sessionData.gradient_region_id_map ?? null);
-      if (map === null) throw new HTTPException(409, GRADIENT_REGION_METADATA_UNAVAILABLE_DETAIL);
-      if (!sameShape2(map.shape, imgH, imgW)) throw new HTTPException(409, GRADIENT_REGION_METADATA_STALE_DETAIL);
+      if (map === null) throw previewSessionExpired(GRADIENT_REGION_METADATA_UNAVAILABLE_DETAIL);
+      if (!sameShape2(map.shape, imgH, imgW)) throw previewSessionExpired(GRADIENT_REGION_METADATA_STALE_DETAIL);
       const encoded = (groupIdx * REGION_ID_ENCODING_MULTIPLIER + regionIdx) >>> 0;
       scope = new Uint8Array(map.data.length);
       let regionCount = 0;
@@ -904,22 +905,22 @@ router.post("/replacement-history", { body: ReplacementHistoryRequest, response:
       }
 
       const fields = ["matched_rgb", "mask_solid"];
-      if (data.preview_cache == null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+      if (data.preview_cache == null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
       if (typeof data.preview_cache !== "object" || Array.isArray(data.preview_cache)) {
-        throw new HTTPException(409, PREVIEW_CACHE_INVALID_DETAIL);
+        throw previewSessionExpired(PREVIEW_CACHE_INVALID_DETAIL);
       }
       let transaction;
       try {
         transaction = await previewCacheTransaction(sessionId, store, data, { fields });
       } catch (error) {
         if (isTransactionEnterError(error)) {
-          throw new HTTPException(409, PREVIEW_CACHE_TRANSACTION_UNAVAILABLE_DETAIL);
+          throw previewSessionExpired(PREVIEW_CACHE_TRANSACTION_UNAVAILABLE_DETAIL);
         }
         throw error;
       }
       const cache = transaction.cache;
       const matched = view(cache.matched_rgb ?? null);
-      if (matched === null) throw new HTTPException(409, "Preview cache missing matched_rgb.");
+      if (matched === null) throw previewSessionExpired("Preview cache missing matched_rgb.");
       const previewBytes = await renderStyledPreviewBytes(matched, cache);
       const previewId = await registry.registerBytes(sessionId, previewBytes, `preview_replacement_${action}.png`);
       const persisted = await transaction.commit(dirtyArrayFields(cache, "preview_rgba"), {
@@ -1258,14 +1259,14 @@ function handleContentError(
 /** `_preview_cache_transaction`: checks, then loads the fields; errors while loading are 409. */
 async function openTransaction(sessionId: string, store: SessionStore, sessionData: SessionData, fields: string[]) {
   const value: unknown = sessionData.preview_cache ?? null;
-  if (value === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (value === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   if (typeof value !== "object" || Array.isArray(value) || value instanceof Map) {
-    throw new HTTPException(409, PREVIEW_CACHE_INVALID_DETAIL);
+    throw previewSessionExpired(PREVIEW_CACHE_INVALID_DETAIL);
   }
   try {
     return await previewCacheTransaction(sessionId, store, sessionData, { fields });
   } catch (error) {
-    if (isTransactionEnterError(error)) throw new HTTPException(409, PREVIEW_CACHE_TRANSACTION_UNAVAILABLE_DETAIL);
+    if (isTransactionEnterError(error)) throw previewSessionExpired(PREVIEW_CACHE_TRANSACTION_UNAVAILABLE_DETAIL);
     throw error;
   }
 }
@@ -1379,12 +1380,10 @@ router.post("/replace-colors-batch", { body: ColorReplaceBatchRequest, response:
         sourceMatrix = materialMatrix !== null ? copyAny(materialMatrix) : null;
       }
       if (!sameShapes(sourceRgb.shape, matched.shape)) {
-        throw new HTTPException(409,
-          "Global replacement base shape does not match matched_rgb; re-run preview before replacing colours.");
+        throw previewSessionExpired("Global replacement base shape does not match matched_rgb; re-run preview before replacing colours.");
       }
       if (sourceMatrix !== null && materialMatrix !== null && !sameShapes(sourceMatrix.shape, view(materialMatrix)!.shape)) {
-        throw new HTTPException(409,
-          "Global replacement material base shape does not match material_matrix; re-run preview before replacing colours.");
+        throw previewSessionExpired("Global replacement material base shape does not match material_matrix; re-run preview before replacing colours.");
       }
       if (body.replacements.length && !currentRegions.length) {
         store.put(sessionId, "global_replacement_base_matched_rgb", copyRgb(sourceRgb));
@@ -1710,7 +1709,7 @@ router.post("/region-replace", { body: RegionReplaceRequest, response: RegionRep
         "matched_rgb", "material_matrix", "mask_solid", "original_matched_rgb", "original_material_matrix", "quantized_image",
       ], "region_replace", operationId);
       const cache = transaction.cache;
-      if (cache.matched_rgb == null) throw new HTTPException(409, "Preview cache missing matched_rgb.");
+      if (cache.matched_rgb == null) throw previewSessionExpired("Preview cache missing matched_rgb.");
       const matched = asRgb(cache.matched_rgb);
       const [imgH, imgW] = matched.shape as [number, number];
       let regionMask: NdArray | null;
@@ -1824,7 +1823,7 @@ router.post("/region-replace-batch", { body: RegionReplaceBatchRequest, response
       const { checkpoint, transaction } = await openTransactionWithHistory(sessionId, store, data,
         ["matched_rgb", "material_matrix", "mask_solid", "quantized_image"], "region_replace_batch", operationId);
       const cache = transaction.cache;
-      if (cache.matched_rgb == null) throw new HTTPException(409, "Preview cache missing matched_rgb.");
+      if (cache.matched_rgb == null) throw previewSessionExpired("Preview cache missing matched_rgb.");
       const matched = asRgb(cache.matched_rgb);
       const [imgH, imgW] = matched.shape as [number, number];
       const previous = copyRgb(matched);
@@ -1885,7 +1884,7 @@ router.post("/region-requantize", { body: RegionRequantizeRequest, response: Reg
       const { checkpoint, transaction } = await openTransactionWithHistory(sessionId, store, data,
         ["matched_rgb", "material_matrix", "mask_solid", "quantized_image"], "region_requantize", operationId);
       const cache = transaction.cache;
-      if (cache.matched_rgb == null) throw new HTTPException(409, MATCHED_COLORS_UNAVAILABLE_DETAIL);
+      if (cache.matched_rgb == null) throw previewSessionExpired(MATCHED_COLORS_UNAVAILABLE_DETAIL);
       const matched = asRgb(cache.matched_rgb);
       const materialSource = String(data.material_source || "lut");
       if (materialSource !== "material_archive") {
@@ -1893,12 +1892,12 @@ router.post("/region-requantize", { body: RegionRequantizeRequest, response: Reg
           `Region re-quantisation is only available in material-archive mode; current material_source is '${materialSource}'.`);
       }
       const regionMap = view(data.gradient_region_id_map ?? null);
-      if (regionMap === null) throw new HTTPException(409, GRADIENT_REGION_METADATA_UNAVAILABLE_DETAIL);
+      if (regionMap === null) throw previewSessionExpired(GRADIENT_REGION_METADATA_UNAVAILABLE_DETAIL);
       const [imgH, imgW] = matched.shape as [number, number];
-      if (!sameShape2(regionMap.shape, imgH, imgW)) throw new HTTPException(409, GRADIENT_REGION_METADATA_STALE_DETAIL);
+      if (!sameShape2(regionMap.shape, imgH, imgW)) throw previewSessionExpired(GRADIENT_REGION_METADATA_STALE_DETAIL);
       const selected: unknown = data.selected_materials || [];
       if (!Array.isArray(selected) || !selected.length) {
-        throw new HTTPException(409, "Session has no selected materials for material-archive mode.");
+        throw previewSessionExpired("Session has no selected materials for material-archive mode.");
       }
       let materials;
       try {
@@ -1918,10 +1917,10 @@ router.post("/region-requantize", { body: RegionRequantizeRequest, response: Reg
       const [solverCache] = await loadMaterialSolverCacheWithFallback(materials, layerCount, layerHeightMm, substrate, {
         gridResolution,
       });
-      if (solverCache === null) throw new HTTPException(409, MATERIAL_SOLVER_CACHE_UNAVAILABLE_DETAIL);
+      if (solverCache === null) throw previewSessionExpired(MATERIAL_SOLVER_CACHE_UNAVAILABLE_DETAIL);
       const imagePath: unknown = data.image_path;
       if (!imagePath || typeof imagePath !== "string" || !(await fileExists(imagePath))) {
-        throw new HTTPException(409, "Session has no original image_path on disk; re-upload.");
+        throw previewSessionExpired("Session has no original image_path on disk; re-upload.");
       }
       let original: NdArray<"uint8">;
       try {
@@ -2034,7 +2033,7 @@ async function resolveRecipeSourceMetadata(
   if (String(sessionData.material_source || "lut") === "material_archive") {
     const selected: unknown = sessionData.selected_materials || [];
     if (!Array.isArray(selected) || !selected.length) {
-      throw new HTTPException(409, "Material-archive session missing selected_materials. Preview again first.");
+      throw previewSessionExpired("Material-archive session missing selected_materials. Preview again first.");
     }
     const slotNames = Array.isArray(cache.slot_names) ? [...cache.slot_names] : [];
     const baseChannelIdx = inferMaterialArchiveBaseChannelIdx(selected, slotNames, cache.preview_colors || new Map());
@@ -2045,7 +2044,7 @@ async function resolveRecipeSourceMetadata(
     const layerCount = Math.trunc(Number(sessionData.material_layer_count || palette.length || 1));
     const layerHeightMm = Number(sessionData.material_layer_height_mm || 0.08);
     if (!Number.isFinite(layerCount) || !Number.isFinite(layerHeightMm)) {
-      throw new HTTPException(409, "Material-archive layer metadata invalid: could not convert value");
+      throw previewSessionExpired();
     }
     return [new LUTMetadata({
       palette, max_color_layers: layerCount, layer_height_mm: layerHeightMm, base_channel_idx: baseChannelIdx,
@@ -2054,7 +2053,7 @@ async function resolveRecipeSourceMetadata(
   }
   const lutPath: unknown = sessionData.lut_path;
   if (typeof lutPath !== "string" || !lutPath || !(await lutPathExists(lutPath))) {
-    throw new HTTPException(409, "LUT/source file missing. Preview again first.");
+    throw previewSessionExpired("LUT/source file missing. Preview again first.");
   }
   const { rgb, stacks, metadata } = await LUTManager.loadLutWithMetadata(lutPath);
   return [metadata, rgb, stacks];
@@ -2120,7 +2119,7 @@ function resolveDynamicRegionActualRecipe(
   sessionData: SessionData, cache: Record<string, any>, regionId: string, regionMask: NdArray, printT2B: number[],
 ): number[] {
   const conflict = (detail: string): never => {
-    throw new HTTPException(409, detail);
+    throw previewSessionExpired(detail);
   };
   const minimum = Math.trunc(Number(sessionData.material_min_layer_count || 5));
   const maximum = Math.trunc(Number(sessionData.material_max_layer_count || 10));
@@ -2195,7 +2194,7 @@ function resolveDynamicRegionActualRecipe(
     if (!Array.isArray(saved) || saved.length !== printT2B.length || saved.some((v: unknown, i: number) => Math.trunc(Number(v)) !== Math.trunc(printT2B[i]!))) continue;
     return validate(item);
   }
-  throw new HTTPException(409, "Dynamic actual recipe metadata is unavailable. Re-run preview.");
+  throw previewSessionExpired("Dynamic actual recipe metadata is unavailable. Re-run preview.");
 }
 
 /** `_pure_stack_rgb` */
@@ -2344,7 +2343,7 @@ router.post("/region-recipe", { body: RegionRecipeRequest, response: RegionRecip
   const data = requireSession(sessionStore, body.session_id);
   const cache = await requirePreviewCacheFields(data, ["material_matrix"]);
   const matrix = view(cache.material_matrix ?? null) as NdArray | null;
-  if (matrix === null) throw new HTTPException(409, "Preview cache missing material_matrix. Preview again first.");
+  if (matrix === null) throw previewSessionExpired("Preview cache missing material_matrix. Preview again first.");
   const items = await regionMaskItemsForIds(data, [...body.region_ids]);
   if (!items.length) throw new HTTPException(409, "No selected regions available for recipe sampling.");
   const order = normalizeLayerOrder(body.layer_order);
@@ -2364,7 +2363,7 @@ router.post("/region-recipe", { body: RegionRecipeRequest, response: RegionRecip
       }
     }
     if (recipe === null) {
-      if (dynamicEnabled) throw new HTTPException(409, "Dynamic region print recipe is unavailable. Re-run preview.");
+      if (dynamicEnabled) throw previewSessionExpired("Dynamic region print recipe is unavailable. Re-run preview.");
       entries.push({ region_id: regionId, recipe: [], color_layers: matrix.shape[2], layer_height_mm: layerHeightMm, layer_order: order });
       continue;
     }
@@ -2401,7 +2400,7 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
       }
     };
     if (cache.matched_rgb == null || cache.material_matrix == null) {
-      abort(new HTTPException(409, "Preview cache missing matched_rgb or material_matrix."));
+      abort(previewSessionExpired("Preview cache missing matched_rgb or material_matrix."));
     }
     const matched = asRgb(cache.matched_rgb);
     let matrix = copyAny(cache.material_matrix) as NdArray;
@@ -2515,7 +2514,7 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
       if (dynamicRecipe !== null) {
         const configured = Math.trunc(Number(data.material_max_layer_count || 10));
         if (currentLayers !== configured) {
-          throw new HTTPException(409, "Dynamic material matrix width does not match the preview maximum. Re-run preview.");
+          throw previewSessionExpired("Dynamic material matrix width does not match the preview maximum. Re-run preview.");
         }
         targetLayers = configured;
       }
@@ -2524,10 +2523,10 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
         const pad = targetLayers - currentLayers;
         const maskView = view(cache.mask_solid ?? null);
         if (maskView === null) {
-          throw new HTTPException(409, "Preview cache missing mask_solid; re-run preview before applying recipe override.");
+          throw previewSessionExpired("Preview cache missing mask_solid; re-run preview before applying recipe override.");
         }
         if (!sameShape2(maskView.shape, matrix.shape[0]!, matrix.shape[1]!)) {
-          throw new HTTPException(409, "mask_solid shape does not match material_matrix; re-run preview before applying recipe override.");
+          throw previewSessionExpired("mask_solid shape does not match material_matrix; re-run preview before applying recipe override.");
         }
         solid = boolMask(maskView);
         matrix = ensureMaterialMatrixSignedCapacity(matrix, -1, base);
@@ -2570,7 +2569,7 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
       if (dynamicRecipe !== null) {
         const targetView = view(cache.quantized_image ?? null);
         if (targetView === null || !sameShapes(targetView.shape, updated.shape)) {
-          throw new HTTPException(409, "Dynamic target RGB map is unavailable. Re-run preview.");
+          throw previewSessionExpired("Dynamic target RGB map is unavailable. Re-run preview.");
         }
         const targetMap = { dtype: "uint8" as const, shape: [...updated.shape], data: Uint8Array.from(targetView.data as ArrayLike<number>) };
         for (let p = 0; p < combined.length; p++) if (combined[p]) targetMap.data.set(predicted, 3 * p);
@@ -2580,7 +2579,7 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
           const nextInfo = deepCopy(info) as Record<string, any>;
           const solidView = view(cache.mask_solid ?? null);
           if (solidView === null || !sameShape2(solidView.shape, updated.shape[0]!, updated.shape[1]!)) {
-            throw new HTTPException(409, "Dynamic printable mask is inconsistent. Re-run preview.");
+            throw previewSessionExpired("Dynamic printable mask is inconsistent. Re-run preview.");
           }
           const solidMask = boolMask(solidView);
           const manual = new Uint8Array(solidMask.length);

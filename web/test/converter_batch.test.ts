@@ -38,9 +38,11 @@ import { initImageCodec } from "../src/lib/pillow_open";
 import { openZipFile } from "../src/lib/zip_file";
 import { LUTManager } from "../src/utils/lut_manager";
 import { installMachineRegistry } from "./support/threemf_package";
+import { currentErrors } from "./support/old_errors";
 
 type Json = any;
-const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-batch/cases.json", import.meta.url), "utf8"));
+const cases = currentErrors(
+  JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-batch/cases.json", import.meta.url), "utf8")), { stage: "batch", brokenWorker: ["worker_broken_pool"] });
 const lutBytes = new Uint8Array(readFileSync(new URL(`../../tests/fixtures/${cases.inputs.lut}`, import.meta.url)));
 const hexBytes = (hex: string) => Uint8Array.from(hex.match(/../g) ?? [], (byte) => Number.parseInt(byte, 16));
 const IMAGES: Record<string, Uint8Array> = Object.fromEntries(

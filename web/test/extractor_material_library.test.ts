@@ -23,10 +23,11 @@ import { fileRegistry } from "../src/api/dependencies";
 import type { EngineRequest } from "../src/engine/http";
 import { readFileBytes } from "../src/engine/storage";
 import { changeUserFiles } from "../src/engine/user_files";
+import { withNewMaterialFields } from "./support/old_errors";
 
 const fixtures = fileURLToPath(new URL("../../tests/fixtures/extractor_materials/", import.meta.url));
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const expected = JSON.parse(readFileSync(join(fixtures, "expected.json"), "utf8")) as any;
+const expected = withNewMaterialFields(JSON.parse(readFileSync(join(fixtures, "expected.json"), "utf8")) as any);
 const root = join(fixtures, "materials");
 
 function files(folder: string): string[] {

@@ -17,9 +17,11 @@ import { externalizePreviewCacheToArtifacts } from "../src/api/preview_cache_art
 import type { HttpResponse } from "../src/engine/http";
 import { readFileBytes } from "../src/engine/storage";
 import { initImageCodec, openImageAsync } from "../src/lib/pillow_open";
+import { currentErrors } from "./support/old_errors";
 
 type Json = any;
-const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/heightmap-keychain/cases.json", import.meta.url), "utf8"));
+const cases = currentErrors(
+  JSON.parse(readFileSync(new URL("../../tests/fixtures/heightmap-keychain/cases.json", import.meta.url), "utf8")), { stage: "preview" });
 const KEYCHAIN_TOLERANCE_MM = 1e-9;
 
 const TYPED: Record<string, (values: number[]) => Uint8Array> = {

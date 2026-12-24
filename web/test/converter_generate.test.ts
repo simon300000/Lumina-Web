@@ -36,6 +36,7 @@ import { loadRecipeOverrideMasks } from "../src/core/recipe_override_masks";
 import { Image } from "../src/lib/pillow_image";
 import { initImageCodec } from "../src/lib/pillow_open";
 import { encodePng } from "../src/lib/pillow_png";
+import { currentErrors } from "./support/old_errors";
 
 vi.mock("../src/core/export_material_selection", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/core/export_material_selection")>()),
@@ -44,7 +45,14 @@ vi.mock("../src/core/export_material_selection", async (importOriginal) => ({
 }));
 
 type Json = any;
-const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-generate/cases.json", import.meta.url), "utf8"));
+const cases = currentErrors(
+  JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-generate/cases.json", import.meta.url), "utf8")), { stage: "export", brokenWorker: ["worker_broken_pool"] });
+// Upstream e31d78c8 added two fields to this error (common.py).
+for (const c of cases.generate) {
+  if (c.response?.detail?.code === "dynamic_material_preview_mismatch") {
+    Object.assign(c.response.detail, { action: "rerun_preview", recoverable: true });
+  }
+}
 const MISSING_SESSION = "00000000-0000-0000-0000-000000000000";
 
 // ---------------------------------------------------------------- inputs
@@ -377,6 +385,12 @@ describe("compared with the original", () => {
 
 // ---------------------------------------------------------------- Node-only behaviour
 
+/** An unexpected error of POST /generate (upstream e31d78c8: _internal_processing_error). */
+const GENERATION_FAILED = {
+  code: "internal_processing_error", stage: "export", recoverable: false,
+  message: "Processing failed. Use the request ID to locate the error.",
+};
+
 describe("generate in the Web engine", () => {
   test("the download outlives its session", async () => {
     fakePool();
@@ -438,7 +452,7 @@ describe("generate in the Web engine", () => {
     const sid = await makeSession();
     const response = await request("POST", "/api/convert/generate", { json: { session_id: sid, params: cases.base_params } });
     expect(response.status).toBe(500);
-    expect(json(response).detail).toBe("3MF generation failed. Re-run preview and try generating the model again.");
+    expect(json(response).detail).toEqual(GENERATION_FAILED);
     expect(await fileExists(lastThreemf!)).toBe(false);
   });
 
@@ -451,7 +465,9 @@ describe("generate in the Web engine", () => {
     const { setMachineRegistrySource } = await import("../src/core/machine_registry");
     // Nothing injects the machine registry in the engine yet: the selection fails first.
     let response = await request("POST", "/api/convert/generate", { json: { session_id: sid, params: cases.base_params } });
-    expect([response.status, json(response).detail]).toEqual([422, "Machine registry not found: registry.json"]);
+    expect([response.status, json(response).detail]).toEqual([422, {
+      code: "core_validation_error", message: "Machine registry not found: registry.json", recoverable: true,
+    }]);
     setMachineRegistrySource({
       registryJson: readFileSync(new URL("../../upstream/machine_registry/registry.json", import.meta.url), "utf8"),
       assetIndexJson: {},
@@ -464,6 +480,6 @@ describe("generate in the Web engine", () => {
     // The session's image and LUT are stand-ins, so the real model worker fails like the original would.
     expect(submit.mock.calls.map(([name]) => name)).toContain("converter.model");
     expect([response.status, json(response).detail]).toEqual(
-      [500, "3MF generation failed. Re-run preview and try generating the model again."]);
+      [500, GENERATION_FAILED]);
   });
 });

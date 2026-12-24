@@ -131,6 +131,15 @@ const reference = JSON.parse(
   readFileSync(new URL("../../tests/fixtures/converter-state/cases.json", import.meta.url), "utf8"),
 ) as { raw_extensions: string[]; waiting_short_write: string[]; cases: Case[] };
 const cases = new Map(reference.cases.map((c) => [c.name, c]));
+// The reference is from upstream ec3df716. e31d78c8 answers this error with preview_session_expired.
+for (const { out } of reference.cases.flatMap((c) => c.steps)) {
+  const http = (out as { http?: Json[] } | null)?.http;
+  if (http?.[0] === 404 && http[1] === "Preview resource not found or expired") {
+    http.splice(0, 2, 409, { d: [
+      ["code", "preview_session_expired"], ["message", http[1]], ["recoverable", true], ["action", "rerun_preview"],
+    ] });
+  }
+}
 const HISTORY_CASES = [
   "history_content_artifact", "history_plain_and_selection", "history_restore_rules", "history_limits",
   "history_artifact_counting",
@@ -906,7 +915,10 @@ describe("preview_resources", () => {
       .then(() => null, (e: unknown) => e);
     expect(error).toBeInstanceOf(HTTPException);
     expect([(error as HTTPException).status_code, (error as HTTPException).detail])
-      .toEqual([404, "Preview resource not found or expired"]);
+      .toEqual([409, {
+        code: "preview_session_expired", message: "Preview resource not found or expired", recoverable: true,
+        action: "rerun_preview",
+      }]);
     expect(await registryEntries()).toEqual([]);
   });
 

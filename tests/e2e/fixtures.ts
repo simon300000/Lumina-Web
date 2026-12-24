@@ -196,6 +196,15 @@ export interface ApiResult {
   text: string;
 }
 
+/** The answer to an unexpected error, as upstream's to_http_exception gives it (for toMatchObject). */
+function errorAnswer(status: number, code: string) {
+  return { status, text: expect.stringContaining(`"code":"${code}"`) as unknown as string };
+}
+/** The Worker of the task stopped, or one of its threads failed (BrokenProcessPool). */
+export const WORKER_STOPPED = errorAnswer(503, "processing_worker_unavailable");
+export const OUT_OF_MEMORY = errorAnswer(507, "processing_out_of_memory");
+export const CORE_VALIDATION = errorAnswer(422, "core_validation_error");
+
 /** Send a request from the page. It goes through the same fetch that upstream uses. */
 export function api(page: Page, method: string, url: string, json?: unknown): Promise<ApiResult> {
   return page.evaluate(async ([requestMethod, requestUrl, body]) => {

@@ -19,7 +19,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { inflateRawSync } from "node:zlib";
-import { type Page, REPO_DIR, api, apiJson, expect, openApp, test } from "./fixtures";
+import { type Page, OUT_OF_MEMORY, REPO_DIR, WORKER_STOPPED, api, apiJson, expect, openApp, test } from "./fixtures";
 
 type Json = any;
 
@@ -84,7 +84,6 @@ const noiseMeshes = {
   slot_names: ["a", "b", "c", "d", "e"], modeling_mode: "high-fidelity", target_h: 100, pixel_scale: 0.1,
   preview_colors: Object.fromEntries([0, 1, 2, 3, 4].map((id) => [id, [id, 0, 0, 255]])),
 };
-const internalError = { status: 500, text: '{"detail":"Internal server error"}' };
 
 const send = (page: Page, payload: unknown, threads = 1) =>
   api(page, "POST", "/api/e2e/task", { task: "e2e.raster", payload, threads });
@@ -225,11 +224,11 @@ test("recovers from cancellation, failed allocations and stopped helpers", async
 
   // About 10**12 layers: no browser can create this volume. Upstream accepts any height above 0.
   const layers = { enable_relief: true, color_height_map: { "#000000": 25 }, layer_height_mm: 2.5e-11 };
-  expect(await send(page, { voxels: { ...voxels, ...layers, spacer_thick: 25 }, meshes })).toMatchObject(internalError);
+  expect(await send(page, { voxels: { ...voxels, ...layers, spacer_thick: 25 }, meshes })).toMatchObject(OUT_OF_MEMORY);
   await recover();
-  for (const failure of ["memory", "crash"]) {
+  for (const [failure, answer] of [["memory", OUT_OF_MEMORY], ["crash", WORKER_STOPPED]] as const) {
     const payload = { noise, meshes: noiseMeshes, availableBytes: 2 ** 45, failure };
-    expect(await send(page, payload, 4)).toMatchObject(internalError);
+    expect(await send(page, payload, 4)).toMatchObject(answer);
     await recover();
   }
 });

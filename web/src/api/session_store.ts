@@ -1,10 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/session_store.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/session_store.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Only the default "memory" backend is ported. Each tab has its own engine and sessions. JavaScript runs one
 // piece of code at a time, so the Python lock is not needed around code without `await`.
+import { sessionLocks } from "../engine/session_lock";
 import { removeFile } from "../engine/storage";
+import type { FileRegistry } from "./file_registry";
+
+/**
+ * Serialize changes of a session's files that contain `await`: publishing a wire map, cleaning up and closing.
+ * Sessions belong to one engine, so this lock does not have to work across tabs.
+ */
+export const sessionAssetLock = sessionLocks();
 
 // Upstream keeps untyped data in each session.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -56,6 +64,8 @@ export class SessionStore {
   private readonly tempFiles = new Map<string, string[]>();
   private readonly closingSessions = new Set<string>();
   private readonly retiredSessions = new Map<string, number>();
+  /** Set in `dependencies.ts`: files that it still has registered are not deleted with their session. */
+  fileRegistry: FileRegistry | null = null;
 
   constructor(private readonly leaseSeconds = SessionStore.DEFAULT_TTL) {}
 
@@ -127,6 +137,30 @@ export class SessionStore {
     this.pruneRetired();
     if (this.retiredSessions.has(sessionId) || this.closingSessions.has(sessionId)) return;
     this.tempFiles.get(sessionId)?.push(path);
+  }
+
+  /**
+   * Set and remove fields at once. `tempPath` is deleted with the session from now on, and the session does not
+   * own `retirePath` any more (the caller deletes it). Returns false, without any change, if the session is
+   * missing, closing or retired; the caller then still owns `tempPath`.
+   */
+  updateActiveFields(
+    sessionId: string,
+    values: Readonly<Record<string, unknown>>,
+    { tempPath = null, retirePath = null, remove = [] }: {
+      tempPath?: string | null; retirePath?: string | null; remove?: readonly string[];
+    } = {},
+  ): boolean {
+    if (!this.isActive(sessionId)) return false;
+    const session = this.store.get(sessionId)!;
+    for (const key of remove) delete session[key];
+    Object.assign(session, values);
+    const paths = this.tempFiles.get(sessionId)!;
+    const retired = retirePath === null ? -1 : paths.indexOf(retirePath);
+    if (retired !== -1) paths.splice(retired, 1);
+    if (tempPath !== null) paths.push(tempPath);
+    this.renewLease(sessionId);
+    return true;
   }
 
   /** Renew the lease and return its new end (seconds since the epoch), or null. */
@@ -234,7 +268,8 @@ export class SessionStore {
     for (const path of this.getTempFilePaths(sessionId)) {
       if (keep.has(path)) continue;
       attempted.add(path);
-      if (await remove(path)) cleaned += 1;
+      const released = await (this.fileRegistry?.unlinkIfUnreferenced(path, remove) ?? remove(path));
+      if (released) cleaned += 1;
       else failed.add(path);
     }
 

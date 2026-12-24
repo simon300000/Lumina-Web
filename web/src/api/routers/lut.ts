@@ -26,7 +26,8 @@ import { withLock } from "../../engine/db";
 import {
   EOFError, ImportError, KeyError, OSError, PyTypeError, RuntimeError, ValueError, registerError,
 } from "../../engine/errors";
-import { HTTPException, HttpResponse } from "../../engine/http";
+import { HTTPException, HttpResponse, withCause } from "../../engine/http";
+import { previewSessionExpired } from "../errors";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { getEngineId, removeFile, writeFile } from "../../engine/storage";
@@ -259,7 +260,7 @@ router.get("/details/catalog", { response: LutDetailsCatalogResponse }, async ()
   } catch (error) {
     rethrowSiteErrors(error);
     log.error("LUT details catalog failed", { event: "lut_details_catalog_failed", ...lutErrorFields(error) });
-    throw new HTTPException(500, LUT_DETAILS_CATALOG_FAILED_DETAIL);
+    throw withCause(new HTTPException(500, LUT_DETAILS_CATALOG_FAILED_DETAIL), error);
   }
   return LutDetailsCatalogResponse.create({
     groups: catalog.groups
@@ -582,7 +583,7 @@ export async function uploadLut(file: File): Promise<{ status: string; message: 
       throw new HTTPException(422, LUT_UPLOAD_INVALID_DETAIL);
     }
     log.error("LUT upload failed", { event: "lut_upload_failed", ...fields });
-    throw new HTTPException(500, LUT_UPLOAD_FAILED_DETAIL);
+    throw withCause(new HTTPException(500, LUT_UPLOAD_FAILED_DETAIL), error);
   } finally {
     await removeFile(tmpPath);
   }
@@ -693,7 +694,7 @@ router.post("/merge", { body: MergeRequest, headers: PROJECT_CONTEXT, response: 
   } catch (error) {
     if (error instanceof HTTPException) throw error;
     rethrowSiteErrors(error);
-    throw new HTTPException(500, LUT_MERGE_FAILED_DETAIL);
+    throw withCause(new HTTPException(500, LUT_MERGE_FAILED_DETAIL), error);
   }
 });
 
@@ -771,7 +772,7 @@ router.post("/compare", { body: CompareRequest, headers: PROJECT_CONTEXT, respon
   } catch (error) {
     if (error instanceof HTTPException) throw error;
     rethrowSiteErrors(error);
-    throw new HTTPException(500, LUT_COMPARE_FAILED_DETAIL);
+    throw withCause(new HTTPException(500, LUT_COMPARE_FAILED_DETAIL), error);
   }
 });
 
@@ -790,7 +791,7 @@ router.get("/{lut_name}/colors", {
   let path: unknown;
   if (sessionId) {
     const session = sessionStore.get(sessionId);
-    if (session === null) throw new HTTPException(404, "Project preview session expired");
+    if (session === null) throw previewSessionExpired();
     path = session.lut_path ?? null;
   } else {
     path = await LUTManager.getLutPath(lutName);
@@ -979,7 +980,7 @@ router.get("/{lut_name}/details", { headers: PROJECT_CONTEXT, response: LutDetai
     if (error instanceof KeyError) throw new HTTPException(404, LUT_NOT_FOUND_DETAIL);
     rethrowSiteErrors(error);
     log.error("LUT details failed", { event: "lut_details_failed", lut_name: lutName, ...lutErrorFields(error) });
-    throw new HTTPException(500, LUT_DETAILS_FAILED_DETAIL);
+    throw withCause(new HTTPException(500, LUT_DETAILS_FAILED_DETAIL), error);
   }
 
   const stats = detail.coverage_stats;

@@ -9,7 +9,8 @@
 // the decoding is an `await`, so a preview whose resource was released meanwhile is removed again (404).
 import { type NdArray } from "../core/ndarray";
 import { NotImplementedError, OSError, PyTypeError, RuntimeError, UnidentifiedImageError, ValueError } from "../engine/errors";
-import { HTTPException } from "../engine/http";
+import { HTTPException, withCause } from "../engine/http";
+import { previewSessionExpired } from "./errors";
 import { readFileBytes, removeFile } from "../engine/storage";
 import { initImageCodec, openImageAsync } from "../lib/pillow_open";
 import { pyLower, pyStr, pyStrip } from "../lib/py_builtins";
@@ -267,7 +268,7 @@ export async function registerPreviewResourceUpload(
     // No registered record may remain after a failure, whatever the error.
     for (const id of [resourceId, previewId]) if (id) await registry.cleanupFile(id).catch(() => 0);
     if (error instanceof cc.ColorCheckerUnavailableError) {
-      throw new HTTPException(500, COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL, undefined);
+      throw withCause(new HTTPException(500, COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL, undefined), error);
     }
     if (error instanceof cc.ColorCheckerCalibrationError) {
       throw new HTTPException(422, COLORCHECKER_PREVIEW_GENERATION_FAILED_DETAIL);
@@ -279,7 +280,7 @@ export async function registerPreviewResourceUpload(
       error_type: (error as Error).name,
       error_message: (error as Error).message,
     });
-    throw new HTTPException(500, COLORCHECKER_PREVIEW_PREPARATION_FAILED_DETAIL);
+    throw withCause(new HTTPException(500, COLORCHECKER_PREVIEW_PREPARATION_FAILED_DETAIL), error);
   } finally {
     if (sourcePath !== null) await removeFile(sourcePath).catch(() => false);
   }
@@ -293,7 +294,7 @@ async function keepWhileOwnerExists(
 ): Promise<PreviewArtifactRegistration> {
   if ((await registry.getEntry(resourceId)) !== null) return preview;
   await registry.cleanupFile(preview.preview_id);
-  throw new HTTPException(404, PREVIEW_NOT_FOUND_DETAIL);
+  throw previewSessionExpired(PREVIEW_NOT_FOUND_DETAIL);
 }
 
 const isUnreadable = (error: unknown) =>
@@ -314,7 +315,7 @@ export async function registerPreviewForArtifact(
   if (context !== PREVIEW_CONTEXT_COLORCHECKER) throw new HTTPException(422, `Unsupported preview context: ${context}`);
   const resourceId = options.resource_id;
   const entry = await registry.getEntry(resourceId);
-  if (entry === null) throw new HTTPException(404, PREVIEW_NOT_FOUND_DETAIL);
+  if (entry === null) throw previewSessionExpired(PREVIEW_NOT_FOUND_DETAIL);
   const purpose = entry.purpose;
   if (purpose === COLORCHECKER_SOURCE_PURPOSE) {
     const cc = colorChecker();
@@ -324,7 +325,7 @@ export async function registerPreviewForArtifact(
       decoded = await cc.decodeColorcheckerFile(path, { file_name: filename, mime_type: "application/octet-stream" });
     } catch (error) {
       if (error instanceof cc.ColorCheckerUnavailableError) {
-        throw new HTTPException(500, COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL);
+        throw withCause(new HTTPException(500, COLORCHECKER_PREVIEW_SERVICE_UNAVAILABLE_DETAIL), error);
       }
       if (error instanceof cc.ColorCheckerCalibrationError) {
         throw new HTTPException(422, COLORCHECKER_PREVIEW_GENERATION_FAILED_DETAIL);
@@ -338,9 +339,9 @@ export async function registerPreviewForArtifact(
   }
 
   if (purpose === COLORCHECKER_FULL_PENDING_PURPOSE || purpose === COLORCHECKER_FULL_PURPOSE) {
-    if (entry.is_public !== false) throw new HTTPException(404, PREVIEW_NOT_FOUND_DETAIL);
+    if (entry.is_public !== false) throw previewSessionExpired(PREVIEW_NOT_FOUND_DETAIL);
     const resolved = await registry.resolve(resourceId);
-    if (resolved === null) throw new HTTPException(404, PREVIEW_NOT_FOUND_DETAIL);
+    if (resolved === null) throw previewSessionExpired(PREVIEW_NOT_FOUND_DETAIL);
     let rgb: Uint8Array;
     let width: number;
     let height: number;
@@ -365,7 +366,7 @@ export async function registerPreviewForArtifact(
     return keepWhileOwnerExists(registry, resourceId, preview);
   }
 
-  throw new HTTPException(404, PREVIEW_NOT_FOUND_DETAIL);
+  throw previewSessionExpired(PREVIEW_NOT_FOUND_DETAIL);
 }
 
 /** Validate an existing bounded public preview and return its URL and size (null when not readable). */

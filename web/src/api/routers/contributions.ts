@@ -12,7 +12,7 @@ import {
   BadZipFile, BinasciiError, DecompressionBombError, DecompressionBombWarning, FileNotFoundError, KeyError,
   OSError, PySyntaxError, PyTypeError, ValueError,
 } from "../../engine/errors";
-import { type EngineRequest, HTTPException, type HttpResponse, jsonResponse } from "../../engine/http";
+import { type EngineRequest, HTTPException, type HttpResponse, jsonResponse, withCause } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { ContributionStorageError } from "../../core/contribution_queue";
@@ -45,7 +45,7 @@ export async function respond(
       throw new HTTPException(404, "The selected local resource no longer exists. Refresh your library.");
     }
     if (error instanceof ContributionStorageError) {
-      throw new HTTPException(503, "The contribution queue is unavailable. Check local storage and retry.");
+      throw withCause(new HTTPException(503, "The contribution queue is unavailable. Check local storage and retry."), error);
     }
     if ([ValueError, KeyError, PyTypeError, OSError, BadZipFile].some((type) => error instanceof type)) {
       throw new HTTPException(422, "Check the selected calibration data and contribution fields.");

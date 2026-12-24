@@ -21,7 +21,7 @@ import {
   AttributeError, BadZipFile, FileExistsError, FileNotFoundError, KeyError, OSError, PyTypeError, RuntimeError,
   ValueError,
 } from "../../engine/errors";
-import { HTTPException } from "../../engine/http";
+import { HTTPException, withCause } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { lutRouterPort } from "../services/lut_registry_ports";
@@ -40,32 +40,26 @@ export const OfflineInstallRequest = t.model(
   { extra: "forbid", stripStrings: true },
 );
 
-/** `raise … from exc`. */
-function caused<T extends Error>(error: T, cause: unknown): T {
-  Object.defineProperty(error, "cause", { value: cause, configurable: true, writable: true });
-  return error;
-}
-
 /** `with _resource_errors(kind, action)`. */
 async function resourceErrors<T>(kind: ResourceKind, action: string, fn: () => Promise<T> | T): Promise<T> {
   try {
     return await fn();
   } catch (error) {
-    if (error instanceof SeedBusyError) throw caused(new HTTPException(409, error.message), error);
-    if (error instanceof FileNotFoundError) throw caused(new HTTPException(404, error.message), error);
+    if (error instanceof SeedBusyError) throw withCause(new HTTPException(409, error.message), error);
+    if (error instanceof FileNotFoundError) throw withCause(new HTTPException(404, error.message), error);
     if (
       error instanceof OSError || error instanceof ValueError || error instanceof RuntimeError ||
       error instanceof PyTypeError || error instanceof KeyError || error instanceof BadZipFile
     ) {
       // The material and LUT registry installers also hold exclusive writer locks.
       if ((error as { cause?: unknown }).cause instanceof FileExistsError) {
-        throw caused(new HTTPException(409, "Another resource installation is in progress"), error);
+        throw withCause(new HTTPException(409, "Another resource installation is in progress"), error);
       }
       log.warning("Offline resource operation failed", {
         event: "resource_seed_operation_failed", resource_kind: kind, operation: action,
         error_type: error.name, error_message: error.message,
       });
-      throw caused(new HTTPException(422, "Verify the offline resource collection and try again."), error);
+      throw withCause(new HTTPException(422, "Verify the offline resource collection and try again."), error);
     }
     throw error;
   }
@@ -99,10 +93,10 @@ router.put("/source", { body: SourceSettingsRequest }, async ({ body }) => {
     await saveSourcePreferences(body.mode, body.mirror_url);
   } catch (error) {
     if (error instanceof ValueError || error instanceof PyTypeError || error instanceof AttributeError) {
-      throw caused(new HTTPException(422, error.message), error);
+      throw withCause(new HTTPException(422, error.message), error);
     }
     if (error instanceof OSError) {
-      throw caused(new HTTPException(503, "Resource source settings could not be saved. Check local storage and retry."), error);
+      throw withCause(new HTTPException(503, "Resource source settings could not be saved. Check local storage and retry."), error);
     }
     throw error;
   }
@@ -132,7 +126,7 @@ router.post("/source/check", { body: SourceCheckRequest }, async ({ body }) => {
       error instanceof LutRegistryError || error instanceof HTTPError || error instanceof ValueError ||
       error instanceof RuntimeError || error instanceof OSError
     ) {
-      throw caused(
+      throw withCause(
         new HTTPException(502, "The catalog could not be reached. Retry, choose another source or browse an offline pack."),
         error,
       );

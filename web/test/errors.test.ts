@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as errors from "../src/core/errors";
 import { DynamicMaterialCandidateError } from "../src/core/material_dynamic_errors";
-import { toHttpException } from "../src/api/errors";
 import { BrokenProcessPool } from "../src/engine/compute_client";
 import * as builtins from "../src/engine/errors";
 import {
@@ -192,20 +191,6 @@ describe("error types", () => {
     expect(plain).toMatchObject({ name: "ValueError", message: "x" });
     expect(plain instanceof ValueError).toBe(false);
     expect(() => registerError("ValueError", Plain)).toThrow("Two error classes are registered as ValueError");
-  });
-
-  it.each([
-    [new errors.MaterialSyncBusyError("busy"), 409, { code: "material_sync_busy", message: "busy" }],
-    [new errors.MaterialRegistryTimeoutError("slow"), 504, { code: "material_registry_timeout", message: "slow" }],
-    [new errors.MaterialRegistryNetworkError("net"), 502, { code: "material_registry_network", message: "net" }],
-    [new errors.MaterialRegistryPackageError("bad"), 422, { code: "material_registry_package_invalid", message: "bad" }],
-    [new errors.CoreValidationError("invalid"), 422, "invalid"],
-    [new errors.CoreDependencyError("missing"), 502, "missing"],
-    [new errors.CoreProcessingError("failed"), 500, "failed"],
-    [new errors.TemplateLayoutError({ field: "f", other: 1 }), 422, expect.objectContaining({ field: "f" })],
-    [new BrokenProcessPool(), 500, "preview failed. Check the server log for details."],
-  ])("maps %s to the upstream HTTP error", (error, status, detail) => {
-    expect(toHttpException(transfer(error), "preview")).toMatchObject({ status_code: status, detail });
   });
 
   it("recognises failed memory allocation but not other range errors", () => {

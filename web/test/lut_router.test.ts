@@ -10,7 +10,7 @@
 //   with toEqual; lists are compared in order. 422 bodies are compared as loc, msg and type.
 // - Masked on both sides only: random opaque references (`lut-ref/<32 hex>`) and the merge timestamp. Library paths
 //   must be the same `lut-preset/...` references.
-// - An exception that upstream does not handle is the app's 500 `{"detail": "Internal server error"}`; only the
+// - An exception that upstream does not handle is an internal error (see support/old_errors.ts); only the
 //   status and body are compared (the exception type and text are recorded as information).
 // - `/project-source`: status, media type `application/zip`, the `X-Project-Filename` header, and the path given
 //   to `pack_lut_source` (a library path, or a temporary file, written "<temp>"); the body is what the port
@@ -46,6 +46,7 @@ import { changeUserFiles, listUserFiles, readUserFileBytes } from "../src/engine
 import type { NpyArray } from "../src/lib/npy";
 import { pyJsonDumps } from "../src/lib/python_json";
 import { LUTManager } from "../src/utils/lut_manager";
+import { currentErrors } from "./support/old_errors";
 
 type Outcome = { value: unknown } | { error: [string, string] };
 interface Calls {
@@ -140,6 +141,7 @@ const KNOWN_DIFFERENCES: Record<string, string> = {
     "httpx leaves out an empty filename, so upstream saw a text field (422 from the form); the Web test sends a File " +
     "named \"\", which upstream receives from a browser as UploadFile with filename \"\" (\"unknown\", unsupported type)",
 };
+currentErrors(expected.cases, { stage: "lut" });
 const isLibraryPath = (path: string) => path.startsWith("lut-preset/");
 
 function uploadBytes(source: string): Uint8Array<ArrayBuffer> {

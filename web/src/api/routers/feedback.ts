@@ -7,7 +7,7 @@
 import {
   JSONDecodeError, KeyError, NotImplementedError, OSError, PyTypeError, ValueError,
 } from "../../engine/errors";
-import { type EngineRequest, HTTPException } from "../../engine/http";
+import { type EngineRequest, HTTPException, withCause } from "../../engine/http";
 import { APIRouter, RequestValidationError } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { deepcopyJson, pyBool, pyStrip } from "../../lib/py_builtins";
@@ -444,7 +444,7 @@ function storageFailure(message: string, error: unknown, path: string, sessionId
     path,
     session_id: sessionId,
   });
-  return new HTTPException(500, "Internal error storing report");
+  return withCause(new HTTPException(500, "Internal error storing report"), error);
 }
 
 async function saveScreenshot(

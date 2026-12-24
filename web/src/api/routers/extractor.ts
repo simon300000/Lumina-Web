@@ -28,7 +28,7 @@ import { LUTMetadata, paletteEntry } from "../../config/lut_metadata";
 import {
   AttributeError, IndexError, JSONDecodeError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
 } from "../../engine/errors";
-import { HTTPException } from "../../engine/http";
+import { HTTPException, withCause } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { getEngineId, openFileWriter, readFileBytes, removeFile, writeFile } from "../../engine/storage";
@@ -172,7 +172,7 @@ export async function registerFinalLutDownload(registry: FileRegistry, lutPath: 
       event: "extractor_lut_download_registration_failed", status_code: 500, ...fields, lut_filename: filename, suffix,
       ttl_seconds: EXTRACTOR_LUT_DOWNLOAD_TTL_SECONDS,
     });
-    throw new HTTPException(500, EXTRACTOR_LUT_DOWNLOAD_REGISTRATION_FAILED_DETAIL);
+    throw withCause(new HTTPException(500, EXTRACTOR_LUT_DOWNLOAD_REGISTRATION_FAILED_DETAIL), error);
   }
 }
 
@@ -404,7 +404,7 @@ async function colorcheckerStep<T>(body: () => Promise<T>): Promise<T> {
   try {
     return await body();
   } catch (error) {
-    if (error instanceof ColorCheckerUnavailableError) throw new HTTPException(500, COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL);
+    if (error instanceof ColorCheckerUnavailableError) throw withCause(new HTTPException(500, COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL), error);
     if (error instanceof ColorCheckerCalibrationError) throw new HTTPException(422, COLORCHECKER_PROCESSING_FAILED_DETAIL);
     throw error;
   }
@@ -720,7 +720,7 @@ router.post("/colorchecker-calibrate", {
         error_type: error.name, error_message: error.message,
       });
       throw unavailable
-        ? new HTTPException(500, COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL)
+        ? withCause(new HTTPException(500, COLORCHECKER_SERVICE_UNAVAILABLE_DETAIL), error)
         : new HTTPException(422, COLORCHECKER_PROCESSING_FAILED_DETAIL);
     }
     if (fullFileId && (error instanceof Cv2Error || error instanceof OSError || error instanceof RuntimeError ||

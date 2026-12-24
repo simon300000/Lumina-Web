@@ -19,13 +19,14 @@ import { fileExists, readFileBytes, writeFile } from "../../src/engine/storage";
 import { VectorizerJob } from "../../src/wasm/vectorizer";
 import { DEFAULTS } from "./helpers";
 import { type Difference, LIMITS, type VectorizerOutput, compare, initRenderer } from "./metrics";
+import { currentErrors } from "../support/old_errors";
 
 const root = new URL("../../../tests/fixtures/vectorizer-files/", import.meta.url);
 const read = (name: string) => new Uint8Array(readFileSync(new URL(name, root)));
 const text = (bytes: Uint8Array) => new TextDecoder().decode(bytes);
 
 interface ApiResult { status: number; body: unknown; worker_params: unknown }
-const api = JSON.parse(text(read("api.json"))) as {
+const api = currentErrors(JSON.parse(text(read("api.json"))), { stage: "vectorizer" }) as {
   defaults: unknown;
   cases: (ApiResult & { params: string | null; filename: string; content_type: string })[];
   worker_errors: Record<string, ApiResult>;
@@ -56,6 +57,19 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const FAILED = {
+  detail: {
+    code: "internal_processing_error", message: "Processing failed. Use the request ID to locate the error.",
+    recoverable: false, stage: "vectorizer",
+  },
+};
+const OUT_OF_MEMORY = {
+  detail: {
+    code: "processing_out_of_memory", recoverable: true, stage: "vectorizer",
+    message: "Reduce the target size or pixel density, or close other programs and retry.",
+  },
+};
+
 describe("routes", () => {
   test("defaults", async () => {
     expect(json(await request("GET", "/api/vectorize/defaults"))).toEqual(api.defaults);
@@ -84,11 +98,10 @@ describe("routes", () => {
     }
   });
 
-  test("a JavaScript TypeError is a bug, not a worker error", async () => {
+  test("a JavaScript TypeError has the answer of an unexpected error", async () => {
     vi.spyOn(workerPool, "submit").mockRejectedValue(new TypeError("bug"));
     const response = await post("{}", new File(["x"], "a.png"));
-    expect(response.status).toBe(500);
-    expect(json(response)).not.toEqual(api.worker_errors.TypeError.body);
+    expect([response.status, json(response)]).toEqual([500, FAILED]);
   });
 
   test("a picture becomes a downloadable SVG", async () => {
@@ -112,17 +125,17 @@ describe("routes", () => {
     expect(error).toBeInstanceOf(RuntimeError);
     vi.spyOn(workerPool, "submit").mockRejectedValue(error);
     const response = await post("{}", new File(["x"], "a.png"));
-    expect([response.status, json(response)]).toEqual([500, { detail: "Vectorization failed. Check server logs for details." }]);
+    expect([response.status, json(response)]).toEqual([500, FAILED]);
   });
 
-  // check_vectorizer_memory_error.py shows both responses of the original app. Real failed allocations in C++ are
+  // Upstream e31d78c8 answers 507 to MemoryError (it was "Internal server error" in ec3df716). Real failed allocations in C++ are
   // tested in vectorizer.test.ts.
   test.each([
-    [new MemoryError("std::bad_alloc"), MemoryError, "Internal server error"],
-    [new RuntimeError("cv::Mat"), RuntimeError, "Vectorization failed. Check server logs for details."],
-    [new WebAssembly.RuntimeError("unreachable"), RuntimeError, "Vectorization failed. Check server logs for details."],
-    [new RangeError("Array buffer allocation failed"), RuntimeError, "Vectorization failed. Check server logs for details."],
-  ])("%s in the module goes through the worker and the route", async (thrown, type, detail) => {
+    [new MemoryError("std::bad_alloc"), MemoryError, 507, OUT_OF_MEMORY],
+    [new RuntimeError("cv::Mat"), RuntimeError, 500, FAILED],
+    [new WebAssembly.RuntimeError("unreachable"), RuntimeError, 500, FAILED],
+    [new RangeError("Array buffer allocation failed"), RuntimeError, 500, FAILED],
+  ])("%s in the module goes through the worker and the route", async (thrown, type, status, body) => {
     vi.spyOn(VectorizerJob.prototype, "run").mockImplementation(() => { throw thrown; });
     const dispose = vi.spyOn(VectorizerJob.prototype, "dispose");
     const error = await vectorizeFile(read("files/rgb.png"), VectorizeParams.create({})).catch((e: unknown) => e);
@@ -133,7 +146,7 @@ describe("routes", () => {
     vi.spyOn(workerPool, "submit").mockRejectedValue(error);
     for (const headers of [new Headers(), new Headers({ "X-Lumina-Async": "1" })]) {
       const response = await post("{}", new File(["x"], "a.png"), headers);
-      expect([response.status, json(response)]).toEqual([500, { detail }]);
+      expect([response.status, json(response)]).toEqual([status, body]);
     }
   });
 });

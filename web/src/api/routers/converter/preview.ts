@@ -30,7 +30,7 @@ import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
   EOFError, KeyError, NotImplementedError, OSError, ParseError, PyTypeError, RuntimeError, ValueError,
 } from "../../../engine/errors";
-import { HTTPException } from "../../../engine/http";
+import { HTTPException, withCause } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import { fileExists, getEngineId, readFile, readFileBytes, removeFile } from "../../../engine/storage";
@@ -41,7 +41,7 @@ import { type Element, initElementTree, parse as parseElementTree } from "../../
 import { pyFloatFromString, pyRoundInt, pyStrip } from "../../../lib/py_builtins";
 import { fileRegistry, sessionStore, workerPool } from "../../dependencies";
 import { dynamicMaterialResultFromCache } from "../../dynamic_material_response";
-import { toHttpException } from "../../errors";
+import { previewSessionExpired, toHttpException } from "../../errors";
 import { ensurePngTempfile } from "../../file_bridge";
 import type { FileRegistry } from "../../file_registry";
 import {
@@ -626,7 +626,7 @@ router.post("/crop", {
         log.error("Crop result registration failed", {
           event: "converter_crop_registration_failed", error_type: error.name, error_message: error.message,
         });
-        throw new HTTPException(500, CROP_FAILED_DETAIL);
+        throw withCause(new HTTPException(500, CROP_FAILED_DETAIL), error);
       }
       throw error;
     }
@@ -930,7 +930,7 @@ router.post("/preview", {
     if (error instanceof DynamicMaterialCandidateError || error instanceof DynamicMaterialSolverError) {
       handleCoreError(error, "preview generation");
     }
-    if (error instanceof BrokenProcessPool) throw new HTTPException(503, PREVIEW_GENERATION_FAILED_DETAIL);
+    if (error instanceof BrokenProcessPool) throw withCause(new HTTPException(503, PREVIEW_GENERATION_FAILED_DETAIL), error);
     if (isRouterHandledError(error)) {
       const publicDetail = publicPipelineValidationDetail(error, {
         sourceIsUserUpload: surfaceConfig === null,
@@ -953,7 +953,7 @@ router.post("/preview", {
         error_message: PREVIEW_GENERATION_FAILED_DETAIL,
         error,
       });
-      throw new HTTPException(500, PREVIEW_GENERATION_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, PREVIEW_GENERATION_FAILED_DETAIL), error);
     }
     throw error;
   } finally {
@@ -1282,7 +1282,7 @@ async function computeLayerImagesCacheKey(
 
 function requirePreviewCacheForLayerImages(sessionData: Record<string, any>): [Record<string, any>, PreviewCacheRef | null] {
   const cache = sessionData.preview_cache ?? null;
-  if (cache === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (cache === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   if (typeof cache !== "object" || Array.isArray(cache) || cache instanceof Map) {
     throw new HTTPException(400, "Invalid preview cache");
   }
@@ -1298,7 +1298,7 @@ async function requirePreviewCacheForHeightmap(sessionData: Record<string, any>)
     return Object.assign(cache, hydrated);
   } catch (error) {
     if (isCacheLoadError(error)) {
-      throw new HTTPException(409, "Preview cache is unavailable. Re-run preview before uploading a heightmap.");
+      throw previewSessionExpired("Preview cache is unavailable. Re-run preview before uploading a heightmap.");
     }
     throw error;
   }
@@ -1378,7 +1378,7 @@ router.get("/layer-images/{session_id}", {}, async ({ path }) => {
     });
   } catch (error) {
     if (cacheRef !== null && isCacheLoadError(error)) {
-      throw new HTTPException(409, LAYER_IMAGES_PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+      throw previewSessionExpired(LAYER_IMAGES_PREVIEW_CACHE_UNAVAILABLE_DETAIL);
     }
     throw error;
   }
@@ -1415,13 +1415,13 @@ router.post("/keychain-anchor", { body: KeychainAnchorRequest, response: Keychai
   const session = requireSession(sessionStore, body.session_id);
   const cache = session.preview_cache ?? null;
   if (cache === null || typeof cache !== "object" || Array.isArray(cache)) {
-    throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+    throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   }
   const metadata = getPreviewCacheMetadata(cache);
   const isVector = metadata.modeling_mode === "vector";
   const field = isVector ? "keychain_vector_body" : "mask_solid";
   const path = getPreviewCacheFieldPath(cache, field);
-  if (path === null) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+  if (path === null) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   let pixelScale = metadata.pixel_scale;
   if (!pixelScale) {
     if (!("target_width_mm" in metadata)) throw new KeyError("target_width_mm");
@@ -1444,7 +1444,7 @@ router.post("/keychain-anchor", { body: KeychainAnchorRequest, response: Keychai
     });
     return { x, y };
   } catch (error) {
-    if (error instanceof FileNotFoundError) throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+    if (error instanceof FileNotFoundError) throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
     if (error instanceof KeychainPlacementError) throw toHttpException(error, "Keychain attachment");
     throw error;
   }
@@ -1457,7 +1457,7 @@ router.post("/vector-preview-renderer", {
   const sessionData = requireSession(store, body.session_id);
   const cache = sessionData.preview_cache ?? null;
   if (cache === null || typeof cache !== "object" || Array.isArray(cache)) {
-    throw new HTTPException(409, PREVIEW_CACHE_UNAVAILABLE_DETAIL);
+    throw previewSessionExpired(PREVIEW_CACHE_UNAVAILABLE_DETAIL);
   }
   const metadata = getPreviewCacheMetadata(cache);
   const modelingMode = pyStrip(String(metadata.modeling_mode || "")).toLowerCase();

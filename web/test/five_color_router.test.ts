@@ -7,7 +7,7 @@
 //   cache and clear-cache empties it).
 // - Status code and JSON body equal after JSON parsing; 422 validation bodies compared as loc, msg and type. Only
 //   `/api/files/<id>` ids are masked. An exception the router does not handle is the app's 500
-//   `{"detail": "Internal server error"}` on both sides (its type and text are information only).
+//   an internal error on both sides (support/old_errors.ts; its type and text are information only).
 // - Log records of api.routers.five_color: level and `event`, in order, exact.
 // - generate-swatch: the exporter arguments (without the scene; output_path with the timestamp masked) and the
 //   scene exact, as in five_color_combination.test.ts; the registered download is named
@@ -21,6 +21,7 @@ import { readFileBytes } from "../src/engine/storage.ts";
 import { decodePng } from "../src/lib/pillow_cover_ops.ts";
 import { expected, installLibrary, maskTimestamp, sha256 } from "./support/five_color.ts";
 import { installMachineRegistry } from "./support/threemf_package.ts";
+import { currentErrors } from "./support/old_errors.ts";
 
 const state = vi.hoisted(() => ({ events: [] as [string, unknown][], exports: [] as any[] }));
 
@@ -64,7 +65,7 @@ interface Case {
   download_filename?: string;
   preview?: unknown[];
 }
-const cases = expected.routes as Case[];
+const cases = currentErrors(expected.routes as Case[], { stage: "five_color" });
 
 beforeAll(async () => {
   installMachineRegistry();

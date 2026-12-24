@@ -25,6 +25,7 @@ import {
   BASE, START, type ServerReply, archive, canonical, connectReferencePorts, fixture, installFetch, readLibrary,
   resetData, server, writeLibrary,
 } from "./registry_material_support";
+import { currentErrors, withNewMaterialFields } from "./support/old_errors";
 
 process.env.TZ = "UTC";
 
@@ -150,7 +151,7 @@ afterAll(() => {
 });
 
 describe("material library references", () => {
-  for (const { name, library: initial, steps } of fixture("cases.json") as Case[]) {
+  for (const { name, library: initial, steps } of currentErrors(fixture("cases.json") as Case[], { stage: "material_sync" })) {
     it(name, async () => {
       vi.advanceTimersByTime(10 * 60 * 1000); // Let the caches in memory expire.
       vi.setSystemTime(START);
@@ -164,7 +165,7 @@ describe("material library references", () => {
         if (step.server) server.replies = step.server;
         else if (step.write) await writeLibrary(step.write);
         else if (step.method) {
-          expect(canonical(toPlainJson(await callApi(step))), label).toBe(canonical(toPlainJson(step.expected)));
+          expect(canonical(toPlainJson(await callApi(step))), label).toBe(canonical(withNewMaterialFields(toPlainJson(step.expected))));
         } else {
           const expected = { ...step.expected };
           const actual = await outcome(() => OPERATIONS[step.op!](camelCase(step.args ?? {})));

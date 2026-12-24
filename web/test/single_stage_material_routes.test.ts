@@ -27,11 +27,12 @@ import type { EngineRequest, FormEntry } from "../src/engine/http";
 import { readFileBytes } from "../src/engine/storage";
 import { changeUserFiles } from "../src/engine/user_files";
 import { installMachineRegistry } from "./support/threemf_package";
+import { currentErrors } from "./support/old_errors";
 
 const fixtures = fileURLToPath(new URL("../../tests/fixtures/", import.meta.url));
-const { records } = JSON.parse(
+const { records } = currentErrors(JSON.parse(
   readFileSync(join(fixtures, "single_stage_material_routes/routes.json"), "utf8"),
-) as { records: any[] };
+) as { records: any[] }, { stage: "extractor" });
 const library = join(fixtures, "material_solver/materials");
 
 function files(folder: string): string[] {

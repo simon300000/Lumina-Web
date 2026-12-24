@@ -23,7 +23,7 @@ import {
 } from "../../core/single_stage/material_library";
 import { MaterialTree, baseName, joinPath } from "../../core/single_stage/material_tree";
 import { FileNotFoundError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors";
-import { HTTPException } from "../../engine/http";
+import { HTTPException, withCause } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import { removeFile } from "../../engine/storage";
@@ -89,7 +89,7 @@ router.get("/gradient-card-materials", {
         include_file_urls: includeFileUrls,
         ...errorFields(error),
       });
-      throw new HTTPException(500, GRADIENT_CARD_MATERIAL_LIBRARY_LIST_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, GRADIENT_CARD_MATERIAL_LIBRARY_LIST_FAILED_DETAIL), error);
     }
     throw error;
   }
@@ -118,7 +118,7 @@ router.get("/gradient-card-materials", {
       material_count: materials.length,
       ...errorFields(error),
     });
-    throw new HTTPException(500, GRADIENT_CARD_MATERIAL_LIBRARY_LIST_FAILED_DETAIL);
+    throw withCause(new HTTPException(500, GRADIENT_CARD_MATERIAL_LIBRARY_LIST_FAILED_DETAIL), error);
   }
 
   return {
@@ -250,7 +250,7 @@ function raiseLogged(message: string, error: unknown, { context, event, sessionI
   const extra: Record<string, unknown> = { event, context, ...errorFields(error) };
   if (sessionId) extra.session_id = sessionId;
   log.error(message, { ...extra, error });
-  throw new HTTPException(500, `${context} failed. Check the server log for details.`);
+  throw withCause(new HTTPException(500, `${context} failed. Check the server log for details.`), error);
 }
 
 /** `_raise_internal_route_error` */
@@ -787,7 +787,7 @@ router.post("/gradient-card-materials/import", {
     if (error instanceof PyTypeError || error instanceof OSError || error instanceof RuntimeError) {
       await rollbackImportedMaterials(importedDirectoryNames);
       failed(500, error);
-      throw new HTTPException(500, GRADIENT_CARD_MATERIAL_IMPORT_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, GRADIENT_CARD_MATERIAL_IMPORT_FAILED_DETAIL), error);
     }
     throw error;
   }
@@ -1019,7 +1019,7 @@ import { readLargeFile } from "../../engine/large_files";
 import { formatFixed, pyBool, pyFloatValue, pyIntNumber, pyRepr } from "../../lib/py_builtins";
 import { floatRepr, pyJsonDumps } from "../../lib/python_json";
 import { workerPool } from "../dependencies";
-import { toHttpException } from "../errors";
+import { previewSessionExpired, toHttpException } from "../errors";
 import { validateExportDeviceSelection } from "../export_device_validation";
 import {
   MaterialCacheOverviewResponse, MaterialColorSuggestionsResponse, MaterialDynamicCacheDeleteResponse,
@@ -1399,7 +1399,7 @@ router.get("/material-solver-caches", { response: MaterialSolverCacheListRespons
       log.error("Material solver cache list failed", {
         event: "material_solver_cache_list_failed", ...workbenchErrorFields(error),
       });
-      throw new HTTPException(500, MATERIAL_SOLVER_CACHE_LIST_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, MATERIAL_SOLVER_CACHE_LIST_FAILED_DETAIL), error);
     }
     throw error;
   }
@@ -1484,7 +1484,7 @@ router.post("/material-solver-cache/build", {
         layer_count: form.layer_count, layer_height_mm: form.layer_height_mm, substrate: form.substrate,
         grid_resolution: form.grid_resolution,
       });
-      throw new HTTPException(500, MATERIAL_SOLVER_CACHE_BUILD_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, MATERIAL_SOLVER_CACHE_BUILD_FAILED_DETAIL), error);
     }
     throw error;
   }
@@ -1622,7 +1622,7 @@ router.post("/material-solver-runtime/build", {
         layer_count: form.layer_count, layer_height_mm: form.layer_height_mm, substrate: form.substrate,
         candidate_budget: form.candidate_budget,
       });
-      throw new HTTPException(500, MATERIAL_SOLVER_RUNTIME_BUILD_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, MATERIAL_SOLVER_RUNTIME_BUILD_FAILED_DETAIL), error);
     }
     throw error;
   }
@@ -1785,7 +1785,7 @@ router.post("/material-solver-cache/suggest-colors", {
   let materials: MaterialParams[];
   if (form.session_id) {
     const session = sessionStore.get(form.session_id);
-    if (session === null) throw new HTTPException(404, "Project preview session expired");
+    if (session === null) throw previewSessionExpired();
     const selected = session.selected_materials;
     if (!(Array.isArray(selected) && selected.length === dirNames.length && selected.every((v, i) => v === dirNames[i]))) {
       throw new HTTPException(422, "Material selection differs from the project preview");
@@ -2022,7 +2022,7 @@ async function runMaterialCompute<T>(
       event: failedEvent, ...workbenchErrorFields(error), ...comboLogFields(combo),
     });
     const httpError = toHttpException(error, "Material combination computation");
-    if (httpError.status_code === 500) throw new HTTPException(500, failedDetail, httpError.headers);
+    if (httpError.status_code === 500) throw withCause(new HTTPException(500, failedDetail, httpError.headers), error);
     throw httpError;
   }
 }

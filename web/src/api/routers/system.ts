@@ -20,7 +20,7 @@ import {
   FileNotFoundError, JSONDecodeError, KeyError, OSError, PyTypeError, RuntimeError, UnicodeError, ValueError,
 } from "../../engine/errors";
 import { getValue, transaction } from "../../engine/db";
-import { HTTPException } from "../../engine/http";
+import { HTTPException, withCause } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
 import {
@@ -551,7 +551,7 @@ router.post("/image-preview", { form: { file: t.file() } }, async ({ form }) => 
         error_message: exc.message,
         original_filename: originalFilename,
       });
-      throw new HTTPException(500, IMAGE_PREVIEW_PREPARATION_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, IMAGE_PREVIEW_PREPARATION_FAILED_DETAIL), exc);
     }
     throw exc;
   }
@@ -800,7 +800,7 @@ router.post("/settings", { body: UserSettings, response: SaveSettingsResponse },
         error_message: exc.message,
         settings_path: SETTINGS_FILE,
       });
-      throw new HTTPException(500, SETTINGS_SAVE_FAILED_DETAIL);
+      throw withCause(new HTTPException(500, SETTINGS_SAVE_FAILED_DETAIL), exc);
     }
     throw exc;
   }

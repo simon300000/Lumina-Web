@@ -28,6 +28,17 @@ import { boundsMatch, volumeMatches } from "./core/model_surface/rules";
 type Json = any;
 const fixtures = new URL("../../tests/fixtures/", import.meta.url);
 const expected: Json = JSON.parse(readFileSync(new URL("model_surface/routes/routes.json", fixtures), "utf8"));
+// Upstream e31d78c8 (_source_unavailable_error) changed this answer; the reference is from ec3df716.
+expect(expected.select_unknown_model).toEqual({ status: 404, body: { detail: "Uploaded model file is unavailable." } });
+expected.select_unknown_model = {
+  status: 409,
+  body: {
+    detail: {
+      code: "model_surface_source_unavailable", message: "Upload the surface model again and select a surface.",
+      stage: "model_surface", recoverable: true,
+    },
+  },
+};
 const COLOR_MODE = "4-Color (RYBW)";
 const LUT_PATH = "luts/rybw4.npy";
 const NORMALISED_KEYS = new Set(["preview_url", "preview_3d_url", "glb_url", "layer_images", "color_palette",

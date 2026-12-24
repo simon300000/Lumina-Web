@@ -793,8 +793,10 @@ describe("cache cleanup", () => {
       const body = await withBusyFiles([busy], clearCache);
       const after = await snapshot();
       release();
+      // Upstream e31d78c8: this tab gives up its record of `shared`, which the other tab's record keeps, and the
+      // session ends because the records keep its files.
       expect(body).toMatchObject({
-        deleted_files: 1, freed_bytes: 3, details: { registry_cleaned: 1, sessions_cleaned: 0, output_files_cleaned: 0 },
+        deleted_files: 1, freed_bytes: 3, details: { registry_cleaned: 2, sessions_cleaned: 1, output_files_cleaned: 0 },
       });
       expect(expectExact([body], before.files, after.files)).toEqual([own]);
       await expectNoBrokenEntries();

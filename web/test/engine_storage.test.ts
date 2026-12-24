@@ -5,7 +5,10 @@ import { handleRequest } from "../src/api/app";
 import { fileRegistry, sessionStore } from "../src/api/dependencies";
 import * as commit from "../src/api/editor_commit";
 import { FileRegistry, type FileEntry } from "../src/api/file_registry";
-import { SessionStore } from "../src/api/session_store";
+import { setEnv } from "../src/api/environ";
+import { SlicerLaunchRequest } from "../src/api/schemas/slicer";
+import { SavedMaterialLibraryItemResponse } from "../src/api/schemas/responses";
+import { SessionStore, sessionAssetLock } from "../src/api/session_store";
 import {
   closeDatabase, DB_NAME, DB_VERSION, getValue, setValue, transaction, upgradeSchema,
 } from "../src/engine/db";
@@ -102,6 +105,39 @@ describe("SessionStore", () => {
     expect(store.getInactiveSessionIds()).toEqual([]);
     expect([await fileExists(busy), await fileExists(kept), await fileExists(other)]).toEqual([false, true, false]);
   });
+
+  it("publishes and clears fields together with their file", async () => {
+    const store = new SessionStore(10);
+    const id = store.create();
+    store.registerTempFile(id, "old");
+    store.put(id, "gone", 1);
+    advance(9);
+    expect(store.updateActiveFields(id, { wire: "new" }, { tempPath: "new", retirePath: "old", remove: ["gone"] })).toBe(true);
+    expect(store.get(id)).toEqual({ wire: "new" });
+    expect(store.getTempFilePaths(id)).toEqual(["new"]);
+    advance(9); // The lease was renewed.
+    expect(store.updateActiveFields(id, {}, { retirePath: "unknown" })).toBe(true);
+    expect(store.getTempFilePaths(id)).toEqual(["new"]);
+    expect(store.updateActiveFields("missing", { a: 1 }, { tempPath: "x" })).toBe(false);
+    expect(store.exists("missing")).toBe(false);
+    await store.close(id);
+    expect(store.updateActiveFields(id, { a: 1 }, { tempPath: "x" })).toBe(false);
+    expect(store.getTempFilePaths(id)).toEqual([]);
+  });
+
+  it("leaves a file to the registry entry that still has it", async () => {
+    const registry = new FileRegistry();
+    const store = new SessionStore();
+    store.fileRegistry = registry;
+    const id = store.create();
+    const path = await writeFile("3mf");
+    store.registerTempFile(id, path);
+    const file = await registry.registerPath("other", path, "kept.3mf");
+    await store.close(id);
+    expect([store.getInactiveSessionIds(), await fileExists(path)]).toEqual([[], true]);
+    expect(await registry.cleanupFile(file)).toBe(1);
+    expect(await fileExists(path)).toBe(false);
+  });
 });
 
 describe("FileRegistry", () => {
@@ -140,6 +176,18 @@ describe("FileRegistry", () => {
     expect(await registry.getEntry(removed)).toBeNull();
     expect(await registry.getEntry(other)).not.toBeNull();
     expect(await registry.getEntry(kept)).toMatchObject({ session_id: null, lifecycle: "ephemeral", ttl_seconds: 60 });
+  });
+
+  it("deletes a file only with the last entry that has its path", async () => {
+    const path = await writeFile("shared");
+    const first = await registry.registerPath("s", path, "a.3mf");
+    const second = await registry.registerPath("other", path, "b.3mf", { ttlSeconds: 10 });
+    expect(await registry.cleanupSession("s")).toBe(1);
+    expect(await registry.getEntry(first)).toBeNull();
+    expect((await registry.resolve(second))!.path).toBe(path);
+    advance(10);
+    expect(await registry.cleanupExpired()).toBe(1);
+    expect(await fileExists(path)).toBe(false);
   });
 
   it("expires a session file that could not be deleted, then retries", async () => {
@@ -317,6 +365,7 @@ describe("app", () => {
     expect(health.headers.get("x-request-id")).toBe("abc");
     expect(health.json()).toMatchObject({
       status: "ok", service: "lumina-studio", desktop_instance_id: null, version: "2.0",
+      feedback_upload_enabled: false,
       worker_pool: { healthy: false },
     });
     const missing = await call("POST", "/api/session/heartbeat", { session_id: "none" });
@@ -347,11 +396,90 @@ describe("app", () => {
     expect((await call("GET", `/api/files/${keep}`)).status).toBe(404);
   });
 
+  it("reports whether feedback can be uploaded", async () => {
+    try {
+      for (const [url, enabled] of [["https://feedback.test/", true], ["off", false], ["/", false], ["", false]] as const) {
+        setEnv("LUMINA_FEEDBACK_SERVER_URL", url);
+        expect((await call("GET", "/api/health")).json(), url).toMatchObject({ feedback_upload_enabled: enabled });
+      }
+    } finally {
+      setEnv("LUMINA_FEEDBACK_SERVER_URL", null);
+    }
+  });
+
+  it("cleans a session but keeps its inputs, wire map and the GLB that the viewer shows", async () => {
+    const session = sessionStore.create();
+    const register = (name: string) => fileRegistry.registerBytes(session, name, name);
+    const [thumbnail, current, previous, old] =
+      [await register("wire.png"), await register("a.glb"), await register("b.glb"), await register("c.glb")];
+    const [wireMap, image, other] = [await writeFile("w"), await writeFile("i"), await writeFile("o")];
+    for (const path of [wireMap, image, other]) sessionStore.registerTempFile(session, path);
+    sessionStore.updateActiveFields(session, {
+      cloisonne_wire_map_path: wireMap, cloisonne_wire_map_thumbnail_url: `/api/files/${thumbnail}`, image_path: image,
+      preview_cache: { glb_url: null, previous_glb_url: `/api/files/${previous}?v=1` },
+    });
+    const clean = async () => (await call("POST", "/api/convert/cleanup-session-files", { session_id: session })).json();
+    const kept = async () => [...(await fileRegistry.getSessionEntries(session)).keys()].sort();
+
+    // During a rebuild, the viewer still shows the previous GLB.
+    expect(await clean()).toEqual({ status: "success", cleaned: 3 });
+    expect(await kept()).toEqual([thumbnail, previous].sort());
+    expect(await fileRegistry.getEntry(old)).toBeNull();
+    expect(await fileRegistry.getEntry(current)).toBeNull();
+    expect(sessionStore.getTempFilePaths(session)).toEqual([wireMap, image]);
+
+    const next = await register("d.glb");
+    sessionStore.put(session, "preview_cache", { glb_url: `/api/files/${next}`, previous_glb_url: null });
+    expect(await clean()).toEqual({ status: "success", cleaned: 1 });
+    expect(await kept()).toEqual([thumbnail, next].sort());
+
+    // Another session's GLB is not kept for this one.
+    const foreign = await fileRegistry.registerBytes("foreign", "x", "x.glb");
+    sessionStore.put(session, "preview_cache", { glb_url: `/api/files/${foreign}` });
+    expect(await clean()).toEqual({ status: "success", cleaned: 1 });
+    expect(await kept()).toEqual([thumbnail]);
+    expect((await call("POST", "/api/session/close", { session_id: session })).json())
+      .toEqual({ status: "ok", cleaned_files: 3 });
+  });
+
+  it("waits for a change of the session's files before it cleans or closes", async () => {
+    const session = sessionStore.create();
+    let finish!: () => void;
+    const change = sessionAssetLock(session).run(() => new Promise<void>((resolve) => (finish = resolve)));
+    const done: string[] = [];
+    const requests = ["/api/convert/cleanup-session-files", "/api/session/close"].map((url) =>
+      call("POST", url, { session_id: session }).then(({ status }) => done.push(`${url} ${status}`)));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect([done, sessionStore.exists(session)]).toEqual([[], true]);
+    finish();
+    await Promise.all([change, ...requests]);
+    expect(done).toEqual(["/api/convert/cleanup-session-files 200", "/api/session/close 200"]);
+  });
+
   it("does not serve a session file after its lease ended", async () => {
     const entry: Partial<FileEntry> = { lifecycle: "session_bound" };
     const id = await fileRegistry.registerBytes("never-created", "x", "a.png");
     expect(await fileRegistry.getEntry(id)).toMatchObject(entry);
     expect((await call("GET", `/api/files/${id}`)).status).toBe(404);
+  });
+});
+
+describe("schemas for the upstream e31d78c8 frontend", () => {
+  it("ignores the fields that only the desktop shell uses when it opens a slicer", () => {
+    // api/schemas/slicer.py has no op_id, title or work_id, and Pydantic ignores unknown fields.
+    const body = { slicer_id: "bambu", download_url: "/api/files/a", op_id: "1", title: "t", work_id: "w", source_page: "x" };
+    expect(SlicerLaunchRequest.create(body)).toEqual({
+      slicer_id: "bambu", download_url: "/api/files/a", file_path: null, slicer_path: null,
+    });
+  });
+
+  it("has the backing of a saved material, null for older archives", () => {
+    const item = { material_name: "a", directory_name: "a" };
+    expect(SavedMaterialLibraryItemResponse.create(item).backing_ref).toBeNull();
+    const backing = { white: { id: "w", revision: "1" }, black: { id: "b", revision: "2" } };
+    expect(SavedMaterialLibraryItemResponse.create({ ...item, backing_ref: backing }).backing_ref).toEqual(backing);
+    expect(() => SavedMaterialLibraryItemResponse.create({ ...item, backing_ref: { ...backing, black: { id: " ", revision: "2" } } }))
+      .toThrow();
   });
 });
 
