@@ -16,11 +16,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { PyFloat, pyJsonLoads } from "../src/lib/python_json";
-import { ZipReader } from "../src/lib/zip";
+import { ZipReader, writeZip } from "../src/lib/zip";
 import { Sha256 } from "../src/api/feedback_sha256";
 import {
   ProjectLimits, buildProjectBytes, canonicalJsonBytes, readProject,
 } from "../src/core/projects/container";
+import { unpackLutSource } from "../src/core/projects/dependencies";
+import { TempDirectory } from "../src/core/projects/temp_directory";
 import { migrateLegacyRecipe } from "../src/core/projects/migrations";
 import { AssetBlob, ProjectSnapshot, WorkflowDocument, projectJsonLoads } from "../src/core/projects/schema";
 
@@ -187,4 +189,13 @@ describe("migrate_legacy_recipe", () => {
     expect(snapshot.revision_id).not.toBe(snapshot.project_id);
     expect(snapshot.created_at).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/);
   });
+});
+
+test("a package that declares few entries but contains many is refused before they are read", async () => {
+  const data = writeZip(Array.from({ length: 5000 }, (_, i) => ({ name: `a${i}`, data: new Uint8Array(0) })));
+  const end = new DataView(data.buffer, data.byteOffset + data.length - 22);
+  end.setUint16(8, 1, true);
+  end.setUint16(10, 1, true);
+  await expect(readProject(data)).rejects.toThrow("project ZIP has too many entries");
+  await expect(unpackLutSource(data, TempDirectory.create("many_entries"))).rejects.toThrow("Invalid LUT resource entries");
 });
