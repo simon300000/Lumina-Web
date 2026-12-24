@@ -2,12 +2,12 @@
 """Reference data for the manifold3d fallback of _mesh_from_analytic_extrusion (core/pipeline/vector_glb_preview.py
 :2199-2283 and _mesh_from_extrusion_v2 :2134-2196 with s11_glb_preview._build_color_extruded_mesh_v2): a valid
 polygon that earcut cannot extrude into a watertight prism (a hole that touches the shell or another hole at a
-point) is rasterized at 10 px/mm and extruded with rasterio + manifold3d.
+point) is rasterized at 10 px/mm and extruded with lumina-kernels + manifold3d.
 
     ORACLE_DATA=vector-glb-manifold-fallback tools/oracle/run.sh python tools/oracle/gen_vector_glb_manifold_fallback.py
 
-Writes tests/fixtures/vector_glb_manifold_fallback/{cases.json,manifest.json}. Generated once. This environment has
-rasterio and manifold3d 3.5.5, as the other vector GLB references (gen_vector_glb_preview.py) do.
+Writes tests/fixtures/vector_glb_manifold_fallback/{cases.json,manifest.json}, with upstream e31d78c8, lumina-kernels
+0.1.1 and manifold3d 3.5.5.
 
 Each case: _mesh_from_analytic_extrusion(VectorPreviewExtrusion(footprint, z_min, z_max)) of a WKT footprint.
 Recorded: the number of _mesh_from_extrusion_v2 calls, the mesh vertices (float64) and faces, is_watertight, volume
@@ -64,7 +64,7 @@ def case(name: str, wkt: str, z_min: float, z_max: float) -> dict:
 
 
 def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=False)
+    OUT.mkdir(parents=True, exist_ok=True)
     vgp._mesh_from_extrusion_v2 = counting_v2
     cases = [case(*spec) for spec in CASES]
     save_json(OUT / "cases.json", {"cases": cases})

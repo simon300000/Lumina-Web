@@ -51,7 +51,7 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-from oracle_common import DATA, FIXTURES, deterministic, save_json, use_python_vector_mesher, write_manifest
+from oracle_common import FIXTURES, deterministic, save_json, use_python_vector_mesher, write_manifest
 
 deterministic()
 
@@ -66,10 +66,6 @@ from config import TEMP_DIR  # noqa: E402
 from utils.lut_manager import LUTManager  # noqa: E402
 
 OUT = FIXTURES / "converter-batch"
-# Diagnostic only (ORACLE_ENV="LUMINA_GLB_KERNEL=v1"): the GLB kernel of an installation without rasterio, which
-# the Web follows. Written to the data directory, never to the fixtures.
-if os.environ.get("LUMINA_GLB_KERNEL"):
-    OUT = DATA / "converter-batch-glb-v1"
 os.makedirs(TEMP_DIR, exist_ok=True)
 use_python_vector_mesher()
 

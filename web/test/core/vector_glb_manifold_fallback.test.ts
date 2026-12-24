@@ -6,7 +6,7 @@
 // before the implementation. Do not loosen them to make a test pass.
 //
 // Reference: tests/fixtures/vector_glb_manifold_fallback/cases.json (tools/oracle/gen_vector_glb_manifold_fallback.py),
-// with rasterio and manifold3d 3.5.5 (the Web uses the Manifold 3.5.5 WASM of web/src/wasm/manifold.ts).
+// with lumina-kernels 0.1.1 and manifold3d 3.5.5 (the Web uses the Manifold 3.5.5 WASM of web/src/wasm/manifold.ts).
 //
 // E: the error type and message, if any; is_watertight; the number of vertices and faces; the faces.
 // N: vertices and bounds within 1e-6 mm (absolute); volume within 1e-9 relative.

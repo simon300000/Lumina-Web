@@ -6,21 +6,8 @@
 //    (more than 500,000 pixels, as in upstream), the contours (order of colours, contours and points, and
 //    every coordinate), and the merge of rare colours. Upstream sorts the counts with an unstable argsort,
 //    so colours with equal counts depend on NumPy's order, and equal distances use the first kept colour.
-// 2. The requested kernel is level E. The browser has no LUMINA_GLB_KERNEL, so it always requests
-//    "rasterio_manifold3d" and cannot force v2. Cache keys use the requested kernel, not the one used.
-// 3. Tested in glb_scene.test.ts ("kernel meshes", and the warnings of the first scene). kernels.json is the
-//    reference for:
-//    - The kernel that is used: always shapely_v1, as in a standard installation without rasterio.
-//    - Warnings ("fallback" in kernels.json): the same two texts and fields, in the same order, each once
-//      per process, however many colours there are. Level E. The run with "v1" has no warnings.
-//    - Meshes: "v1" and "fallback" have the same meshes in the reference. Closed state and component
-//      count are E; areas, volumes and coordinates use geometry_defaults in tolerances.json. The order of
-//      triangles need not be the same.
-//    - "default" is what this reference environment does, because it has rasterio: it uses v2. It only
-//      documents that and must never be used as the expected result.
-// The fallback reference was first made with an entry in sys.modules, which changed the error text. Before
-// it was committed, and before there was any TypeScript code, it was replaced by the error that Python
-// raises when rasterio is not installed. Only those two texts changed.
+// 2. The requested kernel, which is part of cache keys, is level E: the browser has no LUMINA_GLB_KERNEL.
+// 3. The meshes and the fallback are tested in glb_scene.test.ts with kernels.json.
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import {
@@ -90,8 +77,7 @@ describe("merge of rare colours", () => {
   });
 });
 
-test("the requested kernel is the one of a standard installation", () => {
-  const fallback = json("kernels.json").runs.find((run: any) => run.setting === "fallback");
-  expect(fallback.v2_import_ok).toBe(false);
-  expect(resolveKernelChoice()).toBe(fallback.requested);
+test("the requested kernel is upstream's default", () => {
+  const run = json("kernels.json").runs.find((item: any) => item.setting === "default");
+  expect(resolveKernelChoice()).toBe(run.requested);
 });

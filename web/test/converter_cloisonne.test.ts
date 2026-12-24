@@ -140,6 +140,10 @@ async function run(c: Json): Promise<Json> {
       const glb = await read(result.preview_3d_url);
       record.glb = { size: glb.length, sha256: sha256(glb) };
     }
+    if (c.route === "batch") {
+      const glbs: Uint8Array[] = await Promise.all(result.preview_items.map((item: Json) => read(item.url)));
+      record.glb = glbs.map((glb) => ({ size: glb.length, sha256: sha256(glb) }));
+    }
   }
   return record;
 }

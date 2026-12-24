@@ -23,10 +23,8 @@
 // tests/fixtures/common/luts/rybw4.npy and the original native material selection.
 // Added after the Web results were seen: in model names ("<name>_Lumina_") the stem without core.naming's
 // temporary prefix is masked as well (same rule as the temporary names above).
-// Known differences: the preview GLB bytes in three cases (KNOWN_DIFFERENCES below, checked by a separate test).
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { isDeepStrictEqual } from "node:util";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
 import { fileRegistry, workerPool } from "../src/api/dependencies";
@@ -300,37 +298,9 @@ afterEach(() => {
 
 // ---------------------------------------------------------------- comparison
 
-/**
- * Known differences (added after the Web results were seen): the bytes of the preview GLB (worker_results[].glb
- * and the registered preview downloads' glb) differ in the cases below. The GLB comes from the shared raster
- * pipeline (batch_preview), not from this port. The oracle environment builds it with the rasterio kernel
- * (native_v2) and the Web with shapely_v1. For real_outline the parts were compared: names, bounds and volumes are
- * the same as upstream, and with LUMINA_GLB_KERNEL=v1 the vertex and triangle counts too; the rest is GLB encoding.
- * Everything else in these cases, the 3MF packages included, is still compared strictly.
- */
-const KNOWN_DIFFERENCES = new Set<string>(["merge_unavailable", "partial_failure", "real_outline", "real_three"]);
 const KEYS = ["status", "response", "lut_calls", "worker_calls", "worker_results", "downloads"];
 
 const plain = (value: unknown): Json => JSON.parse(JSON.stringify(value ?? null));
-function withoutGlb(key: string, value: Json): Json {
-  if (key === "worker_results" && Array.isArray(value)) return value.map(({ glb: _glb, ...rest }) => rest);
-  if (key === "downloads" && value) {
-    return Object.fromEntries(Object.entries(value).map(([name, info]: [string, Json]) => {
-      const { glb: _glb, ...rest } = info;
-      return [name, rest];
-    }));
-  }
-  return value;
-}
-const glbParts = (record: Json) => plain({ results: record.worker_results, downloads: record.downloads });
-function glbOnly(record: Json): Json {
-  const parts = glbParts(record);
-  return {
-    results: (parts.results ?? []).map((item: Json) => item.glb ?? null),
-    downloads: Object.fromEntries(Object.entries(parts.downloads ?? {}).map(([name, info]: [string, Json]) => [name, info.glb ?? null])),
-  };
-}
-
 describe("compared with the original", () => {
   for (const c of cases.cases as Json[]) {
     test(`batch ${c.name}`, async () => {
@@ -338,30 +308,8 @@ describe("compared with the original", () => {
       fakePool();
       const actual = await run(c);
       for (const key of KEYS) {
-        expect.soft(withoutGlb(key, plain(actual[key])), key).toEqual(withoutGlb(key, plain(c[key])));
+        expect.soft(plain(actual[key]), key).toEqual(plain(c[key]));
       }
-      if (!KNOWN_DIFFERENCES.has(c.name)) expect.soft(glbOnly(actual), "preview GLB").toEqual(glbOnly(c));
-    }, 300_000);
-  }
-  for (const name of KNOWN_DIFFERENCES) {
-    test.skip(`known differences: preview GLB bytes of batch ${name}`, async () => {
-      const c = (cases.cases as Json[]).find((item) => item.name === name);
-      fakeLuts();
-      fakePool();
-      expect(glbOnly(await run(c))).toEqual(glbOnly(c));
     }, 300_000);
   }
 });
-
-test("the known differences are exactly the listed ones", async () => {
-  const found = new Set<string>();
-  for (const c of cases.cases as Json[]) {
-    if (!JSON.stringify(c).includes("\"glb\"")) continue;
-    fakeLuts();
-    fakePool();
-    const actual = await run(c);
-    if (!isDeepStrictEqual(glbOnly(actual), glbOnly(c))) found.add(c.name);
-    vi.restoreAllMocks();
-  }
-  expect([...found].sort()).toEqual([...KNOWN_DIFFERENCES].sort());
-}, 900_000);
