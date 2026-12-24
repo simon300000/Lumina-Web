@@ -1,0 +1,1685 @@
+[
+ {
+  "op": "Sobel",
+  "src": "a0",
+  "ddepth": -1,
+  "dx": 1,
+  "dy": 0,
+  "out": "a1"
+ },
+ {
+  "op": "Sobel",
+  "src": "a0",
+  "ddepth": -1,
+  "dx": 0,
+  "dy": 1,
+  "out": "a2"
+ },
+ {
+  "op": "watershed",
+  "src": "a3",
+  "markers": "a4",
+  "out": "a5"
+ },
+ {
+  "op": "line_merge",
+  "a": 0,
+  "result": 1
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 2,
+  "distances": "a6",
+  "normalized": false,
+  "coords": "a7"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 3,
+  "distances": "a8",
+  "normalized": false,
+  "coords": "a9"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 4,
+  "distances": "a10",
+  "normalized": false,
+  "coords": "a11"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 5,
+  "distances": "a12",
+  "normalized": false,
+  "coords": "a13"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 6,
+  "distances": "a14",
+  "normalized": false,
+  "coords": "a15"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 7,
+  "distances": "a16",
+  "normalized": false,
+  "coords": "a17"
+ },
+ {
+  "op": "line_merge",
+  "a": 8,
+  "result": 9
+ },
+ {
+  "op": "node",
+  "a": 10,
+  "result": 11
+ },
+ {
+  "op": "node",
+  "a": 12,
+  "result": 13
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 14,
+  "tolerance": 0.008,
+  "result": 15
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 16,
+  "tolerance": 0.008,
+  "result": 17
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 18,
+  "tolerance": 0.008,
+  "result": 19
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 20,
+  "rect": [
+   -1.1333333333333333,
+   -0.9466666666666654,
+   25.346666666666668,
+   18.733333333333334
+  ],
+  "result": 21
+ },
+ {
+  "op": "fillPoly",
+  "src": "a18",
+  "pts": [
+   "a19",
+   "a20",
+   "a21",
+   "a22",
+   "a23",
+   "a24"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   -12288,
+   -12288
+  ],
+  "out": "a25"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a26",
+  "kind": 2,
+  "mask": 0,
+  "out": "a27"
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 22,
+  "rect": [
+   -1.1333333333333333,
+   -0.9466666666666654,
+   25.346666666666668,
+   18.733333333333334
+  ],
+  "result": 23
+ },
+ {
+  "op": "fillPoly",
+  "src": "a18",
+  "pts": [
+   "a28",
+   "a29",
+   "a30",
+   "a31",
+   "a32",
+   "a33"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   -12288,
+   -12288
+  ],
+  "out": "a34"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a35",
+  "kind": 2,
+  "mask": 0,
+  "out": "a36"
+ },
+ {
+  "op": "line_merge",
+  "a": 24,
+  "result": 25
+ },
+ {
+  "op": "line_merge",
+  "a": 26,
+  "result": 27
+ },
+ {
+  "op": "node",
+  "a": 28,
+  "result": 29
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 30,
+  "tolerance": 0.008,
+  "result": 31
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 32,
+  "rect": [
+   -1.1333333333333333,
+   -0.9466666666666654,
+   25.346666666666668,
+   18.733333333333334
+  ],
+  "result": 33
+ },
+ {
+  "op": "fillPoly",
+  "src": "a18",
+  "pts": [
+   "a19",
+   "a37"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   -12288,
+   -12288
+  ],
+  "out": "a38"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a39",
+  "pts": [
+   "a40",
+   "a41"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   -46848,
+   -35328
+  ],
+  "out": "a42"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a43",
+  "kind": 2,
+  "mask": 0,
+  "out": "a44"
+ },
+ {
+  "op": "line_merge",
+  "a": 34,
+  "result": 35
+ },
+ {
+  "op": "fillPoly",
+  "src": "a45",
+  "pts": [
+   "a46"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   -2048,
+   -1792
+  ],
+  "out": "a47"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a48",
+  "pts": [
+   "a49"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   -1792,
+   -1792
+  ],
+  "out": "a50"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a51",
+  "pts": [
+   "a52"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   0,
+   0
+  ],
+  "out": "a53"
+ },
+ {
+  "op": "line_merge",
+  "a": 36,
+  "result": 37
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 38,
+  "tolerance": 0.008,
+  "result": 39
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 40,
+  "rect": [
+   -1.1333333333333333,
+   -0.9466666666666654,
+   25.346666666666668,
+   18.733333333333334
+  ],
+  "result": 41
+ },
+ {
+  "op": "fillPoly",
+  "src": "a18",
+  "pts": [
+   "a54",
+   "a55",
+   "a56"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   -12288,
+   -12288
+  ],
+  "out": "a57"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a58",
+  "kind": 2,
+  "mask": 0,
+  "out": "a59"
+ },
+ {
+  "op": "intersects_xy",
+  "a": 42,
+  "x": "a60",
+  "y": "a61",
+  "inside": "a62",
+  "contains": "a62"
+ },
+ {
+  "op": "line_merge",
+  "a": 43,
+  "result": 44
+ },
+ {
+  "op": "node",
+  "a": 45,
+  "result": 46
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 47,
+  "rect": [
+   -5.0,
+   -5.0,
+   5.0,
+   5.0
+  ],
+  "result": 48
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 49,
+  "rect": [
+   0.0,
+   0.0,
+   4.0,
+   4.0
+  ],
+  "result": 50
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 51,
+  "rect": [
+   20.0,
+   20.0,
+   30.0,
+   30.0
+  ],
+  "result": 52
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 53,
+  "rect": [
+   -50.0,
+   -50.0,
+   50.0,
+   50.0
+  ],
+  "result": 54
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 55,
+  "tolerance": 0.5,
+  "result": 56
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 57,
+  "tolerance": 0.01,
+  "result": 58
+ },
+ {
+  "op": "line_merge",
+  "a": 59,
+  "result": 60
+ },
+ {
+  "op": "node",
+  "a": 61,
+  "result": 62
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 63,
+  "rect": [
+   -5.0,
+   -5.0,
+   5.0,
+   5.0
+  ],
+  "result": 64
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 65,
+  "rect": [
+   0.0,
+   0.0,
+   4.0,
+   4.0
+  ],
+  "result": 66
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 67,
+  "rect": [
+   20.0,
+   20.0,
+   30.0,
+   30.0
+  ],
+  "result": 68
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 69,
+  "rect": [
+   -50.0,
+   -50.0,
+   50.0,
+   50.0
+  ],
+  "result": 70
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 71,
+  "tolerance": 0.5,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Input must be a Polygon or MultiPolygon"
+  ]
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 72,
+  "tolerance": 0.01,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Input must be a Polygon or MultiPolygon"
+  ]
+ },
+ {
+  "op": "line_merge",
+  "a": 73,
+  "result": 74
+ },
+ {
+  "op": "node",
+  "a": 75,
+  "result": 76
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 77,
+  "rect": [
+   -5.0,
+   -5.0,
+   5.0,
+   5.0
+  ],
+  "result": 78
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 79,
+  "rect": [
+   0.0,
+   0.0,
+   4.0,
+   4.0
+  ],
+  "result": 80
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 81,
+  "rect": [
+   20.0,
+   20.0,
+   30.0,
+   30.0
+  ],
+  "result": 82
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 83,
+  "rect": [
+   -50.0,
+   -50.0,
+   50.0,
+   50.0
+  ],
+  "result": 84
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 85,
+  "tolerance": 0.5,
+  "result": 86
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 87,
+  "tolerance": 0.01,
+  "result": 88
+ },
+ {
+  "op": "line_merge",
+  "a": 89,
+  "result": 90
+ },
+ {
+  "op": "node",
+  "a": 91,
+  "result": 92
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 93,
+  "rect": [
+   -5.0,
+   -5.0,
+   5.0,
+   5.0
+  ],
+  "result": 94
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 95,
+  "rect": [
+   0.0,
+   0.0,
+   4.0,
+   4.0
+  ],
+  "result": 96
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 97,
+  "rect": [
+   20.0,
+   20.0,
+   30.0,
+   30.0
+  ],
+  "result": 98
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 99,
+  "rect": [
+   -50.0,
+   -50.0,
+   50.0,
+   50.0
+  ],
+  "result": 100
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 101,
+  "tolerance": 0.5,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Input must be a Polygon or MultiPolygon"
+  ]
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 102,
+  "tolerance": 0.01,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Input must be a Polygon or MultiPolygon"
+  ]
+ },
+ {
+  "op": "line_merge",
+  "a": 103,
+  "result": 104
+ },
+ {
+  "op": "node",
+  "a": 105,
+  "result": 106
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 107,
+  "rect": [
+   -5.0,
+   -5.0,
+   5.0,
+   5.0
+  ],
+  "result": 108
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 109,
+  "rect": [
+   0.0,
+   0.0,
+   4.0,
+   4.0
+  ],
+  "result": 110
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 111,
+  "rect": [
+   20.0,
+   20.0,
+   30.0,
+   30.0
+  ],
+  "result": 112
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 113,
+  "rect": [
+   -50.0,
+   -50.0,
+   50.0,
+   50.0
+  ],
+  "result": 114
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 115,
+  "tolerance": 0.5,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Input must be a Polygon or MultiPolygon"
+  ]
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 116,
+  "tolerance": 0.01,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Input must be a Polygon or MultiPolygon"
+  ]
+ },
+ {
+  "op": "line_merge",
+  "a": 117,
+  "result": 118
+ },
+ {
+  "op": "node",
+  "a": 119,
+  "result": 120
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 121,
+  "rect": [
+   -5.0,
+   -5.0,
+   5.0,
+   5.0
+  ],
+  "result": 122
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 123,
+  "rect": [
+   0.0,
+   0.0,
+   4.0,
+   4.0
+  ],
+  "result": 124
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 125,
+  "rect": [
+   20.0,
+   20.0,
+   30.0,
+   30.0
+  ],
+  "result": 126
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 127,
+  "rect": [
+   -50.0,
+   -50.0,
+   50.0,
+   50.0
+  ],
+  "result": 128
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 129,
+  "tolerance": 0.5,
+  "result": 130
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 131,
+  "tolerance": 0.01,
+  "result": 132
+ },
+ {
+  "op": "line_merge",
+  "a": 133,
+  "result": 134
+ },
+ {
+  "op": "node",
+  "a": 135,
+  "result": 136
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 137,
+  "rect": [
+   -5.0,
+   -5.0,
+   5.0,
+   5.0
+  ],
+  "result": 138
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 139,
+  "rect": [
+   0.0,
+   0.0,
+   4.0,
+   4.0
+  ],
+  "result": 140
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 141,
+  "rect": [
+   20.0,
+   20.0,
+   30.0,
+   30.0
+  ],
+  "result": 142
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 143,
+  "rect": [
+   -50.0,
+   -50.0,
+   50.0,
+   50.0
+  ],
+  "result": 144
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 145,
+  "tolerance": 0.5,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Empty input is not supported"
+  ]
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 146,
+  "tolerance": 0.01,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Empty input is not supported"
+  ]
+ },
+ {
+  "op": "line_merge",
+  "a": 147,
+  "result": 148
+ },
+ {
+  "op": "node",
+  "a": 149,
+  "result": 150
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 151,
+  "rect": [
+   -5.0,
+   -5.0,
+   5.0,
+   5.0
+  ],
+  "result": 152
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 153,
+  "rect": [
+   0.0,
+   0.0,
+   4.0,
+   4.0
+  ],
+  "result": 154
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 155,
+  "rect": [
+   20.0,
+   20.0,
+   30.0,
+   30.0
+  ],
+  "result": 156
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 157,
+  "rect": [
+   -50.0,
+   -50.0,
+   50.0,
+   50.0
+  ],
+  "result": 158
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 159,
+  "tolerance": 0.5,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Input must be a Polygon or MultiPolygon"
+  ]
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 160,
+  "tolerance": 0.01,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Input must be a Polygon or MultiPolygon"
+  ]
+ },
+ {
+  "op": "line_merge",
+  "a": 161,
+  "result": 162
+ },
+ {
+  "op": "node",
+  "a": 163,
+  "result": 164
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 165,
+  "rect": [
+   -5.0,
+   -5.0,
+   5.0,
+   5.0
+  ],
+  "result": 166
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 167,
+  "rect": [
+   0.0,
+   0.0,
+   4.0,
+   4.0
+  ],
+  "result": 168
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 169,
+  "rect": [
+   20.0,
+   20.0,
+   30.0,
+   30.0
+  ],
+  "result": 170
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 171,
+  "rect": [
+   -50.0,
+   -50.0,
+   50.0,
+   50.0
+  ],
+  "result": 172
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 173,
+  "tolerance": 0.5,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Operation not supported by GeometryCollection\n"
+  ]
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 174,
+  "tolerance": 0.01,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Operation not supported by GeometryCollection\n"
+  ]
+ },
+ {
+  "op": "line_merge",
+  "a": 175,
+  "result": 176
+ },
+ {
+  "op": "node",
+  "a": 177,
+  "result": 178
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 179,
+  "rect": [
+   -5.0,
+   -5.0,
+   5.0,
+   5.0
+  ],
+  "result": 180
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 181,
+  "rect": [
+   0.0,
+   0.0,
+   4.0,
+   4.0
+  ],
+  "result": 182
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 183,
+  "rect": [
+   20.0,
+   20.0,
+   30.0,
+   30.0
+  ],
+  "result": 184
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 185,
+  "rect": [
+   -50.0,
+   -50.0,
+   50.0,
+   50.0
+  ],
+  "result": 186
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 187,
+  "tolerance": 0.5,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Input must be a Polygon or MultiPolygon"
+  ]
+ },
+ {
+  "op": "maximum_inscribed_circle",
+  "a": 188,
+  "tolerance": 0.01,
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Input must be a Polygon or MultiPolygon"
+  ]
+ },
+ {
+  "op": "clip_by_rect",
+  "a": 189,
+  "rect": [
+   5.0,
+   5.0,
+   -5.0,
+   -5.0
+  ],
+  "error": [
+   "GEOSException",
+   "IllegalArgumentException: Clipping rectangle must be non-empty"
+  ]
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 190,
+  "distances": "a63",
+  "normalized": false,
+  "coords": "a64"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 191,
+  "distances": "a63",
+  "normalized": true,
+  "coords": "a65"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 192,
+  "distances": "a63",
+  "normalized": false,
+  "coords": "a66"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 193,
+  "distances": "a63",
+  "normalized": true,
+  "coords": "a67"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 194,
+  "distances": "a63",
+  "normalized": false,
+  "coords": "a68"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 195,
+  "distances": "a63",
+  "normalized": true,
+  "coords": "a69"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 196,
+  "distances": "a63",
+  "normalized": false,
+  "coords": "a70"
+ },
+ {
+  "op": "line_interpolate_point",
+  "a": 197,
+  "distances": "a63",
+  "normalized": true,
+  "coords": "a70"
+ },
+ {
+  "op": "intersects_xy",
+  "a": 198,
+  "x": "a71",
+  "y": "a72",
+  "inside": "a73",
+  "contains": "a73"
+ },
+ {
+  "op": "intersects_xy",
+  "a": 199,
+  "x": "a71",
+  "y": "a72",
+  "inside": "a74",
+  "contains": "a75"
+ },
+ {
+  "op": "intersects_xy",
+  "a": 200,
+  "x": "a71",
+  "y": "a72",
+  "inside": "a76",
+  "contains": "a77"
+ },
+ {
+  "op": "intersects_xy",
+  "a": 201,
+  "x": "a71",
+  "y": "a72",
+  "inside": "a78",
+  "contains": "a78"
+ },
+ {
+  "op": "intersects_xy",
+  "a": 202,
+  "x": "a71",
+  "y": "a72",
+  "inside": "a79",
+  "contains": "a79"
+ },
+ {
+  "op": "dwithin",
+  "group": [
+   203,
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225,
+   226,
+   227,
+   228,
+   229,
+   230,
+   231,
+   232,
+   233,
+   234,
+   235,
+   236,
+   237,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244
+  ],
+  "distance": 0.0,
+  "pairs": "a80",
+  "single": "a81"
+ },
+ {
+  "op": "dwithin",
+  "group": [
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265,
+   266,
+   267,
+   268,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286
+  ],
+  "distance": 0.5,
+  "pairs": "a82",
+  "single": "a83"
+ },
+ {
+  "op": "dwithin",
+  "group": [
+   287,
+   288,
+   289,
+   290,
+   291,
+   292,
+   293,
+   294,
+   295,
+   296,
+   297,
+   298,
+   299,
+   300,
+   301,
+   302,
+   303,
+   304,
+   305,
+   306,
+   307,
+   308,
+   309,
+   310,
+   311,
+   312,
+   313,
+   314,
+   315,
+   316,
+   317,
+   318,
+   319,
+   320,
+   321,
+   322,
+   323,
+   324,
+   325,
+   326,
+   327,
+   328
+  ],
+  "distance": 3.0,
+  "pairs": "a84",
+  "single": "a83"
+ },
+ {
+  "op": "dwithin",
+  "group": [
+   329,
+   330,
+   331,
+   332,
+   333,
+   334,
+   335,
+   336,
+   337,
+   338,
+   339,
+   340,
+   341,
+   342,
+   343,
+   344,
+   345,
+   346,
+   347,
+   348,
+   349,
+   350,
+   351,
+   352,
+   353,
+   354,
+   355,
+   356,
+   357,
+   358,
+   359,
+   360,
+   361,
+   362,
+   363,
+   364,
+   365,
+   366,
+   367,
+   368,
+   369,
+   370
+  ],
+  "distance": 100.0,
+  "pairs": "a85",
+  "single": "a86"
+ },
+ {
+  "op": "Sobel",
+  "src": "a87",
+  "ddepth": -1,
+  "dx": 1,
+  "dy": 0,
+  "out": "a88"
+ },
+ {
+  "op": "Sobel",
+  "src": "a87",
+  "ddepth": -1,
+  "dx": 0,
+  "dy": 1,
+  "out": "a89"
+ },
+ {
+  "op": "Sobel",
+  "src": "a90",
+  "ddepth": -1,
+  "dx": 1,
+  "dy": 0,
+  "out": "a91"
+ },
+ {
+  "op": "Sobel",
+  "src": "a90",
+  "ddepth": -1,
+  "dx": 0,
+  "dy": 1,
+  "out": "a92"
+ },
+ {
+  "op": "Sobel",
+  "src": "a93",
+  "ddepth": -1,
+  "dx": 1,
+  "dy": 0,
+  "out": "a94"
+ },
+ {
+  "op": "Sobel",
+  "src": "a93",
+  "ddepth": -1,
+  "dx": 0,
+  "dy": 1,
+  "out": "a95"
+ },
+ {
+  "op": "Sobel",
+  "src": "a96",
+  "ddepth": -1,
+  "dx": 1,
+  "dy": 0,
+  "out": "a97"
+ },
+ {
+  "op": "Sobel",
+  "src": "a96",
+  "ddepth": -1,
+  "dx": 0,
+  "dy": 1,
+  "out": "a98"
+ },
+ {
+  "op": "Sobel",
+  "src": "a99",
+  "ddepth": -1,
+  "dx": 1,
+  "dy": 0,
+  "out": "a100"
+ },
+ {
+  "op": "Sobel",
+  "src": "a99",
+  "ddepth": -1,
+  "dx": 0,
+  "dy": 1,
+  "out": "a101"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a102",
+  "kind": 2,
+  "mask": 0,
+  "out": "a103"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a102",
+  "kind": 2,
+  "mask": 0,
+  "out": "a103"
+ },
+ {
+  "op": "erode",
+  "src": "a102",
+  "kernel": "a104",
+  "out": "a102"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a105",
+  "kind": 2,
+  "mask": 0,
+  "out": "a106"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a107",
+  "kind": 2,
+  "mask": 0,
+  "out": "a108"
+ },
+ {
+  "op": "erode",
+  "src": "a105",
+  "kernel": "a104",
+  "out": "a109"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a110",
+  "kind": 2,
+  "mask": 0,
+  "out": "a111"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a112",
+  "kind": 2,
+  "mask": 0,
+  "out": "a113"
+ },
+ {
+  "op": "erode",
+  "src": "a110",
+  "kernel": "a104",
+  "out": "a114"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a115",
+  "kind": 2,
+  "mask": 0,
+  "out": "a116"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a117",
+  "kind": 2,
+  "mask": 0,
+  "out": "a118"
+ },
+ {
+  "op": "erode",
+  "src": "a115",
+  "kernel": "a104",
+  "out": "a119"
+ },
+ {
+  "op": "distanceTransform",
+  "src": "a120",
+  "kind": 2,
+  "mask": 0,
+  "out": "a121"
+ },
+ {
+  "op": "erode",
+  "src": "a120",
+  "kernel": "a104",
+  "out": "a122"
+ },
+ {
+  "op": "watershed",
+  "src": "a123",
+  "markers": "a124",
+  "out": "a125"
+ },
+ {
+  "op": "watershed",
+  "src": "a126",
+  "markers": "a127",
+  "out": "a128"
+ },
+ {
+  "op": "watershed",
+  "src": "a129",
+  "markers": "a130",
+  "out": "a131"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a132",
+  "pts": [
+   "a133",
+   "a134"
+  ],
+  "color": 1,
+  "shift": 0,
+  "offset": [
+   0,
+   0
+  ],
+  "out": "a135"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a132",
+  "pts": [
+   "a136",
+   "a137"
+  ],
+  "color": 1,
+  "shift": 0,
+  "offset": [
+   -7,
+   13
+  ],
+  "out": "a138"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a132",
+  "pts": [
+   "a139",
+   "a140"
+  ],
+  "color": 1,
+  "shift": 0,
+  "offset": [
+   300,
+   -250
+  ],
+  "out": "a132"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a132",
+  "pts": [
+   "a141",
+   "a142"
+  ],
+  "color": 1,
+  "shift": 4,
+  "offset": [
+   0,
+   0
+  ],
+  "out": "a143"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a132",
+  "pts": [
+   "a144",
+   "a145"
+  ],
+  "color": 1,
+  "shift": 4,
+  "offset": [
+   -7,
+   13
+  ],
+  "out": "a146"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a132",
+  "pts": [
+   "a147",
+   "a148"
+  ],
+  "color": 1,
+  "shift": 4,
+  "offset": [
+   300,
+   -250
+  ],
+  "out": "a149"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a132",
+  "pts": [
+   "a150",
+   "a151"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   0,
+   0
+  ],
+  "out": "a152"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a132",
+  "pts": [
+   "a153",
+   "a154"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   -7,
+   13
+  ],
+  "out": "a155"
+ },
+ {
+  "op": "fillPoly",
+  "src": "a132",
+  "pts": [
+   "a156",
+   "a157"
+  ],
+  "color": 1,
+  "shift": 8,
+  "offset": [
+   300,
+   -250
+  ],
+  "out": "a158"
+ }
+]

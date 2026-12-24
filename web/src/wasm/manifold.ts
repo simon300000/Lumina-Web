@@ -3,22 +3,37 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
- * The manifold3d 3.5.5 calls of upstream core/model_surface (Manifold 3.5.5, built from source
- * with double precision: native/wasm/manifold). Names follow the Python binding:
+ * The manifold3d 3.5.5 calls of upstream core/ (Manifold 3.5.5, built from source with double
+ * precision: native/wasm/manifold). Names follow the Python binding:
  *
+ *   m3d.Manifold()                          Manifold.empty()
  *   m3d.Manifold(m3d.Mesh64(v, f))          Manifold.fromMesh64(v, f)
  *   Manifold(mesh=Mesh(v32, f32))           Manifold.fromMesh(v32, f32)    (trimesh boolean)
- *   m3d.CrossSection(rings, EvenOdd)        new CrossSection(rings, "EvenOdd")
- *   section.extrude(h)                      section.extrude(h)
- *   a - b, a + b                            a.subtract(b), a.add(b)
+ *   a - b, a + b, a ^ b                     a.subtract(b), a.add(b), a.intersect(b)
+ *   Manifold.batch_boolean(l, OpType.Add)   Manifold.batchBoolean(l, "Add")
+ *   Manifold.compose(l)                     Manifold.batchBoolean(l, "Add")    (the same in 3.5.5)
  *   solid.transform(T[:3, :])               solid.transform(T)    (12 values, 3 rows of 4)
+ *   translate(v), scale(v), simplify(tol)   translate(v), scale(v), simplify(tol)
+ *   slice(z)                                slice(z)
  *   status(), is_empty()                    status() (Error enum name), isEmpty()
  *   to_mesh64(), to_mesh()                  toMesh64(), toMesh()
  *   volume(), genus(), len(decompose())     volume(), genus(), numComponents()
  *
- * Vertices are interleaved x, y, z (3 properties per vertex); faces are 3 indices each. Every
- * Manifold holds WebAssembly memory until delete() is called. A failed allocation raises
- * MemoryError.
+ *   m3d.CrossSection(rings, EvenOdd)        new CrossSection(rings, "EvenOdd")
+ *   a - b, a ^ b                            a.subtract(b), a.intersect(b)
+ *   CrossSection.batch_boolean(l, Add)      CrossSection.batchBoolean(l, "Add")
+ *   CrossSection.compose(l)                 CrossSection.compose(l)
+ *   offset(d, JoinType.Miter)               offset(d, "Miter")
+ *   simplify(eps), extrude(h)               simplify(eps), extrude(h)
+ *   area(), is_empty()                      area(), isEmpty()
+ *   to_polygons(), decompose()              toPolygons(), decompose()
+ *
+ * remove_degenerates() is only in manifold3d 4; with 3.x upstream returns the solid itself.
+ *
+ * Vertices are interleaved x, y, z (3 properties per vertex); faces are 3 indices each; contours
+ * are interleaved x, y. Every Manifold and CrossSection holds WebAssembly memory until delete()
+ * is called, also those returned by slice(), decompose() and every operation. A failed allocation
+ * raises MemoryError.
  */
 
 import { MemoryError, PyTypeError, RuntimeError } from "../engine/errors.ts";
@@ -95,6 +110,17 @@ function wrap(m: ManifoldModule, pointer: number): Manifold {
   return new Manifold(pointer >>> 0);
 }
 
+/** Calls `use` with the address of a uint32 array of handles. */
+function withHandles(m: ManifoldModule, handles: readonly number[], use: (at: number) => number): number {
+  const block = malloc(m, handles.length * 4 + 4);
+  try {
+    m.HEAPU32.set(handles, block / 4);
+    return use(block);
+  } finally {
+    m._free(block);
+  }
+}
+
 function fromMesh(
   vertices: Float64Array | Float32Array,
   faces: Uint32Array,
@@ -129,6 +155,19 @@ export class Manifold {
     return fromMesh(vertices, faces, "_lm_from_mesh32");
   }
 
+  /** m3d.Manifold() */
+  static empty(): Manifold {
+    const m = manifold();
+    return wrap(m, m._lm_new());
+  }
+
+  /** Manifold.batch_boolean(solids, OpType.Add); upstream uses no other operation. */
+  static batchBoolean(solids: readonly Manifold[], _op: "Add"): Manifold {
+    const m = manifold();
+    const handles = solids.map((solid) => solid.handle());
+    return wrap(m, withHandles(m, handles, (at) => m._lm_batch_add(at, handles.length)));
+  }
+
   private handle(): number {
     if (this.pointer === 0) throw new Error("Manifold was deleted");
     return this.pointer;
@@ -150,6 +189,33 @@ export class Manifold {
   subtract(other: Manifold): Manifold {
     const m = manifold();
     return wrap(m, m._lm_subtract(this.handle(), other.handle()));
+  }
+
+  /** self ^ other (intersection) */
+  intersect(other: Manifold): Manifold {
+    const m = manifold();
+    return wrap(m, m._lm_intersect(this.handle(), other.handle()));
+  }
+
+  translate([x, y, z]: readonly [number, number, number]): Manifold {
+    const m = manifold();
+    return wrap(m, m._lm_translate(this.handle(), x, y, z));
+  }
+
+  scale([x, y, z]: readonly [number, number, number]): Manifold {
+    const m = manifold();
+    return wrap(m, m._lm_scale(this.handle(), x, y, z));
+  }
+
+  simplify(tolerance = 0): Manifold {
+    const m = manifold();
+    return wrap(m, m._lm_simplify(this.handle(), tolerance));
+  }
+
+  /** slice(height): the section at this height. */
+  slice(height: number): CrossSection {
+    const m = manifold();
+    return CrossSection.wrap(m, m._lm_slice(this.handle(), height));
   }
 
   /** transform(m): `matrix` is a 3x4 matrix in row order, as numpy transform[:3, :]. */
@@ -238,38 +304,161 @@ export class Manifold {
   }
 }
 
-/** m3d.CrossSection(contours, fillrule). Each contour is interleaved x, y (float64). */
-export class CrossSection {
-  private readonly contours: Float64Array[];
-
-  constructor(
-    contours: readonly ArrayLike<number>[],
-    private readonly fillRule: FillRule = "Positive",
-  ) {
-    this.contours = contours.map((contour) => {
-      if (contour.length % 2 !== 0) throw new PyTypeError("contours must have shape (K, 2)");
-      return Float64Array.from(contour);
+/** Writes the contours to WebAssembly memory and creates the section. */
+function newSection(contours: readonly ArrayLike<number>[], fillRule: FillRule): number {
+  let values = 0;
+  for (const contour of contours) {
+    if (contour.length % 2 !== 0) throw new PyTypeError("contours must have shape (K, 2)");
+    values += contour.length;
+  }
+  const m = manifold();
+  const block = malloc(m, values * 8 + contours.length * 4 + 4);
+  try {
+    const ends = block + values * 8;
+    let offset = 0;
+    contours.forEach((contour, ring) => {
+      m.HEAPF64.set(contour, block / 8 + offset);
+      offset += contour.length;
+      m.HEAPU32[ends / 4 + ring] = offset / 2;
     });
+    const pointer = m._lm_section_new(block, ends, contours.length, FILL_RULES.indexOf(fillRule));
+    check(m);
+    return pointer >>> 0;
+  } finally {
+    m._free(block);
+  }
+}
+
+/** m3d.CrossSection: a 2D region. Coordinates are float64. */
+export class CrossSection {
+  private pointer: number;
+
+  /** m3d.CrossSection(contours, fillrule). Each contour is interleaved x, y. */
+  constructor(contours: readonly ArrayLike<number>[], fillRule: FillRule = "Positive") {
+    this.pointer = newSection(contours, fillRule);
+  }
+
+  /** @internal The section that the last binding call returned. */
+  static wrap(m: ManifoldModule, pointer: number): CrossSection {
+    check(m);
+    const section = Object.create(CrossSection.prototype) as CrossSection;
+    section.pointer = pointer >>> 0;
+    return section;
+  }
+
+  /** CrossSection.batch_boolean(sections, OpType.Add); upstream uses no other operation. */
+  static batchBoolean(sections: readonly CrossSection[], _op: "Add"): CrossSection {
+    const m = manifold();
+    const handles = sections.map((section) => section.handle());
+    return CrossSection.wrap(m, withHandles(m, handles, (at) => m._lm_section_batch_add(at, handles.length)));
+  }
+
+  /** CrossSection.compose(sections) */
+  static compose(sections: readonly CrossSection[]): CrossSection {
+    const m = manifold();
+    const handles = sections.map((section) => section.handle());
+    return CrossSection.wrap(m, withHandles(m, handles, (at) => m._lm_section_compose(at, handles.length)));
+  }
+
+  private handle(): number {
+    if (this.pointer === 0) throw new Error("CrossSection was deleted");
+    return this.pointer;
+  }
+
+  /** Frees the WebAssembly memory. The object cannot be used afterwards. */
+  delete(): void {
+    if (this.pointer !== 0) manifold()._lm_section_delete(this.pointer);
+    this.pointer = 0;
+  }
+
+  /** self - other (difference) */
+  subtract(other: CrossSection): CrossSection {
+    const m = manifold();
+    return CrossSection.wrap(m, m._lm_section_subtract(this.handle(), other.handle()));
+  }
+
+  /** self ^ other (intersection) */
+  intersect(other: CrossSection): CrossSection {
+    const m = manifold();
+    return CrossSection.wrap(m, m._lm_section_intersect(this.handle(), other.handle()));
+  }
+
+  /** offset(delta, JoinType.Miter), with miter_limit=2; upstream uses no other join type. */
+  offset(delta: number, _joinType: "Miter"): CrossSection {
+    const m = manifold();
+    return CrossSection.wrap(m, m._lm_section_offset_miter(this.handle(), delta));
+  }
+
+  simplify(epsilon = 1e-6): CrossSection {
+    const m = manifold();
+    return CrossSection.wrap(m, m._lm_section_simplify(this.handle(), epsilon));
   }
 
   /** extrude(height), with n_divisions=0, twist_degrees=0 and scale_top=(1, 1). */
   extrude(height: number): Manifold {
     const m = manifold();
-    let points = 0;
-    for (const contour of this.contours) points += contour.length;
-    const block = malloc(m, points * 8 + this.contours.length * 4 + 4);
+    return wrap(m, m._lm_section_extrude(this.handle(), height));
+  }
+
+  area(): number {
+    const m = manifold();
+    const value = m._lm_section_area(this.handle());
+    check(m);
+    return value;
+  }
+
+  isEmpty(): boolean {
+    const m = manifold();
+    const value = m._lm_section_is_empty(this.handle());
+    check(m);
+    return value === 1;
+  }
+
+  /** decompose(): each piece is one outline followed by its holes. Delete every piece. */
+  decompose(): CrossSection[] {
+    const m = manifold();
+    const info = malloc(m, 2 * 4);
     try {
-      const ends = block + points * 8;
-      let offset = 0;
-      this.contours.forEach((contour, ring) => {
-        m.HEAPF64.set(contour, block / 8 + offset);
-        offset += contour.length;
-        m.HEAPU32[ends / 4 + ring] = offset / 2;
-      });
-      const rule = FILL_RULES.indexOf(this.fillRule);
-      return wrap(m, m._lm_extrude(block, ends, this.contours.length, rule, height));
+      m._lm_section_decompose(this.handle(), info);
+      check(m);
+      const [array, count] = m.HEAPU32.slice(info / 4, info / 4 + 2);
+      const pieces = Array.from(m.HEAPU32.slice(array! / 4, array! / 4 + count!), (at) => CrossSection.wrap(m, at));
+      m._free(array!);
+      return pieces;
     } finally {
-      m._free(block);
+      m._free(info);
     }
+  }
+
+  /** to_polygons(): the rings, interleaved x, y. Holes are clockwise. */
+  toPolygons(): Float64Array[] {
+    const m = manifold();
+    const info = malloc(m, 4 * 4);
+    try {
+      m._lm_section_to_polygons(this.handle(), info);
+      check(m);
+      const [points, ends, , count] = m.HEAPU32.slice(info / 4, info / 4 + 4);
+      const rings: Float64Array[] = [];
+      let start = 0;
+      for (const end of m.HEAPU32.subarray(ends! / 4, ends! / 4 + count!)) {
+        rings.push(m.HEAPF64.slice(points! / 8 + 2 * start, points! / 8 + 2 * end));
+        start = end;
+      }
+      m._free(points!);
+      m._free(ends!);
+      return rings;
+    } finally {
+      m._free(info);
+    }
+  }
+}
+
+/** CrossSection(contours, fillrule).extrude(height) without keeping the section. */
+export function extrudeContours(contours: readonly ArrayLike<number>[], fillRule: FillRule, height: number): Manifold {
+  const section = new CrossSection(contours, fillRule);
+  try {
+    return section.extrude(height);
+  } finally {
+    section.delete();
   }
 }

@@ -371,6 +371,11 @@ export class LineString extends CoordinateGeometry {
   get isRing(): boolean {
     return unaryBool(2, this);
   }
+
+  /** The point at this distance along the line; `normalized` measures in fractions of the length. */
+  interpolate(distance: number, normalized = false): Point {
+    return lineInterpolatePoint(this, [distance], normalized)[0]!;
+  }
 }
 
 export class LinearRing extends LineString {
@@ -868,6 +873,11 @@ const UnaryOp = {
   SET_PRECISION: 11,
   CONSTRAINED_DELAUNAY: 12,
   MINIMUM_ROTATED_RECTANGLE: 13,
+  LINE_MERGE: 15,
+  NODE: 16,
+  CLIP_BY_RECT: 17,
+  MAXIMUM_INSCRIBED_CIRCLE: 18,
+  LINE_INTERPOLATE: 19,
 } as const;
 
 function unaryArray(
@@ -932,6 +942,27 @@ export const pointOnSurface = ((geometry: GeometryInput) => mapUnary(UnaryOp.POI
 export const normalize = ((geometry: GeometryInput) => mapUnary(UnaryOp.NORMALIZE, geometry)) as Unary;
 export const constrainedDelaunayTriangles = ((geometry: GeometryInput) =>
   mapUnary(UnaryOp.CONSTRAINED_DELAUNAY, geometry)) as Unary;
+
+/** `shapely.line_merge`, with directed=False. */
+export const lineMerge = ((geometry: GeometryInput) => mapUnary(UnaryOp.LINE_MERGE, geometry)) as Unary;
+export const node = ((geometry: GeometryInput) => mapUnary(UnaryOp.NODE, geometry)) as Unary;
+
+export function clipByRect(geometry: Geometry, xmin: number, ymin: number, xmax: number, ymax: number): Geometry {
+  return unary(UnaryOp.CLIP_BY_RECT, geometry, [xmin, ymin, xmax, ymax])!;
+}
+
+/**
+ * The radius line: the first point is the center, the length is the radius. The tolerance must be
+ * positive; Shapely's automatic one (None or 0) is not here, because upstream always passes a value.
+ */
+export function maximumInscribedCircle(geometry: Geometry, tolerance: number): LineString {
+  return unary(UnaryOp.MAXIMUM_INSCRIBED_CIRCLE, geometry, [], tolerance) as LineString;
+}
+
+/** `shapely.line_interpolate_point(line, distances)`: negative distances count from the end. */
+export function lineInterpolatePoint(line: LineString, distances: ArrayLike<number>, normalized = false): Point[] {
+  return mapUnary(UnaryOp.LINE_INTERPOLATE, line, [normalized ? 1 : 0], distances) as Point[];
+}
 
 export function orientPolygons<T extends Geometry>(geometry: T, options?: { exteriorCw?: boolean }): T;
 export function orientPolygons(geometry: GeometryArray, options?: { exteriorCw?: boolean }): MaybeGeometry[];
@@ -1569,6 +1600,15 @@ export class PreparedGeometry {
 
   /** One byte (0 or 1) per point; NaN coordinates give 0. */
   containsXY(xs: ArrayLike<number>, ys: ArrayLike<number>): Uint8Array {
+    return this.#testXY("_lg_contains_xy", xs, ys);
+  }
+
+  /** Like containsXY, but points on the boundary count too. */
+  intersectsXY(xs: ArrayLike<number>, ys: ArrayLike<number>): Uint8Array {
+    return this.#testXY("_lg_intersects_xy", xs, ys);
+  }
+
+  #testXY(name: "_lg_contains_xy" | "_lg_intersects_xy", xs: ArrayLike<number>, ys: ArrayLike<number>): Uint8Array {
     if (xs.length !== ys.length) throw new ValueError("x and y must have the same length");
     const pointer = this.#use();
     const m = geos();
@@ -1577,7 +1617,7 @@ export class PreparedGeometry {
     try {
       m.HEAPF64.set(xs, block / 8);
       m.HEAPF64.set(ys, block / 8 + n);
-      checked(m, m._lg_contains_xy!(pointer, n, block, block + 8 * n, block + 16 * n));
+      checked(m, m[name]!(pointer, n, block, block + 8 * n, block + 16 * n));
       return m.HEAPU8.slice(block + 16 * n, block + 17 * n);
     } finally {
       m._free(block);
@@ -1605,10 +1645,16 @@ export function containsXY(geometry: MaybeGeometry, xs: ArrayLike<number>, ys: A
   return withPrepared(geometry, (prepared) => prepared.containsXY(xs, ys));
 }
 
+/** `shapely.intersects_xy` for one geometry: one byte (0 or 1) per point. */
+export function intersectsXY(geometry: MaybeGeometry, xs: ArrayLike<number>, ys: ArrayLike<number>): Uint8Array {
+  if (geometry === null) return new Uint8Array(xs.length);
+  return withPrepared(geometry, (prepared) => prepared.intersectsXY(xs, ys));
+}
+
 /** Source and tree indices of each match: the two rows of Shapely's result. */
 export type IndexPairs = [source: Int32Array, tree: Int32Array];
 
-export type TreePredicate = Exclude<PredicateName, "disjoint" | "equals" | "equals_exact" | "equals_identical" | "dwithin">;
+export type TreePredicate = Exclude<PredicateName, "disjoint" | "equals" | "equals_exact" | "equals_identical">;
 
 export interface QueryNearestOptions {
   maxDistance?: number;
@@ -1635,12 +1681,18 @@ export class STRtree {
     return this.#pointer;
   }
 
-  /** A single geometry gives only the tree indices. The order matches Shapely. */
-  query(geometry: MaybeGeometry, predicate?: TreePredicate): Int32Array;
-  query(geometry: GeometryArray, predicate?: TreePredicate): IndexPairs;
-  query(geometry: GeometryInput, predicate?: TreePredicate): Int32Array | IndexPairs {
+  /** A single geometry gives only the tree indices. The order matches Shapely. `distance` is for "dwithin". */
+  query(geometry: MaybeGeometry, predicate?: TreePredicate, distance?: number): Int32Array;
+  query(geometry: GeometryArray, predicate?: TreePredicate, distance?: number): IndexPairs;
+  query(geometry: GeometryInput, predicate?: TreePredicate, distance?: number): Int32Array | IndexPairs {
     const tree = this.#use();
     const sources = (isArray(geometry) ? geometry : [geometry]) as GeometryArray;
+    if (predicate === "dwithin") {
+      if (distance === undefined) throw new ValueError("distance parameter must be provided for dwithin predicate");
+      const pairs = withList(sources, (m, list) => withDoubles(m, [distance], (at) =>
+        takePairs(m, checked(m, m._lg_tree_query!(tree, list, PREDICATES.dwithin, at, 1)))));
+      return isArray(geometry) ? [pairs.source, pairs.tree] : pairs.tree;
+    }
     const code = predicate === undefined ? 0 : PREDICATES[predicate] ?? 99;
     if (code > PREDICATES.contains_properly) {
       const valid = Object.entries(PREDICATES).filter(([, value]) => value <= PREDICATES.contains_properly);

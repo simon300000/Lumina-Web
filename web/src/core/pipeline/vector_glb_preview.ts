@@ -30,7 +30,7 @@ import {
   type Geometry, type MaybeGeometry, MultiPolygon, Polygon, ShapelyError, box, getNumCoordinates, makeValid,
   scale as shapelyScale, translate as shapelyTranslate, unionAll, withSTRtree,
 } from "../../wasm/geos.ts";
-import { CrossSection, type Manifold } from "../../wasm/manifold.ts";
+import { type Manifold, extrudeContours } from "../../wasm/manifold.ts";
 import type { OpenCV } from "../../wasm/opencv.ts";
 import type { NativeSvgModule } from "../native_svg_adapter.ts";
 import type { SvgCoordinateDomain } from "../svg_coordinate_domain.ts";
@@ -782,7 +782,7 @@ function buildColorExtrudedMeshV2(mask: Uint8Array, width: number, height: numbe
   try {
     let data: { vertices: Float64Array; faces: Uint32Array } | null = null;
     try {
-      const combined = new CrossSection(components.flat(), "EvenOdd").extrude(totalLayers);
+      const combined = extrudeContours(components.flat(), "EvenOdd", totalLayers);
       owned.push(combined);
       if (!combined.isEmpty()) data = meshOf(combined);
     } catch (error) {
@@ -794,7 +794,7 @@ function buildColorExtrudedMeshV2(mask: Uint8Array, width: number, height: numbe
       for (const [componentIdx, contours] of components.entries()) {
         let solid: Manifold;
         try {
-          solid = new CrossSection(contours, "EvenOdd").extrude(totalLayers);
+          solid = extrudeContours(contours, "EvenOdd", totalLayers);
           owned.push(solid);
         } catch (error) {
           if (!(error instanceof Error)) throw error;

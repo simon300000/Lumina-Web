@@ -20,6 +20,7 @@ interface ResvgExports {
   rs_add_font(job: number, data: number, size: number): number;
   rs_render(
     job: number, svg: number, svgSize: number, path: number, pathSize: number, width: number, hasText: number,
+    crispEdges: number,
   ): number;
   rs_width(job: number): number;
   rs_height(job: number): number;
@@ -65,12 +66,16 @@ export interface SvgRender extends ImageArray {
 
 /**
  * The RGBA pixels of `resvg_py.svg_to_bytes(svg_path=path, width=width, dpi=96)`, for a file with this
- * content. `fonts` are font files, like `font_files`; only SVG files with text use them.
+ * content. `fonts` are font files, like `font_files`; only SVG files with text use them. `shapeRendering`
+ * is `shape_rendering`: "crisp_edges" draws shapes without anti-aliasing (text keeps it). An attribute or
+ * style in the SVG goes before it.
  */
 export async function svgToRgba(
   svg: Uint8Array,
   width: number,
-  { path = "", fonts = [] }: { path?: string; fonts?: readonly Uint8Array[] } = {},
+  { path = "", fonts = [], shapeRendering = "geometric_precision" }: {
+    path?: string; fonts?: readonly Uint8Array[]; shapeRendering?: "geometric_precision" | "crisp_edges";
+  } = {},
 ): Promise<SvgRender> {
   const { exports } = await WebAssembly.instantiate(await loadResvg());
   const resvg = exports as unknown as ResvgExports;
@@ -89,7 +94,9 @@ export async function svgToRgba(
     }
     const name = new TextEncoder().encode(path);
     const hasText = copyIn(new Uint8Array(4));
-    const status = resvg.rs_render(job, copyIn(svg), svg.length, copyIn(name), name.length, width, hasText);
+    const status = resvg.rs_render(
+      job, copyIn(svg), svg.length, copyIn(name), name.length, width, hasText, Number(shapeRendering === "crisp_edges"),
+    );
     const start = resvg.rs_output(job) >>> 0;
     const output = new Uint8Array(resvg.memory.buffer).slice(start, start + (resvg.rs_output_size(job) >>> 0));
     if (status) throw new ValueError(new TextDecoder().decode(output));
