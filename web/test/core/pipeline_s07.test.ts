@@ -10,9 +10,10 @@ import {
   normalizePolygonalGeometry, rasterizeBoundaryGeometry,
 } from "../../src/core/mesh_generators.ts";
 import { type VoxelContext, run as runVoxels } from "../../src/core/pipeline/s06_voxel_building.ts";
+import { loadPieceBoundary } from "../../src/core/pipeline/piece_boundary.ts";
 import {
   type MaterialPayload, type MeshContext, buildMaterialMesh, estimateMaterialMeshWorkingBytes,
-  loadBoundaryGeometry, meshSurfaceRunUpperBound, planWorkers, run,
+  meshSurfaceRunUpperBound, planWorkers, run,
 } from "../../src/core/pipeline/s07_mesh_generation.ts";
 import { TaskCancelled, taskCancellationScope } from "../../src/core/task_cancellation.ts";
 import { BrokenProcessPool } from "../../src/engine/compute_client.ts";
@@ -140,12 +141,12 @@ describe("mesh generators", () => {
   it("loads boundary files", async () => {
     const size = { heightPx: 20, widthPx: 24 };
     for (const [name, entry] of Object.entries(s07.index.boundaries) as [string, Json][]) {
-      const loaded = loadBoundaryGeometry(await storeJson(name, entry.spec));
+      const loaded = loadPieceBoundary(await storeJson(name, entry.spec));
       if (entry.error) await expect(loaded).rejects.toMatchObject({ name: entry.error, message: entry.message });
       else s07.expectArray(rasterizeBoundaryGeometry(await loaded, size), [20, 24], entry.result, "bool");
     }
     for (const entry of bounds.index.files) {
-      const loaded = loadBoundaryGeometry(await store(entry.name, Uint8Array.from(entry.bytes as number[])));
+      const loaded = loadPieceBoundary(await store(entry.name, Uint8Array.from(entry.bytes as number[])));
       if (entry.error) {
         await expect(loaded, entry.name).rejects.toMatchObject({ name: entry.error, message: entry.message });
         continue;
@@ -153,8 +154,8 @@ describe("mesh generators", () => {
       expect([entry.name, (await loaded)!.geomType]).toEqual([entry.name, entry.type]);
       bounds.expectArray(rasterizeBoundaryGeometry(await loaded, size), [20, 24], entry.mask.result, "bool");
     }
-    for (const path of [null, undefined, ""]) expect(await loadBoundaryGeometry(path)).toBeNull();
-    await expect(loadBoundaryGeometry("missing/boundary.json")).rejects.toBeInstanceOf(errors.FileNotFoundError);
+    for (const path of [null, undefined, ""]) expect(await loadPieceBoundary(path)).toBeNull();
+    await expect(loadPieceBoundary("missing/boundary.json")).rejects.toBeInstanceOf(errors.FileNotFoundError);
     const [height, width] = s07.index.boundary_size;
     for (const [entry, heightPx, widthPx] of [[height, 0, 5], [width, 5, -1]]) {
       expect(() => rasterizeBoundaryGeometry(null, { heightPx, widthPx }))

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/colorchecker_adapter.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/colorchecker_adapter.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Decoding (rules: tests/fixtures/colorchecker_io/rules.json), chart detection, the warped preview, calibration and
@@ -15,6 +15,7 @@ import { KeyError, PyTypeError, RuntimeError, ValueError, registerError } from "
 import { pyFloatValue, pyIntNumber, pyLower, pyStr, pyStrip } from "../lib/py_builtins";
 import type { ImageArray, NumberArray } from "../lib/types";
 import { previewDimensions } from "./preview_sizing";
+import { SourceImageTooLargeError } from "./errors";
 import type { NdArray } from "./ndarray";
 import { calibrate, encodePngBytes, ndToImage } from "./colorchecker/api";
 import { detectColorcheckerChart as detectChart } from "./colorchecker/detection";
@@ -59,7 +60,9 @@ export async function decodeColorcheckerFile(
   try {
     [image, sourceType] = await decodeUploadedFile(path, file_name, mime_type);
   } catch (error) {
-    if (error instanceof ValueError) throw new ColorCheckerCalibrationError(error.message, { cause: error });
+    if (error instanceof ValueError && !(error instanceof SourceImageTooLargeError)) {
+      throw new ColorCheckerCalibrationError(error.message, { cause: error });
+    }
     throw error;
   }
   validateImage(image);

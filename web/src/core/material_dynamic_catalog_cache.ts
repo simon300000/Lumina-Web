@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/material_dynamic_catalog_cache.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/material_dynamic_catalog_cache.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Persistent cache of exact dynamic candidate catalogs. Storage as in core/material_cache.ts: upstream's
@@ -200,7 +200,7 @@ export async function buildDynamicCatalogCacheKey(
   const normalizedVersion = pyStrip(pyStr(algorithmVersion));
   if (!normalizedVersion) throw new ValueError("algorithm_version must not be empty");
   return {
-    algorithm_version: normalizedVersion,
+    algorithm_version: normalizedVersion + (materials[backingIndex]!.backing_only ? "/backing-only" : ""),
     candidate_source_version: HYBRID_CANDIDATE_ALGORITHM_VERSION,
     palette_descriptor: await serializedPalette(materials),
     backing_material_descriptor: serializedMaterial(materials[backingIndex]!),

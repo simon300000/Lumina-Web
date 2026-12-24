@@ -31,7 +31,11 @@
       248,
       245
      ],
-     "material_type": "PLA"
+     "material_type": "PLA",
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
     },
     {
      "name": "PLA Red",
@@ -56,7 +60,11 @@
       124,
       89
      ],
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
     },
     {
      "name": "Brand/PLA Blue",
@@ -81,7 +89,11 @@
       20,
       255
      ],
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
     }
    ]
   },
@@ -115,7 +127,11 @@
       124,
       89
      ],
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
     },
     {
      "name": "PLA Red",
@@ -140,7 +156,11 @@
       124,
       89
      ],
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
     }
    ]
   },
@@ -181,11 +201,133 @@
     "bad E"
    ],
    "materials_dir": null,
-   "error": [
-    "MaterialArchiveUnavailableError",
-    "Material 'bad E' cannot be used by the material solver: parameters.channels[0].E must contain numbers in [0, 1]. Re-fit Stage A or import a complete Lumina material export."
+   "value": [
+    {
+     "name": "PLA Red",
+     "directory_name": "PLA Red",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+    },
+    {
+     "name": "bad E",
+     "directory_name": "bad E",
+     "E": [
+      2.0,
+      0.0,
+      0.0
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "estimated_rgb": [
+      255,
+      0,
+      0
+     ],
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:18c490a3b23fd20b00a581eb48758b86112bfbb5a62ea8359a0403300b15caf3"
+    }
+   ]
+  },
+  {
+   "names": [
+    "PLA Red",
+    "synced"
    ],
-   "error_type": "material_archive_unavailable"
+   "materials_dir": null,
+   "value": [
+    {
+     "name": "PLA Red",
+     "directory_name": "PLA Red",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+    },
+    {
+     "name": "Synced",
+     "directory_name": "synced",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "material_type": null,
+     "backing_only": false,
+     "material_id": "mat_sync",
+     "revision_id": "rev_sync",
+     "content_hash": "sha256:655a78a79b610988486b8dd55191441194bd4f0c6386f6b74a1160c04805cb2d"
+    }
+   ]
   },
   {
    "names": [
@@ -238,7 +380,11 @@
       124,
       89
      ],
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:8a1d22ed095f9c4613fea68333b98713d0ad91d69b93165dc452809708108468"
     }
    ]
   },

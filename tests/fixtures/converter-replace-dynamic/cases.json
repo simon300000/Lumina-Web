@@ -1212,7 +1212,7 @@
    "min_layer_count": 5,
    "max_layer_count": 7,
    "delta_e00_tolerance": 0.5,
-   "engine": "numba",
+   "engine": "native",
    "candidate_count_before_dedup": 224,
    "candidate_count_after_dedup": 128,
    "colors": [
@@ -2636,7 +2636,7 @@
    "benefit_curve_pixel_count": 44
   },
   "material_solver_info": {
-   "dynamic_engine": "numba",
+   "dynamic_engine": "native",
    "dynamic_min_layer_count": 5,
    "dynamic_max_layer_count": 7,
    "dynamic_delta_e00_tolerance": 0.5,
@@ -2653,7 +2653,7 @@
    "min_layer_count": 5,
    "max_layer_count": 7,
    "delta_e00_tolerance": 0.5,
-   "engine": "numba",
+   "engine": "native",
    "candidate_count_before_dedup": 224,
    "candidate_count_after_dedup": 128,
    "colors": [
@@ -4077,7 +4077,7 @@
    "benefit_curve_pixel_count": 44
   },
   "material_solver_info": {
-   "dynamic_engine": "numba",
+   "dynamic_engine": "native",
    "dynamic_min_layer_count": 5,
    "dynamic_max_layer_count": 7,
    "dynamic_delta_e00_tolerance": 0.5,
@@ -4252,7 +4252,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -5676,7 +5676,7 @@
       "benefit_curve_pixel_count": 44
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -5842,7 +5842,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -7266,7 +7266,7 @@
       "benefit_curve_pixel_count": 44
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -7429,7 +7429,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -8853,7 +8853,7 @@
       "benefit_curve_pixel_count": 44
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -11469,7 +11469,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -12654,7 +12654,7 @@
       "benefit_curve_pixel_count": 44
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -14081,7 +14081,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -15266,7 +15266,7 @@
       "benefit_curve_pixel_count": 44
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -16692,7 +16692,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -17877,7 +17877,7 @@
       "benefit_curve_pixel_count": 44
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -21843,7 +21843,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -23028,7 +23028,7 @@
       "benefit_curve_pixel_count": 40
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -25742,7 +25742,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -26927,7 +26927,7 @@
       "benefit_curve_pixel_count": 40
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -29642,7 +29642,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -30827,7 +30827,7 @@
       "benefit_curve_pixel_count": 40
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -33548,7 +33548,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -34733,7 +34733,7 @@
       "benefit_curve_pixel_count": 40
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -37455,7 +37455,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -38640,7 +38640,7 @@
       "benefit_curve_pixel_count": 40
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -43867,7 +43867,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -45052,7 +45052,7 @@
       "benefit_curve_pixel_count": 40
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -50370,7 +50370,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -51555,7 +51555,7 @@
       "benefit_curve_pixel_count": 40
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,
@@ -58154,7 +58154,7 @@
       "min_layer_count": 5,
       "max_layer_count": 7,
       "delta_e00_tolerance": 0.5,
-      "engine": "numba",
+      "engine": "native",
       "candidate_count_before_dedup": 224,
       "candidate_count_after_dedup": 128,
       "colors": [
@@ -59339,7 +59339,7 @@
       "benefit_curve_pixel_count": 40
      },
      "material_solver_info": {
-      "dynamic_engine": "numba",
+      "dynamic_engine": "native",
       "dynamic_min_layer_count": 5,
       "dynamic_max_layer_count": 7,
       "dynamic_delta_e00_tolerance": 0.5,

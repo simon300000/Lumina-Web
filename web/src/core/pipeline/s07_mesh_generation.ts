@@ -14,21 +14,19 @@ import { getLogger } from "../../api/structured_logging.ts";
 import {
   OSError, PyTypeError, RuntimeError, type SerializedError, ValueError, deserializeError, serializeError,
 } from "../../engine/errors.ts";
-import { readFileBytes } from "../../engine/storage.ts";
 import { type TaskContext, transferResult } from "../../engine/tasks.ts";
-import { pyJsonLoads, toNumber } from "../../lib/python_json.ts";
-import { decodeUtf8 } from "../../lib/utf8.ts";
 import { Scene, Trimesh } from "../../lib/trimesh.ts";
 import { type Matrix4, applyTransform } from "../../lib/trimesh_ops.ts";
 import type { NumberArray } from "../../lib/types.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
-import { type Geometry, Polygon, initGeos } from "../../wasm/geos.ts";
+import type { Geometry } from "../../wasm/geos.ts";
 import { MeshArrays, type NdArray, type SurfaceMesh } from "../layered_meshing.ts";
 import { copyMeshExportPartRanges, setMeshExportPartRanges } from "../mesh_export_parts.ts";
 import {
   type BaseMesher, HighFidelityMesher, type MesherConfig, type ModelingMode, getMesher,
 } from "../mesh_generators.ts";
 import { resolveLayerHeightMm } from "../print_layers.ts";
+import { loadPieceBoundary } from "./piece_boundary.ts";
 
 const log = getLogger("core.pipeline.s07_mesh_generation");
 
@@ -243,27 +241,6 @@ function shareArray<T extends NumberArray>(data: T, arrays: MeshArrays): T {
   return shared;
 }
 
-/** Load the optional puzzle boundary, in pixels with y down, from a JSON file. */
-export async function loadBoundaryGeometry(path: string | null | undefined): Promise<Geometry | null> {
-  if (!path) return null;
-  // open(..., encoding="utf-8"): a BOM is kept, so json.load() rejects it, and invalid bytes raise UnicodeDecodeError.
-  const text = decodeUtf8(await readFileBytes(path));
-  // Python also translates line ends, which changes the positions in errors. The numbers become plain numbers.
-  const payload = pyJsonLoads(text.replace(/\r\n?/g, "\n")) as Record<"polygon_px" | "holes_px", unknown>;
-  const toRing = (ring: unknown): [number, number][] =>
-    (ring as unknown[][]).map(([x, y]) => [toNumber(x), toNumber(y)]);
-  const polygon = (payload.polygon_px || []) as unknown[];
-  const holes = (payload.holes_px || []) as unknown[];
-  if (polygon.length < 3) {
-    throw new ValueError("piece_boundary_geometry_path is missing a valid polygon_px ring.");
-  }
-  await initGeos();
-  let geometry: Geometry = new Polygon(toRing(polygon), holes.map(toRing));
-  if (!geometry.isValid) geometry = geometry.buffer(0);
-  if (geometry.isEmpty) throw new ValueError("Loaded piece boundary geometry is empty after normalization.");
-  return geometry;
-}
-
 /** Rows of four values. */
 function* rowsOfFour(values: Float64Array): Generator<Float64Array> {
   for (let at = 0; at < values.length; at += 4) yield values.subarray(at, at + 4);
@@ -319,7 +296,7 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
   const { full_matrix: volume, slot_names: slotNames, pixel_scale: pixelScale } = ctx;
   const layerHeightMm = resolveLayerHeightMm(ctx);
   const disableMaterialDilation = ctx.disable_material_dilation ?? true;
-  const boundaryGeometry = await loadBoundaryGeometry(ctx.piece_boundary_geometry_path);
+  const boundaryGeometry = await loadPieceBoundary(ctx.piece_boundary_geometry_path);
   const start = performance.now();
   const arrays = new MeshArrays(reserve);
   let mesher: BaseMesher;

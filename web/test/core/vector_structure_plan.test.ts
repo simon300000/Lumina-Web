@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /**
- * The structure plan against upstream ec3df716 with Shapely 2.2.0 / GEOS 3.14.1
+ * The structure plan against upstream e31d78c8 with Shapely 2.2.0 / GEOS 3.14.1
  * (tools/oracle/gen_vector_structure_plan.py): _filter_backing_holes, _prepare_footprint,
  * VectorStructurePlan.in_units and resolve_structure_plan of core/vector_structure.py.
  *
@@ -86,6 +86,7 @@ function decode(value: unknown): unknown {
     return new VectorStructurePlan(
       at(p.body as number) as Geometry, at(p.envelope as number) as Geometry, at(p.outline as number) as Geometry,
       float(p.outline_width_mm), float(p.mm_per_unit), float(p.precision_grid),
+      p.inner_outline_width_mm === null ? null : float(p.inner_outline_width_mm),
     );
   }
   return Object.fromEntries(Object.entries(tagged).map(([key, item]) => [key, decode(item)]));
@@ -151,7 +152,8 @@ test("resolve_structure_plan", () => {
   for (const item of data.resolve) {
     const analysis = decode(item.analysis) as Record<string, unknown>;
     const width = item.outline === undefined ? undefined : float(item.outline);
-    const run = () => width === undefined ? resolveStructurePlan(analysis) : resolveStructurePlan(analysis, width);
+    const inner = item.inner === undefined ? null : float(item.inner);
+    const run = () => width === undefined ? resolveStructurePlan(analysis) : resolveStructurePlan(analysis, width, inner);
     if (item.result.error !== undefined) {
       expectError(run, item.result);
       continue;
@@ -163,15 +165,16 @@ test("resolve_structure_plan", () => {
     expect(plan.outlineWidthMm, item.name).toBe(float(wanted.outline_width_mm));
     expect(plan.mmPerUnit, item.name).toBe(float(wanted.mm_per_unit));
     expect(plan.precisionGrid, item.name).toBe(float(wanted.precision_grid));
+    expect(plan.innerOutlineWidthMm, item.name).toBe(wanted.inner_outline_width_mm);
     const mm = plan.mmPerUnit;
     for (const field of ["body", "envelope", "outline"] as const) {
       const found = check(plan[field], at(wanted[field]), mm, `${item.name}/${field}`);
       if (found !== null) failures.push(found);
     }
     plans.set(item.name, plan);
-    // Object identity (rule E, from the source: `envelope = ... if outline_width_mm > 0 else body`, and the existing
+    // Object identity (rule E, from the source: outline_envelope returns the body when both widths are 0, and the existing
     // plan's branch passes `existing.body` twice). prepare_print_slabs removes duplicates by object id.
-    if (plan.outlineWidthMm === 0 && plan !== analysis.structure_plan) {
+    if (plan.outlineWidthMm === 0 && !plan.innerOutlineWidthMm && plan !== analysis.structure_plan) {
       expect(plan.envelope === plan.body, `${item.name}: envelope is body`).toBe(true);
       const existing = analysis.structure_plan;
       if (existing instanceof VectorStructurePlan) {

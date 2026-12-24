@@ -8,7 +8,7 @@
 // - The Numba ΔE00 kernel (_delta_e00_scalar_components as compiled by Numba, x**7 by repeated multiplication):
 //   every value equal. (Upstream's two engines gave the same bits on all reference pairs.)
 // - build_dynamic_candidate_catalog: every array equal; float inputs with integral values give the same catalog.
-// - search_dynamic_catalog_exact: indices, ΔE values and fixed-maximum baselines equal for the "numba" engine
+// - search_dynamic_catalog_exact: indices, ΔE values and fixed-maximum baselines equal for the "native" engine
 //   (default) and the "numpy" engine (prefer_numba=False), including exact ΔE ties (lower index wins, even with
 //   more layers); empty targets give (0, caps).
 // - solve_dynamic_material_colors with runtime loaders (candidate runtimes, a solver cache with uniform recipes,
@@ -20,9 +20,10 @@
 //
 // Known differences (found by the first run; the strict tests are kept as skipped "known differences:" tests):
 // 14 of 358 ΔE00 pairs differ from upstream by 1–2 ulps, the same pairs in both kernels. Every operation follows
-// upstream's order and x**7 is exact for the Numba kernel, so the cause is the last bit of V8's sin/cos/exp (and of
+// upstream's order and x**7 is exact for the native kernel, so the cause is the last bit of V8's sin/cos/exp (and of
 // the correctly rounded atan2) against macOS libm. Through the search they change a few ΔE values of the hand-made
-// solves; no catalog index, recipe, colour, layer count or selected option changes. The normal tests check that
+// solves (from upstream e31d78c8 on, lumina-kernels moved two of these values by 1 ulp against Numba, so the lists
+// changed); no catalog index, recipe, colour, layer count or selected option changes. The normal tests check that
 // all choices are equal and that exactly the listed values differ.
 import { beforeAll, describe, expect, it } from "vitest";
 import { deltaE2000 } from "../src/core/colorchecker/color_metrics";
@@ -51,12 +52,12 @@ const KNOWN_HAND: Record<string, string[]> = {
     ".matches[22].options[1][5]",
   ],
   "black_5_7_tol2.5": [
-    ".matches[17].selected[5]", ".matches[17].sacrifice", ".matches[17].options[0][5]", ".matches[22].selected[5]",
-    ".matches[22].sacrifice", ".matches[22].options[0][5]",
+    ".matches[17].selected[5]", ".matches[17].sacrifice", ".matches[17].options[0][5]", ".matches[20].selected[5]",
+    ".matches[20].best_range[5]", ".matches[20].options[0][5]", ".matches[20].options[1][5]",
+    ".matches[20].options[2][5]", ".matches[22].selected[5]", ".matches[22].sacrifice", ".matches[22].options[0][5]",
   ],
-  "white_6_7_tol5": [
-    ".matches[19].selected[5]", ".matches[19].best_range[5]", ".matches[19].fixed_max", ".matches[19].options[0][5]",
-    ".matches[19].options[1][5]",
+  "backing_only_reordered": [
+    ".matches[19].selected[5]", ".matches[19].best_range[5]", ".matches[19].fixed_max", ".matches[19].options[1][5]",
   ],
   "solver_cache_5_6": [
     ".matches[19].best_range[5]", ".matches[19].fixed_max", ".matches[19].sacrifice", ".matches[19].options[1][5]",
@@ -81,7 +82,7 @@ describe("delta_e_2000 (color_metrics)", () => {
   const n = d.lab1.length / 3;
 
   const numpyValues = () => [...deltaE2000({ data: d.lab1, shape: [n, 3] }, { data: d.lab2, shape: [n, 3] }).data];
-  const numbaValues = () => Array.from({ length: n }, (_v, i) => deltaE00ScalarComponents(
+  const nativeValues = () => Array.from({ length: n }, (_v, i) => deltaE00ScalarComponents(
     d.lab1[3 * i], d.lab1[3 * i + 1], d.lab1[3 * i + 2], d.lab2[3 * i], d.lab2[3 * i + 1], d.lab2[3 * i + 2]));
 
   it.skip("known differences: pairs, including dh = ±180, C = 0 and every mean-hue branch", () => {
@@ -93,7 +94,7 @@ describe("delta_e_2000 (color_metrics)", () => {
   it("pairs: only the known pairs differ (both kernels)", () => {
     expect(deltaE2000({ data: d.lab1, shape: [n, 3] }, { data: d.lab2, shape: [n, 3] }).shape).toEqual([n]);
     expect(differingPaths(numpyValues(), d.numpy)).toEqual(KNOWN_PAIRS);
-    expect(differingPaths(numbaValues(), d.numba)).toEqual(KNOWN_PAIRS);
+    expect(differingPaths(nativeValues(), d.native)).toEqual(KNOWN_PAIRS);
   });
 
   it("kL, kC and kH", () => {
@@ -117,8 +118,8 @@ describe("delta_e_2000 (color_metrics)", () => {
     expect([...single.data]).toEqual([d.single.value]);
   });
 
-  it.skip("known differences: the Numba kernel of the exact search", () => {
-    expect(numbaValues()).toEqual(d.numba);
+  it.skip("known differences: the native kernel of the exact search", () => {
+    expect(nativeValues()).toEqual(d.native);
   });
 });
 
@@ -192,16 +193,16 @@ describe("search_dynamic_catalog_exact", () => {
   it.each(Object.keys(expected.catalogs.searches))("layer range %s, both engines", async (range) => {
     const [lo, hi] = range.split("-").map(Number) as [number, number];
     const want = c.searches[range];
-    expect(searchJson(await searchDynamicCatalogExact(cv, targets, catalog, lo, hi))).toEqual(want.numba);
-    expect(searchJson(await searchDynamicCatalogExact(cv, targets, catalog, lo, hi, { preferNumba: false })))
+    expect(searchJson(await searchDynamicCatalogExact(cv, targets, catalog, lo, hi))).toEqual(want.native);
+    expect(searchJson(await searchDynamicCatalogExact(cv, targets, catalog, lo, hi, { preferNative: false })))
       .toEqual(want.numpy);
   });
 
   it("exact ties keep the lower catalog index", async () => {
     const t = c.ties;
     const tieTargets = rows(t.targets, 3);
-    expect(searchJson(await searchDynamicCatalogExact(cv, tieTargets, ties, 5, 7))).toEqual(t.numba);
-    expect(searchJson(await searchDynamicCatalogExact(cv, tieTargets, ties, 5, 7, { preferNumba: false })))
+    expect(searchJson(await searchDynamicCatalogExact(cv, tieTargets, ties, 5, 7))).toEqual(t.native);
+    expect(searchJson(await searchDynamicCatalogExact(cv, tieTargets, ties, 5, 7, { preferNative: false })))
       .toEqual(t.numpy);
   });
 
@@ -252,7 +253,11 @@ describe("solve_dynamic_material_colors with runtime loaders", () => {
       { dtype: "uint8", shape: [uniformCount, 3], data: new Uint8Array(uniformCount * 3) }, { layer_count: layerCount });
   }
 
-  const loader = async (_m: readonly MaterialParams[], n: number) => [candidateRuntime(tables[n]!, n, n), 64];
+  const loader = async (m: readonly MaterialParams[], n: number) => {
+    // Also with an independent backing, the loader only sees the paint materials.
+    expect([m.length, m.some((material) => material.backing_only)]).toEqual([3, false]);
+    return [candidateRuntime(tables[n]!, n, n), 64];
+  };
 
   const solveCase = async (c: any) => {
     const cacheTable = Uint8Array.from(h.cache_table);
@@ -260,8 +265,10 @@ describe("solve_dynamic_material_colors with runtime loaders", () => {
     const cacheLoader = async (m: readonly MaterialParams[], n: number) =>
       n === 5 ? [solverCache(cacheTable, uniform, 5), 64] : loader(m, n);
     const config = new DynamicMaterialSolveConfig(c.min, c.max, c.tolerance);
+    const palette = pick(c.materials);
+    if (c.backing_only) palette.push({ ...palette.pop()!, backing_only: true });
     return resultJson(await solveDynamicMaterialColors(
-      cv, targets, pick(c.materials), c.backing, c.height, c.substrate, config, c.solver_cache ? cacheLoader : loader));
+      cv, targets, palette, c.backing, c.height, c.substrate, config, c.solver_cache ? cacheLoader : loader));
   };
   const cases = expected.hand.cases.map((c: any) => [c.name, c]) as [string, any][];
 

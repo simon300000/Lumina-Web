@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) config.py (slicer, nozzle and printer profile registry) @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) config.py (slicer, nozzle and printer profile registry) @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import { nativeProjectSourceCatalog } from "../utils/fatcat_metadata.ts";
@@ -145,7 +145,7 @@ export const SUPPORTED_SLICERS: readonly { readonly id: string; readonly display
   { id: "AnycubicSlicerNext", display_name: "Anycubic Slicer Next" },
   { id: "FlashStudio", display_name: "Flash Studio Desktop" },
   { id: "QIDIStudio", display_name: "QIDI Studio" },
-  { id: "PrusaSlicer", display_name: "PrusaSlicer 3.0.0-alpha13" },
+  { id: "PrusaSlicer", display_name: "PrusaSlicer 3.0.0-alpha15" },
 ];
 
 export const DEFAULT_SLICER_ID: string = "BambuStudio";
@@ -164,6 +164,7 @@ const PROFILE_LIST: readonly PrinterProfile[] = [
   profile({ id: "bambu-h2s", displayName: "Bambu Lab H2S", brand: "Bambu Lab", bedWidth: 340, bedDepth: 320, bedHeight: 340, nozzleCount: 1, isDualHead: false }),
   profile({ id: "bambu-p2s", displayName: "Bambu Lab P2S", brand: "Bambu Lab", bedWidth: 256, bedDepth: 256, bedHeight: 250, nozzleCount: 1, isDualHead: false }),
   profile({ id: "bambu-h2c", displayName: "Bambu Lab H2C", brand: "Bambu Lab", bedWidth: 330, bedDepth: 320, bedHeight: 325, nozzleCount: 2, isDualHead: true }),
+  profile({ id: "bambu-p3c", displayName: "Bambu Lab P3C", brand: "Bambu Lab", bedWidth: 256, bedDepth: 256, bedHeight: 260, nozzleCount: 7, isDualHead: false, supportedNozzleSizes: ["0.2", "0.4", "0.6", "0.8"] }),
   profile({ id: "bambu-h3c", displayName: "Bambu Lab H3C", brand: "Bambu Lab", bedWidth: 330, bedDepth: 320, bedHeight: 325, nozzleCount: 1, isDualHead: false }),
   profile({ id: "snapmaker-u1", displayName: "Snapmaker U1", brand: "Snapmaker", bedWidth: 270, bedDepth: 270, bedHeight: 270, nozzleCount: 4, isDualHead: false }),
   profile({ id: "elegoo-cc2", displayName: "Elegoo Centauri Carbon 2", brand: "Elegoo", bedWidth: 256, bedDepth: 256, bedHeight: 256, nozzleCount: 1, isDualHead: false }),
@@ -182,6 +183,7 @@ const PROFILE_LIST: readonly PrinterProfile[] = [
   profile({ id: "qidi-q2c", displayName: "Q2C", brand: "QIDI", bedWidth: 270, bedDepth: 270, bedHeight: 256, nozzleCount: 1, isDualHead: false }),
   profile({ id: "qidi-x-max-4", displayName: "X-Max 4", brand: "QIDI", bedWidth: 390, bedDepth: 390, bedHeight: 340, nozzleCount: 1, isDualHead: false }),
   profile({ id: "qidi-x-plus-5", displayName: "X-Plus 5", brand: "QIDI", bedWidth: 320, bedDepth: 320, bedHeight: 300, nozzleCount: 1, isDualHead: false, supportedNozzleSizes: ["0.4"] }),
+  profile({ id: "qidi-x-smart-5", displayName: "X-Smart 5", brand: "QIDI", bedWidth: 180, bedDepth: 180, bedHeight: 180, nozzleCount: 1, isDualHead: false, supportedNozzleSizes: ["0.2", "0.4", "0.6", "0.8"] }),
 ];
 
 export const PRINTER_PROFILES: ReadonlyMap<string, PrinterProfile> = new Map(

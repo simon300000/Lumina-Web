@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "installed": {
+    "mat_sync": {
+      "revision_id": "rev_sync",
+      "channel": "official",
+      "display": {
+        "material_name": "x"
+      },
+      "local_directory": "synced",
+      "content_hash": "sha256:655a78a79b610988486b8dd55191441194bd4f0c6386f6b74a1160c04805cb2d"
+    },
+    "mat_sync_2": {
+      "revision_id": "rev_sync",
+      "channel": "official",
+      "display": {
+        "material_name": "x"
+      },
+      "local_directory": "changed after sync",
+      "content_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
+}

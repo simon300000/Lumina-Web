@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/svg_coordinate_domain.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/svg_coordinate_domain.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import { ValueError } from "../engine/errors.ts";
@@ -27,6 +27,7 @@ import {
   unionAll,
   withSTRtree,
 } from "../wasm/geos.ts";
+import { resolvePrintStructure } from "./print_layers.ts";
 
 export const PRINT_GRID_KEY = "svg_print_grid_mm";
 
@@ -44,10 +45,15 @@ const isPositive = (value: number): boolean => Number.isFinite(value) && value >
 
 /** Mirror only face-down artwork, consistently for body and auxiliaries. */
 export function shouldMirrorVectorExport(
-  structureMode: string, colorMode: string, options: { enableRelief?: boolean } = {},
+  structureMode: string,
+  colorMode: string,
+  options: { faceOrientation?: unknown; enableRelief?: boolean; materialSource?: unknown } = {},
 ): boolean {
   const isSingleSided = structureMode.includes("单面") || structureMode.includes("Single");
-  return isSingleSided && !colorMode.includes("5-Color Extended") && !options.enableRelief;
+  return isSingleSided && resolvePrintStructure(structureMode, colorMode, options.materialSource ?? "lut", {
+    relief: options.enableRelief ?? false,
+    faceOrientation: options.faceOrientation,
+  }).face === "down";
 }
 
 function areaGeometry(geometry: Geometry): Geometry {

@@ -1,0 +1,11 @@
+{
+ "generator": "gen_virtual_materials.py",
+ "source": "Synthetic palettes; expected values from Lumina-Layers e31d78c8",
+ "license": "AGPL-3.0-only",
+ "files": {
+  "cases.json": {
+   "bytes": 7570,
+   "sha256": "c879f869e3d67310c6d3cfdf162b23ebe784f7da8dc9a0817c4f80ec7105de83"
+  }
+ }
+}

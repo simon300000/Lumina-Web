@@ -30,7 +30,7 @@
   },
   {
    "id": "PrusaSlicer",
-   "display_name": "PrusaSlicer 3.0.0-alpha13"
+   "display_name": "PrusaSlicer 3.0.0-alpha15"
   }
  ],
  "defaultSlicerId": "BambuStudio",
@@ -266,6 +266,23 @@
    "supportedNozzleSizes": [
     "0.2",
     "0.4"
+   ]
+  },
+  {
+   "id": "bambu-p3c",
+   "displayName": "Bambu Lab P3C",
+   "brand": "Bambu Lab",
+   "bedWidth": 256,
+   "bedDepth": 256,
+   "bedHeight": 260,
+   "nozzleCount": 7,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4",
+    "0.6",
+    "0.8"
    ]
   },
   {
@@ -534,6 +551,23 @@
    "thumbnail": "",
    "supportedNozzleSizes": [
     "0.4"
+   ]
+  },
+  {
+   "id": "qidi-x-smart-5",
+   "displayName": "X-Smart 5",
+   "brand": "QIDI",
+   "bedWidth": 180,
+   "bedDepth": 180,
+   "bedHeight": 180,
+   "nozzleCount": 1,
+   "isDualHead": false,
+   "thumbnail": "",
+   "supportedNozzleSizes": [
+    "0.2",
+    "0.4",
+    "0.6",
+    "0.8"
    ]
   }
  ],
@@ -1365,6 +1399,10 @@
    "output": "bambu-h2c"
   },
   {
+   "input": "bambu-p3c",
+   "output": "bambu-p3c"
+  },
+  {
    "input": "bambu-h3c",
    "output": "bambu-h3c"
   },
@@ -1435,6 +1473,10 @@
   {
    "input": "qidi-x-plus-5",
    "output": "qidi-x-plus-5"
+  },
+  {
+   "input": "qidi-x-smart-5",
+   "output": "qidi-x-smart-5"
   },
   {
    "input": "",
@@ -1993,6 +2035,26 @@
    }
   },
   {
+   "input": "bambu-p3c",
+   "output": {
+    "id": "bambu-p3c",
+    "displayName": "Bambu Lab P3C",
+    "brand": "Bambu Lab",
+    "bedWidth": 256,
+    "bedDepth": 256,
+    "bedHeight": 260,
+    "nozzleCount": 7,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4",
+     "0.6",
+     "0.8"
+    ]
+   }
+  },
+  {
    "input": "bambu-h3c",
    "output": {
     "id": "bambu-h3c",
@@ -2311,6 +2373,26 @@
     "thumbnail": "",
     "supportedNozzleSizes": [
      "0.4"
+    ]
+   }
+  },
+  {
+   "input": "qidi-x-smart-5",
+   "output": {
+    "id": "qidi-x-smart-5",
+    "displayName": "X-Smart 5",
+    "brand": "QIDI",
+    "bedWidth": 180,
+    "bedDepth": 180,
+    "bedHeight": 180,
+    "nozzleCount": 1,
+    "isDualHead": false,
+    "thumbnail": "",
+    "supportedNozzleSizes": [
+     "0.2",
+     "0.4",
+     "0.6",
+     "0.8"
     ]
    }
   },
@@ -4398,6 +4480,7 @@
   "bambu-h2s",
   "bambu-p2s",
   "bambu-h2c",
+  "bambu-p3c",
   "bambu-h3c",
   "snapmaker-u1",
   "elegoo-cc2",
@@ -4415,7 +4498,8 @@
   "qidi-q2",
   "qidi-q2c",
   "qidi-x-max-4",
-  "qidi-x-plus-5"
+  "qidi-x-plus-5",
+  "qidi-x-smart-5"
  ],
  "specialFloats": {
   "nan": {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Tests of coordinator.ts with stand-in steps. The expected behaviour comes from reading
-// core/pipeline/coordinator.py of upstream ec3df716 (no reference run): which errors become ctx.error and
+// core/pipeline/coordinator.py of upstream e31d78c8 (no reference run): which errors become ctx.error and
 // with which prefix, optional steps, early returns, the export-only path, stop_after_step and the progress
 // values. Each step's own results are tested in its own file.
 import { describe, expect, test } from "vitest";
@@ -8,8 +8,11 @@ import {
   NotPortedError, type PipelineContext, type PipelineEnvironment, RASTER_STEPS, type Step, type StepDefinition,
   runPreviewPipeline, runRasterPipeline, setVectorBranches,
 } from "../../src/core/pipeline/coordinator.ts";
-import { CachedPreviewAnalysisError } from "../../src/core/errors.ts";
-import { KeyError, NotImplementedError, RuntimeError, ValueError } from "../../src/engine/errors.ts";
+import {
+  CachedPreviewAnalysisError, CloisonneHoleCompensationError, LoopMaterialError,
+} from "../../src/core/errors.ts";
+import { Cv2Error } from "../../src/wasm/opencv.ts";
+import { KeyError, MemoryError, NotImplementedError, OSError, RuntimeError, ValueError } from "../../src/engine/errors.ts";
 
 const LABELS = ["S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12"];
 
@@ -69,6 +72,35 @@ describe("raster", () => {
     await expect(runRasterPipeline({}, s01, steps({
       S02: () => { throw new CachedPreviewAnalysisError("stale"); },
     }).list)).rejects.toThrow(CachedPreviewAnalysisError);
+  });
+
+  test("typed core errors are thrown from every step, also from S01 and optional steps", async () => {
+    // LoopMaterialError is also a ValueError, which would otherwise become ctx.error.
+    const fail: Step = () => { throw LoopMaterialError.unresolved(3, "unresolved_color"); };
+    for (const label of ["S04", "S05"]) {
+      await expect(runRasterPipeline({}, s01, steps({ [label]: fail }).list)).rejects.toThrow(LoopMaterialError);
+    }
+    await expect(runRasterPipeline({}, fail, steps().list)).rejects.toThrow(LoopMaterialError);
+    await expect(runPreviewPipeline({}, fail, [])).rejects.toThrow(LoopMaterialError);
+    const step = { label: "P03", run: fail, optional: false, progressBefore: 0, progressAfter: 1 };
+    await expect(runPreviewPipeline({}, s01, [step])).rejects.toThrow(LoopMaterialError);
+    await expect(runRasterPipeline(
+      { svg_hole_compensation_enabled: true, enable_cloisonne: true, image_path: "a.svg", modeling_mode: "vector" },
+      s01, steps().list)).rejects.toThrow(CloisonneHoleCompensationError);
+  });
+
+  test("a failed allocation is a MemoryError, also in optional steps", async () => {
+    const failures = [
+      new OSError(12, "Cannot allocate memory"),
+      new Cv2Error("OpenCV(4.13.0) alloc.cpp:73: error: (-4:Insufficient memory) Failed to allocate 1 bytes"),
+    ];
+    for (const error of failures) {
+      for (const label of ["S04", "S06"]) {
+        await expect(runRasterPipeline({}, s01, steps({ [label]: () => { throw error; } }).list))
+          .rejects.toThrow(MemoryError);
+      }
+      await expect(runPreviewPipeline({}, () => { throw error; }, [])).rejects.toThrow(MemoryError);
+    }
   });
 
   test("S01", async () => {
