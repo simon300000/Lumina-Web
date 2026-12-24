@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) utils/slicer_3mf_support.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) utils/slicer_3mf_support.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -10,6 +10,7 @@
 
 import { KeyError, ValueError } from "../engine/errors.ts";
 import { formatNativeNozzleSize, getPrinterProfile, normalizeNozzleSize } from "../config/printers.ts";
+import { mergeLuminaProcessSettings } from "../core/machine_process_overlay.ts";
 import {
   type BuildPlateProfile,
   type DeviceProfile,
@@ -25,8 +26,9 @@ import {
   type WipeTowerPlacementResult,
   createWipeTowerPlacementRequest,
 } from "../core/wipe_tower_placement.ts";
-import { pyBool, pyFloatValue, pyGetItem, pyInt, pyIterate, pyStrip } from "../lib/py_builtins.ts";
+import { pyBool, pyFloatValue, pyGet, pyGetItem, pyInt, pyIterate, pyStr, pyStrip } from "../lib/py_builtins.ts";
 import { PyFloat, pyFloat, toNumber } from "../lib/python_json.ts";
+import { processSettingAliases } from "./fatcat_metadata.ts";
 
 /** The part of the structured logger this module uses. */
 export interface WarningLogger {
@@ -43,6 +45,31 @@ let log: WarningLogger = {
 
 export function setSlicer3mfSupportLogger(logger: WarningLogger): void {
   log = logger;
+}
+
+/** Resolve aliases and the printable top skin identically for preflight and export. */
+export function exportProcessSettings(
+  slicer: string, defaults: Readonly<Record<string, any>>, overrides: Readonly<Record<string, any>> | null | undefined,
+  density: number,
+): Record<string, any> {
+  const aliases = processSettingAliases(slicer);
+  const base = slicer === "PrusaSlicer" ? { ...defaults, brim_type: "outer_only" } : defaults;
+  let settings = mergeLuminaProcessSettings(base, overrides, { aliases });
+  settings = mergeLuminaProcessSettings(settings, { sparse_infill_density: `${density}%` }, { aliases });
+  if (density < 100) {
+    const alias = (key: string): string => (Object.prototype.hasOwnProperty.call(aliases, key) ? aliases[key]! : key);
+    const field = alias("top_shell_layers");
+    const values = new Set<string>();
+    for (const [key, value] of Object.entries(settings)) {
+      if (alias(key) === field && value !== null && value !== undefined) values.add(pyStr(value));
+    }
+    if (values.size <= 1) {
+      const [value = "0"] = values;
+      const count = pyInt(value);
+      settings = mergeLuminaProcessSettings(settings, { top_shell_layers: String(count > 1n ? count : 1n) }, { aliases });
+    }
+  }
+  return settings;
 }
 
 export const DEFAULT_EXPORT_SETTINGS: Readonly<Record<string, string>> = {
@@ -64,6 +91,23 @@ export const DEFAULT_EXPORT_SETTINGS: Readonly<Record<string, string>> = {
 const ANYCUBIC_TOWER_MIN_FOOTPRINT_WIDTH_MM = 50.0;
 const ANYCUBIC_TOWER_MIN_DEPTH_MM = 57.5;
 const ELEGOO_CC2_PREFERRED_TOP_EDGE_CLEARANCE_MM = 32.0;
+
+/** Extend Anycubic's implicit four-tool purge table when a fifth material is used. Changes `project`. */
+export function completeAnycubicPurgeVolumes(project: Record<string, any>, slicer: string): void {
+  if (slicer !== "AnycubicSlicerNext") return;
+  const count: number = pyGet(project, "filament_settings_id")?.length ?? 0;
+  if (count <= 4) return;
+  // A missing table in AnycubicSlicerNext 2.0.0.7 restores a fixed 4 x 4 default.
+  // WipeTower2::prime indexes it with the actual zero-based tool ID.
+  if (!Object.prototype.hasOwnProperty.call(project, "flush_volumes_vector")) {
+    project["flush_volumes_vector"] = Array.from({ length: 2 * count }, () => "140");
+  }
+  if (!Object.prototype.hasOwnProperty.call(project, "flush_volumes_matrix")) {
+    project["flush_volumes_matrix"] = Array.from(
+      { length: count * count }, (_, index) => (Math.floor(index / count) === index % count ? "0" : "280"),
+    );
+  }
+}
 
 /** Python `max(a, b)`: the first argument wins unless the second is greater. */
 const pyMax2 = (first: number, second: number): number => (second > first ? second : first);
@@ -235,7 +279,7 @@ export function buildWipeTowerPlacementRequest(
     ),
     extruderCount: Number(pyInt(req(layout, "extruder_count"))),
     nozzleChangeVolume: num(optional("nozzle_change_volume", 0.0)),
-    separateMaterialBands: slicer === "BambuStudio",
+    separateMaterialBands: slicer === "BambuStudio" || slicer === "QIDIStudio",
     filamentChangeVolume: num(req(layout, "filament_change_volume")),
     modelTowerClearance: 8.0,
     edgeClearance: usesNativeTowerEnvelope ? 0.0 : 2.0,

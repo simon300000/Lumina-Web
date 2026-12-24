@@ -4,8 +4,8 @@
 import { describe, expect, it } from "vitest";
 import { expectOutcome, fixtureLoads } from "./support/threemf.ts";
 import { pyJsonDumps } from "../src/lib/python_json.ts";
-import { TemplateMaterialMappingError } from "../src/core/errors.ts";
-import { prepareTemplateForExport } from "../src/core/template_material_mapping.ts";
+import { TemplateLayoutError, TemplateMaterialMappingError } from "../src/core/errors.ts";
+import { p3cManualFilamentMaps, prepareTemplateForExport } from "../src/core/template_material_mapping.ts";
 
 const cases = fixtureLoads("machine_registry/template_material_mapping_cases.json");
 
@@ -37,5 +37,22 @@ describe("prepareTemplateForExport", () => {
     expect(pyJsonDumps(template)).toBe(before);
     expect(prepared).not.toBe(template);
     expect(prepared["nested"]).not.toBe(template["nested"]);
+  });
+});
+
+describe("p3cManualFilamentMaps", () => {
+  it("matches Python for installed, missing and malformed nozzle slots", () => {
+    const maps = fixtureLoads("machine_registry/p3c_filament_map_cases.json");
+    expect(maps.length).toBe(60);
+    for (const item of maps) {
+      expectOutcome(() => {
+        try {
+          return p3cManualFilamentMaps(item.project, item.slicer, item.source);
+        } catch (error) {
+          if (!(error instanceof TemplateLayoutError)) throw error;
+          return { __error__: { message: error.message, layout: error.layout } };
+        }
+      }, item, pyJsonDumps(item));
+    }
   });
 });

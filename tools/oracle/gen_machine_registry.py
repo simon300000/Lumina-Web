@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Reference data for config (slicer/nozzle/printer), machine_process_overlay, machine_registry,
-slicer_3mf_support and template_material_mapping, from upstream at ec3df716.
+slicer_3mf_support and template_material_mapping, from upstream at e31d78c8.
 
 Run: tools/oracle/run.sh python tools/oracle/gen_machine_registry.py
 Writes tests/fixtures/machine_registry/*.json.
@@ -25,7 +25,8 @@ import config  # noqa: E402
 from core import machine_process_overlay as overlay  # noqa: E402
 from core import machine_registry as registry_module  # noqa: E402
 from core.errors import TemplateMaterialMappingError  # noqa: E402
-from core.template_material_mapping import prepare_template_for_export  # noqa: E402
+from core.errors import TemplateLayoutError  # noqa: E402
+from core.template_material_mapping import p3c_manual_filament_maps, prepare_template_for_export  # noqa: E402
 from core.wipe_tower_placement import (  # noqa: E402
     Rect, WipeTowerPlacementResult,
 )
@@ -137,6 +138,55 @@ for settings in OVERLAY_SETTINGS:
             "args": {"defaults": dict(overlay.PROTECTED_LUMINA_PROCESS_SETTINGS), "requested": settings, "aliases": aliases},
             **call(overlay.merge_lumina_process_settings, dict(overlay.PROTECTED_LUMINA_PROCESS_SETTINGS), settings, aliases=aliases),
         })
+
+
+def edited(function, project, *args):
+    """The project after a function that changes it in place."""
+    project = json.loads(json.dumps(project))
+    outcome = call(function, project, *args)
+    return {"output": project} if "output" in outcome else outcome
+
+
+SLICER_IDS = [item["id"] for item in config.SUPPORTED_SLICERS]
+POST_SETTINGS = [
+    {}, None, {"layer_height": "0.08", "infill_direction": "0"},
+    {"infill_direction": 0, "internal_solid_infill_pattern": "monotonic", "bottom_shell_thickness": 0.0, "top_shell_thickness": None},
+    {"infill_direction": "45.7", "internal_solid_infill_pattern": "monotonic", "bottom_shell_thickness": "0", "top_shell_thickness": "0"},
+    {"top_shell_thickness": "0.6"},
+]
+POST_PROJECTS = [
+    {}, {"infill_direction": "45", "different_settings_to_system": ["", "", ""]},
+    {"infill_direction": "45", "different_settings_to_system": ["layer_height;wall_loops", "x"], "bottom_shell_thickness": "0"},
+    {"config_containers": [{"configuration": {"print_settings": {"fill_angle": 45, "bottom_solid_min_thickness": 0.7}}}]},
+    {"config_containers": []},
+]
+overlay_cases["strip"] = [
+    {"settings": settings, **call(overlay.strip_native_post_compose_settings, settings)} for settings in POST_SETTINGS
+]
+overlay_cases["apply"] = [
+    {"project": project, "settings": settings, "slicer": slicer,
+     **edited(overlay.apply_native_post_compose_settings, project, settings, slicer)}
+    for project in POST_PROJECTS for slicer in SLICER_IDS
+    for settings in ({}, {"infill_direction": "0", "internal_solid_infill_pattern": "monotonic", "bottom_shell_thickness": "0", "top_shell_thickness": "0"}, {"infill_direction": "45.7"}, {"top_shell_thickness": "0.6"})
+]
+overlay_cases["alignInfillWidth"] = [
+    {"project": project, "nozzle": nozzle, "slicer": slicer,
+     **edited(overlay.align_native_initial_layer_infill_width, project, nozzle, slicer)}
+    for project in ({}, {"initial_layer_infill_line_width": "0.5"}, {"initial_layer_infill_line_width": "0.42", "different_settings_to_system": ["", "", ""]})
+    for nozzle in ("0.2", "0.4", "0.6", "0.8") for slicer in ("BambuStudio", "OrcaSlicer")
+]
+overlay_cases["mixedSublayer"] = [
+    {"project": {**base, **value}, "slicer": slicer, **edited(overlay.disable_bambu_mixed_color_sublayer, {**base, **value}, slicer)}
+    for base in (
+        {}, {"printer_model": "Bambu Lab H2D", "nozzle_diameter": ["0.4", "0.4"]},
+        {"printer_model": "Bambu Lab P3C", "nozzle_diameter": ["0.4"], "different_settings_to_system": ["", "", ""]},
+        {"printer_model": "Bambu Lab P3C", "nozzle_diameter": ["0.2"]},
+        {"printer_model": "Bambu Lab H3C", "nozzle_diameter": [], "printer_variant": "0.4"},
+        {"printer_model": "Bambu Lab H3C", "nozzle_diameter": "0.4"},
+    )
+    for value in ({}, *({"enable_mixed_color_sublayer": v} for v in ("0", "1", 0, 1, False, True, None, "")))
+    for slicer in ("BambuStudio", "OrcaSlicer")
+]
 
 # ---------------------------------------------------------------- registry
 REGISTRY_PATH = UPSTREAM / "machine_registry" / "registry.json"
@@ -521,7 +571,25 @@ for fields in RESULT_VARIANTS:
         payload = call(support.build_wipe_tower_placement_metadata_payload, result, enabled=enabled, output_path="/out/a.3mf", printer_id="bambu-h2d", slicer="BambuStudio")
         payload_cases.append({"result": fields, "enabled": enabled, "logs": list(capture.records), **payload})
 
+process_cases = []
+for slicer in SLICER_IDS:
+    for overrides in (
+        None, {}, {"top_shell_layers": "0"}, {"top_shell_layers": 3}, {"top_solid_layers": "2"}, {"top_solid_layers": "2", "top_shell_layers": "4"},
+        {"sparse_infill_density": "10%"}, {"brim_type": "no_brim"}, {"top_shell_layers": "x"}, {"top_shell_layers": None},
+    ):
+        for density in (100, 99, 15):
+            process_cases.append({"slicer": slicer, "overrides": overrides, "density": density, **call(
+                support.export_process_settings, slicer, support.DEFAULT_EXPORT_SETTINGS, overrides, density)})
+purge_cases = []
+for slicer in ("AnycubicSlicerNext", "OrcaSlicer"):
+    for project in ({}, *({"filament_settings_id": ["a"] * n} for n in (1, 4, 5, 8)),
+                    {"filament_settings_id": ["a"] * 5, "flush_volumes_vector": ["1"]},
+                    {"filament_settings_id": ["a"] * 5, "flush_volumes_matrix": ["1"]}, {"filament_settings_id": "abcdef"}):
+        purge_cases.append({"slicer": slicer, "project": project, **edited(support.complete_anycubic_purge_volumes, project, slicer)})
+
 support_cases = {
+    "processSettings": process_cases,
+    "anycubicPurge": purge_cases,
     "defaultExportSettings": support.DEFAULT_EXPORT_SETTINGS,
     "exportDevice": export_cases,
     "request": request_cases,
@@ -580,7 +648,31 @@ mapping_cases = []
 for case in prepare_cases():
     mapping_cases.append({**case, **call(run_prepare, case["template"], case["slicer"])})
 
+P3C = {"printer_model": "Bambu Lab P3C", "filament_map_mode": "Nozzle Manual", "filament_nozzle_map": ["0", "3", "1"], "version": "02.09.02.62"}
+
+
+def run_p3c(project, slicer, source):
+    try:
+        return p3c_manual_filament_maps(project, slicer, source)
+    except TemplateLayoutError as error:
+        return {"__error__": {"message": str(error), "layout": error.layout}}
+
+
+p3c_cases = [
+    {"project": {**P3C, **change}, "slicer": slicer, "source": source, "output": run_p3c({**P3C, **change}, slicer, source)}
+    for slicer, source in (("BambuStudio", {}), ("BambuStudio", {"source_slicer": "OrcaSlicer", "source_version": "2.4.2"}), ("OrcaSlicer", {}))
+    for change in (
+        {}, {"filament_map_mode": "Manual"}, {"printer_model": "Bambu Lab H2D"}, {"filament_nozzle_map": None}, {"filament_nozzle_map": []},
+        {"filament_nozzle_map": [0, 2, 1]}, {"filament_nozzle_map": ["00", "٢"]}, {"filament_nozzle_map": [True]}, {"filament_nozzle_map": [1.0]},
+        {"filament_nozzle_map": ["99"]}, {"filament_nozzle_map": ["-1"]}, {"filament_nozzle_map": [""]},
+        {"extruder_nozzle_count": ["2"]}, {"extruder_nozzle_count": ["2"], "extruder_nozzle_slot": ["1", "3"]},
+        {"extruder_nozzle_count": ["4"], "extruder_nozzle_slot": ["0", "3", "1", "x"]}, {"extruder_max_nozzle_count": ["2"]},
+        {"extruder_max_nozzle_count": ["0"]}, {"extruder_nozzle_count": ["0"]}, {"extruder_nozzle_count": ["9"]}, {"extruder_nozzle_count": "2"},
+    )
+]
+
 # ---------------------------------------------------------------- write
+save_json(OUT / "p3c_filament_map_cases.json", p3c_cases)
 save_json(OUT / "config_cases.json", config_cases)
 save_json(OUT / "process_overlay_cases.json", overlay_cases)
 save_json(OUT / "registry_cases.json", registry_cases)
@@ -588,5 +680,5 @@ save_json(OUT / "slicer_3mf_support_cases.json", support_cases)
 save_json(OUT / "template_material_mapping_cases.json", mapping_cases)
 save_json(OUT / "prusa_catalog.json", catalog)
 shutil.copy(asset_dir / "picker-assets.json", OUT / "prusa_picker_assets.json")
-write_manifest(OUT, source="upstream @ ec3df716 (Lumina-Layers), machine_registry/*, config.py, utils/slicer_3mf_support.py", license="AGPL-3.0-only (reference output)")
+write_manifest(OUT, source="upstream @ e31d78c8 (Lumina-Layers), machine_registry/*, config.py, utils/slicer_3mf_support.py", license="AGPL-3.0-only (reference output)")
 print("ok", {p.name: p.stat().st_size for p in OUT.iterdir()})

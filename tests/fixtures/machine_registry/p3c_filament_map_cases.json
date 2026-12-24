@@ -1,0 +1,1311 @@
+[
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": [
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab H2D",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": null,
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "自定义 3MF 模板的 filament_nozzle_map 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_nozzle_map cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "reason": "Manual nozzle assignments must be a material-slot array."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": []
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    0,
+    2,
+    1
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": [
+   1,
+   3,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "00",
+    "٢"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "模板 BambuStudio 02.09.02.62 的 filament_nozzle_map 在第 2 种耗材处有无效值，请检查该槽位的喷头编号。 / Template BambuStudio 02.09.02.62 has an invalid nozzle index for material 2 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "material_position": 2,
+     "reason": "Material 2 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    true
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "模板 BambuStudio 02.09.02.62 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template BambuStudio 02.09.02.62 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    1.0
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "模板 BambuStudio 02.09.02.62 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template BambuStudio 02.09.02.62 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "99"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "模板 BambuStudio 02.09.02.62 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template BambuStudio 02.09.02.62 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "-1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "模板 BambuStudio 02.09.02.62 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template BambuStudio 02.09.02.62 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    ""
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "模板 BambuStudio 02.09.02.62 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template BambuStudio 02.09.02.62 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "2"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "模板 BambuStudio 02.09.02.62 的 filament_nozzle_map 在第 2 种耗材处有无效值，请检查该槽位的喷头编号。 / Template BambuStudio 02.09.02.62 has an invalid nozzle index for material 2 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "material_position": 2,
+     "reason": "Material 2 requires an integer nozzle index from the installed slots [0, 1]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "2"
+   ],
+   "extruder_nozzle_slot": [
+    "1",
+    "3"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "模板 BambuStudio 02.09.02.62 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template BambuStudio 02.09.02.62 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [1, 3]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "4"
+   ],
+   "extruder_nozzle_slot": [
+    "0",
+    "3",
+    "1",
+    "x"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": [
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_max_nozzle_count": [
+    "2"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "模板 BambuStudio 02.09.02.62 的 filament_nozzle_map 在第 2 种耗材处有无效值，请检查该槽位的喷头编号。 / Template BambuStudio 02.09.02.62 has an invalid nozzle index for material 2 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "material_position": 2,
+     "reason": "Material 2 requires an integer nozzle index from the installed slots [0, 1]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_max_nozzle_count": [
+    "0"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": [
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "0"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": {
+   "__error__": {
+    "message": "模板 BambuStudio 02.09.02.62 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template BambuStudio 02.09.02.62 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.02.62",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots []."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "9"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": [
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": "2"
+  },
+  "slicer": "BambuStudio",
+  "source": {},
+  "output": [
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": [
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab H2D",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": null,
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "自定义 3MF 模板的 filament_nozzle_map 无法对应到本次导出的耗材槽位。请在原切片软件中检查耗材与喷头配置，重新保存并导入模板。 / The custom 3MF template field filament_nozzle_map cannot be mapped to the exported material slots. Check the material and nozzle settings in the original slicer, then save and import the template again.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "reason": "Manual nozzle assignments must be a material-slot array."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": []
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    0,
+    2,
+    1
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": [
+   1,
+   3,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "00",
+    "٢"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "模板 OrcaSlicer 2.4.2 的 filament_nozzle_map 在第 2 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer 2.4.2 has an invalid nozzle index for material 2 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "material_position": 2,
+     "reason": "Material 2 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    true
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "模板 OrcaSlicer 2.4.2 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer 2.4.2 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    1.0
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "模板 OrcaSlicer 2.4.2 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer 2.4.2 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "99"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "模板 OrcaSlicer 2.4.2 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer 2.4.2 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "-1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "模板 OrcaSlicer 2.4.2 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer 2.4.2 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    ""
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "模板 OrcaSlicer 2.4.2 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer 2.4.2 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [0, 1, 2, 3, 4, 5, 6]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "2"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "模板 OrcaSlicer 2.4.2 的 filament_nozzle_map 在第 2 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer 2.4.2 has an invalid nozzle index for material 2 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "material_position": 2,
+     "reason": "Material 2 requires an integer nozzle index from the installed slots [0, 1]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "2"
+   ],
+   "extruder_nozzle_slot": [
+    "1",
+    "3"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "模板 OrcaSlicer 2.4.2 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer 2.4.2 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots [1, 3]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "4"
+   ],
+   "extruder_nozzle_slot": [
+    "0",
+    "3",
+    "1",
+    "x"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": [
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_max_nozzle_count": [
+    "2"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "模板 OrcaSlicer 2.4.2 的 filament_nozzle_map 在第 2 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer 2.4.2 has an invalid nozzle index for material 2 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "material_position": 2,
+     "reason": "Material 2 requires an integer nozzle index from the installed slots [0, 1]."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_max_nozzle_count": [
+    "0"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": [
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "0"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": {
+   "__error__": {
+    "message": "模板 OrcaSlicer 2.4.2 的 filament_nozzle_map 在第 1 种耗材处有无效值，请检查该槽位的喷头编号。 / Template OrcaSlicer 2.4.2 has an invalid nozzle index for material 1 in filament_nozzle_map.",
+    "layout": {
+     "field": "filament_nozzle_map",
+     "domain": "material",
+     "source_slicer": "OrcaSlicer",
+     "source_version": "2.4.2",
+     "material_position": 1,
+     "reason": "Material 1 requires an integer nozzle index from the installed slots []."
+    }
+   }
+  }
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "9"
+   ]
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": [
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": "2"
+  },
+  "slicer": "BambuStudio",
+  "source": {
+   "source_slicer": "OrcaSlicer",
+   "source_version": "2.4.2"
+  },
+  "output": [
+   1,
+   4,
+   2
+  ]
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab H2D",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": null,
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    0,
+    2,
+    1
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "00",
+    "٢"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    true
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    1.0
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "99"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "-1"
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    ""
+   ],
+   "version": "02.09.02.62"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "2"
+   ]
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "2"
+   ],
+   "extruder_nozzle_slot": [
+    "1",
+    "3"
+   ]
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "4"
+   ],
+   "extruder_nozzle_slot": [
+    "0",
+    "3",
+    "1",
+    "x"
+   ]
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_max_nozzle_count": [
+    "2"
+   ]
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_max_nozzle_count": [
+    "0"
+   ]
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "0"
+   ]
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": [
+    "9"
+   ]
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ },
+ {
+  "project": {
+   "printer_model": "Bambu Lab P3C",
+   "filament_map_mode": "Nozzle Manual",
+   "filament_nozzle_map": [
+    "0",
+    "3",
+    "1"
+   ],
+   "version": "02.09.02.62",
+   "extruder_nozzle_count": "2"
+  },
+  "slicer": "OrcaSlicer",
+  "source": {},
+  "output": null
+ }
+]

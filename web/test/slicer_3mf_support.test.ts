@@ -5,10 +5,13 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { errorTypeOf, expectOutcome, fixtureLoads } from "./support/threemf.ts";
+import { deepcopyJson } from "../src/lib/py_builtins.ts";
 import { PyFloat, pyJsonDumps, toNumber } from "../src/lib/python_json.ts";
+import { loadFatcat } from "../src/wasm/fatcat.ts";
 import { Rect, WipeTowerPlacementResult } from "../src/core/wipe_tower_placement.ts";
 
-vi.mock("../src/utils/fatcat_metadata.ts", () => ({
+vi.mock("../src/utils/fatcat_metadata.ts", async (original) => ({
+  ...(await original<typeof import("../src/utils/fatcat_metadata.ts")>()),
   nativeProjectSourceCatalog: () => fixtureLoads("machine_registry/prusa_catalog.json"),
 }));
 
@@ -21,6 +24,7 @@ const catalog = fixtureLoads("machine_registry/prusa_catalog.json");
 const assetPath = `slicers/PrusaSlicer/${catalog.application_version}/picker-assets.json`;
 const assetIndex = readFileSync(new URL("../../tests/fixtures/machine_registry/prusa_picker_assets.json", import.meta.url), "utf8");
 
+beforeAll(() => loadFatcat());
 beforeAll(() => setMachineRegistrySource({ registryJson, assetIndexJson: { [assetPath]: assetIndex } }));
 afterAll(() => setMachineRegistrySource(null));
 
@@ -35,6 +39,26 @@ const numbers = (value: unknown): unknown => JSON.parse(JSON.stringify(value, (_
 describe("slicer_3mf_support", () => {
   it("DEFAULT_EXPORT_SETTINGS", () => {
     expect(pyJsonDumps(support.DEFAULT_EXPORT_SETTINGS)).toBe(pyJsonDumps(cases.defaultExportSettings));
+  });
+
+  it("exportProcessSettings", () => {
+    expect(cases.processSettings.length).toBeGreaterThan(200);
+    for (const item of cases.processSettings) {
+      expectOutcome(
+        () => support.exportProcessSettings(item.slicer, support.DEFAULT_EXPORT_SETTINGS, item.overrides, item.density),
+        item, `process ${item.slicer} ${pyJsonDumps(item.overrides)} ${item.density}`,
+      );
+    }
+  });
+
+  it("completeAnycubicPurgeVolumes", () => {
+    for (const item of cases.anycubicPurge) {
+      expectOutcome(() => {
+        const project = deepcopyJson(item.project);
+        support.completeAnycubicPurgeVolumes(project, item.slicer);
+        return project;
+      }, item, `purge ${item.slicer} ${pyJsonDumps(item.project)}`);
+    }
   });
 
   it("resolveExportDevice", () => {
