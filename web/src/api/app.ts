@@ -41,6 +41,7 @@ import { router as slicerRouter } from "./routers/slicer";
 import { router as systemRouter } from "./routers/system";
 import { startContributionWorker } from "./services/contribution_queue";
 import { router as vectorizerRouter } from "./routers/vectorizer";
+import { router as workshopPausedRouter } from "./routers/workshop_paused";
 import { type LogExtra, getLogger } from "./structured_logging";
 import { wirePorts } from "./ports_wiring";
 
@@ -168,6 +169,7 @@ const ROUTERS: APIRouter[] = [
   singleStageRouter,
   systemRouter,
   vectorizerRouter,
+  workshopPausedRouter,
   appRouter,
   ...(__LUMINA_E2E__ ? [createE2eRouter()] : []),
 ];
