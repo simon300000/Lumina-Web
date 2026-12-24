@@ -100,6 +100,10 @@ def describe(payload: bytes) -> dict[str, Any]:
                     entry["png"] = [image.mode, *image.size, hashlib.sha256(image.tobytes()).hexdigest()]
                 # A PNG is stored or deflated depending on its compressed size.
                 del entry["method"]
+            elif info.filename.lower().endswith(".3mf"):
+                # The outer ZIP has the current time, which the tests do not compare.
+                entry["time"] = [1980, 1, 1, 0, 0, 0]
+                entry["package"] = describe(data)
             else:
                 entry["size"] = len(data)
                 entry["sha256"] = hashlib.sha256(data).hexdigest()
