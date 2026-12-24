@@ -61,6 +61,9 @@ vi.mock("../src/utils/fatcat_metadata.ts", () => {
       slicerId === "PrusaSlicer" ? { filament_slot_policy: "preserve_native_capacity" } : {},
     processSettingAliases: (slicerId: string) =>
       slicerId === "PrusaSlicer" ? {} : { initial_layer_height: "initial_layer_print_height", wall: "wall_loops" },
+    // Only read when it is called by functions that the cases do not use.
+    readProjectLayout: () => { throw new Error("not used"); },
+    resolveTemplateBuildPlate: () => { throw new Error("not used"); },
     projectSourceHints: (project: any) => {
       const hints: Record<string, string> = {};
       for (const key of ["source_slicer", "source_version"]) {
@@ -116,7 +119,7 @@ describe("custom 3MF templates", () => {
         let output: unknown = null;
         switch (op[0]) {
           case "import":
-            output = await templates.importTemplate(fixtureBytes(`templates/zips/${op[1]}`), op[2], { slicerHint: op[3], idFactory });
+            output = await templates.importTemplate(new Blob([fixtureBytes(`templates/zips/${op[1]}`)]), op[2], { slicerHint: op[3], idFactory });
             break;
           case "list":
             output = await templates.listTemplates();
@@ -136,6 +139,9 @@ describe("custom 3MF templates", () => {
             break;
           }
           case "mkdir":
+            break;
+          case "process":
+            output = templates.extractPrintProcess(op[1], { nozzleDiameter: op[2] });
             break;
           case "capacity":
             output = templates.requireTemplateSlotCapacity(op[1], op[2], { target: { slicerId: op[3], applicationVersion: "app-1", buildPlateUid: "plate:None" } as any });
@@ -162,7 +168,7 @@ describe("custom 3MF templates", () => {
       if (item.error) {
         const expected = { ...item.error, message: normalizePath(item.error.message) };
         expect({ label, error: actual.error }).toEqual({ label, error: expected });
-      } else if (op[0] === "import" || op[0] === "list" || op[0] === "load" || op[0] === "capacity" || op[0] === "request") {
+      } else if (op[0] === "import" || op[0] === "list" || op[0] === "load" || op[0] === "capacity" || op[0] === "process" || op[0] === "request") {
         expect({ label, error: actual.error }).toEqual({ label, error: undefined });
         expect({ label, output: pyJsonDumps(actual.output) }).toEqual({ label, output: pyJsonDumps(item.output) });
       } else if (op[0] === "delete") {

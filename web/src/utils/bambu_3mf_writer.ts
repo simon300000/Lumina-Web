@@ -9,7 +9,7 @@
  */
 import { getLogger } from "../api/structured_logging";
 import { getViewingSurfaceSolidZRanges, resolveEffectiveBackingInfillDensityPercent } from "../core/backing_infill.ts";
-import { buildTemplateProjectRequest, loadTemplate } from "../core/custom_3mf_templates.ts";
+import { buildTemplateProjectRequest, importedTemplateBuildPlate, loadTemplate } from "../core/custom_3mf_templates.ts";
 import { CoatingLayerHeightError, ExternalSpoolSelectionError } from "../core/errors.ts";
 import {
   type PreviewColors, type RGB, resolvePreviewColorForSlot,
@@ -67,7 +67,7 @@ import {
   composeModelMetadata, composeProjectSettings, detectTemplateSource, externalSpoolFilamentMap,
   hasMachineLayerMinimum, metadataResourceSpecs, nativeProjectSourceCatalog, nativeSourceForTarget, patchWipeTower,
   processSettingAliases, readOptionalText, readPlacementWarnings, readProjectLayout,
-  registerMachineLayerMinimum, resolveTemplateBuildPlate, selectMetadataTarget, selectUserTemplateMetadataTarget,
+  registerMachineLayerMinimum, selectMetadataTarget, selectUserTemplateMetadataTarget,
   serializeLayerConfigRanges, setProcessSetting, templateImportParts, templateProjectionError, validateTemplateHardware,
 } from "./fatcat_metadata.ts";
 import { completeNativeMetadata } from "./slicer_3mf_metadata.ts";
@@ -901,14 +901,7 @@ export class Slicer3MFWriter {
   private resolveCustomTemplateBuildPlate(): void {
     const template = this.customTemplate;
     if (template === null || this.buildPlateId !== null) return;
-    const target = this.selectMetadataTarget();
-    this.templateBuildPlate = resolveTemplateBuildPlate({
-      slicerId: target.slicerId,
-      defaultBuildPlateUid: target.buildPlateUid,
-      modelPlateValue: pyGet(template, "_lumina_template_plate_value"),
-      sidecarBedValue: pyGet(template, "_lumina_template_sidecar_bed"),
-      projectBedValue: pyGetItem(readProjectLayout(template, { slicerId: this.slicer }), "bed_type"),
-    });
+    this.templateBuildPlate = importedTemplateBuildPlate(template, this.selectMetadataTarget());
   }
 
   /** Add a mesh object to the scene. */

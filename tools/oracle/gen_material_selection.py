@@ -400,6 +400,54 @@ for number, slicer in enumerate(DEVICES):
           )),
     ):
         selection_case(f"template {slicer} {label}", "require" if label in ("one", "spool") else "resolve", params, source, **options)
+# Facts of the preview session, the backing colour and the process settings of the export
+BAMBU, BAMBU_ID = DEVICES["BambuStudio"], imported[[item["slicer"] for item in imported].index("BambuStudio")]["id"]
+BAMBU_TEMPLATE = {**BAMBU, "custom_3mf_template_id": BAMBU_ID}
+SESSION_ARCHIVE = {**ARCHIVE, "material_backing_material_dir_name": "g", "material_backing_material_index": 2}
+THREE = {"materials": [["White", "PLA", [240, 241, 242]], ["Blue", "PETG", [10, 20, 30]], ["Gray", "PLA", [9, 9, 9]]]}
+SPLIT = {"backing_output": "separate_project"}
+for label, base in (("facts template", BAMBU_TEMPLATE), ("facts builtin", BAMBU)):
+    for case, params, source, options in (
+        ("independent backing", {}, SESSION_ARCHIVE, THREE),
+        ("independent backing, split", {**SPLIT, "material_backing_material_index": 0}, SESSION_ARCHIVE, THREE),
+        ("backing index of the session is None", {**SPLIT, "material_backing_material_index": 1},
+         {**SESSION_ARCHIVE, "material_backing_material_index": None}, THREE),
+        ("backing already selected", {}, {**ARCHIVE, "material_backing_material_dir_name": "b"}, {}),
+        ("params archive, session LUT", {**ARCHIVE}, CONTEXT, {"loaded": EMPTY}),
+        ("backing colour", {**SPLIT, "backing_color_name": "Yellow"}, CONTEXT, {"loaded": EMPTY}),
+        ("unknown backing colour", {**SPLIT, "backing_color_name": "Pink"}, CONTEXT, {"loaded": EMPTY}),
+        ("empty backing colour", {**SPLIT, "backing_color_name": ""}, CONTEXT, {"loaded": EMPTY}),
+        ("surface of the session", {**SPLIT, "surface_overlay_enabled": False, "spacer_thick": 1.2},
+         {"lut_metadata": ONE["lut_metadata"], "surface_overlay_enabled": True}, {}),
+        ("vector", {**ONE, "modeling_mode": "vector", "image_path": "missing.svg", "spacer_thick": 1.2, "color_layers": 5}, None, {}),
+        ("vector, image of the session", {"modeling_mode": "vector"}, {"lut_metadata": ONE["lut_metadata"], "image_path": "missing.svg"}, {}),
+        ("raster", {**ONE, "modeling_mode": "high-fidelity", "spacer_thick": 1.2, "color_layers": 5}, None, {}),
+        ("face up", {**ONE, "structure_mode": "Single-sided", "face_orientation": "up", "spacer_thick": 1.2, "color_layers": 5}, None, {}),
+        ("coating", {**ONE, "enable_coating": True, "coating_height_mm": 0.16, "spacer_thick": 0.8, "color_layers": 5}, None, {}),
+        ("sparse backing", {**ONE, "backing_infill_density_percent": 15, "spacer_thick": 2.0}, None, {}),
+        ("relief with sparse backing", {**ONE, "backing_infill_density_percent": 15, "enable_relief": True}, None, {}),
+        ("wrong layer height", {**ONE, "layer_height_mm": "x"}, None, {}),
+        ("wrong nozzle", {**ONE, "nozzle_size": "0.2"}, None, {}),
+        ("wrong device", {**ONE, "device_profile_id": "unknown"}, None, {}),
+        ("no device", {**ONE, "device_profile_id": None}, None, {}),
+        ("loader error", ARCHIVE, None, {"fail": "loadMaterials"}),
+    ):
+        selection_case(f"{label} {case}", "resolve", {**base, **params}, source, **options)
+
+# A saved routing map that cannot be used is reported before other problems.
+for mode in ("Manual", "Auto For Flush"):
+    identifier = uuid.UUID(int=100 + len(mode)).hex
+    document = json.loads((TEMPLATE_ROOT / f"{BAMBU_ID}.json").read_text(encoding="utf-8"))
+    document["settings"].update({"filament_map_mode": mode, "filament_nozzle_map": ["0"] * 7})
+    text = json.dumps(document)
+    (TEMPLATE_ROOT / f"{identifier}.json").write_text(text, encoding="utf-8")
+    imported.append({"id": identifier, "document": text})
+    for label, params, options in (("one", ONE, {}), ("loader error", ARCHIVE, {"fail": "loadMaterials"}),
+                                   ("split", {**ONE, **SPLIT}, {})):
+        selection_case(f"map {mode} {label}", "resolve", {**BAMBU, "custom_3mf_template_id": identifier, **params}, None, **options)
+(TEMPLATE_ROOT / f"{99:032x}.json").write_text("{", encoding="utf-8")
+imported.append({"id": f"{99:032x}", "document": "{"})
+selection_case("map damaged document", "resolve", {**BAMBU, "custom_3mf_template_id": f"{99:032x}", **ONE})
 selection_case("template missing", "resolve", {**X1C, "custom_3mf_template_id": "0" * 32, **ONE})
 selection_case("template ID", "resolve", {**X1C, "custom_3mf_template_id": "../x", **ONE})
 

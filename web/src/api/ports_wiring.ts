@@ -124,10 +124,10 @@ export function wirePorts(): void {
     resolveInstalledBedModel: (profile) => resolveInstalledBedModel(profile as DeviceProfile),
     templates: {
       listTemplates: () => listTemplates(),
-      async importTemplate(payload, name, { slicerHint }) {
+      async importTemplate(file, name, { slicerHint }) {
         // FatCat reads the project settings; Python's FatCat is a native module that is always loaded.
         await loadFatcat();
-        return importTemplate(payload, name, { slicerHint }) as ReturnType<
+        return importTemplate(file, name, { slicerHint }) as ReturnType<
           SystemPorts["templates"]["importTemplate"]
         >;
       },
