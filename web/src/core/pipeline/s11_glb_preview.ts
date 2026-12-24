@@ -214,20 +214,8 @@ export function resolveKernelChoice(): "native_v2" {
 
 // ---------------------------------------------------------------- meshes
 
-/** Why the v2 kernel cannot be used: Manifold did not load, or it ran out of memory and has stopped. */
-let v2Error: Error | null = null;
-let v2ErrorLogged = false;
-
-/** Loads what the mesh kernels need. Without Manifold, every mesh uses the Shapely v1 kernel, as upstream does. */
-async function initGlbKernels(): Promise<void> {
-  await Promise.all([initGeos(), initEarcut(), initManifold().then(() => { v2Error = null; }, (error: Error) => {
-    v2Error = error;
-    v2ErrorLogged = false;
-    log.warning("GLB kernel v2 unavailable, will fall back to shapely_v1", {
-      event: "glb_kernel_v2_unavailable", error_type: error.name, error_message: error.message,
-    });
-  })]);
-}
+/** Loads what the mesh kernels need: Manifold for v2, GEOS and earcut for v1. A stopped Manifold is loaded again. */
+const initGlbKernels = () => Promise.all([initGeos(), initEarcut(), initManifold()]);
 
 const isError = (error: unknown): error is Error => error instanceof Error;
 
@@ -288,7 +276,8 @@ export function buildColorExtrudedMeshV2(
     for (const [index, contours] of components.entries()) {
       let solid: Manifold | null = null;
       try {
-        // After a failed allocation Manifold has stopped (see wasm/manifold.ts): a second attempt cannot succeed.
+        // After a failed allocation Manifold has stopped (see wasm/manifold.ts), also for the other colours of this GLB,
+        // which v1 then builds. This keeps the reason for the log.
         if (failure instanceof MemoryError) throw failure;
         solid = extrudeContours(contours, "EvenOdd", totalLayers);
         if (solid.isEmpty()) {
@@ -302,10 +291,6 @@ export function buildColorExtrudedMeshV2(
         for (const value of part.faces) faces.push(value + offset);
       } catch (error) {
         if (!isError(error)) throw error;
-        if (error instanceof MemoryError) {
-          v2Error = error;
-          v2ErrorLogged = false;
-        }
         return fail("v2 kernel per-component extrude failed, aborting color", index, error.name, error.message);
       } finally {
         solid?.delete();
@@ -343,25 +328,15 @@ export function buildColorExtrudedMesh(
   mask: ImageArray, height: number, totalLayers: number, rgba: readonly number[],
 ): Trimesh | null {
   if (!mask.data.some((value) => value !== 0)) return null;
-  if (v2Error !== null) {
-    if (!v2ErrorLogged) {
-      v2ErrorLogged = true;
-      log.warning("LUMINA_GLB_KERNEL=v2 requested but unavailable, using shapely_v1", {
-        event: "glb_kernel_v2_requested_unavailable", import_error: `${v2Error.name}: ${v2Error.message}`,
-        error_type: "ImportError", fallback_kernel: "shapely_v1",
-      });
-    }
-  } else {
-    const mesh = buildColorExtrudedMeshV2(mask.data, mask.width, mask.height, totalLayers);
-    if (mesh !== null) {
-      mesh.visual.faceColors = [...rgba];
-      return mesh;
-    }
-    log.warning("GLB kernel v2 returned None on non-empty mask, falling back to shapely_v1", {
-      event: "glb_kernel_v2_runtime_fallback", mask_pixels: mask.data.reduce((n: number, v: number) => n + (v ? 1 : 0), 0),
-      mask_shape: [mask.height, mask.width], fallback_kernel: "shapely_v1",
-    });
+  const mesh = buildColorExtrudedMeshV2(mask.data, mask.width, mask.height, totalLayers);
+  if (mesh !== null) {
+    mesh.visual.faceColors = [...rgba];
+    return mesh;
   }
+  log.warning("GLB kernel v2 returned None on non-empty mask, falling back to shapely_v1", {
+    event: "glb_kernel_v2_runtime_fallback", mask_pixels: mask.data.reduce((n: number, v: number) => n + (v ? 1 : 0), 0),
+    mask_shape: [mask.height, mask.width], fallback_kernel: "shapely_v1",
+  });
   return buildColorExtrudedMeshShapelyV1(mask, height, totalLayers, rgba);
 }
 

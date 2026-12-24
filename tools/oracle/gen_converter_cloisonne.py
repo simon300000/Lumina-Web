@@ -15,8 +15,7 @@ Rules for the comparison (written before the Web results were seen):
   - The downloads must have the same entries in the same order. A .3mf in a ZIP is compared in the same way. PNG
     entries: decoded mode, size and pixels (SHA-256). Other entries: text, equal after the masks below. Geometry is
     therefore equal value by value.
-  - The preview GLB of /generate must have the same bytes. Those of /batch are not recorded: converter_batch
-    explains why they differ.
+  - The preview GLBs of /generate and of the items of /batch must have the same bytes.
 With names, only these cases run, and nothing is written.
 """
 from __future__ import annotations
@@ -259,6 +258,9 @@ def run(client: TestClient, case: dict[str, Any]) -> dict[str, Any]:
         if case["route"] == "generate" and result.get("preview_3d_url"):
             glb = read(result["preview_3d_url"])
             record["glb"] = {"size": len(glb), "sha256": digest(glb)}
+        if case["route"] == "batch":
+            glbs = [read(item["url"]) for item in result["preview_items"]]
+            record["glb"] = [{"size": len(glb), "sha256": digest(glb)} for glb in glbs]
     return record
 
 
