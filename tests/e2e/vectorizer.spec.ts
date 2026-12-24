@@ -28,3 +28,23 @@ test("image to SVG gives the same bytes in every browser, also when repeated", a
     expect(createHash("sha256").update(svg).digest("hex"), name).toBe(hash);
   }
 });
+
+test("settings saved by an older version work, and errors have the new form", async ({ page, site }) => {
+  test.setTimeout(120_000);
+  await openApp(page, site);
+  const png = readFileSync(join(FIXTURES, "files", Object.keys(expected).find((name) => name.endsWith(".png"))!));
+  const post = (base64: string, params: object) => page.evaluate(async ([data, json]) => {
+    const form = new FormData();
+    form.append("image", new File([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], "a.png"));
+    form.append("params", json);
+    const response = await fetch("/api/vectorize", { method: "POST", body: form });
+    return { status: response.status, body: await response.json() };
+  }, [base64, JSON.stringify(params)] as const);
+
+  const older = await post(png.toString("base64"), { num_colors: 5, max_working_pixels: 1_000_000 });
+  expect(older).toMatchObject({ status: 200, body: { status: "ok", metadata: { warnings: expect.any(Array) } } });
+  expect(await post(png.toString("base64"), { svg_stroke_width: 1 })).toMatchObject({ status: 422 });
+  expect(await post(Buffer.from("not an image").toString("base64"), {})).toMatchObject({
+    status: 422, body: { detail: { code: "vectorizer_image_decode_failed", stage: "vectorizer", recoverable: true } },
+  });
+});
