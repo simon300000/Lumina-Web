@@ -21,11 +21,10 @@ hue_weight 0.5 and chroma_gate 15, summarised as gen_vector_branch.py does.
 """
 from __future__ import annotations
 
-import dataclasses
 import os
 from pathlib import Path
 
-from gen_vector_analysis import enc, non_timing
+from gen_vector_analysis import analysis_fields, enc, non_timing
 from gen_vector_branch import summarise_3mf
 from oracle_common import DATA, FIXTURES, ROOT, deterministic, save_json, write_manifest
 
@@ -62,7 +61,7 @@ def case(name: str, svg: str, hue_weight: float, chroma_gate: float, no_kdtree: 
         deterministic()
         processor, analysis = analyse(svg, hue_weight, chroma_gate, no_kdtree)
         fields = {}
-        for field in dataclasses.fields(analysis):
+        for field in analysis_fields(analysis):
             value = getattr(analysis, field.name)
             if field.name == "stage_timings":
                 value = non_timing(value)

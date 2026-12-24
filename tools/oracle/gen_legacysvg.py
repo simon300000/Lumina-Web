@@ -110,7 +110,7 @@ class Records(logging.Handler):
 
 
 records: list = []
-for logger in (ve._log, fast.log):
+for logger in (ve._log, vs._log, fast.log):
     logger = getattr(logger, "logger", logger)
     logger.addHandler(Records(logging.WARNING))
 
@@ -466,10 +466,11 @@ def occlusion_step(shape_data, mm: float) -> None:
             info.setdefault("parallel_log_differences", []).append([run_name, count, parallel.get("log"), serial.get("log")])
     parallel_log = {"parallel_log": parallel["log"]} if "log" in parallel else {}
     if "value" in serial:
+        logs = {**({"log": serial["log"]} if "log" in serial else {}), **parallel_log}
         clipped, silhouette = serial["value"]
         alone = clip_with(shape_data, 1, False)
         assert alone["value"] == clipped
-        step("occlusion", {"shapes": shapes_of(shape_data), "out": clipped, "silhouette": silhouette, **parallel_log})
+        step("occlusion", {"shapes": shapes_of(shape_data), "out": clipped, "silhouette": silhouette, **logs})
         real = VP._clip_occlusion(shape_data)
         post = VP._postprocess_clipped_shapes(real)
         step("postprocess", {"shapes": shapes_of(real), "out": shapes_of(post)})

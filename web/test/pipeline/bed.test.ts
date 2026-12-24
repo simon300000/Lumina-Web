@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Tests of config/bed_manager.ts (BedManager), computeBedModelRect and createBedMesh (p06_bed_rendering.ts)
 // and generateEmptyBedGlb (s11_glb_preview.ts) against tests/fixtures/rasterpipe/bed
-// (tools/oracle/gen_rasterpipe_bed.py, upstream ec3df716 with trimesh 5.2.2).
+// (tools/oracle/gen_rasterpipe_bed.py, upstream e31d78c8 with trimesh 5.2.2).
 //
 // Level E, with no tolerance: every BedManager result and bed rectangle; the faces and texture pixels of each
 // bed mesh; a bed too small for its border gives null; the bytes of each empty-bed GLB (geometry, PNG texture
