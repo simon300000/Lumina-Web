@@ -1,0 +1,961 @@
+{
+ "library": {
+  "Blue/material.json": "{\"material_name\": \"\", \"schema_version\": 2, \"material_summary\": {\"estimated_rgb\": [1, 2, 256]}}",
+  "Blue/stage_A_parameters.json": "{\"meta\": {\"source\": \"/private/log\"}, \"parameters\": {\"channels\": [{\"color_name\": \"x\", \"E\": [0.6, 0.2, 1.0], \"k\": [1, 2.0, 3.5], \"path\": \"/private/log\"}], \"substrates\": [{\"substrate_id\": \"white\", \"C0\": [1.0, 0.98, 0.97]}, {\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}]}}",
+  "Brand/Red/material.json": "{\"schema_version\": \"1.1\", \"brand\": \"Brand\", \"material_name\": \"Red\", \"material_type\": \"PLA\", \"color_name\": \"Red\", \"material_summary\": {\"estimated_rgb\": [200, 20.9, 30.0], \"image\": \"/private\"}, \"source_path\": \"/private/photo\"}",
+  "Brand/Red/stage_A_parameters.json": "{\"meta\": {\"source\": \"/private/log\"}, \"parameters\": {\"channels\": [{\"color_name\": \"x\", \"E\": [0.1, 0.2, 1.0], \"k\": [1, 2.0, 3.5], \"path\": \"/private/log\"}], \"substrates\": [{\"substrate_id\": \"white\", \"C0\": [1.0, 0.98, 0.97]}, {\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}]}}",
+  "多层/P家/PLA白/data/参数.json": "{\"parameters\": {\"channels\": [{\"color_name\": \"x\", \"E\": [0.4, 0.2, 1.0], \"k\": [1, 2.0, 3.5], \"path\": \"/private/log\"}]}, \"fitted_substrates\": {\"white\": {\"C0\": [0.7, 0.8, 0.9]}}}",
+  "多层/P家/PLA白/material.json": "{\"material_name\": \"PLA白\", \"stage_a_params_file\": \"data\\\\参数.json\", \"material_id\": \"mat_white\", \"revision_id\": \"rev_1\"}"
+ },
+ "packed": [
+  {
+   "name": "single",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "members": [
+    [
+     "materials/Brand/Red/material.json",
+     "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}"
+    ],
+    [
+     "materials/Brand/Red/stage_a.json",
+     "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}"
+    ],
+    [
+     "lumina_material_bundle.json",
+     "{\"kind\":\"lumina_material_bundle\",\"schema_version\":\"2.0\",\"material_count\":1,\"packages\":[{\"material_id\":\"mat_8587b253b70e3ef7538f2e6c34\",\"revision_id\":\"rev_5a37eaa1554988cf3473b0064f\",\"content_hash\":\"sha256:5a37eaa1554988cf3473b0064fbf001c2457d5512e871a4a57c7d235ca8b7d89\",\"channel\":\"manual\",\"visibility\":\"private\",\"local_directory\":\"Brand/Red\",\"display\":{\"brand\":\"Brand\",\"material_name\":\"Red\",\"material_type\":\"PLA\",\"color_name\":\"Red\",\"estimated_rgb\":[200,20,30]},\"files\":[{\"path\":\"materials/Brand/Red/material.json\",\"bytes\":189,\"sha256\":\"2f008050f0b2dc2d8e09831becc9cdb8ade58eaad972aecd800fb3de4d15a017\",\"role\":\"material_archive\",\"required\":true},{\"path\":\"materials/Brand/Red/stage_a.json\",\"bytes\":128,\"sha256\":\"5e840b15c028bea7900985dc61596b13ac8f3c0f5e021fbbd9c72fe79acfaa31\",\"role\":\"stage_a_parameters\",\"required\":true}],\"compatibility\":{\"min_app_version\":\"0.0.0\",\"material_schema_version\":\"1.1\"}}]}"
+    ]
+   ]
+  },
+  {
+   "name": "nested",
+   "directory_names": [
+    "多层/P家/PLA白",
+    "Brand/Red"
+   ],
+   "members": [
+    [
+     "materials/多层/P家/PLA白/material.json",
+     "{\"material_name\":\"PLA白\",\"material_id\":\"mat_white\",\"revision_id\":\"rev_1\",\"stage_a_params_file\":\"stage_a.json\"}"
+    ],
+    [
+     "materials/多层/P家/PLA白/stage_a.json",
+     "{\"parameters\":{\"channels\":[{\"E\":[0.4,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[0.7,0.8,0.9]}]}}"
+    ],
+    [
+     "materials/Brand/Red/material.json",
+     "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}"
+    ],
+    [
+     "materials/Brand/Red/stage_a.json",
+     "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}"
+    ],
+    [
+     "lumina_material_bundle.json",
+     "{\"kind\":\"lumina_material_bundle\",\"schema_version\":\"2.0\",\"material_count\":2,\"packages\":[{\"material_id\":\"mat_white\",\"revision_id\":\"rev_b0b5d86f70b22015cbf5924634\",\"content_hash\":\"sha256:b0b5d86f70b22015cbf59246348eb3d865e882fe2cb5f76ebc2986d414b71dad\",\"channel\":\"manual\",\"visibility\":\"private\",\"local_directory\":\"多层/P家/PLA白\",\"display\":{\"material_name\":\"PLA白\",\"brand\":\"多层\"},\"files\":[{\"path\":\"materials/多层/P家/PLA白/material.json\",\"bytes\":111,\"sha256\":\"3ed24b876924e5e8e4570a2946296e397bc32351a6bbe64c6da977b14bd2dd24\",\"role\":\"material_archive\",\"required\":true},{\"path\":\"materials/多层/P家/PLA白/stage_a.json\",\"bytes\":126,\"sha256\":\"9e2fe12dabc2ba4997e9b7bbe6d26de3a851176312306183d9a20cccd083ae4a\",\"role\":\"stage_a_parameters\",\"required\":true}],\"compatibility\":{\"min_app_version\":\"0.0.0\",\"material_schema_version\":\"1\"}},{\"material_id\":\"mat_8587b253b70e3ef7538f2e6c34\",\"revision_id\":\"rev_5a37eaa1554988cf3473b0064f\",\"content_hash\":\"sha256:5a37eaa1554988cf3473b0064fbf001c2457d5512e871a4a57c7d235ca8b7d89\",\"channel\":\"manual\",\"visibility\":\"private\",\"local_directory\":\"Brand/Red\",\"display\":{\"brand\":\"Brand\",\"material_name\":\"Red\",\"material_type\":\"PLA\",\"color_name\":\"Red\",\"estimated_rgb\":[200,20,30]},\"files\":[{\"path\":\"materials/Brand/Red/material.json\",\"bytes\":189,\"sha256\":\"2f008050f0b2dc2d8e09831becc9cdb8ade58eaad972aecd800fb3de4d15a017\",\"role\":\"material_archive\",\"required\":true},{\"path\":\"materials/Brand/Red/stage_a.json\",\"bytes\":128,\"sha256\":\"5e840b15c028bea7900985dc61596b13ac8f3c0f5e021fbbd9c72fe79acfaa31\",\"role\":\"stage_a_parameters\",\"required\":true}],\"compatibility\":{\"min_app_version\":\"0.0.0\",\"material_schema_version\":\"1.1\"}}]}"
+    ]
+   ]
+  },
+  {
+   "name": "all",
+   "directory_names": [
+    "Brand/Red",
+    "多层/P家/PLA白",
+    "Blue"
+   ],
+   "members": [
+    [
+     "materials/Brand/Red/material.json",
+     "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}"
+    ],
+    [
+     "materials/Brand/Red/stage_a.json",
+     "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}"
+    ],
+    [
+     "materials/多层/P家/PLA白/material.json",
+     "{\"material_name\":\"PLA白\",\"material_id\":\"mat_white\",\"revision_id\":\"rev_1\",\"stage_a_params_file\":\"stage_a.json\"}"
+    ],
+    [
+     "materials/多层/P家/PLA白/stage_a.json",
+     "{\"parameters\":{\"channels\":[{\"E\":[0.4,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[0.7,0.8,0.9]}]}}"
+    ],
+    [
+     "materials/Blue/material.json",
+     "{\"material_name\":\"\",\"stage_a_params_file\":\"stage_a.json\"}"
+    ],
+    [
+     "materials/Blue/stage_a.json",
+     "{\"parameters\":{\"channels\":[{\"E\":[0.6,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}"
+    ],
+    [
+     "lumina_material_bundle.json",
+     "{\"kind\":\"lumina_material_bundle\",\"schema_version\":\"2.0\",\"material_count\":3,\"packages\":[{\"material_id\":\"mat_8587b253b70e3ef7538f2e6c34\",\"revision_id\":\"rev_5a37eaa1554988cf3473b0064f\",\"content_hash\":\"sha256:5a37eaa1554988cf3473b0064fbf001c2457d5512e871a4a57c7d235ca8b7d89\",\"channel\":\"manual\",\"visibility\":\"private\",\"local_directory\":\"Brand/Red\",\"display\":{\"brand\":\"Brand\",\"material_name\":\"Red\",\"material_type\":\"PLA\",\"color_name\":\"Red\",\"estimated_rgb\":[200,20,30]},\"files\":[{\"path\":\"materials/Brand/Red/material.json\",\"bytes\":189,\"sha256\":\"2f008050f0b2dc2d8e09831becc9cdb8ade58eaad972aecd800fb3de4d15a017\",\"role\":\"material_archive\",\"required\":true},{\"path\":\"materials/Brand/Red/stage_a.json\",\"bytes\":128,\"sha256\":\"5e840b15c028bea7900985dc61596b13ac8f3c0f5e021fbbd9c72fe79acfaa31\",\"role\":\"stage_a_parameters\",\"required\":true}],\"compatibility\":{\"min_app_version\":\"0.0.0\",\"material_schema_version\":\"1.1\"}},{\"material_id\":\"mat_white\",\"revision_id\":\"rev_b0b5d86f70b22015cbf5924634\",\"content_hash\":\"sha256:b0b5d86f70b22015cbf59246348eb3d865e882fe2cb5f76ebc2986d414b71dad\",\"channel\":\"manual\",\"visibility\":\"private\",\"local_directory\":\"多层/P家/PLA白\",\"display\":{\"material_name\":\"PLA白\",\"brand\":\"多层\"},\"files\":[{\"path\":\"materials/多层/P家/PLA白/material.json\",\"bytes\":111,\"sha256\":\"3ed24b876924e5e8e4570a2946296e397bc32351a6bbe64c6da977b14bd2dd24\",\"role\":\"material_archive\",\"required\":true},{\"path\":\"materials/多层/P家/PLA白/stage_a.json\",\"bytes\":126,\"sha256\":\"9e2fe12dabc2ba4997e9b7bbe6d26de3a851176312306183d9a20cccd083ae4a\",\"role\":\"stage_a_parameters\",\"required\":true}],\"compatibility\":{\"min_app_version\":\"0.0.0\",\"material_schema_version\":\"1\"}},{\"material_id\":\"mat_15b88e9e775ec29886a7fa461d\",\"revision_id\":\"rev_7aa98af3eeb4af6c72919d265a\",\"content_hash\":\"sha256:7aa98af3eeb4af6c72919d265ae2bc0ec5475c992f2dcae4603c7b299477db5d\",\"channel\":\"manual\",\"visibility\":\"private\",\"local_directory\":\"Blue\",\"display\":{\"material_name\":\"Blue\",\"brand\":\"\"},\"files\":[{\"path\":\"materials/Blue/material.json\",\"bytes\":57,\"sha256\":\"40f84c6c152b8f3415fae64cb56375a9e7157f6d7d07e549d3b5ef6f98627361\",\"role\":\"material_archive\",\"required\":true},{\"path\":\"materials/Blue/stage_a.json\",\"bytes\":128,\"sha256\":\"704a5c8ec98a0117dc05cd0b469f50c7ad24194b87ee4dd46e6778d12010f1b5\",\"role\":\"stage_a_parameters\",\"required\":true}],\"compatibility\":{\"min_app_version\":\"0.0.0\",\"material_schema_version\":\"1\"}}]}"
+    ]
+   ]
+  }
+ ],
+ "opened": [
+  {
+   "name": "new single",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAC9hmF1epa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAL2GYXbUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAvYZhdwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAQIUAxQAAAAIAC9hmF1epa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAvYZhdtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAvYZhdwT2f9eYBAACFAwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAIgDAAAAAA==",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "old single",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "file": "single.zip",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "new nested",
+   "directory_names": [
+    "多层/P家/PLA白",
+    "Brand/Red"
+   ],
+   "archive": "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",
+   "files": {
+    "0/material.json": "{\"material_name\":\"PLA白\",\"material_id\":\"mat_white\",\"revision_id\":\"rev_1\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.4,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[0.7,0.8,0.9]}]}}",
+    "1/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "1/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"多层/P家/PLA白\":\"0\",\"Brand/Red\":\"1\"}"
+   }
+  },
+  {
+   "name": "old nested",
+   "directory_names": [
+    "多层/P家/PLA白",
+    "Brand/Red"
+   ],
+   "file": "nested.zip",
+   "files": {
+    "0/material.json": "{\"material_name\":\"PLA白\",\"material_id\":\"mat_white\",\"revision_id\":\"rev_1\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.4,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[0.7,0.8,0.9]}]}}",
+    "1/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "1/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"多层/P家/PLA白\":\"0\",\"Brand/Red\":\"1\"}"
+   }
+  },
+  {
+   "name": "new all",
+   "directory_names": [
+    "Brand/Red",
+    "多层/P家/PLA白",
+    "Blue"
+   ],
+   "archive": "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",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "1/material.json": "{\"material_name\":\"PLA白\",\"material_id\":\"mat_white\",\"revision_id\":\"rev_1\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "1/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.4,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[0.7,0.8,0.9]}]}}",
+    "2/material.json": "{\"material_name\":\"\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "2/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.6,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\",\"多层/P家/PLA白\":\"1\",\"Blue\":\"2\"}"
+   }
+  },
+  {
+   "name": "old all",
+   "directory_names": [
+    "Brand/Red",
+    "多层/P家/PLA白",
+    "Blue"
+   ],
+   "file": "all.zip",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "1/material.json": "{\"material_name\":\"PLA白\",\"material_id\":\"mat_white\",\"revision_id\":\"rev_1\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "1/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.4,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[0.7,0.8,0.9]}]}}",
+    "2/material.json": "{\"material_name\":\"\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "2/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.6,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\",\"多层/P家/PLA白\":\"1\",\"Blue\":\"2\"}"
+   }
+  },
+  {
+   "name": "raw",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26rVspNLEktykzMic9LzE1VslIKSk1R0lEqLklMT41PjC9ILErMLY5Py8wByuWV5uTUAgBQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAABCcmFuZC9SZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb26rVipILErMTS1JLSpWsqpWSs5IzMtLzQGyo6uVXIGkgZ6hjoGekY6hnkGsjlI2UATI0jECYmM909haoFhxaVJxSVFiSSpEE5wbn5miZKVUnpFZkqqko+RsANVqoGdpASLMgZprawFQSwECFAMUAAAACAAAACEAvOTH6TMAAAAyAAAAFwAAAAAAAAAAAAAAgAEAAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIQAAAAAAAAAAAAAAgAFoAAAAQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uUEsFBgAAAAACAAIAlAAAAA0BAAAAAA==",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "raw below materials",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uq1bKTSxJLcpMzInPS8xNVbJSCkpNUdJRKi5JTE+NT4wvSCxKzC2OT8vMAcrllebk1AIAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAArAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAQIUAxQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAKwAAAAAAAAAAAAAAgAFyAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvblBLBQYAAAAAAgACAKgAAAAhAQAAAAA=",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "raw one level",
+   "directory_names": [
+    "Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAARAAAAUmVkL21hdGVyaWFsLmpzb26rVspNLEktykzMic9LzE1VslIKSk1R0lEqLklMT41PjC9ILErMLY5Py8wByuWV5uTUAgBQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAABsAAABSZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb26rVipILErMTS1JLSpWsqpWSs5IzMtLzQGyo6uVXIGkgZ6hjoGekY6hnkGsjlI2UATI0jECYmM909haoFhxaVJxSVFiSSpEE5wbn5miZKVUnpFZkqqko+RsANVqoGdpASLMgZprawFQSwECFAMUAAAACAAAACEAvOTH6TMAAAAyAAAAEQAAAAAAAAAAAAAAgAEAAAAAUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAGwAAAAAAAAAAAAAAgAFiAAAAUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uUEsFBgAAAAACAAIAiAAAAAEBAAAAAA==",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "wrapped raw",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAeAAAARm9sZGVyL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uq1bKTSxJLcpMzInPS8xNVbJSCkpNUdJRKi5JTE+NT4wvSCxKzC2OT8vMAcrllebk1AIAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAoAAAARm9sZGVyL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAQIUAxQAAAAIAAAAIQC85MfpMwAAADIAAAAeAAAAAAAAAAAAAACAAQAAAABGb2xkZXIvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAKAAAAAAAAAAAAAAAgAFvAAAARm9sZGVyL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvblBLBQYAAAAAAgACAKIAAAAbAQAAAAA=",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "wrapped raw without the names",
+   "directory_names": [
+    "Other"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAeAAAARm9sZGVyL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uq1bKTSxJLcpMzInPS8xNVbJSCkpNUdJRKi5JTE+NT4wvSCxKzC2OT8vMAcrllebk1AIAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAoAAAARm9sZGVyL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAQIUAxQAAAAIAAAAIQC85MfpMwAAADIAAAAeAAAAAAAAAAAAAACAAQAAAABGb2xkZXIvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAKAAAAAAAAAAAAAAAgAFvAAAARm9sZGVyL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvblBLBQYAAAAAAgACAKIAAAAbAQAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "material_not_in_project"
+   }
+  },
+  {
+   "name": "wrapped materials",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAoAAAARm9sZGVyL21hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvbqtWyk0sSS3KTMyJz0vMTVWyUgpKTVHSUSouSUxPjU+ML0gsSswtjk/LzAHK5ZXm5NQCAFBLAwQUAAAACAAAACEAtR6p9mYAAACAAAAAMgAAAEZvbGRlci9tYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uq1YqSCxKzE0tSS0qVrKqVkrOSMzLS80BsqOrlVyBpIGeoY6BnpGOoZ5BrI5SNlAEyNIxAmJjPdPYWqBYcWlScUlRYkkqRBOcG5+ZomSlVJ6RWZKqpKPkbADVaqBnaQEizIGaa2sBUEsBAhQDFAAAAAgAAAAhALzkx+kzAAAAMgAAACgAAAAAAAAAAAAAAIABAAAAAEZvbGRlci9tYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAMgAAAAAAAAAAAAAAgAF5AAAARm9sZGVyL21hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb25QSwUGAAAAAAIAAgC2AAAALwEAAAAA",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "wrapped bundle",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAoAAAARm9sZGVyL21hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblXNTQvCMAyA4f+ScxndvPWmZw/iVaRka5yVfoy0E8bYf7cVQT2FPJA3K3jMxBadDugJFJzJgPhqXqaqp+O+aM8YTNkO7ylgiC7y/2Ea7uRRP4mTjaFw27S/vTR7j7yAWoFSttWN5rEHdemkFJ0UO3ndSifjSBr1hIw+6Zt19cdHm0cq7e0FUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAnAAAARm9sZGVyL21hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uq1YqSCxKzE0tSS0qVrKqVkrOSMzLS80BsqOrlVyBpIGeoY6BnpGOoZ5BrI5SNlAEyNIxAmJjPdPYWqBYcWlScUlRYkkqRBOcG5+ZomSlVJ6RWZKqpKPkbADVaqBnaQEizIGaa2sBUEsDBBQAAAAIAAAAIQDBPZ/15gEAAIUDAAAiAAAARm9sZGVyL2x1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAwQUAAAACAAAACEA+LPdlwMAAAABAAAACQAAAC5EU19TdG9yZdMFAFBLAwQUAAAACAAAACEA+LPdlwMAAAABAAAAEwAAAF9fTUFDT1NYL0ZvbGRlci8uX3jTBQBQSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAKAAAAAAAAAAAAAAAgAEAAAAARm9sZGVyL21hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblBLAQIUAxQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAnAAAAAAAAAAAAAACAAcwAAABGb2xkZXIvbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAwT2f9eYBAACFAwAAIgAAAAAAAAAAAAAAgAF3AQAARm9sZGVyL2x1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQD4s92XAwAAAAEAAAAJAAAAAAAAAAAAAACAAZ0DAAAuRFNfU3RvcmVQSwECFAMUAAAACAAAACEA+LPdlwMAAAABAAAAEwAAAAAAAAAAAAAAgAHHAwAAX19NQUNPU1gvRm9sZGVyLy5feFBLBQYAAAAABQAFAHMBAAD7AwAAAAA=",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "export manifest",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uq1bKTSxJLcpMzInPS8xNVbJSCkpNUdJRKi5JTE+NT4wvSCxKzC2OT8vMAcrllebk1AIAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAArAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEANAH1MUUAAABEAAAAGwAAAGx1bWluYV9tYXRlcmlhbF9leHBvcnQuanNvbqtWys7MS1GyUlDKKc3NzEuMz00sSS3KTMyJT60oyC8qUdJRUErJLEpNLskvqozPS8xNLQYqjlZyKkrMS9EPSk1Riq0FAFBLAQIUAxQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAKwAAAAAAAAAAAAAAgAFyAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvblBLAQIUAxQAAAAIAAAAIQA0AfUxRQAAAEQAAAAbAAAAAAAAAAAAAACAASEBAABsdW1pbmFfbWF0ZXJpYWxfZXhwb3J0Lmpzb25QSwUGAAAAAAMAAwDxAAAAnwEAAAAA",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "export manifest without materials",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26rVspNLEktykzMic9LzE1VslIKSk1R0lEqLklMT41PjC9ILErMLY5Py8wByuWV5uTUAgBQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAABCcmFuZC9SZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb26rVipILErMTS1JLSpWsqpWSs5IzMtLzQGyo6uVXIGkgZ6hjoGekY6hnkGsjlI2UATI0jECYmM909haoFhxaVJxSVFiSSpEE5wbn5miZKVUnpFZkqqko+RsANVqoGdpASLMgZprawFQSwMEFAAAAAgAAAAhADQB9TFFAAAARAAAABsAAABsdW1pbmFfbWF0ZXJpYWxfZXhwb3J0Lmpzb26rVsrOzEtRslJQyinNzcxLjM9NLEktykzMiU+tKMgvKlHSUVBKySxKTS7JL6qMz0vMTS0GKo5WcipKzEvRD0pNUYqtBQBQSwECFAMUAAAACAAAACEAvOTH6TMAAAAyAAAAFwAAAAAAAAAAAAAAgAEAAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIQAAAAAAAAAAAAAAgAFoAAAAQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uUEsBAhQDFAAAAAgAAAAhADQB9TFFAAAARAAAABsAAAAAAAAAAAAAAIABDQEAAGx1bWluYV9tYXRlcmlhbF9leHBvcnQuanNvblBLBQYAAAAAAwADAN0AAACLAQAAAAA=",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "export manifest repeats a name",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uq1bKTSxJLcpMzInPS8xNVbJSCkpNUdJRKi5JTE+NT4wvSCxKzC2OT8vMAcrllebk1AIAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAArAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAa7mWwFMAAABmAAAAGwAAAGx1bWluYV9tYXRlcmlhbF9leHBvcnQuanNvbqtWys7MS1GyUlDKKc3NzEuMz00sSS3KTMyJT60oyC8qUdJRUErJLEpNLskvqozPS8xNLQYqjlZyKkrMS9EPSk0BKUBwYoE8uAnJ+aV5JUDVhrUAUEsBAhQDFAAAAAgAAAAhALzkx+kzAAAAMgAAACEAAAAAAAAAAAAAAIABAAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblBLAQIUAxQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAArAAAAAAAAAAAAAACAAXIAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uUEsBAhQDFAAAAAgAAAAhAGu5lsBTAAAAZgAAABsAAAAAAAAAAAAAAIABIQEAAGx1bWluYV9tYXRlcmlhbF9leHBvcnQuanNvblBLBQYAAAAAAwADAPEAAACtAQAAAAA=",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "history",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uq1bKTSxJLcpMzInPS8xNVbJSCkpNUdJRKi5JTE+NT4wvSCxKzC2OT8vMAcrllebk1AIAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAArAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAQ7+mowQAAAACAAAAKAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvcnVucy8xL21hdGVyaWFsLmpzb26rrgUAUEsBAhQDFAAAAAgAAAAhALzkx+kzAAAAMgAAACEAAAAAAAAAAAAAAIABAAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblBLAQIUAxQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAArAAAAAAAAAAAAAACAAXIAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uUEsBAhQDFAAAAAgAAAAhAEO/pqMEAAAAAgAAACgAAAAAAAAAAAAAAIABIQEAAG1hdGVyaWFscy9CcmFuZC9SZWQvcnVucy8xL21hdGVyaWFsLmpzb25QSwUGAAAAAAMAAwD+AAAAawEAAAAA",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "file name case",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9NQVRFUklBTC5KU09Oq1bKTSxJLcpMzInPS8xNVbJSCkpNUdJRKi5JTE+NT4wvSCxKzC2OT8vMAcrllebk1AIAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAArAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9TVEFHRV9hX1BBUkFNRVRFUlMuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEANAH1MUUAAABEAAAAGwAAAGx1bWluYV9tYXRlcmlhbF9leHBvcnQuanNvbqtWys7MS1GyUlDKKc3NzEuMz00sSS3KTMyJT60oyC8qUdJRUErJLEpNLskvqozPS8xNLQYqjlZyKkrMS9EPSk1Riq0FAFBLAQIUAxQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL01BVEVSSUFMLkpTT05QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAKwAAAAAAAAAAAAAAgAFyAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9TVEFHRV9hX1BBUkFNRVRFUlMuanNvblBLAQIUAxQAAAAIAAAAIQA0AfUxRQAAAEQAAAAbAAAAAAAAAAAAAACAASEBAABsdW1pbmFfbWF0ZXJpYWxfZXhwb3J0Lmpzb25QSwUGAAAAAAMAAwDxAAAAnwEAAAAA",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "directory case",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAbWF0ZXJpYWxzL2JyYW5kL3JlZC9tYXRlcmlhbC5qc29uq1bKTSxJLcpMzInPS8xNVbJSCkpNUdJRKi5JTE+NT4wvSCxKzC2OT8vMAcrllebk1AIAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAArAAAAbWF0ZXJpYWxzL2JyYW5kL3JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAQIUAxQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvYnJhbmQvcmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAKwAAAAAAAAAAAAAAgAFyAAAAbWF0ZXJpYWxzL2JyYW5kL3JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvblBLBQYAAAAAAgACAKgAAAAhAQAAAAA=",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "directory case is not unique",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAbWF0ZXJpYWxzL2JyYW5kL3JlZC9tYXRlcmlhbC5qc29uq1bKTSxJLcpMzInPS8xNVbJSCkpNUdJRKi5JTE+NT4wvSCxKzC2OT8vMAcrllebk1AIAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAArAAAAbWF0ZXJpYWxzL2JyYW5kL3JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAvOTH6TMAAAAyAAAAIQAAAG1hdGVyaWFscy9CUkFORC9SRUQvbWF0ZXJpYWwuanNvbqtWyk0sSS3KTMyJz0vMTVWyUgpKTVHSUSouSUxPjU+ML0gsSswtjk/LzAHK5ZXm5NQCAFBLAwQUAAAACAAAACEAtR6p9mYAAACAAAAAKwAAAG1hdGVyaWFscy9CUkFORC9SRUQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb26rVipILErMTS1JLSpWsqpWSs5IzMtLzQGyo6uVXIGkgZ6hjoGekY6hnkGsjlI2UATI0jECYmM909haoFhxaVJxSVFiSSpEE5wbn5miZKVUnpFZkqqko+RsANVqoGdpASLMgZprawFQSwECFAMUAAAACAAAACEAvOTH6TMAAAAyAAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL2JyYW5kL3JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACsAAAAAAAAAAAAAAIABcgAAAG1hdGVyaWFscy9icmFuZC9yZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb25QSwECFAMUAAAACAAAACEAvOTH6TMAAAAyAAAAIQAAAAAAAAAAAAAAgAEhAQAAbWF0ZXJpYWxzL0JSQU5EL1JFRC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACsAAAAAAAAAAAAAAIABkwEAAG1hdGVyaWFscy9CUkFORC9SRUQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb25QSwUGAAAAAAQABABQAQAAQgIAAAAA",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "two names differ in case",
+   "directory_names": [
+    "Brand/Red",
+    "brand/red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26rVspNLEktykzMic9LzE1VslIKSk1R0lEqLklMT41PjC9ILErMLY5Py8wByuWV5uTUAgBQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAABCcmFuZC9SZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb26rVipILErMTS1JLSpWsqpWSs5IzMtLzQGyo6uVXIGkgZ6hjoGekY6hnkGsjlI2UATI0jECYmM909haoFhxaVJxSVFiSSpEE5wbn5miZKVUnpFZkqqko+RsANVqoGdpASLMgZprawFQSwECFAMUAAAACAAAACEAvOTH6TMAAAAyAAAAFwAAAAAAAAAAAAAAgAEAAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIQAAAAAAAAAAAAAAgAFoAAAAQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uUEsFBgAAAAACAAIAlAAAAA0BAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "bundle directory case is exact",
+   "directory_names": [
+    "brand/red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAIgDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "material_not_in_project"
+   }
+  },
+  {
+   "name": "windows paths",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEALDrJlfUBAADEAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvboVTyW7bMBD9FUNnw+UimlRu7bmHotfKEIbkMGIjUyolGTAM/3tJeYmTNOiBh1ke5828mVPx4oMtnlZFN+99gGYPE0YPXaPnYDss1qtiNC3uoTlgHH0fci7bkBy455p+DlMK0OQcwLzAM47J/HV6TfFLkWQ2SiipmeBaEuTopODKMdwaXuY/Ix58LnMFJLMRwCUCUCHKSinjeCm5JmRbugwwfZgwTE0LY5sRYwtMbJ8+B2lHCDWsFNIKQRkqSaEEIY20jAsDSkurquXrFkLA7kI8zNBlZ6anfeenY/YP0R9SiznQ9Sb1aX1EM/VxiX6LEOyXn2hz3Ppx6CD7T4XOgXvGm1kG2GOOXFF3/3QcFv+P718vbXd9fJ+M4+QzwDbxWWcBGCHrFUuPk905JTjf3ZQZYGqvkiwFxrpeyNR1+qyub+7N7zFpnqD6OC1Qqqr1bcrLLqRxKiKII5pZw6xCUilONRpTGasVWBQqKWEryQCNVYQ4zS2WlgogVC6i9x0+cmkgmtYf8LIQf+Y00zytKc6Yuvgv93FKC9jAR+pMvaEuUJVEU2EIUxpBViRRF9Zsqai2mnIwynFDnEDCqNPaVkYyh7IC4wA4faR+rdkMEJMmidb4L/K7Rbl94v+6Q+lIfGhgGB4vjGzIuxv7eIV0Q4vzeXf+C1BLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEALDrJlfUBAADEAwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAJcDAAAAAA==",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "directory entries",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAAKAAAAbWF0ZXJpYWxzLwMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAAQAAAAbWF0ZXJpYWxzL0JyYW5kLwMAUEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uq1bKTSxJLcpMzInPS8xNVbJSCkpNUdJRKi5JTE+NT4wvSCxKzC2OT8vMAcrllebk1AIAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAArAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAQIUAxQAAAAIAAAAIQAAAAAAAgAAAAAAAAAKAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvUEsBAhQDFAAAAAgAAAAhAAAAAAACAAAAAAAAABAAAAAAAAAAAAAAAIABKgAAAG1hdGVyaWFscy9CcmFuZC9QSwECFAMUAAAACAAAACEAvOTH6TMAAAAyAAAAIQAAAAAAAAAAAAAAgAFaAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACsAAAAAAAAAAAAAAIABzAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb25QSwUGAAAAAAQABAAeAQAAewEAAAAA",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "bzip2",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBC4AAAAMAAAAIQBepa4xpwAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uQlpoOTFBWSZTWeyv5pMAAF0fgBAFeBAwBFAKv/ffKiAAlIaJJ7SjNqJ5QwRpmmU9QSqfpUzKegjAIMIwO9jkQxa4Ld5AgcCiZPliOaCbBvJTS+FyYCxWol7QE953+rAzUSoJFiOpUaQlg80UGaIHuH0XcmVbb1wHLCm7vohR/RhY8mipoFDAqWxbJzqTaoHRVhViR048EyTqvu3MOhdyRThQkOyv5pNQSwMELgAAAAwAAAAhALUeqfaDAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbkJaaDkxQVkmU1mA7FZtAAA9H4AQBXrwCgAACr5vXoogAHQap5TRppiAaAD0INT0oDQ000ekAAIxfPnyyj0Egwaosg20iQIUDyMLmLWxAgRCCoINoAdQFz0gcE6QxIW+yEiEozRtjosKkmBUyfMVh66iQBXGuZ/Ay/F3JFOFCQgOxWbQUEsDBC4AAAAMAAAAIQDBPZ/1JQIAAIUDAAAbAAAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uQlpoOTFBWSZTWXoO8FAAAb0fgBAF//AwBFAKv///KkACG7hcLuBomo0JtBo0Jp+oakGA0jDSaBkAjUEZNAyAZAaNRlQNNqBoyYgPUAAJTSUDQaaG0g9IeoAAJinNfcL8ZVT4lopjOpBQmoYvjoXU8hGBh6oHFQwcYWPtbAk4J0zjuh3EhkLJWE035MQQ1lp7Q/gYhzzcXIcBCJqffqGVrNNnRzSazlxTj4pCFt12QtUcdGrCcm6S383LaVC3Pm9+HyfJMpEUcMKgN8s3kpiAV+gs6UTF6BpJmcnjpk6vvrQaXB7Zrqro1ErJBYMSgvitFwZoYfZaLQPjOjho59RcObDBEQ1YRcUcDk7oRFpYl+nYcdwQTx+wepz5AlFzmyclpx4un3Eg2Ndqnaa3jf/3AsMFYMQULX1GiZGRCQsd7hzX6PKSCp9oqXDm8xrQ2hxrUuU/9qG2BruwzRCsmLkZh4YGEYjWKzjRg2WS2DaXUx05LoGDhBeIrWVmgvgJ2Py9kYMWwu2CSgyIXkYpfC9oiM634P4g2ZoyMzaeECyloUSTXRiFy4a6SFRO8Es5EesxWdymqqKYNtExvRywLhRGZqVEZFlgCOqsGBVI3E4XhKQyjOFAN2w71qwbPxZuqKt7b2EdigBKIITaDAqFu0C4jBWEsCZ+hmXJmLLgwbAQbgGTtfgKKJQfwtnFUCFZqaWYEFPnqbOvZQ85f4u5IpwoSD0HeCgAUEsBAi4DLgAAAAwAAAAhAF6lrjGnAAAAvQAAACEAAAAAAAAAAAAAAIABAAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblBLAQIuAy4AAAAMAAAAIQC1Hqn2gwAAAIAAAAAgAAAAAAAAAAAAAACAAeYAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvblBLAQIuAy4AAAAMAAAAIQDBPZ/1JQIAAIUDAAAbAAAAAAAAAAAAAACAAacBAABsdW1pbmFfbWF0ZXJpYWxfYnVuZGxlLmpzb25QSwUGAAAAAAMAAwDmAAAABQQAAAAA",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "lzma",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBD8AAgAOAAAAIQBepa4xlwAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uCQQFAF0AAIAAAD2IiaZUdMW3Y0+crKEg/qiefZ5aWlsiaFLJX7YoAgeZSnn/fx62droUpt2g7jxDbCDU3IFx4RVa29sHsK68pWVcVkAswIqejOwQCxDapP+aZaDB0uigQ4ZJYHKcIBLMoMtvSUesyqIiPmRVdPzyHfHv6aBw3G4/UbLEwk4nkk+Pz19Pk7GGUbbd/muEgFBLAwQ/AAIADgAAACEAtR6p9nUAAACAAAAAIAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uCQQFAF0AAIAAAD2IigZUYy8PD2hxJtl7a23F0IlyrlchmhQoOLt7aXKL579HBZ74M02c41u0JxycEivDAoC6A06t2KARf/a1+kir9S4Bf27a7luvBSLp8XWR027q+7wAIPzgMe63yh6xG2JNi6q3Ef/4IckAUEsDBD8AAgAOAAAAIQDBPZ/1IQIAAIUDAAAbAAAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uCQQFAF0AAIAAAD2IiWbUH0AJZ+9EdSSl3I8eZ/mcDcPz1+ziT+xX3GleTSkkwwVUcbpwCUNReks8Iqc6IaegDjboxvXMc0u8Ih8aeQUhhhKlQWvxNOqdoYXmCgV39Bu/RAYg6LABGhoBgUHVMOhJeH92elTgS0NW/+ZAzjRiGdbUxLr0zmbBBDPMQShuZuJBEfTvrnDctw/wLXkG2aUpIkcqwlvsvWy72uTKK9Vq5FAgZfPd4GHmTUvHopmY1uwZLkt/Qear3LhHTfAUKG20DJC0uearFDVKQrw3Vi+/Kh4vAMYXI6OD9f1Q7XjYRThCxoRrZuS8eOA/sNQiF4EdzH1xl6ZR54PA/BWYVMgNZC7R9jj5oEhTzfaq6fjkdpDJLqyv2+OniH5rAkx01qF/1SXylCgXBn3xQk2/nR3OHA3xxH5a/lMMyWk5a0zFnxgDt5Lhf6efwX+JWnSK8wO6YAUa1EMVUu4uV68r7G2Jz2zsiZwQEFd8+bbm6+oeLlMkb5qpax+TieESFKFFH6vsgtxZwsRrYg2pPF7u0d37c8dDksA1aDNH3vl+aTBLFqgjm57yVXzEJgRO1xLsjKtlboK/CIEkMhsXo5QMo9Vrtgjv7WMsDhYXSnzSRcbet13jjvyjrwvSt+R/W+P+bZvZxBeAYs/+V0lwg+W0PTsYfotDf8rNl4usE03nenyD+aOi6oAVo+slXHdDMBins/4HBFZQSwECPwM/AAIADgAAACEAXqWuMZcAAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAj8DPwACAA4AAAAhALUeqfZ1AAAAgAAAACAAAAAAAAAAAAAAAIAB1gAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uUEsBAj8DPwACAA4AAAAhAME9n/UhAgAAhQMAABsAAAAAAAAAAAAAAIABiQEAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLBQYAAAAAAwADAOYAAADjAwAAAAA=",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "byte order mark",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQDl5YG7NgAAADUAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb257v3t/tVJuYklqUWZiTnxeYm6qkpVSUGqKko5ScUliemp8YnxBYlFibnF8WmYOUC6vNCenFgBQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAABCcmFuZC9SZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb26rVipILErMTS1JLSpWsqpWSs5IzMtLzQGyo6uVXIGkgZ6hjoGekY6hnkGsjlI2UATI0jECYmM909haoFhxaVJxSVFiSSpEE5wbn5miZKVUnpFZkqqko+RsANVqoGdpASLMgZprawFQSwECFAMUAAAACAAAACEA5eWBuzYAAAA1AAAAFwAAAAAAAAAAAAAAgAEAAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIQAAAAAAAAAAAAAAgAFrAAAAQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uUEsFBgAAAAACAAIAlAAAABABAAAAAA==",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "not a zip",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "YnJva2Vu",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "truncated",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bg==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "empty",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "missing_material_file"
+   }
+  },
+  {
+   "name": "no materials",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQCDFtyMAwAAAAEAAAAKAAAAcmVhZG1lLnR4dKsAAFBLAQIUAxQAAAAIAAAAIQCDFtyMAwAAAAEAAAAKAAAAAAAAAAAAAACAAQAAAAByZWFkbWUudHh0UEsFBgAAAAABAAEAOAAAACsAAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "missing_material_file"
+   }
+  },
+  {
+   "name": "parent path",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAwQUAAAACAAAACEAgxbcjAMAAAABAAAACQAAAC4uL3Vuc2FmZasAAFBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAkAAAAAAAAAAAAAAIABiAMAAC4uL3Vuc2FmZVBLBQYAAAAABAAEAB0BAACyAwAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "absolute path",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAwQUAAAACAAAACEAgxbcjAMAAAABAAAABwAAAC91bnNhZmWrAABQSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAAAAAAAAAAAAAIABxQAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uUEsBAhQDFAAAAAgAAAAhAME9n/XmAQAAhQMAABsAAAAAAAAAAAAAAIABaQEAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQCDFtyMAwAAAAEAAAAHAAAAAAAAAAAAAACAAYgDAAAvdW5zYWZlUEsFBgAAAAAEAAQAGwEAALADAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "drive path",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAwQUAAAACAAAACEAgxbcjAMAAAABAAAACQAAAEM6XHVuc2FmZasAAFBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsBAhQDFAAAAAgAAAAhAIMW3IwDAAAAAQAAAAkAAAAAAAAAAAAAAIABiAMAAEM6XHVuc2FmZVBLBQYAAAAABAAEAB0BAACyAwAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "stream path",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAwQUAAAACAAAACEAgxbcjAMAAAABAAAADQAAAG1hdGVyaWFscy9hOmKrAABQSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAAAAAAAAAAAAAIABxQAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uUEsBAhQDFAAAAAgAAAAhAME9n/XmAQAAhQMAABsAAAAAAAAAAAAAAIABaQEAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQCDFtyMAwAAAAEAAAANAAAAAAAAAAAAAACAAYgDAABtYXRlcmlhbHMvYTpiUEsFBgAAAAAEAAQAIQEAALYDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "dot path",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAwQUAAAACAAAACEAgxbcjAMAAAABAAAADQAAAG1hdGVyaWFscy8uL3irAABQSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAAAAAAAAAAAAAIABxQAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uUEsBAhQDFAAAAAgAAAAhAME9n/XmAQAAhQMAABsAAAAAAAAAAAAAAIABaQEAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLAQIUAxQAAAAIAAAAIQCDFtyMAwAAAAEAAAANAAAAAAAAAAAAAACAAYgDAABtYXRlcmlhbHMvLi94UEsFBgAAAAAEAAQAIQEAALYDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "same path twice",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAwQUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAG1hdGVyaWFsc1xCcmFuZFxSZWRcbWF0ZXJpYWwuanNvblXNTQvCMAyA4f+ScxndvPWmZw/iVaRka5yVfoy0E8bYf7cVQT2FPJA3K3jMxBadDugJFJzJgPhqXqaqp+O+aM8YTNkO7ylgiC7y/2Ea7uRRP4mTjaFw27S/vTR7j7yAWoFSttWN5rEHdemkFJ0UO3ndSifjSBr1hIw+6Zt19cdHm0cq7e0FUEsBAhQDFAAAAAgAAAAhAF6lrjGGAAAAvQAAACEAAAAAAAAAAAAAAIABAAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblBLAQIUAxQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAgAAAAAAAAAAAAAACAAcUAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvblBLAQIUAxQAAAAIAAAAIQDBPZ/15gEAAIUDAAAbAAAAAAAAAAAAAACAAWkBAABsdW1pbmFfbWF0ZXJpYWxfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAAAAAAAAAAAAgAGIAwAAbWF0ZXJpYWxzXEJyYW5kXFJlZFxtYXRlcmlhbC5qc29uUEsFBgAAAAAEAAQANQEAAE0EAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "too many entries",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAgAAAHgwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAIAAAB4MQMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAACAAAAeDIDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAgAAAHgzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAIAAAB4NAMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAACAAAAeDUDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAgAAAHg2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAIAAAB4NwMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAACAAAAeDgDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAgAAAHg5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4MTADAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHgxMQMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDEyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4MTMDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHgxNAMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDE1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4MTYDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHgxNwMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDE4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4MTkDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHgyMAMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDIxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4MjIDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHgyMwMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDI0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4MjUDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHgyNgMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDI3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4MjgDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHgyOQMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDMwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4MzEDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHgzMgMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDMzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4MzQDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHgzNQMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDM2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4MzcDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHgzOAMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDM5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NDADAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg0MQMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDQyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NDMDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg0NAMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDQ1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NDYDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg0NwMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDQ4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NDkDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg1MAMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDUxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NTIDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg1MwMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDU0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NTUDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg1NgMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDU3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NTgDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg1OQMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDYwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NjEDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg2MgMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDYzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NjQDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg2NQMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDY2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NjcDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg2OAMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDY5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NzADAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg3MQMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDcyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NzMDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg3NAMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDc1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NzYDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg3NwMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDc4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4NzkDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg4MAMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDgxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4ODIDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg4MwMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDg0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4ODUDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg4NgMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDg3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4ODgDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg4OQMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDkwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4OTEDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg5MgMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDkzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4OTQDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg5NQMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDk2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAMAAAB4OTcDAFBLAwQUAAAACAAAACEAAAAAAAIAAAAAAAAAAwAAAHg5OAMAUEsDBBQAAAAIAAAAIQAAAAAAAgAAAAAAAAADAAAAeDk5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTAwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTAxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTAyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTAzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTA0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTA1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTA2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTA3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTA4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTA5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTEwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTExAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTEyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTEzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTE0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTE1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTE2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTE3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTE4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTE5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTIwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTIxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTIyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTIzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTI0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTI1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTI2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTI3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTI4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTI5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTMwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTMxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTMyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTMzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTM0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTM1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTM2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTM3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTM4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTM5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTQwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTQxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTQyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTQzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTQ0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTQ1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTQ2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTQ3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTQ4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTQ5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTUwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTUxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTUyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTUzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTU0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTU1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTU2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTU3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTU4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTU5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTYwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTYxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTYyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTYzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTY0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTY1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTY2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTY3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTY4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTY5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTcwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTcxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTcyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTczAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTc0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTc1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTc2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTc3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTc4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTc5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTgwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTgxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTgyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTgzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTg0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTg1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTg2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTg3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTg4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTg5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTkwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTkxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTkyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTkzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTk0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTk1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTk2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTk3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTk4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MTk5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjAwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjAxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjAyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjAzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjA0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjA1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjA2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjA3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjA4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjA5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjEwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjExAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjEyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjEzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjE0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjE1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjE2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjE3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjE4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjE5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjIwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjIxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjIyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjIzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjI0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjI1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjI2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjI3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjI4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjI5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjMwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjMxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjMyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjMzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjM0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjM1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjM2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjM3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjM4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjM5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjQwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjQxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjQyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjQzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjQ0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjQ1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjQ2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjQ3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjQ4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjQ5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjUwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjUxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjUyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjUzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjU0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjU1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjU2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjU3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjU4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjU5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjYwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjYxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjYyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjYzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjY0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjY1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjY2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjY3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjY4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjY5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjcwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjcxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjcyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjczAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjc0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjc1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjc2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjc3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjc4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjc5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjgwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjgxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjgyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjgzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjg0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjg1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjg2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjg3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjg4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjg5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjkwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjkxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjkyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MjkzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjk0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjk1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjk2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjk3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjk4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mjk5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzAwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzAxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzAyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzAzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzA0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzA1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzA2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzA3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzA4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzA5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzEwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzExAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzEyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzEzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzE0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzE1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzE2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzE3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzE4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzE5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzIwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzIxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzIyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzIzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzI0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzI1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzI2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzI3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzI4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzI5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzMwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzMxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzMyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzMzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzM0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzM1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzM2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzM3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzM4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzM5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzQwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzQxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzQyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzQzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzQ0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzQ1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzQ2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzQ3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzQ4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzQ5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzUwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzUxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzUyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzUzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzU0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzU1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzU2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzU3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzU4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzU5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzYwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzYxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzYyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzYzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzY0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzY1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzY2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzY3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzY4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzY5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzcwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzcxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzcyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzczAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzc0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzc1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzc2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzc3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzc4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzc5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzgwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzgxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzgyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzgzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzg0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzg1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzg2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzg3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzg4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzg5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzkwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzkxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzkyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4MzkzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzk0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzk1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzk2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzk3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzk4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4Mzk5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDAwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDAxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDAyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDAzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDA0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDA1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDA2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDA3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDA4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDA5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDEwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDExAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDEyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDEzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDE0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDE1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDE2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDE3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDE4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDE5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDIwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDIxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDIyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDIzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDI0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDI1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDI2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDI3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDI4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDI5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDMwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDMxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDMyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDMzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDM0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDM1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDM2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDM3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDM4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDM5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDQwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDQxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDQyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDQzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDQ0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDQ1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDQ2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDQ3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDQ4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDQ5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDUwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDUxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDUyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDUzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDU0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDU1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDU2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDU3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDU4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDU5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDYwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDYxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDYyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDYzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDY0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDY1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDY2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDY3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDY4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDY5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDcwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDcxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDcyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDczAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDc0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDc1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDc2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDc3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDc4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDc5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDgwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDgxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDgyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDgzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDg0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDg1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDg2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDg3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDg4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDg5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDkwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDkxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDkyAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDkzAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDk0AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDk1AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDk2AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDk3AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDk4AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NDk5AwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NTAwAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NTAxAwBQSwMEFAAAAAgAAAAhAAAAAAACAAAAAAAAAAQAAAB4NTAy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",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "compression ratio",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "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",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "checksum",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAAAAAAIQBepa4xvQAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29ueyJtYXRkcmlhbF9uYW1lIjoiUmVkIiwibWF0ZXJpYWxfdHlwZSI6IlBMQSIsImJyYW5kIjoiQnJhbmQiLCJjb2xvcl9uYW1lIjoiUmVkIiwic2NoZW1hX3ZlcnNpb24iOiIxLjEiLCJtYXRlcmlhbF9zdW1tYXJ5Ijp7ImVzdGltYXRlZF9yZ2IiOlsyMDAsMjAsMzBdfSwic3RhZ2VfYV9wYXJhbXNfZmlsZSI6InN0YWdlX2EuanNvbiJ9UEsDBBQAAAAAAAAAIQC1Hqn2gAAAAIAAAAAgAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb257InBhcmFtZXRlcnMiOnsiY2hhbm5lbHMiOlt7IkUiOlswLjEsMC4yLDEuMF0sImsiOlsxLjAsMi4wLDMuNV19XSwic3Vic3RyYXRlcyI6W3sic3Vic3RyYXRlX2lkIjoid2hpdGUiLCJDMCI6WzEuMCwwLjk4LDAuOTddfV19fVBLAwQUAAAAAAAAACEAwT2f9YUDAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbnsia2luZCI6Imx1bWluYV9tYXRlcmlhbF9idW5kbGUiLCJzY2hlbWFfdmVyc2lvbiI6IjIuMCIsIm1hdGVyaWFsX2NvdW50IjoxLCJwYWNrYWdlcyI6W3sibWF0ZXJpYWxfaWQiOiJtYXRfODU4N2IyNTNiNzBlM2VmNzUzOGYyZTZjMzQiLCJyZXZpc2lvbl9pZCI6InJldl81YTM3ZWFhMTU1NDk4OGNmMzQ3M2IwMDY0ZiIsImNvbnRlbnRfaGFzaCI6InNoYTI1Njo1YTM3ZWFhMTU1NDk4OGNmMzQ3M2IwMDY0ZmJmMDAxYzI0NTdkNTUxMmU4NzFhNGE1N2M3ZDIzNWNhOGI3ZDg5IiwiY2hhbm5lbCI6Im1hbnVhbCIsInZpc2liaWxpdHkiOiJwcml2YXRlIiwibG9jYWxfZGlyZWN0b3J5IjoiQnJhbmQvUmVkIiwiZGlzcGxheSI6eyJicmFuZCI6IkJyYW5kIiwibWF0ZXJpYWxfbmFtZSI6IlJlZCIsIm1hdGVyaWFsX3R5cGUiOiJQTEEiLCJjb2xvcl9uYW1lIjoiUmVkIiwiZXN0aW1hdGVkX3JnYiI6WzIwMCwyMCwzMF19LCJmaWxlcyI6W3sicGF0aCI6Im1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvbiIsImJ5dGVzIjoxODksInNoYTI1NiI6IjJmMDA4MDUwZjBiMmRjMmQ4ZTA5ODMxYmVjYzljZGI4YWRlNThlYWFkOTcyYWVjZDgwMGZiM2RlNGQxNWEwMTciLCJyb2xlIjoibWF0ZXJpYWxfYXJjaGl2ZSIsInJlcXVpcmVkIjp0cnVlfSx7InBhdGgiOiJtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbiIsImJ5dGVzIjoxMjgsInNoYTI1NiI6IjVlODQwYjE1YzAyOGJlYTc5MDA5ODVkYzYxNTk2YjEzYWM4ZjNjMGY1ZTAyMWZiYmQ5YzcyZmU3OWFjZmFhMzEiLCJyb2xlIjoic3RhZ2VfYV9wYXJhbWV0ZXJzIiwicmVxdWlyZWQiOnRydWV9XSwiY29tcGF0aWJpbGl0eSI6eyJtaW5fYXBwX3ZlcnNpb24iOiIwLjAuMCIsIm1hdGVyaWFsX3NjaGVtYV92ZXJzaW9uIjoiMS4xIn19XX1QSwECFAMUAAAAAAAAACEAXqWuMb0AAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAAAAAAhALUeqfaAAAAAgAAAACAAAAAAAAAAAAAAAIAB/AAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uUEsBAhQDFAAAAAAAAAAhAME9n/WFAwAAhQMAABsAAAAAAAAAAAAAAIABugEAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLBQYAAAAAAwADAOYAAAB4BQAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "declared size",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAAAAAAIQBepa4xvQAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29ueyJtYXRlcmlhbF9uYW1lIjoiUmVkIiwibWF0ZXJpYWxfdHlwZSI6IlBMQSIsImJyYW5kIjoiQnJhbmQiLCJjb2xvcl9uYW1lIjoiUmVkIiwic2NoZW1hX3ZlcnNpb24iOiIxLjEiLCJtYXRlcmlhbF9zdW1tYXJ5Ijp7ImVzdGltYXRlZF9yZ2IiOlsyMDAsMjAsMzBdfSwic3RhZ2VfYV9wYXJhbXNfZmlsZSI6InN0YWdlX2EuanNvbiJ9UEsDBBQAAAAAAAAAIQC1Hqn2gAAAAIAAAAAgAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb257InBhcmFtZXRlcnMiOnsiY2hhbm5lbHMiOlt7IkUiOlswLjEsMC4yLDEuMF0sImsiOlsxLjAsMi4wLDMuNV19XSwic3Vic3RyYXRlcyI6W3sic3Vic3RyYXRlX2lkIjoid2hpdGUiLCJDMCI6WzEuMCwwLjk4LDAuOTddfV19fVBLAwQUAAAAAAAAACEAwT2f9YUDAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbnsia2luZCI6Imx1bWluYV9tYXRlcmlhbF9idW5kbGUiLCJzY2hlbWFfdmVyc2lvbiI6IjIuMCIsIm1hdGVyaWFsX2NvdW50IjoxLCJwYWNrYWdlcyI6W3sibWF0ZXJpYWxfaWQiOiJtYXRfODU4N2IyNTNiNzBlM2VmNzUzOGYyZTZjMzQiLCJyZXZpc2lvbl9pZCI6InJldl81YTM3ZWFhMTU1NDk4OGNmMzQ3M2IwMDY0ZiIsImNvbnRlbnRfaGFzaCI6InNoYTI1Njo1YTM3ZWFhMTU1NDk4OGNmMzQ3M2IwMDY0ZmJmMDAxYzI0NTdkNTUxMmU4NzFhNGE1N2M3ZDIzNWNhOGI3ZDg5IiwiY2hhbm5lbCI6Im1hbnVhbCIsInZpc2liaWxpdHkiOiJwcml2YXRlIiwibG9jYWxfZGlyZWN0b3J5IjoiQnJhbmQvUmVkIiwiZGlzcGxheSI6eyJicmFuZCI6IkJyYW5kIiwibWF0ZXJpYWxfbmFtZSI6IlJlZCIsIm1hdGVyaWFsX3R5cGUiOiJQTEEiLCJjb2xvcl9uYW1lIjoiUmVkIiwiZXN0aW1hdGVkX3JnYiI6WzIwMCwyMCwzMF19LCJmaWxlcyI6W3sicGF0aCI6Im1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvbiIsImJ5dGVzIjoxODksInNoYTI1NiI6IjJmMDA4MDUwZjBiMmRjMmQ4ZTA5ODMxYmVjYzljZGI4YWRlNThlYWFkOTcyYWVjZDgwMGZiM2RlNGQxNWEwMTciLCJyb2xlIjoibWF0ZXJpYWxfYXJjaGl2ZSIsInJlcXVpcmVkIjp0cnVlfSx7InBhdGgiOiJtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbiIsImJ5dGVzIjoxMjgsInNoYTI1NiI6IjVlODQwYjE1YzAyOGJlYTc5MDA5ODVkYzYxNTk2YjEzYWM4ZjNjMGY1ZTAyMWZiYmQ5YzcyZmU3OWFjZmFhMzEiLCJyb2xlIjoic3RhZ2VfYV9wYXJhbWV0ZXJzIiwicmVxdWlyZWQiOnRydWV9XSwiY29tcGF0aWJpbGl0eSI6eyJtaW5fYXBwX3ZlcnNpb24iOiIwLjAuMCIsIm1hdGVyaWFsX3NjaGVtYV92ZXJzaW9uIjoiMS4xIn19XX1QSwMEFAAAAAAAAAAhAMJBJDUDAAAAAwAAAAUAAAB4LmJpbmFiY1BLAQIUAxQAAAAAAAAAIQBepa4xvQAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAAAAAAACEAtR6p9oAAAACAAAAAIAAAAAAAAAAAAAAAgAH8AAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAAAAAAACEAwT2f9YUDAACFAwAAGwAAAAAAAAAAAAAAgAG6AQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsBAhQDFAAAAAAAAAAhAMJBJDUDAAAAAADAAwUAAAAAAAAAAAAAAIABeAUAAHguYmluUEsFBgAAAAAEAAQAGQEAAJ4FAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "encrypted",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAEACAAAACEAwT2f9eYBAACFAwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAIgDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "missing file",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhAME9n/XmAQAAhQMAABsAAABsdW1pbmFfbWF0ZXJpYWxfYnVuZGxlLmpzb259U8uO2zAM/BedjUQPK5Jza889FL0WgUFJ1FpdR3ZlJ0AQ5N9LJ9lstov2qOGQGg7JM3tNObAt6w/7lKHdw4wlQd+6Qw49sopNvsM9tEcsUxoyMeWKE/wg+uGQZ7YVFRvBv8ILTmz78/weT0t1erVWW+OkVs5wVBiNVjZK3HhVU7mCx7TUv9Hp1WpQBgGE1nVjrY+qNspxvqkj0f2QZ8xz28HUEX/qQOrN9t8pLnIuvKy1CVoLidYIqEEbb4JU2oN1JthmKdxBzthfJecD9AQtwlzq03widCzpSJ0R3A+eugupoJ+HssS+Fshh/QMDRUOaxh4IPTO3wG/hZ+cy7JHwW8IDnU/jgn7/9uXaZz+Uj0Sc5rSQQ1teHFktOa8krxTfXSoWU3/3f4S5uxl/LTutH+rWb9jq10QDrZg7zUuSsE11d3KZMjlmueaROxm8DBZ5Y5Vw6H3jg7MQUFsyOzRGAvpgOY9OBayD0MCFWWY69PgkoYXiu3TE67R/H8g4cmUuB7xU/5U7zbRULfytVtontRptzZ3QnkvrEEzDSa0OfiN0s3FCgbdReR41cimic6HxRkY0DfgIoMS72vtv7QiFXCc102e9u2Uwe5L82Ava95RbGMenO+Er/vFSPl2SWAl2uewufwBQSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhAME9n/XmAQAAhQMAABsAAAAAAAAAAAAAAIABxQAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLBQYAAAAAAgACAJgAAADkAgAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "missing_material_file"
+   }
+  },
+  {
+   "name": "missing parameters",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26rVspNLEktykzMic9LzE1VslIKSk1R0lEqLklMT41PjC9ILErMLY5Py8wByuWV5uTUAgBQSwECFAMUAAAACAAAACEAvOTH6TMAAAAyAAAAFwAAAAAAAAAAAAAAgAEAAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwUGAAAAAAEAAQBFAAAAaAAAAAAA",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "missing_material_file"
+   }
+  },
+  {
+   "name": "changed file",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhAJ4w+wRkAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnpEOCBvqGcTqKGUDRYAsHSMgNtYzja0FihWXJhWXFCWWpEI0wbnxmSlKVkrlGZklqUo6Ss4GUK0GepYWIMIcqLm2FgBQSwMEFAAAAAgAAAAhAME9n/XmAQAAhQMAABsAAABsdW1pbmFfbWF0ZXJpYWxfYnVuZGxlLmpzb259U8uO2zAM/BedjUQPK5Jza889FL0WgUFJ1FpdR3ZlJ0AQ5N9LJ9lstov2qOGQGg7JM3tNObAt6w/7lKHdw4wlQd+6Qw49sopNvsM9tEcsUxoyMeWKE/wg+uGQZ7YVFRvBv8ILTmz78/weT0t1erVWW+OkVs5wVBiNVjZK3HhVU7mCx7TUv9Hp1WpQBgGE1nVjrY+qNspxvqkj0f2QZ8xz28HUEX/qQOrN9t8pLnIuvKy1CVoLidYIqEEbb4JU2oN1JthmKdxBzthfJecD9AQtwlzq03widCzpSJ0R3A+eugupoJ+HssS+Fshh/QMDRUOaxh4IPTO3wG/hZ+cy7JHwW8IDnU/jgn7/9uXaZz+Uj0Sc5rSQQ1teHFktOa8krxTfXSoWU3/3f4S5uxl/LTutH+rWb9jq10QDrZg7zUuSsE11d3KZMjlmueaROxm8DBZ5Y5Vw6H3jg7MQUFsyOzRGAvpgOY9OBayD0MCFWWY69PgkoYXiu3TE67R/H8g4cmUuB7xU/5U7zbRULfytVtontRptzZ3QnkvrEEzDSa0OfiN0s3FCgbdReR41cimic6HxRkY0DfgIoMS72vtv7QiFXCc102e9u2Uwe5L82Ava95RbGMenO+Er/vFSPl2SWAl2uewufwBQSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhAJ4w+wRkAAAAgAAAACAAAAAAAAAAAAAAAIABxQAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uUEsBAhQDFAAAAAgAAAAhAME9n/XmAQAAhQMAABsAAAAAAAAAAAAAAIABZwEAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLBQYAAAAAAwADAOYAAACGAwAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "integrity_mismatch"
+   }
+  },
+  {
+   "name": "no required files",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAjhbNOUcBAABNAgAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbnVSPW/DIBD9K5HnKMVggpOtnTtUXasIHXCOUTC2MI4URfnvBSdK2lQdGO593HE8zsXBelNsF4WbOutBdhAxWHBSTd44LJaLYtQtdiCPGEbb+6ylK5KJu1b3k4+JKBM4gD7AHsdUfp0fEjsPSaWseS0U5UwJggwbwVndUFxrVuWeAY82j7kZUik5MIEAJefVpq51wyrBFCHrqskG3fuIPsoWxjY7xhYoX2//N6mGkFLTigvDeUmxFiVUwIUWhjKuoVbC1Ju5dQveo7te3E/gMpivp6yz8ZTxIdhjWjETrtdpT2MD6tiHmX0L4M3LJ5rMGzsODjJ+LlQm7opfb+mhw8zcXHc8noYZ/3h/va7t+vAsxjHabDAy7FUOgBKyXNB0GNldkqCx7prMbm7RDRAfy6S0rJcwDD+jJivyFPbf71CuyuJy2V2+AVBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAjhbNOUcBAABNAgAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAOkCAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "missing_material_file"
+   }
+  },
+  {
+   "name": "no roles",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEA0gwudqgBAAAEAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbnVSu47bMBD8FUO1YfMhmtR1SZ0iSBsYwpJcnZijKIWiDBiG/z2k/LjLBSlY7MwO9zF7qd5csNXLpvLL4AK0AySMDnyrl2A9VttNNZseB2hPGGc3hpLLdqQQz1wzLiFlgmZwAvMGrzjn8OflPcWtRXLYKqGkZoJrSZBjJwVXHcOD4XX5M+LJlTJ3QQ5bAVwiABWibpQyHa8l14Qc6q4IzBgShtT2MPdFMffAxOHl/yLdEUINq4W0QlCGSlKoQUgjLePCgNLSqmb9uocQ0N8aDwv4Apb2tPMunQs+RXfKIxbCjybPaV1Ek8a4sl8jBLv/gbbw1s2Th4JfKl2IZ8ZfuwwwYGHuqieeztOKf//25Ta2H+PnZJyTKwLbxlddDGCEbDcsP06O15zQOf9wZoLU3y1ZC8z7Z7f7B7b7NWfDs06f06qjqtk+VrweQt6lIoJ0RDNrmFVIGsWpRmMaY7UCi0JlG2wjGaCxipBOc4u1pQIIlavjo8ePjbQQTe9OeLuG30teaFlVigtej+vkQ+793YN8ZC60ME0fL5TsyKcb/feK6Y5W1+vx+gdQSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAAAAAAAAAAAAAIABxQAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uUEsBAhQDFAAAAAgAAAAhANIMLnaoAQAABAMAABsAAAAAAAAAAAAAAIABaQEAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLBQYAAAAAAwADAOYAAABKAwAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "missing_material_file"
+   }
+  },
+  {
+   "name": "duplicate role",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAAkrjpOQBAAC8AwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbpVTy67bIBD9lcjrKOFhAr67dt1F1W0VWQMM1/QS7No4UhTl3wvO477USl2wYM4cODNn5ly9+Girp1UV5oOP0B4g4eghtHqONmC1XlWT6fAA7RHHyfex5LINKcAj1/RzTBmgOTiAeYFnnPL15/k1xS+f5GurhJKaCa4lQY5OCq4cw53hdXlzxKMv39wI+doK4BIBqBB1o5RxvJZcE7KrXSGYPiaMqe1g6gpj6oCJ3dPfSdoRQg2rhbRCUIZKUqhBSCMt48KA0tKqZnm6gxgxXIXHGUIJFnnaB59OJT6M/phLLEDoTa7T+hFN6scF/TpCtNsfaAtu/TQEKPFzpQvwyHjXywgHLMiN9Yin07DEv3/7ci079OPHZJySLwTbjs+6GMAIWa9YPpzsLznB+XB3ZoDU3SxZPpi2D7Xbe2zza8qGZ54+pYVHVbO+t3gZhNxLRQRxRDNrmFVIGsWpRmMaY7UCi0JlG2wjGaCxihCnucXaUgGEysXxPuBbIS2MpvNHvE7D7zk3tLQqjTPmEv4tfEp59Fr4rJupd7oFqppoKgxhSiPIhmTdwpodFc1OUw5GOW6IE0gYdVrbxkjmUDZgHACn/6t7vzh2yNJfZycvh48tDMPbzSIb8mG3Pm8f3dDqctlf/gBQSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAAAAAAAAAAAAAIABxQAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uUEsBAhQDFAAAAAgAAAAhAAJK46TkAQAAvAMAABsAAAAAAAAAAAAAAIABaQEAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLBQYAAAAAAwADAOYAAACGAwAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "swapped roles",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAy8MOCu4BAAC+AwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty67bIBD9lcjrKOFhAr67dt1F1W0VWQMM1/Q62MU4UhTl3wvO477aLlgwZw6cmTNzrl58sNXTqurngw/QHiBh9NC3eg62x2q9qibT4QHaI8bJD6Hksg0pwCPXDHNIGaA5OIJ5gWec8vXn+TXFL5/ka6uEkpoJriVBjk4KrhzDneF1eTPi0ZdvboR8bQVwiQBUiLpRyjheS64J2dWuEMwQEobUdjB1hTF1wMTu6d8k7QihhtVCWiEoQyUp1CCkkZZxYUBpaVWzPN1BCNhfhYcZ+hIs8rTvfTqV+Bj9MZdYgH4wuU7rI5o0xAX9GiHY7Q+0Bbd+Gnso8XOlC/DIeNfLAAcsyI31iKfTuMS/f/tyLbsf4sdknJIvBNvGZ10MYISsVywfTvaXnOB8f3dmhNTdLFk+mLYPtdt7bPNryoZnnj6lhUdVs763eBmE3EtFBHFEM2uYVUgaxalGYxpjtQKLQmUbbCMZoLGKEKe5xdpSAYTKxfGhX2qYUh6bFtoRYq4qC5iu8/B7zi0tzUpxxlzE/6XfXvmsnKl3ygWqmmgqDGFKI8iGZOXCmh0VzU5TDkY5bogTSBh1WtvGSOZQNmAcAKdvlT88gmg6f8S/6d4vnh2y9NfpyevhQwvj+Ha3yIZ82K7P+0c3tLpc9pc/UEsBAhQDFAAAAAgAAAAhAF6lrjGGAAAAvQAAACEAAAAAAAAAAAAAAIABAAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblBLAQIUAxQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAgAAAAAAAAAAAAAACAAcUAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvblBLAQIUAxQAAAAIAAAAIQDLww4K7gEAAL4DAAAbAAAAAAAAAAAAAACAAWkBAABsdW1pbmFfbWF0ZXJpYWxfYnVuZGxlLmpzb25QSwUGAAAAAAMAAwDmAAAAkAMAAAAA",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "integrity_mismatch"
+   }
+  },
+  {
+   "name": "content hash",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEA39Av4tQBAAB/AwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty27bMBD8FUPnwOZDtKjc2nMPRa+FISzJZcSGplSKMmAY/veS8iNOUuSgw87scEez5Kl6dcFUz6vKz3sXoNtDwujAd2oOxmP1tKom3eMeugPGyQ2h9LI1KcS9Vw9zSJmgGRxBv8ILTrn8fXprccuQXHZSyEYxwVVDkKNtBJeW4VbzupwZ8eDKmKsgl50A3iAAFaJupdSW1w1XhGxrWwR6CAlD6nqY+qKYemBi+7wY1D2EgP4yOczgC1jOV867dCz4GN0heyyEH3Q2alxEnYa4sN8jBLP5habwxk2jh4KfKlWIe8e7MALssTBX1R1Px3HBf/74dvHth/ixGafkisB08UWVBBkhTyuWP05259xgnb9FO0Lqr5kuA6bN3e3mhq3/THljWaeOadFR2T7dMlo2aQmRRBBLFDOaGYmklZwq1LrVRkkwKGQO37QNA9RGEmIVN1gbKoDQZlnZ4PHRSAdR9+6Al3X+nXOgJaoUZ8y/8LXxKeW708Fn30y+8y1Q1kRRoQmTCqFpSfYtjN5S0W4V5aCl5ZpYgYRRq5RpdcMsNi1oC8Dpo+/rzG6EmLeRPU3/c75bdrbP5t9uT77fLnQwjo+Pg6zJh+fx+QHRNa3O5935H1BLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEA39Av4tQBAAB/AwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAHYDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "integrity_mismatch"
+   }
+  },
+  {
+   "name": "wrong size",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAYLn8de4BAAC8AwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8lcDnRaKHFcl7a889FL0WgUFJ1FpdR3ZlOUAQ5N8rOY/N7rY9+CAOxxxyyFP16oOtnldVP+99gHYPCaOHvtVzsD1WT6tqMh3uoT1gnPwQSi5bkwLcc80wh5QBmoMjmFd4wSk/f57eUvxSJD9bJZTUTHAtCXJ0UnDlGG4Nr8s/Ix58KXMl5GcrgEsEoELUjVLG8VpyTci2doVghpAwpLaDqSuMqQMmts//JmlHCDWsFtIKQRkqSaEGIY20jAsDSkurmuXXHYSA/UV4mKEvwSJP+96nY4mP0R9yiwXoB5P7tD6iSUNc0K8Rgt38QFtw66exhxI/VboA94x3swywx4JcWfd4Oo5L/Pu3L5e2+yF+TMYp+UKwbXzRxQBGyNOK5Y+T3TknON/fnBkhdVdLlgLT5q52c4utf03Z8MzTx7Tw+NNtwMsa5EkqIogjmlnDrELSKE41GtMYqxVYFCqbYBvJAI1VhDjNLdaWCiBULn4PPT7KaCGazh/wsgu/5zzOMqgUZ8wN/F/2lPLitfBJNWXqnW6BqiaaCkOY0giyIVm3sGZLRbPVlINRjhviBBJGnda2MZI5lA0YB8Dpo+5rzXaEmL3Imqa/Kd8tju2z+LfdycfhQwvj+HhZZE0+3Nbn66NrWp3Pu/MfUEsBAhQDFAAAAAgAAAAhAF6lrjGGAAAAvQAAACEAAAAAAAAAAAAAAIABAAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblBLAQIUAxQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAgAAAAAAAAAAAAAACAAcUAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvblBLAQIUAxQAAAAIAAAAIQBgufx17gEAALwDAAAbAAAAAAAAAAAAAACAAWkBAABsdW1pbmFfbWF0ZXJpYWxfYnVuZGxlLmpzb25QSwUGAAAAAAMAAwDmAAAAkAMAAAAA",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "integrity_mismatch"
+   }
+  },
+  {
+   "name": "no size",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEArVPpl+sBAACwAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1TTY/bIBD9K5HPq4QPE/De2nMPVa9VZA0wrOk62MU4UhTlvxecj81uuz1wYN4M8+Y95lS9+mCr51XVz3sfoN1Dwuihb/UcbI/V06qaTId7aA8YJz+EksvWpAD3XDPMIWWA5uAI5hVecMrXn6e3FL80yddWCSU1E1xLghydFFw5hlvD6/JmxIMvba4F+doK4BIBqBB1o5RxvJZcE7KtXSkwQ0gYUtvB1JWKqQMmts+fF2lHCDWsFtIKQRkqSaEGIY20jAsDSkurmuXpDkLA/kI8zNCXYKGnfe/TscTH6A95xAL0g8lzWh/RpCEu6NcIwW5+oC249dPYQ4mfKl2Ae8Y7LQPssSDXqns8Hccl/v3bl8vY/RA/JuOUfCmwbXzRxQBGyNOK5cPJ7pwTnO9vzoyQuqslS4Npc2e7ucXWv6Zs+NNN1MX6rJ4igjiimTXMKiSN4lSjMY2xWoFFobLwtpEM0FhFiNPcYm2pAELl4vHQ42PrFqLp/AEv/v+es4RFnBRnzKT/T3VK+bO1cGeqj2mZkDL1jrdAVRNNhSFMaQTZkMxbWLOlotlqysEoxw1xAgmjTmvbGMkcygaMA+D0kfe1ZztCzPpnTtO/mO8Wl/aZ/Nt/yQvhQwvj+LhNZE0+7NPfG0fXtDqfd+c/UEsBAhQDFAAAAAgAAAAhAF6lrjGGAAAAvQAAACEAAAAAAAAAAAAAAIABAAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblBLAQIUAxQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAgAAAAAAAAAAAAAACAAcUAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvblBLAQIUAxQAAAAIAAAAIQCtU+mX6wEAALADAAAbAAAAAAAAAAAAAACAAWkBAABsdW1pbmFfbWF0ZXJpYWxfYnVuZGxlLmpzb25QSwUGAAAAAAMAAwDmAAAAjQMAAAAA",
+   "files": {
+    "0/material.json": "{\"material_name\":\"Red\",\"material_type\":\"PLA\",\"brand\":\"Brand\",\"color_name\":\"Red\",\"schema_version\":\"1.1\",\"material_summary\":{\"estimated_rgb\":[200,20,30]},\"stage_a_params_file\":\"stage_a.json\"}",
+    "0/stage_a.json": "{\"parameters\":{\"channels\":[{\"E\":[0.1,0.2,1.0],\"k\":[1.0,2.0,3.5]}],\"substrates\":[{\"substrate_id\":\"white\",\"C0\":[1.0,0.98,0.97]}]}}",
+    "project_materials_index.json": "{\"Brand/Red\":\"0\"}"
+   }
+  },
+  {
+   "name": "numeric id",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAO8QyKd8BAAChAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty27bMBD8FUNnw+ZDNKnc2nMPRa+FISzJVcRGolSSNmAY/veScuw4SduDDpzZx+ys9ly9OG+rp1U1HEbnoR0hYXAwtPrg7YDVelVF0+MI7RFDdJMvsWxDCnGPNdPBp0zQDM5gXuAZY37+PL+FuNKEMp4jAh5dqXTFyrMVwCUCUCHqRinT8VpyTciu7kofM/mEPrU9xL5kxB6Y2D39O0l3hFDDaiGtEJShkhRqENJIy7gwoLS0qllK9+A9DqXqCP4AQwGLPO0Gl04Fn4M75ikKMUwmj2JdQJOmsLBfA3i7/YG28NbFeYCCnytdiHvEO7s8jFiY16w7nk7zgn//9uU69jCFj8EYkysJtg3PunjMCFmvWP442V9yQOeGm/kzpP462bVB3N7Vbm/Y5lfMO815+pSWPKqa9c3iZdfZS0UE6Yhm1jCrkDSKU43GNMZqBRaFymuwjWSAxipCOs0t1pYKIFSW2mEa8FFIC8H07rh4GvD3IRtarErhgHmE/wuPKf9dLXzWzdQ73QJVTTQVhjClEWRDsm5hzY6KZqcpB6M6bkgnkDDaaW0bI1mHsgHTAXD6qPu1ZztDyNvImuLflO+XnY1Z/Nvfky/A+Rbm+fF8yIZ8OKDPJ0Y3tLpc9pc/UEsBAhQDFAAAAAgAAAAhAF6lrjGGAAAAvQAAACEAAAAAAAAAAAAAAIABAAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblBLAQIUAxQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAgAAAAAAAAAAAAAACAAcUAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvblBLAQIUAxQAAAAIAAAAIQA7xDIp3wEAAKEDAAAbAAAAAAAAAAAAAACAAWkBAABsdW1pbmFfbWF0ZXJpYWxfYnVuZGxlLmpzb25QSwUGAAAAAAMAAwDmAAAAgQMAAAAA",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "blank id",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAv7FvX+oBAAChAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1TTY/bIBD9K5HPq4QPE/De2nMPVa9VZA0wrOk62MU4UhTlvxecj83uVnvgwHszzJs3zKl69cFWz6uqn/c+QLuHhNFD3+o52B6rp1U1mQ730B4wTn4IJZatSSHusWaYQ8oEzeAI5hVecMrX36e3EL8UyddWCSU1E1xLghydFFw5hlvD6/JmxIMvZa4Jq4KZISQMqe1g6go4dcDE9lkAlwhAhagbpYzjteSakG3ttCOEGlYLaYWgDJWkUIOQRlrGhQGlpVXN8nQHIWB/0RZm6AtYFGjf+3Qs+Bj9IXdRiH4wuRXrI5o0xIX9HiHYzS+0hbd+Gnso+KnShbhHvLMrwB4Lc8264+k4LvjPH98ubfdD/BiMU/IlwbbxRRePGSFPK5YPJ7tzDnC+v5k/Ququri8Fps1d7eaGrf9MeaY5Tx/TkkdV83SzeJl19lIRQRzRzBpmFZJGcarRmMZYrcCiUHkMtpEM0FhFiNPcYm2pAELlMtShx0chLUTT+QNeBv53zoYWq1KcMbfwtfAp5d/VwmfdTL3TLVDVRFNhCFMaQTYk6xbWbKlotppyMMpxQ5xAwqjT2jZGMoeyAeMAOH3Ufa3ZjhDzNLKm6X/Kd8vM9ln82+/JG+BDC+P4uD5kTT4s0OcVo2tanc+78z9QSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAAAAAAAAAAAAAIABxQAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uUEsBAhQDFAAAAAgAAAAhAL+xb1/qAQAAoQMAABsAAAAAAAAAAAAAAIABaQEAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLBQYAAAAAAwADAOYAAACMAwAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "record outside the package",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAVy3te/IBAAC6AwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbnVTy47bMAz8lcDnINHDiuS9tecCLXotAoOSqLW6juzKSoAgyL9Xch6bfR18IIdjjjjkqXrxwVZPi6rf73yAdgcJo4e+1ftge6yWi2oyHe6gPWCc/BBKLVuRAtxrzbAPKQM0J0cwL/CMUw7/nF5L/Nwkh60SSmomuJYEOTopuHIMN4bX5Z8RD760uRJy2ArgEgGoEHWjlHG8llwTsqldIZghJAyp7WDqCmPqgInN09ck7QihhtVCWiEoQyUp1CCkkZZxYUBpaVUz/7qDELC/CA976EuyyNO+9+lY8mP0h/zEAvSDye+0PqJJQ5zR7xGCXf9GW3Drp7GHkj9VugD3ijezDLDDglxZ93w6jnP+149vl2f3Q3xfjFPyhWDb+KyLAYyQ5YLlj5PtORc439+cGSF1V0vmBtP6Z+owrm/x6u+Uzc4cfUwzh6pmeRvvvAR5jooI4ohm1jCrkDSKU43GNMZqBRaFyhbYRjJAYxUhTnOLtaUCCJWz20OPjyJaiKbzB7xswr99HmYZU4p7zPI/E30f8XpKee1a+KibqTe6BaqaaCoMYUojyIZk3cKaDRXNRlMORjluiBNIGHVa28ZI5lA2YBwAp4+6rz3bEWJ2ImuaPlO+nf3aZfGvm5NPw4cWxvHxrsiKvLusj7dHV7Q6n7fn/1BLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAVy3te/IBAAC6AwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAJQDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "package directory",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEA1Bhp5/IBAAC7AwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty27bMBD8FUNnQ+ZDNKnc2nMPRa+FISzJZcRGplSKNmAY/veSsp24SdODAO3sDnf2da5efLDV06oaDnsfoNtDwuhh6PQh2AGr9aqaTY976I4YZz+GEstqUhyvsWY8hJQdNIMTmBd4xjmbP89vIX5Jks1OCSU1E1xLghydFFw5hlvDm/JmxKMvaW6EbHYCuEQAKkTTKmUcbyTXhGwbVwhmDAlD6nqY+8KYe2Bi+/Q5STtCqGGNkFYIylBJCg0IaaRlXBhQWlrVLk/3EAIOV+HhAEMBizztB59OBZ+iP+YSi2MYTa7T+ogmjXHx1vXmB9ritH6eBijgudIRri3/uvw8NjLAHovnxnrF02la8O/fvlxrHsb4Phjn5AvBdvFZl+4zQtYrlj9Odpcc4PxwH8sEqb/NY0kwbxYtRe3mjtW/5jztzNOntPCoatf3/i5bkBupiCCOaGYNswpJqzjVaExrrFZgUag8A9tKBmisIsRpbrGxVAChchn3OOCjkA6i6f0Rr6vw+5C7WVqV4gFzCf8XPqe8dx181M3UX7oFqoZoKgxhSiPIlmTdwpotFe1WUw5GOW6IE0gYdVrb1kjmULZgHACnj7pvObsJYp5G1jT/S/lumdk+i39bnXwbPnQwTY+HRWry7rQ+Hh+taXW57C5/AFBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEA1Bhp5/IBAAC7AwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAJQDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "package twice",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEA6HAdTv4BAAAeBwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbu1TPY/bMAz9K4HnINGHFcm3tXOHomsRGJREndVzZNeWAwRB/nsl5+Nyd+1t3TJ4EMlnPvLxHYsXH2zxtCjaaecD1DuIOHhoaz0F22KxXBSjaXAH9R6H0Xch17IVyYlbremmEFOCpmAP5gWecUzPn8fXEj83Sc9aCSU1E1xLghydFFw5hhvDy/zPAfc+t7kA0rMWwCUCUCHKSinjeCm5JmRTugwwXYgYYt3A2GTE2AATm6d/g7QjhBpWCmmFoAyVpFCCkEZaxoUBpaVV1fzrBkLA9kw8TNDmYKanfevjIcf7we/TiDnRdibNaf2AJnbDnP06QLDrH2hz3vqxbyHHj4XOiVvFm10G2GHOXFC3eDz0c/z7ty/nsdtueF+MY/QZYOvhWWcBGCHLBUsfJ9tTKnC+vSrTQ2wukswNxvWN7foaW/0ak+AJpw9xxlFVLa8rng8h7VIRQRzRzBpmFZJKcarRmMpYrcCiUEkGW0kGaKwixGlusbRUAKFyVrxr8Z5IDYNp/B7P1/B7SgvNq4rDhGmEz4mPMZ1eDR95M/WGt0BVEk2FIUxpBFmRxFtYs6Gi2mjKwSjHDXECCaNOa1sZyRzKCowD4PSe96Vn3cOQ1Eicxr8x386a7RL51+tJ9vChhr6/9xZZkXfu+ug/uqLFaV7Gw18Pfz389X/8tT39AVBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEA6HAdTv4BAAAeBwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAKADAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "package count",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAyo04B+8BAAC+AwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8lcDnRaKHFcl7a889FL0WgUFJ1FpdR3ZlOUAQ5N8rOY/N7rY9+CAOxxxyyFP16oOtnldVP+99gHYPCaOHvtVzsD1WT6tqMh3uoT1gnPwQSi5bkwLcc80wh5QBloMjmFd4wSk/f57eUvxSJD9bJZTUTHAtCXJ0UnDlGG4Nr8s/Ix58KXMl5GcrgEsEoELUjVLG8VpyTci2doVghpAwpLaDqSuMqQMmts//JmlHCDWsFtIKQRkqSaEGIY20jAsDSkurmuXXHYSA/UV4mKEvwSJP+96nY4mP0R9yiwXoB5P7tD6iSUNc0K8Rgt38QFtw66exhxI/VboA94x3swywx4JcWfd4Oo5L/Pu3L5e2+yF+TMYp+UKwbXzRxQBGyNOK5Y+T3TknON/fnBkhdVdLlgLT5q52c4utf03Z8MzTx7TwqGqebiNeFiHPUhFBHNHMGmYVkkZxqtGYxlitwKJQ2QbbSAZorCLEaW6xtlQAoXJxfOjxUUgL0XT+gJdt+D3ngZZRpThjbuH/wqeUV6+Fz7qZeqdboKqJpsIQpjSCbEjWLazZUtFsNeVglOOGOIGEUae1bYxkDmUDxgFw+qj7WrMdIWY3sqbpb8p3i2f7LP5te/J5+NDCOD7eFlmTD9f1+f7omlbn8+78B1BLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAyo04B+8BAAC+AwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAJEDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "integrity_mismatch"
+   }
+  },
+  {
+   "name": "schema version",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAbiMgd+8BAAC+AwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1TTY/bIBD9K5HPq4QPE/De2nMPVa9VZA0wrOk62MU4UhTlvxecj83utj1wYN485s085lS9+mCr51XVz3sfoN1Dwuihb/UcbI/V06qaTId7aA8YJz+EksvXpAD3XDPMIWWA5uAI5hVecMrXn6e3FL8UyddWCSU1E1xLghydFFw5hlvD6/JmxIMvZa6EfG0FcIkAVIi6Uco4XkuuCdnWrhDMEBKG1HYwdYUxdcDE9vnfJO0IoYbVQlohKEMlKdQgpJGWcWFAaWlVszzdQQjYX4SHGfoSLPK07306lvgY/SG3WIB+MLlP6yOaNMQF/Roh2M0PtAW3fhp7KPFTpQtwz3g3ywB7LMiVdY+n47jEv3/7cmm7H+LHZJySLwTbxhddDGCEPK1YPpzszjnB+f7mzAipu1qyFJg2d7WbW2z9a8qGZ54+poVHVfN0G3EhszxLRQRxRDNrmFVIGsWpRmMaY7UCi0JlG2wjGaCxihCnucXaUgGEysXxocdHIS1E0/kDXn7D7zkPtIwqxRlzC/8XPqX89Vr4rJupd7oFqppoKgxhSiPIhmTdwpotFc1WUw5GOW6IE0gYdVrbxkjmUDZgHACnj7qvNdsRYnYja5r+pny3eLbP4t9+T14PH1oYx8fdImvyYbs+7x9d0+p83p3/AFBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAbiMgd+8BAAC+AwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAJEDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "bundle kind",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAzzFhqecBAACtAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1TTW/bMAz9K4XPQaIPK5J72847DLsOgUFRVK3VsT1ZCRAE+e+TnLRN220HHcTHJz3ykefqOQyuenyoxtRRrFYP1Ywd7aE9UpzDOBRIrFkB9pAoBuhbHA9DygDPwQnwGZ5oztef57eUsLyZr61RRluhpNWMJHmtpPGCtijr8makYyjf3Aj52iqQmgC4UnVjDHpZa2kZ29a+EHAcEg2p7WDuCmPuQKjt479J1jPGUdRKO6W4IKM51KA0aiekQjBWO9MsT3cwDNRfhQ8H6EuwyLOhD+lU4lMMx1xiAfoRc50uRMI0xgX9GmFwmx/kCu7CPPVQ4ufKFuA1410vB9hTQW6s13g6TUv8+7cv17L7MX5MpjmFQnBtfLLFAMHY6kHkI9nukhN86F+cmSB1N0uWD+bNq9rNS2z9a86GZ549pYXHTbN6afEyCLmXhinmmRUOhTPEGiO5JcQGnTXgSJlsg2u0AEJnGPNWOqodV8C4Xhwfe7oX0kLELhzpOg2/D7mhpVUpHiiX8H/hc8qj18Jn3cK8063I1MxyhUwYS6AblnUrh1uumq3lEtB4icwrYoJ7a12DWnjSDaAHkPxe9+3PdoKY3cia5r8p3y2e7bP4t+nJ6xGGFqbpfrfYmn3Yrs/7x9e8ulx2lz9QSwECFAMUAAAACAAAACEAXqWuMYYAAAC9AAAAIQAAAAAAAAAAAAAAgAEAAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAAAAAAAAAAAAAIABxQAAAG1hdGVyaWFscy9CcmFuZC9SZWQvc3RhZ2VfYS5qc29uUEsBAhQDFAAAAAgAAAAhAM8xYannAQAArQMAABsAAAAAAAAAAAAAAIABaQEAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvblBLBQYAAAAAAwADAOYAAACJAwAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "export count",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26rVspNLEktykzMic9LzE1VslIKSk1R0lEqLklMT41PjC9ILErMLY5Py8wByuWV5uTUAgBQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAABCcmFuZC9SZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb26rVipILErMTS1JLSpWsqpWSs5IzMtLzQGyo6uVXIGkgZ6hjoGekY6hnkGsjlI2UATI0jECYmM909haoFhxaVJxSVFiSSpEE5wbn5miZKVUnpFZkqqko+RsANVqoGdpASLMgZprawFQSwMEFAAAAAgAAAAhAN5DUIZRAAAAWQAAABsAAABsdW1pbmFfbWF0ZXJpYWxfZXhwb3J0Lmpzb26rVsrOzEtRslJQyinNzcxLjM9NLEktykzMiU+tKMgvKlHSUVBKySxKTS7JL6qMz0vMTS0GKo5WcipKzEvRD0pNUYoFqoBrSs4vzSsBKjCtBQBQSwECFAMUAAAACAAAACEAvOTH6TMAAAAyAAAAFwAAAAAAAAAAAAAAgAEAAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIQAAAAAAAAAAAAAAgAFoAAAAQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uUEsBAhQDFAAAAAgAAAAhAN5DUIZRAAAAWQAAABsAAAAAAAAAAAAAAIABDQEAAGx1bWluYV9tYXRlcmlhbF9leHBvcnQuanNvblBLBQYAAAAAAwADAN0AAACXAQAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "integrity_mismatch"
+   }
+  },
+  {
+   "name": "export kind",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26rVspNLEktykzMic9LzE1VslIKSk1R0lEqLklMT41PjC9ILErMLY5Py8wByuWV5uTUAgBQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAABCcmFuZC9SZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb26rVipILErMTS1JLSpWsqpWSs5IzMtLzQGyo6uVXIGkgZ6hjoGekY6hnkGsjlI2UATI0jECYmM909haoFhxaVJxSVFiSSpEE5wbn5miZKVUnpFZkqqko+RsANVqoGdpASLMgZprawFQSwMEFAAAAAgAAAAhAJl1UuQ0AAAAMwAAABsAAABsdW1pbmFfbWF0ZXJpYWxfZXhwb3J0Lmpzb26rVsrOzEtRslJQyi/JSC1S0lFQSsksSk0uyS+qjM9LzE0tBspFKzkVJeal6AelpijF1gIAUEsBAhQDFAAAAAgAAAAhALzkx+kzAAAAMgAAABcAAAAAAAAAAAAAAIABAAAAAEJyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAAAAAAAAAAAAAIABaAAAAEJyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvblBLAQIUAxQAAAAIAAAAIQCZdVLkNAAAADMAAAAbAAAAAAAAAAAAAACAAQ0BAABsdW1pbmFfbWF0ZXJpYWxfZXhwb3J0Lmpzb25QSwUGAAAAAAMAAwDdAAAAegEAAAAA",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "export names differ",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAwQUAAAACAAAACEA3PGRzkEAAABAAAAAGwAAAGx1bWluYV9tYXRlcmlhbF9leHBvcnQuanNvbqtWys7MS1GyUlDKKc3NzEuMz00sSS3KTMyJT60oyC8qUdJRUErJLEpNLskvqozPS8xNLQYqjlbyL8lILVKKrQUAUEsBAhQDFAAAAAgAAAAhAF6lrjGGAAAAvQAAACEAAAAAAAAAAAAAAIABAAAAAG1hdGVyaWFscy9CcmFuZC9SZWQvbWF0ZXJpYWwuanNvblBLAQIUAxQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAgAAAAAAAAAAAAAACAAcUAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvblBLAQIUAxQAAAAIAAAAIQDBPZ/15gEAAIUDAAAbAAAAAAAAAAAAAACAAWkBAABsdW1pbmFfbWF0ZXJpYWxfYnVuZGxlLmpzb25QSwECFAMUAAAACAAAACEA3PGRzkEAAABAAAAAGwAAAAAAAAAAAAAAgAGIAwAAbHVtaW5hX21hdGVyaWFsX2V4cG9ydC5qc29uUEsFBgAAAAAEAAQALwEAAAIEAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "integrity_mismatch"
+   }
+  },
+  {
+   "name": "explicit null id",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQAH/amcFgAAABQAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26rVspNLEktykzMic9MUbLKK83JqQUAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAhAAAAQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uq1YqSCxKzE0tSS0qVrKqVkrOSMzLS80BsqOrlVyBpIGeoY6BnpGOoZ5BrI5SNlAEyNIxAmJjPdPYWqBYcWlScUlRYkkqRBOcG5+ZomSlVJ6RWZKqpKPkbADVaqBnaQEizIGaa2sBUEsBAhQDFAAAAAgAAAAhAAf9qZwWAAAAFAAAABcAAAAAAAAAAAAAAIABAAAAAEJyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAAAAAAAAAAAAAIABSwAAAEJyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvblBLBQYAAAAAAgACAJQAAADwAAAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "material is a list",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQApu0wNBAAAAAIAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26LjgUAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAhAAAAQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uq1YqSCxKzE0tSS0qVrKqVkrOSMzLS80BsqOrlVyBpIGeoY6BnpGOoZ5BrI5SNlAEyNIxAmJjPdPYWqBYcWlScUlRYkkqRBOcG5+ZomSlVJ6RWZKqpKPkbADVaqBnaQEizIGaa2sBUEsBAhQDFAAAAAgAAAAhACm7TA0EAAAAAgAAABcAAAAAAAAAAAAAAIABAAAAAEJyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAAAAAAAAAAAAAIABOQAAAEJyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvblBLBQYAAAAAAgACAJQAAADeAAAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "material is not JSON",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQA5R9UVAwAAAAEAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26rBgBQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAABCcmFuZC9SZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb26rVipILErMTS1JLSpWsqpWSs5IzMtLzQGyo6uVXIGkgZ6hjoGekY6hnkGsjlI2UATI0jECYmM909haoFhxaVJxSVFiSSpEE5wbn5miZKVUnpFZkqqko+RsANVqoGdpASLMgZprawFQSwECFAMUAAAACAAAACEAOUfVFQMAAAABAAAAFwAAAAAAAAAAAAAAgAEAAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIQAAAAAAAAAAAAAAgAE4AAAAQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uUEsFBgAAAAACAAIAlAAAAN0AAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "parameters without channels",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQC85MfpMwAAADIAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26rVspNLEktykzMic9LzE1VslIKSk1R0lEqLklMT41PjC9ILErMLY5Py8wByuWV5uTUAgBQSwMEFAAAAAgAAAAhAEO/pqMEAAAAAgAAACEAAABCcmFuZC9SZWQvc3RhZ2VfQV9wYXJhbWV0ZXJzLmpzb26rrgUAUEsBAhQDFAAAAAgAAAAhALzkx+kzAAAAMgAAABcAAAAAAAAAAAAAAIABAAAAAEJyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhAEO/pqMEAAAAAgAAACEAAAAAAAAAAAAAAIABaAAAAEJyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvblBLBQYAAAAAAgACAJQAAACrAAAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "parameters outside",
+   "directory_names": [
+    "Brand/Red"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBbe3IgJQAAACMAAAAXAAAAQnJhbmQvUmVkL21hdGVyaWFsLmpzb26rViouSUxPjU+ML0gsSswtjk/LzElVslLS09Ov0Msqzs9TqgUAUEsDBBQAAAAIAAAAIQC1Hqn2ZgAAAIAAAAAhAAAAQnJhbmQvUmVkL3N0YWdlX0FfcGFyYW1ldGVycy5qc29uq1YqSCxKzE0tSS0qVrKqVkrOSMzLS80BsqOrlVyBpIGeoY6BnpGOoZ5BrI5SNlAEyNIxAmJjPdPYWqBYcWlScUlRYkkqRBOcG5+ZomSlVJ6RWZKqpKPkbADVaqBnaQEizIGaa2sBUEsBAhQDFAAAAAgAAAAhAFt7ciAlAAAAIwAAABcAAAAAAAAAAAAAAIABAAAAAEJyYW5kL1JlZC9tYXRlcmlhbC5qc29uUEsBAhQDFAAAAAgAAAAhALUeqfZmAAAAgAAAACEAAAAAAAAAAAAAAIABWgAAAEJyYW5kL1JlZC9zdGFnZV9BX3BhcmFtZXRlcnMuanNvblBLBQYAAAAAAgACAJQAAAD/AAAAAAA=",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "corrupt_archive"
+   }
+  },
+  {
+   "name": "name is not in the project",
+   "directory_names": [
+    "Other"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAIgDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "material_not_in_project"
+   }
+  },
+  {
+   "name": "one name is not in the project",
+   "directory_names": [
+    "Brand/Red",
+    "Backing/White"
+   ],
+   "archive": "UEsDBBQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9tYXRlcmlhbC5qc29uVc1NC8IwDIDh/5JzGd289aZnD+JVpGRrnJV+jLQTxth/txVBPYU8kDcreMzEFp0O6AkUnMmA+Gpepqqn475ozxhM2Q7vKWCILvL/YRru5FE/iZONoXDbtL+9NHuPvIBagVK21Y3msQd16aQUnRQ7ed1KJ+NIGvWEjD7pm3X1x0ebRyrt7QVQSwMEFAAAAAgAAAAhALUeqfZmAAAAgAAAACAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL3N0YWdlX2EuanNvbqtWKkgsSsxNLUktKlayqlZKzkjMy0vNAbKjq5VcgaSBnqGOgZ6RjqGeQayOUjZQBMjSMQJiYz3T2FqgWHFpUnFJUWJJKkQTnBufmaJkpVSekVmSqqSj5GwA1WqgZ2kBIsyBmmtrAVBLAwQUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAGx1bWluYV9tYXRlcmlhbF9idW5kbGUuanNvbn1Ty47bMAz8F52NRA8rknNrzz0UvRaBQUnUWl1HdmUnQBDk30sn2Wy2i/ao4ZAaDskze005sC3rD/uUod3DjCVB37pDDj2yik2+wz20RyxTGjIx5YoT/CD64ZBnthUVG8G/wgtObPvz/B5PS3V6tVZb46RWznBUGI1WNkrceFVTuYLHtNS/0enValAGAYTWdWOtj6o2ynG+qSPR/ZBnzHPbwdQRf+pA6s323ykuci68rLUJWguJ1gioQRtvglTag3Um2GYp3EHO2F8l5wP0BC3CXOrTfCJ0LOlInRHcD566C6mgn4eyxL4WyGH9AwNFQ5rGHgg9M7fAb+Fn5zLskfBbwgOdT+OCfv/25dpnP5SPRJzmtJBDW14cWS05rySvFN9dKhZTf/d/hLm7GX8tO60f6tZv2OrXRAOtmDvNS5KwTXV3cpkyOWa55pE7GbwMFnljlXDofeODsxBQWzI7NEYC+mA5j04FrIPQwIVZZjr0+CShheK7dMTrtH8fyDhyZS4HvFT/lTvNtFQt/K1W2ie1Gm3NndCeS+sQTMNJrQ5+I3SzcUKBt1F5HjVyKaJzofFGRjQN+AigxLva+2/tCIVcJzXTZ727ZTB7kvzYC9r3lFsYx6c74Sv+8VI+XZJYCXa57C5/AFBLAQIUAxQAAAAIAAAAIQBepa4xhgAAAL0AAAAhAAAAAAAAAAAAAACAAQAAAABtYXRlcmlhbHMvQnJhbmQvUmVkL21hdGVyaWFsLmpzb25QSwECFAMUAAAACAAAACEAtR6p9mYAAACAAAAAIAAAAAAAAAAAAAAAgAHFAAAAbWF0ZXJpYWxzL0JyYW5kL1JlZC9zdGFnZV9hLmpzb25QSwECFAMUAAAACAAAACEAwT2f9eYBAACFAwAAGwAAAAAAAAAAAAAAgAFpAQAAbHVtaW5hX21hdGVyaWFsX2J1bmRsZS5qc29uUEsFBgAAAAADAAMA5gAAAIgDAAAAAA==",
+   "status": 422,
+   "detail": {
+    "stage": "project_material",
+    "code": "material_not_in_project"
+   }
+  }
+ ]
+}
