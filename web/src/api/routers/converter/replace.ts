@@ -30,7 +30,6 @@ import { convertRecipeBetweenOrders, normalizeLayerOrder, padRecipeToLayerCount 
 import {
   type VirtualMaterial, buildVirtualMaterialRegistry, extendVirtualPalette, physicalPaletteLength,
 } from "../../../core/recipe_virtual_materials";
-import { isAllocationError } from "../../../core/errors";
 import { LUTManager } from "../../../utils/lut_manager";
 import { requantizeGradientRegions } from "../../../core/gradient_region_requantize";
 import { REGION_ID_ENCODING_MULTIPLIER } from "../../../core/gradient_group_analyzer";
@@ -2704,9 +2703,8 @@ router.post("/apply-recipe-override", { body: RecipeOverrideApplyRequest, respon
 
 // ================================================================ step E: editor project files
 
-/** `except (ValueError, OSError)`. A failed allocation gets its own answer (507), as Python's MemoryError does. */
-const isEditorProjectError = (error: unknown): error is Error =>
-  error instanceof ValueError || error instanceof OSError || isAllocationError(error);
+/** `except (ValueError, OSError)`. api/app.ts answers a failed allocation (MemoryError) with 507, as upstream does. */
+const isEditorProjectError = (error: unknown): error is Error => error instanceof ValueError || error instanceof OSError;
 
 router.get("/editor-project/{session_id}", {
   query: { editor_content_revision: t.int().nullable().default(null), selection_revision: t.int().nullable().default(null) },
