@@ -43,6 +43,38 @@ export function toTyped(v: unknown): Typed {
   throw new Error(`unexpected ${Object.prototype.toString.call(v)}`);
 }
 
+/**
+ * `JSON.stringify(toTyped(v))` without recursion. msgpack allows 1024 levels. For maps, that is too deep for the
+ * recursion of `toTyped` in a WebKit Worker, and for the browser's own `JSON.stringify` in a Firefox Worker.
+ */
+export function typedText(root: unknown): string {
+  const parts: string[] = [];
+  // Texts are written as they are, and values are replaced by their parts. The last entry is the next one.
+  const next: ({ text: string } | { value: unknown })[] = [{ value: root }];
+  for (let entry = next.pop(); entry; entry = next.pop()) {
+    if ('text' in entry) {
+      parts.push(entry.text);
+      continue;
+    }
+    const { value } = entry;
+    if (!Array.isArray(value) && !(value instanceof Map)) {
+      parts.push(JSON.stringify(toTyped(value)));
+      continue;
+    }
+    const inner: typeof next = [{ text: `{"t":"${Array.isArray(value) ? 'list' : 'dict'}","v":[` }];
+    let first = true;
+    for (const item of value) {
+      if (!first) inner.push({ text: ',' });
+      first = false;
+      if (Array.isArray(value)) inner.push({ value: item });
+      else inner.push({ text: '[' }, { value: item[0] }, { text: ',' }, { value: item[1] }, { text: ']' });
+    }
+    inner.push({ text: ']}' });
+    for (const part of inner.reverse()) next.push(part);
+  }
+  return parts.join('');
+}
+
 export const unsafe = (s: string) => {
   const n = BigInt(s);
   return n >= -(2n ** 53n) + 1n && n <= 2n ** 53n - 1n ? Number(n) : n;
