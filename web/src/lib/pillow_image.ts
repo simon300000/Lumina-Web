@@ -13,7 +13,7 @@ import { alphaCompositePixels, cropPixels, pastePixels } from './pillow_compose.
 import { convertFromPalette, convertPixels, convertTransparent, getBand, putBand } from './pillow_convert.ts';
 import { type TagValue, ORIENTATION, bytesFromHex, latin1, loadExif, removeOrientation } from './pillow_exif.ts';
 import { type Transpose, rotateBicubicExpand, transposePixels } from './pillow_geometry.ts';
-import { resizeLanczos, resizeNearest } from './pillow_resize.ts';
+import { type ResizeBox, resizeLanczos, resizeNearest } from './pillow_resize.ts';
 
 export type Resampling = 'NEAREST' | 'LANCZOS';
 
@@ -249,18 +249,40 @@ export class Image {
     return this.derive(cropPixels(raster, x0, y0, x1, y1));
   }
 
-  /** Image.resize() without box or reducing_gap. LANCZOS needs 8-bit bands. */
-  resize(width: number, height: number, resample: Resampling): Image {
-    if (this.width === width && this.height === height) return this.copy();
+  /** Image.resize() without reducing_gap. LANCZOS needs 8-bit bands; NEAREST has no box. */
+  resize(width: number, height: number, resample: Resampling, box?: ResizeBox): Image {
+    const isWhole = !box || (box[0] === 0 && box[1] === 0 && box[2] === this.width && box[3] === this.height);
+    if (this.width === width && this.height === height && isWhole) return this.copy();
     const filter = this.mode === '1' || this.mode === 'P' ? 'NEAREST' : resample;
     if (filter !== 'NEAREST' && (this.mode === 'LA' || this.mode === 'RGBA')) {
       return this.convert(this.mode === 'LA' ? 'La' : 'RGBa')
-        .resize(width, height, filter)
+        .resize(width, height, filter, box)
         .convert(this.mode);
     }
     const raster = this.load();
     if (width < 1 || height < 1) throw new ValueError('height and width must be > 0');
-    return this.derive((filter === 'NEAREST' ? resizeNearest : resizeLanczos)(raster, width, height));
+    if (filter === 'NEAREST') {
+      if (!isWhole) throw new TypeError('NEAREST with a box is not supported');
+      return this.derive(resizeNearest(raster, width, height));
+    }
+    return this.derive(resizeLanczos(raster, width, height, box));
+  }
+
+  /**
+   * Image.thumbnail((width, height), LANCZOS), as a new image. For an image of four times the size or more, Pillow
+   * first averages blocks of pixels (`reducing_gap`). That is not copied, so such pixels can differ slightly.
+   */
+  thumbnail(width: number, height: number): Image {
+    if (width >= this.width && height >= this.height) return this.copy();
+    const aspect = this.width / this.height;
+    const nearest = (value: number, difference: (n: number) => number): number => {
+      const [low, high] = [Math.floor(value), Math.ceil(value)];
+      return Math.max(1, difference(high) < difference(low) ? high : low);
+    };
+    let [x, y] = [width, height];
+    if (width / height >= aspect) x = nearest(height * aspect, (n) => Math.abs(aspect - n / height));
+    else y = nearest(width / aspect, (n) => (n === 0 ? 0 : Math.abs(aspect - width / n)));
+    return this.resize(x, y, 'LANCZOS');
   }
 
   transpose(method: Transpose): Image {
