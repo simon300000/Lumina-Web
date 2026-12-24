@@ -1,0 +1,11 @@
+{
+ "generator": "gen_relief_wire_routes.py",
+ "source": "tools/oracle/gen_relief_wire_routes.py: original routes of e31d78c8 under TestClient",
+ "license": "AGPL-3.0-only (generated)",
+ "files": {
+  "cases.json": {
+   "bytes": 95042,
+   "sha256": "c53511efa2d25eae216c628da11b6a3c8cc0eb0a49ca84dbfbda105f0d33e632"
+  }
+ }
+}

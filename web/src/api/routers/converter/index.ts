@@ -1,11 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/__init__.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/__init__.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
-// Sub-routers in the original order. Only the ported ones are included so far; replace and
-// similar_recipes are added by their ports, in this order:
-// preview, generate, gradient_groups, puzzle, replace, similar_recipes, cleanup, color_card, model_surface,
-// export_materials.
+// Large-format and batch are separate files here; upstream has them in generate.py.
 import { APIRouter } from "../../../engine/router";
 import { router as cleanupRouter } from "./cleanup";
 import { router as batchRouter } from "./batch";
@@ -17,6 +14,7 @@ import { router as largeFormatRouter } from "./large_format";
 import { router as puzzleRouter } from "./puzzle";
 import { router as modelSurfaceRouter } from "./model_surface";
 import { router as previewRouter } from "./preview";
+import { router as reliefRouter } from "./relief";
 import { router as replaceRouter } from "./replace";
 import { router as similarRecipesRouter } from "./similar_recipes";
 
@@ -33,4 +31,5 @@ router.include(colorCardRouter);
 router.include(modelSurfaceRouter);
 router.include(exportMaterialsRouter);
 router.include(replaceRouter);
+router.include(reliefRouter);
 router.include(similarRecipesRouter);

@@ -9,7 +9,7 @@
 // - The preview cache memory profile log, bind_session_id and the pickle cache path are not used. Colour-card
 //   previews have no artifact cache, so they are not available here.
 // - A preview with a workshop form is refused (see generation_params.ts).
-import { CoreError, CoreValidationError } from "../../../core/errors";
+import { CloisonneBudgetError, CoreError, CoreValidationError, InvalidWireMapError } from "../../../core/errors";
 import * as heightmapLoader from "../../../core/heightmap_loader";
 import { FileNotFoundError } from "../../../engine/errors";
 import { mean } from "../../../lib/np_reduce";
@@ -32,10 +32,10 @@ import { BrokenProcessPool } from "../../../engine/compute_client";
 import {
   EOFError, KeyError, NotImplementedError, OSError, ParseError, PyTypeError, RuntimeError, ValueError,
 } from "../../../engine/errors";
-import { HTTPException, withCause } from "../../../engine/http";
+import { HTTPException, HttpResponse, withCause } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
-import { fileExists, getEngineId, readFile, readFileBytes, removeFile } from "../../../engine/storage";
+import { fileExists, getEngineId, readFile, readFileBytes, removeFile, writeFile } from "../../../engine/storage";
 import { LUTManager, type SourceSelection } from "../../../utils/lut_manager";
 import { loadNpy } from "../../../lib/npy";
 import { initImageCodec, openImageAsync } from "../../../lib/pillow_open";
@@ -61,7 +61,7 @@ import {
   VectorPreviewRendererRequest, VectorPreviewRendererResponse,
 } from "../../schemas/converter";
 import { LutSourceSelection } from "../../schemas/lut";
-import { AutoDetectColorsResponse, CropResponse, PreviewResponse } from "../../schemas/responses";
+import { AutoDetectColorsResponse, CropResponse, PreviewResponse, WireMapUploadResponse } from "../../schemas/responses";
 import { type SessionStore, sessionAssetLock } from "../../session_store";
 import { getLogger } from "../../structured_logging";
 import { scheduleVisibleRegionCachePrewarm, visibleRegionInput } from "../../visible_region_cache";
@@ -77,6 +77,7 @@ import {
 import { rejectWorkshopForm } from "./generation_params";
 import { resolveSurfacePreviewConfig } from "./model_surface";
 import { ConverterSourceValidationError, validateConverterSource } from "./source_validation";
+import { retireWireMap, swapWireMap } from "./wire_map_assets";
 
 export const router = new APIRouter();
 const log = getLogger("api.routers.converter.preview");
@@ -1638,3 +1639,91 @@ router.post("/upload-heightmap", {
   };
 });
 
+const WIRE_MAP_MAX_BYTES = 64 * 1024 * 1024;
+/** `FORMATS` of core/cloisonne_wire_map, and SVG. */
+const WIRE_MAP_SUFFIXES = new Set([".png", ".jpg", ".jpeg", ".webp", ".bmp", ".svg"]);
+
+/** The size, or only the proportions, of the artwork of a session. */
+async function wireMapTargetSize(session: Record<string, any>): Promise<[number, number]> {
+  if ((session.preview_cache ?? null) !== null) {
+    const [cache] = requirePreviewCacheForLayerImages(session);
+    if (cache.target_w && cache.target_h) return [cache.target_w, cache.target_h];
+    const rgb = (await requirePreviewCacheForHeightmap(session)).matched_rgb as NdArray | null | undefined;
+    if (rgb) return [rgb.shape[1]!, rgb.shape[0]!];
+  }
+  const path = session.image_path as string | null | undefined;
+  if (path && await fileExists(path)) {
+    if (path.toLowerCase().endsWith(".svg")) {
+      const ratio = await parseSvgAspectRatio(path);
+      if (ratio) return [1, ratio];
+    } else {
+      await initImageCodec();
+      return (await openImageAsync(await readFileBytes(path))).size;
+    }
+  }
+  throw previewSessionExpired("请先预览主图。 / Preview the artwork before uploading a wire map.");
+}
+
+/** The extension of an uploaded wire map. The name must be a plain file name of an accepted type. */
+function wireMapSuffix({ name, type }: File): string {
+  const dot = name.lastIndexOf(".");
+  // pathlib: neither ".svg" nor "map." has an extension.
+  let suffix = dot > 0 && dot < name.length - 1 ? name.slice(dot).toLowerCase() : "";
+  if (!suffix && type === "image/svg+xml") suffix = ".svg";
+  if (!name || name === "." || /[/\\\0]/.test(name) || !WIRE_MAP_SUFFIXES.has(suffix)) {
+    throw toHttpException(new InvalidWireMapError(), "upload_wire_map");
+  }
+  return suffix;
+}
+
+router.post("/upload-cloisonne-wire-map", {
+  form: { wire_map: t.file(), session_id: t.str() }, response: WireMapUploadResponse,
+}, async ({ form, request }) => {
+  const { wire_map: upload, session_id: sessionId } = form;
+  const [targetW, targetH] = await wireMapTargetSize(requireSession(sessionStore, sessionId));
+  const suffix = wireMapSuffix(upload);
+  let ownedPath: string | null = null;
+  try {
+    if (upload.size > WIRE_MAP_MAX_BYTES) throw new CloisonneBudgetError("Reduce the wire map file to 64 MiB or less.");
+    const path = await writeFile(upload, suffix);
+    ownedPath = path;
+    const { png, size } = await workerPool.submit(
+      "converter.wire_map_thumbnail", { path, suffix }, { signal: request.signal },
+    );
+    const kind = suffix === ".svg" ? "svg" as const : "raster" as const;
+    const url = await sessionAssetLock(sessionId).run(async () => {
+      const thumbnailId = await fileRegistry.registerBytes(sessionId, png, "wire_map_thumb.png");
+      const thumbnailUrl = `/api/files/${thumbnailId}`;
+      let retired;
+      try {
+        retired = swapWireMap(sessionStore, sessionId, {
+          cloisonne_wire_map_path: path, cloisonne_wire_map_kind: kind, cloisonne_wire_map_size: size,
+          cloisonne_wire_map_filename: upload.name, cloisonne_wire_map_thumbnail_url: thumbnailUrl,
+        });
+      } catch (error) {
+        await fileRegistry.cleanupFile(thumbnailId);
+        throw error;
+      }
+      ownedPath = null;
+      await retireWireMap(sessionStore, fileRegistry, sessionId, retired);
+      return thumbnailUrl;
+    });
+    const warnings = heightmapLoader.checkAspectRatio(size[0], size[1], targetW, targetH, { maxDeviation: 0.05 })
+      ? ["掐丝图与主图比例相差超过 5%，生成时会拉伸对齐。 / " +
+        "Aspect ratios differ by more than 5%. The wire map will stretch to fit the artwork."] : [];
+    return { thumbnail_url: url, original_size: size, kind, warnings };
+  } catch (error) {
+    if (error instanceof CoreError) throw toHttpException(error, "upload_wire_map");
+    throw error;
+  } finally {
+    if (ownedPath !== null) await removeFile(ownedPath);
+  }
+});
+
+router.delete("/cloisonne-wire-map/{session_id}", {}, async ({ path: { session_id: sessionId } }) => {
+  await sessionAssetLock(sessionId).run(async () => {
+    requireSession(sessionStore, sessionId);
+    await retireWireMap(sessionStore, fileRegistry, sessionId, swapWireMap(sessionStore, sessionId, {}));
+  });
+  return new HttpResponse(null, { status: 204 });
+});

@@ -71,6 +71,11 @@ export const TASKS = {
   "converter.visible_regions": async () => (await import("../api/visible_region_cache")).buildVisibleRegionsWorker,
   "converter.svg_requires_raster": async () =>
     (await import("../api/workers/preview_inputs")).workerSvgRequiresRaster,
+  "converter.wire_map_thumbnail": async () => (await import("../api/workers/wire_map_worker")).workerWireMapThumbnail,
+  "converter.relief_wall_layers": async () =>
+    (await import("../api/workers/relief_preview_worker")).workerReliefWallLayers,
+  "converter.outline_preview": async () =>
+    (await import("../api/workers/relief_preview_worker")).workerOutlinePreview,
   "converter.keychain_anchor": async () => (await import("../api/workers/keychain")).workerKeychainAnchor,
   "vector.material": async () => (await import("../core/vector_material_meshing")).buildMaterialMesh,
   "raster.material_mesh": async () => (await import("../core/pipeline/s07_mesh_generation")).buildMaterialMesh,
