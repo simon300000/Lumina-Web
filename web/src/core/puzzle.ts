@@ -1332,8 +1332,8 @@ function minNeckPixels(config: PuzzleLayoutConfig): number {
 
 export const HIGH_FIDELITY_PIXELS_PER_MM = 10.0;
 
-/** The size in mm of one pixel in the mesh of a puzzle piece (`puzzle_piece_pixel_scale` @ e31d78c8). */
-export function puzzlePiecePixelScale(modelingMode: unknown = "high-fidelity", materialSource: unknown = null): number {
-  if (modelingMode === "pixel" && materialSource !== "material_archive") return PrinterConfig.NOZZLE_WIDTH;
-  return 1.0 / HIGH_FIDELITY_PIXELS_PER_MM;
+/** The physical mm/px spacing used when meshing a puzzle piece. */
+export function puzzlePiecePixelScale(modelingMode = "high-fidelity", materialSource: string | null = null): number {
+  return modelingMode === "pixel" && materialSource !== "material_archive"
+    ? PrinterConfig.NOZZLE_WIDTH : 1.0 / HIGH_FIDELITY_PIXELS_PER_MM;
 }

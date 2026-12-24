@@ -404,7 +404,7 @@ async function normalizePuzzlePieceTargetWidth(
     throw error;
   }
   const { HIGH_FIDELITY_PIXELS_PER_MM, puzzlePiecePixelScale } = await import("../../core/puzzle");
-  const pixelScale = puzzlePiecePixelScale(params.modeling_mode, params.material_source);
+  const pixelScale = puzzlePiecePixelScale(params.modeling_mode, params.material_source as string | null);
   const value = Number(targetWidthMm);
   let truncated: number;
   let normalizedWidthMm: number;
