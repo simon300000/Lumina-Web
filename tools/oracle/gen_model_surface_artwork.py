@@ -144,6 +144,10 @@ def write_inputs() -> None:
   <rect x="13" y="13" width="5" height="4" fill="#d02020"/>
 </svg>
 """,
+        "crossing.svg": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <path d="M2 2L18 18L18 2L2 18Z" fill="#2060c0"/>
+  <path d="M4 1L16 1L6 8L10 0L14 8Z" fill="#c02040" fill-rule="nonzero"/>
+</svg>""",
         "gap.svg": """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
   <rect width="20" height="20" fill="#0080ff"/>
   <path d="M2 6H18" fill="none" stroke="#ffffff" stroke-width="2"/>
@@ -225,6 +229,7 @@ ARTWORK_CASES = [
     ("svg_utf16_legacy", "utf16.svg", "square", {}, None),
     ("svg_clip_rot30", "clip.svg", "square", {"rotation_deg": 30.0}, None),
     ("svg_translucent_inset", "translucent.svg", "rect", {"mode": I, "inset_mm": 0.5}, None),
+    ("svg_crossing", "crossing.svg", "square_hole", {"rotation_deg": 12.0, "offset_x_mm": 1.5}, None),
     ("svg_no_overlap", "basic.svg", "square", {"offset_x_mm": 100.0}, None),
     ("svg_invalid", "invalid.svg", "square", {}, None),
     ("svg_scale_zero", "basic.svg", "square", {"scale": 0.0}, None),

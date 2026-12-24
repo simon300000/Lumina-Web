@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // The artwork of a model-surface preview is rendered by a pool task, so svg-core does not reserve its memory in
 // the engine Worker, and the pool runs the task again when a compute Worker cannot reserve it (WebKit).
+// The mesh analysis is a pool task too.
 import { readFileSync } from "node:fs";
 import { afterEach, beforeAll, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
@@ -104,6 +105,25 @@ test("a second failed reservation is a memory error, not an invalid configuratio
   const runs = usePool(2);
   await expect(resolveConfig()).rejects.toBeInstanceOf(MemoryError);
   expect(runs).toHaveLength(2);
+});
+
+test("the mesh analysis runs in the pool and its errors keep their public answer", async () => {
+  const runs = usePool(0);
+  const upload = (content: Uint8Array) => handleRequest({
+    method: "POST", path: "/api/convert/model-surface/upload", query: new URLSearchParams(), headers: new Headers(),
+    body: { kind: "form", entries: [["model", new File([content.slice()], "cube.stl")]] },
+    signal: new AbortController().signal,
+  });
+  const uploaded = await upload(model);
+  expect(uploaded.status, String(uploaded.body)).toBe(200);
+  const { model_file_id } = JSON.parse(uploaded.body as string);
+  const { selection: face } = await post("/api/convert/model-surface/select", {
+    kind: "text", text: JSON.stringify({ model_file_id, hit: { face_index: 3 } }),
+  }, "application/json");
+  expect(face).toMatchObject({ face_indices: [0, 3], seed_mode: "face", seed_face_index: 3 });
+  expect(runs).toEqual(["converter.model_surface_candidates", "converter.model_surface_face"]);
+  const empty = await upload(new Uint8Array(84));
+  expect([empty.status, JSON.parse(empty.body as string).detail.error]).toEqual([422, "model_surface_empty_geometry"]);
 });
 
 test("errors of the artwork keep their public answer", async () => {

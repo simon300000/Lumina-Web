@@ -4,8 +4,8 @@
  "license": "AGPL-3.0-only",
  "files": {
   "artwork.json": {
-   "bytes": 44778,
-   "sha256": "1436145d701303c53d92389b2ac4f088996785cf5cf3c0ecae4a66f99d573f56"
+   "bytes": 45909,
+   "sha256": "c9129012a8cffe3505619c729f6c58aa50bc7fb627938389be7868c246a60fb2"
   },
   "artwork_pixels.npz": {
    "bytes": 105054,
@@ -18,6 +18,10 @@
   "inputs/clip.svg": {
    "bytes": 374,
    "sha256": "b83b9769755c58b1a7261392597a515c94e79e850bcac8f329d302578f2f6e71"
+  },
+  "inputs/crossing.svg": {
+   "bytes": 192,
+   "sha256": "8cd70490e67eb935fcbcd138215316e2a394ed6d71f04b67cb23c3dec6b1b834"
   },
   "inputs/faint.png": {
    "bytes": 108,
