@@ -1,6 +1,6 @@
 """Shows which Pillow plugins the original vectorizer worker uses to open its files.
 
-_transcode_for_native_loader() opens files by path, and only files that start like TIFF or WebP. This runs
+_transcode_for_native_loader() opens files by path, and only files that start like TIFF, WebP or JPEG. This runs
 in real children of the original worker pool, one new child for each task, as on macOS. Like api_server.py,
 this main module only imports the standard library at the top: each child imports it again. It does not
 cover Windows and Linux, where a child runs up to 20 tasks and later tasks can find more plugins.
@@ -15,6 +15,13 @@ from __future__ import annotations
 import sys
 
 
+def opened_with_pillow(path: str, w) -> bool:
+    """The condition before Image.open() in _transcode_for_native_loader() of upstream e31d78c8."""
+    with open(path, "rb") as f:
+        head = f.read(12)
+    return (head[:4] == b"RIFF" and head[8:12] == b"WEBP") or head[:4] in w._TIFF_SIGNATURES or head[:2] == b"\xff\xd8"
+
+
 def report(paths: list[str]) -> dict:
     from PIL import Image
 
@@ -24,7 +31,7 @@ def report(paths: list[str]) -> dict:
     out = {"start": start, "with_worker_module": {"plugins": list(Image.ID), "pillow_heif": "pillow_heif" in sys.modules},
            "files": []}
     for path in paths:
-        if not w._is_native_unreadable(path):
+        if not opened_with_pillow(path, w):
             out["files"].append("not opened")
             continue
         with Image.open(path) as img:
@@ -60,7 +67,7 @@ def main() -> None:
         pool = WorkerPoolManager(max_workers=1)
         pool.start()
         try:
-            for kind in ("TIFF", "WEBP", "PNG"):
+            for kind in ("TIFF", "WEBP", "JPEG", "PNG"):
                 content = data(kind)
                 result["inputs"][kind] = base64.b64encode(content).decode()
                 for suffix in (".tif", ".tiff", ".webp", ".png", ".jpg", ".jpeg", ".jfif", ".bmp", ".gif", ".tmp"):

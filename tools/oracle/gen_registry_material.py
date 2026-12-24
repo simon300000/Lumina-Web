@@ -41,14 +41,15 @@ from types import SimpleNamespace
 from typing import Any, Callable
 
 import httpx
+from pydantic import ValidationError
 
 deterministic()
 warnings.simplefilter("ignore")
 
 from api.app import create_app
-from core import material_lut_synthesis, public_catalog, registry_catalog_cache, resource_sources
+from core import material_lut_synthesis, public_catalog, registry_catalog_cache, resource_contribution, resource_sources
 from core.single_stage import (
-    material_files, material_library, material_package, material_registry_client, material_runs, material_sync,
+    material_files, material_library, material_package, material_registry_client, material_runs, material_sync, measurement,
 )
 
 OUT = FIXTURES / "registry_material"
@@ -93,6 +94,8 @@ def outcome(function: Callable[[], Any]) -> tuple[Any, dict[str, Any], BaseExcep
     try:
         result = function()
     except Exception as exc:  # noqa: BLE001 - every error is part of the reference
+        if isinstance(exc, ValidationError):  # The Web version has its own texts for these.
+            return None, {"error": "ValueError", "message": "<pydantic>"}, exc
         return None, {"error": type(exc).__name__, "message": relative(str(exc))}, exc
     return result, {"result": result}, None
 
@@ -124,7 +127,7 @@ def file_hash(path: Path) -> str | None:
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
 
 
-def load_key(directory_name: str, *, materials_dir: str) -> list[Any]:
+def load_key(directory_name: str, *, materials_dir: str, **_: Any) -> list[Any]:
     directory = Path(materials_dir) / directory_name
     return [directory_name, {
         path.relative_to(directory).as_posix(): file_hash(path)
@@ -185,10 +188,11 @@ def encode(data: bytes) -> Any:
 
 
 def library_files() -> dict[str, Any]:
+    """All files except caches and the store of Workshop measurements, which the Web version does not have."""
     return {
         "materials/" + path.relative_to(ROOT).as_posix(): encode(path.read_bytes())
         for path in sorted(ROOT.rglob("*"))
-        if path.is_file() and path.name != "refresh.lock" and "catalogs" not in path.relative_to(ROOT).parts
+        if path.is_file() and path.name != "refresh.lock" and not {"catalogs", "measurements"} & set(path.relative_to(ROOT).parts)
     }
 
 
@@ -601,6 +605,40 @@ bad_material("odd_values", material(
 bad_material("no_count", material("PLA-CF", verification_count="x", verification_runs=[{}, {}, {}], brand=3))
 bad_material("infinite_count", "{\"stage_a_params_file\": null, \"verification_count\": 1e999}")
 bad_material("text_rgb", material(material_summary={"estimated_rgb": ["1", "x", 3]}))
+bad_material("no_material_id", material(material_id=None))
+bad_material("empty_material_id", material(material_id=""))
+bad_material("own_ids", material(material_id="mine", revision_id="r.1"))
+bad_material("bad_revision_id", material(revision_id="a b"))
+bad_material("contributors", material(
+    contributor_name=" Anonymous ", display={"title": "T", "contributor": "匿名", "author": " 张三 "}))
+bad_material("contributor", material(contributor_name=" 李四 ", display={"contributor": "张三"}))
+
+
+def backing(side: str, **extra: Any) -> dict[str, Any]:
+    return {"id": f"b_{side}", "revision": "1", "side": side, "thickness_mm": 3, "reflectance_ratio": [0.5, 0.25, 1],
+            "optics": {"unit": "reflectance_ratio", "channel_kind": "rgb", "geometry": "45/0",
+                       "centres_nm": [450, 550.5, 650], "response_curve_ref": "/home/x/curve.csv", "slot": 1},
+            "device_path": "/home/x", **extra}
+
+
+SIDES = {"white": backing("white"), "black": backing("black")}
+REF = {side: {"id": f"b_{side}", "revision": "1"} for side in SIDES}
+bad_material("backing_ref", material(backing_ref=REF))
+bad_material("backing_ref_null", material(backing_ref=None))
+bad_material("backing_ref_text", material(backing_ref="x"))
+bad_material("backing", material(backing_ref=REF, backing_snapshot=SIDES))
+bad_material("backing_no_ref", material(backing_snapshot=SIDES))
+bad_material("backing_null", material(backing_snapshot=None))
+bad_material("backing_other_ref", material(
+    backing_ref={**REF, "black": {"id": "z", "revision": "1"}}, backing_snapshot=SIDES))
+bad_material("backing_swapped", material(backing_snapshot={"white": SIDES["black"], "black": SIDES["white"]}))
+bad_material("backing_channels", material(backing_snapshot={**SIDES, "black": backing(
+    "black", reflectance_ratio=[0.5], optics={**SIDES["black"]["optics"], "centres_nm": [450]})}))
+bad_material("backing_same_id", material(backing_snapshot={side: backing(side, id="same") for side in SIDES}))
+bad_material("backing_thickness", material(backing_snapshot={**SIDES, "white": backing("white", thickness_mm=2)}))
+bad_package("id_with_space", material_id="a b")
+bad_package("id_with_scheme", revision_id="file:x")
+bad_package("id_too_long", material_id="x" * 129)
 
 for name, value in {
     "kind": {"kind": "x"}, "no_names": {"kind": "lumina_material_export"},
@@ -660,6 +698,9 @@ for name, text in {
         "revisions": {"mat_1": {"rev_1": {"installed_at": "t"}, "rev_0": 4, "中": {}}, "mat_b": []},
         "local_overrides": {"mat_1": {}},
     }),
+    "duplicate key": '{"installed": {}, "installed": {}}',
+    "duplicate nested key": '{"installed": {"a": {"revision_id": "1", "revision_id": "2"}}}',
+    "not a number": '{"installed": {}, "x": NaN}',
 }.items():
     case(f"index {name}", op("status"), op("list"), op("export", directory_names=[DIR]),
          op("rollback", material_id="mat_1", revision_id="rev_1"), op("import", archive="ok_rev2"),
@@ -743,6 +784,12 @@ case("save merge", op("save", **save_args()),
      op("save", **save_args(existing_directory_name="新 _料_")),
      op("save", **save_args("raw", existing_directory_name="新 _料_")),
      op("save", **save_args("raw", existing_directory_name="新 _料_", save_mode="override")), op("list"))
+case("save keeps other fields", op("save", **save_args(existing_directory_name=DIR)),
+     op("save", **save_args("raw", existing_directory_name=DIR, save_mode="override")), op("list"),
+     files=material_files_for(DIR, material(material_id="mine", backing_ref=REF, workshop={"a": 1.0}, notes=None)))
+case("export own IDs", op("export", directory_names=[DIR]), op("export", directory_names=["Other/PETG"]),
+     files={**material_files_for(DIR, material(material_id="mine", revision_id="r1", backing_ref=REF)),
+            **material_files_for("Other/PETG", material(material_id=None))})
 case("save to old archive", op("save", **save_args(existing_directory_name=DIR)),
      files=material_files_for(DIR, material(material_type=" PLA ", material_profile_id="profile_x")))
 for index, args in enumerate([
@@ -870,11 +917,23 @@ case("api invalid index", api("GET", "/status"), api("POST", "/rollback", json={
 for query in ["limit=0", "limit=501", "offset=-1", "q=" + "x" * 201, "refresh=maybe", "q=petg&limit=1&offset=0&refresh=1"]:
     case(f"api catalog {query[:40]}", serve([ONE, SECOND]), api("GET", f"/catalog?{query}"))
 
+case("index damaged stays", op("import", archive="ok"), op("save", **save_args()), serve([ONE], "ok"), op("refresh"),
+     api("POST", "/install", upload="ok", filename="a.zip"), api("POST", "/refresh"),
+     api("POST", "/install-from-registry", json=REQUEST),
+     api("POST", "/rollback", json={"material_id": "mat_1", "revision_id": "rev_1"}),
+     op("list"), op("status"), files={INDEX: "{", **FILES})
+
 # --- Small functions ---
 
 TEXTS = ["", " ", ".", "..", "a", "a/b", "a\\b", "/a", "a//b/", "a/./b", "a/../b", "  a  ", ". a .", "<>:\"/\\|?*\x01",
          "名/字", "\u3000全角\u3000", "\x1ca\x1f", "\ufeffa", "_SYNC/x", "x/_Solver_Cache", "_ſync", "C:/x", "a\x00b"]
 NAMES = ["PLA", "pla", "XPLA", "PLA2", "中PLA中", "PETG PLA", "PLA-CF", "ſPLA", "PLAı", "\u212aPETG", "éPLA", "PLA_x", "apetg"]
+
+
+LOCAL_PATHS = ["", "plain text", "/etc/x", "a /etc", "a/b", "~/x", "x ~/y", "file:x", "see file:///a", "C:\\x", "C:x", "c:/x",
+               "12:30", "a 12:30", "at C:/x", "\\\\server\\x", "x \\\\server\\x", "//server/x", "../a", "x ../a", "..\\a",
+               "https://example.com/a/b", "HTTP://x/y /etc", "https://x/y:/z", "(/a)", "x=/a", "[/a]", "x:/a", "'/a'", "a / b",
+               "a\u3000/b", "a\x85/b", "é:x", "\x1c/a", "x\n/a", "1/2", "a://b", "中:文"]
 
 
 def table(function: Callable[[Any], Any], values: list[Any]) -> list[Any]:
@@ -897,6 +956,25 @@ functions = {
         {"source": source, "channel": channel}
         for source in (None, "catalog", "registry_adopted", "package", "local", 5)
         for channel in (None, "", "manual", "local", "official", "Team", "a_b-1", "a\n", 5)]),
+    "local_path": table(measurement.contains_local_path, LOCAL_PATHS),
+    "public_calibration": table(resource_contribution._public_calibration, [
+        {"a_path": 1, "path": 2, "calibration_ref": 3, "paths": [1, 2.0, None, True], "note": "/tmp/x", "url": "https://a/b"},
+        {"warnings": ["ok", "C:\\x", 5, "see ../x"], "x": {"warnings": "~/x", "y": [{"b_path": 1, "c": "file:x"}]}},
+        *LOCAL_PATHS,
+    ]),
+    "backing_ref": table(lambda value: measurement.BackingRef.model_validate(value).model_dump(), [
+        REF, {**REF, "extra": 1}, None, [], {}, {"white": REF["white"]}, {**REF, "black": {"id": " ", "revision": "1"}},
+        {**REF, "black": {"id": "\ufeff", "revision": "\x1c"}}, {**REF, "black": {"id": 1, "revision": "1"}},
+    ]),
+    "backing_fields": table(lambda value: measurement.BackingSnapshot.model_validate(value).public_fields(), [
+        backing("white"), backing("black", thickness_mm=3.0), backing("red"), backing("white", thickness_mm=True),
+        backing("white", thickness_mm="3"), backing("white", reflectance_ratio=[]), backing("white", reflectance_ratio=[-1]),
+        backing("white", reflectance_ratio=[0.5]), backing("white", optics={}), backing("white", optics=None),
+        *(backing("white", optics={**SIDES["white"]["optics"], **changes}) for changes in (
+            {"centres_nm": None}, {"centres_nm": []}, {"response_curve_ref": "curve 1"}, {"illuminant": "D50", "observer": 2},
+            {"illuminant": "D50", "observer": "2"}, {"unit": "x"}, {"geometry": ""})),
+        None, "x",
+    ]),
     "channels": table(lambda value: material_registry_client._normalize_material_registry_channels(
         value, registry_url=BASE), [None, [], ["a", " a ", "b"], ["A"], [""], ["a\n"], ["a b"]]),
 }

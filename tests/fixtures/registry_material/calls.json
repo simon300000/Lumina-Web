@@ -55,8 +55,7 @@
   "message": "Material '瑞贝思/PLA 白' cannot be used by the material solver: parameters.channels[0].E must contain exactly 3 finite numbers. Re-fit Stage A or import a complete Lumina material export."
  },
  "validate_stage_a_solver_parameterscf5fb516d1e9df9c9ed51f6598cfe214caf2283b465f05b59893530c279d25fe": {
-  "error": "ValueError",
-  "message": "Material '瑞贝思/PLA 白' cannot be used by the material solver: parameters.channels[0].E must contain numbers in [0, 1]. Re-fit Stage A or import a complete Lumina material export."
+  "result": null
  },
  "validate_stage_a_solver_parameters39dac4eb7ddcd0ef8ef96ce119f4cb33947dff89ece5db287dc5fee4af1026cb": {
   "error": "ValueError",
@@ -984,11 +983,6 @@
     "layer_height_mm": 0.08
    },
    "source": {}
-  }
- },
- "filament_display1663c77a8403d0d7c58cf44268233f0e44a89db69560d102ed7e564538607306": {
-  "result": {
-   "title": "索引"
   }
  },
  "build_verification_runcd29e7b8cb7d3836fbe63b38ad68bc06a8fac445af7359e39375949c75caab45": {
@@ -4007,7 +4001,7 @@
  "measured_gradient_previewc0ded95c161898b681cd391862bb1531d2853d3b6e510e4e03ae4f243cd49545": {
   "result": {}
  },
- "load_existing_verification_runsc86b2286f94e4381e434eb8e7af32c3f6ca180498a01d2febf2cec0e64de8af7": {
+ "load_existing_verification_runs1afaea99061b42c1baa29e2653f4f3107cba7648392d74c4a58acbbc63baaca6": {
   "result": [
    {
     "captured_at": "2025-01-01T00:00:00+00:00",
@@ -4223,6 +4217,380 @@
  },
  "collect_run_image_sourcesce6fc1f4ade591c8f4a55954d2bc527fdf23c04af5a6c05d814ee5682262e2f1": {
   "result": []
+ },
+ "build_verification_rund9475f2e7ecebf9cfb3aa48e69940e668c4bf7152590ffa7409bc00a83c432b4": {
+  "result": {
+   "captured_at": "2026-01-02T03:04:07.678000+00:00",
+   "params": {
+    "E": [
+     0.1,
+     0.2,
+     0.3
+    ],
+    "k": [
+     1.0,
+     1.1,
+     1.2
+    ],
+    "white_C0": [
+     1.0,
+     0.98,
+     0.97
+    ],
+    "black_C0": [
+     0.05,
+     0.05,
+     0.06
+    ]
+   },
+   "fit_summary": {
+    "colors": [
+     "新料"
+    ],
+    "overall_validation": {
+     "mean_delta_e": 1.0,
+     "rmse_linear": 0.01
+    }
+   },
+   "material_summary": {
+    "estimated_rgb": [
+     1,
+     2,
+     3
+    ],
+    "estimated_k": [
+     1.0,
+     1.1,
+     1.2
+    ]
+   },
+   "source": {
+    "image_source": "raw",
+    "layer_height": 0.1,
+    "scale": 1.0
+   }
+  }
+ },
+ "compute_session_white_c0_reference0c35feb0192e2a83dd0b8af19312e20469b9f5d5b5a3f07df4a473acafcb1ca9": {
+  "result": null
+ },
+ "aggregate_stage_a_runsb7137c3f48109a1a22456f5d5bf6ad99c0aa30a696617bab6fdf66583ae900b7": {
+  "result": [
+   {
+    "meta": {
+     "material_name": "新料",
+     "scale": 1.0,
+     "big": 12345678901234567890,
+     "generated_at": "2026-01-02T03:04:07.678000+00:00",
+     "warnings": [],
+     "verification_count": 1,
+     "aggregation_method": "mean",
+     "selection": {
+      "selected_indices": [
+       0
+      ],
+      "excluded_runs": [],
+      "selection_strategy": "bias_filter_v1",
+      "run_scores": [
+       {
+        "index": 0,
+        "is_fresh": true,
+        "bias_flag_count": 1,
+        "bias_flags": [
+         "c0_white_avg_gt_0_95"
+        ],
+        "structural_flag_count": 1,
+        "structural_flags": [
+         "c0_white_avg_gt_0_95"
+        ],
+        "white_c0_avg": 0.9833333333333334,
+        "image_source": "raw",
+        "cross_val_rmse": null
+       }
+      ],
+      "fresh_index": 0
+     }
+    },
+    "parameters": {
+     "channels": [
+      {
+       "color_name": "PLA 白",
+       "E": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "k": [
+        1.0,
+        1.1,
+        1.2
+       ]
+      }
+     ],
+     "substrates": [
+      {
+       "substrate_id": "white",
+       "C0": [
+        1.0,
+        0.98,
+        0.97
+       ]
+      },
+      {
+       "substrate_id": "black",
+       "C0": [
+        0.05,
+        0.05,
+        0.06
+       ]
+      }
+     ]
+    },
+    "fitted_substrates": {
+     "white": {
+      "C0": [
+       1.0,
+       0.98,
+       0.97
+      ]
+     },
+     "black": {
+      "C0": [
+       0.05,
+       0.05,
+       0.06
+      ]
+     }
+    },
+    "validation": {
+     "overall": {
+      "mean_delta_e": 1.0,
+      "rmse_linear": 0.01,
+      "best_run_mean_delta_e": 1.0,
+      "verification_count": 1,
+      "aggregation_method": "mean",
+      "selected_run_count": 1,
+      "selection_strategy": "bias_filter_v1"
+     }
+    }
+   },
+   {
+    "colors": [
+     "PLA 白"
+    ],
+    "overall_validation": {
+     "mean_delta_e": 1.0,
+     "rmse_linear": 0.01,
+     "best_run_mean_delta_e": 1.0,
+     "verification_count": 1,
+     "aggregation_method": "mean",
+     "selected_run_count": 1,
+     "selection_strategy": "bias_filter_v1"
+    },
+    "warnings": []
+   },
+   {
+    "estimated_rgb": [
+     89,
+     124,
+     149
+    ],
+    "estimated_k": [
+     1.0,
+     1.1,
+     1.2
+    ],
+    "white_zero_rgb": [
+     255,
+     253,
+     252
+    ],
+    "black_zero_rgb": [
+     63,
+     63,
+     69
+    ],
+    "verification_count": 1,
+    "aggregation_method": "mean",
+    "selected_run_count": 1
+   }
+  ]
+ },
+ "collect_run_image_sourcesa12b36fcbb0bf5bdb41fc37e0e2a425b25082d5a0db7ddc81979e1e58a43efcd": {
+  "result": [
+   "raw"
+  ]
+ },
+ "validate_stage_a_solver_parameters95f5ce047335da543a02607c5f4191e1c50a051a0ed269a964e7c42edfec474b": {
+  "result": null
+ },
+ "load_material_params4aa62c15a2ff3a31b43e3d6be76719f463846454cf7c32bfd0bdf68179c10d15": {
+  "result": null
+ },
+ "load_existing_verification_runs931dd14c8da80cc822bd90bee104deb48807d08197574f1b6b5fd30cb45538f5": {
+  "result": [
+   {
+    "captured_at": "2026-01-02T03:04:07.678000+00:00",
+    "params": {
+     "E": [
+      0.1,
+      0.2,
+      0.3
+     ],
+     "k": [
+      1.0,
+      1.1,
+      1.2
+     ],
+     "white_C0": [
+      1.0,
+      0.98,
+      0.97
+     ],
+     "black_C0": [
+      0.05,
+      0.05,
+      0.06
+     ]
+    },
+    "fit_summary": {
+     "colors": [
+      "新料"
+     ],
+     "overall_validation": {
+      "mean_delta_e": 1.0,
+      "rmse_linear": 0.01
+     }
+    },
+    "material_summary": {
+     "estimated_rgb": [
+      1,
+      2,
+      3
+     ],
+     "estimated_k": [
+      1.0,
+      1.1,
+      1.2
+     ]
+    },
+    "source": {
+     "image_source": "raw",
+     "layer_height": 0.1,
+     "scale": 1.0
+    }
+   }
+  ]
+ },
+ "summarize_verification_runsa12b36fcbb0bf5bdb41fc37e0e2a425b25082d5a0db7ddc81979e1e58a43efcd": {
+  "result": [
+   {
+    "verification_index": 1,
+    "captured_at": "2026-01-02T03:04:07.678000+00:00",
+    "mean_delta_e": 1.0,
+    "rmse_linear": 0.01,
+    "estimated_rgb": [
+     1,
+     2,
+     3
+    ],
+    "estimated_k": [
+     1.0,
+     1.1,
+     1.2
+    ],
+    "e_values": [
+     0.1,
+     0.2,
+     0.3
+    ],
+    "k_values": [
+     1.0,
+     1.1,
+     1.2
+    ],
+    "white_c0_values": [
+     1.0,
+     0.98,
+     0.97
+    ],
+    "black_c0_values": [
+     0.05,
+     0.05,
+     0.06
+    ],
+    "white_detected_orientation": null,
+    "black_detected_orientation": null
+   }
+  ]
+ },
+ "filament_display7ad53d6b306213a36201332fb5b46b85c6ddcb43ed316907a31d3d25fe45a587": {
+  "result": {
+   "brand": "瑞贝思",
+   "material_name": "PLA 白"
+  }
+ },
+ "measured_gradient_preview7ad53d6b306213a36201332fb5b46b85c6ddcb43ed316907a31d3d25fe45a587": {
+  "result": {}
+ },
+ "filament_displayb07d24255eeadd58d9429d9fe04ad2879cd724abdb9f345ab531835e58cf7495": {
+  "result": {
+   "brand": "瑞贝思",
+   "material_name": "PLA 白"
+  }
+ },
+ "filament_display7d217a2dfb2c60cbb5ba7b9faa581689f828fff210b9a8c7c795d3e2ca1a594e": {
+  "result": {
+   "brand": "瑞贝思",
+   "material_name": "PLA 白"
+  }
+ },
+ "load_existing_verification_runsc86b2286f94e4381e434eb8e7af32c3f6ca180498a01d2febf2cec0e64de8af7": {
+  "result": [
+   {
+    "captured_at": "2025-01-01T00:00:00+00:00",
+    "params": {
+     "E": [
+      0.1,
+      0.2,
+      0.3
+     ],
+     "k": [
+      1.0,
+      1.1,
+      1.2
+     ],
+     "white_C0": [
+      1.0,
+      0.98,
+      0.97
+     ],
+     "black_C0": [
+      0.05,
+      0.05,
+      0.06
+     ]
+    },
+    "fit_summary": {
+     "colors": [
+      "PLA 白"
+     ],
+     "overall_validation": {
+      "mean_delta_e": 1.0,
+      "rmse_linear": 0.0125
+     }
+    },
+    "material_summary": {
+     "estimated_rgb": [
+      240,
+      241.0,
+      "242"
+     ],
+     "layer_height_mm": 0.08
+    },
+    "source": {}
+   }
+  ]
  },
  "build_verification_runcbb2098192317c32b11514ea4369a70a91cff465216d055a7e9a7e583e6ff0f2": {
   "error": "ValueError",
@@ -5197,6 +5565,121 @@
  "filament_display2e1bf8934ae2ca2e456c82d0fba52682bcee13ce3f39d1a8104ace275f629915": {
   "result": {
    "title": "T"
+  }
+ },
+ "filament_display873d0ce9a899eb4f5ef2e85dcee95ba8c868731de5730026fe5298ce835fb016": {
+  "result": {
+   "brand": null,
+   "material_name": "新 <料>."
+  }
+ },
+ "validate_stage_a_solver_parameters118a6bdfca0e90418661b41388918106701d99675197d8b046de712f78a4f4db": {
+  "result": null
+ },
+ "load_material_paramsb4640dbfe8e26825b599f338f2a97d9fcf9c1697e27ab5086057682606a7d9ad": {
+  "result": null
+ },
+ "load_existing_verification_runs9c47687e36a4690d512948f41a24919b75f292393632a721215f369b85a91355": {
+  "result": [
+   {
+    "captured_at": "2026-01-02T03:04:07.678000+00:00",
+    "params": {
+     "E": [
+      0.1,
+      0.2,
+      0.3
+     ],
+     "k": [
+      1.0,
+      1.1,
+      1.2
+     ],
+     "white_C0": [
+      1.0,
+      0.98,
+      0.97
+     ],
+     "black_C0": [
+      0.05,
+      0.05,
+      0.06
+     ]
+    },
+    "fit_summary": {
+     "colors": [
+      "新料"
+     ],
+     "overall_validation": {
+      "mean_delta_e": 1.0,
+      "rmse_linear": 0.01
+     }
+    },
+    "material_summary": {
+     "estimated_rgb": [
+      1,
+      2,
+      3
+     ],
+     "estimated_k": [
+      1.0,
+      1.1,
+      1.2
+     ]
+    },
+    "source": {
+     "image_source": "jpeg",
+     "layer_height": 0.1,
+     "scale": 1.0
+    }
+   }
+  ]
+ },
+ "measured_gradient_preview873d0ce9a899eb4f5ef2e85dcee95ba8c868731de5730026fe5298ce835fb016": {
+  "result": {}
+ },
+ "build_verification_runa895abf839e25aa0dd4cb059e2a859ba674344b35c4dfa9254e9e5a561953878": {
+  "result": {
+   "captured_at": "2025-01-01T00:00:00+00:00",
+   "params": {
+    "E": [
+     0.1,
+     0.2,
+     0.3
+    ],
+    "k": [
+     1.0,
+     1.1,
+     1.2
+    ],
+    "white_C0": [
+     1.0,
+     0.98,
+     0.97
+    ],
+    "black_C0": [
+     0.05,
+     0.05,
+     0.06
+    ]
+   },
+   "fit_summary": {
+    "colors": [
+     "PLA 白"
+    ],
+    "overall_validation": {
+     "mean_delta_e": 1.0,
+     "rmse_linear": 0.0125
+    }
+   },
+   "material_summary": {
+    "estimated_rgb": [
+     240,
+     241.0,
+     "242"
+    ],
+    "layer_height_mm": 0.08
+   },
+   "source": {}
   }
  }
 }

@@ -46,6 +46,8 @@ function toFloat(value: unknown): number | null {
 
 /** Quantize the backing on the active print grid, with ties to even. */
 export function backingLayers(thicknessMm: number, pitch: number): number {
+  // round() of a Python float
+  if (Number.isNaN(thicknessMm / pitch)) throw new ValueError("cannot convert float NaN to integer");
   const floorLayers =
     thicknessMm >= MIN_BACKING_THICKNESS_MM - 1e-9 ? Math.ceil(MIN_BACKING_THICKNESS_MM / pitch - 1e-9) : 1;
   return Math.max(floorLayers, pyRoundInt(thicknessMm / pitch));

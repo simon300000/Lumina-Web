@@ -74,6 +74,21 @@ test("opens again offline with saved data and cached static files", async ({ pag
   }
 });
 
+test("trim=true removes the transparent margins of a machine image", async ({ page, site }) => {
+  await openApp(page, site);
+  const sizeOf = (url: string) => page.evaluate((src) => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve([image.naturalWidth, image.naturalHeight]);
+    image.onerror = reject;
+    image.src = src;
+  }), url);
+  const image = "/api/system/machine-registry/assets/build_plates/bed_cool.png";
+  // tests/fixtures/image-too-large/cases.json
+  expect(await sizeOf(`${image}?trim=true`)).toEqual([308 - 13, 208 - 18]);
+  expect(await sizeOf(image)).not.toEqual([308 - 13, 208 - 18]);
+  expect(await api(page, "GET", "/api/system/machine-registry/assets/none.png?trim=true")).toMatchObject({ status: 404 });
+});
+
 test("unknown API, data and image paths never return the page", async ({ page, site }) => {
   await openApp(page, site);
   expect(await api(page, "GET", "/api/unknown")).toMatchObject({ status: 501 });

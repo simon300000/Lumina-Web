@@ -15,6 +15,7 @@ import {
 } from "../engine/protocol";
 import { holdFile, runningEngineIds } from "../engine/storage";
 import type { AppManifest } from "./manifest";
+import { trimmedImage } from "./trim";
 
 const scope = self as unknown as ServiceWorkerGlobalScope;
 const manifest: AppManifest | null = __APP_MANIFEST__;
@@ -246,9 +247,11 @@ async function api(event: FetchEvent, url: URL): Promise<Response> {
   }
   if (path.startsWith("/api/system/machine-registry/assets/")) {
     if (request.method !== "GET") return errorResponse(405, "Method Not Allowed", { Allow: "GET" });
-    if (manifest && Object.hasOwn(manifest.files, path)) return site(event, url);
-    if (!manifest) return fetch(request);
-    return errorResponse(404, "Machine registry asset not found");
+    const file = manifest && Object.hasOwn(manifest.files, path) ? manifest.files[path] : null;
+    if (manifest && !file) return errorResponse(404, "Machine registry asset not found");
+    const response = await (file ? site(event, url) : fetch(request));
+    // FastAPI's `bool`, as far as the app uses it.
+    return url.searchParams.get("trim") === "true" ? trimmedImage(response, file?.integrity ?? path) : response;
   }
   return askEngine(event, url);
 }

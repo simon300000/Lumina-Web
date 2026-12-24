@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/material_sync.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/material_sync.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // An uploaded archive stays a `File`, so upstream's temporary copy is not needed.
@@ -16,6 +16,7 @@ import {
 import { isValueOrTypeError } from "../../core/single_stage/material_files";
 import { resourceContributionPort } from "../../core/single_stage/material_ports";
 import { configuredMaterialCatalogScope } from "../../core/single_stage/material_registry_client";
+import { resolveSyncDisplay } from "../../core/single_stage/material_sync";
 import { type Dict, get, isDict, pyStrip, strOr, toPlainJson } from "../../core/single_stage/python_support";
 import { CoreError } from "../../core/errors";
 import { materialRegistryUrl } from "../../core/public_resources";
@@ -25,7 +26,7 @@ import { FileNotFoundError, OSError, RuntimeError, ValueError } from "../../engi
 import { HTTPException } from "../../engine/http";
 import { APIRouter } from "../../engine/router";
 import * as t from "../../engine/schema";
-import { toHttpException } from "../errors";
+import { internalProcessingError, resourceError, toHttpException } from "../errors";
 import {
   MaterialRegistryCatalogResponse,
   MaterialSyncInstallResponse,
@@ -61,6 +62,17 @@ function raiseMaterialSyncError(
   fields: Record<string, unknown> = {},
 ): never {
   const exc = error as Error;
+  const mapped = resourceError(error, "material_sync") ??
+    (error instanceof OSError && !(error instanceof FileNotFoundError) ? internalProcessingError("material_sync") : null);
+  if (mapped !== null) {
+    statusCode = mapped.status_code;
+    detail = mapped.detail;
+  } else if ((statusCode === 502 || statusCode === 504) && typeof detail === "string") {
+    const code = isValueOrTypeError(error) || error instanceof FileNotFoundError ? "material_registry_package_invalid"
+      : error instanceof RegistryCatalogNotFoundError ? "material_registry_catalog_missing"
+        : "material_registry_unavailable";
+    detail = { code, message: detail, recoverable: true };
+  }
   log.warning("Material sync request failed", {
     event,
     status_code: statusCode,
@@ -270,7 +282,7 @@ router.post("/install-from-registry", {
       packageSha256: strOr(get(entry, "package_sha256")),
       materialId: body.material_id,
       revisionId: body.revision_id,
-      display: get(entry, "display"),
+      display: resolveSyncDisplay(get(entry, "display"), get(entry, "calibration_provenance")),
       channel: get(entry, "channel") as string | null,
     });
   } catch (error) {

@@ -337,7 +337,7 @@
       1600,
       1600
      ],
-     "sha256": "3d8ece53e484b118a7388c4fe5d748a899debf2108d3a39de319e3cd2b763287"
+     "sha256": "9f5bb37fae3f5ff91aee588226eb36d1a02b753628d97b77dde918e47a31bfb6"
     },
     "voxel_z_edges": null,
     "backing_metadata": {
@@ -360,7 +360,7 @@
        1600,
        1600
       ],
-      "sha256": "e491637e75a5e2c7f16a7b8547c9bdb21e6a1dfeeb9be342be0f063637f2679e"
+      "sha256": "a27c97d20793ae7b78508ffddd9f5364482edb963ec964e127b9121bc6b685ff"
      },
      "is_relief": true,
      "max_height_mm": 2.0
@@ -383,34 +383,34 @@
        "vertices": {
         "dtype": "float64",
         "shape": [
-         67287,
+         67166,
          3
         ],
-        "sha256": "97f4cc4e4cbcc5f04f60abb53d01b12448546fa903cda598e19a6b9beee79f0d"
+        "sha256": "d6f40ce2647c59210c56431e5d0275bf8e4de1a85736c2052deab17af6b2e74e"
        },
        "faces": {
         "dtype": "int64",
         "shape": [
-         130774,
+         130972,
          3
         ],
-        "sha256": "5e11cbf7811713d5f82987994466653ba0ec9fa636d63fe162d205e6609ae965"
+        "sha256": "e9bff648e15284b07169c3e0ba6a9d0a34a03ff07063d3c4206b9cdd411afe45"
        },
        "metadata": {
         "layered_mesh_stats": {
-         "source_voxel_count": 21290693,
+         "source_voxel_count": 20807005,
          "component_count": 1494,
-         "exposed_unit_face_count": 8193452,
+         "exposed_unit_face_count": 8191720,
          "merged_patch_count": 45131,
          "component_chunk_count": 221,
          "peak_component_patch_count": 32739,
-         "vertex_count": 67287,
-         "face_count": 130774,
-         "lattice_float32_bytes": 2376732,
-         "materialized_bytes": 4753464,
-         "source_contact_edge_pair_count": 32688,
-         "source_contact_point_pair_count": 61856,
-         "source_contact_normalized_edge_count": 3220
+         "vertex_count": 67166,
+         "face_count": 130972,
+         "lattice_float32_bytes": 2377656,
+         "materialized_bytes": 4755312,
+         "source_contact_edge_pair_count": 32653,
+         "source_contact_point_pair_count": 61764,
+         "source_contact_normalized_edge_count": 3250
         },
         "integer_topology_scale": 2,
         "raster_surface_stats": {
@@ -428,7 +428,7 @@
          1494,
          4
         ],
-        "sha256": "382c87072bc6145e51ad9eec24d7ca64182c81bc8df05ec618ff5da1446d32cb"
+        "sha256": "e25d5c2545e87477cbc3541843752b409eb461a467a49aeeef689ca0209d37ca"
        },
        "conditional": true
       },
@@ -448,7 +448,7 @@
          53462,
          3
         ],
-        "sha256": "baca43b2ff6b08663be4f1a5044e44d7d3f0f9b8c5520e83309bfa4e70419d9b"
+        "sha256": "6698f59b52b19575a1223b20347475eb04eda8a240535c96c9e8eb0128aafd87"
        },
        "faces": {
         "dtype": "int64",
@@ -456,7 +456,7 @@
          88328,
          3
         ],
-        "sha256": "5ebfaf69685fad4df0db2b4fe7bfec1c81519b532c795ccbca5860538f239658"
+        "sha256": "19c562e0b62cc17763a7ee4c6677ee179569fa0dc0eb1db80fa797a1e63285ea"
        },
        "metadata": {
         "layered_mesh_stats": {
@@ -470,8 +470,8 @@
          "face_count": 88328,
          "lattice_float32_bytes": 1701480,
          "materialized_bytes": 3402960,
-         "source_contact_edge_pair_count": 61991,
-         "source_contact_point_pair_count": 115785,
+         "source_contact_edge_pair_count": 61995,
+         "source_contact_point_pair_count": 115684,
          "source_contact_normalized_edge_count": 0
         },
         "integer_topology_scale": 2,
@@ -490,7 +490,7 @@
          4649,
          4
         ],
-        "sha256": "1d0526cdfb0de0c1d82122d1e0ab58b5535e5701e23460d38bd2a0f37d334013"
+        "sha256": "f3ab98b8959a0abadd119a0b3d17446323b979698d1d9996c60006e244199a5f"
        },
        "conditional": true
       },
@@ -510,7 +510,7 @@
          52638,
          3
         ],
-        "sha256": "5e4da63bbfd1c41733bd694dc55f5158a31c2e4208ee62ab4a7f8e69e9114ea5"
+        "sha256": "479615c90b9de39df60788cd2b488f8e6ae565dbf68b0f9a7fd3cf4bdbb601b4"
        },
        "faces": {
         "dtype": "int64",
@@ -518,7 +518,7 @@
          86644,
          3
         ],
-        "sha256": "8ac11b3a77a4beec298730ed3ed537bfaa57b196b685b7f1b069890ce32cc25a"
+        "sha256": "6d80dbfa343470c29e250b3d5eacfff18420cdfd7e8aa90b1f4a217fd5b47786"
        },
        "metadata": {
         "layered_mesh_stats": {
@@ -532,8 +532,8 @@
          "face_count": 86644,
          "lattice_float32_bytes": 1671384,
          "materialized_bytes": 3342768,
-         "source_contact_edge_pair_count": 62008,
-         "source_contact_point_pair_count": 115796,
+         "source_contact_edge_pair_count": 62010,
+         "source_contact_point_pair_count": 115686,
          "source_contact_normalized_edge_count": 0
         },
         "integer_topology_scale": 2,
@@ -552,7 +552,7 @@
          4658,
          4
         ],
-        "sha256": "cf25b6175de0f871ef7321d6b1dc0aad02472334d8fea1b1b9e02c71b9262e9f"
+        "sha256": "2f6403d8649df6c8d66b288ac2c02118a2b93e561a74177c5784bd00cda52d1e"
        },
        "conditional": true
       },
@@ -572,7 +572,7 @@
          53944,
          3
         ],
-        "sha256": "b192071ba5800bd398925dae10c651facdbd00816e2aada3ae4b4b422dbd0bda"
+        "sha256": "26db1006739f8b5463fbaf6b5bdfeb55c96cf1df84e43823547dae1a647de8bd"
        },
        "faces": {
         "dtype": "int64",
@@ -580,7 +580,7 @@
          89176,
          3
         ],
-        "sha256": "e2aaf089b94704fa3580bf4b15f4573039fd060582870597dc8e47e9ea9cfefa"
+        "sha256": "088fb883260adf025a7cc000c629d0565f7be0ce9d97817e32ab9a06a4f69068"
        },
        "metadata": {
         "layered_mesh_stats": {
@@ -594,8 +594,8 @@
          "face_count": 89176,
          "lattice_float32_bytes": 1717440,
          "materialized_bytes": 3434880,
-         "source_contact_edge_pair_count": 62020,
-         "source_contact_point_pair_count": 115792,
+         "source_contact_edge_pair_count": 62021,
+         "source_contact_point_pair_count": 115687,
          "source_contact_normalized_edge_count": 0
         },
         "integer_topology_scale": 2,
@@ -614,7 +614,7 @@
          4678,
          4
         ],
-        "sha256": "2f180df40b5c7ff970d1b15d5db9eb792048f0c318e00c5dac6e79dcda6e27d7"
+        "sha256": "bb4a6b2b61c2c6db1aff3b688c5f14fcdf56f874f4b26de3143853c265fd17a4"
        },
        "conditional": true
       },

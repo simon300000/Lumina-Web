@@ -52,7 +52,8 @@ describe("loop info", () => {
       maskSolid: image(reference.masks[c.mask]),
       materialMatrix: array(reference.materials[c.material]),
       targetW: 80, targetH: 60, pixelScale: c.scale,
-      backingMask: c.backing ? image(reference.backing) : null,
+      envelope: c.envelope ? image(reference.envelopes[c.envelope]) : null,
+      framed: c.framed,
       angleDeg: options.angle_deg, offsetX: options.offset_x, offsetY: options.offset_y,
       positionPreset: options.position_preset,
     });

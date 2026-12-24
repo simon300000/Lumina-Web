@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s07_mesh_generation.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s07_mesh_generation.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -15,18 +15,21 @@ import {
   OSError, PyTypeError, RuntimeError, type SerializedError, ValueError, deserializeError, serializeError,
 } from "../../engine/errors.ts";
 import { type TaskContext, transferResult } from "../../engine/tasks.ts";
-import { Scene, Trimesh } from "../../lib/trimesh.ts";
-import { type Matrix4, applyTransform } from "../../lib/trimesh_ops.ts";
+import { Scene, type Trimesh } from "../../lib/trimesh.ts";
 import type { NumberArray } from "../../lib/types.ts";
 import type { ReserveMemory } from "../../lib/reserve.ts";
 import type { Geometry } from "../../wasm/geos.ts";
 import { MeshArrays, type NdArray, type SurfaceMesh } from "../layered_meshing.ts";
-import { copyMeshExportPartRanges, setMeshExportPartRanges } from "../mesh_export_parts.ts";
 import {
-  type BaseMesher, HighFidelityMesher, type MesherConfig, type ModelingMode, getMesher,
+  type BaseMesher, type MesherConfig, type ModelingMode, getMesher,
 } from "../mesh_generators.ts";
+import { outlineWidths } from "../outline_geometry.ts";
 import { resolveLayerHeightMm } from "../print_layers.ts";
+import { type FrameContext, type RasterFrame, prepareRasterFrame } from "../raster_frame.ts";
+import { diagonalMatrix, meshBytes, toTrimesh, transformMesh } from "./mesh_transforms.ts";
 import { loadPieceBoundary } from "./piece_boundary.ts";
+
+export { diagonalMatrix, meshBytes, toTrimesh, transformMesh };
 
 const log = getLogger("core.pipeline.s07_mesh_generation");
 
@@ -50,6 +53,11 @@ export interface MeshContext {
   material_layer_height_mm?: unknown;
   piece_boundary_geometry_path?: string | null;
   disable_material_dilation?: boolean;
+  /** The outline, as of outlineWidths(). With one, the keys of FrameContext are also read. */
+  enable_outline?: boolean;
+  outline_width?: number;
+  enable_inner_outline?: boolean | null;
+  inner_outline_width?: number;
   _bench_enabled?: boolean;
   // Results
   scene?: Scene;
@@ -57,7 +65,9 @@ export interface MeshContext {
   /** Row-major 4x4 matrix from pixels and layers to mm. */
   transform?: Float64Array;
   mesher?: BaseMesher;
-  /** To send it to another Worker, use `encodeGeometries()`. */
+  /** The footprint of the outline, when there is one. Its masks are not registered. */
+  raster_frame?: RasterFrame;
+  /** Read when there is no path. To send it to another Worker, use `encodeGeometries()`. */
   boundary_geometry?: Geometry | null;
   _hifi_timings?: Record<string, unknown>;
 }
@@ -241,48 +251,6 @@ function shareArray<T extends NumberArray>(data: T, arrays: MeshArrays): T {
   return shared;
 }
 
-/** Rows of four values. */
-function* rowsOfFour(values: Float64Array): Generator<Float64Array> {
-  for (let at = 0; at < values.length; at += 4) yield values.subarray(at, at + 4);
-}
-
-/**
- * The `Trimesh` of a mesh from the builder, with its export parts. It uses the arrays of `surface` (and its
- * metadata) without copying them. The array of ranges is not needed afterwards.
- */
-export function toTrimesh(surface: SurfaceMesh): Trimesh {
-  const mesh = new Trimesh(surface.vertices, surface.faces, surface.metadata);
-  if (surface.exportPartRanges.length > 0) {
-    setMeshExportPartRanges(mesh, rowsOfFour(surface.exportPartRanges), {
-      onlyWhenCombinedUnsafe: surface.exportPartsOnlyWhenUnsafe,
-    });
-  }
-  return mesh;
-}
-
-/** The registered bytes of a mesh in a scene: its vertices and faces. */
-export const meshBytes = (mesh: Trimesh): number => mesh.vertices.byteLength + mesh.faces.byteLength;
-
-/** The 4x4 matrix with this diagonal and translation. */
-export const diagonalMatrix = (
-  [sx, sy, sz]: readonly number[], [tx, ty, tz]: readonly number[] = [0, 0, 0],
-): Matrix4 => [sx, 0, 0, tx, 0, sy, 0, ty, 0, 0, sz, tz, 0, 0, 0, 1];
-
-/**
- * `mesh.apply_transform(matrix)`. The shared function returns a new mesh, so its export parts and face
- * colours are copied, as they stay on the mesh in upstream. A new mesh is registered and the old one is
- * released; both are reported to `reserve`, which the caller of the old mesh must not do again.
- */
-export function transformMesh(mesh: Trimesh, matrix: Matrix4, reserve?: ReserveMemory): Trimesh {
-  const result = applyTransform(mesh, matrix);
-  if (result === mesh) return mesh;
-  copyMeshExportPartRanges(mesh, result);
-  result.visual.copyFrom(mesh.visual);
-  reserve?.(meshBytes(result));
-  reserve?.(-meshBytes(mesh));
-  return result;
-}
-
 /**
  * Generate multi-material 3D meshes, with optional parallel execution, and add them to the context.
  *
@@ -296,7 +264,8 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
   const { full_matrix: volume, slot_names: slotNames, pixel_scale: pixelScale } = ctx;
   const layerHeightMm = resolveLayerHeightMm(ctx);
   const disableMaterialDilation = ctx.disable_material_dilation ?? true;
-  const boundaryGeometry = await loadPieceBoundary(ctx.piece_boundary_geometry_path);
+  const boundaryGeometry = ctx.piece_boundary_geometry_path
+    ? await loadPieceBoundary(ctx.piece_boundary_geometry_path) : ctx.boundary_geometry ?? null;
   const start = performance.now();
   const arrays = new MeshArrays(reserve);
   let mesher: BaseMesher;
@@ -304,11 +273,15 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
     mesher = options.mesher ?? getMesher(ctx.modeling_mode, disableMaterialDilation, boundaryGeometry, {
       boundaryShape: boundaryGeometry === null ? null : [volume.shape[1], volume.shape[2]], allocations: arrays,
     });
+    ctx.boundary_geometry = boundaryGeometry;
+    if (outlineWidths(ctx).some(Boolean)) {
+      ctx.raster_frame = await prepareRasterFrame(ctx as MeshContext & FrameContext, mesher.boundaryMask);
+    }
   } catch (error) {
     arrays.releaseAll();
     throw error;
   }
-  const boundaryMask = mesher instanceof HighFidelityMesher ? mesher.boundaryMask : null;
+  const { boundaryMask } = mesher;
   const transform = new Float64Array(16);
   transform.set([pixelScale, 0, 0, 0, 0, pixelScale, 0, 0, 0, 0, layerHeightMm, 0, 0, 0, 0, 1]);
   log.debug(`Transform: XY=${pixelScale}mm/px, Z=${layerHeightMm}mm/layer`, {
@@ -438,7 +411,6 @@ export async function run(ctx: MeshContext, options: RunOptions = {}): Promise<M
   ctx.valid_slot_names = validSlotNames;
   ctx.transform = transform;
   ctx.mesher = mesher;
-  ctx.boundary_geometry = boundaryGeometry;
   ctx.disable_material_dilation = disableMaterialDilation;
   return ctx;
 }

@@ -24,10 +24,13 @@ function port<T extends object>(module: string): [get: () => T, set: (implementa
 
 /** `core/material_lut_synthesis.py`. Invalid data throws `ValueError`, missing files `FileNotFoundError`. */
 export interface MaterialLutSynthesisPort {
-  /** `load_material_params(directory_name, materials_dir=…)`, reading from a directory of `tree`. */
+  /**
+   * `load_material_params(directory_name, materials_dir=…, sync_by_directory=…)`, reading from a directory of
+   * `tree`. Without `syncByDirectory`, it reads the sync index again for each material.
+   */
   loadMaterialParams(
     directoryName: string,
-    options: { tree: MaterialTree; materialsDir: string },
+    options: { tree: MaterialTree; materialsDir: string; syncByDirectory?: ReadonlyMap<string, Dict> },
   ): Promise<unknown>;
   /** `validate_stage_a_solver_parameters(stage_a, material_label=…)` */
   validateStageASolverParameters(stageA: unknown, options: { materialLabel: string }): unknown;

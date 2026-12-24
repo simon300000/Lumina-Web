@@ -1,13 +1,14 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Reference data for core/model_surface/{loader,validation,selection,footprint,serialization}.py
-from upstream at ec3df716 (trimesh 5.2.2, shapely 2.2.0, manifold3d 3.5.5).
+"""Reference data for core/model_surface/{loader,cleanup,validation,selection,footprint,serialization}.py
+from upstream at e31d78c8 (trimesh 5.2.2, shapely 2.2.0, manifold3d 3.5.5).
 
 Run: tools/oracle/run.sh python tools/oracle/gen_model_surface.py
 Writes tests/fixtures/model_surface/core/:
 - models/: synthetic STL (binary, ASCII) and OBJ files, written here from generated solids;
 - core.json: loader summaries, selections, candidates (with footprints), validation and export
   preparation results, serialization cases and errors;
-- core.npz: the loaded vertices, faces and face normals of every model.
+- core.npz: the loaded vertices, faces, face normals and face map of every model, and the points and pairs
+  of cKDTree.query_pairs.
 
 Solids from booleans are summarised for level N: volume, watertight, is_volume, bounds, face
 components, cavities (face components with negative volume) and the Manifold genus.
@@ -22,6 +23,7 @@ import struct
 import manifold3d as m3d
 import numpy as np
 import trimesh
+from scipy.spatial import cKDTree
 
 from oracle_common import DATA, FIXTURES, deterministic, save_json, save_npz, write_manifest
 
@@ -30,7 +32,8 @@ OUT = FIXTURES / "model_surface" / "core"
 MODELS = OUT / "models"
 WORK = DATA / "tmp" / "model_surface_core"
 
-from core.model_surface.footprint import build_surface_footprint  # noqa: E402
+from core.model_surface.cleanup import analyze_closed_shells  # noqa: E402
+from core.model_surface.footprint import build_surface_footprint, grouped_surface_candidate  # noqa: E402
 from core.model_surface.loader import load_model_surface_mesh  # noqa: E402
 from core.model_surface.selection import (  # noqa: E402
     face_index_from_surface_candidate_id,
@@ -250,6 +253,90 @@ def degenerate_seam():
     return v, faces
 
 
+def cracked_box(offset, *, spread=False):
+    """A box whose top has its own corners, moved by `offset`; with `spread`, every top face has."""
+    v, f = box((0.0, 0.0, 0.0), (20.0, 14.0, 6.0))
+    top = f[2:4]
+    if not spread:
+        moved = v[4:] + np.array([offset, 0.0, 0.0])
+        faces = f.copy()
+        faces[2:4] += 4
+        return np.vstack([v, moved]), faces
+    vertices, faces = [*v], [*f[:2]]
+    for number, face in enumerate(top):
+        base = len(vertices)
+        shift = np.array([[offset, 0, 0], [0, -offset, 0]])[number]
+        vertices += [p + shift for p in v[face]]
+        faces.append(np.array([base, base + 1, base + 2]))
+    return np.array(vertices), np.vstack([faces, f[4:]])
+
+
+def open_sheets(gap):
+    """Two opposite squares closer than the weld tolerance: welding would make a flat closed shell."""
+    a = np.array([[0, 0, 0], [10, 0, 0], [10, 10, 0], [0, 10, 0]], dtype=np.float64)
+    v = np.vstack([a, a + [0, 0, gap]])
+    return v, np.array([[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7]], dtype=np.int64)
+
+
+def with_degenerate_faces():
+    v, f = box((0.0, 0.0, 0.0), (12.0, 9.0, 5.0))
+    v = np.vstack([v, [[6.0, 4.5, 5.0]]])
+    return v, np.vstack([[[0, 0, 1]], f[:3], [[8, 8, 8]], f[3:9], [[1, 2, 2]], f[9:]]).astype(np.int64)
+
+
+def joined(*parts):
+    vertices, faces, offset = [], [], 0
+    for v, f in parts:
+        vertices.append(v)
+        faces.append(f + offset)
+        offset += len(v)
+    return np.vstack(vertices), np.vstack(faces)
+
+
+def flipped(vertices, faces, which):
+    faces = faces.copy()
+    faces[which] = faces[which][:, ::-1]
+    return vertices, faces
+
+
+def wavy_plate(count, amplitude, size=30.0):
+    """A closed plate with a curved top."""
+    grid = np.linspace(0.0, size, count)
+    xx, yy = np.meshgrid(grid, grid, indexing="ij")
+    top = np.stack([xx, yy, 5.0 + amplitude * np.sin(xx * 0.31) * np.cos(yy * 0.23)], axis=-1).reshape(-1, 3)
+    bottom = np.stack([xx, yy, np.zeros_like(xx)], axis=-1).reshape(-1, 3)
+    n = count * count
+    at = lambda i, j: i * count + j  # noqa: E731
+    faces = []
+    for i in range(count - 1):
+        for j in range(count - 1):
+            a, b, c, d = at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)
+            faces += [[a, b, c], [a, c, d], [a + n, c + n, b + n], [a + n, d + n, c + n]]
+    last = count - 1
+    ring = [at(i, 0) for i in range(last)] + [at(last, j) for j in range(last)]
+    ring += [at(i, last) for i in range(last, 0, -1)] + [at(0, j) for j in range(last, 0, -1)]
+    for a, b in zip(ring, ring[1:] + ring[:1]):
+        faces += [[a + n, b + n, b], [a + n, b, a]]
+    return np.vstack([top, bottom]), np.array(faces, dtype=np.int64)
+
+
+def plate_with_small_hole():
+    outer = np.array([[0.0, 0.0], [20.0, 0.0], [20.0, 12.0], [0.0, 12.0]])
+    hole = np.array([[10.0, 6.0], [10.0, 6.07], [10.07, 6.07], [10.07, 6.0]])
+    return from_manifold(m3d.CrossSection([outer, hole], m3d.FillRule.EvenOdd).extrude(3.0))
+
+
+def syntax_obj():
+    v, f = box((0.0, 0.0, 0.0), (8.0, 7.0, 6.0))
+    lines = ["\ufeff# comment \u00e9", "o part", "s off"]
+    lines += [f"v\t{float(p[0])!r}  {float(p[1])!r} {float(p[2])!r} 0.5 0.5 0.5 # colour" for p in v[:7]]
+    lines += ["v 0.0 \\", "7.0 6.0", "vn 0 0 1", "vt 0 0", "f 1 2", "x"]
+    lines += [f"f {a + 1}/1 {b + 1}//1 {c + 1}/1/1" for a, b, c in f[:6]]
+    lines += ["g second", "usemtl other"]
+    lines += [" f " + " ".join(str(int(i) - 8) for i in face) for face in f[6:]]
+    return "\r\n".join(lines)
+
+
 # ---------------------------------------------------------------------------------------------
 # Metrics for level N
 
@@ -327,6 +414,49 @@ def write_models():
     files["mixed_polygons.obj"] = mixed_polygon_obj().encode()
     files["degenerate_seam.obj"] = obj_text(*degenerate_seam()).encode()
     files["cube_upper.STL"] = files["cube_binary.stl"]
+
+    # Cases of the cleanup, the shell analysis and the tolerant selection (e31d78c8)
+    cube = box((0.0, 0.0, 0.0), (20.0, 20.0, 20.0))
+    inner = box((5.0, 5.0, 5.0), (15.0, 15.0, 15.0))
+    core = box((8.0, 8.0, 8.0), (12.0, 12.0, 12.0))
+    far = box((40.0, 0.0, 0.0), (52.0, 12.0, 7.0))
+    reverse = lambda part: (part[0], part[1][:, ::-1])  # noqa: E731
+    files["crack.obj"] = obj_text(*cracked_box(5e-5)).encode()
+    files["crack_spread.obj"] = obj_text(*cracked_box(4e-5, spread=True)).encode()
+    files["crack_wide.obj"] = obj_text(*cracked_box(3e-4)).encode()
+    files["sheets.obj"] = obj_text(*open_sheets(5e-5)).encode()
+    files["degenerate_faces.obj"] = obj_text(*with_degenerate_faces()).encode()
+    files["flipped_faces.obj"] = obj_text(*flipped(*cube, [1, 4, 9])).encode()
+    files["flipped_first.obj"] = obj_text(*flipped(*joined(cube, far), [0, 1, 2, 3, 4, 14, 15])).encode()
+    files["cavity_outward.obj"] = obj_text(*joined(cube, inner)).encode()
+    files["nested_three.obj"] = obj_text(*joined(core, reverse(inner), cube)).encode()
+    files["nested_flipped.obj"] = obj_text(*joined(reverse(core), inner, reverse(cube))).encode()
+    files["touching.obj"] = obj_text(*joined(cube, box((20.0, 2.0, 3.0), (30.0, 12.0, 13.0)))).encode()
+    files["edge_contact.stl"] = stl_binary(*joined(cube, box((20.0, 20.0, 0.0), (30.0, 30.0, 20.0))))
+    files["overlap_flush.obj"] = obj_text(*joined(cube, box((12.0, 4.0, 6.0), (34.0, 13.0, 20.0)), far)).encode()
+    files["overlap_hollow.obj"] = obj_text(*joined(
+        box((60.0, 0.0, 0.0), (72.0, 12.0, 9.0)), box((66.0, 6.0, 3.0), (80.0, 18.0, 14.0)),
+        cube, reverse(inner))).encode()
+    files["overlap_cross.obj"] = obj_text(*joined(
+        box((0.0, 10.0, 0.0), (40.0, 18.0, 6.0)), box((14.0, 0.0, 0.0), (23.0, 30.0, 11.0)))).encode()
+    files["overlap_bad_cavity.obj"] = obj_text(*joined(
+        cube, box((12.0, 4.0, 6.0), (34.0, 13.0, 18.0)), reverse(core))).encode()
+    files["overlap_flipped.obj"] = obj_text(*flipped(*joined(
+        cube, box((12.0, 4.0, 6.0), (34.0, 13.0, 18.0))), [3])).encode()
+    files["duplicate_shell.obj"] = obj_text(*joined(cube, cube)).encode()
+    files["small_hole.stl"] = stl_binary(*plate_with_small_hole())
+    files["wavy_small.obj"] = obj_text(*wavy_plate(12, 0.3)).encode()
+    files["wavy_large.obj"] = obj_text(*wavy_plate(13, 2.5)).encode()
+    sphere = m3d.Manifold.sphere(14.0, 20).translate((1.0, 2.0, 3.0))
+    files["sphere.obj"] = obj_text(*from_manifold(sphere)).encode()
+    files["syntax.obj"] = syntax_obj().encode()
+    files["latin1.obj"] = b"# caf\xe9\n" + obj_text(*far).encode()
+    files["index_zero.obj"] = b"v 0 0 0\nv 1 0 0\nv 0 1 0\nf 0 1 2\n"
+    files["index_range.obj"] = b"v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 4\n"
+    files["bad_number.obj"] = b"v 0 0 zero\n"
+    files["bad_index.obj"] = b"v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 x/1\n"
+    files["no_faces.obj"] = b"v 0 0 0\n"
+    files["not_finite.stl"] = stl_binary(np.vstack([a_v[:-1], [[np.nan, 0, 0]]]), a_f)
     for name, data in files.items():
         (WORK / name).write_bytes(data)
         (MODELS / name).write_bytes(data)
@@ -339,6 +469,19 @@ def selection_dict(selection):
 
 def candidate_dict(candidate):
     return dataclasses.asdict(candidate)
+
+
+TOLERANCES = {
+    "strict": {"angle_tolerance_deg": 1.0, "plane_tolerance_mm": 0.05},
+    "wide": {"angle_tolerance_deg": 15.0, "plane_tolerance_mm": 1.0},
+    "clamped": {"angle_tolerance_deg": 90.0, "plane_tolerance_mm": 50.0},
+}
+
+
+def analysis_dict(mesh):
+    result = dataclasses.asdict(analyze_closed_shells(mesh))
+    result["components"] = [len(component) for component in result["components"]]
+    return result
 
 
 def run_model(name):
@@ -354,7 +497,9 @@ def run_model(name):
     arrays[f"{key}_faces"] = np.asarray(mesh.faces, dtype=np.int64)
     arrays[f"{key}_face_normals"] = np.asarray(mesh.face_normals, dtype=np.float64)
     arrays[f"{key}_area_faces"] = np.asarray(mesh.area_faces, dtype=np.float64)
+    arrays[f"{key}_face_map"] = np.asarray(loaded.original_to_cleaned_face_map, dtype=np.int64)
     case["load"] = {"value": loaded.summary.to_public_dict()}
+    case["shells"] = outcome(lambda: analysis_dict(mesh))
     face_count = len(mesh.faces)
     seeds = sorted({0, face_count // 3, face_count // 2, face_count - 1})
     case["select"] = {
@@ -363,7 +508,24 @@ def run_model(name):
     }
     case["select_tight"] = outcome(lambda: selection_dict(select_planar_component(
         mesh, seeds[-1], angle_tolerance_deg=0.0, plane_tolerance_mm=0.0)))
-    case["candidates"] = outcome(lambda: [candidate_dict(c) for c in list_planar_surface_candidates(mesh)])
+    case["select_minimum"] = outcome(lambda: selection_dict(select_planar_component(mesh, 0, min_area_mm2=150.0)))
+    to_original = loaded.cleaned_to_original_face_map
+    listed = outcome(lambda: list_planar_surface_candidates(mesh, cleaned_to_original_face_map=to_original))
+    case["candidates"] = listed if "error" in listed else {"value": [candidate_dict(c) for c in listed["value"]]}
+    if any(c.union_group is not None for c in listed.get("value", ())):
+        case["grouped"] = [outcome(lambda c=c: candidate_dict(grouped_surface_candidate(c, listed["value"])))
+                           for c in listed["value"]]
+    if name in {"wavy_small.obj", "wavy_large.obj", "sphere.obj", "cylinder.stl"}:
+        case["tolerances"] = {
+            label: {
+                "options": options,
+                "select": {str(seed): outcome(lambda: selection_dict(select_planar_component(mesh, seed, **options)))
+                           for seed in seeds},
+                "candidates": outcome(lambda: [
+                    {"id": c.id, "face_indices": c.face_indices, "normal": c.normal,
+                     "plane_origin": c.plane_origin, "area_mm2": c.area_mm2, "hole_count": c.footprint.hole_count}
+                    for c in list_planar_surface_candidates(mesh, max_candidates=20, **options)]),
+            } for label, options in TOLERANCES.items()}
     case["candidates_small"] = outcome(lambda: [
         candidate_dict(c)
         for c in list_planar_surface_candidates(mesh, min_area_mm2=0.0, max_candidates=3)
@@ -438,6 +600,25 @@ def serialization_cases(footprints):
     return cases, placement_cases
 
 
+def pair_cases():
+    """cKDTree.query_pairs, as the cleanup calls it, with ties and nodes smaller than the radius."""
+    grid = np.stack(np.meshgrid(*[np.arange(6.0)] * 3, indexing="ij"), axis=-1).reshape(-1, 3)
+    clusters = np.repeat(rng.integers(0, 4, (12, 3)).astype(np.float64), 25, axis=0)
+    cases = {
+        "random": (rng.random((400, 3)), 0.12),
+        "grid": (grid[rng.permutation(len(grid))], 1.0),
+        "clusters": (clusters + rng.integers(0, 3, clusters.shape) * 2.0 ** -16, 1e-4),
+        "corners": (np.vstack([grid[:40] * 10, grid[:40] * 10 + [5e-5, 0, 0], grid[:40] * 10 + [0, 5e-5, 0]]), 1e-4),
+        "single": (np.array([[1.0, 2.0, 3.0]]), 1.0),
+    }
+    radii = {}
+    for name, (points, radius) in cases.items():
+        arrays[f"pairs_{name}_points"] = points
+        arrays[f"pairs_{name}"] = cKDTree(points).query_pairs(r=radius, output_type="ndarray").astype(np.int64)
+        radii[name] = radius
+    return radii
+
+
 def main():
     names = write_models()
     models = [run_model(name) for name in names]
@@ -473,10 +654,11 @@ def main():
         "retriangulate": {"input_vertices": degenerate_v.tolist(), "input_faces": degenerate_f.tolist(),
                           "metrics": retriangulate, "faces": retriangulate_faces},
         "candidate_ids": ids,
+        "pairs": pair_cases(),
         "surface_candidate_id": [surface_candidate_id(i) for i in (0, 7, 254)],
     })
     save_npz(OUT / "core.npz", **arrays)
-    write_manifest(OUT, source="generated by tools/oracle/gen_model_surface.py from upstream ec3df716",
+    write_manifest(OUT, source="generated by tools/oracle/gen_model_surface.py from upstream e31d78c8",
                    license="AGPL-3.0-only (generated test data)")
 
 

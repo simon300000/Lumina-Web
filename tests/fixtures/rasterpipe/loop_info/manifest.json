@@ -1,15 +1,15 @@
 {
  "generator": "gen_rasterpipe_loop_info.py",
- "source": "Upstream ec3df716 results for synthetic input (formulas and a fixed seed)",
+ "source": "Upstream e31d78c8 results for synthetic input (formulas and a fixed seed)",
  "license": "AGPL-3.0-only",
  "files": {
   "arrays.npz": {
-   "bytes": 371669,
-   "sha256": "12ac0f42791fe9e0125196f6b52623c4351bff969ecbd68ca8487fe5e6662d62"
+   "bytes": 372200,
+   "sha256": "bcc7bdcaa05cfb80eeae8bd0a245e0cc7300edd4ab9f2003f066588f59a68678"
   },
   "cases.json": {
-   "bytes": 34367,
-   "sha256": "1004b8e87361cfee5d590af543e9ccaa6f834e1413ac04f18ee661bf283e271b"
+   "bytes": 43644,
+   "sha256": "94e94ba7fd89558cdc6d9c7827a7a55c2fe13c1db7a8a74ee695c00a7230c288"
   }
  }
 }

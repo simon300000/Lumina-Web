@@ -1,0 +1,715 @@
+{
+ "cases": {
+  "warning": {
+   "size": [
+    10000,
+    9000
+   ],
+   "upload_to_ndarray": {
+    "error": "UploadedImageTooLargeError",
+    "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again.",
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   },
+   "ensure_png_tempfile": {
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   },
+   "decode_colorchecker_file": {
+    "error": "SourceImageTooLargeError",
+    "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again.",
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   },
+   "load_colorchecker_full_rgb": {
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   },
+   "prepare_browser_preview": {
+    "error": "UploadedImageTooLargeError",
+    "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again.",
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   }
+  },
+  "error": {
+   "size": [
+    20000,
+    10000
+   ],
+   "upload_to_ndarray": {
+    "error": "UploadedImageTooLargeError",
+    "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again.",
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   },
+   "ensure_png_tempfile": {
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   },
+   "decode_colorchecker_file": {
+    "error": "SourceImageTooLargeError",
+    "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again.",
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   },
+   "load_colorchecker_full_rgb": {
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   },
+   "prepare_browser_preview": {
+    "error": "UploadedImageTooLargeError",
+    "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again.",
+    "status": 413,
+    "detail": {
+     "error": "source_image_too_large",
+     "code": "source_image_too_large",
+     "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+    }
+   }
+  }
+ },
+ "trim": {
+  "build_plates/bed_cool.png": [
+   13,
+   18,
+   308,
+   208
+  ],
+  "build_plates/bed_cool_supertack.png": [
+   13,
+   18,
+   308,
+   208
+  ],
+  "build_plates/bed_engineering.png": [
+   13,
+   18,
+   308,
+   208
+  ],
+  "build_plates/bed_high_templ.png": [
+   13,
+   18,
+   308,
+   208
+  ],
+  "build_plates/bed_pei.png": [
+   13,
+   18,
+   308,
+   208
+  ],
+  "build_plates/bed_pei_cool.png": [
+   13,
+   18,
+   308,
+   208
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-1-max_cover.png": [
+   10,
+   11,
+   170,
+   169
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-1-plus_cover.png": [
+   10,
+   11,
+   170,
+   169
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-1_cover.png": [
+   27,
+   16,
+   163,
+   167
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-2-max_cover.png": [
+   138,
+   80,
+   862,
+   938
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-2-neo_cover.png": [
+   129,
+   82,
+   874,
+   965
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-2-plus_cover.png": [
+   126,
+   80,
+   874,
+   958
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-2-pro_cover.png": [
+   102,
+   72,
+   904,
+   988
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-2_cover.png": [
+   83,
+   79,
+   880,
+   921
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-3-max_cover.png": [
+   61,
+   3,
+   907,
+   997
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-3-v2_cover.png": [
+   61,
+   90,
+   939,
+   910
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-3_cover.png": [
+   158,
+   176,
+   847,
+   825
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-4_cover.png": [
+   49,
+   48,
+   954,
+   963
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-s1-max_cover.png": [
+   66,
+   19,
+   435,
+   479
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-s1_cover.png": [
+   146,
+   5,
+   854,
+   996
+  ],
+  "slicers/AnycubicSlicerNext/1.3.2605.22/assets/anycubic-kobra-x_cover.png": [
+   193,
+   3,
+   857,
+   995
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-a1-mini_cover.png": null,
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-a1-mini_thumbnail.png": [
+   16,
+   0,
+   226,
+   240
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-a1_cover.png": null,
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-a1_thumbnail.png": [
+   0,
+   0,
+   240,
+   238
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-a2l_cover.png": [
+   18,
+   6,
+   324,
+   337
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-a2l_thumbnail.png": [
+   18,
+   6,
+   324,
+   337
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-h2c_cover.png": [
+   53,
+   60,
+   288,
+   293
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-h2c_thumbnail.png": [
+   53,
+   60,
+   288,
+   293
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-h2d-pro_cover.png": [
+   34,
+   32,
+   145,
+   147
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-h2d-pro_thumbnail.png": [
+   4,
+   0,
+   240,
+   240
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-h2d_cover.png": null,
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-h2d_thumbnail.png": [
+   4,
+   0,
+   237,
+   240
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-h2s_cover.png": [
+   34,
+   32,
+   145,
+   147
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-h2s_thumbnail.png": [
+   4,
+   0,
+   236,
+   240
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-p1p_cover.png": null,
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-p1p_thumbnail.png": [
+   0,
+   10,
+   240,
+   237
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-p1s_cover.png": [
+   1,
+   1,
+   180,
+   180
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-p1s_thumbnail.png": null,
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-p2s_cover.png": [
+   61,
+   57,
+   293,
+   297
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-p2s_thumbnail.png": null,
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-x1-carbon_cover.png": [
+   1,
+   0,
+   181,
+   180
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-x1-carbon_thumbnail.png": null,
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-x1_cover.png": null,
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-x1_thumbnail.png": null,
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-x1e_cover.png": null,
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-x1e_thumbnail.png": [
+   0,
+   1,
+   240,
+   240
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-x2d_cover.png": [
+   60,
+   57,
+   294,
+   298
+  ],
+  "slicers/BambuStudio/02.07.00.07/assets/bambu-lab-x2d_thumbnail.png": [
+   1,
+   0,
+   239,
+   240
+  ],
+  "slicers/BambuStudio/02.09.01.70/assets/bambu-lab-h3c_cover.png": [
+   44,
+   22,
+   133,
+   156
+  ],
+  "slicers/BambuStudio/02.09.02.62/assets/bambu-lab-p3c_cover.png": [
+   51,
+   26,
+   124,
+   150
+  ],
+  "slicers/ElegooSlicer/01.05.01.06/assets/elegoo-centauri-carbon-2_cover.png": [
+   0,
+   14,
+   240,
+   227
+  ],
+  "slicers/ElegooSlicer/01.05.01.06/assets/elegoo-centauri-carbon_cover.png": [
+   3,
+   0,
+   239,
+   240
+  ],
+  "slicers/ElegooSlicer/01.05.01.06/assets/elegoo-centauri_cover.png": null,
+  "slicers/FlashStudio/02.01.01.00/assets/flashforge-ad5x_cover.png": [
+   143,
+   4,
+   857,
+   996
+  ],
+  "slicers/FlashStudio/02.01.01.00/assets/flashforge-creator-5-pro_cover.png": [
+   107,
+   14,
+   396,
+   484
+  ],
+  "slicers/FlashStudio/02.01.01.00/assets/flashforge-creator-5_cover.png": [
+   101,
+   17,
+   400,
+   484
+  ],
+  "slicers/FlashStudio/02.01.01.00/assets/flashforge-guider-3-ultra_cover.png": null,
+  "slicers/FlashStudio/02.01.01.00/assets/flashforge-guider4-pro_cover.png": [
+   168,
+   132,
+   841,
+   901
+  ],
+  "slicers/FlashStudio/02.01.01.00/assets/flashforge-guider4_cover.png": [
+   166,
+   96,
+   834,
+   904
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-a1-mini_cover.png": null,
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-a1-mini_thumbnail.png": [
+   16,
+   0,
+   226,
+   240
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-a1_cover.png": null,
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-a1_thumbnail.png": [
+   0,
+   0,
+   240,
+   238
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-h2d-pro_cover.png": [
+   34,
+   32,
+   145,
+   147
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-h2d-pro_thumbnail.png": [
+   4,
+   0,
+   240,
+   240
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-h2d_cover.png": null,
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-h2d_thumbnail.png": [
+   4,
+   0,
+   237,
+   240
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-h2s_cover.png": [
+   34,
+   32,
+   145,
+   147
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-h2s_thumbnail.png": [
+   4,
+   0,
+   236,
+   240
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-p1p_cover.png": null,
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-p1p_thumbnail.png": [
+   0,
+   10,
+   240,
+   237
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-p1s_cover.png": [
+   1,
+   1,
+   180,
+   180
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-p1s_thumbnail.png": null,
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-p2s_cover.png": [
+   61,
+   57,
+   293,
+   297
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-p2s_thumbnail.png": null,
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-x1-carbon_cover.png": [
+   1,
+   0,
+   181,
+   180
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-x1-carbon_thumbnail.png": null,
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-x1_cover.png": null,
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-x1_thumbnail.png": null,
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-x1e_cover.png": null,
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-x1e_thumbnail.png": [
+   0,
+   1,
+   240,
+   240
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-x2d_cover.png": [
+   60,
+   57,
+   294,
+   298
+  ],
+  "slicers/OrcaSlicer/02.01.00.14/assets/bambu-lab-x2d_thumbnail.png": [
+   1,
+   0,
+   239,
+   240
+  ],
+  "slicers/OrcaSlicer/02.04.00.00/assets/elegoo-centauri-carbon-2_cover.png": [
+   0,
+   14,
+   240,
+   227
+  ],
+  "slicers/OrcaSlicer/02.04.00.00/assets/elegoo-centauri-carbon_cover.png": [
+   3,
+   0,
+   239,
+   240
+  ],
+  "slicers/OrcaSlicer/02.04.00.00/assets/elegoo-centauri_cover.png": null,
+  "slicers/OrcaSlicer/02.04.00.00/assets/snapmaker-u1_cover.png": [
+   21,
+   6,
+   574,
+   704
+  ],
+  "slicers/OrcaSlicer/2.5.3/assets/bambu-lab-a2l_cover.png": [
+   18,
+   6,
+   324,
+   337
+  ],
+  "slicers/OrcaSlicer/2.5.3/assets/bambu-lab-h2c_cover.png": [
+   5,
+   0,
+   237,
+   240
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/COREONEINDX_thumbnail.png": [
+   100,
+   0,
+   409,
+   438
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/COREONEL_thumbnail.png": [
+   83,
+   23,
+   426,
+   489
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/COREONEOAK_thumbnail.png": [
+   97,
+   53,
+   412,
+   459
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/COREONE_thumbnail.png": [
+   100,
+   37,
+   409,
+   475
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/MINI_thumbnail.png": [
+   129,
+   114,
+   391,
+   435
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/MK2.5S_thumbnail.png": [
+   37,
+   83,
+   428,
+   433
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/MK2.5_thumbnail.png": [
+   37,
+   83,
+   428,
+   433
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/MK2S_thumbnail.png": [
+   37,
+   83,
+   428,
+   433
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/MK3.5S_thumbnail.png": [
+   41,
+   85,
+   431,
+   435
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/MK3_thumbnail.png": [
+   41,
+   85,
+   431,
+   435
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/MK4S_thumbnail.png": [
+   41,
+   85,
+   431,
+   435
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/MK4_thumbnail.png": [
+   41,
+   85,
+   431,
+   435
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/XL2_thumbnail.png": [
+   82,
+   0,
+   424,
+   426
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/XL5_thumbnail.png": [
+   82,
+   0,
+   424,
+   426
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/XLP1T_thumbnail.png": [
+   82,
+   0,
+   424,
+   426
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/XLP2T_thumbnail.png": [
+   82,
+   0,
+   424,
+   426
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/XLP5T_thumbnail.png": [
+   82,
+   0,
+   424,
+   426
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha12/assets/XL_thumbnail.png": [
+   82,
+   0,
+   424,
+   426
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha13/assets/COREONEL_thumbnail.png": [
+   83,
+   23,
+   426,
+   489
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha13/assets/COREONE_thumbnail.png": [
+   100,
+   37,
+   409,
+   475
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha13/assets/MK3.5S_thumbnail.png": [
+   41,
+   85,
+   431,
+   435
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha13/assets/MK3_thumbnail.png": [
+   41,
+   85,
+   431,
+   435
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha13/assets/MK4S_thumbnail.png": [
+   41,
+   85,
+   431,
+   435
+  ],
+  "slicers/PrusaSlicer/3.0.0-alpha13/assets/MK4_thumbnail.png": [
+   41,
+   85,
+   431,
+   435
+  ],
+  "slicers/QIDIStudio/02.07.02.60/assets/q2_cover.png": [
+   13,
+   4,
+   170,
+   177
+  ],
+  "slicers/QIDIStudio/02.07.02.60/assets/q2c_cover.png": [
+   15,
+   6,
+   168,
+   177
+  ],
+  "slicers/QIDIStudio/02.07.02.60/assets/x-max-4_cover.png": [
+   6,
+   12,
+   177,
+   172
+  ],
+  "slicers/QIDIStudio/02.07.02.60/assets/x-plus-5_cover.png": [
+   7,
+   14,
+   173,
+   168
+  ],
+  "slicers/QIDIStudio/02.07.02.73/assets/x-smart-5_cover.png": [
+   23,
+   14,
+   157,
+   167
+  ],
+  "slicers/SnapmakerOrca/02.02.49.02/assets/snapmaker-u1_cover.png": [
+   21,
+   6,
+   574,
+   704
+  ]
+ }
+}

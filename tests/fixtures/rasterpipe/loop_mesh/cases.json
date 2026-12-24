@@ -803,7 +803,11 @@
       "Keychain_Loop",
       "loop"
      ]
-    ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+    }
    },
    {
     "name": "hole partly covered",
@@ -821,7 +825,11 @@
       "Keychain_Loop",
       "loop"
      ]
-    ]
+    ],
+    "error": {
+     "type": "KeychainPlacementError",
+     "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+    }
    },
    {
     "name": "hole filled",
@@ -864,7 +872,7 @@
     ],
     "error": {
      "type": "KeychainPlacementError",
-     "message": "挂孔已被主体完全堵住。请调整挂件环的位置、角度或偏移。 / The model completely blocks the keychain hole. Adjust the loop position, angle or offsets."
+     "message": "挂件环与主体没有实体接合。请调整挂件环的位置、角度或偏移。 / The keychain loop has no solid joint to the model. Adjust its position, angle or offsets."
     }
    },
    {
@@ -1653,8 +1661,8 @@
     ]
    ],
    "error": {
-    "type": "ValueError",
-    "message": "Loop material identity or preview color is unavailable"
+    "type": "LoopMaterialError",
+    "message": "Loop material identity or preview color is unavailable for slot 7. Check the material palette and run preview again."
    },
    "result": {
     "loop_added": null,
@@ -1908,8 +1916,12 @@
      ]
     ]
    ],
+   "error": {
+    "type": "ValueError",
+    "message": "Could not create Keychain_Loop: 'hole_dia_mm'"
+   },
    "result": {
-    "loop_added": false,
+    "loop_added": null,
     "valid_slot_names": [
      "White",
      "Red"
@@ -2022,8 +2034,12 @@
     ]
    ],
    "total_layers": 0,
+   "error": {
+    "type": "ValueError",
+    "message": "Could not create Keychain_Loop: Height must be nonzero!"
+   },
    "result": {
-    "loop_added": false,
+    "loop_added": null,
     "valid_slot_names": [
      "White",
      "Red"

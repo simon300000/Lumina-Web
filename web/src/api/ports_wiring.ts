@@ -145,7 +145,7 @@ export function wirePorts(): void {
   setFeedbackTemplateLoader(loadSavedTemplate);
   setResourceContribution(connection);
   setMaterialLutSynthesis({
-    loadMaterialParams: (directoryName, { tree, materialsDir }) => loadMaterialParams(directoryName, { tree, materialsDir }),
+    loadMaterialParams,
     validateStageASolverParameters,
   });
   setMaterialRuns(materialRuns);

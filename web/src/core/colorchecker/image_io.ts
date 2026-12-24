@@ -7,9 +7,7 @@
 // ported yet. Images are NumPy-like arrays in BGR order, as OpenCV returns them.
 import { SourceImageTooLargeError } from "../errors";
 import type { NdArray } from "../ndarray";
-import {
-  DecompressionBombError, DecompressionBombWarning, OSError, RuntimeError, ValueError,
-} from "../../engine/errors";
+import { DecompressionBombError, DecompressionBombWarning, OSError, RuntimeError, ValueError } from "../../engine/errors";
 import { readFileBytes } from "../../engine/storage";
 import { withBombWarningAsError } from "../../lib/pillow_core";
 import { initImageCodec, openImageAsync } from "../../lib/pillow_open";
@@ -63,7 +61,10 @@ function toNdArray(image: ImageArray<NumberArray>): NdArray<"uint8"> {
   return { dtype: "uint8", shape: [image.height, image.width, image.channels], data: image.data as Uint8Array };
 }
 
-/** decode_standard_image_file: Pillow, then cv2.imread. Null where upstream returns None. */
+/**
+ * decode_standard_image_file: Pillow, then cv2.imread. Null where upstream returns None. An image over the
+ * pixel limit is a SourceImageTooLargeError.
+ */
 export async function decodeStandardImageFile(path: string): Promise<NdArray<"uint8"> | null> {
   if (!path) return null;
   const bytes = await readFileBytes(path);
@@ -72,8 +73,8 @@ export async function decodeStandardImageFile(path: string): Promise<NdArray<"ui
     await initImageCodec();
     const extension = /\.[^./]*$/.exec(path)?.[0] ?? "";
     // _pil_image_to_rgb_array: ImageOps.exif_transpose, then convert("RGB").
-    const image = await openImageAsync(bytes, { filename: path, extension, bombWarningIsError: true });
-    rgb = withBombWarningAsError(() => image.exifTranspose().convert("RGB").toUint8Array());
+    const opened = await openImageAsync(bytes, { filename: path, extension, bombWarningIsError: true });
+    rgb = withBombWarningAsError(() => opened.exifTranspose().convert("RGB").toUint8Array());
   } catch (error) {
     if (error instanceof DecompressionBombError || error instanceof DecompressionBombWarning) {
       throw new SourceImageTooLargeError();

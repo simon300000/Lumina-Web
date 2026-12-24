@@ -187,10 +187,9 @@ describe("S07", () => {
       const ctx = await run({ ...context(entry), piece_boundary_geometry_path: path },
         { context: workers(1, tracker) });
       checkScene(ctx, entry);
-      // Pixel mode ignores the boundary, but the context still gets it.
-      const hasMask = entry.boundary !== null && entry.mode !== "pixel";
-      const mask = ctx.mesher instanceof HighFidelityMesher ? ctx.mesher.boundaryMask : null;
-      expect([mask !== null, ctx.boundary_geometry !== null]).toEqual([hasMask, entry.boundary !== null]);
+      const mask = ctx.mesher!.boundaryMask;
+      const hasBoundary = entry.boundary !== null;
+      expect([mask !== null, ctx.boundary_geometry !== null]).toEqual([hasBoundary, hasBoundary]);
       expect(tracker.used).toBe(
         sceneBytes(ctx.scene!) + (mask?.data.byteLength ?? 0),
       );
@@ -342,6 +341,9 @@ describe("S06 -> S07 of the recorded images", () => {
     const meshContext: Json = {
       ...before, full_matrix: toVolume(array(voxels.full_matrix)), voxel_z_edges: array(voxels.voxel_z_edges).data,
       target_h: before.target_h, piece_boundary_geometry_path: null,
+      // An outline is prepared from these.
+      mask_solid: ctx.mask_solid, backing_mask: ctx.backing_mask, backing_metadata: ctx.backing_metadata,
+      total_layers: ctx.total_layers,
     };
     const tracker = new MemoryTracker();
     const parallel = workers(4, tracker, 2 ** 40);

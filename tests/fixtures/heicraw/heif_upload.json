@@ -17,18 +17,22 @@
    "left": []
   },
   "heif/bad_claims_100000x100000.heic": {
-   "error": "DecompressionBombError",
-   "message": "Image size (10000000000 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack.",
-   "left": [
-    ".heic"
-   ]
+   "status": 413,
+   "detail": {
+    "error": "source_image_too_large",
+    "code": "source_image_too_large",
+    "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+   },
+   "left": []
   },
   "heif/bad_claims_30000x30000.heic": {
-   "error": "DecompressionBombError",
-   "message": "Image size (900000000 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack.",
-   "left": [
-    ".heic"
-   ]
+   "status": 413,
+   "detail": {
+    "error": "source_image_too_large",
+    "code": "source_image_too_large",
+    "message": "The image dimensions are too large to process safely. Reduce the image resolution and upload it again."
+   },
+   "left": []
   },
   "heif/bad_coded_data.heic": {
    "format": "PNG",

@@ -774,6 +774,27 @@
    }
   },
   {
+   "name": "svg_crossing",
+   "source": "crossing.svg",
+   "footprint": "square_hole",
+   "placement": {
+    "rotation_deg": 12.0,
+    "offset_x_mm": 1.5
+   },
+   "pixels_per_mm": null,
+   "result": {
+    "value": {
+     "suffix": ".svg",
+     "width_px": 120,
+     "height_px": 120,
+     "target_width_mm": 20.0,
+     "target_height_mm": 20.0,
+     "files_in_output_dir": 1,
+     "svg_text": "<?xml version='1.0' encoding='utf-8'?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20mm\" height=\"20mm\" viewBox=\"0 0 20 20\"><path d=\"M20 15.519965L20 4.352315L19.074887 0L17.994076 0L14.545152 5.310878L15.647373 6.693336L14.079422 6.028038L12 9.230068L12 10.324704Z\" fill=\"rgb(32,96,192)\" fill-rule=\"evenodd\" /><path d=\"M7.528038 7.420578L6.366245 8.6661L6.810878 6.954848L0.246107 2.691636L3.925113 20L5.005924 20L10.201185 12L8 12L8 8L8.42027 8Z\" fill=\"rgb(32,96,192)\" fill-rule=\"evenodd\" /><path d=\"M2.319793 1.038304L7.749548 3.342206L6.366245 8.6661L10.316341 4.431323L15.647373 6.693336L12.218239 2.392356L14.449771 0L7.20463 0Z\" fill=\"rgb(192,32,64)\" fill-rule=\"evenodd\" /></svg>"
+    }
+   }
+  },
+  {
    "name": "svg_no_overlap",
    "source": "basic.svg",
    "footprint": "square",

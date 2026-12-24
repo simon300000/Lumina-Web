@@ -58,7 +58,13 @@
     "total_layers": 25,
     "layer_height_mm": 0.08,
     "structure_mode": "双面",
-    "bambu_face_orientation": "double"
+    "bambu_face_orientation": "double",
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ]
    },
    "s07": {
     "scene": [
@@ -316,8 +322,9 @@
      "Red",
      "Yellow",
      "Blue",
-     "Coating",
-     "Outline"
+     "Backing",
+     "Outline",
+     "Coating"
     ],
     "transform": {
      "dtype": "float64",
@@ -330,6 +337,109 @@
     }
    },
    "s08": [
+    {
+     "name": "Backing",
+     "mesh": {
+      "vertices": {
+       "dtype": "float64",
+       "shape": [
+        240,
+        3
+       ],
+       "sha256": "097ed6b58df930f6c1a29dc4f63d79df565357581f4222115ade20f5bb4c1911"
+      },
+      "faces": {
+       "dtype": "int64",
+       "shape": [
+        480,
+        3
+       ],
+       "sha256": "ae8d53350a20c2547fe65b0ee5b4c251ce8c1a97f7219a5244d2c8b432c15b11"
+      },
+      "metadata": {
+       "layered_mesh_stats": {
+        "source_voxel_count": 1560,
+        "component_count": 2,
+        "exposed_unit_face_count": 3328,
+        "merged_patch_count": 176,
+        "component_chunk_count": 2,
+        "peak_component_patch_count": 160,
+        "vertex_count": 240,
+        "face_count": 480,
+        "lattice_float32_bytes": 8640,
+        "materialized_bytes": 17280,
+        "source_contact_edge_pair_count": 0,
+        "source_contact_point_pair_count": 0,
+        "source_contact_normalized_edge_count": 0
+       },
+       "integer_topology_scale": 2,
+       "name": "Backing",
+       "lumina_print_role": "backing",
+       "bambu_material_name": "White"
+      },
+      "ranges": {
+       "dtype": "int64",
+       "shape": [
+        2,
+        4
+       ],
+       "sha256": "cf859915f277b089dec94f3e1c67c77f9084a9d189620fa46696f63131da57f3",
+       "array": "cf859915f277b089"
+      },
+      "conditional": true
+     }
+    },
+    {
+     "name": "Outline",
+     "mesh": {
+      "vertices": {
+       "dtype": "float64",
+       "shape": [
+        480,
+        3
+       ],
+       "sha256": "9dbea7bf0858abbab2070563bcc5202eb9af7480e9c3b558a1b61e93107bf512"
+      },
+      "faces": {
+       "dtype": "int64",
+       "shape": [
+        960,
+        3
+       ],
+       "sha256": "07439f4b354ee82a5c749aaeeeb4ee394720d49b8fc24d736bb1567d773a0dbe"
+      },
+      "metadata": {
+       "layered_mesh_stats": {
+        "source_voxel_count": 1040,
+        "component_count": 4,
+        "exposed_unit_face_count": 2496,
+        "merged_patch_count": 352,
+        "component_chunk_count": 2,
+        "peak_component_patch_count": 160,
+        "vertex_count": 480,
+        "face_count": 960,
+        "lattice_float32_bytes": 17280,
+        "materialized_bytes": 34560,
+        "source_contact_edge_pair_count": 0,
+        "source_contact_point_pair_count": 0,
+        "source_contact_normalized_edge_count": 0
+       },
+       "integer_topology_scale": 2,
+       "name": "Outline",
+       "bambu_material_name": "White"
+      },
+      "ranges": {
+       "dtype": "int64",
+       "shape": [
+        4,
+        4
+       ],
+       "sha256": "51c9e0a7e9592ba566ce793d479e4ec739315f34d1ddb0a1cf49adf5b2a90cde",
+       "array": "51c9e0a7e9592ba5"
+      },
+      "conditional": true
+     }
+    },
     {
      "name": "Coating",
      "mesh": {
@@ -366,13 +476,6 @@
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
-       "raster_surface_stats": {
-        "patch_count": 88,
-        "lattice_patch_count": 88,
-        "boundary_rasterized": false,
-        "boundary_enabled": false,
-        "material_dilation_applied": false
-       },
        "name": "Coating",
        "bambu_material_name": "Clear Coat"
       },
@@ -384,57 +487,6 @@
        ],
        "sha256": "320a56b02fde2397adf8e01054d9f1550f9e169207b07f012cfb89eed3721344",
        "array": "320a56b02fde2397"
-      },
-      "conditional": true
-     }
-    },
-    {
-     "name": "Outline",
-     "mesh": {
-      "vertices": {
-       "dtype": "float64",
-       "shape": [
-        240,
-        3
-       ],
-       "sha256": "dbff01b0fe2e9dbf92a8431b5b8146fe84fc128c28967268c00819dd03e8b49b"
-      },
-      "faces": {
-       "dtype": "int64",
-       "shape": [
-        480,
-        3
-       ],
-       "sha256": "ae8d53350a20c2547fe65b0ee5b4c251ce8c1a97f7219a5244d2c8b432c15b11"
-      },
-      "metadata": {
-       "layered_mesh_stats": {
-        "source_voxel_count": 2600,
-        "component_count": 2,
-        "exposed_unit_face_count": 5408,
-        "merged_patch_count": 176,
-        "component_chunk_count": 2,
-        "peak_component_patch_count": 160,
-        "vertex_count": 240,
-        "face_count": 480,
-        "lattice_float32_bytes": 8640,
-        "materialized_bytes": 17280,
-        "source_contact_edge_pair_count": 0,
-        "source_contact_point_pair_count": 0,
-        "source_contact_normalized_edge_count": 0
-       },
-       "integer_topology_scale": 2,
-       "name": "Outline",
-       "bambu_material_name": "White"
-      },
-      "ranges": {
-       "dtype": "int64",
-       "shape": [
-        2,
-        4
-       ],
-       "sha256": "cf859915f277b089dec94f3e1c67c77f9084a9d189620fa46696f63131da57f3",
-       "array": "cf859915f277b089"
       },
       "conditional": true
      }
@@ -499,7 +551,13 @@
     "total_layers": 25,
     "layer_height_mm": 0.08,
     "structure_mode": "双面",
-    "bambu_face_orientation": "double"
+    "bambu_face_orientation": "double",
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ]
    },
    "s07": {
     "scene": [
@@ -829,7 +887,13 @@
     "total_layers": 25,
     "layer_height_mm": 0.08,
     "structure_mode": "双面",
-    "bambu_face_orientation": "double"
+    "bambu_face_orientation": "double",
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ]
    },
    "s07": {
     "scene": [
@@ -1087,8 +1151,9 @@
      "Red",
      "Yellow",
      "Blue",
-     "Coating",
-     "Outline"
+     "Backing",
+     "Outline",
+     "Coating"
     ],
     "transform": {
      "dtype": "float64",
@@ -1101,6 +1166,109 @@
     }
    },
    "s08": [
+    {
+     "name": "Backing",
+     "mesh": {
+      "vertices": {
+       "dtype": "float64",
+       "shape": [
+        240,
+        3
+       ],
+       "sha256": "33b9e53fbeb981f88e7e480e88f596678eeb6fe75ab5288de638373eb792182e"
+      },
+      "faces": {
+       "dtype": "int64",
+       "shape": [
+        480,
+        3
+       ],
+       "sha256": "ae8d53350a20c2547fe65b0ee5b4c251ce8c1a97f7219a5244d2c8b432c15b11"
+      },
+      "metadata": {
+       "layered_mesh_stats": {
+        "source_voxel_count": 1560,
+        "component_count": 2,
+        "exposed_unit_face_count": 3328,
+        "merged_patch_count": 176,
+        "component_chunk_count": 2,
+        "peak_component_patch_count": 160,
+        "vertex_count": 240,
+        "face_count": 480,
+        "lattice_float32_bytes": 8640,
+        "materialized_bytes": 17280,
+        "source_contact_edge_pair_count": 0,
+        "source_contact_point_pair_count": 0,
+        "source_contact_normalized_edge_count": 0
+       },
+       "integer_topology_scale": 2,
+       "name": "Backing",
+       "lumina_print_role": "backing",
+       "bambu_material_name": "White"
+      },
+      "ranges": {
+       "dtype": "int64",
+       "shape": [
+        2,
+        4
+       ],
+       "sha256": "cf859915f277b089dec94f3e1c67c77f9084a9d189620fa46696f63131da57f3",
+       "array": "cf859915f277b089"
+      },
+      "conditional": true
+     }
+    },
+    {
+     "name": "Outline",
+     "mesh": {
+      "vertices": {
+       "dtype": "float64",
+       "shape": [
+        480,
+        3
+       ],
+       "sha256": "95a8191bab64de170e533a4c51edecdb12a9e7950c31ff5b3fcdc91b4323764e"
+      },
+      "faces": {
+       "dtype": "int64",
+       "shape": [
+        960,
+        3
+       ],
+       "sha256": "07439f4b354ee82a5c749aaeeeb4ee394720d49b8fc24d736bb1567d773a0dbe"
+      },
+      "metadata": {
+       "layered_mesh_stats": {
+        "source_voxel_count": 1040,
+        "component_count": 4,
+        "exposed_unit_face_count": 2496,
+        "merged_patch_count": 352,
+        "component_chunk_count": 2,
+        "peak_component_patch_count": 160,
+        "vertex_count": 480,
+        "face_count": 960,
+        "lattice_float32_bytes": 17280,
+        "materialized_bytes": 34560,
+        "source_contact_edge_pair_count": 0,
+        "source_contact_point_pair_count": 0,
+        "source_contact_normalized_edge_count": 0
+       },
+       "integer_topology_scale": 2,
+       "name": "Outline",
+       "bambu_material_name": "White"
+      },
+      "ranges": {
+       "dtype": "int64",
+       "shape": [
+        4,
+        4
+       ],
+       "sha256": "51c9e0a7e9592ba566ce793d479e4ec739315f34d1ddb0a1cf49adf5b2a90cde",
+       "array": "51c9e0a7e9592ba5"
+      },
+      "conditional": true
+     }
+    },
     {
      "name": "Coating",
      "mesh": {
@@ -1137,13 +1305,6 @@
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
-       "raster_surface_stats": {
-        "patch_count": 88,
-        "lattice_patch_count": 88,
-        "boundary_rasterized": false,
-        "boundary_enabled": false,
-        "material_dilation_applied": false
-       },
        "name": "Coating",
        "bambu_material_name": "Clear Coat"
       },
@@ -1155,57 +1316,6 @@
        ],
        "sha256": "320a56b02fde2397adf8e01054d9f1550f9e169207b07f012cfb89eed3721344",
        "array": "320a56b02fde2397"
-      },
-      "conditional": true
-     }
-    },
-    {
-     "name": "Outline",
-     "mesh": {
-      "vertices": {
-       "dtype": "float64",
-       "shape": [
-        240,
-        3
-       ],
-       "sha256": "4056ceea4059d0f58449a49f33d75f6c7da3820ef1057afa0c0eb4dc6eba6f5d"
-      },
-      "faces": {
-       "dtype": "int64",
-       "shape": [
-        480,
-        3
-       ],
-       "sha256": "ae8d53350a20c2547fe65b0ee5b4c251ce8c1a97f7219a5244d2c8b432c15b11"
-      },
-      "metadata": {
-       "layered_mesh_stats": {
-        "source_voxel_count": 2600,
-        "component_count": 2,
-        "exposed_unit_face_count": 5408,
-        "merged_patch_count": 176,
-        "component_chunk_count": 2,
-        "peak_component_patch_count": 160,
-        "vertex_count": 240,
-        "face_count": 480,
-        "lattice_float32_bytes": 8640,
-        "materialized_bytes": 17280,
-        "source_contact_edge_pair_count": 0,
-        "source_contact_point_pair_count": 0,
-        "source_contact_normalized_edge_count": 0
-       },
-       "integer_topology_scale": 2,
-       "name": "Outline",
-       "bambu_material_name": "White"
-      },
-      "ranges": {
-       "dtype": "int64",
-       "shape": [
-        2,
-        4
-       ],
-       "sha256": "cf859915f277b089dec94f3e1c67c77f9084a9d189620fa46696f63131da57f3",
-       "array": "cf859915f277b089"
       },
       "conditional": true
      }
@@ -1270,7 +1380,13 @@
     "total_layers": 25,
     "layer_height_mm": 0.08,
     "structure_mode": "双面",
-    "bambu_face_orientation": "double"
+    "bambu_face_orientation": "double",
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ]
    },
    "s07": {
     "scene": [
@@ -1529,8 +1645,8 @@
      "Yellow",
      "Blue",
      "Backing",
-     "Coating",
-     "Outline"
+     "Outline",
+     "Coating"
     ],
     "transform": {
      "dtype": "float64",
@@ -1549,44 +1665,37 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        116,
+        120,
         3
        ],
-       "sha256": "7ca6d815da0e7552ca9e03789af26f80bf02cb32e5028e6c459abf0e0277c934",
-       "array": "7ca6d815da0e7552"
+       "sha256": "e1710d936752dd869e3e8b4b0c181dc5d9ba9b82628d06f7e34d291005678026",
+       "array": "e1710d936752dd86"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        232,
+        240,
         3
        ],
-       "sha256": "0d49bd0a5c0f18b2ef70a703e6077dc8a1fb7c6eec3aec6b0868592a93bad323"
+       "sha256": "dab52bdb5a9f3c358af8c5b67138d2274a6257e7e37b39cbc73c8f04c2d2b95b"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 5460,
+        "source_voxel_count": 7020,
         "component_count": 1,
-        "exposed_unit_face_count": 2288,
-        "merged_patch_count": 86,
+        "exposed_unit_face_count": 2496,
+        "merged_patch_count": 88,
         "component_chunk_count": 1,
-        "peak_component_patch_count": 86,
-        "vertex_count": 116,
-        "face_count": 232,
-        "lattice_float32_bytes": 4176,
-        "materialized_bytes": 8352,
+        "peak_component_patch_count": 88,
+        "vertex_count": 120,
+        "face_count": 240,
+        "lattice_float32_bytes": 4320,
+        "materialized_bytes": 8640,
         "source_contact_edge_pair_count": 0,
         "source_contact_point_pair_count": 0,
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
-       "raster_surface_stats": {
-        "patch_count": 86,
-        "lattice_patch_count": 86,
-        "boundary_rasterized": false,
-        "boundary_enabled": false,
-        "material_dilation_applied": false
-       },
        "name": "Backing",
        "lumina_print_role": "backing"
       },
@@ -1596,8 +1705,58 @@
         1,
         4
        ],
-       "sha256": "3a9a41fab7ffae2b120ab9c2e3efa0d99baed02a4014cee9514608b6c18d4b24",
-       "array": "3a9a41fab7ffae2b"
+       "sha256": "a0730b32aba4163bf631a6828331b56d1d6dbe162737faeb7f3284969f57cce1",
+       "array": "a0730b32aba4163b"
+      },
+      "conditional": true
+     }
+    },
+    {
+     "name": "Outline",
+     "mesh": {
+      "vertices": {
+       "dtype": "float64",
+       "shape": [
+        480,
+        3
+       ],
+       "sha256": "9dbea7bf0858abbab2070563bcc5202eb9af7480e9c3b558a1b61e93107bf512"
+      },
+      "faces": {
+       "dtype": "int64",
+       "shape": [
+        960,
+        3
+       ],
+       "sha256": "07439f4b354ee82a5c749aaeeeb4ee394720d49b8fc24d736bb1567d773a0dbe"
+      },
+      "metadata": {
+       "layered_mesh_stats": {
+        "source_voxel_count": 1040,
+        "component_count": 4,
+        "exposed_unit_face_count": 2496,
+        "merged_patch_count": 352,
+        "component_chunk_count": 2,
+        "peak_component_patch_count": 160,
+        "vertex_count": 480,
+        "face_count": 960,
+        "lattice_float32_bytes": 17280,
+        "materialized_bytes": 34560,
+        "source_contact_edge_pair_count": 0,
+        "source_contact_point_pair_count": 0,
+        "source_contact_normalized_edge_count": 0
+       },
+       "integer_topology_scale": 2,
+       "name": "Outline"
+      },
+      "ranges": {
+       "dtype": "int64",
+       "shape": [
+        4,
+        4
+       ],
+       "sha256": "51c9e0a7e9592ba566ce793d479e4ec739315f34d1ddb0a1cf49adf5b2a90cde",
+       "array": "51c9e0a7e9592ba5"
       },
       "conditional": true
      }
@@ -1638,13 +1797,6 @@
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
-       "raster_surface_stats": {
-        "patch_count": 88,
-        "lattice_patch_count": 88,
-        "boundary_rasterized": false,
-        "boundary_enabled": false,
-        "material_dilation_applied": false
-       },
        "name": "Coating",
        "bambu_material_name": "Clear Coat"
       },
@@ -1656,56 +1808,6 @@
        ],
        "sha256": "320a56b02fde2397adf8e01054d9f1550f9e169207b07f012cfb89eed3721344",
        "array": "320a56b02fde2397"
-      },
-      "conditional": true
-     }
-    },
-    {
-     "name": "Outline",
-     "mesh": {
-      "vertices": {
-       "dtype": "float64",
-       "shape": [
-        240,
-        3
-       ],
-       "sha256": "dbff01b0fe2e9dbf92a8431b5b8146fe84fc128c28967268c00819dd03e8b49b"
-      },
-      "faces": {
-       "dtype": "int64",
-       "shape": [
-        480,
-        3
-       ],
-       "sha256": "ae8d53350a20c2547fe65b0ee5b4c251ce8c1a97f7219a5244d2c8b432c15b11"
-      },
-      "metadata": {
-       "layered_mesh_stats": {
-        "source_voxel_count": 2600,
-        "component_count": 2,
-        "exposed_unit_face_count": 5408,
-        "merged_patch_count": 176,
-        "component_chunk_count": 2,
-        "peak_component_patch_count": 160,
-        "vertex_count": 240,
-        "face_count": 480,
-        "lattice_float32_bytes": 8640,
-        "materialized_bytes": 17280,
-        "source_contact_edge_pair_count": 0,
-        "source_contact_point_pair_count": 0,
-        "source_contact_normalized_edge_count": 0
-       },
-       "integer_topology_scale": 2,
-       "name": "Outline"
-      },
-      "ranges": {
-       "dtype": "int64",
-       "shape": [
-        2,
-        4
-       ],
-       "sha256": "cf859915f277b089dec94f3e1c67c77f9084a9d189620fa46696f63131da57f3",
-       "array": "cf859915f277b089"
       },
       "conditional": true
      }
@@ -1770,7 +1872,13 @@
     "total_layers": 25,
     "layer_height_mm": 0.08,
     "structure_mode": "双面",
-    "bambu_face_orientation": "double"
+    "bambu_face_orientation": "double",
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ]
    },
    "s07": {
     "scene": [
@@ -2027,8 +2135,7 @@
      "White",
      "Red",
      "Yellow",
-     "Blue",
-     "Backing"
+     "Blue"
     ],
     "transform": {
      "dtype": "float64",
@@ -2101,7 +2208,13 @@
     "total_layers": 25,
     "layer_height_mm": 0.08,
     "structure_mode": "双面",
-    "bambu_face_orientation": "double"
+    "bambu_face_orientation": "double",
+    "slot_names": [
+     "White",
+     "Red",
+     "Yellow",
+     "Blue"
+    ]
    },
    "s07": {
     "scene": [
@@ -2360,8 +2473,8 @@
      "Yellow",
      "Blue",
      "Backing",
-     "Coating",
-     "Outline"
+     "Outline",
+     "Coating"
     ],
     "transform": {
      "dtype": "float64",
@@ -2380,44 +2493,37 @@
       "vertices": {
        "dtype": "float64",
        "shape": [
-        116,
+        120,
         3
        ],
-       "sha256": "4eee1739af6b637588e08990bfcf35e7599d475ebd83d1822f40f0d4b82c2db5",
-       "array": "4eee1739af6b6375"
+       "sha256": "c28799fe8df9c472d7a5e06545d8f82d6a55b54b20ea068747230943efcbf837",
+       "array": "c28799fe8df9c472"
       },
       "faces": {
        "dtype": "int64",
        "shape": [
-        232,
+        240,
         3
        ],
-       "sha256": "0d49bd0a5c0f18b2ef70a703e6077dc8a1fb7c6eec3aec6b0868592a93bad323"
+       "sha256": "dab52bdb5a9f3c358af8c5b67138d2274a6257e7e37b39cbc73c8f04c2d2b95b"
       },
       "metadata": {
        "layered_mesh_stats": {
-        "source_voxel_count": 5460,
+        "source_voxel_count": 7020,
         "component_count": 1,
-        "exposed_unit_face_count": 2288,
-        "merged_patch_count": 86,
+        "exposed_unit_face_count": 2496,
+        "merged_patch_count": 88,
         "component_chunk_count": 1,
-        "peak_component_patch_count": 86,
-        "vertex_count": 116,
-        "face_count": 232,
-        "lattice_float32_bytes": 4176,
-        "materialized_bytes": 8352,
+        "peak_component_patch_count": 88,
+        "vertex_count": 120,
+        "face_count": 240,
+        "lattice_float32_bytes": 4320,
+        "materialized_bytes": 8640,
         "source_contact_edge_pair_count": 0,
         "source_contact_point_pair_count": 0,
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
-       "raster_surface_stats": {
-        "patch_count": 86,
-        "lattice_patch_count": 86,
-        "boundary_rasterized": false,
-        "boundary_enabled": false,
-        "material_dilation_applied": false
-       },
        "name": "Backing",
        "lumina_print_role": "backing"
       },
@@ -2427,8 +2533,58 @@
         1,
         4
        ],
-       "sha256": "3a9a41fab7ffae2b120ab9c2e3efa0d99baed02a4014cee9514608b6c18d4b24",
-       "array": "3a9a41fab7ffae2b"
+       "sha256": "a0730b32aba4163bf631a6828331b56d1d6dbe162737faeb7f3284969f57cce1",
+       "array": "a0730b32aba4163b"
+      },
+      "conditional": true
+     }
+    },
+    {
+     "name": "Outline",
+     "mesh": {
+      "vertices": {
+       "dtype": "float64",
+       "shape": [
+        480,
+        3
+       ],
+       "sha256": "95a8191bab64de170e533a4c51edecdb12a9e7950c31ff5b3fcdc91b4323764e"
+      },
+      "faces": {
+       "dtype": "int64",
+       "shape": [
+        960,
+        3
+       ],
+       "sha256": "07439f4b354ee82a5c749aaeeeb4ee394720d49b8fc24d736bb1567d773a0dbe"
+      },
+      "metadata": {
+       "layered_mesh_stats": {
+        "source_voxel_count": 1040,
+        "component_count": 4,
+        "exposed_unit_face_count": 2496,
+        "merged_patch_count": 352,
+        "component_chunk_count": 2,
+        "peak_component_patch_count": 160,
+        "vertex_count": 480,
+        "face_count": 960,
+        "lattice_float32_bytes": 17280,
+        "materialized_bytes": 34560,
+        "source_contact_edge_pair_count": 0,
+        "source_contact_point_pair_count": 0,
+        "source_contact_normalized_edge_count": 0
+       },
+       "integer_topology_scale": 2,
+       "name": "Outline"
+      },
+      "ranges": {
+       "dtype": "int64",
+       "shape": [
+        4,
+        4
+       ],
+       "sha256": "51c9e0a7e9592ba566ce793d479e4ec739315f34d1ddb0a1cf49adf5b2a90cde",
+       "array": "51c9e0a7e9592ba5"
       },
       "conditional": true
      }
@@ -2469,13 +2625,6 @@
         "source_contact_normalized_edge_count": 0
        },
        "integer_topology_scale": 2,
-       "raster_surface_stats": {
-        "patch_count": 88,
-        "lattice_patch_count": 88,
-        "boundary_rasterized": false,
-        "boundary_enabled": false,
-        "material_dilation_applied": false
-       },
        "name": "Coating",
        "bambu_material_name": "Clear Coat"
       },
@@ -2487,56 +2636,6 @@
        ],
        "sha256": "320a56b02fde2397adf8e01054d9f1550f9e169207b07f012cfb89eed3721344",
        "array": "320a56b02fde2397"
-      },
-      "conditional": true
-     }
-    },
-    {
-     "name": "Outline",
-     "mesh": {
-      "vertices": {
-       "dtype": "float64",
-       "shape": [
-        240,
-        3
-       ],
-       "sha256": "4056ceea4059d0f58449a49f33d75f6c7da3820ef1057afa0c0eb4dc6eba6f5d"
-      },
-      "faces": {
-       "dtype": "int64",
-       "shape": [
-        480,
-        3
-       ],
-       "sha256": "ae8d53350a20c2547fe65b0ee5b4c251ce8c1a97f7219a5244d2c8b432c15b11"
-      },
-      "metadata": {
-       "layered_mesh_stats": {
-        "source_voxel_count": 2600,
-        "component_count": 2,
-        "exposed_unit_face_count": 5408,
-        "merged_patch_count": 176,
-        "component_chunk_count": 2,
-        "peak_component_patch_count": 160,
-        "vertex_count": 240,
-        "face_count": 480,
-        "lattice_float32_bytes": 8640,
-        "materialized_bytes": 17280,
-        "source_contact_edge_pair_count": 0,
-        "source_contact_point_pair_count": 0,
-        "source_contact_normalized_edge_count": 0
-       },
-       "integer_topology_scale": 2,
-       "name": "Outline"
-      },
-      "ranges": {
-       "dtype": "int64",
-       "shape": [
-        2,
-        4
-       ],
-       "sha256": "cf859915f277b089dec94f3e1c67c77f9084a9d189620fa46696f63131da57f3",
-       "array": "cf859915f277b089"
       },
       "conditional": true
      }

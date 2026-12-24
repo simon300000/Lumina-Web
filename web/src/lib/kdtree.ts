@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND BSD-3-Clause AND (Apache-2.0 WITH LLVM-exception)
 // Part of Lumina-Web, a web port of Lumina-Layers (Lumina Studio) — https://github.com/lumina-layer-studio/Lumina-Layers
-// Ported from SciPy 1.18.1, scipy/spatial/ckdtree/src/{build,query,query_ball_point}.cxx, distance.h and
+// Ported from SciPy 1.18.1, scipy/spatial/ckdtree/src/{build,query,query_ball_point,query_pairs}.cxx, distance.h and
 // rectangle.h (BSD-3-Clause, https://github.com/scipy/scipy), and from nth_element, sort3, selection sort
 // and partition of LLVM libc++ (Apache-2.0 WITH LLVM-exception, https://github.com/llvm/llvm-project),
 // which decide the order of the points in a tree and therefore which of several equally near points is
@@ -259,6 +259,113 @@ export class KDTree {
     };
     visit(0, minTotal(), limit);
     return result;
+  }
+
+  /**
+   * query_pairs(r, output_type="ndarray") as flat rows (low, high), in SciPy's order, or null if there are
+   * more than `limit` pairs.
+   */
+  queryPairs(r: number, limit = Infinity): Int32Array | null {
+    const { n, indices, splitDim, split, start, end, greater } = this;
+    if (n === 0) return new Int32Array(0);
+    const points = this.#points;
+    const bound = r * r;
+    const pairs: number[] = [];
+    // The bounds of the two nodes: node 1 in 0..2, node 2 in 3..5
+    const mins = Float64Array.of(...this.#mins, ...this.#mins);
+    const maxes = Float64Array.of(...this.#maxes, ...this.#maxes);
+
+    const nearest = (): number => {
+      let total = 0;
+      for (let d = 0; d < DIMS; d++) {
+        const gap = Math.max(0, mins[d] - maxes[d + DIMS], mins[d + DIMS] - maxes[d]);
+        total += gap * gap;
+      }
+      return total;
+    };
+    const farthest = (): number => {
+      let total = 0;
+      for (let d = 0; d < DIMS; d++) {
+        const gap = Math.max(maxes[d + DIMS] - mins[d], maxes[d] - mins[d + DIMS]);
+        total += gap * gap;
+      }
+      return total;
+    };
+    const add = (i: number, j: number): void => {
+      const a = indices[i];
+      const b = indices[j];
+      if (a < b) pairs.push(a, b);
+      else pairs.push(b, a);
+    };
+    const visitLeaves = (node1: number, node2: number, check: boolean): void => {
+      for (let i = start[node1]; i < end[node1]; i++) {
+        const p = i * DIMS;
+        for (let j = node1 === node2 ? i + 1 : start[node2]; j < end[node2]; j++) {
+          const q = j * DIMS;
+          if (!check || fusedSquare(points[p] - points[q], points[p + 1] - points[q + 1], points[p + 2] - points[q + 2]) <= bound) {
+            add(i, j);
+          }
+        }
+        if (pairs.length > 2 * limit) return;
+      }
+    };
+    const visitAll = (node1: number, node2: number): void => {
+      if (pairs.length > 2 * limit) return;
+      if (splitDim[node1] === -1) {
+        if (splitDim[node2] === -1) {
+          visitLeaves(node1, node2, false);
+        } else {
+          visitAll(node1, node2 + 1);
+          visitAll(node1, greater[node2]);
+        }
+      } else if (node1 === node2) {
+        visitAll(node1 + 1, node1 + 1);
+        visitAll(node1 + 1, greater[node1]);
+        visitAll(greater[node1], greater[node1]);
+      } else {
+        visitAll(node1 + 1, node2);
+        visitAll(greater[node1], node2);
+      }
+    };
+    /** Runs `next` with node `which` (1 or 2) replaced by its first (less) or second (greater) child. */
+    const descend = (which: 1 | 2, node: number, second: boolean, next: (child: number) => void): void => {
+      const dim = splitDim[node] + (which - 1) * DIMS;
+      const bounds = second ? mins : maxes;
+      const saved = bounds[dim];
+      bounds[dim] = split[node];
+      next(second ? greater[node] : node + 1);
+      bounds[dim] = saved;
+    };
+    const visit = (node1: number, node2: number): void => {
+      if (pairs.length > 2 * limit || nearest() > bound) return;
+      if (farthest() < bound) {
+        visitAll(node1, node2);
+        return;
+      }
+      const isLeaf2 = splitDim[node2] === -1;
+      if (splitDim[node1] === -1) {
+        if (isLeaf2) {
+          visitLeaves(node1, node2, true);
+        } else {
+          descend(2, node2, false, (child) => visit(node1, child));
+          descend(2, node2, true, (child) => visit(node1, child));
+        }
+        return;
+      }
+      for (const second1 of [false, true]) {
+        descend(1, node1, second1, (child1) => {
+          if (isLeaf2) {
+            visit(child1, node2);
+            return;
+          }
+          // (greater, less) of the same node is (less, greater) again
+          if (!(second1 && node1 === node2)) descend(2, node2, false, (child2) => visit(child1, child2));
+          descend(2, node2, true, (child2) => visit(child1, child2));
+        });
+      }
+    };
+    visit(0, 0);
+    return pairs.length > 2 * limit ? null : Int32Array.from(pairs);
   }
 }
 

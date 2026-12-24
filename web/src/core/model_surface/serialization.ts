@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/model_surface/serialization.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/model_surface/serialization.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Payloads are parsed JSON. The polygon area fallback needs `await initGeos()` first.
