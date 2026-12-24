@@ -250,4 +250,40 @@ describe("Worker pool", () => {
     started[4].reservation();
     await expect(third).rejects.toMatchObject({ name: "MemoryError" });
   });
+
+  it("drops what the first run registered when a task runs again", async () => {
+    const { started, submit } = createPool(1000);
+    const first = submit();
+    const other = submit();
+    const { memory } = started[0];
+    memory.reserve(600);
+    started[0].reservation();
+    await settled();
+    expect([started[2].memory.registeredBytes, started[2].memory.availableBytes]).toEqual([0, 1000]);
+    // A late change by the stopped Worker does not reach the new run.
+    memory.reserve(-600);
+    expect(started[2].memory.registeredBytes).toBe(0);
+    started[1].finish();
+    started[2].finish();
+    await expect(Promise.all([first, other])).resolves.toEqual(["done", "done"]);
+  });
+
+  it("does not run a task again after a shutdown or a cancellation", async () => {
+    const { started, submit, pool } = createPool();
+    const controller = new AbortController();
+    const cancelled = submit(undefined, controller.signal);
+    started[0].reservation();
+    controller.abort();
+    await expect(cancelled).rejects.toBeInstanceOf(TaskCancelled);
+    await settled();
+    expect([started.length, pool.outstandingTasks]).toEqual([1, 0]);
+
+    const stopped = submit();
+    const failed = expect(stopped).rejects.toMatchObject({ name: "MemoryError" });
+    pool.shutdown();
+    started[1].reservation();
+    await settled();
+    expect([started.length, pool.outstandingTasks, started[1].isTerminated]).toEqual([2, 0, true]);
+    await failed;
+  });
 });

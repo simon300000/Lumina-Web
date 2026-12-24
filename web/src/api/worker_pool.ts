@@ -217,7 +217,8 @@ export class WorkerPoolManager {
       const broken = error instanceof BrokenProcessPool;
       // The module could not reserve its memory because other Workers hold theirs. Free the idle ones and run
       // the task once more. Transferred buffers are gone, so such a task cannot run again.
-      retry = isReservationError(error) && !job.cancelled && !job.retried && !job.options.transfer?.length;
+      retry = this.started && isReservationError(error) &&
+        !job.cancelled && !job.retried && !job.options.transfer?.length;
       if (retry) {
         log.warning("A WASM module could not reserve its memory; the task runs again", {
           event: "worker_memory_reservation_retry",
@@ -248,6 +249,8 @@ export class WorkerPoolManager {
       if (retry) {
         for (const idle of this.idle.splice(0)) idle.terminate();
         job.retried = true;
+        // What the first run registered went away with its Worker.
+        job.memory = new TaskMemory();
         this.queue.unshift(job);
       }
       this.schedule();
