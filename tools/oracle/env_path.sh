@@ -1,8 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Sourced by setup.sh.
+# Sourced by setup.sh and run.sh.
 #
+# Each upstream revision has its own environment, so that branches of different revisions can be used
+# at the same time. "oracle" (without a revision) belongs to ec3df716.
+ORACLE_ENV_NAME=oracle-e31d78c8
+
 # check_env_path ENVIRONMENT ROOT TOOLCHAIN  (absolute paths without links)
-# Fails unless setup.sh may delete, clear or write ENVIRONMENT. It must be TOOLCHAIN/oracle or
+# Fails unless setup.sh may delete, clear or write ENVIRONMENT. It must be TOOLCHAIN/$ORACLE_ENV_NAME or
 # ROOT/build/oracle-env-<name>. If it exists, it must also be a Python environment made with a
 # Python from the pinned toolchain. Only reads files and never starts a Python.
 #
@@ -11,9 +15,9 @@
 check_env_path() {
   local env="$1" root="$2" toolchain="$3" name home home_real python_real
   name="${env##*/}"
-  if [ "$env" != "$toolchain/oracle" ]; then
+  if [ "$env" != "$toolchain/$ORACLE_ENV_NAME" ]; then
     if [ "${env%/*}" != "$root/build" ] || [ "${name#oracle-env-}" = "$name" ]; then
-      echo "the environment must be .toolchain/oracle or build/oracle-env-<name>: $env" >&2; return 1
+      echo "the environment must be .toolchain/$ORACLE_ENV_NAME or build/oracle-env-<name>: $env" >&2; return 1
     fi
     case "${name#oracle-env-}" in
       ""|*[!A-Za-z0-9_-]*) echo "invalid environment name: $name" >&2; return 1 ;;
