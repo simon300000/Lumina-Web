@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import "../src/api/app";
 import { isStaticCatalog, materialRegistryUrl, resourceProvider } from "../src/core/public_resources";
+import { prepareContribution } from "../src/core/resource_contribution";
 import { SOURCES_KEY } from "../src/core/resource_sources";
 import * as library from "../src/core/single_stage/material_library";
 import * as materialSync from "../src/core/single_stage/material_sync";
@@ -133,5 +134,30 @@ describe("saved resource sources", () => {
     expect(await materialRegistryUrl()).toBe(url);
     expect(await resourceProvider("MATERIAL")).toBe("github");
     expect(await isStaticCatalog(RAW)).toBe(true);
+  });
+});
+
+it("a contribution has no local paths, and only the public fields of the backings", async () => {
+  const directory = "materials/瑞贝思/PLA 白";
+  const backing = (side: string) => ({
+    id: side, revision: "1", side, thickness_mm: 3, reflectance_ratio: [0.5], device_path: "/home/x",
+    optics: { unit: "reflectance_ratio", channel_kind: "gray", geometry: "45/0", response_curve_ref: "/home/x/a.csv", x: 1 },
+  });
+  const saved = JSON.parse(old.updated_twice[`${directory}/material.json`]) as Dict;
+  await writeLibrary({
+    ...old.updated_twice,
+    [`${directory}/material.json`]: JSON.stringify({
+      ...saved, backing_snapshot: { white: backing("white"), black: backing("black") },
+      fit_summary: { ...(saved.fit_summary as Dict), warnings: ["low contrast", "see /home/x/log"], report_path: "/home/x" },
+    }),
+  });
+  const prepared = await prepareContribution("materials", "瑞贝思/PLA 白");
+  const text = new TextDecoder().decode(prepared.files.get("material.json"));
+  expect(text).not.toContain("/home/x");
+  const archive = JSON.parse(text) as Dict;
+  expect(archive.fit_summary).toMatchObject({ warnings: ["low contrast"] });
+  expect((archive.backing_snapshot as Dict).white).toEqual({
+    id: "white", revision: "1", side: "white", thickness_mm: 3, reflectance_ratio: [0.5],
+    optics: { unit: "reflectance_ratio", channel_kind: "gray", geometry: "45/0" },
   });
 });

@@ -33,6 +33,13 @@ describe("settings", () => {
     expect(result).toEqual(status ? { status } : { error, message });
   });
 
+  test.each(["materials.luminastudio.com.cn", "MATERIALS.luminastudio.com.cn."])("the read-only mirror %s is refused", async (host) => {
+    setEnv(ENV, `https://${host}/api/material-registry/v1`);
+    await expect(new ContributionConnection().status()).rejects.toMatchObject({
+      status: 503, message: "The configured contribution server is a read-only mirror. Use a writable registry.",
+    });
+  });
+
   test("the vault settings are not used", async () => {
     // Upstream needs a server of the desktop app on 127.0.0.1 and its key. All other values are ignored.
     for (const { url, available } of environment.vault) {
