@@ -211,8 +211,8 @@ def run(entry):
     stub = entry["template_stub"]
 
     def fake(printer_id, slicer="BambuStudio", nozzle_size=None, device_profile_id=None, *,
-             custom_3mf_template_id=None):
-        calls.append([printer_id, slicer, nozzle_size, device_profile_id, custom_3mf_template_id])
+             custom_3mf_template_id=None, prepare_materials=True):
+        calls.append([printer_id, slicer, nozzle_size, device_profile_id, custom_3mf_template_id, prepare_materials])
         if stub and "raise" in stub:
             kind, arg = stub["raise"]
             raise EXCEPTIONS[kind]() if arg is None else EXCEPTIONS[kind](arg)
@@ -238,6 +238,6 @@ for entry in CASES:
 os.environ.pop("LUMINA_MACHINE_REGISTRY_DIR", None)
 
 save_json(OUT / "cases.json", {"registries": REGISTRIES, "cases": results})
-write_manifest(OUT, source="Lumina-Layers ec3df716 api/export_device_validation.py run in the oracle sandbox",
+write_manifest(OUT, source="Lumina-Layers e31d78c8 api/export_device_validation.py run in the oracle sandbox",
                license="AGPL-3.0-only")
 print("done", len(results), {p.name: p.stat().st_size for p in OUT.iterdir()})
