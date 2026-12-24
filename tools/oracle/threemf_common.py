@@ -43,17 +43,17 @@ def fixed_uuids() -> Iterator[FixedUuids]:
 
 
 # web/test/support/threemf_package.ts sets the same day.
-METADATA_DAY = (2026, 12, 2)
+METADATA_DAY = dt.datetime(2026, 12, 2, 12, tzinfo=dt.timezone.utc)
 
 
-def fix_metadata_date(*day: int) -> None:
-    """Every 3MF carries its creation day. Use METADATA_DAY (or the given year, month, day) instead of today."""
+def fix_metadata_date() -> None:
+    """Every 3MF carries its creation day. Use METADATA_DAY instead of today."""
     from utils import slicer_3mf_metadata
 
     class FixedDatetime(dt.datetime):
         @classmethod
         def now(cls, tz: dt.tzinfo | None = None) -> dt.datetime:
-            return dt.datetime(*(day or METADATA_DAY), 12, tzinfo=tz)
+            return METADATA_DAY
 
     slicer_3mf_metadata.datetime = FixedDatetime
 
