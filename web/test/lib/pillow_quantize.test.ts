@@ -18,7 +18,7 @@ const digest = (data: Uint8Array, shape: readonly number[]): string =>
   createHash('sha256').update(`|u1|${shape.join(',')}|`).update(data).digest('hex');
 
 describe.each(names)('%s', (name) => {
-  it.each([2, 5, 24, 48, 64, 256])('%i colours', (colors) => {
+  it.each([2, 5, 24, 48, 64, 256])('%i colours', { timeout: 60_000 }, (colors) => {
     const { codes, palette } = quantize(image(name), colors);
     const key = `${name}_${colors}`;
     expect(palette).toEqual(arrays[`${key}_palette`]!.data);

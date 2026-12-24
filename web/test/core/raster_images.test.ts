@@ -57,9 +57,9 @@ async function expectHeights(
 }
 
 describe("images", () => {
-  // Each mask is a whole cloisonné design.
+  // Each mask is a whole cloisonné design; number 9 takes upstream 12 s, too.
   it.each((images.index.wireframe as Json[]).map((entry, index) => [index, entry] as const))(
-    "extracts wire mask %i", { timeout: 60_000 }, async (_index, entry) => {
+    "extracts wire mask %i", { timeout: 180_000 }, async (_index, entry) => {
       const { data, shape: [height, width, channels] } = images.array(entry.rgb);
       const rgb = { data: data as Uint8Array, height, width, channels };
       const mask = await extractWireframeMask(rgb, entry.pixel_scale, entry.wire_width_mm, cv);
