@@ -486,6 +486,10 @@ function fakeDir(tree: Record<string, number | null> | null): { dir: OutputDir; 
 describe("cache cleanup", () => {
   const cache = fixture<{
     cleanup: { name: string; tree: Record<string, number | null> | null; deleted: number; freed: number; remaining: string[] }[];
+    referenced: {
+      name: string; files: Record<string, number>; registry: string[]; held: string[];
+      deleted: number; freed: number; remaining: string[];
+    }[];
     endpoint: (Answer & { registry: number; sessions: number; tree: Record<string, number> })[];
     forbidden_origin: Answer;
     constants: { cleanable: string[]; protected: string[]; forbidden_detail: string };
@@ -633,6 +637,19 @@ describe("cache cleanup", () => {
       expect(await fileExists(result)).toBe(true);
       const idle = await storageOutputDir(() => false);
       expect(await cleanupOutputDir(idle)).toEqual([1, 77]);
+    });
+
+    it.each(cache.referenced.map((c) => [c.name, c] as const))("keeps files that are still used: %s", async (_name, expected) => {
+      const paths = new Map<string, string>();
+      for (const [name, size] of Object.entries(expected.files)) {
+        paths.set(name, await make(size, name.slice(name.indexOf("."))));
+      }
+      for (const name of expected.registry) await fileRegistry.registerPath("s", paths.get(name)!, name);
+      const result = await withBusyFiles(expected.held.map((name) => paths.get(name)!), async () =>
+        cleanupOutputDir(await storageOutputDir(() => false)));
+      expect(result).toEqual([expected.deleted, expected.freed]);
+      const left = new Set(await listFilePaths());
+      expect([...paths].filter(([, path]) => left.has(path)).map(([name]) => name)).toEqual(expected.remaining);
     });
 
     it("does not delete a file that got a record after the scan", async () => {

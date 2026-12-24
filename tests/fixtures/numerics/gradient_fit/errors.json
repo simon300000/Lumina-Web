@@ -104,7 +104,12 @@
    },
    "status": 500,
    "response": {
-    "detail": "Gradient card Stage A extraction failed. Check the server log for details."
+    "detail": {
+     "code": "internal_processing_error",
+     "stage": "extractor",
+     "message": "Processing failed. Use the request ID to locate the error.",
+     "recoverable": false
+    }
    }
   },
   {

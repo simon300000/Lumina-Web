@@ -3,7 +3,7 @@
 
     tools/oracle/run.sh python tools/oracle/gen_services_calibration_api.py
 
-Writes tests/fixtures/services/calibration/api.json. Runs the calibration router alone in a FastAPI app
+Writes tests/fixtures/services/calibration/api.json. Runs the complete application
 with its own FileRegistry, through TestClient (no network). Fixed as in gen_services_calibration.py:
 ``uuid.uuid4`` (one sequence per request; it also gives the file ids and the export owner id),
 ``datetime.now()`` of core/naming.py and core/single_stage/kit.py, ``MODELS_DIR``, ``TEMP_DIR`` of the registry, and ``Stats.increment``
@@ -46,8 +46,7 @@ import core.calibration as calibration  # noqa: E402
 import core.naming as naming  # noqa: E402
 from api import dependencies  # noqa: E402
 from api.file_registry import FileRegistry  # noqa: E402
-from api.routers import calibration as calibration_router  # noqa: E402
-from fastapi import FastAPI  # noqa: E402
+from api.app import create_app  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 OUT = FIXTURES / "services" / "calibration"
@@ -77,10 +76,11 @@ stats_calls: list[str] = []
 calibration.Stats.increment = staticmethod(lambda key: stats_calls.append(key))  # type: ignore[method-assign]
 
 REGISTRY = FileRegistry()
-app = FastAPI()
-app.include_router(calibration_router.router)
+app = create_app()  # With its answers to errors.
 app.dependency_overrides[dependencies.get_file_registry] = lambda: REGISTRY
-client = TestClient(app, base_url="http://127.0.0.1:8000", raise_server_exceptions=False)
+# With a request id, the application does not take one from the sequence of ``uuid.uuid4``.
+client = TestClient(app, base_url="http://127.0.0.1:8000", raise_server_exceptions=False,
+                    headers={"X-Request-ID": "test"})
 
 
 def sha(data: bytes) -> str:

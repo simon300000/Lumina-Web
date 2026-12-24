@@ -20,16 +20,16 @@ export const POINTERS = ['cross_validation_fits', 'fit_calls', 'refit', 'samples
 export const E = `
   C0 E abs_threshold aggregation_method aggregation_selection anchor_penalty archives base_mm bias_flag_count bias_flags
   black black_C0 black_corner_points black_detected_corner_order black_detected_orientation black_image
-  black_orientation black_signal_strength black_zero_rgb block_mm brand call channel_count channel_index col color_name
+  black_orientation black_signal_strength black_zero_rgb block_mm brand call channel_count channel_index code col color_name
   color_source colors contribution dataset_layout dataset_zip delta_e_gap detail directory_name display_name
   estimated_k estimated_rgb excluded_runs flat fresh_index gap_mm grid_cols grid_rows height image_source
   imported_count index is_fresh jobs k kind layer_height_mm locked_to manual_black_orientation manual_override
   manual_white_orientation margin_mm material_default material_name max_abs_diff max_delta_e max_rel_diff
   max_step_layers mean_delta_e median message method orientation orientation_reliable param_type
-  per_substrate_sample_count pixel_mm reason rel_threshold required_labels rmse_linear row run_white_c0 sample_boxes
+  per_substrate_sample_count pixel_mm reason recoverable rel_threshold required_labels rmse_linear row run_white_c0 sample_boxes
   sample_count save_mode schema_version selected_indices selected_run_count selection selection_strategy
   server_files session_median session_white_c0_reference shared_model_filename shrink_xy_mm signal_strength source
-  stage_a_params_file status step_layers structural_flag_count structural_flags substrate_count
+  stage stage_a_params_file status step_layers structural_flag_count structural_flags substrate_count
   substrate_display_name substrate_id substrate_idx substrates target_directory_name thickness_layers thickness_mm
   verification_count warnings warp_height_px warp_sha256 warp_width_px white white_C0 white_c0_avg
   white_corner_points white_detected_corner_order white_detected_orientation white_image white_orientation

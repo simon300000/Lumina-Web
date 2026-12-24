@@ -17,14 +17,13 @@ import { readFileBytes } from '../../../src/engine/storage.ts';
 import { initImageCodec, openImageAsync } from '../../../src/lib/pillow_open.ts';
 import { pyJsonLoads } from '../../../src/lib/python_json.ts';
 import { fixtureBytes } from '../../lib/fixtures.ts';
-import { currentErrors } from '../../support/old_errors.ts';
 import { KNOWN_DIFFERENCES, compare, counted, digest } from './gradient_extract_shared.ts';
 import { CASES } from './gradient_fit_classes.ts';
 
 const steps = CASES.flatMap((name) => {
   const text = readFileSync(new URL(`../../../../tests/fixtures/numerics/gradient_fit/${name}.json`, import.meta.url), 'utf8');
   const { steps: all, shared } = pyJsonLoads(text) as any;
-  return currentErrors(all as any[], { stage: 'extractor' }).map((step, index) => ({ label: `${name} step ${index}`, step, shared }))
+  return (all as any[]).map((step, index) => ({ label: `${name} step ${index}`, step, shared }))
     .filter(({ step }) => step.request.call === 'extract-gradient-card-stage-a');
 });
 
