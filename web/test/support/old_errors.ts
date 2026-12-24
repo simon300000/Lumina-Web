@@ -81,3 +81,17 @@ export function currentErrors<T>(value: T, options: OldErrorOptions): T {
   }
   return value;
 }
+
+/** Add the response fields that upstream e31d78c8 has in api/schemas/responses.py, with their default values. */
+export function withNewMaterialFields<T>(body: T): T {
+  if (Array.isArray(body)) {
+    for (const item of body) withNewMaterialFields(item);
+  } else if (body !== null && typeof body === "object") {
+    for (const child of Object.values(body)) withNewMaterialFields(child);
+    const item = body as Json;
+    if ("directory_name" in item && "verification_history" in item) item.backing_ref ??= null;
+    if ("index_state" in item && "registries" in item) item.restricted_directories ??= [];
+    if ("package_sha256" in item && "card_metadata" in item) item.calibration_provenance ??= null;
+  }
+  return body;
+}
