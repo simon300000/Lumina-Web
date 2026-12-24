@@ -102,4 +102,13 @@ describe("images", () => {
       else expect(checkAspectRatio(a, b, c, d)).toBe(result);
     }
   });
+
+  it("checks aspect ratios against a given limit", () => {
+    // Upstream uses 5% for an uploaded wire map. Exactly 5% gives no warning.
+    expect(checkAspectRatio(105, 100, 100, 100, { maxDeviation: 0.05 })).toBeNull();
+    expect(checkAspectRatio(95, 100, 100, 100, { maxDeviation: 0.05 })).toBeNull();
+    expect(checkAspectRatio(106, 100, 100, 100, { maxDeviation: 0.05 })).toContain("deviation is 6%");
+    expect(checkAspectRatio(106, 100, 100, 100)).toBeNull();
+    expect(checkAspectRatio(1, 0, 1, 1, { maxDeviation: 0.05 })).toContain("height cannot be zero");
+  });
 });
