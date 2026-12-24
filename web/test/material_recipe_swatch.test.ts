@@ -28,14 +28,14 @@ const exports = vi.hoisted(() => ({ records: [] as any[] }));
 vi.mock("../src/utils/bambu_3mf_writer.ts", async (importOriginal) => {
   const original = await importOriginal<typeof import("../src/utils/bambu_3mf_writer.ts")>();
   const { describeScene, exporterKwargs } = await import("./support/five_color.ts");
-  const { describePackage, fixedUuids } = await import("./support/threemf_package.ts");
+  const { METADATA_DATE, describePackage, fixedUuids } = await import("./support/threemf_package.ts");
   const { readFileBytes: read } = await import("../src/engine/storage.ts");
   return {
     ...original,
     exportSceneWithBambuMetadata: async (options: any) => {
       const record: any = { scene: describeScene(options.scene), kwargs: exporterKwargs(options) };
       exports.records.push(record);
-      const path = await original.exportSceneWithBambuMetadata({ ...options, uuid4: fixedUuids().next });
+      const path = await original.exportSceneWithBambuMetadata({ ...options, uuid4: fixedUuids().next, metadataDate: METADATA_DATE });
       record.package = await describePackage(await read(path));
       return path;
     },
@@ -55,7 +55,7 @@ it.each((expected.swatch as any[]).map((c): [string, any] => [c.id, c]))("materi
   const options: Record<string, unknown> = {
     blockSizeMm: c.kwargs.block_size_mm, gapMm: c.kwargs.gap_mm, cols: c.kwargs.cols,
     structureMode: c.kwargs.structure_mode, printerId: c.kwargs.printer_id, slicer: c.kwargs.slicer,
-    nozzleSize: c.kwargs.nozzle_size,
+    nozzleSize: c.kwargs.nozzle_size, faceOrientation: c.kwargs.face_orientation,
   };
   for (const key of Object.keys(options)) if (options[key] === undefined) delete options[key];
   // The reference fixes the file name time (it is written into the package).

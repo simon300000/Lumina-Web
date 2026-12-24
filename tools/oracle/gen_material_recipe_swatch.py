@@ -28,7 +28,7 @@ from typing import Any
 import numpy as np
 
 from oracle_common import FIXTURES, deterministic
-from threemf_common import describe, fixed_uuids
+from threemf_common import describe, fix_metadata_date, fixed_uuids
 
 deterministic()
 
@@ -52,6 +52,7 @@ from core import material_recipe_swatch as mrs  # noqa: E402
 
 # The 3MF name is written into the package, so the time is fixed: the Web test sets its clock to
 # 2026-01-02 03:04:05 local time.
+fix_metadata_date()
 mrs.time = type("FixedTime", (), {"strftime": staticmethod(lambda _format: "20260102_030405")})
 
 OUT = FIXTURES / "material_recipe_swatch"
@@ -151,6 +152,12 @@ CASES: list[tuple[str, list[dict[str, Any]], dict[str, Any]]] = [
     ("one recipe cols 3", [item(["Jade White"], ["#FFFFFF"], "#FFFFFF", layer=0.12)], {"cols": 3}),
     ("seven recipes auto cols", [item([LONG[i], LONG[i + 1]], [LONG_HEX[i], LONG_HEX[i + 1]],
                                       LONG_HEX[i + 2]) for i in range(7)], {}),
+    ("face up", [
+        item(CMYW[:3], CMYW_HEX[:3], "#112233", types=["PLA Basic", "PETG", None]),
+        item(["Yellow", "Black"], ["#FEFE01", "#000000"], "#808080"),
+    ], {"face_orientation": "up"}),
+    ("double-sided ignores face up", [item(["Cyan"], ["#00FFFF"], "#FF0000")],
+     {"face_orientation": "up", "structure_mode": "Double-sided"}),
     ("empty", [], {}),
     ("bad slicer", [item(["White"], ["#FFFFFF"], "#FFFFFF")], {"slicer": "NoSuchSlicer"}),
     ("bad material hex", [item(["White", "Red"], ["#FFFFFF", "#XYZ"], "#FFFFFF")], {}),
