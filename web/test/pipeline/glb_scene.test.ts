@@ -106,6 +106,25 @@ describe("S11 scene", () => {
   });
 });
 
+// Upstream e31d78c8: `backing_mesh = backing_part if backing_part is not None else _build_backing_plate_mesh(...)`.
+test("a batch preview shows the backing of S08 instead of a plate", async () => {
+  const c = reference.cases.find((item: any) => item.outline && item.exported);
+  const plain = (await buildGlbPreviewScene(context(c), cv))!.scene;
+  const backing = new Trimesh(
+    Float64Array.of(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1), Uint32Array.of(0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3), {},
+  );
+  const ctx = { ...context(c), preview_backing_mesh: backing };
+  const { scene } = (await buildGlbPreviewScene(ctx, cv))!;
+  expect([...scene.geometry.keys()]).toEqual([...plain.geometry.keys()]);
+  const name = scene.nodes.get("backing_plate")!;
+  for (const [key, mesh] of scene.geometry) {
+    expect(numbers(mesh.vertices), key).toEqual(numbers((key === name ? backing : plain.geometry.get(key)!).vertices));
+  }
+  // Only batch previews use it.
+  const single = (await buildGlbPreviewScene({ ...ctx, batch_preview: false }, cv))!.scene;
+  expect(numbers(single.geometry.get(name)!.vertices)).toEqual(numbers(plain.geometry.get(name)!.vertices));
+});
+
 // The meshes of kernels.json (tools/oracle/gen_rasterpipe_glb.py), for the rules in glb_helpers.test.ts:
 // "fallback" is what a standard installation does. Vertices, faces and face colours are E here, stricter
 // than those rules; the closed state is E and the volume is within 1e-12, relative (another order of sums).

@@ -648,6 +648,15 @@ function uniqueCodes(values: Uint32Array): { codes: number[]; inverse: Uint32Arr
   return { codes: [...codes], inverse, counts };
 }
 
+export interface SegmentedGlbOptions {
+  maxMeshes?: number;
+  /** The outline of a batch preview, in preview coordinates. */
+  outlineMesh?: Trimesh | null;
+  /** The real backing of a batch preview, in place of a plate from the mask. */
+  backingPart?: Trimesh | null;
+  totalLayers?: number;
+}
+
 /**
  * `generate_segmented_glb` up to the export: one mesh per colour (rare colours merged first), the backing
  * plate, the outline of a batch preview, and an invisible rectangle of the canvas. Writes
@@ -658,9 +667,7 @@ function uniqueCodes(values: Uint32Array): { codes: number[]; inverse: Uint32Arr
 export function buildSegmentedGlbScene(
   cv: OpenCV,
   cache: SegmentedGlbCache,
-  { maxMeshes = 128, outlineMesh = null, totalLayers = 25 }: {
-    maxMeshes?: number; outlineMesh?: Trimesh | null; totalLayers?: number;
-  } = {},
+  { maxMeshes = 128, outlineMesh = null, backingPart = null, totalLayers = 25 }: SegmentedGlbOptions = {},
 ): SegmentedGlbScene | null {
   checkTaskCancelled();
   // Either array form (see toImage): S02 hands mask_solid on as { dtype, shape, data }, P03 as an ImageArray.
@@ -810,14 +817,17 @@ export function buildSegmentedGlbScene(
 
     // 4.5 The backing plate.
     checkTaskCancelled();
-    const backingSource = backing ?? solid;
-    const plate = buildColorExtrudedMesh(backingSource, height, 1, [245, 245, 245, 255]);
-    if (plate === null) {
-      log.warning("Backing plate skipped: mask extrusion returned no mesh");
+    if (backingPart !== null) {
+      scene.addGeometry(backingPart, null, "backing_plate");
     } else {
-      const mesh = applyTransform(plate, scale);
-      mesh.visual.faceColors = [245, 245, 245, 255];
-      scene.addGeometry(mesh, null, "backing_plate");
+      const plate = buildColorExtrudedMesh(backing ?? solid, height, 1, [245, 245, 245, 255]);
+      if (plate === null) {
+        log.warning("Backing plate skipped: mask extrusion returned no mesh");
+      } else {
+        const mesh = applyTransform(plate, scale);
+        mesh.visual.faceColors = [245, 245, 245, 255];
+        scene.addGeometry(mesh, null, "backing_plate");
+      }
     }
     if (outlineMesh !== null) scene.addGeometry(outlineMesh, "Outline", "Outline");
 
@@ -842,7 +852,7 @@ export function buildSegmentedGlbScene(
 export async function generateSegmentedGlb(
   cv: OpenCV,
   cache: SegmentedGlbCache,
-  options: { maxMeshes?: number; outlineMesh?: Trimesh | null; totalLayers?: number } = {},
+  options: SegmentedGlbOptions = {},
 ): Promise<string | null> {
   const built = buildSegmentedGlbScene(cv, cache, options);
   if (built === null) return null;
@@ -929,6 +939,8 @@ export interface GlbPreviewContext extends Record<string, unknown> {
   quantize_colors?: unknown;
   batch_preview?: boolean;
   preview_outline_mesh?: Trimesh | null;
+  /** The separate backing that belongs to the outline, from S08. */
+  preview_backing_mesh?: Trimesh | null;
   progress?: ((fraction: number, message: string) => void) | null;
   // Results
   /** The storage path of the GLB, or null. */
@@ -974,7 +986,7 @@ export async function buildGlbPreviewScene(ctx: GlbPreviewContext, cv?: OpenCV):
 
 /** The cache and options that run() passes to generate_segmented_glb. Loads GEOS and earcut. */
 async function previewCache(ctx: GlbPreviewContext): Promise<{
-  cache: SegmentedGlbCache & Record<string, unknown>; options: { outlineMesh?: Trimesh | null; totalLayers?: number };
+  cache: SegmentedGlbCache & Record<string, unknown>; options: SegmentedGlbOptions;
 }> {
   for (const key of ["matched_rgb", "mask_solid", "pixel_scale", "image_path"]) {
     if (!(key in ctx)) throw new KeyError(key);
@@ -1000,10 +1012,13 @@ async function previewCache(ctx: GlbPreviewContext): Promise<{
     }
     if (budget > 128) cache.glb_max_meshes = budget;
   }
-  let options: { outlineMesh?: Trimesh | null; totalLayers?: number } = {};
+  let options: SegmentedGlbOptions = {};
   if (ctx.batch_preview) {
     if (!("total_layers" in ctx)) throw new KeyError("total_layers");
-    options = { outlineMesh: ctx.preview_outline_mesh ?? null, totalLayers: ctx.total_layers };
+    options = {
+      outlineMesh: ctx.preview_outline_mesh ?? null, backingPart: ctx.preview_backing_mesh ?? null,
+      totalLayers: ctx.total_layers,
+    };
   }
   await Promise.all([initGeos(), initEarcut()]);
   return { cache, options };
