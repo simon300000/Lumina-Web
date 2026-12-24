@@ -19344,5 +19344,4698 @@
    },
    "after": {}
   }
+ ],
+ "wires": [
+  {
+   "names": [],
+   "expected": {
+    "output": "Wire"
+   }
+  },
+  {
+   "names": [
+    "White"
+   ],
+   "expected": {
+    "output": "Wire"
+   }
+  },
+  {
+   "names": [
+    "wire"
+   ],
+   "expected": {
+    "output": "Wire"
+   }
+  },
+  {
+   "names": [
+    "Wire"
+   ],
+   "expected": {
+    "output": "Cloisonne Wire"
+   }
+  },
+  {
+   "names": [
+    "Wire",
+    "Cloisonne Wire"
+   ],
+   "expected": {
+    "output": "Cloisonne Wire (2)"
+   }
+  },
+  {
+   "names": [
+    "Cloisonne Wire"
+   ],
+   "expected": {
+    "output": "Wire"
+   }
+  },
+  {
+   "names": [
+    "Wire",
+    "Wire",
+    "Cloisonne Wire (2)"
+   ],
+   "expected": {
+    "output": "Cloisonne Wire"
+   }
+  },
+  {
+   "names": [
+    "Cloisonne Wire (3)",
+    "Wire",
+    "Cloisonne Wire",
+    "Cloisonne Wire (2)"
+   ],
+   "expected": {
+    "output": "Cloisonne Wire (4)"
+   }
+  },
+  {
+   "names": [
+    "Wire ",
+    "Cloisonne Wire"
+   ],
+   "expected": {
+    "output": "Wire"
+   }
+  }
+ ],
+ "svgs": {
+  "flat": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40mm\" height=\"30mm\" viewBox=\"0 0 40 30\"><rect width=\"30\" height=\"20\" fill=\"#f00\"/></svg>",
+  "gradient": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40mm\" height=\"30mm\" viewBox=\"0 0 40 30\"><defs><linearGradient id=\"g\"><stop stop-color=\"#f00\"/><stop offset=\"1\" stop-color=\"#00f\"/></linearGradient></defs><rect width=\"30\" height=\"20\" fill=\"url(#g)\"/></svg>"
+ },
+ "process": [
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "BambuStudio",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "OrcaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "auto_brim",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.22",
+     "initial_layer_line_width": "0.22",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "flat",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "line_width": "0.42",
+     "initial_layer_line_width": "0.42",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.2",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": "0.4",
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "high-fidelity"
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 1.2,
+    "modeling_mode": "vector",
+    "surface_overlay_enabled": true
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "initial_layer_height": "0.08",
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_shell_layers": "1",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": null,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  },
+  {
+   "params": {
+    "nozzle_size": null,
+    "color_layers": 5,
+    "spacer_thick": 2.0,
+    "modeling_mode": "vector",
+    "backing_infill_density_percent": 15
+   },
+   "image": "gradient",
+   "slicer": "PrusaSlicer",
+   "backing_height_mm": 0.8,
+   "expected": {
+    "output": {
+     "wall_loops": "1",
+     "top_shell_layers": "0",
+     "bottom_surface_pattern": "monotonicline",
+     "elefant_foot_compensation": "0",
+     "sparse_infill_pattern": "zig-zag",
+     "travel_speed": "150",
+     "enable_support": "0",
+     "brim_width": "5",
+     "brim_type": "outer_only",
+     "layer_height": "0.08",
+     "initial_layer_height": "0.08",
+     "infill_direction": "0",
+     "internal_solid_infill_pattern": "monotonic",
+     "bottom_shell_thickness": "0",
+     "top_shell_thickness": "0",
+     "bottom_shell_layers": "5",
+     "sparse_infill_density": "100%"
+    }
+   }
+  }
  ]
 }

@@ -58,7 +58,7 @@ export interface MachineRegistryView {
 export interface TemplatePort {
   listTemplates(): Promise<Record<string, unknown>[]>;
   importTemplate(
-    payload: Uint8Array, name: string, options: { slicerHint?: string },
+    file: Blob, name: string, options: { slicerHint?: string },
   ): Promise<Record<string, unknown> & { id: string }>;
   deleteTemplate(templateId: string): Promise<void>;
 }

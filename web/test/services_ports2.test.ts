@@ -2,8 +2,9 @@
 // The ports connected to threemf and lutcore (`api/ports_wiring.ts`), with the real modules.
 // References: tools/oracle/gen_services_ports2.py (tests/fixtures/services/ports2/) and the earlier
 // tools/oracle/gen_services_system.py (printers, slicers, bed model). Rules, fixed before any web result, all exact:
-// - templates: status and body of every step (parsed keeping 1 vs 1.0, compared as Python JSON text); after every
-//   step the stored document names and the SHA-256 of each stored text.
+// - templates: status and body of every step (compared as Python JSON text; responses carry plain numbers, so 1 and
+//   1.0 are the same there); after every step the stored document names and the SHA-256 of each stored text, which
+//   keeps them apart.
 // - snapshots: Python's json.dumps(snapshot, ensure_ascii=False) equals the web snapshot from ticket.json, dumped
 //   the same way.
 // - luts: the `lut` result and every file of the ticket directory (names and texts).
@@ -17,6 +18,7 @@ import { resetEnv, setEnv } from "../src/api/environ";
 import { collectSyncAttachments } from "../src/api/feedback_assembler";
 import { ensureMachineRegistrySource, machineRegistryAssetExists } from "../src/api/machine_registry_source";
 import { wirePorts } from "../src/api/ports_wiring";
+import { plain } from "../src/api/project_workflows";
 import { type SystemPorts, setSystemPorts, systemPorts } from "../src/api/system_ports";
 import { setLogSink } from "../src/api/structured_logging";
 import { contributionDeps } from "../src/core/resource_contribution_deps";
@@ -212,7 +214,7 @@ describe("3MF templates in IndexedDB, through the system router and the feedback
     }
     expect(result.status).toBe(step.status);
     expect(pyJsonDumps(pyJsonLoads(result.text), { ensureAscii: false }))
-      .toBe(pyJsonDumps(templatePy.steps[index]!.body, { ensureAscii: false }));
+      .toBe(pyJsonDumps(plain(templatePy.steps[index]!.body), { ensureAscii: false }));
     expect(await storedTemplates()).toEqual(step.stored);
   });
 

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/template_material_mapping.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/template_material_mapping.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /** Prepare derived template routing maps without changing saved material data. */
 
 import { getPrinterProfile } from "../config/printers.ts";
 import { deepcopyJson, pyBool, pyGet } from "../lib/py_builtins.ts";
-import type { MetadataTarget } from "../utils/fatcat_metadata.ts";
+import { type MetadataTarget, projectSourceHints } from "../utils/fatcat_metadata.ts";
 import { TemplateLayoutError, TemplateMaterialMappingError } from "./errors.ts";
 
 const hasOwn = (target: object, key: string): boolean => Object.prototype.hasOwnProperty.call(target, key);
@@ -25,7 +25,7 @@ function singleCarriageCount(values: unknown, maximum: number): number | null {
   return Array.isArray(values) && values.length === 1 ? hotendIndex(values[0], maximum) : null;
 }
 
-/** Validate saved zero-based SwapTek indices and return FatCat's one-based plate map. (@ e31d78c8) */
+/** Validate saved zero-based SwapTek indices and return FatCat's one-based plate map. */
 export function p3cManualFilamentMaps(
   project: Readonly<Record<string, any>>, slicerId: string, source: Readonly<Record<string, any>>,
 ): number[] | null {
@@ -73,7 +73,7 @@ export function p3cManualFilamentMaps(
 /** Invalidate stale automatic Bambu routing caches on an export-only copy. */
 export function prepareTemplateForExport(
   template: Readonly<Record<string, any>>,
-  options: { target: MetadataTarget },
+  options: { target: MetadataTarget; targetSlots?: number | null },
 ): Record<string, any> {
   const { target } = options;
   const prepared: Record<string, any> = deepcopyJson({ ...template });
@@ -102,8 +102,12 @@ export function prepareTemplateForExport(
       // manual assignments or replace the material preset/variant arrays.
       delete prepared[field];
     } else {
-      throw new TemplateMaterialMappingError(field, materialCount, values.length, safeMode);
+      throw new TemplateMaterialMappingError(field, materialCount, values.length, safeMode, {
+        ...projectSourceHints(template),
+        target_slots: options.targetSlots ?? materialCount,
+      });
     }
   }
+  p3cManualFilamentMaps(prepared, target.slicerId, projectSourceHints(template));
   return prepared;
 }

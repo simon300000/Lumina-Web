@@ -184,6 +184,15 @@ export class PlatePreviewRenderer {
     const size = PREVIEW_SIZE;
     const { centerX, centerY, scale, depth, top, pick } = this;
     const m = transform ?? [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
+    // The errors of the native rasterizer, in its order. Unused vertices are checked as well.
+    if (!m.every((value) => Number.isFinite(Number(value)))) throw new ValueError("transform must be finite");
+    const vertexCount = vertices.length / 3;
+    for (let i = 0; i < faces.length; i += 1) {
+      if (!(faces[i]! >= 0 && faces[i]! < vertexCount)) throw new ValueError("face index is out of range");
+    }
+    for (let i = 0; i < vertices.length; i += 1) {
+      if (!Number.isFinite(vertices[i]!)) throw new ValueError("vertex coordinates must be finite");
+    }
     const points = new Float64Array(vertices.length);
     for (let i = 0; i < points.length; i += 3) {
       const [x, y, z] = [vertices[i]!, vertices[i + 1]!, vertices[i + 2]!];

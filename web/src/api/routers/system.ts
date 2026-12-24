@@ -35,6 +35,7 @@ import { activeRequests, fileRegistry, sessionStore, workerPool } from "../depen
 import { toHttpException } from "../errors";
 import { UploadedImageTooLargeError, ensurePngTempfile, uploadToTempfile } from "../file_bridge";
 import type { FileEntry, FileRegistry } from "../file_registry";
+import { plain } from "../project_workflows";
 import {
   CacheCleanupDetails,
   type ClearCacheResult,
@@ -90,7 +91,7 @@ function stemOf(name: string): string {
 // ---------------------------------------------------------------------------
 
 /** List saved 3MF template metadata. 列出已保存的 3MF 模板信息。 */
-router.get("/3mf-templates", {}, async () => ({ templates: await systemPorts().templates.listTemplates() }));
+router.get("/3mf-templates", {}, async () => ({ templates: plain(await systemPorts().templates.listTemplates()) }));
 
 /** Import printer settings from a 3MF. 从 3MF 导入打印机设置。 */
 router.post("/3mf-templates", {
@@ -99,9 +100,8 @@ router.post("/3mf-templates", {
   const { file, name, slicer } = form;
   let metadata: Record<string, unknown> & { id: string };
   try {
-    const payload = new Uint8Array(await file.arrayBuffer());
     metadata = await systemPorts().templates.importTemplate(
-      payload,
+      file,
       name.trim() || stemOf(file.name || "Template"),
       slicer ? { slicerHint: slicer } : {},
     );
@@ -111,7 +111,7 @@ router.post("/3mf-templates", {
     throw exc;
   }
   log.info("Custom 3MF template imported", { event: "system_3mf_template_import_done", template_id: metadata.id });
-  return metadata;
+  return plain(metadata);
 });
 
 /** Delete a saved 3MF template. 删除已保存的 3MF 模板。 */

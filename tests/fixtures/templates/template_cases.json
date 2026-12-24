@@ -1,14 +1,20 @@
 {
  "zips": [
+  "bad-crc.3mf",
   "bad-json.3mf",
   "bad-utf8-sidecar.3mf",
   "bad-utf8.3mf",
   "bambu-map-manual.3mf",
   "bambu-map.3mf",
   "bom-json.3mf",
+  "bzip2.3mf",
+  "declared-smaller.3mf",
   "dir-entries.3mf",
+  "directory-too-large.3mf",
   "duplicate-members.3mf",
   "empty.3mf",
+  "encrypted.3mf",
+  "expanded-too-large.3mf",
   "geometry-only.3mf",
   "invalid-project.3mf",
   "invalid-source.3mf",
@@ -17,8 +23,12 @@
   "not-a-zip.bin",
   "orca-as-bambu-paths.3mf",
   "orca.3mf",
+  "other-part-large.3mf",
+  "part-at-limit.3mf",
+  "part-too-large.3mf",
   "project.3mf",
   "stored.3mf",
+  "too-many-entries.3mf",
   "truncated.3mf",
   "unknown-source.3mf"
  ],
@@ -38,10 +48,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": null
+    "source_version": null,
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000001.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000001\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000001.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000001\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null, \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -74,10 +90,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": "1.0"
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000002.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000002\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000002.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000002\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -96,10 +118,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": null
+    "source_version": null,
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000003.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000003\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000003.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000003\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null, \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -132,10 +160,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": "1.0"
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000004.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000004\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000004.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000004\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -154,10 +188,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": null
+    "source_version": null,
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000005.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000005\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\"}}"
+    "user/00000000000000000000000000000005.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000005\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null, \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\"}}"
    },
    "filesRemoved": []
   },
@@ -190,10 +230,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": "1.0"
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000006.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000006\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\"}}"
+    "user/00000000000000000000000000000006.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000006\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\"}}"
    },
    "filesRemoved": []
   },
@@ -212,10 +258,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": null,
-    "source_version": null
+    "source_version": null,
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000007.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000007\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"OrcaSlicer\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": null}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000007.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000007\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"OrcaSlicer\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": null, \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -234,10 +286,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": null,
-    "source_version": "1.0"
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000008.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000008\", \"name\": \"3MF template\", \"printer_model\": \"P1S\", \"slicer\": \"OrcaSlicer\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000008.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000008\", \"name\": \"3MF template\", \"printer_model\": \"P1S\", \"slicer\": \"OrcaSlicer\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -298,10 +356,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": null,
-    "source_version": "1.0"
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000009.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000009\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000009.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000009\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -600,10 +664,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": null,
-    "source_version": "1.0"
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/0000000000000000000000000000000a.json": "{\"metadata\": {\"id\": \"0000000000000000000000000000000a\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/0000000000000000000000000000000a.json": "{\"metadata\": {\"id\": \"0000000000000000000000000000000a\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": null, \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -748,10 +818,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 3,
     "source_slicer": "BambuStudio",
-    "source_version": null
+    "source_version": null,
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/0000000000000000000000000000000d.json": "{\"metadata\": {\"id\": \"0000000000000000000000000000000d\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 3, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"filament_settings_id\": [\"a\", \"b\", \"c\"], \"filament_map_mode\": \"Auto For Flush\", \"filament_nozzle_map\": [\"0\", \"1\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/0000000000000000000000000000000d.json": "{\"metadata\": {\"id\": \"0000000000000000000000000000000d\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 3, \"source_slicer\": \"BambuStudio\", \"source_version\": null, \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"filament_settings_id\": [\"a\", \"b\", \"c\"], \"filament_map_mode\": \"Auto For Flush\", \"filament_nozzle_map\": [\"0\", \"1\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -784,10 +860,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 3,
     "source_slicer": "BambuStudio",
-    "source_version": "1.0"
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/0000000000000000000000000000000e.json": "{\"metadata\": {\"id\": \"0000000000000000000000000000000e\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 3, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"filament_settings_id\": [\"a\", \"b\", \"c\"], \"filament_map_mode\": \"Auto For Flush\", \"filament_nozzle_map\": [\"0\", \"1\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/0000000000000000000000000000000e.json": "{\"metadata\": {\"id\": \"0000000000000000000000000000000e\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 3, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"filament_settings_id\": [\"a\", \"b\", \"c\"], \"filament_map_mode\": \"Auto For Flush\", \"filament_nozzle_map\": [\"0\", \"1\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -858,10 +940,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": null
+    "source_version": null,
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000011.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000011\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000011.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000011\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null, \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -894,10 +982,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": "1.0"
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000012.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000012\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000012.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000012\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -916,10 +1010,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": null
+    "source_version": null,
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000013.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000013\", \"name\": \"My template\", \"printer_model\": \"second\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null}, \"settings\": {\"printer_model\": \"second\", \"filament_settings_id\": [\"x\", \"y\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000013.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000013\", \"name\": \"My template\", \"printer_model\": \"second\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null, \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"second\", \"filament_settings_id\": [\"x\", \"y\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -952,10 +1052,16 @@
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": "1.0"
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000014.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000014\", \"name\": \"Name\", \"printer_model\": \"second\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"second\", \"filament_settings_id\": [\"x\", \"y\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000014.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000014\", \"name\": \"Name\", \"printer_model\": \"second\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"second\", \"filament_settings_id\": [\"x\", \"y\"], \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -991,6 +1097,466 @@
    "op": [
     "import",
     "empty.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "part-at-limit.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "part-at-limit.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "part-at-limit.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "part-too-large.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP entry expanded size exceeds 134217728 bytes.",
+    "error_type": "zip_entry_too_large"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "part-too-large.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP entry expanded size exceeds 134217728 bytes.",
+    "error_type": "zip_entry_too_large"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "part-too-large.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP entry expanded size exceeds 134217728 bytes.",
+    "error_type": "zip_entry_too_large"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "other-part-large.3mf",
+    "  My template  ",
+    null
+   ],
+   "output": {
+    "id": "00000000000000000000000000000015",
+    "name": "My template",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": null,
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000015.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000015\", \"name\": \"My template\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": null, \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "other-part-large.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "other-part-large.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "output": {
+    "id": "00000000000000000000000000000016",
+    "name": "Name",
+    "printer_model": "P1S",
+    "slicer": "BambuStudio",
+    "nozzle_diameter": "0.4",
+    "filament_count": 2,
+    "source_slicer": "BambuStudio",
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
+   },
+   "filesChanged": {
+    "user/00000000000000000000000000000016.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000016\", \"name\": \"Name\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "expanded-too-large.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP total expanded size exceeds 2147483648 bytes.",
+    "error_type": "zip_expanded_too_large"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "expanded-too-large.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP total expanded size exceeds 2147483648 bytes.",
+    "error_type": "zip_expanded_too_large"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "expanded-too-large.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP total expanded size exceeds 2147483648 bytes.",
+    "error_type": "zip_expanded_too_large"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "too-many-entries.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP contains more than 4096 entries.",
+    "error_type": "zip_too_many_entries"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "too-many-entries.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP contains more than 4096 entries.",
+    "error_type": "zip_too_many_entries"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "too-many-entries.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP contains more than 4096 entries.",
+    "error_type": "zip_too_many_entries"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "directory-too-large.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP central directory exceeds 8388608 bytes.",
+    "error_type": "zip_central_directory_too_large"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "directory-too-large.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP central directory exceeds 8388608 bytes.",
+    "error_type": "zip_central_directory_too_large"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "directory-too-large.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ZipBudgetError",
+    "message": "ZIP central directory exceeds 8388608 bytes.",
+    "error_type": "zip_central_directory_too_large"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "declared-smaller.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "declared-smaller.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "declared-smaller.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-crc.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-crc.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bad-crc.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "encrypted.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "encrypted.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "encrypted.3mf",
+    "Name",
+    "Bambu"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bzip2.3mf",
+    "  My template  ",
+    null
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bzip2.3mf",
+    "",
+    "orca"
+   ],
+   "error": {
+    "type": "ValueError",
+    "message": "Import a project 3MF containing printer and material settings, not a geometry-only 3MF"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "import",
+    "bzip2.3mf",
     "Name",
     "Bambu"
    ],
@@ -1093,17 +1659,23 @@
     " bambu_studio "
    ],
    "output": {
-    "id": "00000000000000000000000000000015",
+    "id": "00000000000000000000000000000017",
     "name": "hinted",
     "printer_model": "P1S",
     "slicer": "BambuStudio",
     "nozzle_diameter": "0.4",
     "filament_count": 2,
     "source_slicer": "BambuStudio",
-    "source_version": "1.0"
+    "source_version": "1.0",
+    "print_process": {
+     "wall_generator": "arachne",
+     "initial_layer_line_width_mm": null,
+     "min_feature_size_pct": null,
+     "min_bead_width_pct": null
+    }
    },
    "filesChanged": {
-    "user/00000000000000000000000000000015.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000015\", \"name\": \"hinted\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\"}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
+    "user/00000000000000000000000000000017.json": "{\"metadata\": {\"id\": \"00000000000000000000000000000017\", \"name\": \"hinted\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.4\", \"filament_count\": 2, \"source_slicer\": \"BambuStudio\", \"source_version\": \"1.0\", \"print_process\": {\"wall_generator\": \"arachne\", \"initial_layer_line_width_mm\": null, \"min_feature_size_pct\": null, \"min_bead_width_pct\": null}}, \"settings\": {\"printer_model\": \"P1S\", \"nozzle\": \"0.4\", \"filament_settings_id\": [\"PLA A\", \"PLA B\"], \"plate\": \"textured\", \"layer_height\": 0.2, \"wipe\": 1.0, \"big\": 12345678901234567890, \"text\": \"é中😀\", \"nested\": {\"x\": [1, 2.0, null, true]}, \"_lumina_template_plate_value\": \"textured\", \"_lumina_template_sidecar_bed\": \"bed-1\"}}"
    },
    "filesRemoved": []
   },
@@ -1162,7 +1734,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000002",
@@ -1172,7 +1750,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000003",
@@ -1182,7 +1766,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000004",
@@ -1192,7 +1782,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000005",
@@ -1202,7 +1798,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000006",
@@ -1212,7 +1814,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000007",
@@ -1222,7 +1830,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000008",
@@ -1232,7 +1846,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000009",
@@ -1242,7 +1862,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "0000000000000000000000000000000a",
@@ -1252,7 +1878,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "0000000000000000000000000000000d",
@@ -1262,7 +1894,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 3,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "0000000000000000000000000000000e",
@@ -1272,7 +1910,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 3,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000011",
@@ -1282,7 +1926,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000012",
@@ -1292,7 +1942,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000013",
@@ -1302,7 +1958,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000014",
@@ -1312,17 +1974,61 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000015",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000016",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000017",
      "name": "hinted",
      "printer_model": "P1S",
      "slicer": "BambuStudio",
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     }
    ],
    "filesChanged": {},
@@ -1512,10 +2218,22 @@
    ],
    "output": [
     {
-     "id": "hidden"
+     "id": "hidden",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
-     "id": "first"
+     "id": "first",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000001",
@@ -1525,7 +2243,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000002",
@@ -1535,7 +2259,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000003",
@@ -1545,7 +2275,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000004",
@@ -1555,7 +2291,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000005",
@@ -1565,7 +2307,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000006",
@@ -1575,7 +2323,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000007",
@@ -1585,7 +2339,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000008",
@@ -1595,7 +2355,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000009",
@@ -1605,7 +2371,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "0000000000000000000000000000000a",
@@ -1615,7 +2387,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "0000000000000000000000000000000d",
@@ -1625,7 +2403,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 3,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "0000000000000000000000000000000e",
@@ -1635,7 +2419,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 3,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000011",
@@ -1645,7 +2435,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000012",
@@ -1655,7 +2451,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000013",
@@ -1665,7 +2467,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000014",
@@ -1675,24 +2483,79 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000015",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000016",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000017",
      "name": "hinted",
      "printer_model": "P1S",
      "slicer": "BambuStudio",
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
-     "id": "upper"
+     "id": "upper",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
-    5,
     {
-     "id": "unicode"
+     "id": "unicode",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     }
    ],
    "filesChanged": {},
@@ -1999,7 +2862,7 @@
    ],
    "error": {
     "type": "FileNotFoundError",
-    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/temp-for-project-templates/project_3mf_templates/00000000000000000000000000000001.json'"
+    "message": "[Errno 2] No such file or directory: '<worktree>/build/oracle/data/python/temp-for-project-templates/project_3mf_templates/00000000000000000000000000000001.json'"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2236,7 +3099,7 @@
    ],
    "error": {
     "type": "FileNotFoundError",
-    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/templates-user/11111111111111111111111111111111.json'"
+    "message": "[Errno 2] No such file or directory: '<worktree>/build/oracle/data/python/templates-user/11111111111111111111111111111111.json'"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2329,8 +3192,9 @@
     "22222222222222222222222222222222"
    ],
    "error": {
-    "type": "KeyError",
-    "message": "'slicer'"
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2354,8 +3218,9 @@
     "33333333333333333333333333333333"
    ],
    "error": {
-    "type": "KeyError",
-    "message": "'metadata'"
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2379,8 +3244,9 @@
     "44444444444444444444444444444444"
    ],
    "error": {
-    "type": "KeyError",
-    "message": "'settings'"
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2404,8 +3270,9 @@
     "55555555555555555555555555555555"
    ],
    "error": {
-    "type": "TypeError",
-    "message": "list indices must be integers or slices, not str"
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2429,8 +3296,9 @@
     "66666666666666666666666666666666"
    ],
    "error": {
-    "type": "JSONDecodeError",
-    "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2442,7 +3310,7 @@
    ],
    "error": {
     "type": "FileNotFoundError",
-    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/templates-user/77777777777777777777777777777777.json'"
+    "message": "[Errno 2] No such file or directory: '<worktree>/build/oracle/data/python/templates-user/77777777777777777777777777777777.json'"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2476,7 +3344,7 @@
    ],
    "error": {
     "type": "FileNotFoundError",
-    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/templates-user/77777777777777777777777777777777.json'"
+    "message": "[Errno 2] No such file or directory: '<worktree>/build/oracle/data/python/templates-user/77777777777777777777777777777777.json'"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2500,7 +3368,7 @@
    ],
    "error": {
     "type": "FileNotFoundError",
-    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/temp-for-project-templates/project_3mf_templates/77777777777777777777777777777777.json'"
+    "message": "[Errno 2] No such file or directory: '<worktree>/build/oracle/data/python/temp-for-project-templates/project_3mf_templates/77777777777777777777777777777777.json'"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2512,7 +3380,7 @@
    ],
    "error": {
     "type": "FileNotFoundError",
-    "message": "[Errno 2] No such file or directory: '<worktrees>/threemf/build/oracle/data/python/templates-user/00000000000000000000000000000001.json'"
+    "message": "[Errno 2] No such file or directory: '<worktree>/build/oracle/data/python/templates-user/00000000000000000000000000000001.json'"
    },
    "filesChanged": {},
    "filesRemoved": []
@@ -2523,10 +3391,22 @@
    ],
    "output": [
     {
-     "id": "hidden"
+     "id": "hidden",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
-     "id": "first"
+     "id": "first",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000002",
@@ -2536,7 +3416,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000003",
@@ -2546,7 +3432,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000004",
@@ -2556,7 +3448,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000005",
@@ -2566,7 +3464,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000006",
@@ -2576,7 +3480,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000007",
@@ -2586,7 +3496,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000008",
@@ -2596,7 +3512,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000009",
@@ -2606,7 +3528,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "0000000000000000000000000000000a",
@@ -2616,7 +3544,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": null,
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "0000000000000000000000000000000d",
@@ -2626,7 +3560,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 3,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "0000000000000000000000000000000e",
@@ -2636,7 +3576,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 3,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000011",
@@ -2646,7 +3592,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000012",
@@ -2656,7 +3608,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000013",
@@ -2666,7 +3624,13 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": null
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000014",
@@ -2676,38 +3640,2889 @@
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "00000000000000000000000000000015",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000016",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000017",
      "name": "hinted",
      "printer_model": "P1S",
      "slicer": "BambuStudio",
      "nozzle_diameter": "0.4",
      "filament_count": 2,
      "source_slicer": "BambuStudio",
-     "source_version": "1.0"
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "id": "x",
-     "slicer": "OrcaSlicer"
+     "slicer": "OrcaSlicer",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
-     "id": "x"
+     "id": "x",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
      "slicer": "S",
      "source_slicer": 5,
-     "source_version": "v"
+     "source_version": "v",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
     {
-     "id": "upper"
+     "id": "upper",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     },
-    5,
     {
-     "id": "unicode"
+     "id": "unicode",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
     }
    ],
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "88888888888888888888888888888888.json",
+    "{\"metadata\": {\"id\": \"88888888888888888888888888888888\", \"name\": \"Old\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.6\", \"filament_count\": 1, \"source_slicer\": \"BambuStudio\", \"source_version\": \"02.09.01.70\"}, \"settings\": {\"filament_settings_id\": [\"p\"], \"wall_generator\": \"classic\", \"initial_layer_line_width\": \"110%\", \"min_feature_size\": \"0.25\", \"min_bead_width\": [\"85%\"]}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/88888888888888888888888888888888.json": "{\"metadata\": {\"id\": \"88888888888888888888888888888888\", \"name\": \"Old\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.6\", \"filament_count\": 1, \"source_slicer\": \"BambuStudio\", \"source_version\": \"02.09.01.70\"}, \"settings\": {\"filament_settings_id\": [\"p\"], \"wall_generator\": \"classic\", \"initial_layer_line_width\": \"110%\", \"min_feature_size\": \"0.25\", \"min_bead_width\": [\"85%\"]}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "88888888888888888888888888888888"
+   ],
+   "output": {
+    "filament_settings_id": [
+     "p"
+    ],
+    "wall_generator": "classic",
+    "initial_layer_line_width": "110%",
+    "min_feature_size": "0.25",
+    "min_bead_width": [
+     "85%"
+    ],
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio",
+    "_lumina_template_source_version": "02.09.01.70"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "99999999999999999999999999999990.json",
+    "{\"metadata\": {\"id\": \"88888888888888888888888888888888\", \"name\": \"Old\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.6\", \"filament_count\": 1, \"source_slicer\": \"BambuStudio\", \"source_version\": \"02.09.01.70\"}, \"settings\": []}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/99999999999999999999999999999990.json": "{\"metadata\": {\"id\": \"88888888888888888888888888888888\", \"name\": \"Old\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.6\", \"filament_count\": 1, \"source_slicer\": \"BambuStudio\", \"source_version\": \"02.09.01.70\"}, \"settings\": []}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "99999999999999999999999999999990"
+   ],
+   "error": {
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "99999999999999999999999999999991.json",
+    "{\"metadata\": {\"id\": \"88888888888888888888888888888888\", \"name\": \"Old\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.6\", \"filament_count\": 1, \"source_slicer\": \"BambuStudio\", \"source_version\": \"02.09.01.70\"}, \"settings\": null}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/99999999999999999999999999999991.json": "{\"metadata\": {\"id\": \"88888888888888888888888888888888\", \"name\": \"Old\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.6\", \"filament_count\": 1, \"source_slicer\": \"BambuStudio\", \"source_version\": \"02.09.01.70\"}, \"settings\": null}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "99999999999999999999999999999991"
+   ],
+   "error": {
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "99999999999999999999999999999992.json",
+    "{\"metadata\": [], \"settings\": {\"filament_settings_id\": [\"p\"], \"wall_generator\": \"classic\", \"initial_layer_line_width\": \"110%\", \"min_feature_size\": \"0.25\", \"min_bead_width\": [\"85%\"]}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/99999999999999999999999999999992.json": "{\"metadata\": [], \"settings\": {\"filament_settings_id\": [\"p\"], \"wall_generator\": \"classic\", \"initial_layer_line_width\": \"110%\", \"min_feature_size\": \"0.25\", \"min_bead_width\": [\"85%\"]}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "99999999999999999999999999999992"
+   ],
+   "error": {
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "99999999999999999999999999999993.json",
+    "{\"metadata\": \"\", \"settings\": {\"filament_settings_id\": [\"p\"], \"wall_generator\": \"classic\", \"initial_layer_line_width\": \"110%\", \"min_feature_size\": \"0.25\", \"min_bead_width\": [\"85%\"]}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/99999999999999999999999999999993.json": "{\"metadata\": \"\", \"settings\": {\"filament_settings_id\": [\"p\"], \"wall_generator\": \"classic\", \"initial_layer_line_width\": \"110%\", \"min_feature_size\": \"0.25\", \"min_bead_width\": [\"85%\"]}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "99999999999999999999999999999993"
+   ],
+   "error": {
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "99999999999999999999999999999994.json",
+    "{\"metadata\": {\"id\": \"88888888888888888888888888888888\", \"name\": \"Old\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.6\", \"filament_count\": 1, \"source_slicer\": \"BambuStudio\", \"source_version\": \"02.09.01.70\", \"print_process\": \"old value\"}, \"settings\": {\"filament_settings_id\": [\"p\"], \"wall_generator\": \"classic\", \"initial_layer_line_width\": \"110%\", \"min_feature_size\": \"0.25\", \"min_bead_width\": [\"85%\"]}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/99999999999999999999999999999994.json": "{\"metadata\": {\"id\": \"88888888888888888888888888888888\", \"name\": \"Old\", \"printer_model\": \"P1S\", \"slicer\": \"BambuStudio\", \"nozzle_diameter\": \"0.6\", \"filament_count\": 1, \"source_slicer\": \"BambuStudio\", \"source_version\": \"02.09.01.70\", \"print_process\": \"old value\"}, \"settings\": {\"filament_settings_id\": [\"p\"], \"wall_generator\": \"classic\", \"initial_layer_line_width\": \"110%\", \"min_feature_size\": \"0.25\", \"min_bead_width\": [\"85%\"]}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "99999999999999999999999999999994"
+   ],
+   "output": {
+    "filament_settings_id": [
+     "p"
+    ],
+    "wall_generator": "classic",
+    "initial_layer_line_width": "110%",
+    "min_feature_size": "0.25",
+    "min_bead_width": [
+     "85%"
+    ],
+    "_lumina_template_slicer": "BambuStudio",
+    "_lumina_template_source_slicer": "BambuStudio",
+    "_lumina_template_source_version": "02.09.01.70"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write",
+    "user",
+    "99999999999999999999999999999995.json",
+    "{\"metadata\": {\"id\": \"no settings\", \"nozzle_diameter\": [0.2]}}"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/99999999999999999999999999999995.json": "{\"metadata\": {\"id\": \"no settings\", \"nozzle_diameter\": [0.2]}}"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "99999999999999999999999999999995"
+   ],
+   "error": {
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "write-bytes",
+    "user",
+    "9999999999999999999999999999999a.json",
+    "fffe"
+   ],
+   "output": null,
+   "filesChanged": {
+    "user/9999999999999999999999999999999a.json": "��"
+   },
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "load",
+    "9999999999999999999999999999999a"
+   ],
+   "error": {
+    "type": "InvalidSavedTemplateError",
+    "message": "The saved 3MF template is damaged. Import the original template again.",
+    "error_type": "core_validation_error"
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "list"
+   ],
+   "output": [
+    {
+     "id": "hidden",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "first",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000002",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000003",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000004",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000005",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000006",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000007",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "OrcaSlicer",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000008",
+     "name": "3MF template",
+     "printer_model": "P1S",
+     "slicer": "OrcaSlicer",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000009",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "0000000000000000000000000000000a",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": null,
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "0000000000000000000000000000000d",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 3,
+     "source_slicer": "BambuStudio",
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "0000000000000000000000000000000e",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 3,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000011",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000012",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000013",
+     "name": "My template",
+     "printer_model": "second",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000014",
+     "name": "Name",
+     "printer_model": "second",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000015",
+     "name": "My template",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": null,
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000016",
+     "name": "Name",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "00000000000000000000000000000017",
+     "name": "hinted",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.4",
+     "filament_count": 2,
+     "source_slicer": "BambuStudio",
+     "source_version": "1.0",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "x",
+     "slicer": "OrcaSlicer",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "x",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "slicer": "S",
+     "source_slicer": 5,
+     "source_version": "v",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "88888888888888888888888888888888",
+     "name": "Old",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.6",
+     "filament_count": 1,
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.01.70",
+     "print_process": {
+      "wall_generator": "classic",
+      "initial_layer_line_width_mm": 0.66,
+      "min_feature_size_pct": 25.0,
+      "min_bead_width_pct": 85.0
+     }
+    },
+    {
+     "id": "88888888888888888888888888888888",
+     "name": "Old",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.6",
+     "filament_count": 1,
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.01.70",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "88888888888888888888888888888888",
+     "name": "Old",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.6",
+     "filament_count": 1,
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.01.70",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "print_process": {
+      "wall_generator": "classic",
+      "initial_layer_line_width_mm": 0.44,
+      "min_feature_size_pct": 25.0,
+      "min_bead_width_pct": 85.0
+     }
+    },
+    {
+     "print_process": {
+      "wall_generator": "classic",
+      "initial_layer_line_width_mm": 0.44,
+      "min_feature_size_pct": 25.0,
+      "min_bead_width_pct": 85.0
+     }
+    },
+    {
+     "id": "88888888888888888888888888888888",
+     "name": "Old",
+     "printer_model": "P1S",
+     "slicer": "BambuStudio",
+     "nozzle_diameter": "0.6",
+     "filament_count": 1,
+     "source_slicer": "BambuStudio",
+     "source_version": "02.09.01.70",
+     "print_process": {
+      "wall_generator": "classic",
+      "initial_layer_line_width_mm": 0.66,
+      "min_feature_size_pct": 25.0,
+      "min_bead_width_pct": 85.0
+     }
+    },
+    {
+     "id": "no settings",
+     "nozzle_diameter": [
+      0.2
+     ],
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "upper",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    },
+    {
+     "id": "unicode",
+     "print_process": {
+      "wall_generator": "arachne",
+      "initial_layer_line_width_mm": null,
+      "min_feature_size_pct": null,
+      "min_bead_width_pct": null
+     }
+    }
+   ],
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "105%",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.63,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "105%",
+     "min_feature_size": "105%",
+     "min_bead_width": "105%"
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.21,
+    "min_feature_size_pct": 105.0,
+    "min_bead_width_pct": 105.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": " 0.42 mm ",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.42,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": " 0.42 mm ",
+     "min_feature_size": " 0.42 mm ",
+     "min_bead_width": " 0.42 mm "
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.42,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "0.42MM",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.42,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "0.42MM",
+     "min_feature_size": "0.42MM",
+     "min_bead_width": "0.42MM"
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.42,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": 0.45,
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.45,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": 0.45,
+     "min_feature_size": 0.45,
+     "min_bead_width": 0.45
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.45,
+    "min_feature_size_pct": 45.0,
+    "min_bead_width_pct": 45.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": 1,
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 1.0,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": 1,
+     "min_feature_size": 1,
+     "min_bead_width": 1
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 1.0,
+    "min_feature_size_pct": 100.0,
+    "min_bead_width_pct": 100.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": 0,
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": 0,
+     "min_feature_size": 0,
+     "min_bead_width": 0
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": -1,
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": -1,
+     "min_feature_size": -1,
+     "min_bead_width": -1
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "",
+     "min_feature_size": "",
+     "min_bead_width": ""
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": " ",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": " ",
+     "min_feature_size": " ",
+     "min_bead_width": " "
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "%",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "%",
+     "min_feature_size": "%",
+     "min_bead_width": "%"
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "x",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "x",
+     "min_feature_size": "x",
+     "min_bead_width": "x"
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "nan",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "nan",
+     "min_feature_size": "nan",
+     "min_bead_width": "nan"
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "inf",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "inf",
+     "min_feature_size": "inf",
+     "min_bead_width": "inf"
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "1e400",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "1e400",
+     "min_feature_size": "1e400",
+     "min_bead_width": "1e400"
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "1_0",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 10.0,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "1_0",
+     "min_feature_size": "1_0",
+     "min_bead_width": "1_0"
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 10.0,
+    "min_feature_size_pct": 10.0,
+    "min_bead_width_pct": 10.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": null,
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": null,
+     "min_feature_size": null,
+     "min_bead_width": null
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": [],
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": [],
+     "min_feature_size": [],
+     "min_bead_width": []
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": [
+      "110%",
+      "1"
+     ],
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.66,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": [
+      "110%",
+      "1"
+     ],
+     "min_feature_size": [
+      "110%",
+      "1"
+     ],
+     "min_bead_width": [
+      "110%",
+      "1"
+     ]
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.22,
+    "min_feature_size_pct": 110.0,
+    "min_bead_width_pct": 110.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": [
+      null
+     ],
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": [
+      null
+     ],
+     "min_feature_size": [
+      null
+     ],
+     "min_bead_width": [
+      null
+     ]
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": [
+      [
+       "a"
+      ]
+     ],
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": [
+      [
+       "a"
+      ]
+     ],
+     "min_feature_size": [
+      [
+       "a"
+      ]
+     ],
+     "min_bead_width": [
+      [
+       "a"
+      ]
+     ]
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": {
+      "a": 1
+     },
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": {
+      "a": 1
+     },
+     "min_feature_size": {
+      "a": 1
+     },
+     "min_bead_width": {
+      "a": 1
+     }
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": true,
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": true,
+     "min_feature_size": true,
+     "min_bead_width": true
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": false,
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": false,
+     "min_feature_size": false,
+     "min_bead_width": false
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "105 %",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.63,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "105 %",
+     "min_feature_size": "105 %",
+     "min_bead_width": "105 %"
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.21,
+    "min_feature_size_pct": 105.0,
+    "min_bead_width_pct": 105.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": "33.33333%",
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "33.33333%",
+     "min_feature_size": "33.33333%",
+     "min_bead_width": "33.33333%"
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.0667,
+    "min_feature_size_pct": 33.333,
+    "min_bead_width_pct": 33.333
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "initial_layer_line_width": 0.123456,
+     "line_width": "0.5",
+     "nozzle_diameter": [
+      "0.6"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.1235,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": 0.123456,
+     "min_feature_size": 0.123456,
+     "min_bead_width": 0.123456
+    },
+    "0.2"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.1235,
+    "min_feature_size_pct": 12.346,
+    "min_bead_width_pct": 12.346
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": "0.4"
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    "0.4"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": [
+      "0.6",
+      "0.4"
+     ]
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.3,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    [
+     "0.6",
+     "0.4"
+    ]
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.3,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": "0.2mm"
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.1,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    "0.2mm"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.1,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": " 0.8 MM "
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.4,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    " 0.8 MM "
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.4,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": 0.25
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.125,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    0.25
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.125,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": 1
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    1
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.5,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": ""
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    ""
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": []
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.4,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    []
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": null
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.4,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": "x"
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    "x"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": 0
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    0
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": "-1"
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    "-1"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": "nan"
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    "nan"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%",
+     "nozzle_diameter": true
+    },
+    "0.8"
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "line_width": "50%"
+    },
+    true
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": 0.2,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": "classic"
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "classic",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": " Classic "
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "classic",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": "CLASSICWALL"
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "classic",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": "classic_wall"
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "classic",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": "classic wall"
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": "arachne"
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": ""
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": null
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": []
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": [
+      "classic"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "classic",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": [
+      ""
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": 0
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": 5
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "wall_generator": true
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "min_feature_size": "1%",
+     "min_bead_width": [
+      "1%"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": 1.0,
+    "min_bead_width_pct": 1.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "min_feature_size": "1",
+     "min_bead_width": [
+      "1"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": 100.0,
+    "min_bead_width_pct": 100.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "min_feature_size": 1,
+     "min_bead_width": [
+      1
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": 100.0,
+    "min_bead_width_pct": 100.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "min_feature_size": 1.0,
+     "min_bead_width": [
+      1.0
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": 100.0,
+    "min_bead_width_pct": 100.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "min_feature_size": "1.0",
+     "min_bead_width": [
+      "1.0"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": 100.0,
+    "min_bead_width_pct": 100.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "min_feature_size": 0.25,
+     "min_bead_width": [
+      0.25
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": 25.0,
+    "min_bead_width_pct": 25.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "min_feature_size": "0.12345678",
+     "min_bead_width": [
+      "0.12345678"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": 12.346,
+    "min_bead_width_pct": 12.346
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "min_feature_size": "100",
+     "min_bead_width": [
+      "100"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": 100.0,
+    "min_bead_width_pct": 100.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "min_feature_size": "12.3456%",
+     "min_bead_width": [
+      "12.3456%"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": 12.346,
+    "min_bead_width_pct": 12.346
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {
+     "min_feature_size": "1.0001",
+     "min_bead_width": [
+      "1.0001"
+     ]
+    },
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": 1.0,
+    "min_bead_width_pct": 1.0
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    null,
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    [],
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    "text",
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    5,
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
+   "filesChanged": {},
+   "filesRemoved": []
+  },
+  {
+   "op": [
+    "process",
+    {},
+    null
+   ],
+   "output": {
+    "wall_generator": "arachne",
+    "initial_layer_line_width_mm": null,
+    "min_feature_size_pct": null,
+    "min_bead_width_pct": null
+   },
    "filesChanged": {},
    "filesRemoved": []
   },

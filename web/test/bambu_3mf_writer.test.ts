@@ -93,16 +93,7 @@ describe("single-model 3MF export", () => {
     await loadFatcat();
   });
 
-  // P9 (custom_3mf_templates.ts, extract_print_process) adds metadata.print_process.
-  it.skip("known differences: imported templates have no print_process summary yet", () => {});
-
-  it("imports user templates like Python, except for print_process", async () => {
-    const withoutProcess = (metadata: any): string => {
-      const { print_process: summary, ...rest } = metadata;
-      expect(summary).toBeDefined();
-      return pyJsonDumps(rest, { sortKeys: true });
-    };
-    const documentWithoutProcess = (text: string): string => text.replace(/, "print_process": \{[^{}]*\}/, "");
+  it("imports user templates like Python", async () => {
     expect(imports.length).toBeGreaterThan(20);
     for (const entry of imports) {
       const payload = fixtureBytes(`threemf/templates/${entry.file}`);
@@ -110,7 +101,7 @@ describe("single-model 3MF export", () => {
       let actual: any;
       try {
         const metadata = await importTemplate(
-          payload, entry.metadata?.name ?? "Template", { slicerHint: entry.hint, idFactory: () => entry.id },
+          new Blob([payload]), entry.metadata?.name ?? "Template", { slicerHint: entry.hint, idFactory: () => entry.id },
         );
         actual = { metadata: pyJsonDumps(metadata, { sortKeys: true }), document: await store.read("user", entry.id) };
       } catch (error) {
@@ -119,7 +110,7 @@ describe("single-model 3MF export", () => {
       expect({ label, actual }).toEqual({
         label,
         actual: entry.error ?? {
-          metadata: withoutProcess(entry.metadata), document: documentWithoutProcess(entry.document),
+          metadata: pyJsonDumps(entry.metadata, { sortKeys: true }), document: entry.document,
         },
       });
     }

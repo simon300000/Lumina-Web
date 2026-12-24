@@ -12,18 +12,19 @@
 // - footprints and slots of readMergeSourceInfo: exact;
 // - errors: same type, text and fields. Storage paths replace the original file paths in inputs only.
 import { beforeAll, describe, expect, it } from "vitest";
+import { ExportStorageError } from "../src/core/errors.ts";
 import { OSError, RuntimeError, ValueError } from "../src/engine/errors.ts";
 import { readFile, readFileBytes } from "../src/engine/storage";
 import { pyFloat } from "../src/lib/python_json.ts";
 import { openZipFile } from "../src/lib/zip_file.ts";
-import { MergedWriteError, readMergeSourceInfo } from "../src/utils/merged_bambu_3mf_writer.ts";
+import { readMergeSourceInfo } from "../src/utils/merged_bambu_3mf_writer.ts";
 import { MergedSlicer3MFWriter, type MergedItem } from "../src/utils/slicer_3mf_writer.ts";
 import { DocumentBuilder } from "../src/wasm/n3mf.ts";
 import { loadFatcat } from "../src/wasm/fatcat.ts";
 import {
   compareCases, makeTarget, reference, runCase, sourcePath, toOptions, toSlot,
 } from "./support/merged_threemf.ts";
-import { installMachineRegistry } from "./support/threemf_package.ts";
+import { METADATA_DATE, installMachineRegistry } from "./support/threemf_package.ts";
 
 async function makeItems(items: any[]): Promise<MergedItem[]> {
   return Promise.all(items.map(async (item) => ({
@@ -50,11 +51,12 @@ describe("merged 3MF writer", () => {
       switch (item.kind) {
         case "write":
           return new MergedSlicer3MFWriter().write(await makeItems(item.items), item.output, {
-            plateWidthMm: 200, plateDepthMm: 200, metadataTarget, uuid4, ...toOptions(item.options),
+            plateWidthMm: 200, plateDepthMm: 200, metadataTarget, uuid4,
+            metadataDate: METADATA_DATE, ...toOptions(item.options),
           });
         case "write_puzzle":
           return new MergedSlicer3MFWriter().writePuzzle(await makeItems(item.items), item.output, {
-            buildTransforms: item.transforms, metadataTarget: metadataTarget!, uuid4,
+            buildTransforms: item.transforms, metadataTarget: metadataTarget!, uuid4, metadataDate: METADATA_DATE,
             overviewPngBytes: item.overview === null ? null : new Uint8Array(Buffer.from(item.overview, "base64")),
             ...toOptions(item.options),
           });
@@ -78,6 +80,7 @@ describe("merged 3MF writer", () => {
       })));
       return new MergedSlicer3MFWriter().write(blobs, current.output, {
         plateWidthMm: 200, plateDepthMm: 200, metadataTarget: makeTarget(current.target), uuid4,
+        metadataDate: METADATA_DATE,
         ...toOptions(current.options),
       });
     }));
@@ -85,9 +88,9 @@ describe("merged 3MF writer", () => {
 
   const failures: [string, Error, (error: any) => void][] = [
     ["OSError", new OSError("No space left"), (error) => {
-      expect(error).toBeInstanceOf(MergedWriteError);
-      expect(error.message).toBe("Failed to write merged 3MF to out/合并.3mf: No space left");
-      expect(error.cause).toBeInstanceOf(OSError);
+      // Upstream's write_3mf_document reports storage errors with this type.
+      expect(error).toBeInstanceOf(ExportStorageError);
+      expect(error).toMatchObject({ error_type: "export_write_failed", stage: "write" });
     }],
     ["ValueError", new ValueError("x"), (error) => expect(error).toBeInstanceOf(ValueError)],
     ["RuntimeError", new RuntimeError("x"), (error) => expect(error).toBeInstanceOf(RuntimeError)],

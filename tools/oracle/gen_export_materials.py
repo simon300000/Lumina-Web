@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """More references for core/export_materials.py: Unicode slot numbers, NumPy colours, and the
-pipeline context of configure_coating_material. The first cases are in gen_mesh_export.py.
+pipeline context of configure_coating_material, the wire names, and the process settings that an
+export writes into a template. The first cases are in gen_mesh_export.py.
 
 A colour written as {"np": dtype, "values": [...]} is a NumPy array. Mapping keys keep their type:
 a JSON number is an int key, a JSON string is a str key.
@@ -16,11 +17,11 @@ from typing import Any
 
 import numpy as np
 
-from oracle_common import FIXTURES, deterministic, save_json
+from oracle_common import DATA, FIXTURES, deterministic, save_json
 
 deterministic()
 
-from core import export_materials  # noqa: E402
+from core import custom_3mf_templates, export_materials  # noqa: E402
 
 MISSING = "<missing>"
 
@@ -106,6 +107,34 @@ for enable, slot_names, preview_colors, material_types in product(
     case["after"] = {key: pairs(value) for key, value in ctx.items() if key != "resolved_coating_material"}
     contexts.append(case)
 
+wires = [{"names": names, "expected": outcome(export_materials.cloisonne_wire_material_name, names)} for names in (
+    [], ["White"], ["wire"], ["Wire"], ["Wire", "Cloisonne Wire"], ["Cloisonne Wire"], ["Wire", "Wire", "Cloisonne Wire (2)"],
+    ["Cloisonne Wire (3)", "Wire", "Cloisonne Wire", "Cloisonne Wire (2)"], ["Wire ", "Cloisonne Wire"])]
+
+SHAPE = '<rect width="30" height="20" fill="{}"/></svg>'
+HEAD = '<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="30mm" viewBox="0 0 40 30">'
+SVGS = {
+    "flat": HEAD + SHAPE.format("#f00"),
+    "gradient": HEAD + '<defs><linearGradient id="g"><stop stop-color="#f00"/><stop offset="1" stop-color="#00f"/></linearGradient></defs>'
+    + SHAPE.format("url(#g)"),
+}
+paths = {}
+for name, svg in SVGS.items():
+    paths[name] = DATA / f"template-{name}.svg"
+    paths[name].write_text(svg, encoding="utf-8")
+process = []
+for slicer, image, nozzle, extra in product(
+        ["BambuStudio", "OrcaSlicer", "PrusaSlicer"], ["flat", "gradient"], ["0.2", "0.4", None],
+        [{"modeling_mode": "vector"}, {"modeling_mode": "high-fidelity"}, {"modeling_mode": "vector", "surface_overlay_enabled": True},
+         {"modeling_mode": "vector", "backing_infill_density_percent": 15, "spacer_thick": 2.0}]):
+    params = {"nozzle_size": nozzle, "color_layers": 5, "spacer_thick": 1.2, **extra}
+    for height in (None, 0.8):
+        process.append({"params": params, "image": image, "slicer": slicer, "backing_height_mm": height, "expected": outcome(
+            custom_3mf_templates.template_export_process_settings, {**params, "image_path": str(paths[image])},
+            slicer=slicer, backing_height_mm=height)})
+
 save_json(FIXTURES / "export_materials" / "cases.json",
-          {"missing": MISSING, "preview": preview, "coerce": coerce, "contexts": contexts})
-print(len(preview), "preview,", len(coerce), "coerce,", len(contexts), "contexts")
+          {"missing": MISSING, "preview": preview, "coerce": coerce, "contexts": contexts,
+           "wires": wires, "svgs": SVGS, "process": process})
+print(len(preview), "preview,", len(coerce), "coerce,", len(contexts), "contexts,", len(wires), "wires,", len(process), "process,",
+      sum("error" in case["expected"] for case in process), "process errors")

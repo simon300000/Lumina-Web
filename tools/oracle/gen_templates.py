@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Reference data for core/custom_3mf_templates.py (and its use of template_material_mapping), from upstream at ec3df716.
+"""Reference data for core/custom_3mf_templates.py (and its use of template_material_mapping), from upstream at e31d78c8.
 
 The FatCat SDK functions the module calls are replaced by small deterministic fakes (the same fakes are
 written in web/test/custom_3mf_templates.test.ts), so this reference isolates the module's own logic:
 ID validation, ZIP handling, error mapping, metadata, stored JSON text, listing order, corrupt files,
-capacity checks and project requests. Real FatCat behavior is covered by the FatCat tests.
+ZIP limits, capacity checks, project requests and the print-process summary. Real FatCat behavior is covered by the FatCat tests.
 
 Run: tools/oracle/run.sh python tools/oracle/gen_templates.py
 Writes tests/fixtures/templates/.
@@ -14,11 +14,12 @@ from __future__ import annotations
 import io
 import json
 import os
+import struct
 import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 
-from oracle_common import DATA, FIXTURES, deterministic, save_json, write_manifest
+from oracle_common import DATA, FIXTURES, ROOT, deterministic, save_json, write_manifest
 
 deterministic()
 OUT = FIXTURES / "templates"
@@ -166,6 +167,43 @@ ZIPS = {
     "duplicate-members.3mf": None,
     "empty.3mf": make_zip("empty.3mf", []),
 }
+
+
+def patched(name, source, member=None, *, directory=None, local=None, end=None, compression=None):
+    """A copy with other declarations. Each patch is (offset in the record, struct format, value)."""
+    data = bytearray((OUT / "zips" / source).read_bytes())
+    end_record = data.rfind(b"PK\x05\x06")
+    if member is not None:
+        with zipfile.ZipFile(io.BytesIO(data)) as package:
+            header = package.getinfo(member).header_offset
+        position = struct.unpack_from("<I", data, end_record + 16)[0]
+        while data[position + 46:position + 46 + struct.unpack_from("<H", data, position + 28)[0]] != member.encode():
+            position += 46 + sum(struct.unpack_from("<HHH", data, position + 28))
+        for offset, layout, value in directory or ():
+            struct.pack_into(layout, data, position + offset, value)
+        for offset, layout, value in local or ():
+            struct.pack_into(layout, data, header + offset, value)
+    for offset, layout, value in end or ():
+        struct.pack_into(layout, data, end_record + offset, value)
+    (OUT / "zips" / name).write_bytes(bytes(data))
+    ZIPS[name] = name
+
+
+# Declarations of an untrusted upload: too large, too many, wrong, or not readable.
+MODEL, PROJECT, SIZE = "3D/3dmodel.model", "Metadata/project_settings.config", 24
+make_zip("extra-parts.3mf", project_members() + [("3D/Objects/a.model", "a"), ("3D/Objects/b.model", "b")])
+MIB = 1024**2
+patched("part-at-limit.3mf", "extra-parts.3mf", MODEL, directory=[(SIZE, "<I", 128 * MIB)])
+patched("part-too-large.3mf", "extra-parts.3mf", MODEL, directory=[(SIZE, "<I", 128 * MIB + 1)])
+patched("other-part-large.3mf", "extra-parts.3mf", "3D/Objects/a.model", directory=[(SIZE, "<I", 1024 * MIB)])
+patched("expanded-too-large.3mf", "extra-parts.3mf", "3D/Objects/a.model", directory=[(SIZE, "<I", 2048 * MIB + 1)])
+patched("too-many-entries.3mf", "project.3mf", end=[(10, "<H", 4097)])
+patched("directory-too-large.3mf", "project.3mf", end=[(12, "<I", 8 * MIB + 1)])
+patched("declared-smaller.3mf", "project.3mf", PROJECT, directory=[(SIZE, "<I", 10)])
+patched("bad-crc.3mf", "project.3mf", PROJECT, directory=[(16, "<I", 1)])
+patched("encrypted.3mf", "project.3mf", PROJECT, directory=[(8, "<H", 1)], local=[(6, "<H", 1)])
+make_zip("bzip2.3mf", project_members(), compression=zipfile.ZIP_BZIP2)
+ZIPS["bzip2.3mf"] = "bzip2.3mf"
 (OUT / "zips" / "not-a-zip.bin").write_bytes(b"this is not a zip file at all")
 buffer = io.BytesIO()
 import warnings  # noqa: E402
@@ -238,6 +276,9 @@ def run(op):
     elif kind == "mkdir":
         (USER_ROOT / op[1]).mkdir(exist_ok=True)
         result = {"output": None}
+    elif kind == "process":
+        _, settings, nozzle = op
+        result = outcome(templates.extract_print_process, settings, nozzle_diameter=nozzle)
     elif kind == "capacity":
         _, template, required, slicer = op
         target = fake_select_user_template_metadata_target(slicer=slicer, build_plate_id=None)
@@ -311,6 +352,39 @@ for spelling in ("project:" + good_hex, good_hex.upper(), "777777777777777777777
 run(["delete", good_hex])
 run(["list"])
 
+# templates saved before print_process existed, and damaged ones
+OLD = {"metadata": {"id": "8" * 32, "name": "Old", "printer_model": "P1S", "slicer": "BambuStudio", "nozzle_diameter": "0.6",
+                    "filament_count": 1, "source_slicer": "BambuStudio", "source_version": "02.09.01.70"},
+       "settings": {"filament_settings_id": ["p"], "wall_generator": "classic", "initial_layer_line_width": "110%",
+                    "min_feature_size": "0.25", "min_bead_width": ["85%"]}}
+run(["write", "user", "8" * 32 + ".json", json.dumps(OLD)])
+run(["load", "8" * 32])
+for number, document in enumerate((
+        {**OLD, "settings": []}, {**OLD, "settings": None}, {**OLD, "metadata": []}, {**OLD, "metadata": ""},
+        {**OLD, "metadata": {**OLD["metadata"], "print_process": "old value"}},
+        {"metadata": {"id": "no settings", "nozzle_diameter": [0.2]}})):
+    run(["write", "user", "9" * 31 + f"{number}.json", json.dumps(document)])
+    run(["load", "9" * 31 + str(number)])
+run(["write-bytes", "user", "9" * 31 + "a.json", "fffe"])
+run(["load", "9" * 31 + "a"])
+run(["list"])
+
+# the print-process summary
+WIDTHS = ["105%", " 0.42 mm ", "0.42MM", 0.45, 1, 0, -1, "", " ", "%", "x", "nan", "inf", "1e400", "1_0", None, [], ["110%", "1"], [None],
+          [["a"]], {"a": 1}, True, False, "105 %", "33.33333%", 0.123456]
+for width in WIDTHS:
+    run(["process", {"initial_layer_line_width": width, "line_width": "0.5", "nozzle_diameter": ["0.6"]}, None])
+    run(["process", {"line_width": width, "min_feature_size": width, "min_bead_width": width}, "0.2"])
+for nozzle in ("0.4", ["0.6", "0.4"], "0.2mm", " 0.8 MM ", 0.25, 1, "", [], None, "x", 0, "-1", "nan", True):
+    run(["process", {"line_width": "50%", "nozzle_diameter": nozzle}, "0.8"])
+    run(["process", {"line_width": "50%"}, nozzle])
+for wall in ("classic", " Classic ", "CLASSICWALL", "classic_wall", "classic wall", "arachne", "", None, [], ["classic"], [""], 0, 5, True):
+    run(["process", {"wall_generator": wall}, None])
+for value in ("1%", "1", 1, 1.0, "1.0", 0.25, "0.12345678", "100", "12.3456%", "1.0001"):
+    run(["process", {"min_feature_size": value, "min_bead_width": [value]}, None])
+for settings in (None, [], "text", 5, {}):
+    run(["process", settings, None])
+
 # capacity and project requests
 TEMPLATE = {"filament_settings_id": ["a", "b", "c"], "_lumina_template_source_slicer": "OrcaSlicer", "_lumina_template_source_version": "2.0", "x": 1.0}
 MATERIALS = [{"name": "White", "colour": "#ffffff", "material_type": "PLA"}, {"name": "Black", "colour": "#000000"}, {"name": "Red", "colour": "#ff0000", "material_type": "PETG", "extra": 1}]
@@ -338,7 +412,9 @@ for source in (real_dir / "bambu-p1s-02-user-tuned-native-template.3mf", real_di
     (OUT / "zips" / source.name).write_bytes(source.read_bytes())
 
 save_json(OUT / "template_cases.json", {"zips": sorted(ZIPS), "operations": operations})
-write_manifest(OUT, source="upstream core/custom_3mf_templates.py @ ec3df716 with faked FatCat bindings; two real projects copied from upstream tests/fixtures/fatcat",
+cases_file = OUT / "template_cases.json"  # no local paths in the error texts
+cases_file.write_text(cases_file.read_text(encoding="utf-8").replace(str(ROOT), "<worktree>"), encoding="utf-8")
+write_manifest(OUT, source="upstream core/custom_3mf_templates.py @ e31d78c8 with faked FatCat bindings; two real projects copied from upstream tests/fixtures/fatcat",
                license="AGPL-3.0-only (upstream test fixtures and generated reference data)")
 total = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
 print("ok", len(operations), "operations", total, "bytes")
