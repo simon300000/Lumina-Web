@@ -515,8 +515,12 @@ class Counted:
     def __init__(self, registry, sessions):
         self.registry, self.sessions = registry, sessions
 
-    def clear_all(self):
+    def clear_all(self, registry=None):
         return self.registry
+
+    def try_delete_unreferenced(self, path):  # Nothing is registered here.
+        os.remove(path)
+        return True
 
 
 def endpoint_answer(registry_n, sessions_n, tree):
@@ -665,6 +669,8 @@ from api.session_store import SessionStore  # noqa: E402
 def full_cleanup(name, files, registry=(), sessions=(), fail=(), missing=()):
     build_tree(root, files)
     file_registry = FileRegistry()
+    # With an attribute of the instance, upstream deletes with os.remove (replaced below), not in a trash folder.
+    file_registry._delete_path = file_registry._delete_path
     for file in registry:
         file_registry.register_path("s", str(root / file), file)
     store = SessionStore()

@@ -52,6 +52,8 @@ vi.mock("../src/core/converter", async (importOriginal) => ({
 type Json = any;
 const cases = currentErrors(
   JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-preview/cases.json", import.meta.url), "utf8")), { stage: "preview" });
+// Upstream e31d78c8 added this field (async_glb.py); the reference is from ec3df716.
+cases.preview_ok.session.preview_cache.metadata.previous_glb_url = null;
 
 // ---------------------------------------------------------------- the fixed pipeline result
 

@@ -294,12 +294,12 @@
    "status": 200,
    "body": {
     "status": "success",
-    "message": "Cache cleared: 2 files deleted",
-    "deleted_files": 2,
+    "message": "Cache cleared: 4 files deleted",
+    "deleted_files": 4,
     "freed_bytes": 0,
     "details": {
-     "registry_cleaned": 1,
-     "sessions_cleaned": 1,
+     "registry_cleaned": 2,
+     "sessions_cleaned": 2,
      "output_files_cleaned": 0
     }
    },

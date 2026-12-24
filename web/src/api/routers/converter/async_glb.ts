@@ -168,6 +168,9 @@ export function scheduleGlbBuild(
     const pendingCache = withCacheMetadata(candidateCache, {
       ...claimedMetadata,
       glb_job_token: candidateToken,
+      // The viewer keeps showing the last publication during a rebuild. Only cleanup may use it, never status or
+      // generation.
+      previous_glb_url: cacheValue(candidateCache, "glb_url") || cacheValue(candidateCache, "previous_glb_url"),
       glb_url: null,
       glb_error: null,
       glb_renderer: null,
@@ -322,6 +325,7 @@ async function runGlbBuildJob(
       }
       latestCache = registeredCache;
       cacheUpdates.glb_url = `/api/files/${registeredGlbId}`;
+      cacheUpdates.previous_glb_url = null;
       cacheUpdates.glb_error = null;
       cacheUpdates.glb_renderer = result.renderer;
       cacheUpdates.glb_fallback_reason = result.fallback_reason;
@@ -410,6 +414,28 @@ async function runGlbBuildJob(
       await cleanupUnregisteredGlb(glbPath ?? targetPath, { sessionId, jobToken, reason: "preview_not_published" });
     }
   }
+}
+
+export interface RegisteredGlb {
+  file_id: string;
+  url: string;
+  path: string;
+}
+
+/** The current preview GLB that this session owns. `includePrevious` also accepts the one before a rebuild. */
+export async function resolveRegisteredPreviewGlb(
+  cache: Cache, sessionId: string, registry: FileRegistry, { includePrevious = false } = {},
+): Promise<RegisteredGlb | null> {
+  let url = cacheValue(cache, "glb_url");
+  if (includePrevious && !url) url = cacheValue(cache, "previous_glb_url");
+  if (typeof url !== "string" || !url.trim()) return null;
+  const urlPath = url.split("?", 1)[0]!.replace(/\/+$/, "");
+  const fileId = urlPath.includes("/api/files/") ? urlPath.split("/").at(-1)! : "";
+  if (!fileId) return null;
+  const entry = await registry.getEntry(fileId);
+  if (entry === null || entry.session_id !== sessionId || !entry.is_public) return null;
+  const resolved = await registry.resolve(fileId);
+  return resolved === null ? null : { file_id: fileId, url, path: resolved.path };
 }
 
 export interface GlbStatus {
