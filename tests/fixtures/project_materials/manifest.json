@@ -1,0 +1,11 @@
+{
+ "generator": "gen_project_materials.py",
+ "source": "Lumina-Layers e31d78c8 core/projects/materials.py, api/project_resources.py",
+ "license": "AGPL-3.0-only (synthetic materials)",
+ "files": {
+  "reference.json": {
+   "bytes": 178232,
+   "sha256": "fc6294dbf05798144bd2426687cc47cf5a39501f4fb3f033ee5a78b38672d525"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/project_resources.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/project_resources.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -8,21 +8,38 @@
  * Differences:
  * - The root is a {@link TempDirectory} in engine storage. `root` lists its files, which the routes register with
  *   the session one by one (the original registers the directory).
- * - The material archive is imported into user files below `project_resources/<engine id>/<id>/materials`,
- *   because the material code (MaterialTree) reads materials from user files, not from engine storage. The
- *   archive itself is kept in the root (`materials.zip`, as in the original) and marks the import as alive: when
- *   the session or the engine deletes it, {@link cleanupProjectMaterials} removes the imported materials. That runs
- *   when the engine starts, before each import and when resources are discarded, so materials of a closed session
- *   stay until one of these happens.
+ * - The materials are written to user files below `project_resources/<engine id>/<id>/materials`, because the
+ *   material code (MaterialTree) reads materials from user files, not from engine storage. An empty file
+ *   `materials.zip` in the root marks them as alive: when the session or the engine deletes it,
+ *   {@link cleanupProjectMaterials} removes the materials. That runs when the engine starts, before each import and
+ *   when resources are discarded, so materials of a closed session stay until one of these happens.
  */
-import { BadZipFile, KeyError, OSError, ValueError } from "../engine/errors";
-import { HTTPException } from "../engine/http";
+import { BadZipFile, FileNotFoundError, KeyError, OSError, ValueError } from "../engine/errors";
+import { HTTPException, withCause } from "../engine/http";
 import { fileExists, getEngineId } from "../engine/storage";
 import { changeUserFiles, listUserFiles } from "../engine/user_files";
 import { loadMultipleMaterials } from "../core/material_lut_synthesis";
 import { MAX_DEPENDENCY_BYTES, unpackLutSource } from "../core/projects/dependencies";
+import { MaterialSourceError, unpackMaterialSource } from "../core/projects/materials";
 import { TempDirectory } from "../core/projects/temp_directory";
-import { importSavedStageAMaterialArchives } from "../core/single_stage";
+import { MaterialNotInProject } from "../core/single_stage/material_files";
+import { getLogger } from "./structured_logging";
+
+const log = getLogger("api.project_resources");
+
+/** `material_resource_error`: an error for the page, without names or contents of the project. */
+export function materialResourceError(exc: Error, operation: "create" | "save" | "open"): HTTPException {
+  let code = "corrupt_archive";
+  if (exc instanceof MaterialSourceError) code = exc.code;
+  else if (exc instanceof MaterialNotInProject) code = "material_not_in_project";
+  else if (exc instanceof FileNotFoundError && operation === "save") code = "missing_material_file";
+  else if (exc instanceof OSError) code = "filesystem_error";
+  log.warning("Project material resource failed", {
+    event: "project_material_error", error_code: code, operation, error_type: exc.name,
+    errno: exc instanceof OSError ? exc.errno : null,
+  });
+  return withCause(new HTTPException(422, { stage: "project_material", code }), exc);
+}
 
 /** Session-owned project resources; never installed into the user's library. */
 export interface ProjectResources {
@@ -75,28 +92,36 @@ export async function stageProjectResources(
 ): Promise<ProjectResources | null> {
   if (lut === null && materials === null) return null;
   const root = TempDirectory.create(LABEL);
-  let materialsDir: string | null = null;
   try {
     let lutPath: string | null = null;
-    if (lut !== null) lutPath = await unpackLutSource(await readResource(lut), root.subdirectory("lut"));
+    if (lut !== null) {
+      const data = await readResource(lut);
+      try {
+        lutPath = await unpackLutSource(data, root.subdirectory("lut"));
+      } catch (exc) {
+        if (exc instanceof ValueError || exc instanceof KeyError || exc instanceof OSError || exc instanceof BadZipFile) {
+          throw new HTTPException(422, `Invalid project color resources: ${exc.message}`);
+        }
+        throw exc;
+      }
+    }
+    let materialsDir: string | null = null;
     if (materials !== null) {
-      const archiveBytes = await readResource(materials);
-      await root.write("materials.zip", archiveBytes);
-      await cleanupProjectMaterials();
-      materialsDir = `${materialsDirectory(getEngineId(), rootId(root))}/materials`;
-      await importSavedStageAMaterialArchives({
-        archiveBytes,
-        materialsDir,
-        preserveInternalPaths: true,
-      });
-      await loadMultipleMaterials(selectedMaterials, { materialsDir });
+      const data = await readResource(materials);
+      try {
+        await root.write("materials.zip", new Uint8Array(0));
+        await cleanupProjectMaterials();
+        materialsDir = await unpackMaterialSource(
+          data, `${materialsDirectory(getEngineId(), rootId(root))}/materials`, selectedMaterials);
+        await loadMultipleMaterials(selectedMaterials, { materialsDir });
+      } catch (exc) {
+        if (exc instanceof ValueError || exc instanceof OSError) throw materialResourceError(exc, "open");
+        throw exc;
+      }
     }
     return { root: await root.paths(), lut_path: lutPath, materials_dir: materialsDir, directory: root };
   } catch (exc) {
     await discardDirectory(root);
-    if (exc instanceof ValueError || exc instanceof KeyError || exc instanceof OSError || exc instanceof BadZipFile) {
-      throw new HTTPException(422, `Invalid project color resources: ${exc.message}`);
-    }
     throw exc;
   }
 }
