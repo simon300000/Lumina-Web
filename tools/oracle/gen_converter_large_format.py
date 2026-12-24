@@ -5,7 +5,7 @@ tile planning of core/vector_large_format.py and the large-format workers
 
 Run: tools/oracle/run.sh python tools/oracle/gen_converter_large_format.py
 
-The original router runs under FastAPI's TestClient with its own SessionStore and FileRegistry.
+The original application runs under FastAPI's TestClient with its own SessionStore and FileRegistry.
 Sessions are built here from the inputs in cases.json (a small preview cache written with the
 original externalize_preview_cache_to_artifacts; the LUT is tests/fixtures/common/luts/rybw4.npy).
 The worker pool is a fake one that records the arguments of every worker call and describes the
@@ -45,19 +45,18 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-from oracle_common import FIXTURES, deterministic, save_json, write_manifest
+from oracle_common import FIXTURES, deterministic, save_json, use_python_vector_mesher, write_manifest
 
 deterministic()
 
-from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from fastapi import HTTPException  # noqa: E402
 
 import api.workers.converter_workers as converter_workers  # noqa: E402
+from api.app import create_app  # noqa: E402
 from api.dependencies import get_file_registry, get_session_store, get_worker_pool  # noqa: E402
 from api.file_registry import FileRegistry  # noqa: E402
 from api.preview_cache_artifacts import externalize_preview_cache_to_artifacts  # noqa: E402
-from api.routers.converter import router  # noqa: E402
 from api.routers.converter import generate as generate_module  # noqa: E402
 from api.session_store import SessionStore  # noqa: E402
 from config import TEMP_DIR, ColorSystem  # noqa: E402
@@ -65,6 +64,7 @@ from core import vector_large_format as vlf  # noqa: E402
 
 OUT = FIXTURES / "converter-large-format"
 os.makedirs(TEMP_DIR, exist_ok=True)
+use_python_vector_mesher()
 
 # ---------------------------------------------------------------- inputs shared with the Web test
 
@@ -139,10 +139,14 @@ INPUTS: dict[str, Any] = {
 }
 BASE_PARAMS: dict[str, Any] = {"lut_name": "rybw4", "color_mode": "4-Color (RYBW)", "target_width_mm": 96.0}
 MASKS = [
+    "the temporary name of each tile's 3MF (`source_file` in Metadata/model_settings.config) → <source>",
+    "the Title (that name again), CreationDate and ModificationDate metadata of a 3MF model → <masked>",
     "UUIDs (8-4-4-4-12 hex) → <uuidN>, numbered in order of first appearance in each 3MF package",
     "ZIP entry date/time fields (not recorded), in the download ZIP and in each 3MF",
     "download filename: tmp + 8 random characters + .zip → <mkstemp>.zip",
 ]
+TITLE_RE = re.compile(r'(<metadata name="(?:Title|CreationDate|ModificationDate)">)[^<]*')
+SOURCE_RE = re.compile(r'(key="source_file" value=")[^"]*"')
 UUID_RE = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 
 
@@ -194,8 +198,12 @@ def make_session(*, source: str = "png", fields: list[str] | None = None, cache:
     elif cache is not None:
         store.put(sid, "preview_cache", cache)
     for key, value in (extra or {}).items():
-        store.put(sid, key, decode(INPUTS["arrays"][value["$array"]]) if isinstance(value, dict) and "$array" in value
-                  else value)
+        if isinstance(value, dict) and "$array" in value:
+            value = decode(INPUTS["arrays"][value["$array"]])
+        elif isinstance(value, dict) and "$png" in value:
+            value = temp_file(png_bytes(decode(INPUTS["arrays"][value["$png"]])), ".png")
+            store.register_temp_file(sid, value)
+        store.put(sid, key, value)
     return sid
 
 
@@ -230,6 +238,8 @@ def describe_file(path: str) -> dict | None:
 
 def describe_files(params: dict) -> dict:
     files: dict[str, Any] = {}
+    crop = params.get("frame_crop") or {}
+    params = {**params, **{f"frame_crop.{key}": crop.get(key) for key in ("path", "holes_path")}}
     for key, value in sorted(params.items()):
         if isinstance(value, str) and os.path.isfile(value):
             described = describe_file(value)
@@ -283,8 +293,7 @@ class Pool:
 
 
 def make_client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router)
+    app = create_app()
     app.dependency_overrides[get_session_store] = lambda: store
     app.dependency_overrides[get_file_registry] = lambda: registry
     app.dependency_overrides[get_worker_pool] = lambda: Pool()
@@ -367,7 +376,7 @@ def describe_package(data: bytes) -> list:
             if content[:4] == b"\x89PNG":
                 entries.append({"name": info.filename, "png": describe_png(content)})
                 continue
-            text = UUID_RE.sub(mask_uuid, content.decode("utf-8"))
+            text = UUID_RE.sub(mask_uuid, SOURCE_RE.sub(r'\1<source>"', TITLE_RE.sub(r"\1<masked>", content.decode("utf-8"))))
             entries.append({"name": info.filename, "size": len(text), "sha256": digest(text.encode()),
                             "text": text if len(text) <= 4000 else None})
     return entries
@@ -424,9 +433,15 @@ AXIS = [[100, 50], [100, 30], [0.3, 0.1], [250, 250], [0.001, 250], [1000, 0.7],
 GRID = [[96, 72, 40, 30], [600, 400, 256, 256], [0.3, 0.3, 0.1, 0.1], [96, 72, 0, 30],
         [96, "inf", 30, 30]]
 SPECS = [[96, 72, 40, 30], [600, 400, 256, 256], [0.3, 0.7, 0.1, 0.1], [12.5, 7.25, 5, 5]]
-BOUNDARIES = [[96, 40, 96, 96], [96, 40, 960, 48], [72, 30, 7, 72], [10, 3, 3, 100], [0.3, 0.1, 3, 3]]
+BOUNDARIES = [[96, 40, 96, 96], [96, 40, 960, 48], [72, 30, 7, 72], [10, 3, 3, 100], [0.3, 0.1, 3, 3],
+              [100, 1, 7, 100], [96, 40, 0, 96], [10, 3, 2, 1]]
 BASENAMES = ["my art", "  tmpabc123_photo.png ", "...", "", None, "a/b\\c:d", "猫 picture", "__x__",
              "tmp_k3j2h1g0_name"]
+
+
+def axis_tiles(total_mm: float, tile_mm: float, pixels: int, cache_pixels: int) -> list:
+    tiles = generate_module._raster_tile_axis(total_mm, tile_mm, pixels)
+    return [tiles, generate_module._cache_axis_boundaries(tiles, total_mm, cache_pixels)]
 
 
 def floats(values: list) -> list:
@@ -439,8 +454,7 @@ def build_planning() -> dict:
         "grid": [{"in": g, **outcome(lambda g=floats(g): vlf.resolve_large_format_grid_shape(
             total_width_mm=g[0], total_height_mm=g[1], tile_width_mm=g[2], tile_height_mm=g[3]))} for g in GRID],
         "specs": [{"in": s, **outcome(lambda s=s: tile_specs(*s))} for s in SPECS],
-        "boundaries": [{"in": b, **outcome(lambda b=b: generate_module._validated_large_format_axis_boundaries(
-            total_mm=b[0], tile_mm=b[1], source_pixels=b[2], cache_pixels=b[3]))} for b in BOUNDARIES],
+        "boundaries": [{"in": b, **outcome(lambda b=b: axis_tiles(*b))} for b in BOUNDARIES],
         "basenames": [{"in": n, **outcome(lambda n=n: [vlf.normalize_large_format_source_basename(n),
                                                        vlf.format_large_format_tile_label(source_basename=n,
                                                                                           tile_label="R1C2")])}
@@ -453,6 +467,8 @@ MISSING = "00000000-0000-0000-0000-000000000000"
 TILES = {"tile_width_mm": 40.0, "tile_height_mm": 30.0}
 HALVES = {"tile_width_mm": 48.0, "tile_height_mm": 72.0}
 CACHED = ["matched_rgb", "mask_solid", "material_matrix"]
+OUTLINE = {"enable_outline": True, "outline_width": 2.0}
+BOTH = {**OUTLINE, "enable_inner_outline": True, "inner_outline_width": 1.0}
 SVG_VECTOR = {**BASE_PARAMS, "modeling_mode": "vector"}
 CASES: list[dict[str, Any]] = [
     {"name": "validation_tile_zero", "body": {"session_id": "x", "params": {"tile_width_mm": 0, "params": BASE_PARAMS}}},
@@ -507,6 +523,51 @@ CASES: list[dict[str, Any]] = [
      "params": {**HALVES, "params": {**SVG_VECTOR, "svg_hole_compensation_enabled": True}}},
     {"name": "svg_native_real", "worker": {"native": "real"}, "session": {"source": "simple"},
      "params": {**HALVES, "params": SVG_VECTOR}},
+    # Outlines around and inside the whole image, on its tiles.
+    {"name": "outline", "worker": {"model": "tiny"}, "params": {**TILES, "params": {**BASE_PARAMS, **OUTLINE}}},
+    {"name": "outline_inner", "worker": {"model": "tiny"}, "params": {**TILES, "params": {**BASE_PARAMS, **BOTH}}},
+    {"name": "outline_inner_only", "worker": {"model": "tiny"},
+     "params": {**HALVES, "params": {**BASE_PARAMS, "enable_inner_outline": True, "inner_outline_width": 1.5}}},
+    {"name": "outline_without_mask", "worker": {"model": "tiny"}, "session": {"fields": ["matched_rgb"]},
+     "params": {**HALVES, "params": {**BASE_PARAMS, **BOTH}}},
+    {"name": "outline_relief_color", "worker": {"model": "tiny"}, "session": {"fields": CACHED},
+     "params": {**HALVES, "params": {**BASE_PARAMS, **BOTH, "enable_relief": True, "structure_mode": "Single-sided",
+                                     "color_height_map": {"#ffffff": 1.2, "#dc143c": 2.5}}}},
+    {"name": "outline_relief_heightmap", "worker": {"model": "tiny"},
+     "session": {"fields": CACHED, "extra": {"heightmap_grayscale": {"$array": "heightmap"}}},
+     "params": {**HALVES, "params": {**BASE_PARAMS, **OUTLINE, "enable_relief": True, "height_mode": "heightmap",
+                                     "heightmap_max_height": 4.0}}},
+    {"name": "outline_structure", "worker": {"model": "tiny"},
+     "params": {**HALVES, "params": {**BASE_PARAMS, **OUTLINE, "separate_backing": True, "structure_mode": "Single-sided",
+                                     "outline_through_backing": True, "face_orientation": "up"}}},
+    {"name": "svg_fallback_outline", "worker": {"model": "tiny"}, "session": {"source": "clip"},
+     "params": {**HALVES, "params": {**SVG_VECTOR, **OUTLINE, "svg_pixels_per_mm": 2.0}}},
+    {"name": "svg_fallback_outline_inner", "worker": {"model": "tiny"}, "session": {"source": "clip"},
+     "params": {**HALVES, "params": {**SVG_VECTOR, **BOTH, "svg_pixels_per_mm": 2.0}}},
+    {"name": "svg_fallback_outline_too_large", "session": {"source": "clip"},
+     "params": {**HALVES, "params": {**SVG_VECTOR, **BOTH, "svg_pixels_per_mm": 50.0}}},
+    # Cloisonné on tiles.
+    {"name": "cloisonne", "worker": {"model": "tiny"},
+     "params": {**HALVES, "params": {**BASE_PARAMS, "enable_cloisonne": True}}},
+    {"name": "cloisonne_svg", "worker": {"model": "tiny"}, "session": {"source": "simple"},
+     "params": {**HALVES, "params": {**BASE_PARAMS, "enable_cloisonne": True, "svg_pixels_per_mm": 2.0}}},
+    {"name": "cloisonne_custom", "worker": {"model": "tiny"},
+     "session": {"extra": {"cloisonne_wire_map_path": {"$png": "image_rgba"}}},
+     "params": {**HALVES, "params": {**BASE_PARAMS, "enable_cloisonne": True, "cloisonne_wire_source": "custom"}}},
+    {"name": "cloisonne_custom_missing",
+     "params": {**HALVES, "params": {**BASE_PARAMS, "enable_cloisonne": True, "cloisonne_wire_source": "custom"}}},
+    {"name": "cloisonne_svg_source", "session": {"source": "simple"},
+     "params": {**HALVES, "params": {**BASE_PARAMS, "enable_cloisonne": True, "cloisonne_wire_source": "svg"}}},
+    # Whole exports.
+    {"name": "raster_real_outline", "worker": {"model": "real"}, "params": {**HALVES, "params": {**BASE_PARAMS, **BOTH}}},
+    {"name": "raster_real_outline_relief", "worker": {"model": "real"}, "session": {"fields": CACHED},
+     "params": {**HALVES, "params": {**BASE_PARAMS, **BOTH, "enable_relief": True, "structure_mode": "Single-sided",
+                                     "color_height_map": {"#ffffff": 1.2, "#dc143c": 2.5}}}},
+    {"name": "svg_native_real_outline", "worker": {"native": "real"}, "session": {"source": "simple"},
+     "params": {**HALVES, "params": {**SVG_VECTOR, **BOTH, "separate_backing": True}}},
+    {"name": "svg_native_real_relief", "worker": {"native": "real"}, "session": {"source": "simple"},
+     "params": {**HALVES, "params": {**SVG_VECTOR, **OUTLINE, "enable_relief": True, "structure_mode": "Single-sided",
+                                     "color_height_map": {"#dc143c": 2.5, "#003cc8": 1.6}}}},
 ]
 
 def main() -> None:
@@ -535,7 +596,7 @@ def main() -> None:
 
     OUT.mkdir(parents=True, exist_ok=True)
     save_json(OUT / "cases.json", cases)
-    write_manifest(OUT, source="generated by calling Lumina-Layers ec3df716 with inputs made here",
+    write_manifest(OUT, source="generated by calling Lumina-Layers e31d78c8 with inputs made here",
                    license="AGPL-3.0-only")
 
 

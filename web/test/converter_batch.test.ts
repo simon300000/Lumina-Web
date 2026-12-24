@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// POST /api/convert/batch (api/routers/converter/generate.py lines 4445-5453) and the batch item task
+// POST /api/convert/batch (api/routers/converter/generate.py) and the batch item task
 // (worker_batch_convert_item), compared with the original.
 // Reference: tools/oracle/gen_converter_batch.py. Rules (fixed before the Web results were seen):
 // * status codes and error details are equal; 422 validation bodies keep type, loc and msg;
@@ -13,9 +13,10 @@
 //   source_filename → "<imageN>"; the preview GLB present with the same bytes;
 // * registered downloads: same filename, TTL, lifecycle, public flag and owner kind (registry session id before
 //   ":"). 3MF packages: same entries in the same order; PNG entries by decoded pixels; every other entry as text
-//   after masking. Masked: the temporary upload names of item N (basename and stem) → <imageN>; generation
-//   times in the single-model 3MF names (_YYYYMMDD_HHMMSS.3mf → _<date>_<time>.3mf); UUIDs
-//   (→ <uuidN> in order of first appearance); ZIP entry date/time fields (not compared). Geometry is thus equal
+//   after masking. Masked: the temporary upload names of item N (basename and stem) → <imageN>; the
+//   3MF name of each part (`source_file` in Metadata/model_settings.config: "model-<random>.3mf" in Python, the
+//   model name and time here; slicers only show it); the Title (a
+//   temporary name) and dates of a model; UUIDs (→ <uuidN> in order of first appearance); ZIP entry date/time fields (not compared). Geometry is thus equal
 //   value by value. GLB previews: same bytes.
 // The original route writes only a merged 3MF (and registers the single 3MFs when merging fails); there is no
 // ZIP output. The real cases run the whole conversion, footprint reading and merge on both sides with
@@ -30,7 +31,7 @@ import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
 import { fileRegistry, workerPool } from "../src/api/dependencies";
 import { BrokenProcessPool } from "../src/engine/compute_client";
-import { ValueError } from "../src/engine/errors";
+import { MemoryError, OSError, ValueError } from "../src/engine/errors";
 import type { FormEntry, HttpResponse } from "../src/engine/http";
 import { getEngineId, openFileWriter, readFileBytes } from "../src/engine/storage";
 import { decodePng } from "../src/lib/pillow_cover_ops";
@@ -38,11 +39,10 @@ import { initImageCodec } from "../src/lib/pillow_open";
 import { openZipFile } from "../src/lib/zip_file";
 import { LUTManager } from "../src/utils/lut_manager";
 import { installMachineRegistry } from "./support/threemf_package";
-import { currentErrors } from "./support/old_errors";
 
 type Json = any;
-const cases = currentErrors(
-  JSON.parse(readFileSync(new URL("../../tests/fixtures/converter-batch/cases.json", import.meta.url), "utf8")), { stage: "batch", brokenWorker: ["worker_broken_pool"] });
+const cases = JSON.parse(
+  readFileSync(new URL("../../tests/fixtures/converter-batch/cases.json", import.meta.url), "utf8"));
 const lutBytes = new Uint8Array(readFileSync(new URL(`../../tests/fixtures/${cases.inputs.lut}`, import.meta.url)));
 const hexBytes = (hex: string) => Uint8Array.from(hex.match(/../g) ?? [], (byte) => Number.parseInt(byte, 16));
 const IMAGES: Record<string, Uint8Array> = Object.fromEntries(
@@ -73,6 +73,8 @@ function fakeLuts() {
 function workerError(spec: Json): Error {
   if (spec.raise === "ValueError") return new ValueError(spec.message);
   if (spec.raise === "BrokenProcessPool") return new BrokenProcessPool();
+  if (spec.raise === "MemoryError") return new MemoryError(spec.message);
+  if (spec.raise === "OSError") return new OSError(5, "io");
   throw new Error(`unknown worker error ${spec.raise}`);
 }
 
@@ -180,7 +182,8 @@ function describePng(data: Uint8Array): Json {
 }
 
 const UUID_RE = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g;
-const TIME_RE = /_\d{8}_\d{6}\.3mf/g;
+const SOURCE_RE = /(key="source_file" value=")[^"]*"/g;
+const TITLE_RE = /(<metadata name="(?:Title|CreationDate|ModificationDate)">)[^<]*/g;
 
 async function describePackage(data: Uint8Array, pairs: [string, string][]): Promise<Json[]> {
   const uuids = new Map<string, string>();
@@ -192,8 +195,9 @@ async function describePackage(data: Uint8Array, pairs: [string, string][]): Pro
       entries.push({ name: info.name, png: describePng(content) });
       continue;
     }
-    const text = maskText(new TextDecoder("utf-8", { fatal: true }).decode(content), pairs)
-      .replace(TIME_RE, "_<date>_<time>.3mf").replace(UUID_RE, (found) => {
+    const text = maskText(
+      new TextDecoder("utf-8", { fatal: true }).decode(content).replace(TITLE_RE, "$1<masked>")
+        .replace(SOURCE_RE, "$1<source>\""), pairs).replace(UUID_RE, (found) => {
       const lower = found.toLowerCase();
       if (!uuids.has(lower)) uuids.set(lower, `<uuid${uuids.size}>`);
       return uuids.get(lower)!;
@@ -299,11 +303,12 @@ afterEach(() => {
 /**
  * Known differences (added after the Web results were seen): the bytes of the preview GLB (worker_results[].glb
  * and the registered preview downloads' glb) differ in the cases below. The GLB comes from the shared raster
- * pipeline (batch_preview), not from this port; the oracle environment builds it with the rasterio kernel and the
- * Web with shapely_v1, and with LUMINA_GLB_KERNEL=v1 the original still differs, so the cause is not found yet.
+ * pipeline (batch_preview), not from this port. The oracle environment builds it with the rasterio kernel
+ * (native_v2) and the Web with shapely_v1. For real_outline the parts were compared: names, bounds and volumes are
+ * the same as upstream, and with LUMINA_GLB_KERNEL=v1 the vertex and triangle counts too; the rest is GLB encoding.
  * Everything else in these cases, the 3MF packages included, is still compared strictly.
  */
-const KNOWN_DIFFERENCES = new Set<string>(["merge_unavailable", "partial_failure", "real_three"]);
+const KNOWN_DIFFERENCES = new Set<string>(["merge_unavailable", "partial_failure", "real_outline", "real_three"]);
 const KEYS = ["status", "response", "lut_calls", "worker_calls", "worker_results", "downloads"];
 
 const plain = (value: unknown): Json => JSON.parse(JSON.stringify(value ?? null));

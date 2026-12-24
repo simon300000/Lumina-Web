@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/color_card.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/color_card.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Colour-card 3MF generation: a printable swatch card from the session palette, made through the vector
@@ -7,7 +7,7 @@
 import { DEFAULT_PRINTER_ID, DEFAULT_SLICER_ID } from "../../../config/printers";
 import { NotImplementedError } from "../../../engine/errors";
 import { HTTPException, withCause } from "../../../engine/http";
-import { previewSessionExpired } from "../../errors";
+import { internalProcessingError, previewSessionExpired, toHttpException } from "../../errors";
 import { APIRouter } from "../../../engine/router";
 import * as t from "../../../engine/schema";
 import { fileExists } from "../../../engine/storage";
@@ -30,8 +30,6 @@ import { generateColorCardSvg, removeTempPath } from "./generate";
 
 export const router = new APIRouter();
 const log = getLogger("api.routers.converter.color_card");
-const COLOR_CARD_GENERATION_FAILED_DETAIL =
-  "Color card 3MF generation failed. Re-run preview and try generating the color card again.";
 
 /** Preview-cache metadata needed for colour-card generation. */
 function requireColorCardCacheMetadata(sessionData: SessionData): Record<string, any> {
@@ -176,6 +174,7 @@ async function generateColorCard(body: ColorCardRequest): Promise<GenerateRespon
     enable_base_layer_height_modifier: false,
     enable_wipe_tower_auto_placement: body.enable_wipe_tower_auto_placement,
     material_source: sessionMaterialSource,
+    embed_lumina_materials_metadata: false,
   };
   if (sessionMaterialSource === "material_archive") {
     const selectedMaterials = sessionData.selected_materials || [];
@@ -195,7 +194,7 @@ async function generateColorCard(body: ColorCardRequest): Promise<GenerateRespon
     result = await workerPool.submit("converter.model", { image_path: svgPath, lut_path: lutPath, params });
   } catch (error) {
     if (error instanceof NotImplementedError) throw error;
-    if (isRouterHandledError(error)) throw withCause(new HTTPException(500, COLOR_CARD_GENERATION_FAILED_DETAIL), error);
+    if (isRouterHandledError(error)) throw withCause(internalProcessingError("export"), error);
     throw error;
   }
   const workerElapsed = performance.now() - workerStarted;
@@ -204,7 +203,7 @@ async function generateColorCard(body: ColorCardRequest): Promise<GenerateRespon
   const threemfPath = result.threemf_path ?? null;
   const glbPath = result.glb_path ?? null;
   const statusMsg = result.status_msg ?? "";
-  if (!threemfPath || !(await pathExists(threemfPath))) throw new HTTPException(500, COLOR_CARD_GENERATION_FAILED_DETAIL);
+  if (!threemfPath || !(await pathExists(threemfPath))) throw internalProcessingError("export");
 
   const placementWarnings = await readWipeTowerPlacementWarnings(threemfPath);
   let preview3dUrl: string | null = null;
@@ -223,7 +222,7 @@ async function generateColorCard(body: ColorCardRequest): Promise<GenerateRespon
         artifact_role: "threemf_download", error_type: error.name, error_message: error.message, path: threemfPath,
         error,
       });
-      throw withCause(new HTTPException(500, COLOR_CARD_GENERATION_FAILED_DETAIL), error);
+      throw withCause(toHttpException(error, "export"), error);
     }
     if (glbPath && (await pathExists(glbPath))) {
       try {

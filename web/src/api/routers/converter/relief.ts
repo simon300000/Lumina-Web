@@ -4,9 +4,11 @@
 
 /**
  * Read-only material layers and outline for the current committed preview. Both are computed in a compute Worker.
- * `tiled_frame_schedule` belongs to the large-format port.
+ * `tiledFrameSchedule` serves the tiled exports.
  */
 import { CoreValidationError } from "../../../core/errors";
+import { type NdArray, isNdArray } from "../../../core/ndarray";
+import { type FrameSchedule, type ReliefScheduleCache, reliefFrameSchedule } from "../../../core/raster_frame";
 import { EOFError, KeyError, OSError, PyTypeError, ValueError } from "../../../engine/errors";
 import { HTTPException, jsonResponse, withCause } from "../../../engine/http";
 import { APIRouter } from "../../../engine/router";
@@ -14,10 +16,12 @@ import * as t from "../../../engine/schema";
 import { sessionStore, workerPool } from "../../dependencies";
 import { getEditorContentRevision } from "../../editor_commit";
 import { toHttpException } from "../../errors";
-import { isPreviewCacheArtifactRef } from "../../preview_cache_artifacts";
+import { hydratePreviewCache, isPreviewCacheArtifactRef } from "../../preview_cache_artifacts";
 import { replacementHistoryLock } from "../../replacement_history";
-import { OutlineFrameRequest } from "../../schemas/converter";
+import { type ConvertGenerateRequest, OutlineFrameRequest } from "../../schemas/converter";
 import type { SessionData } from "../../session_store";
+
+import { ndarrayToImageArray } from "./common";
 
 export const router = new APIRouter();
 
@@ -112,3 +116,30 @@ router.post("/outline-frame/{session_id}", { body: OutlineFrameRequest }, async 
   await lock.run(() => void current());
   return jsonResponse({ session_id: sessionId, editor_content_revision: revision, ...result }, NO_STORE);
 });
+
+type FrameRequest = Pick<ConvertGenerateRequest,
+  "enable_outline" | "enable_inner_outline" | "enable_relief" | "spacer_thick" | "color_height_map" | "height_mode" |
+  "heightmap_max_height">;
+
+/**
+ * The optical layers of the whole relief, so that the outlines of all its tiles or pieces have the same layers. Null
+ * when the export has no outline or no relief.
+ */
+export async function tiledFrameSchedule(
+  cache: Record<string, unknown>, request: FrameRequest, grayscale: NdArray | null, pitch: number,
+  { globalMaxHeight = null }: { globalMaxHeight?: number | null } = {},
+): Promise<FrameSchedule | null> {
+  if (!((request.enable_outline || request.enable_inner_outline) && request.enable_relief)) return null;
+  const source = isPreviewCacheArtifactRef(cache)
+    ? await hydratePreviewCache(cache, { fields: [...ARRAYS, "height_identity_rgb", "backing_mask"], mmapMode: "r" })
+    : cache;
+  if ((source.material_matrix ?? null) === null) return null;
+  const image = (value: unknown) => (isNdArray(value) ? ndarrayToImageArray(value) : value ?? null);
+  return reliefFrameSchedule({
+    ...source, matched_rgb: image(source.matched_rgb), height_identity_rgb: image(source.height_identity_rgb),
+  } as unknown as ReliefScheduleCache, {
+    thickness: request.spacer_thick, pitch, heights: request.color_height_map,
+    grayscale: request.height_mode === "heightmap" && grayscale !== null ? ndarrayToImageArray(grayscale) : null,
+    maximum: request.heightmap_max_height, globalMaxHeight,
+  });
+}

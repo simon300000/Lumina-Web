@@ -870,7 +870,7 @@ export function rasterizePieceMask(piece: PuzzlePiece): [BBox, ImageArray] {
   return [piece.bboxPx, { data: inside.map((value) => value * 255), height, width, channels: 1 }];
 }
 
-const HIGH_FIDELITY_PIXELS_PER_MM = 10.0;
+export const HIGH_FIDELITY_PIXELS_PER_MM = 10.0;
 
 /** The physical mm/px spacing used when meshing a puzzle piece. */
 export function puzzlePiecePixelScale(modelingMode = "high-fidelity", materialSource: string | null = null): number {

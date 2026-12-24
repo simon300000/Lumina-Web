@@ -303,11 +303,18 @@ def pipeline_cases():
          "4-Color (RYBW)", "vector", 12.0, None),
         ("pixel_thin_plate", "thin_plate.stl", top_footprint, "common/images/pixel_art.png", "rybw4.npy",
          "4-Color (RYBW)", "pixel", 13.6, None),
+        ("pixel_coating", "cube_binary.stl", top_footprint, "common/images/pixel_art.png", "rybw4.npy",
+         "4-Color (RYBW)", "pixel", 13.6, None, {"enable_coating": True, "coating_height_mm": 0.16}),
+        ("hifi_coating_holes", "frame_hole.stl", top_footprint, "common/images/alpha.png", "cmyw4.npy",
+         "4-Color (CMYW)", "high-fidelity", 9.6, None, {"enable_coating": True}),
+        ("vector_coating", "stepped.stl", top_footprint, "common/svg/basic_shapes.svg", "rybw4.npy",
+         "4-Color (RYBW)", "vector", 12.0, None, {"enable_coating": True, "coating_height_mm": 0.08}),
     ]
     cases = []
-    for name, model, pick, image, lut, color_mode, mode, width, transform in specs:
+    for name, model, pick, image, lut, color_mode, mode, width, transform, *extra in specs:
         directory = "model_surface/assembly/models" if model == "thin_plate.stl" else CORE_MODELS
-        params = {**CONVERTER, "target_width_mm": width, "color_mode": color_mode, "modeling_mode": mode}
+        params = {**CONVERTER, "target_width_mm": width, "color_mode": color_mode, "modeling_mode": mode,
+                  **(extra[0] if extra else {})}
 
         def run(model=model, directory=directory, pick=pick, image=image, lut=lut, params=params,
                 transform=transform):

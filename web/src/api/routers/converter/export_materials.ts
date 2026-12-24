@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/export_materials.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/converter/export_materials.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // Native material and build-plate preflight API. The selection itself is core/export_material_selection
@@ -9,6 +9,7 @@ import type { LUTMetadata } from "../../../config/lut_metadata";
 import { CoreValidationError } from "../../../core/errors";
 import { resolveMaterialArchiveBackingColorId } from "../../../core/converter";
 import { loadMaterials } from "../../../core/material_lut_provider";
+import { materialOutputNames } from "../../../core/material_lut_synthesis";
 import {
   type MaterialSelection, type MaterialSelectionDependencies, requireExportMaterialSelection,
   resolveExportMaterialSelection,
@@ -31,7 +32,7 @@ import {
 } from "../../schemas/converter";
 import { validateSourceSelection } from "../../schemas/lut";
 import type { SessionData } from "../../session_store";
-import { requireSession } from "./common";
+import { requireSession, resolveMaterialBacking, resolveSessionMaterialBackingIndex } from "./common";
 
 export const router = new APIRouter();
 
@@ -70,7 +71,6 @@ export function jsonDump(value: unknown): any {
 }
 
 export const ExportMaterialsParams = ConvertGenerateRequest.extend("ExportMaterialsParams", {
-  material_source: t.literal("lut", "material_archive").default("lut"),
   selected_materials: t.list(t.str()).default(() => []),
 })
   .after(validateSourceSelection as never)
@@ -99,7 +99,16 @@ router.post("/project-export-materials", {
   try {
     const request = ExportMaterialsRequest.parseJson(form.request_json);
     const params = jsonDump(request.params);
-    resources = await stageProjectResources(form.project_lut, form.project_materials, request.params.selected_materials);
+    let names = request.params.selected_materials;
+    if (request.params.material_source === "material_archive") {
+      const [index, independent] = resolveMaterialBacking(
+        names, request.params.material_backing_material_index, request.params.material_backing_material_dir_name,
+      );
+      params.material_backing_material_index = index;
+      params.material_backing_material_dir_name = independent;
+      names = materialOutputNames(names, independent);
+    }
+    resources = await stageProjectResources(form.project_lut, form.project_materials, names);
     if (resources) {
       params.lut_path = resources.lut_path;
       params.materials_dir = resources.materials_dir;
@@ -121,7 +130,13 @@ function materialSourceContext(session: SessionData | null, request: ConvertGene
   const cache = getPreviewCacheMetadata(isDict(session.preview_cache) ? { ...session.preview_cache } : {});
   return {
     material_source: session.material_source ?? "lut",
+    image_path: session.image_path ?? null,
+    surface_overlay_enabled: Boolean(session.surface_overlay_enabled),
+    material_layer_height_mm: session.material_layer_height_mm || session.layer_height_mm || null,
     selected_materials: session.selected_materials || [],
+    material_backing_material_dir_name: session.material_backing_material_dir_name ?? null,
+    material_backing_material_index: session.material_source === "material_archive"
+      ? resolveSessionMaterialBackingIndex(session, request) : null,
     materials_dir: session.project_materials_dir ?? null,
     lut_path: session.lut_path ?? null,
     lut_metadata: cache.lut_metadata ?? null,
