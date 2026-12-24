@@ -3,7 +3,7 @@
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // The model analysis of /upload runs in the engine, as upstream runs it in a thread of the API process.
-import { renderSurfaceArtwork } from "../../../core/model_surface/artwork";
+import type { RenderedSurfaceArtwork } from "../../../core/model_surface/artwork";
 import { buildSurfaceFootprint } from "../../../core/model_surface/footprint";
 import { type LoadedSurfaceMesh, ModelSurfaceError } from "../../../core/model_surface/types";
 import { loadModelSurfaceMesh, pathSuffix } from "../../../core/model_surface/loader";
@@ -24,7 +24,7 @@ import { pyFloatValue, pyGet, pyLower } from "../../../lib/py_builtins";
 import { pyJsonLoads } from "../../../lib/python_json";
 import { initGeos } from "../../../wasm/geos";
 import { initManifold } from "../../../wasm/manifold";
-import { fileRegistry } from "../../dependencies";
+import { fileRegistry, workerPool } from "../../dependencies";
 import type { FileRegistry } from "../../file_registry";
 import {
   ModelSurfaceSelectRequest, ModelSurfaceSelectResponse, ModelSurfaceUploadResponse,
@@ -273,7 +273,7 @@ export async function resolveSurfacePreviewConfig({
   let transformPayload: Record<string, unknown>;
   let footprint: SurfaceFootprint;
   let placement: ReturnType<typeof surfacePlacementFromPayload>;
-  let rendered: Awaited<ReturnType<typeof renderSurfaceArtwork>>;
+  let rendered: RenderedSurfaceArtwork;
   try {
     selectionPayload = loadsObject(selectionJson);
     loadsObject(footprintJson);
@@ -283,7 +283,8 @@ export async function resolveSurfacePreviewConfig({
       : defaultSurfaceModelTransform();
     footprint = canonicalSurfaceFootprint(modelFileId!, modelPath, selectionPayload);
     placement = surfacePlacementFromPayload(placementPayload);
-    rendered = await renderSurfaceArtwork({ sourcePath, footprint, placement });
+    // In a compute Worker: the pool runs it again when svg-core cannot reserve its memory (WebKit).
+    rendered = await workerPool.submit("converter.surface_artwork", { sourcePath, footprint, placement });
   } catch (error) {
     if (error instanceof ValueError || error instanceof KeyError || error instanceof PyTypeError ||
       error instanceof ModelSurfaceError) {
