@@ -1,7 +1,9 @@
 # Lumina-Web
 
 A static, backend-free web port of [Lumina-Layers (Lumina Studio)](https://github.com/lumina-layer-studio/Lumina-Layers).
-All computation runs in the browser. The port targets upstream commit `ec3df716`.
+All computation runs in the browser. The port targets upstream commit `e31d78c8deeef9f653ac6110115b9e731701f9ad`.
+The header of a source file names the upstream commit that the file was ported from. Files that still name `ec3df716`
+were not compared as a whole with the current commit; the upstream source of most of them did not change.
 
 Original project: **Lumina-Layers (Lumina Studio)** — https://github.com/lumina-layer-studio/Lumina-Layers
 
