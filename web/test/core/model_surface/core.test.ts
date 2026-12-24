@@ -1,22 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// core/model_surface/{loader,validation,selection,footprint,serialization} against upstream
+// core/model_surface/{loader,cleanup,validation,selection,footprint,serialization} against upstream
 // (tests/fixtures/model_surface/core, tools/oracle/gen_model_surface.py).
 //
 // Rules, written before the port (see rules.ts):
 // - E: loader summaries, loaded vertices, faces, face normals and face areas (Object.is), selections,
-//   candidate lists with their footprints, serialization results, candidate ids, error classes and texts.
+//   candidate lists with their footprints, face maps, shell analyses, KD-tree pairs, serialization results, candidate ids, error classes and texts.
 // - N: solids from prepare_model_surface_mesh_for_boolean and prepare_surface_base_for_export, and the
 //   retriangulated seam: watertight, is_volume, volume (relative 1e-9), bounds (1e-9 mm), face components,
 //   cavities and genus. Also equal: whether vertices are float32-exact, the count of zero-area faces, the
 //   face colours and the scalar metadata. The retriangulated faces are compared exactly (E).
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
+import { CKDTree } from "../../../src/lib/kdtree.ts";
 import { loadNpz } from "../../../src/lib/npy.ts";
 import { Trimesh } from "../../../src/lib/trimesh.ts";
 import { areaFaces, checkWatertight, faceComponents, faceNormals, isVolume, meshVolume, submesh } from "../../../src/lib/trimesh_ops.ts";
 import { initGeos } from "../../../src/wasm/geos.ts";
 import { Manifold, initManifold } from "../../../src/wasm/manifold.ts";
-import { buildSurfaceFootprint } from "../../../src/core/model_surface/footprint.ts";
+import { analyzeClosedShells } from "../../../src/core/model_surface/cleanup.ts";
+import { buildSurfaceFootprint, groupedSurfaceCandidate } from "../../../src/core/model_surface/footprint.ts";
 import { loadModelSurfaceMesh } from "../../../src/core/model_surface/loader.ts";
 import {
   faceIndexFromSurfaceCandidateId, listPlanarSurfaceCandidates, selectPlanarComponent, surfaceCandidateId,
@@ -130,6 +132,26 @@ describe.each(models.map((model) => [model.name, model] as const))("%s", (name, 
     expect(exact(mesh.faces, array(`${key}_faces`))).toBe(true);
     expect(exact(faceNormals(mesh), array(`${key}_face_normals`))).toBe(true);
     expect(exact(areaFaces(mesh), array(`${key}_area_faces`))).toBe(true);
+    const { originalToCleanedFaceMap: map, cleanedToOriginalFaceMap: back } = load();
+    expect(exact(map, array(`${key}_face_map`))).toBe(true);
+    expect(Array.from(back, (face) => map[face])).toEqual(Array.from(back, (_, index) => index));
+  });
+
+  it("analyzes the shells", () => {
+    const result = outcome(() => {
+      const analysis = analyzeClosedShells(load().mesh);
+      return {
+        status: analysis.status,
+        components: analysis.components.map((component) => component.length),
+        signed_volumes: analysis.signedVolumes,
+        depths: analysis.depths,
+        groups: analysis.groups.map((group) => ({
+          shell_indices: group.shellIndices, has_partial_intersection: group.hasPartialIntersection,
+          has_containment: group.hasContainment, has_failure: group.hasFailure, needs_union: group.needsUnion,
+        })),
+      };
+    });
+    expect(result).toEqual(model.shells);
   });
 
   it("selects planar components", () => {
@@ -140,14 +162,34 @@ describe.each(models.map((model) => [model.name, model] as const))("%s", (name, 
     const last = Math.max(...Object.keys(model.select).map(Number).filter((seed) => seed < mesh.faceCount));
     expect(outcome(() => selectPlanarComponent(mesh, last, { angleToleranceDeg: 0.0, planeToleranceMm: 0.0 })))
       .toEqual(model.select_tight);
+    expect(outcome(() => selectPlanarComponent(mesh, 0, { minAreaMm2: 150.0 }))).toEqual(model.select_minimum);
   });
 
   it("lists candidates with footprints", () => {
-    const { mesh } = load();
-    expect(outcome(() => listPlanarSurfaceCandidates(mesh))).toEqual(model.candidates);
+    const { mesh, cleanedToOriginalFaceMap } = load();
+    const list = () => listPlanarSurfaceCandidates(mesh, { cleanedToOriginalFaceMap });
+    expect(outcome(list)).toEqual(model.candidates);
+    if (model.grouped) {
+      const candidates = list();
+      expect(candidates.map((candidate) => outcome(() => groupedSurfaceCandidate(candidate, candidates))))
+        .toEqual(model.grouped);
+    }
     expect(outcome(() => listPlanarSurfaceCandidates(mesh, { minAreaMm2: 0.0, maxCandidates: 3 })))
       .toEqual(model.candidates_small);
     expect(outcome(() => buildSurfaceFootprint(mesh, []))).toEqual(model.footprint_empty);
+  });
+
+  it.each(Object.entries((model.tolerances ?? {}) as Json))("selects with %s tolerances", (_label, item) => {
+    const { mesh } = load();
+    const { options: { angle_tolerance_deg: angleToleranceDeg, plane_tolerance_mm: planeToleranceMm } } = item as Json;
+    const options = { angleToleranceDeg, planeToleranceMm };
+    for (const [seed, wanted] of Object.entries((item as Json).select)) {
+      expect(outcome(() => selectPlanarComponent(mesh, Number(seed), options)), `seed ${seed}`).toEqual(wanted);
+    }
+    expect(outcome(() => listPlanarSurfaceCandidates(mesh, { maxCandidates: 20, ...options }).map((candidate) => ({
+      id: candidate.id, face_indices: candidate.face_indices, normal: candidate.normal,
+      plane_origin: candidate.plane_origin, area_mm2: candidate.area_mm2, hole_count: candidate.footprint.hole_count,
+    })))).toEqual((item as Json).candidates);
   });
 
   it("validates and prepares for booleans (N)", () => {
@@ -205,5 +247,16 @@ describe("candidate ids", () => {
       expect(outcome(() => faceIndexFromSurfaceCandidateId(id)), id).toEqual(wanted);
     }
     expect([0, 7, 254].map(surfaceCandidateId)).toEqual(expected.surface_candidate_id);
+  });
+});
+
+describe("KD-tree pairs", () => {
+  it.each(Object.entries(expected.pairs as Record<string, number>))("%s", (name, radius) => {
+    const tree = new CKDTree(Float64Array.from(array(`pairs_${name}_points`)));
+    const wanted = array(`pairs_${name}`);
+    expect(exact(tree.queryPairs(radius)!, wanted)).toBe(true);
+    const count = wanted.length / 2;
+    expect(tree.queryPairs(radius, count)).toHaveLength(wanted.length);
+    if (count > 0) expect(tree.queryPairs(radius, count - 1)).toBeNull();
   });
 });
