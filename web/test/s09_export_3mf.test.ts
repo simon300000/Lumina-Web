@@ -170,7 +170,7 @@ beforeAll(async () => {
   await loadFatcat();
   setTemplateStore(new MemoryTemplateStore());
   for (const [index, { file, slicer, id }] of (reference.templates as any[]).entries()) {
-    await importTemplate(fixtureBytes(`threemf/templates/${file}`), `Template ${index}`, {
+    await importTemplate(new Blob([fixtureBytes(`threemf/templates/${file}`)]), `Template ${index}`, {
       slicerHint: slicer, idFactory: () => id,
     });
   }

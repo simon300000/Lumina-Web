@@ -6,8 +6,8 @@
  * - E (exact): rows, cols, piece counts, layout_mode, warnings, labels, row/col numbers, bbox_px, every
  *   ring length and the number of holes, geometry types and part counts, the rounded millimetre values
  *   (bbox_mm, centroid_mm, derived_piece_*_mm; rounded to 4 decimals), payload bbox_px, error types and
- *   messages, and all pixels (overlays, overviews, piece masks).
- * - Coordinates (polygon_px, holes_px, cut_edges_px, mask geometry, boundary payloads): |difference| <=
+ *   messages, and all pixels (overlays, overviews, piece masks, outline frames).
+ * - Coordinates (polygon_px, holes_px, cut_edges_px, mask and outline geometry, boundary payloads): |difference| <=
  *   1e-9 px for each coordinate. The inputs are expected to match bit for bit (same GEOS 3.14.1, CPython's
  *   hypot, correctly rounded cubes, SHA-256), but GEOS is compiled to WebAssembly here and natively in the
  *   reference, so the last bits of derived coordinates are not required. 1e-9 px is far below anything that
@@ -18,8 +18,9 @@ import { createHash } from "node:crypto";
 import { beforeAll, describe, expect, test } from "vitest";
 import {
   type BoundaryPayload, type PuzzleLayout, type PuzzleLayoutConfigInit, buildPuzzleLayout,
-  exportPieceBoundaryGeometry, insetBoundaryGeometryPayload, puzzleLayoutConfig, rasterizePieceMask,
-  renderAssemblyOverview, renderPuzzleOverlay, resolvePuzzleMaskGeometry,
+  exportPieceBoundaryGeometry, insetBoundaryGeometryPayload, puzzleFrameMask, puzzleLayoutConfig, puzzleSourceOutline,
+  rasterizePieceMask, renderAssemblyOverview, renderPuzzleOverlay, resolvePuzzleMaskGeometry,
+  resolvePuzzlePieceRasterGrid,
 } from "../../src/core/puzzle.ts";
 import { loadNpz } from "../../src/lib/npy.ts";
 import { initImageCodec } from "../../src/wasm/imagecodec.ts";
@@ -39,12 +40,15 @@ interface CaseRecord {
   layout: {
     width_px: number; height_px: number; total_width_mm: number; total_height_mm: number; rows: number; cols: number;
     derived_piece_width_mm: number; derived_piece_height_mm: number; actual_piece_count: number; layout_mode: string;
-    warnings: string[];
+    warnings: string[]; footprint: number;
     pieces: {
       row: number; col: number; label: string; polygon: number; holes: number[]; bbox_px: number[];
       bbox_mm: number[]; centroid_mm: number[]; cut_edges: number;
     }[];
   };
+  raster_grids: [piece: number, mode: string, source: string | null, grid: number[]][];
+  outlines?: [outer: number, inner: number, pool: number][];
+  frames?: { piece: number; size: [number, number]; radius: number; outline: number | null; shape: number[] }[];
   source_digest?: string;
   overview_mode?: string;
   piece_masks?: { bbox_px: number[]; shape: number[]; dtype: string }[];
@@ -221,7 +225,8 @@ describe.each(fixture.cases.map((record) => [record.name, record] as const))("%s
       total_height_mm: layout.totalHeightMm, rows: layout.rows, cols: layout.cols,
       derived_piece_width_mm: layout.derivedPieceWidthMm, derived_piece_height_mm: layout.derivedPieceHeightMm,
       actual_piece_count: layout.actualPieceCount, layout_mode: layout.layoutMode, warnings: layout.warnings,
-    }).toEqual({ ...expected, pieces: undefined, warnings: expected.warnings });
+    }).toEqual({ ...expected, pieces: undefined, footprint: undefined });
+    expectGeometry(layout.outlineFootprintPx!, pool[expected.footprint]!, "footprint");
     expect(layout.pieces.length).toBe(expected.pieces.length);
     layout.pieces.forEach((piece, i) => {
       const e = expected.pieces[i]!;
@@ -267,6 +272,31 @@ describe.each(fixture.cases.map((record) => [record.name, record] as const))("%s
       expect(differing, `piece mask ${i}`).toBe(0);
     });
     expect(offset).toBe(masks.length);
+  });
+
+  test("raster grids", () => {
+    for (const [piece, mode, source, grid] of record.raster_grids) {
+      expect(resolvePuzzlePieceRasterGrid(layout.pieces[piece]!, mode, source), `piece ${piece} ${mode}`).toEqual(grid);
+    }
+  });
+
+  test.runIf(record.frames !== undefined)("outline frames", () => {
+    for (const [outer, inner, index] of record.outlines!) {
+      expectGeometry(puzzleSourceOutline(layout, outer, inner), pool[index]!, `outline ${outer} ${inner}`);
+    }
+    const bits = array(`${record.name}_frames`).data as Uint8Array;
+    let offset = 0;
+    for (const { piece, size, radius, outline, shape } of record.frames!) {
+      const mask = puzzleFrameMask(layout, layout.pieces[piece]!, size, radius, outline === null ? null : pool[outline]!);
+      expect([mask.height, mask.width]).toEqual(shape);
+      let differing = 0;
+      mask.data.forEach((value, k) => {
+        if (value !== ((bits[(offset + k) >> 3]! >> (7 - ((offset + k) & 7))) & 1)) differing += 1;
+      });
+      expect(differing, `frame of piece ${piece}, ${size}, outline ${outline}`).toBe(0);
+      offset += mask.data.length;
+    }
+    expect(Math.ceil(offset / 8)).toBe(bits.length);
   });
 
   test.runIf(record.boundaries !== undefined)("boundary exports and payload insets", () => {

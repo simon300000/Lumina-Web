@@ -173,22 +173,9 @@ async function execute(
   return result;
 }
 
-/** The HTTP error of the reference (upstream ec3df716) as e31d78c8 answers it: see to_http_exception and TemplateSlotCapacityError. */
-function currentHttp([status, text]: [number, string]): [number, string] {
-  const detail = JSON.parse(text);
-  if (typeof detail === "string" && status === 422) {
-    return [status, dumps({ code: "core_validation_error", message: detail, recoverable: true })];
-  }
-  if (detail.code === "template_slot_capacity") {
-    const { required_slots: target, available_slots: source } = detail;
-    return [status, dumps({ ...detail, source_slots: source, target_slots: target, field: "filament_settings_id" })];
-  }
-  return [status, text];
-}
-
 function expected(item: any): any {
   const result: any = item.error ? { error: expectedError(item.error) } : { output: item.output };
-  if (item.http) result.http = currentHttp(item.http);
+  if (item.http) result.http = item.http;
   result.requests = item.requests;
   if ("kept" in item) result.kept = item.kept;
   return result;
@@ -197,9 +184,14 @@ function expected(item: any): any {
 beforeAll(async () => {
   installMachineRegistry();
   await loadFatcat();
-  setTemplateStore(new MemoryTemplateStore());
-  for (const [index, { file, slicer, id }] of (reference.templates as any[]).entries()) {
-    await importTemplate(fixtureBytes(`threemf/templates/${file}`), `T${index}`, {
+  const store = new MemoryTemplateStore();
+  setTemplateStore(store);
+  for (const [index, { file, slicer, id, document }] of (reference.templates as any[]).entries()) {
+    if (document !== undefined) {
+      await store.write("user", id, document);
+      continue;
+    }
+    await importTemplate(new Blob([fixtureBytes(`threemf/templates/${file}`)]), `T${index}`, {
       slicerHint: slicer, idFactory: () => id,
     });
   }
@@ -228,12 +220,12 @@ describe("complete selections", () => {
   const groups = new Map<string, any[]>();
   for (const item of reference.selections) {
     const words = item.name.split(" ");
-    const group = words[0] === "template" ? words.slice(0, 2).join(" ") : words[0];
+    const group = ["template", "facts", "map"].includes(words[0]) ? words.slice(0, 2).join(" ") : words[0];
     groups.set(group, [...(groups.get(group) ?? []), item]);
   }
   it("has all cases", () => {
-    expect(reference.selections.length).toBe(262);
-    for (const { slicer } of reference.templates) expect(groups.has(slicer) && groups.has(`template ${slicer}`)).toBe(true);
+    expect(reference.selections.length).toBe(311);
+    for (const { slicer } of reference.templates.filter((item: any) => item.slicer)) expect(groups.has(slicer) && groups.has(`template ${slicer}`)).toBe(true);
   });
   for (const [group, items] of groups) {
     it(`${group} (${items.length})`, async () => {
@@ -249,7 +241,7 @@ describe("complete selections", () => {
 
 describe("presenter", () => {
   it(`gives the same results for every device (${reference.devices.length})`, () => {
-    expect(reference.devices.length).toBe(223);
+    expect(reference.devices.length).toBe(241);
     for (const { options, ...entries } of reference.devices) {
       for (const key of ["default", "plate"]) {
         const { plate, ...result } = entries[key];

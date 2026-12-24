@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "color_precision": "continuous_lab",
   "mode": "exact",
-  "cache_id": "99d03bb159c24735b842692a5f91f6da",
+  "cache_id": "b0d50ea9a7754ef6b2fe130870e35c83",
   "solver_version": "continuous-lab-v2",
   "canonical_materials": [
     {
@@ -53,7 +53,7 @@
   "total_cell_count": 32,
   "mean_delta_e": 0.0,
   "max_delta_e": 0.0,
-  "build_time_seconds": 0.00023484230041503906,
-  "built_at": "2026-12-02T05:05:48Z",
+  "build_time_seconds": 0.0002510547637939453,
+  "built_at": "2026-12-24T13:59:10Z",
   "uniform_recipe_count": 2
 }

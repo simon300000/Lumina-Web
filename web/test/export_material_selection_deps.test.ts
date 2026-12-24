@@ -30,7 +30,7 @@ it("gives Python's colour systems and default material types", () => {
       checked += 1;
     }
   }
-  expect(checked).toBe(403);
+  expect(checked).toBe(452);
 });
 
 it("connects the material library, the LUT sources and the archive backing", async () => {

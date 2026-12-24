@@ -2,6 +2,7 @@
 // Inputs and results of tests/fixtures/merged_threemf/cases.json.gz (tools/oracle/gen_merged_threemf.py).
 import { gunzipSync, unzipSync, zipSync } from "fflate";
 import { expect } from "vitest";
+import { PuzzleLayoutError } from "../../src/core/errors.ts";
 import { newTempPath, readFile, readFileBytes, writeFile } from "../../src/engine/storage";
 import { pyJsonDumps, pyJsonLoads } from "../../src/lib/python_json.ts";
 import {
@@ -86,6 +87,10 @@ export function describeError(error: any): any {
   for (const [name, path] of paths) message = message.replace(path, () => `<work>/${name}.3mf`);
   const result: any = { type: error.name, message };
   for (const field of ERROR_FIELDS) if (error[field] !== undefined) result[field] = error[field];
+  if (error instanceof PuzzleLayoutError) {
+    result.reason = error.reason;
+    result.measurements = error.measurements;
+  }
   return result;
 }
 
@@ -106,12 +111,24 @@ export async function runCase(item: any, call: (uuid4: () => string) => Promise<
   return { ...actual, uuid_count: uuids.count() };
 }
 
+/**
+ * A reference error without Python's output directory. The measurements are compared as plain numbers,
+ * because the response of the app is plain JSON.
+ */
+function wantedError(error: any): any {
+  if (error === undefined) return undefined;
+  const result = { ...error, message: error.message.replace("merged 3MF to <work>/", "merged 3MF to ") };
+  if (error.measurements !== undefined) result.measurements = JSON.parse(pyJsonDumps(error.measurements));
+  return result;
+}
+
 /** Run the cases of one kind and list those that differ. */
 export async function compareCases(items: readonly any[], run: (item: any) => Promise<any>): Promise<void> {
   const different: any[] = [];
   for (const item of items) {
     const index = reference.cases.indexOf(item);
-    const { result, expected, warnings, error, uuid_count } = exact.cases[index];
+    const { result, expected, warnings, uuid_count } = exact.cases[index];
+    const error = wantedError(exact.cases[index].error);
     const wanted = Object.fromEntries(Object.entries({
       result: item.kind === "info" ? result : undefined, expected, warnings, error, uuid_count,
     }).filter(([, value]) => value !== undefined));

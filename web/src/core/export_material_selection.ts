@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/export_material_selection.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/export_material_selection.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -10,7 +10,7 @@
  */
 
 import { setMaterialSelectionPresenter } from "../api/errors.ts";
-import { IndexError, PyTypeError, ValueError } from "../engine/errors.ts";
+import { FileNotFoundError, IndexError, PyTypeError, ValueError } from "../engine/errors.ts";
 import { getEngineId, removeFile } from "../engine/storage.ts";
 import { isPyNumber, pyBool, pyGetItem, pyIntNumber, pyLower, pyStr, pyTypeName } from "../lib/py_builtins.ts";
 import {
@@ -18,10 +18,15 @@ import {
   nativeBuildPlateUid, nativeSourceForTarget, resolveProjectMaterials, selectMetadataTarget,
   selectUserTemplateMetadataTarget,
 } from "../utils/fatcat_metadata.ts";
-import { buildTemplateProjectRequest, loadTemplate } from "./custom_3mf_templates.ts";
+import { resolveExportDevice } from "../utils/slicer_3mf_support.ts";
+import {
+  buildTemplateProjectRequest, importedTemplateBuildPlate, loadTemplate, templateExportProcessSettings,
+} from "./custom_3mf_templates.ts";
 import { NativeMaterialSelectionError } from "./errors.ts";
 import { type PreviewColors, resolveCoatingMaterial } from "./export_materials.ts";
 import { loadMachineRegistry } from "./machine_registry.ts";
+import { materialOutputNames } from "./material_lut_synthesis.ts";
+import { type ExportPlan, resolveExportPlan } from "./print_layers.ts";
 import { buildVirtualMaterialRegistry } from "./recipe_virtual_materials.ts";
 import { prepareTemplateForExport } from "./template_material_mapping.ts";
 
@@ -86,6 +91,11 @@ export type SelectionParams = Readonly<Record<string, any>>;
 
 const get = (mapping: SelectionParams, key: string): any => mapping[key] ?? null;
 const textOr = (value: unknown, fallback: string): string => (pyBool(value) ? pyStr(value) : fallback);
+
+/** `{**source, **params}`: a key whose value is `undefined` is missing. */
+function mergeFacts(source: SelectionParams, params: SelectionParams): Record<string, any> {
+  return { ...source, ...Object.fromEntries(Object.entries(params).filter(([, value]) => value !== undefined)) };
+}
 
 /** Bind SDK identities to the existing device and plate settings. */
 export function presentMaterialSelection(
@@ -160,6 +170,7 @@ function rgbHex(rgb: unknown): string {
 /** `_source_materials`: the materials in the order of their slots. */
 export async function sourceMaterials(
   params: SelectionParams, sourceContext: SelectionParams | null, dependencies: MaterialSelectionDependencies,
+  givenPlan: ExportPlan | null = null,
 ): Promise<Record<string, any>[]> {
   const source = sourceContext ?? params;
   const isMaterialArchive = get(source, "material_source") === "material_archive";
@@ -169,10 +180,10 @@ export async function sourceMaterials(
   let types: ReadonlyMap<string, string | null> = new Map();
   if (isMaterialArchive) {
     const root = [get(source, "materials_dir"), get(source, "project_materials_dir")].find(pyBool);
-    const selected = get(source, "selected_materials");
-    const materials = await dependencies.loadMaterials(
-      pyBool(selected) ? [...selected] : [], root === undefined ? {} : { materialsDir: root },
+    const outputs = materialOutputNames(
+      get(source, "selected_materials"), get(source, "material_backing_material_dir_name"),
     );
+    const materials = await dependencies.loadMaterials(outputs, root === undefined ? {} : { materialsDir: root });
     names = materials.map((material) => material.name);
     colors = new Map(materials.map(({ estimated_rgb: rgb }, index) => [
       index, [pyIntNumber(rgb[0]), pyIntNumber(rgb[1]), pyIntNumber(rgb[2]), 255],
@@ -225,6 +236,7 @@ export async function sourceMaterials(
   }
   if (!isMaterialArchive) types = dependencies.buildLutMaterialTypes(metadata, names);
 
+  const plan = givenPlan ?? resolveExportPlan(mergeFacts(source, params));
   const profiles = get(params, "native_filament_profiles");
   const addChoice = (record: Record<string, any>): Record<string, any> => {
     const { name } = record;
@@ -233,7 +245,7 @@ export async function sourceMaterials(
     if (pyBool(choice)) record["native_filament_profile_name"] = choice;
     return record;
   };
-  const coating = pyBool(get(params, "enable_coating"))
+  const coating = plan.coatingHeightMm
     ? resolveCoatingMaterial(get(params, "coating_material"), {
       slotNames: names, previewColors: colors, materialTypes: types,
     })
@@ -269,40 +281,77 @@ export interface MaterialSelectionOptions {
 
 async function resolveTemplateSelection(
   params: SelectionParams, sourceContext: SelectionParams | null, dependencies: MaterialSelectionDependencies,
+  facts: SelectionParams, plan: ExportPlan,
 ): Promise<MaterialSelection> {
   const savedTemplate = await loadTemplate(pyStr(params["custom_3mf_template_id"]));
   const slicer = get(params, "slicer");
   const buildPlateId = get(params, "build_plate_id");
-  const target = selectUserTemplateMetadataTarget({
+  let target = selectUserTemplateMetadataTarget({
     slicer: pyStr(pyBool(slicer) ? slicer : pyGetItem(savedTemplate, "_lumina_template_slicer")),
     buildPlateId,
   });
-  const template = prepareTemplateForExport(savedTemplate, { target });
+  const [, profile] = resolveExportDevice({
+    printerId: textOr(get(params, "printer_id"), "bambu-h2d"),
+    slicer: target.slicerId,
+    nozzleSize: get(params, "nozzle_size"),
+    deviceProfileId: get(params, "device_profile_id"),
+    buildPlateId,
+  });
   const source = sourceContext ?? params;
   const isMaterialArchive = get(source, "material_source") === "material_archive";
-  const materials = await sourceMaterials(params, sourceContext, dependencies);
-  const overrideBuildPlate = buildPlateId !== null;
-  composeProjectSettings(template, buildTemplateProjectRequest(template, materials, {
-    target, filamentSlotMode: isMaterialArchive ? "compact" : "auto", overrideBuildPlate,
-  }));
-  if (get(params, "backing_output") === "separate_project") {
-    // The backing is a compact one-material project. Checking it also
-    // requires FatCat to resolve every slot boundary, rather than merely
-    // preserving an ambiguous legacy array in an identity projection.
-    const backingIndex = isMaterialArchive
-      ? dependencies.resolveMaterialArchiveBackingColorId(
-        get(source, "selected_materials"), get(params, "material_backing_material_index"),
-      )
-      : dependencies.getColorSystem(textOr(get(params, "color_mode"), "4-Color (RYBW)")).map["White"] ?? 0;
-    const backingMaterial = materials.at(backingIndex);
-    if (backingMaterial === undefined) throw new IndexError("list index out of range");
-    composeProjectSettings(template, buildTemplateProjectRequest(template, [backingMaterial], {
-      target,
-      filamentSlotMode: "compact",
-      sourceSlotIndices: { [backingMaterial["name"]]: backingIndex },
-      overrideBuildPlate,
-    }));
+  let materials: Record<string, any>[];
+  try {
+    materials = await sourceMaterials(params, sourceContext, dependencies, plan);
+  } catch (error) {
+    // Report an unusable saved routing map even before a palette is selected.
+    if (error instanceof ValueError || error instanceof FileNotFoundError) {
+      prepareTemplateForExport(savedTemplate, { target });
+    }
+    throw error;
   }
+  let palette = materials;
+  let filamentSlotMode = isMaterialArchive ? "compact" : "auto";
+  let sourceSlotIndices: Record<string, number> | null = null;
+  if (plan.splitBacking) {
+    // Only the backing palette is fixed before meshing. The model writer
+    // projects its actual occupied material slots before publishing the ZIP.
+    let backingIndex: number;
+    if (isMaterialArchive) {
+      const indexKey = "material_backing_material_index";
+      backingIndex = dependencies.resolveMaterialArchiveBackingColorId(
+        materialOutputNames(get(source, "selected_materials"), get(source, "material_backing_material_dir_name")),
+        source[indexKey] === undefined ? get(params, indexKey) : source[indexKey],
+      );
+    } else {
+      const { map } = dependencies.getColorSystem(textOr(get(params, "color_mode"), "4-Color (RYBW)"));
+      const name = textOr(get(params, "backing_color_name"), "White");
+      backingIndex = Object.hasOwn(map, name) ? map[name]! : 0;
+    }
+    const backing = materials.at(backingIndex);
+    if (backing === undefined) throw new IndexError("list index out of range");
+    palette = [backing];
+    filamentSlotMode = "compact";
+    sourceSlotIndices = { [backing["name"]]: backingIndex };
+  }
+
+  const template = prepareTemplateForExport(savedTemplate, { target, targetSlots: palette.length });
+  if (!pyBool(buildPlateId)) {
+    const plate = importedTemplateBuildPlate(template, target);
+    target = { ...target, buildPlateUid: pyGetItem(plate, "build_plate_uid") };
+  }
+  composeProjectSettings(template, buildTemplateProjectRequest(template, palette, {
+    target,
+    filamentSlotMode,
+    sourceSlotIndices,
+    processSettings: await templateExportProcessSettings(facts, { slicer: target.slicerId, plan }),
+    sourceProfile: {
+      registry: profile !== null,
+      brand: profile?.brand ?? "",
+      display_name: profile?.displayName ?? "",
+      slicer_id: target.slicerId,
+    },
+    overrideBuildPlate: true,
+  }));
   return {
     ready: true, materials: [], issues: [], build_plates: [],
     slicer_id: textOr(slicer, ""), machine_uid: "", nozzle_uid: "", build_plate_uid: "",
@@ -314,8 +363,15 @@ async function resolveTemplateSelection(
 export async function resolveExportMaterialSelection(
   params: SelectionParams, { sourceContext = null, dependencies }: MaterialSelectionOptions,
 ): Promise<MaterialSelection> {
+  const facts = mergeFacts(sourceContext ?? params, params);
+  if (sourceContext !== null) {
+    for (const [key, fallback] of [["material_source", "lut"], ["surface_overlay_enabled", null]] as const) {
+      facts[key] = [sourceContext[key], params[key], fallback].find((value) => value !== undefined);
+    }
+  }
+  const plan = resolveExportPlan(facts);
   if (pyBool(get(params, "custom_3mf_template_id"))) {
-    return resolveTemplateSelection(params, sourceContext, dependencies);
+    return resolveTemplateSelection(params, sourceContext, dependencies, facts, plan);
   }
   const deviceProfileId = get(params, "device_profile_id");
   const nozzleSize = get(params, "nozzle_size");
@@ -327,7 +383,7 @@ export async function resolveExportMaterialSelection(
     buildPlateId: get(params, "build_plate_id"),
   });
   const request = buildBuiltinProjectSettingsRequest(
-    {}, await sourceMaterials(params, sourceContext, dependencies), { target },
+    {}, await sourceMaterials(params, sourceContext, dependencies, plan), { target },
   );
   return presentMaterialSelection(resolveProjectMaterials(request), { deviceProfileId, target });
 }
