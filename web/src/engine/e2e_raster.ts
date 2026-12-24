@@ -124,6 +124,8 @@ export async function runRaster(payload: RasterPayload, context: TaskContext): P
   if (payload.failure === "memory") {
     // The helper Workers cannot create the 2**50 bytes for the mask of selected voxels.
     volume = { data: new Int8Array(100_000), shape: [1, 2 ** 25, 2 ** 25], dtype: "int8" } as typeof volume;
+    // The height is checked before the mask is created, as upstream.
+    payload = { ...payload, meshes: { ...payload.meshes, target_h: 2 ** 25 } };
   } else if (payload.failure === "crash") {
     taskContext.map = (async () => context.map("e2e.crash", [undefined, undefined])) as unknown as TaskContext["map"];
   }

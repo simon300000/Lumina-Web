@@ -216,7 +216,9 @@ test("a puzzle has one object for each piece", async ({ page, site }) => {
 });
 
 test("a batch of two images is one 3MF with two objects", async ({ page, site }) => {
-  const errors = watchErrors(page);
+  // The second image cancels the automatic preview of the first one. This deletes its input, and a preview that is
+  // already running then logs that the file is missing. Nobody waits for its result.
+  const errors = watchErrors(page, /"event":"preview_pipeline_aborted".*"error_type":"FileNotFoundError"/);
   await openConverter(page, site, FLOWER);
   await setNumber(page, "宽度", 30);
   await page.locator("input[type=file][multiple]").setInputFiles(fixture("common/images/alpha.png"));
