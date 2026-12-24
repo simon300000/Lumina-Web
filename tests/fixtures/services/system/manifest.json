@@ -13,7 +13,7 @@
   },
   "clear_cache_full.json": {
    "bytes": 6773,
-   "sha256": "1f53c848eb898357ada8b37686ba532e625703e0c1ba74ee467c932cfb57db27"
+   "sha256": "6e75672e65fabbc4cc60223adac9b3e162dba05d8fa3d4dc3ff4fd7afb7b9d58"
   },
   "env.json": {
    "bytes": 2404,
@@ -24,8 +24,8 @@
    "sha256": "f99bc9a8379d107a88f44742e90ca4b9c753db664d7ca51b52ca6b168fd537c8"
   },
   "settings.json": {
-   "bytes": 167415,
-   "sha256": "bca571584ddd4b99288761740308a99f1fef0671e1a6b66d497995f70a6c4808"
+   "bytes": 171592,
+   "sha256": "3b9041069d620e7d911d5726c3c2f6733f51c28106f68f8ece746b5797f01617"
   },
   "slicer.json": {
    "bytes": 11812,

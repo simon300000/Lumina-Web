@@ -30,8 +30,8 @@ const log = getLogger("api.feedback_hosted");
 
 export type SubmissionStatus = "pending" | "submitted" | "failed" | "disabled";
 
-/** Official Lumina Distribution feedback service. */
-export const DEFAULT_FEEDBACK_SERVER_URL = "https://launcher.luminastudio.com.cn";
+/** Uploads require an explicit server address. */
+export const DEFAULT_FEEDBACK_SERVER_URL: string | null = null;
 /** Replaces the server address. `off` disables uploads. */
 export const ENV_FEEDBACK_SERVER_URL = "LUMINA_FEEDBACK_SERVER_URL";
 export const ENV_FEEDBACK_SERVER_TIMEOUT_S = "LUMINA_FEEDBACK_SERVER_TIMEOUT_S";
@@ -66,7 +66,7 @@ export function feedbackServerUrl(): string | null {
   if (raw === undefined || pyStrip(raw) === "") return DEFAULT_FEEDBACK_SERVER_URL;
   const value = pyStrip(raw);
   if (DISABLED_VALUES.has(value.toLowerCase())) return null;
-  return value.replace(/\/+$/, "");
+  return value.replace(/\/+$/, "") || null;
 }
 
 /** The read, write and pool timeout of upstream. Its connect timeout is this value, but at most 15 seconds. */

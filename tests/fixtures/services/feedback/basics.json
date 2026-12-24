@@ -403,15 +403,15 @@
  "urls": [
   {
    "raw": null,
-   "url": "https://launcher.luminastudio.com.cn"
+   "url": null
   },
   {
    "raw": "",
-   "url": "https://launcher.luminastudio.com.cn"
+   "url": null
   },
   {
    "raw": "  ",
-   "url": "https://launcher.luminastudio.com.cn"
+   "url": null
   },
   {
    "raw": "off",
@@ -451,7 +451,7 @@
   },
   {
    "raw": "/",
-   "url": ""
+   "url": null
   }
  ],
  "timeouts": [
