@@ -7,16 +7,16 @@
 // `scene.export(path, file_type="glb", buffer_postprocessor=...)`.
 //
 // Only what those meshes use is ported: triangle meshes with face colours (written as averaged
-// vertex colours, COLOR_0) or a PBRMaterial with a name and base colour, a SimpleMaterial with an image
-// (the bed mesh: a PNG base colour texture, a roughness and UV coordinates), identity node transforms,
-// and mesh and scene metadata as `extras`. Not ported: vertex normals (trimesh writes them only when a
-// mesh has cached normals, which these meshes do not have), other textures, JPEG re-use, units,
-// cameras, paths, point clouds, Draco and WebP.
+// vertex colours, COLOR_0), a PBRMaterial (a base colour, a PNG base colour texture, a metallic and a
+// roughness factor) or a SimpleMaterial with an image (the bed mesh), UV coordinates with vertex colours,
+// vertex normals that the mesh was made with, identity node transforms, and mesh and scene metadata as
+// `extras`. Not ported: other textures, JPEG re-use, units, cameras, paths, point clouds, Draco and WebP.
 
 import { ValueError } from "../engine/errors.ts";
 import { PyFloat, pyJsonDumps, pyJsonLoads } from "./python_json.ts";
 import { encodePng } from "./pillow_png.ts";
-import { ColorVisuals, type PBRMaterial, type Scene, SimpleMaterial, TextureVisuals, type Trimesh } from "./trimesh.ts";
+import { unitizeRows } from "./trimesh_ops.ts";
+import { type PBRMaterial, type Scene, SimpleMaterial, TextureVisuals, type Trimesh } from "./trimesh.ts";
 
 /**
  * trimesh's `buffer_items`: the binary blocks in order, each padded to four bytes. Keys only
@@ -177,7 +177,7 @@ interface GltfMesh {
 }
 
 /**
- * `_append_material` for a PBRMaterial with a name, base colour, roughness and base colour texture, or a
+ * `_append_material` for the fields of PBRMaterial here, or a
  * SimpleMaterial (`to_pbr`). A texture is written as PNG (`_append_image`; the images here have no format).
  */
 function appendMaterial(
@@ -192,7 +192,7 @@ function appendMaterial(
   if (known !== undefined) return known;
   const result: Record<string, unknown> = { pbrMetallicRoughness: {} };
   const pbr = result.pbrMetallicRoughness as Record<string, unknown>;
-  // The keys of pbrMetallicRoughness in trimesh's order: baseColorTexture, baseColorFactor, roughnessFactor.
+  // The keys of pbrMetallicRoughness in trimesh's order.
   let texture: Record<string, number> | undefined;
   if (material.baseColorTexture !== null) {
     const bufferView = builder.bufferAppend(encodePng(material.baseColorTexture));
@@ -205,6 +205,7 @@ function appendMaterial(
     pbr.baseColorFactor = Array.from(material.baseColorFactor, (value) => new PyFloat(value / 255));
   }
   if (material.roughnessFactor !== null) pbr.roughnessFactor = new PyFloat(material.roughnessFactor);
+  if (material.metallicFactor !== null) pbr.metallicFactor = new PyFloat(material.metallicFactor);
   if (material.name !== null) result.name = material.name;
   if (material.doubleSided !== null) result.doubleSided = material.doubleSided;
   if (Object.keys(pbr).length === 0) delete result.pbrMetallicRoughness;
@@ -236,9 +237,12 @@ function appendMesh(
     // trimesh drops metadata that is not JSON.
   }
   const visual = mesh.visual;
-  if (visual instanceof ColorVisuals && visual.kind === "face") {
+  const colors = visual instanceof TextureVisuals ? visual.attributeColors
+    : visual.kind === "face" ? visual.vertexColors : null;
+  // trimesh leaves out colours for another number of vertices.
+  if (colors !== null && colors.length / 4 === mesh.vertexCount) {
     primitive.attributes.COLOR_0 = builder.dataAppend(
-      { componentType: 5121, normalized: true, type: "VEC4", byteOffset: 0 }, visual.vertexColors, 4, false);
+      { componentType: 5121, normalized: true, type: "VEC4", byteOffset: 0 }, colors, 4, false);
   }
   if (visual instanceof TextureVisuals) {
     const material = appendMaterial(visual.material, tree, builder, materialHashes);
@@ -254,6 +258,11 @@ function appendMesh(
         { componentType: 5126, type: "VEC2", byteOffset: 0 }, flipped, 2, true);
     }
     primitive.material = material;
+  }
+  if (mesh.vertexNormals !== null) {
+    primitive.attributes.NORMAL = builder.dataAppend(
+      { componentType: 5126, count: mesh.vertexCount, type: "VEC3", byteOffset: 0 },
+      Float32Array.from(unitizeRows(mesh.vertexNormals)), 3, true);
   }
   tree.meshes.push(current);
 }
