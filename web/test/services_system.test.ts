@@ -339,7 +339,7 @@ describe("routes that use other modules", () => {
       },
     }));
     same(await call("POST", "/api/system/3mf-templates", { form: { file: png("x.3mf") } }),
-      { status: 400, body: { detail: "bad template" } });
+      { status: 422, body: { detail: "bad template" } });
     same(await call("DELETE", "/api/system/3mf-templates/gone"), { status: 404, body: { detail: "Custom 3MF template was not found." } });
     same(await call("DELETE", "/api/system/3mf-templates/odd"), { status: 400, body: { detail: "bad id" } });
     setSystemPorts(basePorts({

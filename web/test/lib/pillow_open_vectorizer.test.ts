@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /**
- * The 30 files of the vectorizer, with the rules of tests/fixtures/imageformats/rules_open_order.json. The
- * reference is tests/fixtures/vectorizer-open/plugin-order.json of the vectorizer branch (rules and generator
- * 08711718, reference c0779d13), unchanged. It records every call that Pillow 13.0.0 made in a new worker
+ * The 40 files of the vectorizer, with the rules of tests/fixtures/imageformats/rules_open_order.json. The
+ * reference is tests/fixtures/vectorizer-open/plugin-order.json (rules and generator 08711718; the 10 JPEG files were
+ * added for upstream e31d78c8). It records every call that Pillow 13.0.0 made in a new worker
  * process of the original, which has no HEIF. Level E: the same calls in the same order, and the same plugin
  * opens the file. Committed before the options `extension` and `heif` existed.
  *
@@ -31,10 +31,10 @@ const { orders }: { orders: string[][] } = read('imageformats_open/order.json');
 const formats = [...new Set(orders.flat())];
 
 describe('the files of the vectorizer', () => {
-  it('has 30 files, and 20 of them are opened', () => {
+  it('has 40 files, and 30 of them are opened', () => {
     const all = Object.values(files);
-    expect(all.length).toBe(30);
-    expect(all.filter((c) => c.calls.length > 0).length).toBe(20);
+    expect(all.length).toBe(40);
+    expect(all.filter((c) => c.calls.length > 0).length).toBe(30);
   });
 
   for (const [name, c] of Object.entries(files)) {

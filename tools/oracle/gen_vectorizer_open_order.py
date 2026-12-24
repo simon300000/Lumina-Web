@@ -1,6 +1,6 @@
 """Which Pillow plugins the original vectorizer worker tries for a file opened by path, and in what order.
 
-_transcode_for_native_loader() opens the upload by its path, and only files that start like TIFF or WebP.
+_transcode_for_native_loader() opens the upload by its path, and only files that start like TIFF, WebP or JPEG.
 
 Rules for the comparison (PIL/Image.py, Pillow 13.0.0: open(), _import_plugin_for_extension, preinit, init):
 1. A new process has no plugins and no pillow_heif, also after importing the worker module.
@@ -10,14 +10,15 @@ Rules for the comparison (PIL/Image.py, Pillow 13.0.0: open(), _import_plugin_fo
    the new ones. Each step keeps the order of registration.
 4. A plugin with accept() is opened only if accept() returns true. A plugin without accept() is always
    opened. SyntaxError, IndexError, TypeError and struct.error mean: try the next plugin.
-5. Files that do not start like TIFF or WebP are not opened.
+5. Files that do not start like TIFF, WebP or JPEG are not opened.
 The Web version uses a new process state for each task, as the original on macOS. Elsewhere a child runs up to
 20 tasks by default, and later tasks can start with more plugins. That was not checked and is
 not implemented. HEIF is never registered here.
 
 Not independent of the results: rule 1 to 3 and 5 were checked with check_vectorizer_open_order.py (009c3730, and its
 data in 523a7709) before this text was written. The order of the calls of accept() and of opening
-files had not been recorded or seen. The files and extensions are the same 30 as before.
+files had not been recorded or seen. The files and extensions were the same 30 as before.
+Upstream e31d78c8 also opens JPEG files, so there are 10 more now. PNG files are copied without Pillow.
 
 This runs in real children of the original worker pool, one new child for each file. In the child, register_open()
 is wrapped to note the calls. The wrappers return the results and errors unchanged. Like api_server.py, this
@@ -33,6 +34,13 @@ from __future__ import annotations
 import sys
 
 SUFFIXES = (".tif", ".tiff", ".webp", ".png", ".jpg", ".jpeg", ".jfif", ".bmp", ".gif", ".tmp")
+
+
+def opened_with_pillow(path: str, w) -> bool:
+    """The condition before Image.open() in _transcode_for_native_loader() of upstream e31d78c8."""
+    with open(path, "rb") as f:
+        head = f.read(12)
+    return (head[:4] == b"RIFF" and head[8:12] == b"WEBP") or head[:4] in w._TIFF_SIGNATURES or head[:2] == b"\xff\xd8"
 
 
 def report(path: str) -> dict:
@@ -66,7 +74,7 @@ def report(path: str) -> dict:
     from api.workers import vectorizer_workers as w
 
     out["with_worker_module"] = state()
-    if w._is_native_unreadable(path):
+    if opened_with_pillow(path, w):
         with Image.open(path) as img:
             out["opened_by"] = img.format
     else:
@@ -98,7 +106,7 @@ def main() -> None:
         pool = WorkerPoolManager(max_workers=1)
         pool.start()
         try:
-            for kind in ("TIFF", "WEBP", "PNG"):
+            for kind in ("TIFF", "WEBP", "JPEG", "PNG"):
                 buffer = io.BytesIO()
                 options = {"lossless": True} if kind == "WEBP" else {}
                 Image.new("RGB", (5, 4), (200, 30, 90)).save(buffer, kind, **options)

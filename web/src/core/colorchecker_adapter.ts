@@ -14,8 +14,8 @@ import { getLogger } from "../api/structured_logging";
 import { KeyError, PyTypeError, RuntimeError, ValueError, registerError } from "../engine/errors";
 import { pyFloatValue, pyIntNumber, pyLower, pyStr, pyStrip } from "../lib/py_builtins";
 import type { ImageArray, NumberArray } from "../lib/types";
-import { previewDimensions } from "./preview_sizing";
 import { SourceImageTooLargeError } from "./errors";
+import { previewDimensions } from "./preview_sizing";
 import type { NdArray } from "./ndarray";
 import { calibrate, encodePngBytes, ndToImage } from "./colorchecker/api";
 import { detectColorcheckerChart as detectChart } from "./colorchecker/detection";
@@ -60,9 +60,8 @@ export async function decodeColorcheckerFile(
   try {
     [image, sourceType] = await decodeUploadedFile(path, file_name, mime_type);
   } catch (error) {
-    if (error instanceof ValueError && !(error instanceof SourceImageTooLargeError)) {
-      throw new ColorCheckerCalibrationError(error.message, { cause: error });
-    }
+    if (error instanceof SourceImageTooLargeError) throw error; // also a ValueError
+    if (error instanceof ValueError) throw new ColorCheckerCalibrationError(error.message, { cause: error });
     throw error;
   }
   validateImage(image);
