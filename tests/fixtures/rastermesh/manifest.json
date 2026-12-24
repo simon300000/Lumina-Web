@@ -1,6 +1,6 @@
 {
  "generator": "gen_rastermesh.py",
- "source": "Upstream e31d78c8 (kernels, mesh, validation and images: ec3df716) outputs for inputs made by gen_rastermesh.py",
+ "source": "Upstream e31d78c8 (kernels, mesh and validation: ec3df716) outputs for inputs made by gen_rastermesh.py",
  "license": "AGPL-3.0-only",
  "files": {
   "boundary.json": {
@@ -225,7 +225,7 @@
   },
   "images.json": {
    "bytes": 104029,
-   "sha256": "195e9ae2b8181cf9c8ba23212cff6bbc954984636e1ab87d2cdf9aba124e78af"
+   "sha256": "d940a6f2bb1ff1836d90ad363e32a1b9ac3cc1767d192867848c7cafb8909e22"
   },
   "images.npz": {
    "bytes": 11811,

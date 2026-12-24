@@ -10,10 +10,10 @@ Each group records single functions with their own inputs. Arrays are written as
 Before anything is written, all meshes are also built with the equal segment keys in a random
 order, and the output must not change ("tie_order" in mesh.json).
 
-layered_meshing.ts and wireframe_extractor.ts still port upstream ec3df716, so four groups are only written
-with that version: "kernels" (functions that e31d78c8 moved to Rust), "mesh", "validation" and "images". With
-e31d78c8, "--check --only meshes" gives the same meshes, except that a grid of 24898 cells is no longer too large;
-"validation" no longer fails for meshes without export parts, and the wire of "images" is a new design.
+layered_meshing.ts still ports upstream ec3df716, so three groups are only written with that version: "kernels"
+(functions that e31d78c8 moved to Rust), "mesh" and "validation". With e31d78c8, "--check --only meshes" gives the
+same meshes, except that a grid of 24898 cells is no longer too large; "validation" no longer fails for meshes
+without export parts.
 """
 from __future__ import annotations
 
@@ -1577,7 +1577,7 @@ def main() -> None:
     different = []
     makers = {f.__name__: f for f in (kernels, layers, meshes, voxels, generators, images, text, validation, formats, boundary, auxiliary, large, scales, frames)}
     if not HAS_PYTHON_KERNELS and not args.only:
-        makers = {name: maker for name, maker in makers.items() if name not in ("kernels", "meshes", "validation", "images")}
+        makers = {name: maker for name, maker in makers.items() if name not in ("kernels", "meshes", "validation")}
     for name in args.only or makers:
         deterministic()
         g = makers[name]()
@@ -1596,7 +1596,7 @@ def main() -> None:
         sizes = [(OUT / f"{g.name}{s}").stat().st_size // 1024 for s in (".json", ".npz")]
         print(f"{g.name}: {len(g.arrays)} arrays, {sizes} KiB", flush=True)
     if not args.check:
-        write_manifest(OUT, source="Upstream e31d78c8 (kernels, mesh, validation and images: ec3df716) outputs for inputs made by gen_rastermesh.py", license="AGPL-3.0-only")
+        write_manifest(OUT, source="Upstream e31d78c8 (kernels, mesh and validation: ec3df716) outputs for inputs made by gen_rastermesh.py", license="AGPL-3.0-only")
     if different:
         sys.exit(f"not reproducible: {different}")
 
