@@ -14,6 +14,7 @@
 import { layoutShelfByRow, type LayoutResult, type XYBBox } from "../../../core/batch_layout";
 import { DynamicMaterialCandidateError, DynamicMaterialSolverError } from "../../../core/material_dynamic_errors";
 import { generatePreservedUpload3mfFilename } from "../../../core/naming";
+import { MAX_COATING_HEIGHT_MM, MIN_COATING_HEIGHT_MM } from "../../../core/print_layers";
 import { TaskCancelled } from "../../../core/task_cancellation";
 import { WIPE_TOWER_MANUAL_WARNING_CODE } from "../../../core/wipe_tower_placement";
 import { BrokenProcessPool } from "../../../engine/compute_client";
@@ -281,7 +282,7 @@ const BatchForm = {
   enable_base_layer_height_modifier: t.bool().default(true),
   enable_wipe_tower_auto_placement: t.bool().default(true),
   enable_coating: t.bool().default(false),
-  coating_height_mm: t.float().ge(0.04).le(0.12).default(0.08),
+  coating_height_mm: t.float().ge(MIN_COATING_HEIGHT_MM).le(MAX_COATING_HEIGHT_MM).default(0.08),
   coating_material: optionalStr(),
   backing_output: t.literal("same_project", "separate_project").default("same_project"),
   enable_outline: t.bool().default(false),
