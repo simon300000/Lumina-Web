@@ -11,10 +11,12 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, expect, test, vi } from "vitest";
 import { handleRequest, startApp } from "../src/api/app";
+import { PreviewResponse } from "../src/api/schemas/responses";
 import { fileRegistry, sessionStore } from "../src/api/dependencies";
+import { MODEL_SURFACE_PUBLIC_ERROR_MESSAGES } from "../src/api/routers/converter/common";
 import { waitForGlbJobs } from "../src/api/routers/converter/async_glb";
 import type { HttpResponse } from "../src/engine/http";
-import { openFileWriter, readFileBytes } from "../src/engine/storage";
+import { openFileWriter, readFileBytes, writeFile } from "../src/engine/storage";
 import { openZipFile } from "../src/lib/zip_file";
 import { Trimesh } from "../src/lib/trimesh";
 import { checkWatertight, faceComponents, isVolume, meshVolume, submesh } from "../src/lib/trimesh_ops";
@@ -28,17 +30,6 @@ import { boundsMatch, volumeMatches } from "./core/model_surface/rules";
 type Json = any;
 const fixtures = new URL("../../tests/fixtures/", import.meta.url);
 const expected: Json = JSON.parse(readFileSync(new URL("model_surface/routes/routes.json", fixtures), "utf8"));
-// Upstream e31d78c8 (_source_unavailable_error) changed this answer; the reference is from ec3df716.
-expect(expected.select_unknown_model).toEqual({ status: 404, body: { detail: "Uploaded model file is unavailable." } });
-expected.select_unknown_model = {
-  status: 409,
-  body: {
-    detail: {
-      code: "model_surface_source_unavailable", message: "Upload the surface model again and select a surface.",
-      stage: "model_surface", recoverable: true,
-    },
-  },
-};
 const COLOR_MODE = "4-Color (RYBW)";
 const LUT_PATH = "luts/rybw4.npy";
 const NORMALISED_KEYS = new Set(["preview_url", "preview_3d_url", "glb_url", "layer_images", "color_palette",
@@ -99,6 +90,7 @@ const upload = (name: string, data?: Uint8Array) => request("POST", "/api/conver
   entries: [["model", new File([(data ?? new Uint8Array(readFileSync(new URL(name, models)))).slice()], name)]],
 }).then(record);
 const select = (json: Json) => request("POST", "/api/convert/model-surface/select", { json }).then(record);
+const candidates = (json: Json) => request("POST", "/api/convert/model-surface/candidates", { json }).then(record);
 const stripes = new Uint8Array(readFileSync(new URL("model_surface/routes/stripes.png", fixtures)));
 const preview = (form: Record<string, string>) => request("POST", "/api/convert/preview", {
   entries: [...Object.entries(form), ["image", new File([stripes.slice()], "stripes.png", { type: "image/png" })]],
@@ -210,6 +202,40 @@ async function runFlow(): Promise<{ actual: Record<string, Json>; summary: Json 
   actual.select_missing_face = await select({ model_file_id: modelId, hit: {} });
   actual.select_unavailable_candidate = await select({ model_file_id: modelId, hit: { candidate_id: "surface-999" } });
 
+  actual.select_tolerances = await select({
+    model_file_id: modelId, hit: { face_index: 3 }, angle_tolerance_deg: 7.123, plane_tolerance_mm: 0.5,
+  });
+  actual.select_disconnected = await select({
+    model_file_id: modelId, hit: { face_index: 3 }, include_same_plane_disconnected: true,
+  });
+  actual.select_face_out_of_range = await select({ model_file_id: modelId, hit: { face_index: 12 } });
+  actual.select_negative_face = await select({ model_file_id: modelId, hit: { face_index: -1 } });
+  actual.select_not_strict = await select({ model_file_id: modelId, hit: { face_index: "3" } });
+  actual.select_bad_tolerances = await select({
+    model_file_id: modelId, hit: { face_index: 3 }, angle_tolerance_deg: 15.5, plane_tolerance_mm: 0.0,
+  });
+  actual.candidates_default = await candidates({ model_file_id: modelId });
+  actual.candidates_unknown_model = await candidates({ model_file_id: "nope" });
+  actual.candidates_bad_tolerance = await candidates({ model_file_id: modelId, plane_tolerance_mm: 99.0 });
+  const cube = await writeFile(new Blob([readFileSync(new URL("cube_binary.stl", models))]), ".stl");
+  const other = await fileRegistry.registerPath("other", cube, "cube.stl");
+  actual.candidates_other_purpose = await candidates({ model_file_id: other });
+  actual.select_other_purpose = await select({ model_file_id: other, hit: { face_index: 3 } });
+  for (const [name, label] of [["wavy_small.obj", "wavy"], ["degenerate_faces.obj", "degenerate"],
+    ["overlap_cross.obj", "joined"]] as const) {
+    actual[`upload_${label}`] = await upload(name);
+    const otherId = ids.models.at(-1)!;
+    const tolerances = { angle_tolerance_deg: 12.0, plane_tolerance_mm: 0.8 };
+    const listed = await candidates({ model_file_id: otherId, ...tolerances });
+    actual[`candidates_${label}`] = listed;
+    actual[`select_${label}_candidate`] = await select({
+      model_file_id: otherId, hit: { candidate_id: listed.body.surface_candidates[0].id }, ...tolerances,
+    });
+    const faces: Json = {};
+    for (const face of [0, 1, 4, 5]) faces[face] = await select({ model_file_id: otherId, hit: { face_index: face } });
+    actual[`select_${label}_faces`] = faces;
+  }
+
   const selection = JSON.parse((await request("POST", "/api/convert/model-surface/select", {
     json: { model_file_id: modelId, hit: { candidate_id: top.id } },
   })).body as string);
@@ -224,6 +250,7 @@ async function runFlow(): Promise<{ actual: Record<string, Json>; summary: Json 
     surface_placement_json: JSON.stringify({ mode: "edge_to_edge" }),
   };
   actual.preview_incomplete = await preview({ ...baseForm, surface_model_file_id: modelId });
+  actual.preview_unknown_model = await preview({ ...baseForm, ...surface, surface_model_file_id: "nope" });
   actual.preview_foreign_selection = await preview({
     ...baseForm, ...surface, surface_selection_json: JSON.stringify({ face_indices: [0, 1] }),
   });
@@ -293,7 +320,24 @@ function negativeZeros(value: unknown, path = ""): string[] {
   return [];
 }
 
-const { generate_3mf: wanted3mf, ...wantedRest } = expected;
+// Upstream answers of e31d78c8 that other parts of the sync add: the public texts of the new error codes
+// (routers/converter/common.ts) and a preview field. Until the parts are here, the first ones have the general
+// answer and the field is absent. Remove this function when both are merged: then it changes nothing.
+function withoutMissingParts(value: Json): Json {
+  if (Array.isArray(value)) return value.map(withoutMissingParts);
+  if (value === null || typeof value !== "object") return value;
+  if (typeof value.error === "string" && value.error.startsWith("model_surface_") &&
+    !Object.hasOwn(MODEL_SURFACE_PUBLIC_ERROR_MESSAGES, value.error)) {
+    return { code: "model_surface_selection_invalid", message: "Select a valid model surface.", recoverable: true };
+  }
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withoutMissingParts(item)]));
+}
+
+const { generate_3mf: wanted3mf, ...reference } = expected;
+const wantedRest = withoutMissingParts(reference);
+if (!Object.hasOwn(PreviewResponse.fields, "svg_hole_compensation_enabled")) {
+  delete wantedRest.preview_ok.body.svg_hole_compensation_enabled;
+}
 
 // Known difference: the engine writes the float -0.0 of a response as 0 (JSON.stringify), so normals and
 // axes that are -0.0 in the original are 0 here. No value changes. The strict comparison is skipped.

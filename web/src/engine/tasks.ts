@@ -61,6 +61,8 @@ export const TASKS = {
   "converter.large_format_canvas": async () => (await import("../api/workers/converter_workers_extra")).rasterizeCanvasTask,
   "converter.model_surface": async () =>
     (await import("../api/workers/converter_workers")).workerGenerateModelSurfaceOverlay,
+  "converter.model_surface_candidates": async () => (await import("../core/model_surface/analysis")).analyzeModelSurface,
+  "converter.model_surface_face": async () => (await import("../core/model_surface/analysis")).selectModelSurfaceFace,
   "converter.surface_artwork": async () => (await import("../core/model_surface/artwork")).renderSurfaceArtwork,
   "converter.preview_glb": async () => (await import("../api/workers/converter_workers")).workerBuildPreviewGlb,
   "converter.layer_images": async () => (await import("../api/workers/converter_workers")).workerLayerImages,

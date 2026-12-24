@@ -363,16 +363,21 @@ function clipToExposedSurface(
   }
 
   // A fast filter by distance and direction; the exact comparison is in exposedPolygons.
-  const normal = Float64Array.from(frame.normal);
+  // It runs for every face of the union and every candidate, so it creates no arrays.
+  const [nx, ny, nz] = frame.normal;
+  const [ox, oy, oz] = frame.origin;
   const normals = meshUnitNormals(mesh);
-  const planeDistance = (source: Trimesh, face: number): number => Math.max(...[0, 1, 2].map((corner) => {
-    const vertex = 3 * source.faces[3 * face + corner]!;
-    return Math.abs(dot(
-      Float64Array.from(frame.origin, (value, axis) => source.vertices[vertex + axis]! - value), normal,
-    ));
-  }));
+  const planeDistance = ({ vertices, faces }: Trimesh, face: number): number => {
+    let largest = 0;
+    for (let corner = 0; corner < 3; corner += 1) {
+      const vertex = 3 * faces[3 * face + corner]!;
+      const along = ((vertices[vertex]! - ox) * nx + (vertices[vertex + 1]! - oy) * ny) + (vertices[vertex + 2]! - oz) * nz;
+      largest = Math.max(largest, Math.abs(along));
+    }
+    return largest;
+  };
   const alignment = ({ normals: units }: UnitNormals, face: number): number =>
-    dot(units.subarray(3 * face, 3 * face + 3), normal);
+    (units[3 * face]! * nx + units[3 * face + 1]! * ny) + units[3 * face + 2]! * nz;
   let residual = 0;
   let minAlignment = Infinity;
   for (const face of faceIndices) {
