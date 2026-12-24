@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Replaces Lumina-Layers (Lumina Studio) frontend/src/components/ResourceFeedback.tsx @ ec3df716
+// Replaces Lumina-Layers (Lumina Studio) frontend/src/components/ResourceFeedback.tsx @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Changes: this site has no feedback button for shared resources, so this shows nothing.

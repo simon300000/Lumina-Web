@@ -8,7 +8,9 @@ export async function readStaticData(path: string): Promise<Uint8Array<ArrayBuff
   if (typeof location === "undefined") {
     // Tests in Node read the upstream file directly.
     const fs = await import(/* @vite-ignore */ "node:fs/promises" as string) as typeof import("node:fs/promises");
-    return new Uint8Array(await fs.readFile(new URL(`../../../upstream/${path}`, import.meta.url)));
+    // Not a template inside `new URL`: Vite would publish every file of `upstream/` that it can match.
+    const file = `../../../upstream/${path}`;
+    return new Uint8Array(await fs.readFile(new URL(/* @vite-ignore */ file, import.meta.url)));
   }
   // A file that cannot be loaded is a ResourceLoadError. The site always publishes these files.
   return new Uint8Array(await (await fetchSiteFile(`data/${path}`)).arrayBuffer());

@@ -12,7 +12,9 @@ import { FEEDBACK_HEADERS, FeedbackServer } from "../../web/test/mocks/feedback_
 import { encodedForms, findSecret } from "../../web/test/mocks/token_search";
 import { writeZip } from "../../web/src/lib/zip";
 import { type StoredItem, readBrowserStorage, unpack } from "./browser_storage";
-import { type Page, type Site, api, apiJson, expect, openApp, test as base } from "./services_fixtures";
+import {
+  type Page, type Site, api, apiJson, closeStartupDialogs, expect, openApp, test as base,
+} from "./services_fixtures";
 
 const test = base.extend<{ server: FeedbackServer; consoleText: string[] }>({
   // eslint-disable-next-line no-empty-pattern
@@ -72,17 +74,6 @@ async function submit(page: Page): Promise<string> {
   const response = await apiJson<Status>(page, "POST", "/api/feedback/bug-report", REPORT);
   expect(response.submission_status).toBe("pending");
   return response.ticket_id;
-}
-
-/** The welcome tour and the announcement cover the page on a first visit. */
-async function closeStartupDialogs(page: Page): Promise<void> {
-  const startup = page.locator('[aria-labelledby="tutorial-welcome-title"], [aria-label="版本更新"]');
-  for (const remaining of [1, 0]) {
-    await startup.first().waitFor({ timeout: 10_000 });
-    await page.keyboard.press("Escape");
-    await expect(startup).toHaveCount(remaining, { timeout: 5_000 }).catch(() => undefined);
-  }
-  await expect(startup).toHaveCount(0);
 }
 
 // The site has no report form (see services_system_about.spec.ts). Reports are sent through the API here.
