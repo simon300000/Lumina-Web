@@ -1,0 +1,300 @@
+[
+ {
+  "name": "badge",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 60\"><rect width=\"60\" height=\"60\" fill=\"red\"/><path fill=\"blue\" fill-rule=\"evenodd\" d=\"M8 8H40V40H8Z M16 16H32V32H16Z\"/><path transform=\"translate(0 6)\" d=\"M8 44Q24 52 40 44\" stroke=\"black\" stroke-width=\"4\" fill=\"none\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "lines": "$a42",
+  "body": "$a43"
+ },
+ {
+  "name": "badge",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 60\"><rect width=\"60\" height=\"60\" fill=\"red\"/><path fill=\"blue\" fill-rule=\"evenodd\" d=\"M8 8H40V40H8Z M16 16H32V32H16Z\"/><path transform=\"translate(0 6)\" d=\"M8 44Q24 52 40 44\" stroke=\"black\" stroke-width=\"4\" fill=\"none\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "lines": "$a44",
+  "body": "$a45"
+ },
+ {
+  "name": "round hole",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 60\"><path fill=\"red\" fill-rule=\"evenodd\" d=\"M0 0H80V60H0Z M50 30a10 10 0 1 0 -20 0a10 10 0 1 0 20 0Z\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "lines": "$a46",
+  "body": "$a47"
+ },
+ {
+  "name": "round hole",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 60\"><path fill=\"red\" fill-rule=\"evenodd\" d=\"M0 0H80V60H0Z M50 30a10 10 0 1 0 -20 0a10 10 0 1 0 20 0Z\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "lines": "$a48",
+  "body": "$a49"
+ },
+ {
+  "name": "offset silhouette",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"40\" cy=\"55\" r=\"30\" fill=\"#e8c040\"/><path d=\"M20 55 L60 55 M40 35 L40 75\" stroke=\"#222\" stroke-width=\"3\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "lines": "$a50",
+  "body": "$a51"
+ },
+ {
+  "name": "offset silhouette",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"40\" cy=\"55\" r=\"30\" fill=\"#e8c040\"/><path d=\"M20 55 L60 55 M40 35 L40 75\" stroke=\"#222\" stroke-width=\"3\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "lines": "$a52",
+  "body": "$a53"
+ },
+ {
+  "name": "stroke styles",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 80\"><rect width=\"120\" height=\"80\" fill=\"#fff\"/><g transform=\"rotate(12 60 40) scale(1.2 .8)\" fill=\"none\" stroke=\"#036\"><path d=\"M10 10C40 60 70 -10 90 50S100 70 60 60\" stroke-width=\"5\" stroke-linecap=\"round\"/><polyline points=\"10,60 30,40 50,62 70,40\" stroke-width=\"2\" stroke-dasharray=\"6 3\"/><path d=\"M20 20h20v20h-20z m40 0a8 12 30 1 1 10 10\" stroke-width=\"1.5\"/></g></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "lines": "$a54",
+  "body": "$a55"
+ },
+ {
+  "name": "stroke styles",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 80\"><rect width=\"120\" height=\"80\" fill=\"#fff\"/><g transform=\"rotate(12 60 40) scale(1.2 .8)\" fill=\"none\" stroke=\"#036\"><path d=\"M10 10C40 60 70 -10 90 50S100 70 60 60\" stroke-width=\"5\" stroke-linecap=\"round\"/><polyline points=\"10,60 30,40 50,62 70,40\" stroke-width=\"2\" stroke-dasharray=\"6 3\"/><path d=\"M20 20h20v20h-20z m40 0a8 12 30 1 1 10 10\" stroke-width=\"1.5\"/></g></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "lines": "$a56",
+  "body": "$a57"
+ },
+ {
+  "name": "covered stroke",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 40\"><rect width=\"80\" height=\"40\" fill=\"#fff\"/><path d=\"M5 20H75\" stroke=\"#000\" stroke-width=\"6\"/><circle cx=\"40\" cy=\"20\" r=\"12\" fill=\"#c00\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "lines": "$a58",
+  "body": "$a43"
+ },
+ {
+  "name": "covered stroke",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 40\"><rect width=\"80\" height=\"40\" fill=\"#fff\"/><path d=\"M5 20H75\" stroke=\"#000\" stroke-width=\"6\"/><circle cx=\"40\" cy=\"20\" r=\"12\" fill=\"#c00\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "lines": "$a59",
+  "body": "$a45"
+ },
+ {
+  "name": "fill and stroke",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 40\"><rect x=\"4\" y=\"4\" width=\"50\" height=\"30\" rx=\"6\" fill=\"#fc0\" stroke=\"#000\" stroke-width=\"3\"/><ellipse cx=\"60\" cy=\"20\" rx=\"14\" ry=\"10\" fill=\"#08f\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "lines": "$a60",
+  "body": "$a61"
+ },
+ {
+  "name": "fill and stroke",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 40\"><rect x=\"4\" y=\"4\" width=\"50\" height=\"30\" rx=\"6\" fill=\"#fc0\" stroke=\"#000\" stroke-width=\"3\"/><ellipse cx=\"60\" cy=\"20\" rx=\"14\" ry=\"10\" fill=\"#08f\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "lines": "$a62",
+  "body": "$a63"
+ },
+ {
+  "name": "use and css",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 30\"><style>.a{fill:none;stroke:#111;stroke-width:2}</style><defs><path id=\"p\" class=\"a\" d=\"M2 15q6 -14 12 0t12 0\"/></defs><rect width=\"90\" height=\"30\" fill=\"#eee\"/><use href=\"#p\"/><use href=\"#p\" x=\"30\" y=\"2\"/><use href=\"#p\" transform=\"translate(60) scale(1 -1) translate(0 -30)\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "lines": "$a64",
+  "body": "$a43"
+ },
+ {
+  "name": "use and css",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 30\"><style>.a{fill:none;stroke:#111;stroke-width:2}</style><defs><path id=\"p\" class=\"a\" d=\"M2 15q6 -14 12 0t12 0\"/></defs><rect width=\"90\" height=\"30\" fill=\"#eee\"/><use href=\"#p\"/><use href=\"#p\" x=\"30\" y=\"2\"/><use href=\"#p\" transform=\"translate(60) scale(1 -1) translate(0 -30)\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "lines": "$a65",
+  "body": "$a66"
+ },
+ {
+  "name": "clip path",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 60\"><defs><clipPath id=\"c\"><circle cx=\"30\" cy=\"30\" r=\"22\"/></clipPath></defs><rect width=\"60\" height=\"60\" fill=\"#abc\"/><g clip-path=\"url(#c)\"><rect width=\"60\" height=\"60\" fill=\"#321\"/><path d=\"M0 0L60 60\" stroke=\"#fff\" stroke-width=\"4\"/></g></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "error": {
+   "type": "KeyError",
+   "message": "3"
+  },
+  "lines": "$a67",
+  "body": "$a43"
+ },
+ {
+  "name": "clip path",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 60\"><defs><clipPath id=\"c\"><circle cx=\"30\" cy=\"30\" r=\"22\"/></clipPath></defs><rect width=\"60\" height=\"60\" fill=\"#abc\"/><g clip-path=\"url(#c)\"><rect width=\"60\" height=\"60\" fill=\"#321\"/><path d=\"M0 0L60 60\" stroke=\"#fff\" stroke-width=\"4\"/></g></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "error": {
+   "type": "KeyError",
+   "message": "3"
+  },
+  "lines": "$a68",
+  "body": "$a45"
+ },
+ {
+  "name": "strokes only",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><path d=\"M5 5L35 35M5 35L35 5Z\" stroke=\"#000\" stroke-width=\"4\" fill=\"none\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "lines": "$a69",
+  "body": "$a70"
+ },
+ {
+  "name": "strokes only",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><path d=\"M5 5L35 35M5 35L35 5Z\" stroke=\"#000\" stroke-width=\"4\" fill=\"none\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "lines": "$a71",
+  "body": "$a72"
+ },
+ {
+  "name": "gradient",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><linearGradient id=\"g\"><stop stop-color=\"red\"/></linearGradient><rect width=\"40\" height=\"40\" fill=\"url(#g)\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "error": {
+   "type": "ValueError",
+   "message": "Native SVG wire geometry unavailable: unsupported_paint_server"
+  }
+ },
+ {
+  "name": "gradient",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><linearGradient id=\"g\"><stop stop-color=\"red\"/></linearGradient><rect width=\"40\" height=\"40\" fill=\"url(#g)\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "error": {
+   "type": "ValueError",
+   "message": "Native SVG wire geometry unavailable: unsupported_paint_server"
+  }
+ },
+ {
+  "name": "empty",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"/>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "error": {
+   "type": "ValueError",
+   "message": "No valid shapes found in SVG"
+  }
+ },
+ {
+  "name": "empty",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"/>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "error": {
+   "type": "ValueError",
+   "message": "No valid shapes found in SVG"
+  }
+ },
+ {
+  "name": "bad path",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><path d=\"M0 0 L1\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "error": {
+   "type": "ValueError",
+   "message": ""
+  }
+ },
+ {
+  "name": "bad path",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><path d=\"M0 0 L1\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "error": {
+   "type": "ValueError",
+   "message": ""
+  }
+ },
+ {
+  "name": "inkscape fills",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:sodipodi=\"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd\" viewBox=\"0 0 40 40\"><sodipodi:namedview id=\"v\"/><rect width=\"40\" height=\"40\" fill=\"#abc\"/><circle cx=\"20\" cy=\"20\" r=\"9\" fill=\"#123\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "lines": "$a73",
+  "body": "$a43"
+ },
+ {
+  "name": "inkscape fills",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:sodipodi=\"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd\" viewBox=\"0 0 40 40\"><sodipodi:namedview id=\"v\"/><rect width=\"40\" height=\"40\" fill=\"#abc\"/><circle cx=\"20\" cy=\"20\" r=\"9\" fill=\"#123\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "lines": "$a74",
+  "body": "$a45"
+ },
+ {
+  "name": "inkscape stroke",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:sodipodi=\"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd\" viewBox=\"0 0 40 40\"><sodipodi:namedview id=\"v\"/><rect width=\"40\" height=\"40\" fill=\"#abc\"/><path d=\"M5 20C10 5 30 35 35 20\" fill=\"none\" stroke=\"#123\" stroke-width=\"3\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "error": {
+   "type": "KeyError",
+   "message": "1"
+  },
+  "lines": "$a75",
+  "body": "$a43"
+ },
+ {
+  "name": "inkscape stroke",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:sodipodi=\"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd\" viewBox=\"0 0 40 40\"><sodipodi:namedview id=\"v\"/><rect width=\"40\" height=\"40\" fill=\"#abc\"/><path d=\"M5 20C10 5 30 35 35 20\" fill=\"none\" stroke=\"#123\" stroke-width=\"3\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "error": {
+   "type": "KeyError",
+   "message": "1"
+  },
+  "lines": "$a76",
+  "body": "$a45"
+ },
+ {
+  "name": "huge coordinates",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><path d=\"M0 0C1e30 0 0 1e30 40 40L0 40Z\" fill=\"#000\"/></svg>",
+  "size": 20.0,
+  "height": 20.0,
+  "width": 0.4,
+  "lines": "$a77",
+  "body": "$a78"
+ },
+ {
+  "name": "huge coordinates",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><path d=\"M0 0C1e30 0 0 1e30 40 40L0 40Z\" fill=\"#000\"/></svg>",
+  "size": 87.3,
+  "height": 61.7,
+  "width": 0.64,
+  "lines": "$a79",
+  "body": "$a80"
+ }
+]

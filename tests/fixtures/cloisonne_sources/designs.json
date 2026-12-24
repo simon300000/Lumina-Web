@@ -1,0 +1,83 @@
+{
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 60\"><rect width=\"60\" height=\"60\" fill=\"red\"/><path fill=\"blue\" fill-rule=\"evenodd\" d=\"M8 8H40V40H8Z M16 16H32V32H16Z\"/><path transform=\"translate(0 6)\" d=\"M8 44Q24 52 40 44\" stroke=\"black\" stroke-width=\"4\" fill=\"none\"/></svg>",
+ "designs": [
+  {
+   "source": "structural",
+   "rgb": "$a7",
+   "artwork": "$a3",
+   "solid": "$a1",
+   "stacks": "$a168",
+   "printed_fill": true,
+   "cells": 4,
+   "fills": 38245,
+   "wire": "$a169",
+   "panes": "$a170",
+   "max_wire_thickness_mm": 0.8533333333333334
+  },
+  {
+   "source": "structural",
+   "rgb": "$a7",
+   "artwork": "$a7",
+   "solid": "$a10",
+   "stacks": "$a168",
+   "printed_fill": true,
+   "cells": 6,
+   "fills": 24028,
+   "wire": "$a171",
+   "panes": "$a172",
+   "max_wire_thickness_mm": 1.2312955729166668
+  },
+  {
+   "source": "lineart",
+   "rgb": "$a7",
+   "artwork": "$a22",
+   "solid": "$a1",
+   "stacks": "$a168",
+   "printed_fill": true,
+   "cells": 5,
+   "fills": 37111,
+   "wire": "$a173",
+   "panes": "$a174",
+   "max_wire_thickness_mm": 0.9314265950520834
+  },
+  {
+   "source": "lineart",
+   "rgb": "$a7",
+   "artwork": "$a29",
+   "solid": "$a1",
+   "stacks": "$a168",
+   "printed_fill": false,
+   "cells": 1,
+   "fills": 1,
+   "wire": "$a175",
+   "panes": "$a176",
+   "max_wire_thickness_mm": 0.8682037353515626
+  },
+  {
+   "source": "custom",
+   "rgb": "$a7",
+   "artwork": "$a22",
+   "solid": "$a10",
+   "stacks": "$a168",
+   "printed_fill": true,
+   "cells": 8,
+   "fills": 23503,
+   "wire": "$a177",
+   "panes": "$a178",
+   "max_wire_thickness_mm": 1.12
+  },
+  {
+   "source": "svg",
+   "rgb": "$a179",
+   "artwork": "$a179",
+   "solid": "$a180",
+   "stacks": "$a181",
+   "printed_fill": true,
+   "cells": 3,
+   "fills": 28061,
+   "wire": "$a182",
+   "panes": "$a183",
+   "max_wire_thickness_mm": 0.8682037353515626
+  }
+ ]
+}
