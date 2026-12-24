@@ -480,7 +480,11 @@ test.describe("with the profile of the old version", () => {
 
   test("3MF templates", async ({ upgradedPage: page, upgrade: { old } }) => {
     expect(old.templates.templates).toHaveLength(1);
-    expect((await readLibrary(page)).templates).toEqual(old.templates);
+    // The new version also reads the process settings of a saved template.
+    const saved = old.templates.templates.map((template: object) => ({ ...template, print_process: {
+      initial_layer_line_width_mm: 0.42, min_bead_width_pct: null, min_feature_size_pct: null, wall_generator: "arachne",
+    } }));
+    expect((await readLibrary(page)).templates).toEqual({ templates: saved });
     expect((await api(page, "DELETE", `/api/system/3mf-templates/${old.templates.templates[0].id}`)).status).toBe(200);
   });
 

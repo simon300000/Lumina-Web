@@ -10,7 +10,7 @@
 
 import { getLogger } from "../../api/structured_logging.ts";
 import {
-  ImportError, KeyError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
+  ImportError, KeyError, MemoryError, OSError, OverflowError, PyTypeError, RuntimeError, ValueError,
 } from "../../engine/errors.ts";
 import { searchsorted, union1d } from "../../lib/np_sort.ts";
 import { pyFloatValue, pyInt, pyRoundInt } from "../../lib/py_builtins.ts";
@@ -651,7 +651,9 @@ export function reliefColumns(options: Omit<ReliefOptions, "backingColorId">): R
   }
   const MAX_LAYERS = 2 ** 31 - 1;
   if (maxHeightMm / layerHeightMm > MAX_LAYERS) {
-    // The array that NumPy would have to create
+    // NumPy would have to create this int64 array. It refuses sizes from 2**63 bytes, and cannot allocate smaller ones.
+    const bytes = (maxHeightMm / layerHeightMm) * size * 8;
+    if (bytes < 2 ** 63) throw new MemoryError("The relief has too many layers for the available memory");
     throw new ValueError("array is too big; `arr.size * arr.dtype.itemsize` is larger than the maximum possible size.");
   }
   let maxZLayers = Math.max(

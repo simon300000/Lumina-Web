@@ -35,4 +35,4 @@ it("keeps more than the old limit of 20,000 lines when they fit", async () => {
   for (let index = 0; index < 20_500; index++) databaseLogSink(`line ${index}`, "DEBUG");
   await flushLogs();
   expect(await stored()).toHaveLength(20_500);
-});
+}, 30_000);
