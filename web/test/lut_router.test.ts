@@ -10,7 +10,7 @@
 //   with toEqual; lists are compared in order. 422 bodies are compared as loc, msg and type.
 // - Masked on both sides only: random opaque references (`lut-ref/<32 hex>`) and the merge timestamp. Library paths
 //   must be the same `lut-preset/...` references.
-// - An exception that upstream does not handle is an internal error (see support/old_errors.ts); only the
+// - An exception that upstream does not handle is an internal error; only the
 //   status and body are compared (the exception type and text are recorded as information).
 // - `/project-source`: status, media type `application/zip`, the `X-Project-Filename` header, and the path given
 //   to `pack_lut_source` (a library path, or a temporary file, written "<temp>"); the body is what the port
