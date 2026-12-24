@@ -7,6 +7,7 @@ Web tests already read (web/test/support/threemf_package.ts).
 from __future__ import annotations
 
 import base64
+import datetime as dt
 import hashlib
 import io
 import uuid
@@ -39,6 +40,22 @@ def fixed_uuids() -> Iterator[FixedUuids]:
         yield fixed
     finally:
         uuid.uuid4 = original
+
+
+# web/test/support/threemf_package.ts sets the same day.
+METADATA_DAY = dt.datetime(2026, 12, 2, 12, tzinfo=dt.timezone.utc)
+
+
+def fix_metadata_date() -> None:
+    """Every 3MF carries its creation day. Use METADATA_DAY instead of today."""
+    from utils import slicer_3mf_metadata
+
+    class FixedDatetime(dt.datetime):
+        @classmethod
+        def now(cls, tz: dt.tzinfo | None = None) -> dt.datetime:
+            return METADATA_DAY
+
+    slicer_3mf_metadata.datetime = FixedDatetime
 
 
 BOX_FACES = np.array([

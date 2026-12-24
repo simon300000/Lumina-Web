@@ -62,6 +62,7 @@ export async function runThreemfCheck(options: { keepBytes?: boolean } = {}): Pr
     deviceProfileId: "BambuStudio:bbl:bambu-lab-a1:0.2", printerId: "bambu-lab-a1",
     materialTypes: new Map(names.map((name) => [name, "PLA"])), slotNames: names,
     previewColors: new Map([[0, [200, 0, 10, 255]], [1, [180, 30, 10, 255]]]),
+    metadataDate: "2026-12-02",
     uuid4: () => `00000000-0000-5234-8000-${(count += 1).toString(16).padStart(12, "0")}`,
   });
   const bytes = await readFileBytes(path);

@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/machine_process_overlay.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/machine_process_overlay.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 import { formatNativeNozzleSize } from "../config/printers.ts";
-import { PyFloat } from "../lib/python_json.ts";
-import { formatFixed, pyFloatFromString, pyStr } from "../lib/py_builtins.ts";
+import { PyFloat, isPyNumber, toNumber } from "../lib/python_json.ts";
+import { formatFixed, pyBool, pyFloatFromString, pyGet, pyStr } from "../lib/py_builtins.ts";
+import { setProcessSetting } from "../utils/fatcat_metadata.ts";
 
 export const LUMINA_PROJECT_PRESET_NAME = "Lumina";
 
@@ -40,6 +41,22 @@ const PROTECTED_LINE_WIDTH_KEYS = [
   "support_line_width",
 ] as const;
 
+/** Process fields that FatCat preserves outside its override API. */
+export const NATIVE_POST_COMPOSE_PROCESS_FIELDS: ReadonlySet<string> = new Set([
+  "infill_direction",
+  "internal_solid_infill_pattern",
+  "bottom_shell_thickness",
+  "top_shell_thickness",
+]);
+
+const SOLID_INFILL_DIRECTION_SLICERS: ReadonlySet<string> = new Set([
+  "OrcaSlicer",
+  "AnycubicSlicerNext",
+  "ElegooSlicer",
+  "SnapmakerOrca",
+  "FlashStudio",
+]);
+
 const hasOwn = (target: object, key: string): boolean => Object.prototype.hasOwnProperty.call(target, key);
 
 function setOwn(target: Record<string, any>, key: string, value: any): void {
@@ -48,6 +65,77 @@ function setOwn(target: Record<string, any>, key: string, value: any): void {
 
 function formatMm(value: number): string {
   return formatFixed(value, 2).replace(/0+$/, "").replace(/\.+$/, "");
+}
+
+/** Separate process fields that FatCat preserves outside its override API. */
+export function stripNativePostComposeSettings(
+  settings: Readonly<Record<string, any>> | null | undefined,
+): [composeSettings: Record<string, any>, nativeSettings: Record<string, string>] {
+  const composeSettings: Record<string, any> = {};
+  const nativeSettings: Record<string, string> = {};
+  for (const [key, value] of Object.entries(settings ?? {})) {
+    if (NATIVE_POST_COMPOSE_PROCESS_FIELDS.has(key) && value !== null && value !== undefined) {
+      nativeSettings[key] = pyStr(value);
+    } else {
+      setOwn(composeSettings, key, value);
+    }
+  }
+  return [composeSettings, nativeSettings];
+}
+
+/** Apply native planar infill and shell-floor overrides after FatCat composition. Changes `project`. */
+export function applyNativePostComposeSettings(
+  project: Record<string, any>, settings: Readonly<Record<string, string>>, slicerId: string,
+): void {
+  if (Object.keys(settings).length === 0) return;
+  const { infill_direction: direction, bottom_shell_thickness: bottom, top_shell_thickness: top } = settings;
+  if (slicerId === "PrusaSlicer") {
+    const print = pyGet(project, "config_containers")?.[0]?.configuration?.print_settings;
+    if (print === null || typeof print !== "object" || Array.isArray(print)) return;
+    if (direction !== undefined) print["fill_angle"] = Math.trunc(pyFloatFromString(direction));
+    if (bottom !== undefined) print["bottom_solid_min_thickness"] = new PyFloat(pyFloatFromString(bottom));
+    if (top !== undefined) print["top_solid_min_thickness"] = new PyFloat(pyFloatFromString(top));
+    return;
+  }
+  for (const [key, value] of Object.entries(settings)) setProcessSetting(project, key, value, slicerId);
+  if (direction !== undefined && SOLID_INFILL_DIRECTION_SLICERS.has(slicerId)) {
+    setProcessSetting(project, "solid_infill_direction", direction, slicerId);
+  }
+}
+
+function nozzleLineWidths(nozzleMm: number): [lineWidth: string, initialLineWidth: string] {
+  const lineWidth = formatMm(nozzleMm + 0.02);
+  return [lineWidth, nozzleMm <= 0.25 ? "0.25" : lineWidth];
+}
+
+/** Adjust the first-layer infill width declared by the native preset. Changes `project`. */
+export function alignNativeInitialLayerInfillWidth(
+  project: Record<string, any>, nozzleSize: string, slicerId: string,
+): void {
+  const field = "initial_layer_infill_line_width";
+  if ((nozzleSize === "0.2" || nozzleSize === "0.4") && hasOwn(project, field)) {
+    setProcessSetting(project, field, nozzleLineWidths(pyFloatFromString(nozzleSize))[1], slicerId);
+  }
+}
+
+function isBambuMixedSublayerDefaultProject(project: Readonly<Record<string, any>>): boolean {
+  const model = pyGet(project, "printer_model");
+  if (model !== "Bambu Lab P3C" && model !== "Bambu Lab H3C") return false;
+  const nozzles = pyGet(project, "nozzle_diameter");
+  const firstNozzle = Array.isArray(nozzles) && nozzles.length > 0 ? nozzles[0] : nozzles;
+  return formatNativeNozzleSize(pyBool(firstNozzle) ? firstNozzle : pyGet(project, "printer_variant")) === "0.4";
+}
+
+/** Disable Bambu 3-series mixed-color sublayers on fine-layer Lumina exports. Changes `project`. */
+export function disableBambuMixedColorSublayer(project: Record<string, any>, slicerId: string): void {
+  if (slicerId !== "BambuStudio") return;
+  const field = "enable_mixed_color_sublayer";
+  const value: unknown = pyGet(project, field);
+  const off = value === null || value === "0" || value === false || (isPyNumber(value) && toNumber(value) === 0);
+  if (off && !isBambuMixedSublayerDefaultProject(project)) return;
+  // Register "0" in different_settings_to_system so Bambu does not revert to "1".
+  if (value === "0") delete project[field];
+  setProcessSetting(project, field, "0", slicerId);
 }
 
 /**
@@ -82,9 +170,7 @@ export function buildLuminaProcessSettings(
 ): Record<string, string> {
   const requested = settings ?? {};
   const nozzle = formatNativeNozzleSize(options.nozzleSize ?? null) || "0.4";
-  const nozzleMm = pyFloatFromString(nozzle);
-  const lineWidth = formatMm(nozzleMm + 0.02);
-  const initialLineWidth = nozzleMm <= 0.25 ? "0.25" : lineWidth;
+  const [lineWidth, initialLineWidth] = nozzleLineWidths(pyFloatFromString(nozzle));
   const result: Record<string, string> = {};
   for (const [key, value] of Object.entries(PROTECTED_LUMINA_PROCESS_SETTINGS)) setOwn(result, key, pyStr(value));
   if ((options.slicerId ?? "") === "PrusaSlicer") {

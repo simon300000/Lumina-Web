@@ -17,6 +17,9 @@ export function installMachineRegistry(): void {
   setMachineRegistrySource({ registryJson: read("registry.json"), assetIndexJson: { [index]: read(index) } });
 }
 
+/** `METADATA_DAY` of tools/oracle/threemf_common.py: the creation day in the metadata of the references. */
+export const METADATA_DATE = "2026-12-02";
+
 /** `uuid.uuid4` of tools/oracle/gen_threemf.py. */
 export function fixedUuids(): { next: () => string; count: () => number } {
   let count = 0;

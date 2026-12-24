@@ -32,7 +32,7 @@ import type { Image } from "../src/lib/pillow_image.ts";
 import type { Scene } from "../src/lib/trimesh.ts";
 import { openZipFile } from "../src/lib/zip_file.ts";
 import { Stats } from "../src/utils/stats.ts";
-import { describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
+import { METADATA_DATE, describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
 
 const state = vi.hoisted(() => ({
   uuid4: null as null | (() => string),
@@ -61,7 +61,7 @@ vi.mock("../src/utils/bambu_3mf_writer.ts", async (importOriginal) => {
         },
         scene: describeScene(options.scene),
       };
-      const path = await original.exportSceneWithBambuMetadata({ ...options, uuid4: state.uuid4 ?? undefined });
+      const path = await original.exportSceneWithBambuMetadata({ ...options, uuid4: state.uuid4 ?? undefined, metadataDate: METADATA_DATE });
       entry.package = await describePackage(await readFileBytes(path));
       state.exports.push(entry);
       return path;

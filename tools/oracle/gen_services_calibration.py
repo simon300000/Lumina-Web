@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""References for the calibration board generators of core/calibration.py (upstream ec3df716).
+"""References for the calibration board generators of core/calibration.py (upstream e31d78c8).
 
     tools/oracle/run.sh python tools/oracle/gen_services_calibration.py
 
@@ -50,7 +50,7 @@ from oracle_common import DATA, FIXTURES, LOCAL, deterministic, save_json
 
 deterministic()
 
-from threemf_common import describe, fixed_uuids  # noqa: E402
+from threemf_common import describe, fix_metadata_date, fixed_uuids  # noqa: E402
 
 import core.calibration as calibration  # noqa: E402
 import core.naming as naming  # noqa: E402
@@ -58,6 +58,7 @@ from config import ColorSystem  # noqa: E402
 from core.mesh_export_parts import get_mesh_export_part_ranges, mesh_export_parts_are_conditional  # noqa: E402
 
 OUT = FIXTURES / "services" / "calibration"
+fix_metadata_date()
 RAW = LOCAL / "services" / "calibration"
 WORK = DATA / "services_calibration"
 for path in (OUT, RAW):

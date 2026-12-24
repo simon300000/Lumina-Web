@@ -1,11 +1,11 @@
 {
- "generator": "_one_case.py",
- "source": "SVG and LUT files of tests/fixtures/common and vector_extra_svg (synthetic)",
+ "generator": "gen_vector_branch_loop_outline.py",
+ "source": "SVG and LUT files of tests/fixtures/common (synthetic)",
  "license": "AGPL-3.0-only",
  "files": {
   "cases.json": {
-   "bytes": 64742,
-   "sha256": "e1e2a4356f2808d197eeeb50d48874e5d1d8f1bf96200ed011b5c6b37cc15954"
+   "bytes": 65499,
+   "sha256": "09b02b6ea2e8d3984392329c000a8727e8b07cac1a7814987f9ba54e4684b913"
   }
  }
 }

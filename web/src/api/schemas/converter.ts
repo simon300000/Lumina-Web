@@ -9,6 +9,7 @@
 
 import { ValueError } from "../../engine/errors";
 import * as t from "../../engine/schema";
+import { MAX_COATING_HEIGHT_MM, MIN_COATING_HEIGHT_MM } from "../../core/print_layers";
 import { LutSourceSelection, validateSourceSelection } from "./lut";
 import { pyRound, pyStrip } from "../../lib/py_builtins";
 import { normalizeDynamicMaterialSettings } from "../dynamic_material_settings";
@@ -326,7 +327,7 @@ export const convertGenerateFields = {
   wire_width_mm: t.float().ge(0.2).le(1.2).default(0.4),
   wire_height_mm: t.float().ge(0.04).le(1.0).default(0.4),
   enable_coating: t.bool().default(false),
-  coating_height_mm: t.float().ge(0.04).le(0.12).default(0.08),
+  coating_height_mm: t.float().ge(MIN_COATING_HEIGHT_MM).le(MAX_COATING_HEIGHT_MM).default(0.08),
   coating_material: CoatingMaterialReference.nullable().default(null),
   replacement_regions: t.list(ColorReplacementItem).nullable().default(null),
   free_color_set: t.set(t.str()).nullable().default(null),

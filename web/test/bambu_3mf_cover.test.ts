@@ -4,7 +4,6 @@
 // are never compared. Resize, alpha_composite and mode conversions must match Pillow exactly.
 // Messages that embed a memory address (`<_io.BytesIO object at 0x...>`) are compared up to the address.
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fixtureBytes, fixtureLoads } from "./support/threemf.ts";
 import {
@@ -199,6 +198,17 @@ describe("CoverThumbnailBuilder", () => {
     }
   }, 300_000);
 
+  it("renders SVG paths on white", async () => {
+    cover.setCoverFileSystem({
+      stat: (path) => ({ size: fixtureBytes(path).length, mtimeNs: 1 }), read: (path) => fixtureBytes(path),
+    });
+    for (const item of cases.svg) {
+      const { isPlaceholder, warning, outputs } = decodeBundle(await builder.build(item.file));
+      expect({ file: item.file, isPlaceholder, warning: warning?.error_type, outputs })
+        .toEqual({ file: item.file, isPlaceholder: item.isPlaceholder, warning: item.warning?.error_type, outputs: item.outputs });
+    }
+  });
+
   it("failures and placeholders", async () => {
     const png = fixtureBytes("cover/sources/RGB_none_64x48.png");
     const badCrc = png.slice();
@@ -289,4 +299,61 @@ describe("CoverThumbnailBuilder", () => {
   });
 });
 
-void readFileSync;
+describe("cover from the 2D preview", () => {
+  it("buildPreviewCoverImage matches Pillow", () => {
+    for (const item of cases.preview) {
+      const [width, height] = item.size;
+      const rgb = { width, height, channels: item.bands, data: gradient(width, height, item.bands) };
+      let mask: any = null;
+      if (item.mask !== null) {
+        mask = { width, height, channels: 1, data: noise(item.seed, width * height).map((value) => (value % 3 > 0 ? 1 : 0)) };
+        if (item.mask === "wrong") mask = { ...mask, width: width - 1, data: mask.data.slice(height) };
+      }
+      const image = cover.buildPreviewCoverImage(rgb as any, mask, { maxEdge: item.maxEdge })!;
+      expect({ item: item.seed, ...pixelInfo(image) }).toEqual({ item: item.seed, mode: item.mode, size: item.outSize, sha256: item.sha256 });
+    }
+    expect(cases.previewNone).toEqual([true, true, true, true]);
+    expect(cover.buildPreviewCoverImage(null)).toBeNull();
+    for (const [width, height, channels] of [[4, 0, 3], [4, 4, 1], [4, 4, 2]] as const) {
+      expect(cover.buildPreviewCoverImage({ width, height, channels, data: new Uint8Array(width * height * channels) } as any)).toBeNull();
+    }
+  });
+
+  // The order of upstream tests/test_3mf_cover_uses_2d_preview_unit.py.
+  it("resolveExportCoverSource prefers a separate cover, then the preview, then the paths", () => {
+    const matched = { width: 2, height: 1, channels: 3, data: new Uint8Array([1, 2, 3, 4, 5, 6]) };
+    const resolve = cover.resolveExportCoverSource;
+    expect(resolve({ matched_rgb: matched, image_path: "/a.png" }, { piecePath: "/piece" })).toBeNull();
+    expect(resolve({ matched_rgb: matched, image_path: "/a.png", cover_source_path: "/b.png" })).toBe("/b.png");
+    expect((resolve({ matched_rgb: matched, image_path: "/a.png", cover_source_path: "/a.png" }) as any).mode).toBe("RGB");
+    expect(resolve({ image_path: "/a.png", cover_source_path: "/a.png" })).toBe("/a.png");
+    expect(resolve({ image_path: "/a.png" })).toBe("/a.png");
+    expect(resolve({})).toBeNull();
+  });
+});
+
+describe("plate preview", () => {
+  it("draws the top and picking images like lumina_kernels.project_plate", () => {
+    for (const item of cases.renderer) {
+      const renderer = new cover.PlatePreviewRenderer(item.area);
+      for (const [vertices, faces, color, identifyId, transform] of item.meshes) {
+        renderer.addMesh(Float64Array.from(vertices.flat()), Uint32Array.from(faces.flat()), color, identifyId, transform);
+      }
+      expect({ name: item.name, images: renderer.pngBytes().map((png) => pixelInfo(decodePng(png))) })
+        .toEqual({ name: item.name, images: item.images });
+    }
+    expect(pixelInfo(decodePng(cover.buildEmptyPlatePreview()))).toEqual(cases.emptyPlate);
+  });
+
+  it("rejects an unusable bed and an identify_id over 24 bits", () => {
+    for (const item of cases.rendererErrors) {
+      let message: string | undefined;
+      try { new cover.PlatePreviewRenderer(item.area); } catch (error) { message = (error as Error).message; }
+      if (item.area.every((point: number[]) => point.length === 2)) expect(message).toBe(item.message);
+      else expect(message).toBeDefined();
+    }
+    const renderer = new cover.PlatePreviewRenderer([[0, 0], [9, 0], [9, 9]]);
+    expect(() => renderer.addMesh([0, 0, 0], [0, 0, 0], [1, 2, 3], 0x1000000)).toThrow("Native picking identify_id must fit in 24 bits");
+  });
+});
+

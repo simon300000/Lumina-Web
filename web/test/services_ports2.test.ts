@@ -82,7 +82,7 @@ describe("wirePorts()", () => {
   it("injects the published registry.json and FatCat's PrusaSlicer picker asset index", () => {
     const source = resolveMachineRegistryRoot()!;
     expect(source.registryJson).toBe(readFileSync(new URL("../../upstream/machine_registry/registry.json", import.meta.url), "utf8"));
-    expect(Object.keys(source.assetIndexJson ?? {})).toEqual(["slicers/PrusaSlicer/3.0.0-alpha13/picker-assets.json"]);
+    expect(Object.keys(source.assetIndexJson ?? {})).toEqual(["slicers/PrusaSlicer/3.0.0-alpha15/picker-assets.json"]);
   });
 });
 

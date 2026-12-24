@@ -20,8 +20,8 @@
    "sha256": "14326df138fe30a7fecd08debdb637b731fe3a0bd95a641fd0f9bbb9ece36132"
   },
   "printers.json": {
-   "bytes": 1800227,
-   "sha256": "f99bc9a8379d107a88f44742e90ca4b9c753db664d7ca51b52ca6b168fd537c8"
+   "bytes": 1921356,
+   "sha256": "8742408fbb6d5d3de89021a551b066b209c24bf7ab5e89ffe2e114d4ea339dc5"
   },
   "settings.json": {
    "bytes": 171592,
@@ -33,7 +33,7 @@
   },
   "slicers.json": {
    "bytes": 734,
-   "sha256": "f51d0c6a02dc0e2bfe195a179f90137c3a89aec3e30da82e1be5199263fc4664"
+   "sha256": "831b76ebf6c52419109e96ac3bf4a288d5d32b0ab8950cdb05aa025592af4bcf"
   },
   "stats.json": {
    "bytes": 4584,

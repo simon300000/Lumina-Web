@@ -37,7 +37,7 @@ from typing import Any
 import numpy as np
 
 from oracle_common import DATA, FIXTURES, UPSTREAM, array_digest, deterministic
-from threemf_common import describe, fixed_uuids
+from threemf_common import describe, fix_metadata_date, fixed_uuids
 
 deterministic()
 
@@ -76,6 +76,7 @@ from utils.lut_manager import LUTManager  # noqa: E402
 recipe_swatch.time = type("FixedTime", (), {"strftime": staticmethod(lambda _format: "20260102_030405")})
 
 OUT =FIXTURES / "five_color"
+fix_metadata_date()
 LIB = OUT / "library" / "lut-preset" / "Custom"
 WORK = DATA / "five_color"
 shutil.rmtree(WORK, ignore_errors=True)

@@ -21,6 +21,7 @@ import shutil
 import uuid
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -33,13 +34,18 @@ deterministic()
 
 import neroued_3mf as n3mf  # noqa: E402
 
+from threemf_common import fix_metadata_date  # noqa: E402
+
 from core import custom_3mf_templates as templates  # noqa: E402
 from core.machine_registry import load_machine_registry, resolve_machine_registry_root  # noqa: E402
 from core.mesh_export_parts import set_mesh_export_part_ranges  # noqa: E402
 from utils.slicer_3mf_writer import (  # noqa: E402
     export_scene_with_slicer_metadata,
+    read_export_warnings,
     read_wipe_tower_placement_warnings,
 )
+
+fix_metadata_date()
 
 OUT = FIXTURES / "threemf"
 RAW = LOCAL / "threemf"
@@ -158,6 +164,10 @@ def run(name: str, scene: list[dict[str, Any]], keep: bool = True, **options: An
     arguments["preview_colors"] = {key: tuple(value) for key, value in options["preview_colors"]}
     if options.get("cover_source"):
         arguments["cover_source"] = base64.b64decode(options["cover_source"])
+    if options.get("selected_materials"):
+        arguments["selected_materials"] = [SimpleNamespace(**item) for item in options["selected_materials"]]
+    if options.get("backing_planes_mm"):
+        arguments["backing_planes_mm"] = tuple(options["backing_planes_mm"])
     output = WORK / f"{name}.3mf"
     case: dict[str, Any] = {"name": name, "scene": scene, "options": options}
     payload = None
@@ -173,6 +183,7 @@ def run(name: str, scene: list[dict[str, Any]], keep: bool = True, **options: An
         payload = output.read_bytes()
         case["expected"] = describe(payload)
         case["warnings"] = read_wipe_tower_placement_warnings(output)
+        case["export_warnings"] = read_export_warnings(output)
         case["uuid_count"] = counter
         if keep:
             (RAW / f"{name}{output.suffix}").write_bytes(payload)
@@ -337,6 +348,146 @@ run("separate_palette", SEPARATE, **X1C, **BASE, backing_output="separate_projec
     project_slot_names=["Gray", "Cyan & <Blue>", "白色 White"], cover_source=base64.b64encode(png(50, 50)).decode())
 run("separate_missing", TWO, **X1C, **BASE, backing_output="separate_project")
 run("backing_unknown", TWO, **X1C, **BASE, backing_output="elsewhere")
+
+# Planar shells (ExportPlan.layer_settings), the first layer of a flat face-up print, and the first-layer
+# infill width, in every slicer.
+from core.print_layers import resolve_export_plan  # noqa: E402
+
+FLAT = {
+    "down": [{"name": "White", "boxes": [[0, 0, 0.4, 40, 30, 1.6], [0, 0, 0, 20, 30, 0.4]]},
+             {"name": "Cyan", "boxes": [[20, 0, 0, 40, 30, 0.4]]}],
+    "up": [{"name": "White", "boxes": [[0, 0, 0, 40, 30, 1.2], [0, 0, 1.2, 20, 30, 1.6]]},
+           {"name": "Cyan", "boxes": [[20, 0, 1.2, 40, 30, 1.6]]}],
+    "double": [{"name": "White", "boxes": [[0, 0, 0.4, 40, 30, 1.6], [0, 0, 0, 20, 30, 0.4], [0, 0, 1.6, 20, 30, 2.0]]},
+               {"name": "Cyan", "boxes": [[20, 0, 0, 40, 30, 0.4], [20, 0, 1.6, 40, 30, 2.0]]}],
+}
+
+
+def planar(face: str, **values: Any) -> dict[str, Any]:
+    """The writer arguments that S09 derives from the export plan."""
+    plan = resolve_export_plan({
+        "structure_mode": "双面" if face == "double" else "单面", "face_orientation": face, "color_mode": "4-Color",
+        "layer_height_mm": 0.08, "bambu_base_height_mm": 1.2, "bambu_color_height_mm": 0.4, **values})
+    return {
+        "settings": plan.layer_settings(vector_line_width=values.get("line_width")),
+        "enable_base_layer_height_modifier": plan.backing.layer_modifier, "enable_relief": plan.relief,
+        "base_height_mm": plan.base_height_mm, "color_height_mm": plan.color_height_mm,
+        "face_orientation": plan.structure.face, "backing_planes_mm": list(plan.backing_planes_mm),
+        "backing_infill_density_percent": plan.backing.requested_density, "coating_height_mm": plan.coating_height_mm,
+    }
+
+
+SLICER_DEVICES = {}
+for device in registry.devices_by_id.values():
+    current = SLICER_DEVICES.get(device.slicer_id)
+    if device.supported and (current is None or (device.nozzle_size == "0.4") > (current.nozzle_size == "0.4")):
+        SLICER_DEVICES[device.slicer_id] = device
+
+
+def on(device: Any) -> dict[str, Any]:
+    return {"slicer": device.slicer_id, "nozzle_size": device.nozzle_size, "device_profile_id": device.device_profile_id,
+            "printer_id": registry_printer_slug(device.display_name)}
+
+
+for slicer, device in SLICER_DEVICES.items():
+    for face, scene in FLAT.items():
+        run(f"planar {slicer} {face}", scene[:1] if slicer == "PrusaSlicer" else scene, **on(device), **planar(face))
+    run(f"planar_sparse {slicer}", FLAT["down"][:1] if slicer == "PrusaSlicer" else FLAT["down"], keep=False, **on(device),
+        **planar("down", backing_infill_density_percent=15))
+for nozzle in ("0.2", "0.6", "0.8"):
+    for face, scene in FLAT.items():
+        run(f"planar_nozzle {nozzle} {face}", scene, keep=False, **{**X1C, "nozzle_size": nozzle},
+            **planar(face, nozzle_size=nozzle, line_width="0.22" if nozzle == "0.2" else "0.42"))
+for density in (100, 15, 40):
+    for base in (1.2, 1.28, 2.0, 3.04):
+        for face in FLAT:
+            for coarse in (True, False):
+                run(f"planar_layers {density} {base} {face} {coarse}", [
+                    {"name": "a", "boxes": [[0, 0, 0, 30, 30, base]]}, {"name": "b", "boxes": [[0, 0, base, 30, 30, base + 0.4]]},
+                ], keep=False, **X1C, **planar(face, bambu_base_height_mm=base, backing_infill_density_percent=density,
+                                               enable_base_layer_height_modifier=coarse))
+for face in ("down", "up"):
+    for thickness in (0.6, 1.0, 2.0):
+        run(f"magnet {face} {thickness}", FLAT[face], keep=False, **X1C, **planar(
+            face, bambu_base_height_mm=3.2, enable_fridge_magnet=True, spacer_thick=3.2, backing_infill_density_percent=20,
+            fridge_magnets=[{"thickness_mm": thickness}]))
+
+# Layer height limits: over the nozzle limit, a first layer over it, and below the machine minimum.
+for nozzle in ("0.2", "0.4"):
+    for fine in ("0.04", "0.06", "0.14", "0.16", "0.28", "0.3"):
+        for first in (fine, "0.2", "0.32"):
+            run(f"limits {nozzle} {fine} {first}", TWO, keep=False, **{**X1C, "nozzle_size": nozzle}, **BASE,
+                settings={"layer_height": fine, "initial_layer_height": first})
+for slicer, device in SLICER_DEVICES.items():
+    scene = TWO[:1] if slicer == "PrusaSlicer" else TWO
+    run(f"limits_slicer {slicer} low", scene, keep=False, **on(device), **BASE,
+        settings={"layer_height": "0.04", "initial_layer_height": "0.04"})
+    run(f"limits_slicer {slicer} first", scene, keep=False, **on(device), **BASE,
+        settings={"layer_height": "0.08", "initial_layer_height": "0.5"})
+
+# Coatings from 0.04 to 0.20 mm on flat and stepped tops. Roofs that miss a layer boundary are reported.
+STEPS = {
+    "flat": [[0, 0, 1.6, 40, 30, 0]],
+    "stepped": [[0, 0, 1.6, 10, 30, 0], [10, 0, 1.68, 20, 30, 0], [20, 0, 1.76, 40, 30, 0]],
+    "wide": [[0, 0, 1.6, 10, 30, 0], [10, 0, 2.4, 40, 30, 0]],
+}
+
+
+def coated(steps: str, face: str, thickness: float) -> list[dict[str, Any]]:
+    tops = STEPS[steps]
+    film = [[x0, y0, z, x1, y1, round(z + thickness, 6)] for x0, y0, z, x1, y1, _ in tops]
+    if face != "up":
+        film = [[0, 0, -thickness, 40, 30, 0], *(film if face == "double" else [])]
+    return [
+        {"name": "White", "boxes": [[x0, y0, 0, x1, y1, 1.2] for x0, y0, _, x1, y1, _ in tops]},
+        {"name": "Cyan", "boxes": [[x0, y0, 1.2, x1, y1, z] for x0, y0, z, x1, y1, _ in tops]},
+        {"name": "Coating", "boxes": film},
+    ]
+
+
+for thickness in (0.04, 0.06, 0.08, 0.1, 0.12, 0.14, 0.16, 0.18, 0.2):
+    for nozzle in ("0.2", "0.4"):
+        for face, steps in (("down", "flat"), ("double", "flat"), ("double", "stepped"), ("up", "flat"), ("up", "stepped"),
+                            ("up", "wide")):
+            run(f"film {thickness} {nozzle} {face} {steps}", coated(steps, face, thickness), keep=False,
+                **{**X1C, "nozzle_size": nozzle}, **planar(
+                    face, nozzle_size=nozzle, bambu_color_height_mm=round(0.4 + thickness, 6), enable_coating=True,
+                    coating_height_mm=thickness, enable_relief=steps != "flat"))
+for slicer, device in SLICER_DEVICES.items():
+    if slicer == "PrusaSlicer":
+        continue
+    for face, steps in (("down", "flat"), ("up", "stepped"), ("double", "flat")):
+        for thickness in (0.06, 0.2):
+            run(f"film_slicer {slicer} {face} {thickness}", coated(steps, face, thickness), keep=False, **on(device), **planar(
+                face, bambu_color_height_mm=round(0.4 + thickness, 6), enable_coating=True, coating_height_mm=thickness,
+                enable_relief=steps != "flat"))
+
+# The Lumina material list
+FULL = {"material_id": "mat-1", "revision_id": "rev-1", "content_hash": "ab" * 32}
+EMPTY = {"material_id": None, "revision_id": None, "content_hash": None}
+for label, materials in {
+    "full": [{"name": "白色 White", **FULL}, {"name": "Cyan & <Blue>", **FULL, "material_id": "mat-2"}],
+    "partial": [{"name": "白色 White", **EMPTY}, {"name": "Cyan & <Blue>", **EMPTY, "content_hash": "cd" * 32}],
+    "one": [{"name": "Cyan & <Blue>", **FULL}, {"name": "Cyan & <Blue>", **EMPTY}],
+    "none": [{"name": "other", **FULL}],
+}.items():
+    run(f"materials {label}", TWO, keep=False, **X1C, **BASE, selected_materials=materials)
+run("materials relief", TWO, keep=False, **X1C, **BASE, enable_relief=True, selected_materials=[{"name": "白色 White", **FULL}])
+run("materials orca", TWO, keep=False, **on(SLICER_DEVICES["OrcaSlicer"]), **BASE,
+    selected_materials=[{"name": "白色 White", **FULL}])
+
+# Cloisonné roles in the mesh metadata
+for slicer in ("BambuStudio", "OrcaSlicer"):
+    for role in ("empty_lineart_wire", "custom_empty_wire", "custom_flat_wire", "wire", "optical_enamel", "flat_enamel"):
+        run(f"cloisonne {slicer} {role}", [
+            {"name": "White", "boxes": [[0, 0, 0, 30, 30, 1.2]]},
+            {"name": "Enamel", "boxes": [[0, 0, 1.2, 14, 30, 1.6], [15, 0, 1.2, 30, 30, 1.6]], "parts": True, "metadata": {
+                "lumina_print_role": role, "optical_slice_closing_radius_mm": 0.0001, "optical_slice_resolution_mm": 0.0005}},
+        ], keep=False, **on(SLICER_DEVICES[slicer]), **BASE)
+
+# Anycubic's purge table starts at the fifth material.
+for count in (4, 5, 6):
+    run(f"anycubic {count}", MANY[:count], keep=False, **on(SLICER_DEVICES["AnycubicSlicerNext"]), **BASE)
 
 # User templates: import a 3MF of each slicer and export with it.
 for old in (OUT / "templates").glob("*.3mf"):

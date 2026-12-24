@@ -4,11 +4,71 @@
 
 /** Prepare derived template routing maps without changing saved material data. */
 
-import { deepcopyJson, pyBool } from "../lib/py_builtins.ts";
+import { getPrinterProfile } from "../config/printers.ts";
+import { deepcopyJson, pyBool, pyGet } from "../lib/py_builtins.ts";
 import type { MetadataTarget } from "../utils/fatcat_metadata.ts";
-import { TemplateMaterialMappingError } from "./errors.ts";
+import { TemplateLayoutError, TemplateMaterialMappingError } from "./errors.ts";
 
 const hasOwn = (target: object, key: string): boolean => Object.prototype.hasOwnProperty.call(target, key);
+
+function hotendIndex(value: unknown, maximum: number): number | null {
+  if (typeof value === "string" && /^\p{Nd}+$/u.test(value)) {
+    const digits = value.replace(/^0+/, "") || "0";
+    for (let index = 0; index <= maximum; index += 1) if (String(index) === digits) return index;
+    return null;
+  }
+  // JSON integers are plain numbers; floats are `PyFloat`.
+  return typeof value === "number" && Number.isInteger(value) && 0 <= value && value <= maximum ? value : null;
+}
+
+function singleCarriageCount(values: unknown, maximum: number): number | null {
+  return Array.isArray(values) && values.length === 1 ? hotendIndex(values[0], maximum) : null;
+}
+
+/** Validate saved zero-based SwapTek indices and return FatCat's one-based plate map. (@ e31d78c8) */
+export function p3cManualFilamentMaps(
+  project: Readonly<Record<string, any>>, slicerId: string, source: Readonly<Record<string, any>>,
+): number[] | null {
+  if (
+    slicerId !== "BambuStudio" || pyGet(project, "printer_model") !== "Bambu Lab P3C" ||
+    pyGet(project, "filament_map_mode") !== "Nozzle Manual"
+  ) {
+    return null;
+  }
+  const machineLimit = getPrinterProfile("bambu-p3c").nozzleCount;
+  const capacity = singleCarriageCount(pyGet(project, "extruder_max_nozzle_count"), machineLimit) || machineLimit;
+  const count = singleCarriageCount(pyGet(project, "extruder_nozzle_count"), capacity);
+  const physical: unknown = pyGet(project, "extruder_nozzle_slot");
+  // Bambu uses consecutive sockets unless the inventory names each installed socket.
+  const sockets = count !== null && Array.isArray(physical) && physical.length === count
+    ? physical.map((raw) => hotendIndex(raw, capacity - 1)).filter((index) => index !== null)
+    : Array.from({ length: count ?? capacity }, (_, index) => index);
+  const installed = [...new Set(sockets)].sort((a, b) => a - b);
+  const sourceSlicer = pyGet(source, "source_slicer");
+  const sourceVersion = pyGet(source, "source_version");
+  const details = {
+    field: "filament_nozzle_map",
+    domain: "material",
+    source_slicer: pyBool(sourceSlicer) ? sourceSlicer : slicerId,
+    source_version: pyBool(sourceVersion) ? sourceVersion : pyGet(project, "version", ""),
+  };
+  const slots: unknown = pyGet(project, "filament_nozzle_map");
+  if (!Array.isArray(slots)) {
+    throw new TemplateLayoutError({ ...details, reason: "Manual nozzle assignments must be a material-slot array." });
+  }
+  return slots.map((slot, offset) => {
+    const index = hotendIndex(slot, capacity - 1);
+    if (index === null || !installed.includes(index)) {
+      throw new TemplateLayoutError({
+        ...details,
+        material_position: offset + 1,
+        reason: `Material ${offset + 1} requires an integer nozzle index from the installed slots ` +
+          `[${installed.join(", ")}].`,
+      });
+    }
+    return index + 1;
+  });
+}
 
 /** Invalidate stale automatic Bambu routing caches on an export-only copy. */
 export function prepareTemplateForExport(

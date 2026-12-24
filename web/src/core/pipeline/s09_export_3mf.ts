@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s09_export_3mf.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/pipeline/s09_export_3mf.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 /**
@@ -11,18 +11,19 @@
 
 import { getLogger } from "../../api/structured_logging.ts";
 import { getPrinterProfile } from "../../config/printers.ts";
-import { AttributeError, KeyError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors.ts";
+import { AttributeError, KeyError, MemoryError, OSError, PyTypeError, RuntimeError, ValueError } from "../../engine/errors.ts";
 import { readFile } from "../../engine/storage.ts";
-import {
-  formatGeneral, pyBool, pyFloatValue, pyIntNumber, pyRound, pyStr, pyTypeName,
-} from "../../lib/py_builtins.ts";
+import { pyBool, pyFloatValue, pyIterate, pyRound, pyStr, pyTypeName } from "../../lib/py_builtins.ts";
 import { floatRepr } from "../../lib/python_json.ts";
 import { basenameWithoutExtension } from "../../lib/python_path.ts";
 import { type Scene, Trimesh } from "../../lib/trimesh.ts";
+import { resolveExportCoverSource } from "../../utils/bambu_3mf_cover.ts";
 import { type ExportSceneOptions } from "../../utils/bambu_3mf_writer.ts";
 import { exportSceneWithSlicerMetadata } from "../../utils/slicer_3mf_writer.ts";
+import { CoreError, isAllocationError } from "../errors.ts";
 import { copyMeshExportPartRanges } from "../mesh_export_parts.ts";
-import { resolveCoatingHeightMm, resolveLayerHeightMm } from "../print_layers.ts";
+import { resolveExportPlan } from "../print_layers.ts";
+import { planarMaterials } from "./input_validation_common.ts";
 
 const log = getLogger("core.pipeline.s09_export_3mf");
 
@@ -37,6 +38,8 @@ export interface S09Dependencies {
   generateModelFilename(baseName: string, modelingMode: string, colorMode: string): string;
   /** `uuid.uuid4`, replaceable for reproducible tests. */
   uuid4?: () => string;
+  /** The creation day in the metadata (`YYYY-MM-DD`), replaceable for reproducible tests. */
+  metadataDate?: string;
 }
 
 /**
@@ -94,12 +97,12 @@ function transformScene(scene: Scene, mirrorX: boolean, dx: number, dy: number):
   }
 }
 
-/** Translate the export scene to the selected printer's bed center. */
-export function centerSceneOnPrinterBed(scene: Scene, printerId: string): void {
+/** Center the scene on the selected printer's bed and return the XY translation applied to its meshes. */
+export function centerSceneOnPrinterBed(scene: Scene, printerId: string): [dx: number, dy: number] {
   const { bounds } = scene;
-  if (bounds === null || !bounds.every(Number.isFinite)) return;
+  if (bounds === null || !bounds.every(Number.isFinite)) return [0.0, 0.0];
   const [minX, minY, , maxX, maxY] = bounds;
-  if (maxX <= minX || maxY <= minY) return;
+  if (maxX <= minX || maxY <= minY) return [0.0, 0.0];
   if (typeof printerId !== "string") {
     throw new AttributeError(`'${pyTypeName(printerId)}' object has no attribute 'strip'`);
   }
@@ -108,7 +111,7 @@ export function centerSceneOnPrinterBed(scene: Scene, printerId: string): void {
   const deltaX = profile.bedWidth / 2.0 - (minX + maxX) / 2.0;
   const deltaY = profile.bedDepth / 2.0 - (minY + maxY) / 2.0;
   // np.allclose(delta_xy, 0.0)
-  if (Math.abs(deltaX) <= 1e-8 && Math.abs(deltaY) <= 1e-8) return;
+  if (Math.abs(deltaX) <= 1e-8 && Math.abs(deltaY) <= 1e-8) return [0.0, 0.0];
 
   transformScene(scene, false, deltaX, deltaY);
 
@@ -120,19 +123,10 @@ export function centerSceneOnPrinterBed(scene: Scene, printerId: string): void {
     delta_x_mm: pyRound(deltaX, 6),
     delta_y_mm: pyRound(deltaY, 6),
   });
+  return [deltaX, deltaY];
 }
 
 type Get = (key: string, fallback?: unknown) => any;
-
-/** Return whether a single-sided scene still needs export X mirroring. */
-function shouldMirrorSingleSidedExport(get: Get, structureMode: unknown): boolean {
-  if (typeof structureMode !== "string") {
-    throw new PyTypeError(`argument of type '${pyTypeName(structureMode)}' is not iterable`);
-  }
-  if (!structureMode.includes("单面") && !structureMode.includes("Single")) return false;
-  const orientation = get("bambu_face_orientation", "down");
-  return (pyBool(orientation) ? pyStr(orientation) : "down").toLowerCase() !== "up";
-}
 
 /** `str(value) if value else ""`. */
 const textOrEmpty = (value: unknown): string => (pyBool(value) ? pyStr(value) : "");
@@ -165,20 +159,18 @@ export async function run<T extends S09Context>(ctx: T, dependencies: S09Depende
   };
 
   const scene: Scene = require("scene");
-  if (pyBool(get("add_loop"))) {
-    await dependencies.validateKeychainExport(scene, {
-      separateBacking: get("backing_output") === "separate_project",
-    });
-  }
-  const validSlotNames = require("valid_slot_names");
-  const slotNames = get("slot_names", validSlotNames);
+  const plan = resolveExportPlan(ctx);
+  const validSlotNames = pyIterate(require("valid_slot_names"));
+  const slotNames = pyIterate(get("slot_names", validSlotNames));
   const previewColors = require("preview_colors");
+  if (pyBool(get("add_loop"))) {
+    await dependencies.validateKeychainExport(scene, { separateBacking: plan.splitBacking });
+  }
   const colorMode = require("color_mode");
   const imagePath = require("image_path");
   const modelingMode = require("modeling_mode");
   const targetW = require("target_w");
   const pixelScale = require("pixel_scale");
-  const structureMode = get("structure_mode", "单面");
 
   const benchEnabled = pyBool(get("_bench_enabled", true));
   const hifiTimings = get("_hifi_timings", {});
@@ -186,7 +178,7 @@ export async function run<T extends S09Context>(ctx: T, dependencies: S09Depende
   // Face-down single-sided exports need an X mirror correction. Face-up
   // modes already print with the visible surface on top, so mirroring them
   // would make slicers display the model backwards.
-  const xMirrored = shouldMirrorSingleSidedExport(get, structureMode);
+  const xMirrored = plan.mirrorSingleSided;
   const mirrorSpanMm = targetW * pixelScale;
   const transformMetadata = get("export_transform_metadata");
   if (transformMetadata !== null && typeof transformMetadata === "object" && !Array.isArray(transformMetadata)) {
@@ -195,7 +187,18 @@ export async function run<T extends S09Context>(ctx: T, dependencies: S09Depende
   }
   if (xMirrored) transformScene(scene, true, mirrorSpanMm, 0);
 
-  if (pyBool(get("center_on_bed", true))) centerSceneOnPrinterBed(scene, get("printer_id", "bambu-h2d"));
+  let bedOffset: readonly [number, number] = [0.0, 0.0];
+  if (pyBool(get("center_on_bed", true))) bedOffset = centerSceneOnPrinterBed(scene, get("printer_id", "bambu-h2d"));
+  if (pyBool(get("cloisonne_parts_built")) && get("cloisonne_fill_mode", "printed") === "printed") {
+    // The inverse of the mirror and the translation, as a row-major 4x4 matrix.
+    const x = (xMirrored ? mirrorSpanMm : 0) + bedOffset[0];
+    output.cloisonne_bed_to_artwork = [
+      xMirrored ? -1 : 1, 0, 0, xMirrored ? x : -x,
+      0, 1, 0, -bedOffset[1],
+      0, 0, 1, 0,
+      0, 0, 0, 1,
+    ];
+  }
 
   get("progress")?.(0.50, "导出 3MF 中... | Exporting 3MF...");
 
@@ -224,35 +227,32 @@ export async function run<T extends S09Context>(ctx: T, dependencies: S09Depende
   }
 
   // Geometry-driven values; shared product defaults belong to the writer.
-  const layerHeight = formatGeneral(resolveLayerHeightMm(ctx));
-  const printSettings = { layer_height: layerHeight, initial_layer_height: layerHeight };
+  const printSettings = plan.layerSettings();
 
   let exportedPath: string;
   try {
     log.debug("Exporting with BambuStudio metadata...");
-    const enabled = pyBool(get("enable_base_layer_height_modifier", true));
-    const baseHeightMm = pyFloatValue(get("bambu_base_height_mm", 0.0));
-    const colorHeightMm = pyFloatValue(get("bambu_color_height_mm", 0.0));
     const faceOrientation = pyStr(get("bambu_face_orientation", "down"));
     log.debug(
-      `Base-layer modifier: enabled=${pyStr(enabled)} base_height_mm=${floatRepr(baseHeightMm)} ` +
-      `color_height_mm=${floatRepr(colorHeightMm)} face_orientation=${faceOrientation}`,
+      `Base-layer modifier: enabled=${pyStr(pyBool(get("enable_base_layer_height_modifier", true)))} ` +
+      `base_height_mm=${floatRepr(pyFloatValue(get("bambu_base_height_mm", 0.0)))} ` +
+      `color_height_mm=${floatRepr(pyFloatValue(get("bambu_color_height_mm", 0.0)))} ` +
+      `face_orientation=${faceOrientation}`,
     );
 
-    // Cover-thumbnail diagnostics: log which image is forwarded as
-    // cover_source for this export, plus structure_mode / face_orientation
-    // to help correlate single-sided vs double-sided behaviour.
-    const coverSourcePath = get("cover_source_path");
-    const coverPath = pyBool(piecePath) ? null : pyBool(coverSourcePath) ? coverSourcePath : get("image_path");
-    const coverSize = pyBool(coverPath) ? await fileSize(pyStr(coverPath)) : null;
+    // Prefer the colour-matched preview, so that 3MF covers show the print and not the raw artwork.
+    const coverSource = resolveExportCoverSource(ctx, { piecePath });
+    const coverPath = typeof coverSource === "string" ? coverSource : "";
+    const coverSize = coverPath ? await fileSize(coverPath) : null;
     log.debug("Cover thumbnail source resolved", {
       event: "s09_cover_source_resolved",
       structure_mode: pyStr(get("structure_mode", "")),
       face_orientation: faceOrientation,
       color_mode: pyStr(colorMode),
-      cover_source_path_param: textOrEmpty(coverSourcePath),
+      cover_source_kind: coverSource === null ? "none" : typeof coverSource === "string" ? "path" : "preview_image",
+      cover_source_path_param: textOrEmpty(get("cover_source_path")),
       image_path: textOrEmpty(get("image_path")),
-      resolved_cover_path: textOrEmpty(coverPath),
+      resolved_cover_path: coverPath,
       resolved_cover_exists: coverSize !== null,
       resolved_cover_size_bytes: coverSize ?? 0,
       out_path: outputName,
@@ -260,7 +260,6 @@ export async function run<T extends S09Context>(ctx: T, dependencies: S09Depende
 
     const orNull = (key: string): any => (pyBool(get(key)) ? get(key) : null);
     const materialSource = get("material_source");
-    const enableRelief = pyBool(get("enable_relief", false));
     const options: ExportSceneOptions = {
       scene,
       outputPath: outputName,
@@ -268,23 +267,25 @@ export async function run<T extends S09Context>(ctx: T, dependencies: S09Depende
       previewColors,
       projectSlotNames: slotNames,
       materialTypes: get("material_types"),
-      backingOutput: get("backing_output", "same_project"),
+      backingOutput: plan.splitBacking ? "separate_project" : "same_project",
       externalSpoolMaterial: get("external_spool_material"),
       nativeFilamentProfiles: get("native_filament_profiles"),
+      selectedMaterials: planarMaterials(ctx, plan, piecePath),
       settings: printSettings,
       colorMode,
       printerId: get("printer_id", "bambu-h2d"),
       slicer: get("slicer", "BambuStudio"),
       nozzleSize: get("nozzle_size", "0.4"),
-      enableBaseLayerHeightModifier: enabled && !enableRelief,
+      enableBaseLayerHeightModifier: plan.backing.layerModifier,
       enableWipeTowerAutoPlacement: pyBool(get("enable_wipe_tower_auto_placement", true)),
-      enableRelief,
-      baseHeightMm,
-      colorHeightMm,
-      faceOrientation,
-      backingInfillDensityPercent: pyIntNumber(get("backing_infill_density_percent", 100)),
-      coverSource: coverPath,
-      coatingHeightMm: pyBool(get("enable_coating")) ? resolveCoatingHeightMm(get("coating_height_mm")) : 0.0,
+      enableRelief: plan.relief,
+      baseHeightMm: plan.baseHeightMm,
+      colorHeightMm: plan.colorHeightMm,
+      faceOrientation: plan.structure.face,
+      backingPlanesMm: plan.backingPlanesMm,
+      backingInfillDensityPercent: plan.backing.requestedDensity,
+      coverSource,
+      coatingHeightMm: plan.coatingHeightMm,
       deviceProfileId: orNull("device_profile_id"),
       custom3mfTemplateId: orNull("custom_3mf_template_id"),
       buildPlateId: orNull("build_plate_id"),
@@ -292,6 +293,7 @@ export async function run<T extends S09Context>(ctx: T, dependencies: S09Depende
         (pyBool(materialSource) ? pyStr(materialSource) : "lut") === "material_archive" ? false : null,
     };
     if (dependencies.uuid4) options.uuid4 = dependencies.uuid4;
+    if (dependencies.metadataDate) options.metadataDate = dependencies.metadataDate;
     exportedPath = await exportSceneWithSlicerMetadata(options);
     if (benchEnabled) {
       const elapsed = (performance.now() - exportStart) / 1000;
@@ -301,6 +303,8 @@ export async function run<T extends S09Context>(ctx: T, dependencies: S09Depende
     }
     log.debug(`3MF exported with embedded settings: ${outputName}`);
   } catch (error) {
+    if (error instanceof CoreError || error instanceof MemoryError) throw error;
+    if (isAllocationError(error)) throw new MemoryError("Allocation failed during export.", { cause: error });
     if (!(
       error instanceof ValueError || error instanceof PyTypeError ||
       error instanceof RuntimeError || error instanceof OSError
@@ -323,7 +327,7 @@ export async function run<T extends S09Context>(ctx: T, dependencies: S09Depende
 
   output.out_path = exportedPath;
   // As `Path(out_path).with_suffix(".zip")` in export_separate_backing_projects.
-  output.out_filename = get("backing_output") === "separate_project"
+  output.out_filename = plan.splitBacking
     ? outputName.replace(/(?<=[^/])\.[^./]+$/, "") + ".zip"
     : outputName;
   return ctx;

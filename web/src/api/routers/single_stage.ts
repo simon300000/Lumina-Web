@@ -1282,11 +1282,11 @@ router.post("/generate-material-swatch", {
   let statusMsg: string;
   let outputFilename: string | null;
   try {
-    // `payload.face_orientation` is not used until generateMaterialRecipeSwatch() supports it (upstream #364).
     [outputPath, legendImg, statusMsg, outputFilename] = await generateMaterialRecipeSwatch(items, {
       blockSizeMm: payload.block_size_mm, gapMm: payload.gap_mm, cols: payload.cols,
       structureMode: payload.structure_mode, printerId: payload.printer_id, slicer: payload.slicer,
       nozzleSize: payload.nozzle_size, deviceProfileId: payload.device_profile_id, buildPlateId: payload.build_plate_id,
+      faceOrientation: payload.face_orientation,
     });
   } catch (error) {
     if (error instanceof CoreValidationError) throw toHttpException(error, "Material recipe swatch export");
