@@ -109,8 +109,8 @@
      0
     ],
     "flags": 0,
-    "size": 3063,
-    "sha256": "8a79c618b53e3c0e511e2bdf49ae9c878dcded7628850a231667808718d86e92"
+    "size": 3205,
+    "sha256": "ff53357f4b1888db9b61144c09be9d92775a2c66bc30e8e0dac59958c3bb6bea"
    },
    {
     "name": "Metadata/project_settings.config",
@@ -124,8 +124,8 @@
      0
     ],
     "flags": 0,
-    "size": 51798,
-    "sha256": "2bb01be30c401910d16ec0301e13e819c0c39925256a67b3a70a259f8c734b67"
+    "size": 52322,
+    "sha256": "f9bdb3841df381f9e7fa24be644543eeac25af927c07b85cbb4ec88e463cc6ac"
    },
    {
     "name": "Metadata/slice_info.config",
@@ -140,7 +140,7 @@
     ],
     "flags": 0,
     "size": 217,
-    "sha256": "0739935f44a33313231522b501d0ad089010b8489ee091417bb9d8c11d503188"
+    "sha256": "c14a70e2b0b7fa09a8e626f3b092f81e0aec79a23e3737c7cd20940fd028055b"
    },
    {
     "name": "Metadata/lumina_wipe_tower_placement.json",
@@ -214,10 +214,10 @@
     ],
     "flags": 0,
     "png": [
-     "RGB",
+     "RGBA",
      512,
      512,
-     "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+     "2a50d366606989e6e2fe6f5e9822ae556ce64a8dc98e6b493fbc4fbb1f649042"
     ]
    },
    {
@@ -232,10 +232,10 @@
     ],
     "flags": 0,
     "png": [
-     "RGB",
+     "RGBA",
      512,
      512,
-     "902ab44f9b6b07c34a29958b325726ba7f6d506403335cf95a2af25e0ca1ad00"
+     "2a50d366606989e6e2fe6f5e9822ae556ce64a8dc98e6b493fbc4fbb1f649042"
     ]
    },
    {
@@ -251,9 +251,9 @@
     "flags": 0,
     "png": [
      "RGBA",
-     2,
-     2,
-     "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+     512,
+     512,
+     "2a50d366606989e6e2fe6f5e9822ae556ce64a8dc98e6b493fbc4fbb1f649042"
     ]
    },
    {
@@ -269,9 +269,9 @@
     "flags": 0,
     "png": [
      "RGBA",
-     2,
-     2,
-     "f7647fe3346d42ba156c38687a3d988103ea763b4aeeb9fc540ba9128b8a182f"
+     512,
+     512,
+     "24fe08cf9a5154db985346f9344f825e0e73bc189a05412ebe918eddc308d163"
     ]
    },
    {
@@ -340,8 +340,8 @@
      0
     ],
     "flags": 0,
-    "size": 1138,
-    "sha256": "dc0e76930cd935b6e742bb2b1f4a09527987a2d9a22b4c9c71457f70f49692db"
+    "size": 1483,
+    "sha256": "f3dc4f47a7c7ffab8a727309e84245506f4c3215b7f909ed3190f39c6d510383"
    },
    {
     "name": "_rels/.rels",

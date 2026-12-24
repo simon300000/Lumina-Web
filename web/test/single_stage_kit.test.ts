@@ -38,7 +38,7 @@ import { Image } from "../src/lib/pillow_image.ts";
 import { toNumber } from "../src/lib/python_json.ts";
 import { openZipFile } from "../src/lib/zip_file.ts";
 import { fixtureLoads } from "./support/threemf.ts";
-import { describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
+import { METADATA_DATE, describePackage, fixedUuids, installMachineRegistry } from "./support/threemf_package.ts";
 
 const captured = vi.hoisted(() => ({ calls: [] as any[] }));
 
@@ -48,7 +48,7 @@ vi.mock("../src/utils/bambu_3mf_writer.ts", async (importOriginal) => {
     ...original,
     exportSceneWithBambuMetadata: (options: any) => {
       captured.calls.push(describeExport(options));
-      return original.exportSceneWithBambuMetadata(options);
+      return original.exportSceneWithBambuMetadata({ ...options, metadataDate: METADATA_DATE });
     },
   };
 });
@@ -64,7 +64,7 @@ const KNOWN_SPECIAL: Record<string, string[]> = {
   // Upstream writes the template folder into the parent of its work directory (and puts the work directory's
   // files twice into the ZIP); Web refuses a substrate_id that leaves the work directory.
   parent_substrate: ["outcome"],
-  // Upstream's text names its temporary paths; Web names the file. Same type (OSError, errno 63).
+  // Upstream's text names the volume; Web says "browser storage". Same type (ExportStorageError).
   long_token_substrate: ["error_text"],
 };
 
@@ -248,11 +248,10 @@ describe("generate_single_stage_kit", () => {
     }
   });
 
-  it("long_token_substrate is the same OSError", () => {
+  it("long_token_substrate is the same ExportStorageError", () => {
     const outcome = outcomes.get("long_token_substrate")!;
     expect(Object.keys(outcome.differences)).toEqual(["error_text"]);
-    expect(outcome.webError).toBe(
-      `OSError: [Errno 63] File name too long: 'single_stage_${"x".repeat(300)}_20260102_030405.3mf'`);
+    expect(outcome.webError).toBe("ExportStorageError: Could not save the 3MF on browser storage (replace).");
   });
 
   it("parent_substrate is refused with a ValueError", () => {

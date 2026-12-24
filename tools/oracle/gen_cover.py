@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Reference data for utils/bambu_3mf_cover.py (Pillow 13.0.0) from upstream at ec3df716.
+"""Reference data for utils/bambu_3mf_cover.py (Pillow 13.0.0) from upstream at e31d78c8.
 
 Run: tools/oracle/run.sh python tools/oracle/gen_cover.py
 Writes tests/fixtures/cover/: small PNG sources and the expected decoded-pixel hashes of every output.
@@ -15,6 +15,7 @@ import tempfile
 import zlib
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 from oracle_common import FIXTURES, deterministic, save_json, write_manifest
@@ -360,11 +361,66 @@ for name, mode, size, kind, seed in (("rgb-plate", "RGB", (512, 512), "grad", 20
         result.load()
         plate_cases.append({"file": f"sources/plate_{name}.png", **pixel_info(result)})
 
+# ---------------------------------------------------------------- cover from the 2D preview
+preview_cases = []
+for seed, (width, height, bands, mask, edge) in enumerate((
+    (40, 30, 3, "same", 1024), (40, 30, 3, None, 1024), (40, 30, 4, "same", 1024), (40, 30, 3, "wrong", 1024), (1, 1, 3, "same", 1024),
+    (300, 200, 3, "same", 128), (200, 300, 3, None, 128), (257, 129, 4, None, 128), (129, 3, 3, "same", 128), (3, 129, 3, "same", 128),
+    (333, 100, 3, "same", 100), (100, 333, 3, "same", 100), (40, 30, 3, "same", 0), (1500, 1100, 3, "same", 1024),
+), 30001):
+    rgb = np.frombuffer(gradient(width, height, bands), dtype=np.uint8).reshape(height, width, bands)
+    solid = None if mask is None else np.frombuffer(noise(seed, width * height), dtype=np.uint8).reshape(height, width) % 3 > 0
+    if mask == "wrong":
+        solid = solid[:, 1:]
+    image = cover.build_preview_cover_image(rgb, solid, max_edge=edge)
+    preview_cases.append({
+        "size": [width, height], "bands": bands, "seed": seed, "mask": mask, "maxEdge": edge,
+        "mode": image.mode, "outSize": list(image.size), "sha256": sha(image.tobytes()),
+    })
+preview_none = [cover.build_preview_cover_image(value) is None for value in (None, np.zeros((0, 4, 3)), np.zeros((4, 4)), np.zeros((4, 4, 2)))]
+
+# ---------------------------------------------------------------- SVG covers (by path)
+svg_cases = []
+for name in ("common/svg/basic_shapes.svg", "common/svg/gradient.svg", "common/svg/bad_not_svg.svg",
+             "rasterpipe/svg_raster/inputs/tall.svg", "rasterpipe/svg_raster/inputs/wide.svg"):
+    cover.clear_cover_thumbnail_cache()
+    svg_cases.append({"file": name, **bundle_info(builder.build(str(FIXTURES / name)))})
+
+# ---------------------------------------------------------------- plate preview and picking image
+RING = [[-20, -20, 1], [20, -20, 1], [20, 20, 1], [-20, 20, 1], [-8, -8, 1], [8, -8, 1], [8, 8, 1], [-8, 8, 1]]
+RING_FACES = [[0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7]]
+SLOPE = [[-30.3, -10.1, 0], [25.7, -3.3, 6], [2.1, 31.9, 3], [0, 0, 9]]
+SLOPE_FACES = [[0, 1, 2], [0, 1, 3], [1, 2, 3], [2, 0, 3], [0, 0, 1]]
+TURN = [0.6, 0.8, 0.0, -0.8, 0.6, 0.0, 0.0, 0.0, 1.0, 130.25, 121.5, 0.4]
+renderer_cases = []
+for name, area, meshes in (
+    ("empty", [[0, 0], [256, 0], [256, 256], [0, 256]], []),
+    ("ring", [[0, 0], [256, 0], [256, 256], [0, 256]], [[RING, RING_FACES, [10, 20, 30], 66051, [1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 128, 0]]]),
+    ("occlusion", [[0, 0], [350, 0], [350, 320], [0, 320]], [
+        [SLOPE, SLOPE_FACES, [200, 100, 50], 1, TURN], [RING, RING_FACES, [0, 255, 7], 0xFFFFFF, [2, 0, 0, 0, 2, 0, 0, 0, 1, 140, 130, 3]],
+        [RING, RING_FACES, [9, 9, 9], 7, [1, 0, 0, 0, 1, 0, 0, 0, 1, 340, 10, 0]]]),
+    ("round bed no transform", [[-50, 0], [0, 50], [50, 0], [0, -50]], [[SLOPE, SLOPE_FACES, [1, 2, 3], 5, None]]),
+):
+    renderer = cover.PlatePreviewRenderer(area)
+    for vertices, faces, color, identify_id, transform in meshes:
+        renderer.add_mesh(np.array(vertices, dtype=np.float64), np.array(faces, dtype=np.int64), tuple(color), identify_id, transform)
+    renderer_cases.append({"name": name, "area": area, "meshes": meshes, "images": [pixel_info(image) for image in renderer.images()]})
+with Image.open(io.BytesIO(cover.build_empty_plate_preview())) as image:
+    empty_plate = pixel_info(image)
+renderer_errors = []
+for area in ([[0, 0], [1, 1]], [[0, 0], [5, 0], [9, 0]], [[0, 0], [5, 0], [5, 5, 5]]):
+    try:
+        cover.PlatePreviewRenderer(area)
+        renderer_errors.append({"area": area})
+    except ValueError as error:
+        renderer_errors.append({"area": area, "message": str(error)})
+
 save_json(OUT / "cover_cases.json", {
+    "svg": svg_cases, "preview": preview_cases, "previewNone": preview_none, "renderer": renderer_cases, "rendererErrors": renderer_errors, "emptyPlate": empty_plate,
     "ops": ops, "png": png_cases, "images": image_cases, "bytes": bytes_cases, "failures": failure_cases,
     "truncate": truncate_cases, "specs": specs, "platePreview": plate_cases,
 })
-write_manifest(OUT, source="Pillow 13.0.0 on upstream utils/bambu_3mf_cover.py @ ec3df716; sources generated by tools/oracle/gen_cover.py",
+write_manifest(OUT, source="Pillow 13.0.0 on upstream utils/bambu_3mf_cover.py @ e31d78c8; sources generated by tools/oracle/gen_cover.py",
                license="generated test data (AGPL-3.0-only repository)")
 total = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
 print("ok", total, "bytes")

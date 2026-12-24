@@ -37,14 +37,14 @@ const exports = vi.hoisted(() => ({ records: [] as any[] }));
 vi.mock("../src/utils/bambu_3mf_writer.ts", async (importOriginal) => {
   const original = await importOriginal<typeof import("../src/utils/bambu_3mf_writer.ts")>();
   const { describeScene, exporterKwargs } = await import("./support/five_color.ts");
-  const { describePackage, fixedUuids } = await import("./support/threemf_package.ts");
+  const { METADATA_DATE, describePackage, fixedUuids } = await import("./support/threemf_package.ts");
   const { readFileBytes: read } = await import("../src/engine/storage.ts");
   return {
     ...original,
     exportSceneWithBambuMetadata: async (options: any) => {
       const record: any = { scene: describeScene(options.scene), kwargs: exporterKwargs(options) };
       exports.records.push(record);
-      const path = await original.exportSceneWithBambuMetadata({ ...options, uuid4: fixedUuids().next });
+      const path = await original.exportSceneWithBambuMetadata({ ...options, uuid4: fixedUuids().next, metadataDate: METADATA_DATE });
       record.package = await describePackage(await read(path));
       return path;
     },

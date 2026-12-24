@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""References for api/routers/calibration.py and its schemas (upstream ec3df716).
+"""References for api/routers/calibration.py and its schemas (upstream e31d78c8).
 
     tools/oracle/run.sh python tools/oracle/gen_services_calibration_api.py
 
@@ -39,7 +39,7 @@ from oracle_common import DATA, FIXTURES, deterministic, save_json
 deterministic()
 
 from PIL import Image  # noqa: E402
-from threemf_common import describe, fixed_uuids  # noqa: E402
+from threemf_common import describe, fix_metadata_date, fixed_uuids  # noqa: E402
 
 import api.file_registry as file_registry_module  # noqa: E402
 import core.calibration as calibration  # noqa: E402
@@ -51,6 +51,7 @@ from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 OUT = FIXTURES / "services" / "calibration"
+fix_metadata_date()
 WORK = DATA / "services_calibration_api"
 shutil.rmtree(WORK, ignore_errors=True)
 (WORK / "models").mkdir(parents=True)
