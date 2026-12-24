@@ -181,6 +181,7 @@ model_run() { # slice|reopen original|web|p8-<name>
     fi
   fi
   # The P8 samples have fixed contents too. The computer can be very busy, so they get more time.
+  # `repeat` is p8-double-coating-0.14 again, to see whether the slicer gives the same G-code each time.
   if [[ "$2" = p8-* ]]; then
     seconds=3000
     if ! grep -qxF "$(shasum -a 256 < "$input" | cut -d' ' -f1)  $2.3mf" "$root/tools/slicer/p8_samples.sha256"; then
@@ -260,6 +261,7 @@ case "$1" in
     slice-p8-down-coating-0.2 | slice-p8-up-coating-0.2 | slice-p8-double-coating-0.2 | \
     slice-p8-down-separate-model | slice-p8-down-separate-backing | \
     slice-p8-up-separate-model | slice-p8-up-separate-backing | \
-    slice-p8-original-double-coating-0.14) model_run slice "${1#slice-}" ;;
+    slice-p8-original-double-coating-0.14 | \
+    slice-p8-repeat-1 | slice-p8-repeat-2 | slice-p8-repeat-3) model_run slice "${1#slice-}" ;;
   *) sed -n '5,9s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
 esac
