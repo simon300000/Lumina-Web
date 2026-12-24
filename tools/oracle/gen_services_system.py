@@ -510,6 +510,28 @@ missing = system_module.cleanup_output_dir(str(WORK / "does_not_exist"))
 cleanup_cases.append({"name": "missing_dir", "tree": None, "deleted": missing[0], "freed": missing[1],
                       "remaining": []})
 
+# The output folder keeps files that the registry still refers to: registered files and files that are being read.
+def referenced_cleanup(name, files, registry=(), held=()):
+    build_tree(root, files)
+    file_registry = FileRegistry()
+    for file in registry:
+        file_registry.register_path("s", str(root / file), file)
+    with contextlib.ExitStack() as stack:
+        for file in held:
+            stack.enter_context(file_registry.read_lease(str(root / file)))
+        deleted, freed = system_module.cleanup_output_dir(str(root), file_registry=file_registry)
+        remaining = sorted(p.name for p in root.iterdir())
+    return {"name": name, "files": files, "registry": list(registry), "held": list(held),
+            "deleted": deleted, "freed": freed, "remaining": remaining}
+
+
+referenced_cases = [
+    referenced_cleanup("registered", {"a.3mf": 10, "b.png": 20, "c.txt": 30, "d.bin": 40}, ["a.3mf", "a.3mf"]),
+    referenced_cleanup("held", {"a.3mf": 10, "b.png": 20, "c.txt": 30}, held=["b.png"]),
+    referenced_cleanup("registered and held", {"a.3mf": 10, "b.png": 20, "c.txt": 30}, ["a.3mf"], ["a.3mf", "c.txt"]),
+    referenced_cleanup("all", {"a.3mf": 10, "b.png": 20}, ["a.3mf", "b.png"]),
+]
+
 # The response of the endpoint for given component counts.
 class Counted:
     def __init__(self, registry, sessions):
@@ -543,7 +565,7 @@ endpoint_cases = [
 ]
 forbidden = answer(client.post("/api/system/clear-cache", headers={"origin": "https://evil.example"}))
 save_json(OUT / "clear_cache.json", {
-    "cleanup": cleanup_cases, "endpoint": endpoint_cases, "forbidden_origin": forbidden,
+    "cleanup": cleanup_cases, "referenced": referenced_cases, "endpoint": endpoint_cases, "forbidden_origin": forbidden,
     "constants": {
         "cleanable": sorted(system_module.CLEANABLE_EXTENSIONS), "protected": sorted(system_module.PROTECTED_FILES),
         "forbidden_detail": system_module.CLEAR_CACHE_FORBIDDEN_DETAIL,
@@ -728,6 +750,7 @@ save_json(OUT / "clear_cache_full.json", {"cases": [
     full_cleanup("empty file", {"a.3mf": 0, "b.png": 0}, ["a.3mf"]),
 ]})
 
-write_manifest(OUT, source="Lumina-Layers ec3df716 api/routers/{system,slicer}.py run in the oracle sandbox",
+write_manifest(OUT, source="Lumina-Layers e31d78c8 api/routers/{system,slicer}.py run in the oracle sandbox (slicer.json: "
+               "ec3df716; the current answer adds library_delivery, which the web version does not have)",
                license="AGPL-3.0-only")
 print("done", {p.name: p.stat().st_size for p in OUT.iterdir()})

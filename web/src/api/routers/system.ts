@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) api/routers/system.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) api/routers/system.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 
 // System management: settings, statistics, printers and slicers, machine registry, 3MF templates, image
@@ -14,7 +14,9 @@
 //   (`web/static-data.ts`), with the same media types and 400/404 answers. `sw/trim.ts` does `trim=true`.
 // - `user_settings.json` is the `kv` row of the same name; `LUMINA_SETTINGS_PATH` has no meaning in a
 //   browser, so `SETTINGS_FILE` is always the default (`resolveSettingsFile` is kept for its checks).
-// - `OUTPUT_DIR` is the engine's file storage; see `cleanupOutputDir` and `performCacheCleanup`.
+// - `OUTPUT_DIR` is the engine's file storage; see `cleanupOutputDir` and `performCacheCleanup`. Files that a
+//   record, a session or `holdFile` still uses are kept, like upstream's `try_delete_unreferenced`. The library and
+//   the slicer's working copies are not ported, so there are no protected paths for them.
 // - Other modules come in through `api/system_ports.ts`.
 import {
   FileNotFoundError, JSONDecodeError, KeyError, OSError, PyTypeError, RuntimeError, UnicodeError, ValueError,
