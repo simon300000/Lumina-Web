@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/vector_large_format.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/vector_large_format.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Large-format tiling: the SVG support inspection that /preview uses (inspect_svg_large_format_support), the tile
@@ -311,6 +311,7 @@ export class VectorAnalysisTiler {
         .map((geometry) => structuralSlicer.sliceGeometry(geometry) ?? new GeometryCollection());
       structurePlan = new VectorStructurePlan(
         body!, envelope!, outline!, globalPlan.outlineWidthMm, planScale, globalPlan.precisionGrid,
+        globalPlan.innerOutlineWidthMm,
       );
     }
 

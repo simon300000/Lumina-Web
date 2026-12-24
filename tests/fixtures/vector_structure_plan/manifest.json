@@ -4,12 +4,12 @@
  "license": "AGPL-3.0-only",
  "files": {
   "cases.json": {
-   "bytes": 13779,
-   "sha256": "73dbea945a3b8d5f6b8252858f9d1cdf972458e45ee2f5cd788e1615d8c53a51"
+   "bytes": 41093,
+   "sha256": "4d36bddfb6c785064f6e5f1519eb1ee6c1c91612b34eda72f9caf30e280f10ff"
   },
   "geometry.npz": {
-   "bytes": 3442,
-   "sha256": "a425a3d11c263aa3956c177dd5132232751ecf972472081eef45ddb04c43a607"
+   "bytes": 6694,
+   "sha256": "e70f88a7f0a7842f87b2c9a2e82e7175dde5460d1227f50cb6fe0aac68077b8c"
   }
  }
 }
