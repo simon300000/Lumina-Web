@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/material_lut_provider.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/material_lut_provider.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Material archives and solver caches for the conversion hot path: load_materials, clear_memo_caches,

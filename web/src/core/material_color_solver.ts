@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Ported from Lumina-Layers (Lumina Studio) core/material_color_solver.py @ ec3df716
+// Ported from Lumina-Layers (Lumina Studio) core/material_color_solver.py @ e31d78c8
 // https://github.com/lumina-layer-studio/Lumina-Layers
 //
 // Material colour solver: the Beer-Lambert model of printed layers. First the basic part (the constants,
@@ -54,6 +54,12 @@ export interface MaterialParams {
   readonly estimated_rgb: Uint8Array;
   /** The archive's material type, or null when it has none. */
   readonly material_type: string | null;
+  /** The slot only pads recipes; it cannot be part of a colour. Missing means false. */
+  readonly backing_only?: boolean;
+  readonly material_id?: string | null;
+  readonly revision_id?: string | null;
+  /** The content hash of the archive files that were read (`sha256:…`). */
+  readonly content_hash?: string | null;
 }
 
 // ---- sRGB ↔ linear ----

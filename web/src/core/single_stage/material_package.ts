@@ -416,26 +416,36 @@ export async function localMaterialContentHash(
   tree: MaterialTree,
   materialDir: string,
   archivePayload: Dict,
+  /** Contents that were already read, and the Stage A path they belong to. */
+  options: {
+    archiveBytes?: Uint8Array<ArrayBuffer>;
+    stageABytes?: Uint8Array<ArrayBuffer>;
+    stageAPath?: string;
+  } = {},
 ): Promise<string | null> {
+  const { archiveBytes, stageABytes } = options;
   const archivePath = joinPath(materialDir, "material.json");
-  let stageAPath: string;
-  try {
-    stageAPath = materialFiles.resolveStageAParamsPath(materialDir, archivePayload);
-  } catch (error) {
-    if (error instanceof ValueError) return null;
-    throw error;
+  let { stageAPath } = options;
+  if (stageAPath === undefined) {
+    try {
+      stageAPath = materialFiles.resolveStageAParamsPath(materialDir, archivePayload);
+    } catch (error) {
+      if (error instanceof ValueError) return null;
+      throw error;
+    }
   }
-  if (!tree.isFile(archivePath) || !tree.isFile(stageAPath)) return null;
+  if (!archiveBytes && !tree.isFile(archivePath)) return null;
+  if (!stageABytes && !tree.isFile(stageAPath)) return null;
   return materialContentHashFromFileRecords([
     {
       path: baseName(archivePath),
       role: "material_archive",
-      sha256: await sha256Hex(await tree.read(archivePath)),
+      sha256: await sha256Hex(archiveBytes ?? (await tree.read(archivePath))),
     },
     {
       path: baseName(stageAPath),
       role: "stage_a_parameters",
-      sha256: await sha256Hex(await tree.read(stageAPath)),
+      sha256: await sha256Hex(stageABytes ?? (await tree.read(stageAPath))),
     },
   ]);
 }

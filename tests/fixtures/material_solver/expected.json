@@ -79255,7 +79255,11 @@
      167
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    {
     "name": "m1",
@@ -79281,7 +79285,11 @@
      137
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    {
     "name": "m2",
@@ -79307,7 +79315,11 @@
      225
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    {
     "name": "m3",
@@ -79333,7 +79345,11 @@
      239
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    {
     "name": "m4",
@@ -79359,7 +79375,11 @@
      211
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    {
     "name": "m5",
@@ -79385,7 +79405,11 @@
      217
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    {
     "name": "m6",
@@ -79411,7 +79435,11 @@
      245
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    {
     "name": "m7",
@@ -79437,7 +79465,11 @@
      251
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    {
     "name": "white",
@@ -79463,7 +79495,11 @@
      249
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    }
   ],
   "materials_estimated_rgb": [
@@ -93295,7 +93331,11 @@
      167
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "m1": {
     "name": "m1",
@@ -93321,7 +93361,11 @@
      137
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "m2": {
     "name": "m2",
@@ -93347,7 +93391,11 @@
      225
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "m3": {
     "name": "m3",
@@ -93373,7 +93421,11 @@
      239
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "m4": {
     "name": "m4",
@@ -93399,7 +93451,11 @@
      211
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "m5": {
     "name": "m5",
@@ -93425,7 +93481,11 @@
      217
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "m6": {
     "name": "m6",
@@ -93451,7 +93511,11 @@
      245
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "m7": {
     "name": "m7",
@@ -93477,7 +93541,11 @@
      251
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "white": {
     "name": "white",
@@ -93503,7 +93571,11 @@
      249
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "w2": {
     "name": "w2",
@@ -93529,7 +93601,11 @@
      218
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "w3": {
     "name": "w3",
@@ -93555,7 +93631,11 @@
      218
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "a": {
     "name": "a",
@@ -93581,7 +93661,11 @@
      231
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    },
    "b": {
     "name": "b",
@@ -93607,7 +93691,11 @@
      231
     ],
     "estimated_rgb_dtype": "uint8",
-    "material_type": null
+    "material_type": null,
+    "backing_only": false,
+    "material_id": null,
+    "revision_id": null,
+    "content_hash": null
    }
   }
  },
@@ -93812,22 +93900,9 @@
    {
     "label": "E_strings",
     "payload_json": "{\"parameters\": {\"channels\": [{\"E\": [\"0.5\", \" 0.25 \", \"1e-1\"], \"k\": [2.0, 4.0, 6.0]}], \"substrates\": [{\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}, {\"substrate_id\": \"white\", \"C0\": [0.5, 0.5, 0.5]}]}}",
-    "value": [
-     [
-      0.5,
-      0.25,
-      0.1
-     ],
-     [
-      2.0,
-      4.0,
-      6.0
-     ],
-     [
-      0.5,
-      0.5,
-      0.5
-     ]
+    "error": [
+     "ValueError",
+     "Material 'E_strings' cannot be used by the material solver: parameters.channels[0].E must contain exactly 3 finite numbers. Re-fit Stage A or import a complete Lumina material export."
     ]
    },
    {
@@ -93841,11 +93916,27 @@
    {
     "label": "E_bools",
     "payload_json": "{\"parameters\": {\"channels\": [{\"E\": [true, false, true], \"k\": [2.0, 4.0, 6.0]}], \"substrates\": [{\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}, {\"substrate_id\": \"white\", \"C0\": [0.5, 0.5, 0.5]}]}}",
+    "error": [
+     "ValueError",
+     "Material 'E_bools' cannot be used by the material solver: parameters.channels[0].E must contain exactly 3 finite numbers. Re-fit Stage A or import a complete Lumina material export."
+    ]
+   },
+   {
+    "label": "E_dict_element",
+    "payload_json": "{\"parameters\": {\"channels\": [{\"E\": [{}, 0.5, 0.5], \"k\": [2.0, 4.0, 6.0]}], \"substrates\": [{\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}, {\"substrate_id\": \"white\", \"C0\": [0.5, 0.5, 0.5]}]}}",
+    "error": [
+     "ValueError",
+     "Material 'E_dict_element' cannot be used by the material solver: parameters.channels[0].E must contain exactly 3 finite numbers. Re-fit Stage A or import a complete Lumina material export."
+    ]
+   },
+   {
+    "label": "E_above_one",
+    "payload_json": "{\"parameters\": {\"channels\": [{\"E\": [1.0000001, 0.5, 0.5], \"k\": [2.0, 4.0, 6.0]}], \"substrates\": [{\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}, {\"substrate_id\": \"white\", \"C0\": [0.5, 0.5, 0.5]}]}}",
     "value": [
      [
-      1.0,
-      0.0,
-      1.0
+      1.0000001,
+      0.5,
+      0.5
      ],
      [
       2.0,
@@ -93860,19 +93951,19 @@
     ]
    },
    {
-    "label": "E_dict_element",
-    "payload_json": "{\"parameters\": {\"channels\": [{\"E\": [{}, 0.5, 0.5], \"k\": [2.0, 4.0, 6.0]}], \"substrates\": [{\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}, {\"substrate_id\": \"white\", \"C0\": [0.5, 0.5, 0.5]}]}}",
+    "label": "E_int_too_large",
+    "payload_json": "{\"parameters\": {\"channels\": [{\"E\": [10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 0.5, 0.5], \"k\": [2.0, 4.0, 6.0]}], \"substrates\": [{\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}, {\"substrate_id\": \"white\", \"C0\": [0.5, 0.5, 0.5]}]}}",
     "error": [
      "ValueError",
-     "Material 'E_dict_element' cannot be used by the material solver: parameters.channels[0].E must contain exactly 3 finite numbers. Re-fit Stage A or import a complete Lumina material export."
+     "Material 'E_int_too_large' cannot be used by the material solver: parameters.channels[0].E must contain exactly 3 finite numbers. Re-fit Stage A or import a complete Lumina material export."
     ]
    },
    {
-    "label": "E_above_one",
-    "payload_json": "{\"parameters\": {\"channels\": [{\"E\": [1.0000001, 0.5, 0.5], \"k\": [2.0, 4.0, 6.0]}], \"substrates\": [{\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}, {\"substrate_id\": \"white\", \"C0\": [0.5, 0.5, 0.5]}]}}",
+    "label": "C0_negative",
+    "payload_json": "{\"parameters\": {\"channels\": [{\"E\": [0.8, 0.2, 0.1], \"k\": [2.0, 4.0, 6.0]}], \"substrates\": [{\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}, {\"substrate_id\": \"white\", \"C0\": [0.5, -0.5, 0.5]}]}}",
     "error": [
      "ValueError",
-     "Material 'E_above_one' cannot be used by the material solver: parameters.channels[0].E must contain numbers in [0, 1]. Re-fit Stage A or import a complete Lumina material export."
+     "Material 'C0_negative' cannot be used by the material solver: white substrate C0 must contain non-negative numbers. Re-fit Stage A or import a complete Lumina material export."
     ]
    },
    {
@@ -93880,7 +93971,7 @@
     "payload_json": "{\"parameters\": {\"channels\": [{\"E\": [-0.0, -1e-09, 0.5], \"k\": [2.0, 4.0, 6.0]}], \"substrates\": [{\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}, {\"substrate_id\": \"white\", \"C0\": [0.5, 0.5, 0.5]}]}}",
     "error": [
      "ValueError",
-     "Material 'E_negative' cannot be used by the material solver: parameters.channels[0].E must contain numbers in [0, 1]. Re-fit Stage A or import a complete Lumina material export."
+     "Material 'E_negative' cannot be used by the material solver: parameters.channels[0].E must contain non-negative numbers. Re-fit Stage A or import a complete Lumina material export."
     ]
    },
    {
@@ -93968,9 +94059,22 @@
    {
     "label": "C0_out_of_range",
     "payload_json": "{\"parameters\": {\"channels\": [{\"E\": [0.8, 0.2, 0.1], \"k\": [2.0, 4.0, 6.0]}], \"substrates\": [{\"substrate_id\": \"black\", \"C0\": [0, 0, 0]}, {\"substrate_id\": \"white\", \"C0\": [0.5, 0.5, 2.0]}]}}",
-    "error": [
-     "ValueError",
-     "Material 'C0_out_of_range' cannot be used by the material solver: white substrate C0 must contain numbers in [0, 1]. Re-fit Stage A or import a complete Lumina material export."
+    "value": [
+     [
+      0.8,
+      0.2,
+      0.1
+     ],
+     [
+      2.0,
+      4.0,
+      6.0
+     ],
+     [
+      0.5,
+      0.5,
+      2.0
+     ]
     ]
    },
    {
@@ -94021,6 +94125,219 @@
     ]
    }
   ],
+  "slots": {
+   "output_names": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     "c",
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ],
+    [
+     [
+      "a",
+      "b"
+     ],
+     "a",
+     [
+      "a",
+      "b"
+     ]
+    ],
+    [
+     [
+      "a"
+     ],
+     null,
+     [
+      "a"
+     ]
+    ],
+    [
+     [
+      "a"
+     ],
+     "",
+     [
+      "a"
+     ]
+    ],
+    [
+     [],
+     "c",
+     []
+    ],
+    [
+     null,
+     "c",
+     []
+    ]
+   ],
+   "backing_only": [
+    [
+     "custom params",
+     [
+      false,
+      false,
+      true
+     ]
+    ],
+    [
+     "PLA White",
+     [
+      false,
+      false,
+      false
+     ]
+    ],
+    [
+     null,
+     [
+      false,
+      false,
+      false
+     ]
+    ]
+   ],
+   "locked": [
+    {
+     "source_slot_key": "PLA White",
+     "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+    },
+    {
+     "source_slot_key": "PLA Red",
+     "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+    },
+    {
+     "source_slot_key": "custom params",
+     "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
+    }
+   ],
+   "verify": [
+    {
+     "locked": [
+      {
+       "source_slot_key": "PLA White",
+       "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+      },
+      {
+       "source_slot_key": "PLA Red",
+       "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+      },
+      {
+       "source_slot_key": "custom params",
+       "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
+      }
+     ],
+     "expected": null
+    },
+    {
+     "locked": [
+      {
+       "source_slot_key": "PLA White",
+       "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+      },
+      {
+       "source_slot_key": "PLA Red",
+       "content_hash": "sha256:other"
+      },
+      {
+       "source_slot_key": "custom params",
+       "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
+      }
+     ],
+     "expected": "Material 'PLA Red' changed since preview. Please re-preview."
+    },
+    {
+     "locked": [
+      {
+       "source_slot_key": "PLA White",
+       "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+      },
+      {
+       "source_slot_key": "PLA Red",
+       "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+      }
+     ],
+     "expected": "Selected material count changed since preview. Please re-preview."
+    },
+    {
+     "locked": [],
+     "expected": "Selected material count changed since preview. Please re-preview."
+    },
+    {
+     "locked": [
+      null,
+      {
+       "source_slot_key": "PLA Red",
+       "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+      },
+      {
+       "source_slot_key": "custom params",
+       "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
+      }
+     ],
+     "expected": "Material 'PLA White' changed since preview. Please re-preview."
+    },
+    {
+     "locked": [
+      {
+       "source_slot_key": "PLA White",
+       "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737",
+       "extra": 1
+      },
+      {
+       "source_slot_key": "PLA Red",
+       "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+      },
+      {
+       "source_slot_key": "custom params",
+       "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
+      }
+     ],
+     "expected": null
+    },
+    {
+     "locked": [
+      {
+       "source_slot_key": "PLA White"
+      },
+      {
+       "source_slot_key": "PLA Red",
+       "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+      },
+      {
+       "source_slot_key": "custom params",
+       "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
+      }
+     ],
+     "expected": "Material 'PLA White' changed since preview. Please re-preview."
+    },
+    {
+     "locked": [
+      {
+       "source_slot_key": "PLA Red",
+       "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
+      },
+      {
+       "source_slot_key": "PLA White",
+       "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
+      },
+      {
+       "source_slot_key": "custom params",
+       "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
+      }
+     ],
+     "expected": "Material 'PLA White' changed since preview. Please re-preview."
+    }
+   ]
+  },
   "load_material_params": [
    {
     "name": "PLA White",
@@ -94049,7 +94366,11 @@
       245
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": "PLA"
+     "material_type": "PLA",
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
     }
    },
    {
@@ -94079,7 +94400,11 @@
       89
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
     }
    },
    {
@@ -94109,7 +94434,11 @@
       255
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
     }
    },
    {
@@ -94139,7 +94468,11 @@
       89
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:4aacb9d5f4bc1790243290bed92aec32fb5f208fcfba2b6b7faa1995d6023a5f"
     }
    },
    {
@@ -94169,7 +94502,11 @@
       89
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:43b04d85bff778d39e126f91ed2baad5cc45eee433ee6e56a584e3a6492b6bfd"
     }
    },
    {
@@ -94215,7 +94552,11 @@
       0
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:f418f9f7c7a3ad3e20f67fd36308835d8b98a9c0ef414b28d2c8b2156fdcb288"
     }
    },
    {
@@ -94253,7 +94594,11 @@
       149
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:f80260d5a4076216679d79e085a0e517c71426455799e24f9dbdaa9132c1351c"
     }
    },
    {
@@ -94323,7 +94668,11 @@
       89
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:31e692dec47b3e8ff2bbe2735e0cd4c7081bab5d000b3534235523242b70b756"
     }
    },
    {
@@ -94385,10 +94734,36 @@
    {
     "name": "bad E",
     "materials_dir": null,
-    "error": [
-     "ValueError",
-     "Material 'bad E' cannot be used by the material solver: parameters.channels[0].E must contain numbers in [0, 1]. Re-fit Stage A or import a complete Lumina material export."
-    ]
+    "value": {
+     "name": "bad E",
+     "directory_name": "bad E",
+     "E": [
+      2.0,
+      0.0,
+      0.0
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "estimated_rgb": [
+      255,
+      0,
+      0
+     ],
+     "estimated_rgb_dtype": "uint8",
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:18c490a3b23fd20b00a581eb48758b86112bfbb5a62ea8359a0403300b15caf3"
+    }
    },
    {
     "name": "archive list",
@@ -94413,6 +94788,142 @@
      "FileNotFoundError",
      "material.json not found in no archive"
     ]
+   },
+   {
+    "name": "own ids",
+    "materials_dir": null,
+    "value": {
+     "name": "Own ids",
+     "directory_name": "own ids",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "estimated_rgb_dtype": "uint8",
+     "material_type": null,
+     "backing_only": false,
+     "material_id": "mat_own",
+     "revision_id": "rev_own",
+     "content_hash": "sha256:5fb481bd53e1cdd9ab86a95c79e194df9112cf69a7f9d2099ab224a348446682"
+    }
+   },
+   {
+    "name": "wrong ids",
+    "materials_dir": null,
+    "value": {
+     "name": "Wrong ids",
+     "directory_name": "wrong ids",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "estimated_rgb_dtype": "uint8",
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:ddd2a9d733568736a6a71c68584fa581be4b55aa2bb682db4072a5f5cfcd1e19"
+    }
+   },
+   {
+    "name": "synced",
+    "materials_dir": null,
+    "value": {
+     "name": "Synced",
+     "directory_name": "synced",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "estimated_rgb_dtype": "uint8",
+     "material_type": null,
+     "backing_only": false,
+     "material_id": "mat_sync",
+     "revision_id": "rev_sync",
+     "content_hash": "sha256:655a78a79b610988486b8dd55191441194bd4f0c6386f6b74a1160c04805cb2d"
+    }
+   },
+   {
+    "name": "changed after sync",
+    "materials_dir": null,
+    "value": {
+     "name": "Changed",
+     "directory_name": "changed after sync",
+     "E": [
+      0.8,
+      0.2,
+      0.1
+     ],
+     "k": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "C0_white": [
+      0.9,
+      0.85,
+      0.8
+     ],
+     "estimated_rgb": [
+      231,
+      124,
+      89
+     ],
+     "estimated_rgb_dtype": "uint8",
+     "material_type": null,
+     "backing_only": false,
+     "material_id": "mat_old",
+     "revision_id": null,
+     "content_hash": "sha256:008403f18423d3add20ad9e0ac6760b6a4d724aa8b805aba2f8eccd759120b54"
+    }
    },
    {
     "name": "_sync/PLA Synced",
@@ -94529,7 +95040,11 @@
       89
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:8a1d22ed095f9c4613fea68333b98713d0ad91d69b93165dc452809708108468"
     }
    },
    {
@@ -94559,7 +95074,11 @@
       89
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:db5a9a19e40c83688c360904a35b3533df06cfbcaee0a23f979ef05dd13afbed"
     }
    },
    {
@@ -94589,7 +95108,11 @@
       89
      ],
      "estimated_rgb_dtype": "uint8",
-     "material_type": null
+     "material_type": null,
+     "backing_only": false,
+     "material_id": null,
+     "revision_id": null,
+     "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
     }
    },
    {
@@ -94633,7 +95156,11 @@
        245
       ],
       "estimated_rgb_dtype": "uint8",
-      "material_type": "PLA"
+      "material_type": "PLA",
+      "backing_only": false,
+      "material_id": null,
+      "revision_id": null,
+      "content_hash": "sha256:9bf7bafb0475b660fba012997c11dadca39e5ff2cc47cae604d066757edc0737"
      },
      {
       "name": "PLA Red",
@@ -94659,7 +95186,11 @@
        89
       ],
       "estimated_rgb_dtype": "uint8",
-      "material_type": null
+      "material_type": null,
+      "backing_only": false,
+      "material_id": null,
+      "revision_id": null,
+      "content_hash": "sha256:af18deba3efe0c229119782b6c3e9a7567e9a6778d0f5980f12c91e09b94aac4"
      },
      {
       "name": "Brand/PLA Blue",
@@ -94685,7 +95216,11 @@
        255
       ],
       "estimated_rgb_dtype": "uint8",
-      "material_type": null
+      "material_type": null,
+      "backing_only": false,
+      "material_id": null,
+      "revision_id": null,
+      "content_hash": "sha256:77bd7ca539e5f475a2cf5d8b314f8418213da6604b47acfa40bff607d4ad5045"
      }
     ]
    },

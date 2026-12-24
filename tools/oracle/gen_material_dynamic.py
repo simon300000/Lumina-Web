@@ -90,7 +90,7 @@ ALL = [WHITE, RED, BLUE, YELLOW, BLACK]
 
 
 def idx(m: MaterialParams) -> int:
-    return next(i for i, other in enumerate(ALL) if other is m)
+    return next(i for i, other in enumerate(ALL) if other.name == m.name)
 
 
 def match_json(match: ds.DynamicMaterialColorMatch) -> dict[str, Any]:
@@ -171,8 +171,11 @@ def delta_e_cases() -> dict[str, Any]:
     pairs += [(list(map(float, a)), list(map(float, b))) for a, b in zip(random1, random2)]
     lab1 = np.asarray([p[0] for p in pairs], dtype=np.float64)
     lab2 = np.asarray([p[1] for p in pairs], dtype=np.float64)
-    numba_values = [
-        float(ds._delta_e00_numba_components(*map(float, a), *map(float, b))) for a, b in zip(lab1, lab2)
+    # One target, one candidate: the search returns the colour difference of the compiled kernel.
+    native_values = [
+        float(ds.kernels.search_exact(
+            lab1[i:i + 1].copy(), lab2[i:i + 1].copy(), np.array([5], dtype=np.int16), np.array([True]), 5, 5)[1][0, 0])
+        for i in range(len(lab1))
     ]
     numpy_values = floats(delta_e_2000(lab1, lab2))
     weighted = []
@@ -182,8 +185,8 @@ def delta_e_cases() -> dict[str, Any]:
     b3 = rng.uniform([0, -100, -100], [100, 100, 100], (4, 3))
     single = delta_e_2000(lab1[0], lab2[0])
     return {
-        "lab1": floats(lab1), "lab2": floats(lab2), "numpy": numpy_values, "numba": numba_values,
-        "numba_equals_numpy": [a == b for a, b in zip(numba_values, numpy_values)],
+        "lab1": floats(lab1), "lab2": floats(lab2), "numpy": numpy_values, "native": native_values,
+        "native_equals_numpy": [a == b for a, b in zip(native_values, numpy_values)],
         "weighted": weighted,
         "broadcast": {
             "a": floats(a3), "a_shape": list(a3.shape), "b": floats(b3), "b_shape": list(b3.shape),
@@ -216,9 +219,9 @@ def catalog_cases() -> dict[str, Any]:
     targets = targets.astype(np.uint8)
     searches = {}
     for lo, hi in ((5, 7), (6, 7), (5, 5), (7, 7)):
-        numba = ds.search_dynamic_catalog_exact(targets, catalog, lo, hi)
+        native = ds.search_dynamic_catalog_exact(targets, catalog, lo, hi)
         numpy_ = ds.search_dynamic_catalog_exact(targets, catalog, lo, hi, prefer_numba=False)
-        searches[f"{lo}-{hi}"] = {"numba": search_json(numba), "numpy": search_json(numpy_)}
+        searches[f"{lo}-{hi}"] = {"native": search_json(native), "numpy": search_json(numpy_)}
     empty = ds.search_dynamic_catalog_exact(np.empty((0, 3), dtype=np.uint8), catalog, 5, 7)
 
     # Exact ties: rows 3 and 5 have the same Lab (row 3 needs 7 layers, row 5 six).
@@ -237,7 +240,7 @@ def catalog_cases() -> dict[str, Any]:
     ties = {
         "lab": floats(lab), "srgb": ints(tie_catalog.score_srgb), "counts": ints(tie_catalog.minimum_actual_layer_counts),
         "reachable": ints(tie_catalog.max_layer_reachable), "targets": ints(tie_targets),
-        "numba": search_json(ds.search_dynamic_catalog_exact(tie_targets, tie_catalog, 5, 7)),
+        "native": search_json(ds.search_dynamic_catalog_exact(tie_targets, tie_catalog, 5, 7)),
         "numpy": search_json(ds.search_dynamic_catalog_exact(tie_targets, tie_catalog, 5, 7, prefer_numba=False)),
     }
 
@@ -335,6 +338,12 @@ def hand_solve_cases() -> dict[str, Any]:
             return solver_cache(cache_table, uniform, 5), 64
         return loader(materials, layer_count, height, substrate)
 
+    def paint_loader(materials, layer_count, height, substrate):
+        # The loader of an independent backing only sees the paint materials.
+        assert len(materials) == 3 and not any(m.backing_only for m in materials)
+        return loader(materials, layer_count, height, substrate)
+
+    blue_backing = dataclasses.replace(BLUE, backing_only=True)
     cases = []
     for name, user, backing, height, substrate, lo, hi, tol, use_cache in (
         ("white_5_7_tol0", HAND, 1, 0.08, "white", 5, 7, 0.0, False),
@@ -342,13 +351,16 @@ def hand_solve_cases() -> dict[str, Any]:
         ("white_6_7_tol5", [RED, YELLOW, WHITE], 2, 0.1, "White", 6, 7, 5.0, False),
         ("white_7_7", HAND, 1, 0.08, "white", 7, 7, 0.0, False),
         ("solver_cache_5_6", HAND, 2, 0.08, "white", 5, 6, 1.0, True),
+        ("backing_only_5_7", [*HAND, blue_backing], 3, 0.08, "white", 5, 7, 1.0, False),
+        ("backing_only_reordered", [RED, YELLOW, WHITE, blue_backing], 3, 0.08, "white", 5, 6, 0.0, False),
     ):
         config = ds.DynamicMaterialSolveConfig(lo, hi, tol)
         result = ds.solve_dynamic_material_colors(
-            targets, user, backing, height, substrate, config, cache_loader if use_cache else loader)
+            targets, user, backing, height, substrate, config, cache_loader if use_cache else paint_loader)
         cases.append({
             "name": name, "materials": [idx(m) for m in user], "backing": backing, "height": height,
             "substrate": substrate, "min": lo, "max": hi, "tolerance": tol, "solver_cache": use_cache,
+            "backing_only": user[-1].backing_only,
             "canonical_order": list(canonical_palette_order(user)), "result": result_json(result),
         })
     pixels = [int(x) for x in rng.integers(1, 5000, len(targets))]
@@ -465,7 +477,7 @@ def production_cases() -> dict[str, Any]:
         PROD, backing_material_index=1, layer_height_mm=0.08, substrate="white", min_layer_count=5,
         max_layer_count=7, candidate_budget=budget)
     signature = dmc._solve_signature(
-        PROD, cached.catalog, 1, 0.08, "white", config, budget, "numba-then-numpy")
+        PROD, cached.catalog, 1, 0.08, "white", config, budget, "native-then-numpy")
     signature_json = dmc._json_bytes(dataclasses.asdict(signature)).decode("utf-8")
     catalog_file = dcc.find_dynamic_candidate_catalog_file(key, cache_root=ROOT)
     with np.load(catalog_file) as archive:
@@ -518,6 +530,9 @@ def key_cases() -> dict[str, Any]:
         "black_key": dcc.build_dynamic_catalog_cache_key(
             HAND, backing_material_index=2, layer_height_mm=1, substrate="BLACK", min_layer_count=6,
             max_layer_count=30, candidate_budget=5).as_metadata(),
+        "backing_only_key": dcc.build_dynamic_catalog_cache_key(
+            [*HAND, dataclasses.replace(BLUE, backing_only=True)], backing_material_index=3, layer_height_mm=0.08,
+            substrate="white", min_layer_count=5, max_layer_count=7, candidate_budget=5).as_metadata(),
         "errors": {
             "duplicate": capture(lambda: dcc.dynamic_material_canonical_order([WHITE, RED, WHITE])),
             "empty": capture(lambda: dcc.dynamic_material_canonical_order([])),

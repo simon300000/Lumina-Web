@@ -43,6 +43,8 @@ it.each(cases)("%s", async (_name, c) => {
       value: loaded.map((p) => ({
         name: p.name, directory_name: p.directory_name, E: [...p.E], k: [...p.k], C0_white: [...p.C0_white],
         estimated_rgb: [...p.estimated_rgb], material_type: p.material_type,
+        backing_only: p.backing_only, material_id: p.material_id, revision_id: p.revision_id,
+        content_hash: p.content_hash,
       })),
     };
   } catch (error) {
